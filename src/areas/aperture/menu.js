@@ -1,0 +1,32 @@
+/* Menu a comparsa: un solo pulsante che apre un elenco di azioni. Si chiude con un clic fuori o con Esc. */
+let aperto=null;
+function chiudi(){if(aperto){aperto.m.remove();aperto.b.setAttribute("aria-expanded","false");aperto=null}}
+document.addEventListener("click",e=>{if(aperto&&!aperto.m.contains(e.target)&&e.target!==aperto.b&&!aperto.b.contains(e.target))chiudi()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")chiudi()});
+export const chiudiMenu=chiudi;
+
+/** voci: [{t:"testo", f:()=>{}, href?:"#…", sep?:true}] oppure una funzione che le restituisce al momento dell'apertura. */
+export function menu(btn,voci){
+  btn.setAttribute("aria-haspopup","menu");btn.setAttribute("aria-expanded","false");
+  btn.addEventListener("click",e=>{
+    e.stopPropagation();
+    if(aperto&&aperto.b===btn){chiudi();return}
+    chiudi();
+    const m=document.createElement("div");m.className="ap-menu";m.setAttribute("role","menu");
+    for(const v of (typeof voci==="function"?voci():voci)){
+      if(v.sep){const s=document.createElement("hr");m.appendChild(s);continue}
+      const x=document.createElement(v.href?"a":"button");x.setAttribute("role","menuitem");x.textContent=v.t;
+      if(v.href)x.href=v.href;else x.type="button";
+      x.addEventListener("click",()=>{chiudi();if(v.f)v.f()});
+      m.appendChild(x);
+    }
+    const host=btn.parentElement;host.classList.add("ap-host");host.appendChild(m);
+    btn.setAttribute("aria-expanded","true");aperto={m,b:btn};
+    const r=m.getBoundingClientRect(),bb=btn.getBoundingClientRect();
+    const fondo=innerHeight-(document.getElementById("bottomnav")?.offsetHeight||0)-8;
+    if(r.right>innerWidth-8)m.classList.add("sx");
+    if(r.bottom>fondo&&bb.top>r.height+8)m.classList.add("su");
+    else if(r.bottom>fondo)m.scrollIntoView({block:"center"});
+    m.querySelector("a,button")?.focus();
+  });
+}

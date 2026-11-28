@@ -28,10 +28,12 @@ const W=[[/\bDefense\b/g,'Difesa'],[/\bOpening\b/g,'Apertura'],[/\bGambit\b/g,'G
 const SUF={Variation:'Variante',Attack:'Attacco',Gambit:'Gambetto',Defense:'Difesa',System:'Sistema',Line:'Linea',Countergambit:'Controgambetto',Opening:'Apertura',Counterattack:'Contrattacco'};
 const ADJ={Classical:'Classica',Closed:'Chiusa',Open:'Aperta',Modern:'Moderna',Main:'principale',Exchange:'dei Cambi',Advance:"d'Avanzamento",Symmetrical:'Simmetrica',Accepted:'accettato',Declined:'rifiutato',Accelerated:'accelerato',Dragon:'del Drago',Berlin:'di Berlino',Spanish:'Spagnola',Hungarian:'Ungherese',Indian:'Indiana',Old:'Vecchia',New:'Nuova',Fianchetto:'Fianchetto',Sidelines:'linee minori',Normal:'normale',Defensive:'difensivo',Countergambit:'Controgambetto',Declined:'rifiutato',Other:'altre',with:'con',and:'e'};
 function piece(p){
-  const m=p.match(/^(.*?)\s+(Variation|Attack|Gambit|Defense|System|Line|Countergambit|Counterattack|Opening)(.*)$/);
+  const m=p.match(/^(.*?)\s+(Variation|Attack|Gambit|Defense|System|Line|Countergambit|Counterattack|Opening)(s?)(.*)$/);
   let out=p;
-  if(m&&m[1]){out=SUF[m[2]]+' '+m[1]+m[3]}
-  else if(m){out=SUF[m[2]]+m[3]}
+  const PL={Variante:'Varianti',Attacco:'Attacchi',Gambetto:'Gambetti',Difesa:'Difese',Sistema:'Sistemi',Linea:'Linee'};
+  const suf=m?SUF[m[2]]:'';
+  if(m&&m[1]){out=suf+' '+m[1]+m[4]}
+  else if(m){out=suf+m[4]}
   return out.replace(/\b[A-Za-z]+\b/g,w=>ADJ[w]||w);
 }
 function nameIt(n){
