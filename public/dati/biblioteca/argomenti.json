@@ -147,7 +147,7 @@
   ],
   "descrizione": "I tre principi di ogni apertura: occupare il centro, portare fuori i pezzi leggeri e mettere il Re al sicuro.",
   "unita": "Sviluppo e centro",
-  "spiegazione": "In apertura si fa tre cose: si occupa il centro con i pedoni (e4, d4), si portano fuori Cavalli e Alfieri verso case attive e si mette il Re al sicuro arroccando. Si muove ogni pezzo una volta sola finché possibile, si evitano mosse inutili di pedoni di fianco e non si porta fuori la Donna troppo presto, perché verrebbe attaccata con tempo guadagnato dall'avversario."
+  "spiegazione": "In apertura si fa tre cose: si occupa il centro con i pedoni (e4, d4), si portano fuori Cavalli e Alfieri verso case attive e si mette il Re al sicuro arroccando. Si muove ogni pezzo una volta sola finché possibile, si evitano mosse inutili di pedoni di fianco e non si porta fuori la Donna troppo presto, perché verrebbe attaccata con tempo guadagnato dall'avversario.\n\nSulla struttura dei pedoni in apertura valgono alcune abitudini. I pedoni di torre di solito restano fermi: spingerli per impedire che un pezzo avversario si fermi in b4 o g4 è un errore frequente, perché indebolisce la fila dei pedoni e lascia una casa, in b3 o g3, che nessun pedone può più difendere. Il pedone di colonna f non si muove prima dell'arrocco, perché il Re resterebbe esposto sulla diagonale. Il pedone c, a c3, è una pedina chiave: protegge b4 e d4 e permette di riprendere sulla casa d4 con un pezzo invece che con un pedone. Quando uno scambio al centro è inevitabile, spesso conviene catturare per primi. E dopo l'arrocco il gruppo di pedoni f, g e h davanti al Re va lasciato intatto finché dura il mediogioco."
  },
  {
   "id": "arrocco-sicurezza",
@@ -668,7 +668,7 @@
   ],
   "descrizione": "Mosse candidate, linee forzate, controllo delle risposte dell'avversario: un metodo per calcolare senza perdersi.",
   "unita": "Tecnica del calcolo",
-  "spiegazione": "Per calcolare senza perdersi si parte dalle mosse candidate: scacchi, catture e minacce, in quest'ordine. Per ognuna si guarda la risposta più forte dell'avversario, e non quella che speriamo. Si calcola una linea fino a una posizione tranquilla, la si valuta, e si passa alla successiva senza ricominciare da capo. Se due linee portano a posizioni simili si sceglie quella più semplice. Una regola preziosa: dopo aver trovato una buona mossa si cerca ancora se ne esiste una migliore."
+  "spiegazione": "Per calcolare senza perdersi si parte dalle mosse candidate: scacchi, catture e minacce, in quest'ordine. Per ognuna si guarda la risposta più forte dell'avversario, e non quella che speriamo. Si calcola una linea fino a una posizione tranquilla, la si valuta, e si passa alla successiva senza ricominciare da capo. Se due linee portano a posizioni simili si sceglie quella più semplice. Una regola preziosa: dopo aver trovato una buona mossa si cerca ancora se ne esiste una migliore.\n\nIl calcolo ha la forma di un albero: da ogni posizione partono le mosse candidate, da ognuna le risposte, e così via. Non serve percorrerlo tutto: si taglia un ramo appena si trova una risposta che lo smentisce, e si tengono per prime le mosse forzanti, perché lasciano all'avversario poche scelte. Conta anche l'ordine delle mosse: una stessa idea può funzionare in un ordine e fallire in un altro, a causa di una mossa intermedia, uno scacco prima della cattura o una risposta che sposta la minaccia."
  },
  {
   "id": "matto-in-tre",
@@ -2662,5 +2662,20 @@
   ],
   "descrizione": "Capire se il vantaggio avversario basta a vincere, togliergli il controllo sulle tue mosse e scegliere tra difesa passiva, contrattacco e gioco di manovra.",
   "spiegazione": "Quando la posizione è peggiore, la prima domanda è se il vantaggio dell'avversario basta da solo a vincere. Se non basta, lo scopo è semplice: non peggiorare la propria posizione e lasciare che sia l'avversario a dimostrare di poter vincere. Se invece basta, servono piani più complessi.\n\nIl difensore deve prima capire il piano avversario e prevedere le sue minacce: chi si limita a parare una minaccia alla volta, ritirandosi, finisce schiacciato. Il primo obiettivo è togliere all'avversario il controllo sulle proprie mosse, perché una posizione in cui ogni mossa è forzata è una posizione critica. Il modo dipende da dove sta il vantaggio. Se è di spazio, e l'avversario stringe lentamente senza minacce dirette, conviene un diversivo sull'ala opposta, che impedisca di paralizzare i pezzi. Se è di sviluppo, e le minacce dirette ostacolano l'uscita dei pezzi, bisogna parare in modo da non lasciar crescere l'attacco e continuare con minacce proprie.\n\nSpesso la perdita di un pedone o della qualità è inevitabile. Allora si decide che finale si può difendere e si cede materiale nel modo e nel momento che porta a quel finale. Le tre strade sono la difesa passiva, tenuta viva da qualche iniziativa, il contrattacco, frequente quando si è in inferiorità di materiale, e il gioco di manovra, quando le differenze sono piccole."
+ },
+ {
+  "id": "case-corrispondenti",
+  "titolo": "Case corrispondenti",
+  "livello": 6,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-pedoni-avanzati",
+   "zugzwang"
+  ],
+  "temi": [
+   "pawnEndgame"
+  ],
+  "descrizione": "Nei finali di pedoni bloccati, a ogni casa di un Re corrisponde una casa dell'altro: chi non trova la risposta cede.",
+  "spiegazione": "Nei finali con pedoni bloccati l'opposizione non basta: il Re che entra nel campo avversario deve poter penetrare, e l'altro Re deve poter rispondere. Per capire chi vince si ragiona per case corrispondenti. A ogni casa su cui può andare il Re attaccante si associa una sola casa su cui il Re difensore deve rispondere, e questo accoppiamento si costruisce partendo dalla fine: dalle case in cui, se il Re attaccante vi arriva, il difensore perde un pedone o cede il passaggio.\n\nSe, quando tocca al difensore, la sua casa non è quella giusta, l'avversario entra e vince; se il difensore trova sempre la casa corrispondente, la posizione è pari. Con questo metodo si spiega perché a volte è decisiva una triangolazione: serve a cambiare quale Re debba muovere sulle case corrispondenti."
  }
 ]
