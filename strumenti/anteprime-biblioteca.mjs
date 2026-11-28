@@ -24,6 +24,39 @@ const EXTRA_PARTITE={
   "fischer-spassky-1972-6":["medio-gioco-piano","repertorio-base"],
   "kasparov-topalov-1999":["calcolo-profondo","re-al-centro"]
 };
+
+/* Esempi scelti a mano: argomenti che non hanno posizioni (o partite) adatte per tema. */
+const ESEMPI_POS={"matto-donna-re": ["ill-matto-donna-re-1", "ill-matto-donna-re-2", "ill-matto-donna-re-3"], "matto-torre-re": ["ill-matto-torre-re-1", "ill-matto-torre-re-2", "ill-matto-torre-re-3"], "matto-due-torri": ["ill-matto-due-torri-1", "ill-matto-due-torri-2", "ill-matto-due-torri-3"], "matto-due-alfieri": ["ill-matto-due-alfieri-1", "ill-matto-due-alfieri-2", "ill-matto-due-alfieri-3"], "matto-alfiere-cavallo": ["ill-matto-alfiere-cavallo-1", "ill-matto-alfiere-cavallo-2"], "patta": ["ill-patta-stallo-1", "ill-patta-stallo-2", "ill-patta-stallo-3"], "storia-origini": ["ill-matto-arabo"], "studi-artistici": ["ill-studio-reti", "ill-studio-saavedra"]};
+const TEMI_ESEMPI={"valore-pezzi":["advantage"],"compensazione":["sacrifice"],"risorse-di-patta":["equality"],"valutare":["equality","advantage","crushing"],"finali-tablebase":["endgame","pawnEndgame","rookEndgame"],"problemistica":["mateIn2","mateIn3"],"notazione":["mateIn1"],"notazione-descrittiva":["mateIn1"]};
+const ESEMPI_PARTITE={
+  "strutture-pedonali-intro":["botvinnik-vidmar-1936","nimzowitsch-salwe-1911","karpov-dolmatov-1980"],
+  "colonne-aperte":["botvinnik-lilienthal-1936","fischer-reshevsky-1962","reshevsky-capablanca-1935"],
+  "valutare":["fischer-spassky-1972-6","lasker-capablanca-1921"],
+  "sviluppo-centro":["morphy-brunswick-1858","carlsen-jakovenko-2009"],
+  "arrocco-sicurezza":["lasker-thomas-1912","alekhine-winter-1932"],
+  "tempo-ed-errori":["geller-kotov-1955","carlsen-jakovenko-2009"],
+  "psicologia-torneo":["kasparov-topalov-1999","fischer-spassky-1972-6"],
+  "analisi-partite":["kasparov-topalov-1999","fischer-spassky-1972-6","rotlewi-rubinstein-1907"],
+  "preparazione-aperture":["fischer-spassky-1972-6","kasparov-karpov-1990"],
+  "cuneo-di-pedone":["kasparov-ivanchuk-1995","chigorin-tarrasch-1893"],
+  "attacco-di-minoranza":["reshevsky-myagmarsuren-1967","zs-polgar-bonsch-1990"],
+  "migliorare-pezzo-peggiore":["matulovic-marjanovic-1979","pachman-szabo-1947"],
+  "alfiere-buono-finali":["keres-botvinnik-1948","tarrasch-teichmann-1912"],
+  "squilibri-posizionali":["szabo-smyslov-1956","fischer-petrosian-1971"],
+  "scacchi-come-lotta":["lasker-tarrasch-1923","lasker-janowsky-1909"],
+  "punti-deboli-e-forti":["alekhine-yates-1922","karpov-kasparov-1985"],
+  "attacco-togliere-ostacoli":["lasker-thomas-1912","rotlewi-rubinstein-1907"],
+  "tre-condizioni-attacco":["anderssen-kieseritzky-1851","alekhine-winter-1932"],
+  "valore-delle-case":["yates-nimzowitsch-1926","fischer-bolbochan-1962"],
+  "risorse-di-patta":["em-lasker-ed-lasker-1924","kasparov-petrosian-1981"],
+  "pezzi-tagliati-fuori":["samisch-nimzowitsch-1923"],
+  "compensazione":["spassky-petrosian-1969","boleslavsky-flohr-1950","chernin-miles-1985"],
+  "difendere-posizione-peggiore":["kasparov-petrosian-1981","spielmann-keres-1938","em-lasker-ed-lasker-1924"],
+  "regole-di-torneo":["spassky-petrosian-1969"],
+  "storia-nuovi-scacchi":["legal-saint-brie-1750"],
+  "storia-philidor-modenesi":["legal-saint-brie-1750"],
+  "storia-ottocento":["anderssen-kieseritzky-1851","anderssen-dufresne-1852","morphy-brunswick-1858","englisch-steinitz-1883"]
+};
 /* Temi troppo generici per scegliere posizioni d'esempio. */
 const GENERICI=new Set(["middlegame","opening","advantage","crushing","equality","endgame","long","veryLong","sacrifice","quietMove","defensiveMove"]);
 /* Materiale richiesto (pezzi diversi dai Re, per colore che vince) per alcuni finali. */
@@ -74,11 +107,14 @@ for(const a of A){
   let par=P.filter(p=>p.argomento===a.id||(EXTRA_PARTITE[p.id]||[]).includes(a.id));
   const ep=["partite-romantiche","partite-classiche","partite-moderne","partite-contemporanee"].includes(a.id);
   if(ep)par=P.filter(p=>epocaDi(p.anno)?.arg===a.id).sort((x,y)=>Object.keys(y.note||{}).length-Object.keys(x.note||{}).length);
+  par=[...par,...(ESEMPI_PARTITE[a.id]||[]).map(id=>P.find(p=>p.id===id)).filter(p=>p&&!par.includes(p))];
   par=par.slice(0,ep?8:6);
   /* posizioni collegate */
-  const temi=a.temi.filter(t=>!GENERICI.has(t));
+  const temi=TEMI_ESEMPI[a.id]||a.temi.filter(t=>!GENERICI.has(t));
   let pos=[];
-  if(MATERIALE[a.id])pos=X.filter(x=>firma(x.fen).includes(MATERIALE[a.id]));
+  if(ESEMPI_POS[a.id])pos=ESEMPI_POS[a.id].map(id=>X.find(x=>x.id===id));
+  else if(TEMI_ESEMPI[a.id]&&TEMI_ESEMPI[a.id].length>1){const per=Math.ceil(6/TEMI_ESEMPI[a.id].length);pos=TEMI_ESEMPI[a.id].flatMap(t=>X.filter(x=>x.tema===t).map(x=>({x,d:Math.abs((x.livello??a.livello)-a.livello)+(x.spiegazione?0:2)})).sort((p,q)=>p.d-q.d||p.x.id.localeCompare(q.x.id)).slice(0,per).map(o=>o.x))}
+  else if(MATERIALE[a.id])pos=X.filter(x=>firma(x.fen).includes(MATERIALE[a.id]));
   else if(temi.length){
     pos=X.filter(x=>temi.includes(x.tema));
     if(sez==="finali")pos=pos.filter(x=>pezzi(x.fen).length<=12);
