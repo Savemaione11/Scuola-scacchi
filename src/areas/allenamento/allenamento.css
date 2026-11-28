@@ -54,3 +54,9 @@
 @media (max-width:640px){.fn-porte{grid-template-columns:1fr}.fn-list{grid-template-columns:1fr}.fn-mini{width:72px}}
 /* su telefono, mentre si leggono le mosse la scacchiera vuota non serve e spinge il testo fuori schermo */
 @media (max-width:900px){.fn-gioco[data-fase="leggi"] .boardbox,.fn-gioco[data-fase="leggi"] .underboard{display:none}}
+.al-scelte{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-2);max-width:520px;margin:var(--sp-3) 0 var(--sp-2)}
+@media (min-width:901px){
+  .al-barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:var(--sp-3) 0}
+  .al-barra .al-scelte,.al-barra .al-actions{display:contents}
+  .al-barra .mnu.sel{width:210px}
+}

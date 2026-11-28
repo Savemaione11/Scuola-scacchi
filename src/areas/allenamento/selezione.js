@@ -24,9 +24,9 @@ export function scegliTema(profilo, disponibili, rnd = Math.random) {
 }
 
 /* Prossimo puzzle per un tema. Restituisce un puzzle o null. */
-export async function prossimoPuzzle(profilo, tema, visti, carica = caricaTema) {
+export async function prossimoPuzzle(profilo, tema, visti, carica = caricaTema, scarto = 0) {
   const elenco = await carica(tema);
   const v = profilo.temi[tema];
-  const r = (v ? v.r : profilo.gen.r) + SFIDA;
+  const r = (v ? v.r : profilo.gen.r) + SFIDA + scarto;
   return piuVicino(elenco, r, new Set(visti));
 }

@@ -1,6 +1,6 @@
 /* Area «Allenamento»: test d'ingresso, puzzle adattivi per tema, ripasso dilazionato (FSRS), profilo delle debolezze. */
 import './allenamento.css';
-import { menu } from '../../core/menu.js';
+import { menu, scelta } from '../../core/menu.js';
 import { giocaPuzzle } from './sessione.js';
 import { ripassa, votoPuzzle } from './fsrs.js';
 import { registra, debolezze, TEMI } from './profilo.js';
@@ -12,6 +12,13 @@ import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { nomeLivello } from '../../core/livelli.js';
 
+const GRUPPI = [
+  ['Matti', ['mateIn1', 'mateIn2', 'mateIn3', 'mateIn5', 'backRankMate', 'smotheredMate']],
+  ['Tattica', ['fork', 'pin', 'skewer', 'discoveredAttack', 'sacrifice', 'deflection', 'attraction', 'interference', 'clearance', 'xRayAttack', 'trappedPiece', 'hangingPiece', 'quietMove', 'capturingDefender', 'attackingF2F7', 'exposedKing']],
+  ['Finali', ['endgame', 'pawnEndgame', 'rookEndgame', 'bishopEndgame', 'knightEndgame', 'queenEndgame', 'promotion', 'advancedPawn']],
+  ['Mediogioco', ['middlegame', 'advantage', 'equality', 'crushing', 'defensiveMove', 'zugzwang', 'long', 'veryLong', 'opening']],
+];
+const SFIDE = [{ v: '-250', nome: 'Più facile' }, { v: '0', nome: 'Adatta a te' }, { v: '250', nome: 'Più difficile' }];
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -42,6 +49,8 @@ async function casa(el) {
   const disponibili = Object.keys(indice).filter(t => TEMI[t]);
   const deb = debolezze(p, disponibili.length ? disponibili : Object.keys(TEMI)).filter(x => x.n > 0);
   const generale = Math.round(p.gen.r);
+  const tema = archivio.get('tema', 'auto'), sfida = archivio.get('sfida', 0);
+  const vai = tema === 'auto' || !indice[tema] ? '#allenamento/allenati' : '#allenamento/tema/' + encodeURIComponent(tema);
   const barre = lista => lista.map(x => {
     const pct = x.r == null ? 0 : Math.max(4, Math.min(100, (x.r - 400) / 20));
     return `<div class="al-bar${x.dist > 80 && x.fiducia > .3 ? ' deb' : ''}"><span>${esc(x.nome)}</span><span class="trk"><i style="width:${pct}%"></i></span><small>${x.r ?? '–'}</small></div>`;
@@ -50,10 +59,14 @@ async function casa(el) {
     <div class="al-hero"><div><h1>Esercizi su misura</h1></div>
       <div class="stat"><div><b>${fatto || p.gen.n ? generale : '–'}</b><span>il tuo livello</span></div><div><b>${scaduti}</b><span>ripassi di oggi</span></div></div></div>
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app: appena ci sono, qui si accendono tutti i pulsanti.</div>'}
+    <div class="al-barra"><div class="al-scelte">
+      ${scelta('al-tema', [{ v: 'auto', nome: 'Tema scelto per te', d: 'Quelli in cui hai più bisogno' }, ...GRUPPI.flatMap(([g, ts]) => ts.filter(t => indice[t] && TEMI[t]).map(t => ({ v: t, nome: TEMI[t], d: indice[t] + ' esercizi', gruppo: g })))], tema)}
+      ${scelta('al-sfida', SFIDE, String(sfida))}
+    </div>
     <div class="al-actions">
-      ${fatto ? '<a class="btn pri" href="#allenamento/allenati">Allenati adesso</a>' : '<a class="btn pri" href="#allenamento/ingresso">Comincia dal test (12 puzzle)</a>'}
+      ${fatto ? `<a class="btn pri" data-vai href="${vai}">Allenati adesso</a>` : '<a class="btn pri" href="#allenamento/ingresso">Comincia dal test (12 puzzle)</a>'}
       ${scaduti ? `<a class="btn" href="#allenamento/ripasso">Ripasso (${scaduti})</a>` : ''}
-      ${menu('Altro', `${fatto ? '<a href="#allenamento/ingresso">Rifai il test d’ingresso</a>' : '<a href="#allenamento/allenati">Allenati adesso</a>'}${scaduti ? '' : '<a href="#allenamento/ripasso">Ripasso</a>'}`, 'dx')}</div>
+      ${menu('Altro', `${fatto ? '<a href="#allenamento/ingresso">Rifai il test d’ingresso</a>' : `<a data-vai href="${vai}">Allenati adesso</a>`}${scaduti ? '' : '<a href="#allenamento/ripasso">Ripasso</a>'}`, 'dx')}</div></div>
     <div class="fn-porte">
       <a class="fn-porta" href="#allenamento/finali"><b>Finali teorici</b><span>Le posizioni da sapere, giocate contro la difesa perfetta della tablebase${finaliDaRipassare() ? ` · ${finaliDaRipassare()} da ripassare` : ''}.</span><i>Apri</i></a>
       <a class="fn-porta" href="#allenamento/cieca"><b>Calcolo alla cieca</b><span>Segui le mosse senza scacchiera e ricostruisci la posizione a mente · ${cieca.statoCieca()}.</span><i>Apri</i></a></div>
@@ -66,6 +79,13 @@ async function casa(el) {
     ${deb.filter(x => x.dist > 80 && x.fiducia > .3).length ? `<div class="al-card"><h3>Da rinforzare</h3><p class="al-note">Sotto il tuo livello generale.</p>
       <div class="al-actions">${deb.filter(x => x.dist > 80 && x.fiducia > .3).slice(0, 4).map(x => `<a class="btn" href="#allenamento/tema/${encodeURIComponent(x.tema)}">${esc(x.nome)}</a>`).join('')}</div></div>` : ''}
     </section>`;
+  const aggiorna = () => {
+    const t = el.querySelector('#al-tema').dataset.v, f = el.querySelector('#al-sfida').dataset.v;
+    archivio.set('tema', t); archivio.set('sfida', +f);
+    const href = t === 'auto' ? '#allenamento/allenati' : '#allenamento/tema/' + encodeURIComponent(t);
+    el.querySelectorAll('[data-vai]').forEach(a => { a.href = href; });
+  };
+  el.querySelector('.al-scelte').addEventListener('change', aggiorna);
 }
 
 /* ---------- test d'ingresso ---------- */
@@ -126,8 +146,8 @@ async function sessioneUI(el, temaFisso, soloRipasso = false) {
     if (dovuti.length && !temaFisso) { pz = carte['p:' + dovuti[0]].pz; ripasso = true; pz = { ...pz }; }
     if (!pz && !soloRipasso) {
       const tema = temaFisso || scegliTema(p, disponibili);
-      pz = await prossimoPuzzle(p, tema, visti);
-      if (!pz) pz = await prossimoPuzzle(p, disponibili[0], []);
+      pz = await prossimoPuzzle(p, tema, visti, undefined, archivio.get('sfida', 0));
+      if (!pz) pz = await prossimoPuzzle(p, disponibili[0], [], undefined, archivio.get('sfida', 0));
     }
     if (!pz) { area.innerHTML = `<div class="al-card"><h3>${soloRipasso ? 'Niente da ripassare oggi' : 'Hai finito i puzzle di questo tema'}</h3>
       <p class="al-note">${fatti ? `Oggi: ${giusti} giusti su ${fatti}.` : 'Torna domani: i ripassi arrivano da soli.'}</p><a class="btn pri" href="#allenamento">Torna al profilo</a></div>`; return; }
@@ -139,7 +159,7 @@ async function sessioneUI(el, temaFisso, soloRipasso = false) {
         const pr = leggiProfilo(); const temi = pz.temi.filter(t => TEMI[t]);
         registra(pr, { temi, rating: pz.r, esito: r.giusto ? (r.aiuti ? 0.5 : 1) : 0 }); salvaProfilo(pr);
         const cs = leggiCarte(), chiave = 'p:' + pz.id;
-        if (cs[chiave] || voto <= 2) { cs[chiave] = { ...ripassa(cs[chiave] || null, voto), pz: { id: pz.id, fen: pz.fen, mosse: pz.mosse, r: pz.r, temi: pz.temi } }; }
+        if (cs[chiave] || voto <= 2) { cs[chiave] = { ...ripassa(cs[chiave] || null, voto), pz: { id: pz.id, fen: pz.fen, mosse: pz.mosse, r: pz.r, temi: pz.temi, ...(pz.subito ? { subito: true, titolo: pz.titolo, spiegazione: pz.spiegazione, giuste: pz.giuste } : {}) } }; }
         salvaCarte(cs); const vs = leggiVisti(); vs.push(pz.id); salvaVisti(vs);
         const quando = cs[chiave] ? `<span class="al-note"> Tornerà tra ${Math.max(1, Math.round((cs[chiave].scad - Date.now()) / 86400000))} g.</span>` : '';
         const n = r.prossimo(`<button class="btn pri">Prossimo &rarr;</button>${voto <= 2 ? quando : ''}`); n.querySelector('button').onclick = prossima;
