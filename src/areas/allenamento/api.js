@@ -56,3 +56,25 @@ export function proponi(minuti) {
   }
   return blocchi;
 }
+
+/* Puzzle del giorno: uguale per tutto il giorno, scelto vicino al livello del giocatore.
+   Restituisce { pz, tema, nome, data, fatto } oppure null se i puzzle non ci sono. */
+import { caricaIndice, caricaTema } from './puzzle.js';
+import { TEMI_TEST } from './ingresso.js';
+export const oggi = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+export async function puzzleDelGiorno() {
+  const data = oggi(), h = hash(data);
+  const indice = await caricaIndice();
+  const temi = TEMI_TEST.filter(t => indice[t]);
+  if (!temi.length) return null;
+  const tema = temi[h % temi.length];
+  const elenco = await caricaTema(tema);
+  if (!elenco.length) return null;
+  const r = leggiProfilo().gen.r;
+  let vicini = elenco.filter(p => p.r >= r - 200 && p.r <= r + 120);
+  if (vicini.length < 5) vicini = elenco;
+  const pz = vicini[(h >>> 8) % vicini.length];
+  const g = archivio.get('giorno', null);
+  return { pz, tema, nome: TEMI[tema] || tema, data, fatto: g && g.data === data ? g : null, href: '#allenamento/giorno' };
+}

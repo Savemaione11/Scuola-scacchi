@@ -78,30 +78,14 @@ function creaDomanda(fen, mosse) {
 }
 
 /* ---------- pagina ---------- */
-export function pagina(el) {
-  const s = leggi();
-  el.innerHTML = `<section class="al-wrap">
-    <p><a class="back" href="#allenamento">&larr; Allenamento</a></p>
-    <div class="al-hero"><div><h1>Calcolo alla cieca</h1>
-      <p class="lead">Leggi le mosse senza guardare la scacchiera e ricostruisci la posizione a mente.</p></div>
-      <div class="stat"><div><b>${s.n}</b><span>mosse alla volta</span></div><div><b>${s.migliore || '–'}</b><span>il tuo record</span></div></div></div>
-    <div class="al-actions"><a class="btn pri" href="#allenamento/cieca/mosse">Seguire le mosse</a><a class="btn" href="#allenamento/cieca/colori">Colore delle case</a></div>
-    <details class="info"><summary>Come funziona</summary><div>
-      <p><b>Seguire le mosse.</b> Vedi una posizione di una partita vera, per il tempo che vuoi. Poi la scacchiera sparisce e ti leggo alcune mosse, una alla volta. Alla fine ti faccio una domanda: dov’è finito un pezzo, che cosa c’è su una casa, se c’è scacco.</p>
-      <p>Si parte da ${MIN + 1} mosse. Se rispondi giusto ne aggiungo una, se sbagli ne tolgo una: la lunghezza si adatta a te. I maestri arrivano a seguire dieci mosse o più.</p>
-      <p><b>Colore delle case.</b> Un riscaldamento di dieci domande: è la base per vedere le diagonali senza scacchiera.</p>
-      <p>Consiglio: non muovere i pezzi con le dita sulla scacchiera, e prova a rivedere la posizione «come una fotografia» prima di ogni mossa.</p></div></details>
-    <div class="al-card"><h3>I tuoi numeri</h3><p class="al-note">${s.prove ? `Risposte giuste: ${s.giuste} su ${s.prove}. Colori delle case: record ${s.colori || 0} su 10.` : 'Ancora niente: appena provi, qui trovi i tuoi progressi.'}</p></div>
-  </section>`;
-  return () => {};
-}
+export const datiCieca = () => leggi();
 
 /* ---------- Seguire le mosse ---------- */
 export function seguireMosse(el) {
   let vivo = true;
   const s0 = leggi();
   el.innerHTML = `<section class="fn-gioco">
-    <div class="lhead"><a class="back" href="#allenamento/cieca">&larr; Calcolo alla cieca</a><h1>Seguire le mosse</h1></div>
+    <div class="lhead"><a class="back" href="#allenamento/calcolo">&larr; Calcolo</a><h1>Seguire le mosse</h1></div>
     <div class="lesson"><div><div class="boardbox" data-b></div><div class="underboard"><span class="turn" data-turno></span><span data-n></span></div></div>
     <div class="sidecol"><div class="panel"><span class="kind" data-kind>Guarda</span><h2 data-titolo>Cerco una partita…</h2>
       <div data-corpo></div>
@@ -179,7 +163,7 @@ export function seguireMosse(el) {
     const tiene = giusto ? (era >= MAX ? 'Sei al massimo: ottimo.' : `La prossima volta ${st.n} mosse.`) : (era <= MIN ? 'Riprova con la stessa lunghezza.' : `Si riparte con ${st.n} mosse.`);
     corpo(`<div class="fb ${giusto ? 'ok' : 'bad'}">${esc(spiega)} ${tiene}</div>
       <p class="al-note">Ora la scacchiera mostra la posizione vera: confrontala con quella che avevi in mente.</p>
-      <div class="actions"><button class="btn pri" data-ancora>Un’altra posizione</button><a class="btn" href="#allenamento/cieca">Basta così</a></div>`);
+      <div class="actions"><button class="btn pri" data-ancora>Un’altra posizione</button><a class="btn" href="#allenamento/calcolo">Basta così</a></div>`);
     q('[data-ancora]').onclick = nuova;
   }
   nuova();
@@ -189,7 +173,7 @@ export function seguireMosse(el) {
 /* ---------- Colore delle case ---------- */
 export function coloriCase(el) {
   const NQ = 10; let i = 0, giuste = 0, t0 = 0, chiuso = false;
-  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento/cieca">&larr; Calcolo alla cieca</a><h1>Colore delle case</h1></div>
+  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento/calcolo">&larr; Calcolo</a><h1>Colore delle case</h1></div>
     <div class="panel fn-col"><span class="kind" data-kind>Domanda 1 di ${NQ}</span><div class="al-prog" data-prog></div>
       <div class="fn-casa" data-casa></div><h2>Di che colore è questa casa?</h2>
       <div class="actions fn-due"><button class="btn" data-c="l">Chiara</button><button class="btn" data-c="d">Scura</button></div>
@@ -216,7 +200,7 @@ export function coloriCase(el) {
     q('[data-casa]').textContent = `${giuste}/${NQ}`; q('[data-kind]').textContent = 'Fatto';
     q('h2').textContent = giuste === NQ ? 'Tutte giuste!' : giuste >= 8 ? 'Molto bene' : 'Ancora un po’ di allenamento';
     el.querySelectorAll('[data-c]').forEach(b => { b.disabled = true; });
-    q('[data-fb]').innerHTML = `<div class="actions"><button class="btn pri" data-ri>Ancora dieci</button><a class="btn" href="#allenamento/cieca">Esci</a></div>`;
+    q('[data-fb]').innerHTML = `<div class="actions"><button class="btn pri" data-ri>Ancora dieci</button><a class="btn" href="#allenamento/calcolo">Esci</a></div>`;
     q('[data-ri]').onclick = () => pagina2();
   }
   const pagina2 = () => { i = 0; giuste = 0; esiti.length = 0; chiuso = false; q('h2').textContent = 'Di che colore è questa casa?'; nuova(); };

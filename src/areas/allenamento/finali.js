@@ -36,7 +36,7 @@ function consigliato() {
 export const finaliDaRipassare = () => FINALI.filter(f => stato(f.id).t === 'ripasso').length;
 
 /* ---------- scacchiera in miniatura (solo disegno) ---------- */
-function mini(fen, orient) {
+export function mini(fen, orient) {
   const g = new Chess(fen); let h = '';
   for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
     const rank = orient === 'w' ? 8 - r : r + 1, file = orient === 'w' ? c : 7 - c;
@@ -47,7 +47,8 @@ function mini(fen, orient) {
 }
 
 /* ---------- elenco ---------- */
-export function elencoFinali(el) {
+/* Elenco dei finali teorici, da mettere dentro la sezione Finali dell'allenamento. */
+export function finaliHtml() {
   const cons = consigliato();
   const card = f => {
     const s = stato(f.id), lato = f.fen.split(' ')[1];
@@ -55,18 +56,14 @@ export function elencoFinali(el) {
       <span class="fn-tx"><small>${pips(f.livello)} ${esc(nomeLivello(f.livello))}</small><b>${esc(f.titolo)}</b>
       <span>${esc(f.compito)} col ${lato === 'w' ? 'Bianco' : 'Nero'}</span>${s.testo ? `<em>${esc(s.testo)}</em>` : ''}</span></a>`;
   };
-  el.innerHTML = `<section class="al-wrap">
-    <p><a class="back" href="#allenamento">&larr; Allenamento</a></p>
-    <div class="al-hero"><div><h1>Finali teorici</h1>
-      <p class="lead">Le posizioni da sapere a memoria, giocate contro una difesa perfetta. Se una mossa butta via il risultato, te lo dico subito.</p></div></div>
-    <div class="al-actions">${cons ? `<a class="btn pri" href="#allenamento/finali/${cons.id}">${stato(cons.id).t === 'ripasso' ? 'Ripassa' : 'Comincia'}: ${esc(cons.titolo)}</a>` : '<span class="al-note">Li hai fatti tutti: tornano qui quando è il momento di ripassarli.</span>'}</div>
-    <details class="info"><summary>Come funziona</summary><div>
+  const fatti = FINALI.filter(f => stato(f.id).t !== 'nuovo').length;
+  return { cons, fatti, totale: FINALI.length, consTesto: cons ? `${stato(cons.id).t === 'ripasso' ? 'Ripassa' : 'Comincia'}: ${cons.titolo}` : '',
+    come: `<details class="info"><summary>Come funzionano i finali teorici</summary><div>
       <p>Giochi tu contro la <b>tablebase</b>: un archivio che conosce il risultato esatto di ogni posizione con pochi pezzi e difende sempre nel modo migliore.</p>
       <p>Dopo ogni tua mossa ti dico se il risultato è cambiato. Se hai trasformato una vittoria in patta, puoi annullare e riprovare. Con «Suggerimento» ti indico prima il pezzo, poi la mossa.</p>
       <p>Per vincere bisogna arrivare al traguardo indicato (il matto, la promozione o la cattura); per pareggiare basta difendersi bene per ${TIENI} mosse. Ogni finale torna da ripassare dopo qualche giorno, poi sempre più di rado.</p>
-      <p>Serve la connessione: senza rete giudica Stockfish, che nei finali può sbagliare.</p></div></details>
-    ${GRUPPI.map(g => { const v = FINALI.filter(f => f.gruppo === g); return v.length ? `<div class="fn-gr"><h2>${esc(g)}</h2><div class="fn-list">${v.map(card).join('')}</div></div>` : ''; }).join('')}
-  </section>`;
+      <p>Serve la connessione: senza rete giudica Stockfish, che nei finali può sbagliare.</p></div></details>`,
+    gruppi: GRUPPI.map(g => { const v = FINALI.filter(f => f.gruppo === g); return v.length ? `<div class="fn-gr"><h3>${esc(g)}</h3><div class="fn-list">${v.map(card).join('')}</div></div>` : ''; }).join('') };
 }
 
 /* ---------- giudice: tablebase con ripiego sul motore ---------- */
