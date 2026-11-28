@@ -110,8 +110,7 @@ function vistaScheda(box,cat,sc,id){
   const fig=sc.schede.filter(x=>x.approfondisce===s.id);
   const lista=v=>`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
-  box.innerHTML=`<a class="back" href="#aperture">&larr; Indietro</a>
-   <h1 class="ap-mtit">${esc(s.t)}</h1>${s.slogan?`<p class="ap-slogan grande ap-mtit">${esc(s.slogan)}</p>`:""}<div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
+  box.innerHTML=`<div class="ap-barra"><a class="back" href="#aperture">&larr; Indietro</a><h1 class="ap-mtit">${esc(s.t)}</h1><span></span></div><div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
      <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
      <div class="ap-riga2"><select class="ap-select" id="lsel" aria-label="Vedi la linea"><option value="">Linea principale</option>
        ${s.varianti.length?`<optgroup label="Varianti">${s.varianti.map((v,i)=>`<option value="v${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}
@@ -121,7 +120,7 @@ function vistaScheda(box,cat,sc,id){
      <div class="ap-top"><div class="comment ap-spiega" id="sp"></div><div id="fb"></div>
        <div class="ap-tabs2" role="tablist">${[["pan","Panoramica"],["piani","Piani"],["str","Struttura"],["var","Varianti ("+s.varianti.length+")"],...(s.trappole.length?[["trap","Trappole ("+s.trappole.length+")"]]:[]),...(fig.length?[["app","Approfondimenti ("+fig.length+")"]]:[])].map(([k,t],i)=>`<button type="button" role="tab" data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("")}</div></div>
      <section class="ap-tp" data-p="pan">
-       <span class="kind">${esc(nomeCat)}</span><h2>${esc(s.t)}</h2>
+       <span class="kind">${esc(nomeCat)}</span>
        ${s.slogan?`<p class="ap-slogan grande">${esc(s.slogan)}</p>`:""}
        <p class="ap-cm">${testoMosse(princ)}</p>
        <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff">Difficoltà ${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span>
