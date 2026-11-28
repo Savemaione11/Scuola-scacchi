@@ -491,7 +491,7 @@
    "knightEndgame"
   ],
   "descrizione": "Come si gioca quando restano pezzi leggeri e pedoni: l'attività del Re e i pedoni su case dello stesso colore.",
-  "spiegazione": "Con pezzi leggeri e pedoni il Re è un pezzo d'attacco: va al centro, protegge i propri pedoni e attacca quelli dell'avversario. L'Alfiere è forte quando i pedoni sono su entrambe le ali e quando può attaccare da lontano; il Cavallo si trova meglio in posizioni chiuse e quando i pedoni sono su un'ala sola. Contro l'Alfiere, i pedoni vanno tenuti sulle case di colore opposto a lui, in modo che non vengano attaccati. Un Cavallo isolato non può perdere un tempo, mentre l'Alfiere sì: questo conta nei finali tesi.\n\nCon un solo pezzo leggero per parte e pedoni sullo stesso lato conviene tenerli uniti e piazzare il pezzo in modo che protegga il passato. Se il vantaggio è un solo pedone e l'altro lato non ha pedoni, la vittoria è difficile e il Re attivo diventa decisivo."
+  "spiegazione": "Con pezzi leggeri e pedoni il Re è un pezzo d'attacco: va al centro, protegge i propri pedoni e attacca quelli dell'avversario. L'Alfiere è forte quando i pedoni sono su entrambe le ali e quando può attaccare da lontano; il Cavallo si trova meglio in posizioni chiuse e quando i pedoni sono su un'ala sola. Contro l'Alfiere, i pedoni vanno tenuti sulle case di colore opposto a lui, in modo che non vengano attaccati. Il Cavallo a ogni mossa cambia colore di casa e non può quindi perdere un tempo, mentre l'Alfiere sì: questo conta nei finali tesi.\n\nCon un solo pezzo leggero per parte e pedoni sullo stesso lato conviene tenerli uniti e piazzare il pezzo in modo che protegga il passato."
  },
  {
   "id": "strutture-pedonali-intro",
