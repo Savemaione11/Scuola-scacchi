@@ -79,7 +79,7 @@ function panoramica(el,D){
 
 /* ---------- Sezione ---------- */
 function sezione(el,D,s){
-  const v=D.A.filter(a=>a.sez===s.id).sort(perLivello),liv=[...new Set(v.map(a=>a.livello))];
+  const v=D.A.filter(a=>a.sez===s.id).sort((x,y)=>x.num-y.num),liv=[...new Set(v.map(a=>a.livello))];
   const n=fatti(D,s);
   const main=guscio(el,D,s.id,`
    <header class="ahead bk-sec" style="--sc:var(--c-${s.c})"><i class="bk-big" aria-hidden="true">${s.emoji}</i><div><h1>${esc(s.nome)}</h1><p>${esc(s.d)}</p>
