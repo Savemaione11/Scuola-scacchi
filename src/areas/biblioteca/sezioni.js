@@ -25,10 +25,11 @@ export const SEZIONI=[
   {id:"finali",nome:"Finali",emoji:"🏁",c:"verde",d:"Matti elementari, finali di pedoni, di Torre e di pezzi.",ids:["zugzwang"]},
   {id:"maestri",nome:"I grandi maestri",emoji:"🏆",c:"oro",d:"Le epoche degli scacchi raccontate attraverso le loro partite.",
    ids:["partite-romantiche","partite-classiche","partite-moderne","partite-contemporanee"]},
+  {id:"storia",nome:"Storia degli scacchi",emoji:"🏺",c:"sabbia",d:"Dalle origini in India e Persia fino a Steinitz: come è nato e cambiato il gioco.",ids:[]},
   {id:"mente",nome:"Mente e torneo",emoji:"🧘",c:"azzurro",d:"Tempo, errori, regole e psicologia della partita vera.",
    ids:["tempo-ed-errori","psicologia-torneo","regole-di-torneo"]}
 ];
-const FILONE_SEZIONE={"Tutti":"fondamenti","Aperture":"aperture","Tattica":"tattica","Calcolo":"calcolo","Strategia":"piani","Finali":"finali","Partite magistrali":"maestri","Psicologia":"mente"};
+const FILONE_SEZIONE={"Tutti":"fondamenti","Aperture":"aperture","Tattica":"tattica","Calcolo":"calcolo","Strategia":"piani","Finali":"finali","Partite magistrali":"maestri","Psicologia":"mente","Storia":"storia"};
 const PER_ID={};for(const s of SEZIONI)for(const id of s.ids)PER_ID[id]=s.id;
 export const sezioneDi=a=>PER_ID[a.id]||FILONE_SEZIONE[a.filone]||"piani";
 export const trovaSezione=id=>SEZIONI.find(s=>s.id===id);
