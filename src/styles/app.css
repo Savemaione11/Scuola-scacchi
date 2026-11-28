@@ -368,3 +368,18 @@ h1,h2,h3{letter-spacing:.005em;font-optical-sizing:auto}
 .pips{display:inline-flex;gap:3px;vertical-align:middle;margin-right:2px}
 .pips i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
 .pips i.on{background:var(--accent)}
+/* Mappa: unità raggruppate per filone dentro i livelli lunghi */
+.fil{margin-top:var(--sp-2)}
+.fil:first-child{margin-top:0}
+.fil h4{margin:0 0 var(--sp-2);font-size:var(--fs-s);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-family:var(--font-body)}
+.fil h4 small{margin-left:8px;font-weight:600;opacity:.8}
+details.level>.fil{padding:0 20px}
+details.level>.fil:last-child{padding-bottom:18px}
+.mapfil{max-width:340px;margin:0 0 var(--sp-3)}
+@media (max-width:900px){details.level>.fil{padding:0 16px}details.level>.fil:last-child{padding-bottom:16px}}
+details.fil>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:var(--tap)}
+details.fil>summary::-webkit-details-marker{display:none}
+details.fil>summary h4{margin:0}
+details.fil>summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:4px}
+details.fil[open]>summary::after{transform:rotate(225deg)}
+details.fil>.units{padding-bottom:var(--sp-2)}
