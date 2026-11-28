@@ -2,7 +2,7 @@
    più il punteggio generale. Più si risolve in un tema, meno il punteggio si sposta. */
 
 export const TEMI = {
-  mateIn1: 'Matto in 1', mateIn2: 'Matto in 2', mateIn3: 'Matto in 3', backRankMate: 'Matto del corridoio',
+  mateIn1: 'Matto in 1', mateIn2: 'Matto in 2', mateIn3: 'Matto in 3', mateIn5: 'Matto in 5', backRankMate: 'Matto del corridoio',
   smotheredMate: 'Matto affogato', fork: 'Doppio attacco', pin: 'Inchiodatura', skewer: 'Infilata',
   discoveredAttack: 'Scacco di scoperta', hangingPiece: 'Pezzo indifeso', trappedPiece: 'Pezzo intrappolato',
   sacrifice: 'Sacrificio', deflection: 'Deviazione', attraction: 'Attrazione', interference: 'Interferenza',

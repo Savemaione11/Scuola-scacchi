@@ -4,21 +4,48 @@
 
 const cache = new Map();
 
+/* Posizioni verificate col motore (Biblioteca): in ognuna chi risolve muove per primo.
+   Si trattano come puzzle dello stesso tema, con un punteggio ricavato dal livello. */
+const PUNTEGGIO_LIVELLO = [600, 900, 1100, 1350, 1650, 1950, 2250];
+let posizioni = null;
+async function caricaPosizioni() {
+  if (!posizioni) {
+    posizioni = fetch((import.meta.env?.BASE_URL || '/') + 'dati/biblioteca/posizioni.json').then(r => r.ok ? r.json() : [])
+      .then(a => {
+        const per = {};
+        for (const x of a) {
+          if (!x.fen || !x.soluzione || !x.tema) continue;
+          (per[x.tema] ||= []).push({
+            id: 'pos-' + x.id, fen: x.fen, mosse: x.soluzione.split(' '), r: PUNTEGGIO_LIVELLO[x.livello] ?? 1350, temi: [x.tema],
+            subito: true, titolo: x.titolo, spiegazione: x.spiegazione, giuste: x.mosse_giuste, esito: x.esito,
+          });
+        }
+        return per;
+      }).catch(() => ({}));
+  }
+  return posizioni;
+}
+
 export function leggiRiga([id, fen, mosse, r, temi]) {
   return { id, fen, mosse: mosse.split(' '), r, temi: temi ? temi.split(' ') : [] };
 }
 
 export async function caricaTema(tema, base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
   if (!cache.has(tema)) {
-    cache.set(tema, fetch(`${base}${tema}.json`).then(r => { if (!r.ok) throw new Error(tema); return r.json(); })
-      .then(a => a.map(leggiRiga)).catch(() => []));
+    cache.set(tema, Promise.all([
+      fetch(`${base}${tema}.json`).then(r => { if (!r.ok) throw new Error(tema); return r.json(); }).then(a => a.map(leggiRiga)).catch(() => []),
+      caricaPosizioni().then(p => p[tema] || []),
+    ]).then(([a, b]) => b.length ? a.concat(b).sort((x, y) => x.r - y.r) : a));
   }
   return cache.get(tema);
 }
 
 /* Indice dei temi effettivamente presenti: { tema: quantità } */
 export async function caricaIndice(base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
-  try { const r = await fetch(base + 'indice.json'); return r.ok ? await r.json() : {}; } catch (e) { return {}; }
+  let idx = {};
+  try { const r = await fetch(base + 'indice.json'); idx = r.ok ? await r.json() : {}; } catch (e) { idx = {}; }
+  try { const p = await caricaPosizioni(); for (const [t, a] of Object.entries(p)) idx[t] = (idx[t] || 0) + a.length; } catch (e) { /* solo i puzzle */ }
+  return idx;
 }
 
 /* Puzzle di un elenco ordinato per rating più vicino al punteggio desiderato, non ancora visto. */
