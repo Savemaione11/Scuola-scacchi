@@ -14,10 +14,9 @@ const RUY='r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4';
 export function startLesson(el){
   app=el;progress=store.get("scuola.progress",{done:[],reviews:{}});
   L={i:0,results:{},board:null};
-  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Percorso</a><div><div class="eyebrow">Livello 2 · Fondamenti tattici</div><h1>L'inchiodatura</h1></div></div>
-   <div class="steps" id="steps"></div>
+  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola/mappa">&larr; Percorso</a><div><div class="eyebrow">Livello 2 · Fondamenti tattici</div><h1>L'inchiodatura</h1></div></div>
    <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span><button class="btn" id="snd" aria-pressed="${Sound.on}" style="padding:4px 10px;font-size:13px">${Sound.on?'Suoni attivi':'Suoni spenti'}</button></div></div>
-   <div class="panel" id="panel"></div></div>`;
+   <div class="sidecol"><div class="steps" id="steps"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:RUY,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
   $('#snd').onclick=e=>{Sound.on=!Sound.on;store.set('scuola.suoni',Sound.on);e.target.textContent=Sound.on?'Suoni attivi':'Suoni spenti';e.target.setAttribute('aria-pressed',Sound.on);if(Sound.on)Sound.play('move')};
   showStep(0);
@@ -30,7 +29,7 @@ function resetBoard(fen,orient){const b=L.board;b.orient=orient||'w';b.arrows=[]
 function nextBtn(label){return `<button class="btn pri" id="next">${label||'Avanti'} &rarr;</button>`}
 function bindNext(){const n=$('#next');if(n)n.onclick=()=>showStep(L.i+1)}
 function showStep(i){
-  L.i=i;const s=STEPS[i];stepNav();$('#bmeta').textContent='';
+  L.i=i;store.set('scuola.passo.inchiodatura',i);const s=STEPS[i];stepNav();$('#bmeta').textContent='';
   const P=$('#panel');const head=`<span class="kind">${s.kind}</span><h2>${s.title}</h2>`;
   if(s.type==='theory'){
     resetBoard(s.fen);L.board.arrows=s.arrows;L.board.hl=s.hl;L.board.render();
@@ -136,7 +135,6 @@ function summary(P,head){
    <div class="callout"><b>Prossimo ripasso tra ${days} ${days===1?'giorno':'giorni'}.</b> ${weak.length?'Da rinforzare: '+weak.join('; ')+'. Il ripasso partirà da qui.':'Nessun punto debole emerso: il ripasso sarà breve.'}</div>
    <p class="src">Nell'app completa ora si aprirebbero 20 puzzle Lichess sul tema «pin» della tua difficoltà, e la lezione successiva: l'infilata.</p>
    <div class="actions"><a class="btn pri" href="#scuola" style="text-decoration:none">Torna al percorso</a><button class="btn" id="again">Ripeti la lezione</button></div>`;
-  $('#again').onclick=()=>startLesson();
+  $('#again').onclick=()=>startLesson(app);
 }
 
-if(typeof Chess==='undefined'){app.innerHTML='<p>Non riesco a caricare il motore delle regole. Controlla la connessione e ricarica la pagina.</p>'}
