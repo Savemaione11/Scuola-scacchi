@@ -12,7 +12,7 @@ export function scheda(a,D,{grande=false}={}){
   const s=trovaSezione(a.sez),pv=D.anteprime.arg[a.id]||{};
   const th=pv.p&&!pv.p.art?`<div class="bk-th" data-mini="${a.id}"></div>`:`<div class="bk-th art" aria-hidden="true"><span>${s.emoji}</span></div>`;
   return `<a class="bk-card${grande?" big":""}${studiato(a.id)?" done":""}" href="#biblioteca/a/${a.id}" data-id="${a.id}" style="--sc:var(--c-${s.c})">
-    ${th}<span class="bk-flags">${salvato(a.id)?`<em title="Salvato">🔖</em>`:""}${studiato(a.id)?`<em class="ok" title="Studiato">✓</em>`:""}</span>
+    ${th}<span class="bk-flags">${a.num&&grande?`<em class="bk-n" title="Posto nel percorso della sezione">${a.num}</em>`:""}${salvato(a.id)?`<em title="Salvato">🔖</em>`:""}${studiato(a.id)?`<em class="ok" title="Studiato">✓</em>`:""}</span>
     <span class="bk-cb"><b>${esc(a.titolo)}</b><span class="bk-lv">${pips(a.livello)} ${nomeLivello(a.livello)}</span></span></a>`;
 }
 export function schedaPartita(p){

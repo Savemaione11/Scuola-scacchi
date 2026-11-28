@@ -11,6 +11,7 @@ let base=null,posizioni=null;
 export function carica(){
   if(!base)base=Promise.all([json("argomenti.json"),json("anteprime.json").catch(()=>({arg:{},par:{}})),caricaDati()]).then(([A,anteprime])=>{
     const per={};A.forEach(a=>{a.sez=sezioneDi(a);per[a.id]=a});
+    ordina(A,per);
     return {A:A.filter(a=>a.sez!==FUORI),per,anteprime,partite:PARTITE};
   }).catch(e=>{base=null;throw e});
   return base;
@@ -29,3 +30,20 @@ export const salvati=()=>lista("salvati");
 export const recenti=()=>lista("recenti");
 export function alterna(k,id){const l=lista(k),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);store.set("biblioteca."+k,l);return i<0}
 export function visto(id){const l=lista("recenti").filter(x=>x!==id);l.unshift(id);store.set("biblioteca.recenti",l.slice(0,12))}
+
+/* Ordine di studio dentro ogni sezione: dal livello più basso al più alto; a parità di livello i prerequisiti
+   vengono prima di ciò che li richiede, altrimenti vale l'ordine del file. Assegna a.num (1, 2, 3 …) nella sezione. */
+function ordina(A,per){
+  const gruppi={};
+  A.forEach(a=>{(gruppi[a.sez]=gruppi[a.sez]||[]).push(a)});
+  for(const sez in gruppi){
+    const g=gruppi[sez],fatto=new Set(),out=[];
+    const visita=a=>{
+      if(fatto.has(a.id))return;fatto.add(a.id);
+      (a.prerequisiti||[]).map(id=>per[id]).filter(b=>b&&b.sez===sez&&b.livello<=a.livello).sort((x,y)=>x.livello-y.livello).forEach(visita);
+      out.push(a);
+    };
+    [...g].sort((x,y)=>x.livello-y.livello).forEach(visita);
+    out.forEach((a,i)=>{a.num=i+1});
+  }
+}
