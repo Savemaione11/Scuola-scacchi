@@ -49,7 +49,7 @@ function diagramma(fig,d){
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato);
     if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
-      const pp=fig.querySelector("[data-pp]");pp.textContent=auto?"❚❚":"▶";pp.setAttribute("aria-label",auto?"Pausa":"Riproduci")}};
+      fig.classList.toggle("auto",auto);const pp=fig.querySelector("[data-pp]");pp.textContent=auto?"❚❚":"▶";pp.setAttribute("aria-label",auto?"Pausa":"Riproduci")}};
   const ferma=()=>{clearTimeout(t);t=null};
   const passo=()=>{ferma();if(!auto||!visibile)return;
     t=setTimeout(()=>{i=i+1<n?i+1:0;draw();passo()},i===n-1?4500:3000)};
