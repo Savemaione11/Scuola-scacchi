@@ -26,13 +26,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 function indice(el){
   el.innerHTML=`<section class="bib">
-   <header class="bhead"><p class="eyebrow">Biblioteca</p><h1>Imparare dai grandi</h1>
-   <p class="lead">Partite storiche mossa per mossa, con il «perché» di ogni scelta, e la mappa di tutto ciò che c’è da imparare.</p></header>
+   <header class="bhead"><h1>Imparare dai grandi</h1></header>
    <div class="bgrid">
-    <a class="bcard live" href="#biblioteca/partite"><b>Partite storiche</b><span>${PARTITE.length} partite celebri, commentate, con il pulsante «?» che spiega ogni mossa</span><i>Apri l'archivio</i></a>
-    <a class="bcard live" href="#biblioteca/argomenti"><b>Mappa degli argomenti</b><span>Tutto lo scibile scacchistico per livello e filone, con il collegamento alle lezioni</span><i>Esplora la mappa</i></a>
-   </div>
-   <p class="bsoon">In arrivo: classici di pubblico dominio, video selezionati e glossario.</p></section>`;
+    <a class="bcard live" href="#biblioteca/partite"><b>Partite storiche</b><span>${PARTITE.length} partite celebri, commentate mossa per mossa</span><i>Apri l'archivio</i></a>
+    <a class="bcard live" href="#biblioteca/argomenti"><b>Mappa degli argomenti</b><span>Tutti gli argomenti, per livello e filone</span><i>Esplora la mappa</i></a>
+   </div></section>`;
 }
 
 async function argomenti(el){
@@ -40,7 +38,7 @@ async function argomenti(el){
   const nomeUnita=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita);return u&&disponibile(u.id)?u:null};
   const livelli=[...new Set(A.map(a=>a.livello))].sort((a,b)=>a-b);
   el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
-   <header class="bhead"><h1>Mappa degli argomenti</h1><p class="lead">Tutto ciò che c’è da imparare, per livello. Toccando un argomento con la lezione pronta la apri.</p></header>
+   <header class="bhead"><h1>Mappa degli argomenti</h1></header>
    ${A.length?`<div class="bfilt">${scelta("lv",[{v:"t",nome:"Tutti i livelli"},...livelli.map(l=>({v:String(l),nome:nomeLivello(l)}))],"t")}${scelta("pr",[{v:"0",nome:"Tutti gli argomenti"},{v:"1",nome:"Solo con lezione pronta"}],"0")}</div><div id="mappa"></div>`:`<p class="muted">Impossibile caricare la mappa. Riprova più tardi.</p>`}
    </section>`;
   if(!A.length)return;
@@ -53,7 +51,7 @@ async function argomenti(el){
 
 function elenco(el){
   el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
-   <header class="bhead"><h1>Partite storiche</h1><p class="lead">Scegli una partita e sfogliala mossa per mossa. Premi «?» su qualsiasi mossa per capirne il perché.</p></header>
+   <header class="bhead"><h1>Partite storiche</h1></header>
    <div class="plist">${PARTITE.map(p=>`<a class="pcard" href="#biblioteca/partita/${p.id}">
      <span class="lv">${pips(p.livello)} ${nomeLivello(p.livello)}</span><b>${esc(p.titolo)}</b>
      <span class="who">${esc(p.bianco)} – ${esc(p.nero)}</span><span class="muted">${esc(p.luogo)}, ${p.anno}</span>

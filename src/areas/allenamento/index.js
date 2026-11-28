@@ -47,8 +47,7 @@ async function casa(el) {
     return `<div class="al-bar${x.dist > 80 && x.fiducia > .3 ? ' deb' : ''}"><span>${esc(x.nome)}</span><span class="trk"><i style="width:${pct}%"></i></span><small>${x.r ?? '–'}</small></div>`;
   }).join('');
   el.innerHTML = `<section class="al-wrap">
-    <div class="al-hero"><div><div class="eyebrow">Allenamento</div><h1>Esercizi su misura</h1>
-      <p class="lead">Ogni puzzle è scelto in base a quello che sai fare e a dove sbagli. Gli errori tornano al momento giusto per fissarli.</p></div>
+    <div class="al-hero"><div><h1>Esercizi su misura</h1></div>
       <div class="stat"><div><b>${fatto || p.gen.n ? generale : '–'}</b><span>il tuo livello</span></div><div><b>${scaduti}</b><span>ripassi di oggi</span></div></div></div>
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app: appena ci sono, qui si accendono tutti i pulsanti.</div>'}
     <div class="al-actions">
@@ -63,8 +62,8 @@ async function casa(el) {
       <p>Poi <b>Allenati adesso</b> ti propone puzzle del tema in cui hai più bisogno, sempre alla tua misura.</p>
       <p>Gli errori tornano nel <b>ripasso</b> al momento giusto: ogni puzzle sbagliato ricompare dopo pochi giorni, poi dopo sempre di più, finché non lo sai.</p></div></details>
     <div class="al-card"><h3>I tuoi temi</h3>${deb.length ? barre(deb.slice().sort((a, b) => b.n - a.n).slice(0, 12)) :
-      '<p class="al-note">Ancora nessun dato. Dopo il test d’ingresso e qualche puzzle qui vedi, tema per tema, dove sei forte e dove no.</p>'}</div>
-    ${deb.filter(x => x.dist > 80 && x.fiducia > .3).length ? `<div class="al-card"><h3>Da rinforzare</h3><p class="al-note">Questi temi sono sotto il tuo livello generale. Un click e ti propongo solo quelli.</p>
+      '<p class="al-note">Ancora nessun dato: compariranno dopo i primi puzzle.</p>'}</div>
+    ${deb.filter(x => x.dist > 80 && x.fiducia > .3).length ? `<div class="al-card"><h3>Da rinforzare</h3><p class="al-note">Sotto il tuo livello generale.</p>
       <div class="al-actions">${deb.filter(x => x.dist > 80 && x.fiducia > .3).slice(0, 4).map(x => `<a class="btn" href="#allenamento/tema/${encodeURIComponent(x.tema)}">${esc(x.nome)}</a>`).join('')}</div></div>` : ''}
     </section>`;
 }
@@ -76,7 +75,7 @@ async function ingressoUI(el) {
   if (!temi.length) { el.innerHTML = `<section class="al-wrap"><h1>Test d’ingresso</h1><div class="al-vuoto">Servono i puzzle: non sono ancora stati caricati.</div><a class="btn" href="#allenamento">&larr; Allenamento</a></section>`; return; }
   const t = ing.nuovoTest(); const visti = new Set(); const esiti = [];
   el.innerHTML = `<section class="al-wrap"><div class="al-hero"><div><div class="eyebrow">Test d’ingresso</div><h1>Quanto sei forte?</h1>
-    <p class="lead">${ing.DOMANDE} puzzle, senza aiuti. Si parte facile e si adatta a come rispondi. Non c’è un voto: serve a trovare il tuo punto di partenza.</p></div></div>
+    <p class="lead">${ing.DOMANDE} puzzle, senza aiuti, per trovare il tuo punto di partenza.</p></div></div>
     <div class="al-prog" data-prog></div><div data-area></div></section>`;
   const area = el.querySelector('[data-area]'), prog = el.querySelector('[data-prog]');
   const barra = () => { prog.innerHTML = Array.from({ length: ing.DOMANDE }, (_, i) => `<span class="${i < esiti.length ? (esiti[i] ? 'ok' : 'bad') : i === esiti.length ? 'cur' : ''}"></span>`).join(''); };

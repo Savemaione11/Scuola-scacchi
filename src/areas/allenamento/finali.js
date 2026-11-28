@@ -57,7 +57,7 @@ export function elencoFinali(el) {
   };
   el.innerHTML = `<section class="al-wrap">
     <p><a class="back" href="#allenamento">&larr; Allenamento</a></p>
-    <div class="al-hero"><div><div class="eyebrow">Allenamento</div><h1>Finali teorici</h1>
+    <div class="al-hero"><div><h1>Finali teorici</h1>
       <p class="lead">Le posizioni da sapere a memoria, giocate contro una difesa perfetta. Se una mossa butta via il risultato, te lo dico subito.</p></div></div>
     <div class="al-actions">${cons ? `<a class="btn pri" href="#allenamento/finali/${cons.id}">${stato(cons.id).t === 'ripasso' ? 'Ripassa' : 'Comincia'}: ${esc(cons.titolo)}</a>` : '<span class="al-note">Li hai fatti tutti: tornano qui quando è il momento di ripassarli.</span>'}</div>
     <details class="info"><summary>Come funziona</summary><div>
