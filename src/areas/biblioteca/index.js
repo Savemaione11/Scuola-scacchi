@@ -30,7 +30,7 @@ export async function mount(el,ctx){
   if(pagina==="partita"&&trovaPartita(id))return vediPartita(el,trovaPartita(id),D);
   if(pagina==="a"&&D.per[id])return pulisci(await paginaArgomento(el,D.per[id],D));
   if(pagina==="s"&&trovaSezione(id))return sezione(el,D,trovaSezione(id));
-  if(pagina==="mappa")return mappa(el,D);
+  if(pagina==="mappa")return mappa(el,D,id);
   if(pagina==="partite")return archivio(el,D,id);
   if(pagina==="salvati")return miei(el,D);
   panoramica(el,D);
@@ -155,7 +155,7 @@ function sezione(el,D,s){
   const disegna=()=>{const box=main.querySelector("#vista");
     main.querySelectorAll("[data-vista]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.vista===vista)));
     const lv=main.querySelector("#lv");if(lv)lv.hidden=vista!=="schede";
-    if(vista==="mappa"){box.innerHTML="";pulisci(disegnaMappa(box,D,{sezioni:[s]}));return}
+    if(vista==="mappa"){box.innerHTML="";pulisci(disegnaMappa(box,D,{sezione:s,incorporata:true}));return}
     box.innerHTML=liv.filter(l=>L==="t"||l===+L).map(l=>`<h2 class="bk-rt">${pips(l)} ${nomeLivello(l)}</h2><div class="bk-grid">${v.filter(a=>a.livello===l).map(a=>scheda(a,D,{grande:true})).join("")}</div>`).join("");
     animaSchede(box,D)};
   main.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("[data-vista]");if(b){vista=b.dataset.vista;disegna()}});
@@ -164,10 +164,11 @@ function sezione(el,D,s){
 }
 
 /* ---------- Mappa dello scibile ---------- */
-function mappa(el,D){
-  const main=guscio(el,D,"mappa",`<header class="ahead bk-sec" style="--sc:var(--c-lavanda)"><i class="bk-big" aria-hidden="true">🕸️</i><div><h1>Mappa dello scibile</h1>
-    <p>Ogni riga è una sezione, ogni colonna un livello. Tocca un argomento per vedere da cosa parte e dove porta; toccalo di nuovo per aprirlo.</p></div></header><div id="vista"></div>`);
-  pulisci(disegnaMappa(main.querySelector("#vista"),D,{sezioni:SEZIONI}));
+function mappa(el,D,id){
+  const s=trovaSezione(id);
+  const main=guscio(el,D,"mappa",`<header class="ahead bk-sec" style="--sc:var(--c-${s?s.c:"lavanda"})"><i class="bk-big" aria-hidden="true">${s?s.emoji:"🕸️"}</i><div><h1>${s?esc(s.nome):"Mappa dello scibile"}</h1>
+    <p>${s?esc(s.d):"Tutto quello che c'è da sapere sugli scacchi, in categorie. Aprine una per vedere i suoi argomenti e come si collegano."}</p></div></header><div id="vista"></div>`);
+  pulisci(disegnaMappa(main.querySelector("#vista"),D,{sezione:s||null}));
 }
 
 /* ---------- I miei argomenti ---------- */
