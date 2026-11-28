@@ -4,7 +4,8 @@ import {Board} from "../../core/board.js";
 import {store} from "../../core/store.js";
 import {it} from "../../core/notation.js";
 import "./aperture.css";
-import {caricaCatalogo,nomePosizione,seguiti,ideaPer,cerca,famiglie,nodo} from "./catalogo.js";
+import {caricaCatalogo,nomePosizione,seguiti,ideaPer,schedaPer,ECO,cerca,famiglie,nodo} from "./catalogo.js";
+import {menu} from "./menu.js";
 import * as R from "./repertorio.js";
 import * as S from "./srs.js";
 
@@ -29,15 +30,23 @@ async function schede(){
   return schedeCache;
 }
 
+const AIUTO={
+  "":"Scegli con quale colore giochi e apri la scheda di un'apertura: trovi l'idea, perché sceglierla, i punti di forza e deboli e la partita spiegata mossa per mossa. Dal menu «⋯» sotto la scacchiera puoi aggiungerla al tuo repertorio.",
+  esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo. Con la ricerca vai dritto a una variante. Dal pulsante «Repertorio» salvi la linea.",
+  repertorio:"Il repertorio è l'elenco delle linee che vuoi sapere a memoria. In ogni posizione il repertorio tiene una sola mossa tua. Aggiungi linee dalle schede o da Esplora, poi ripassale.",
+  ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa del repertorio. Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
+};
 export function mount(root,ctx){
   el=root;
   const [vista,arg]=(ctx.sub||"").split("/");
   el.innerHTML=`<section><div class="eyebrow">Allenati</div><h1>Aperture</h1>
     <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["repertorio","Repertorio"],["ripasso","Ripasso"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v===""&&vista==="scheda")?"on":""}">${t}</a>`).join("")}</nav>
+    ${AIUTO[vista||""]?`<details class="ap-aiuto"><summary>Come funziona</summary><p>${AIUTO[vista||""]}</p></details>`:""}
     <div id="ap"><p class="lead">Carico le aperture…</p></div></section>`;
   const box=el.querySelector("#ap");
   Promise.all([caricaCatalogo(),schede()]).then(([cat,sc])=>{
     if(!el)return;
+    cat.schede=sc.schede;
     if(vista==="scheda")vistaScheda(box,cat,sc,arg);
     else if(vista==="esplora")vistaEsplora(box,cat,arg);
     else if(vista==="repertorio")vistaRepertorio(box,cat);
@@ -67,7 +76,7 @@ function vistaScopri(box,cat,sc){
     const mie=sc.schede.filter(x=>colDi(x)===col);
     const cats=Object.entries(sc.categorie).filter(([k])=>mie.some(x=>x.cat===k));
     const dest=box.querySelector("#scc");
-    dest.innerHTML=`<div class="ap-filtri" id="flt">${[["","Tutte"],...cats].map(([k,t])=>`<button class="chip${k?"":" on"}" data-k="${k}">${t}</button>`).join("")}</div>
+    dest.innerHTML=`<div class="ap-filtri"><label for="flt">Tipologia</label><select class="ap-select" id="flt">${[["","Tutte le tipologie"],...cats].map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>
     ${cats.map(([k,t])=>{
       const l=mie.filter(x=>x.cat===k);
       return `<section class="ap-cat" data-k="${k}"><h2>${t}</h2><p class="ap-catd">${DESCR[k]||""}</p><div class="ap-griglia">${l.map(x=>`
@@ -76,8 +85,7 @@ function vistaScopri(box,cat,sc){
           <div class="ap-cbody"><b>${esc(x.t)}</b>${x.slogan?`<span class="ap-slogan">${esc(x.slogan)}</span>`:""}<span class="ap-cm">${testoMosse(x.m.split(" "))}</span>
           <span class="ap-tags">${x.stile.map(y=>`<i>${esc(y)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(x.diff)}${"○".repeat(3-x.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}`;
     dest.querySelectorAll(".ap-mini").forEach(m=>{const r=replay(m.dataset.m.split(" "));const b=new Board(m,{fen:r.g.fen(),orient:col});b.last=r.last;b.render()});
-    dest.querySelector("#flt").onclick=e=>{const k=e.target.dataset?.k;if(k===undefined)return;
-      dest.querySelectorAll("#flt .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));
+    dest.querySelector("#flt").onchange=e=>{const k=e.target.value;
       dest.querySelectorAll(".ap-cat").forEach(x=>x.hidden=!!k&&x.dataset.k!==k)};
   };
   box.querySelector(".ap-seg").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b||b.dataset.c===col)return;col=b.dataset.c;store.set(KS,col);disegna()};
@@ -98,10 +106,15 @@ function vistaScheda(box,cat,sc,id){
   if(!s){box.innerHTML=`<p class="lead">Scheda non trovata. <a href="#aperture">Torna alle aperture</a>.</p>`;return}
   const princ=s.m.split(" ");
   const nomeCat=sc.categorie[s.cat];
+  const lista=v=>`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
   box.innerHTML=`<a class="back" href="#aperture">&larr; ${esc(nomeCat)}</a>
    <h1 class="ap-mtit">${esc(s.t)}</h1>${s.slogan?`<p class="ap-slogan grande ap-mtit">${esc(s.slogan)}</p>`:""}<div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
-     <div class="underboard"><span id="lnome"></span><span class="ap-nav"><button class="btn" id="p0" aria-label="Inizio">&#8676;</button><button class="btn" id="pb" aria-label="Indietro">&larr;</button><button class="btn pri" id="pf" aria-label="Avanti">&rarr;</button><button class="btn" id="pe" aria-label="Fine">&#8677;</button><button class="btn" id="fl" aria-label="Capovolgi">&#8645;</button></span></div>
-     <div class="ap-linea" id="mv"></div><div class="comment ap-spiega" id="sp"></div></div>
+     <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
+     <label class="ap-sel"><span>Vedi la linea</span><select class="ap-select" id="lsel"><option value="">Linea principale</option>
+       ${s.varianti.length?`<optgroup label="Varianti">${s.varianti.map((v,i)=>`<option value="v${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}
+       ${s.trappole.length?`<optgroup label="Trappole">${s.trappole.map((v,i)=>`<option value="t${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}</select></label>
+     <div class="comment ap-spiega" id="sp"></div></div>
    <div class="panel ap-idea">
      <span class="kind">${esc(nomeCat)}</span><h2>${esc(s.t)}</h2>
      ${s.slogan?`<p class="ap-slogan grande">${esc(s.slogan)}</p>`:""}
@@ -109,50 +122,45 @@ function vistaScheda(box,cat,sc,id){
      <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff">Difficoltà ${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span>
      <h3 class="ap-h">In breve</h3><p>${esc(s.idea)}</p>
      ${s.perche?`<h3 class="ap-h">Perché sceglierla</h3><p>${esc(s.perche)}</p>`:""}
-     ${s.forza?`<div class="ap-pro"><div class="pro"><h3>Punti di forza</h3><ul>${s.forza.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-       <div class="contro"><h3>Punti deboli</h3><ul>${s.deboli.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`:""}
+     ${s.forza?`<div class="ap-pro"><div class="pro"><h3>Punti di forza</h3>${lista(s.forza)}</div><div class="contro"><h3>Punti deboli</h3>${lista(s.deboli)}</div></div>`:""}
      <div class="callout"><b>Per chi è.</b> ${esc(s.per)}</div>
-     <h3 class="ap-h">I piani</h3>
-     <div class="ap-due"><div><h3>Con il Bianco</h3><ul>${s.bianco.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-     <div><h3>Con il Nero</h3><ul>${s.nero.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
-     <h3>Struttura tipica</h3><p>${esc(s.strutture)}</p>
-     <div class="ap-sez">Varianti principali</div><div class="ap-righe">${s.varianti.map((v,i)=>`<button class="ap-var" data-v="${i}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span></button>`).join("")}</div>
-     ${s.trappole.length?`<div class="ap-sez">Trappole e attenzioni</div><div class="ap-righe">${s.trappole.map((v,i)=>`<button class="ap-var trap" data-t="${i}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span></button>`).join("")}</div>`:""}
+     <details class="ap-det" open><summary>I piani del Bianco e del Nero</summary>
+       <div class="ap-due"><div><h3>Con il Bianco</h3>${lista(s.bianco)}</div><div><h3>Con il Nero</h3>${lista(s.nero)}</div></div></details>
+     <details class="ap-det"><summary>Struttura tipica</summary><p>${esc(s.strutture)}</p></details>
+     <details class="ap-det"><summary>Varianti principali (${s.varianti.length})</summary><div class="ap-righe">${righe(s.varianti,"")}</div></details>
+     ${s.trappole.length?`<details class="ap-det"><summary>Trappole e attenzioni (${s.trappole.length})</summary><div class="ap-righe">${righe(s.trappole,"trap")}</div></details>`:""}
      ${s.celebri?`<p class="ap-nota">${esc(s.celebri)}</p>`:""}
-     <div class="ap-sez">Mettila in pratica</div>
-     <div class="actions" style="margin-top:0"><a class="btn pri" id="esp" href="#aperture/esplora">Esplora da questa posizione</a><button class="btn" id="aw">Aggiungi al repertorio del Bianco</button><button class="btn" id="ab">…del Nero</button></div>
+     <div class="actions"><span class="ap-host"><button class="btn pri" id="rp">Aggiungi al repertorio &#9662;</button></span></div>
      <div id="fb"></div>
    </div></div>`;
   const board=new Board(box.querySelector("#bd"),{});
   let linea=princ,ply=s.spiega?0:princ.length,titolo="Linea principale",desc="";
+  const trova=g=>g[0]==="v"?s.varianti[+g.slice(1)]:s.trappole[+g.slice(1)];
   function draw(){
     const {g,last}=replay(linea,ply);board.setFen(g.fen());board.last=last;board.render();
-    box.querySelector("#lnome").textContent=titolo;
-    box.querySelector("#mv").innerHTML=linea.map((x,i)=>`${i%2===0?`<span class="n">${i/2+1}.</span>`:""}<button data-i="${i+1}" class="${i+1===ply?"on":""}">${it(x)}</button>`).join("");
     const sp=box.querySelector("#sp");
-    if(linea===princ&&s.spiega)sp.innerHTML=ply?`<b>${Math.ceil(ply/2)}${ply%2?".":"..."} ${it(linea[ply-1])}</b> ${esc(s.spiega[ply-1])}`:`<b>Mossa per mossa.</b> Usa le frecce per vedere come nasce la ${esc(s.t)}: ogni mossa ha la sua spiegazione.`;
-    else sp.innerHTML=desc?`<b>${esc(titolo)}.</b> ${esc(desc)}`:"";
-    box.querySelector("#esp").href="#aperture/esplora/"+linea.slice(0,ply).join(",");
+    if(linea===princ&&s.spiega)sp.innerHTML=ply?`<b>${Math.ceil(ply/2)}${ply%2?".":"..."} ${it(linea[ply-1])}</b> ${esc(s.spiega[ply-1])}`:`<b>Mossa per mossa.</b> Premi la freccia &rarr; per vedere come nasce la ${esc(s.t)}: ogni mossa ha la sua spiegazione.`;
+    else sp.innerHTML=desc?`<b>${esc(titolo)}.</b> ${esc(desc)} <span class="ap-cm">${testoMosse(linea.slice(0,ply))}</span>`:`<span class="ap-cm">${testoMosse(linea.slice(0,ply))}</span>`;
   }
-  const set=(m,t,dd)=>{linea=m;ply=m.length;titolo=t;desc=dd||"";draw();if(innerWidth<860)box.querySelector("#bd").scrollIntoView({behavior:"smooth",block:"center"})};
-  box.querySelector("#mv").onclick=e=>{if(e.target.dataset.i){ply=+e.target.dataset.i;draw()}};
-  box.querySelector("#lnome").onclick=()=>{if(linea!==princ){box.querySelectorAll(".ap-var").forEach(x=>x.classList.remove("on"));linea=princ;ply=0;titolo="Linea principale";desc="";draw()}};
-  box.querySelector("#p0").onclick=()=>{ply=0;draw()};
+  const scegli=g=>{
+    if(!g){linea=princ;ply=s.spiega?0:princ.length;titolo="Linea principale";desc=""}
+    else{const v=trova(g);linea=v.m.split(" ");ply=linea.length;titolo=v.t;desc=v.d}
+    box.querySelector("#lsel").value=g||"";draw();
+  };
+  box.querySelector("#lsel").onchange=e=>scegli(e.target.value);
+  box.querySelectorAll(".ap-vedi").forEach(b=>b.onclick=()=>{scegli(b.dataset.g);box.querySelector("#bd").scrollIntoView({behavior:"smooth",block:"center"})});
   box.querySelector("#pb").onclick=()=>{ply=Math.max(0,ply-1);draw()};
   box.querySelector("#pf").onclick=()=>{ply=Math.min(linea.length,ply+1);draw()};
-  box.querySelector("#pe").onclick=()=>{ply=linea.length;draw()};
-  box.querySelector("#fl").onclick=()=>{board.orient=board.orient==="w"?"b":"w";draw()};
-  keyH=e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft"){ply=Math.max(0,ply-1);draw()}if(e.key==="ArrowRight"){ply=Math.min(linea.length,ply+1);draw()}};
+  keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"){ply=Math.max(0,ply-1);draw()}if(e.key==="ArrowRight"){ply=Math.min(linea.length,ply+1);draw()}};
   window.addEventListener("keydown",keyH);
-  box.querySelectorAll(".ap-var").forEach(b=>b.onclick=()=>{
-    const v=b.dataset.v!==undefined?s.varianti[+b.dataset.v]:s.trappole[+b.dataset.t];
-    box.querySelectorAll(".ap-var").forEach(x=>x.classList.toggle("on",x===b));
-    set(v.m.split(" "),v.t,v.d)});
   const add=col=>{const rep=R.leggi();const mm=linea.slice(0,ply);
     const r=R.aggiungi(rep,{colore:col,mosse:mm,nome:s.t+(titolo!=="Linea principale"?": "+titolo:"")});
     esito(box.querySelector("#fb"),r,rep,col,mm,s.t)};
-  box.querySelector("#aw").onclick=()=>add("w");
-  box.querySelector("#ab").onclick=()=>add("b");
+  menu(box.querySelector("#mn"),()=>[
+    {t:"Torna all'inizio",f:()=>{ply=0;draw()}},{t:"Vai alla fine",f:()=>{ply=linea.length;draw()}},
+    {t:"Capovolgi la scacchiera",f:()=>{board.orient=board.orient==="w"?"b":"w";draw()}},{sep:true},
+    {t:"Esplora da questa posizione",href:"#aperture/esplora/"+linea.slice(0,ply).join(",")}]);
+  menu(box.querySelector("#rp"),[{t:"Nel repertorio del Bianco",f:()=>add("w")},{t:"Nel repertorio del Nero",f:()=>add("b")}]);
   draw();
 }
 
@@ -178,7 +186,7 @@ function vistaEsplora(box,cat,arg){
   }
   let orient=stato.orient;
   box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div>
-     <div class="underboard"><span class="turn" id="turn"></span><span class="ap-nav"><button class="btn" id="p0">&#8676; Inizio</button><button class="btn" id="pb">&larr; Indietro</button><button class="btn" id="fl" aria-label="Capovolgi">&#8645;</button></span></div></div>
+     <div class="underboard"><span class="turn" id="turn"></span><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div></div>
    <div class="panel">
      <input class="ap-cerca" id="q" type="search" placeholder="Cerca un'apertura: siciliana, najdorf, B90, gambetto…" autocomplete="off">
      <div class="ap-ris" id="ris"></div>
@@ -186,35 +194,36 @@ function vistaEsplora(box,cat,arg){
    </div></div>`;
   const board=new Board(box.querySelector("#bd"),{orient});
   board.interactive=true;
-  board.onMove=(from,to)=>{const g=replay(mosse).g;const m=g.move({from,to,promotion:"q"});if(m){mosse=[...mosse,m.san];draw(true)}};
-  function draw(suono){
+  board.onMove=(from,to)=>{const g=replay(mosse).g;const m=g.move({from,to,promotion:"q"});if(m){mosse=[...mosse,m.san];draw()}};
+  function draw(){
     store.set("aperture.esplora",{mosse,orient});
     const {g,last}=replay(mosse);
     board.orient=orient;board.setFen(g.fen());board.last=last;board.render();
-    if(suono&&last){/* il suono lo fa la scacchiera solo con play(); qui basta il ridisegno */}
     box.querySelector("#turn").innerHTML=`<i style="background:${g.turn()==="w"?"var(--sq-light)":"var(--fg)"}"></i> Tocca al ${g.turn()==="w"?"Bianco":"Nero"}`;
     const v=nomePosizione(cat,mosse,epdDi(g));
-    const n=nodo(cat,mosse),fig=seguiti(cat,mosse),idea=ideaPer(cat,mosse);
+    const n=nodo(cat,mosse),fig=seguiti(cat,mosse),idea=ideaPer(cat,mosse),sch=schedaPer(cat,mosse);
     const nomeDi=f=>{const vv=nomePosizione(cat,[...mosse,f.san]);return vv&&(!v||vv.it!==v.it)?vv.it.split(": ").slice(-1)[0]:""};
+    const spiega=idea?`<div class="ap-idea"><div class="ap-sez">L'idea${idea.k.length<mosse.length?` (${esc(idea.t)})`:""}</div><p>${esc(idea.idea)}</p>
+        <details class="ap-det" open><summary>Piani</summary><ul>${idea.piani.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+        ${idea.insidie?.length?`<details class="ap-det"><summary>Attenzione</summary><ul>${idea.insidie.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</div>`
+      :sch?`<div class="ap-idea"><div class="ap-sez">${esc(sch.t)}</div><p>${esc(sch.idea)}</p></div>`:"";
     box.querySelector("#info").innerHTML=`
       <div class="ap-nome">${v?esc(v.it):"Posizione iniziale"}</div>
       <p class="ap-eco">${v?`${v.codice}${v.it!==v.en?` · ${esc(v.en)}`:""}`:"Scegli una mossa qui sotto o muovi un pezzo sulla scacchiera."}${mosse.length&&!n?" · fuori dal catalogo: qui la teoria finisce":""}</p>
+      ${v&&ECO[v.codice[0]]?`<p class="ap-eco">${esc(ECO[v.codice[0]])}</p>`:""}
       <div class="ap-linea">${mosse.map((x,i)=>`${i%2===0?`<span class="n">${i/2+1}.</span>`:""}<button data-i="${i+1}">${it(x)}</button>`).join("")}</div>
-      ${fig.length?`<div class="ap-sez">Continuazioni note</div><div class="ap-seg">${fig.slice(0,12).map(f=>`<button data-s="${esc(f.san)}"><b>${it(f.san)}</b><small>${esc(nomeDi(f))||`${f.n} varianti`}</small></button>`).join("")}</div>`:""}
-      ${idea?`<div class="ap-idea"><div class="ap-sez">L'idea${idea.k.length<mosse.length?` (${esc(idea.t)})`:""}</div><p>${esc(idea.idea)}</p>
-        <h3>Piani</h3><ul>${idea.piani.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-        ${idea.insidie?.length?`<h3>Attenzione</h3><ul>${idea.insidie.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`:""}
-      <div class="ap-sez">Repertorio</div>
-      <div class="actions" style="margin-top:0"><button class="btn" id="aw"${mosse.length?"":" disabled"}>Aggiungi al Bianco</button><button class="btn" id="ab"${mosse.length?"":" disabled"}>Aggiungi al Nero</button></div><div id="fb"></div>`;
-    box.querySelectorAll("#info .ap-seg button").forEach(b=>b.onclick=()=>{const m=replay(mosse).g.move(b.dataset.s);mosse=[...mosse,b.dataset.s];board.last=[m.from,m.to];draw(true)});
+      ${fig.length?`<div class="ap-sez">Continuazioni note</div><div class="ap-next">${fig.slice(0,12).map(f=>`<button data-s="${esc(f.san)}"><b>${it(f.san)}</b><small>${esc(nomeDi(f))||`${f.n} varianti`}</small></button>`).join("")}</div>`:""}
+      ${spiega}
+      ${sch&&idea?`<p class="ap-nota"><a href="#aperture/scheda/${sch.id}">Leggi la scheda completa: ${esc(sch.t)} &rarr;</a></p>`:sch?`<p class="ap-nota"><a href="#aperture/scheda/${sch.id}">Perché sceglierla, punti di forza e deboli: scheda completa &rarr;</a></p>`:""}
+      <div class="actions"><span class="ap-host"><button class="btn pri" id="rp"${mosse.length?"":" disabled"}>Aggiungi al repertorio &#9662;</button></span></div><div id="fb"></div>`;
+    box.querySelectorAll("#info .ap-next button").forEach(b=>b.onclick=()=>{mosse=[...mosse,b.dataset.s];draw()});
     box.querySelectorAll("#info .ap-linea button").forEach(b=>b.onclick=()=>{mosse=mosse.slice(0,+b.dataset.i);draw()});
     const add=col=>{const rep=R.leggi();const r=R.aggiungi(rep,{colore:col,mosse,nome:v?v.it:""});esito(box.querySelector("#fb"),r,rep,col,mosse,v?v.it:"")};
-    box.querySelector("#aw").onclick=()=>add("w");box.querySelector("#ab").onclick=()=>add("b");
+    menu(box.querySelector("#rp"),[{t:"Nel repertorio del Bianco",f:()=>add("w")},{t:"Nel repertorio del Nero",f:()=>add("b")}]);
   }
-  box.querySelector("#p0").onclick=()=>{mosse=[];draw()};
   box.querySelector("#pb").onclick=()=>{mosse=mosse.slice(0,-1);draw()};
-  box.querySelector("#fl").onclick=()=>{orient=orient==="w"?"b":"w";draw()};
-  keyH=e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft"&&mosse.length){mosse=mosse.slice(0,-1);draw()}};
+  menu(box.querySelector("#mn"),[{t:"Torna all'inizio",f:()=>{mosse=[];draw()}},{t:"Capovolgi la scacchiera",f:()=>{orient=orient==="w"?"b":"w";draw()}}]);
+  keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"&&mosse.length){mosse=mosse.slice(0,-1);draw()}};
   window.addEventListener("keydown",keyH);
   const q=box.querySelector("#q"),ris=box.querySelector("#ris");
   q.oninput=()=>{const l=cerca(cat,q.value,10);
@@ -233,20 +242,22 @@ function vistaRepertorio(box,cat){
     return `<div class="ap-riga"><div class="t"><b>${esc(l.nome||"Linea senza nome")}</b><span>${testoMosse(l.mosse)}</span></div>
       <span class="ap-bar" title="Padronanza ${Math.round(pad*100)}%"><i style="width:${Math.round(pad*100)}%"></i></span>
       ${sc?`<span class="ap-badge sc">${sc} da ripassare</span>`:`<span class="ap-badge">in regola</span>`}
-      <a class="btn" href="#aperture/esplora/${l.mosse.join(",")}">Apri</a><button class="btn" data-del="${l.id}" aria-label="Elimina">Elimina</button></div>`};
+      <span class="ap-host"><button class="btn ap-mn" data-l="${l.id}" aria-label="Azioni per questa linea">&#8943;</button></span></div>`};
   const sez=col=>{const l=rep.linee.filter(x=>x.colore===col);return `<div class="ap-sez">Con il ${col==="w"?"Bianco":"Nero"} · ${l.length} ${l.length===1?"linea":"linee"}</div>
     ${l.length?`<div class="ap-righe">${l.map(riga).join("")}</div>`:`<div class="ap-vuoto">Nessuna linea con il ${col==="w"?"Bianco":"Nero"}.</div>`}`};
   const dovute=tutte.filter(c=>S.scaduta(carte[c.chiave],ora)).length;
   box.innerHTML=`<div class="ap-stat"><div><b>${rep.linee.length}</b><span>linee</span></div><div><b>${tutte.length}</b><span>mosse da sapere</span></div><div><b>${dovute}</b><span>da ripassare oggi</span></div></div>
-    <div class="actions"><a class="btn pri" href="#aperture/ripasso">${dovute?"Ripassa ora":"Niente da ripassare"}</a><a class="btn" href="#aperture/ripasso/tutto">Allenati su tutto</a></div>
-    <div class="panel" style="margin-top:18px"><h2 style="margin-top:0">Costruisci un repertorio in un minuto</h2>
-      <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono da <a href="#aperture">Scopri</a> o da <a href="#aperture/esplora">Esplora</a>.</p>
+    <div class="actions"><a class="btn pri" href="#aperture/ripasso">${dovute?"Ripassa ora":"Ripassa"}</a><span class="ap-host"><button class="btn" id="mt" aria-label="Altri modi di ripassare">&#8943;</button></span></div>
+    <details class="ap-det ap-gen"${rep.linee.length?"":" open"}><summary>Costruisci un repertorio in un minuto</summary>
+      <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono dalle schede o da Esplora.</p>
       <div class="ap-form"><select class="ap-select" id="fam">${fam.map(f=>`<option>${esc(f.nome)}</option>`).join("")}</select>
       <select class="ap-select" id="col"><option value="w">con il Bianco</option><option value="b">con il Nero</option></select>
-      <button class="btn pri" id="gen">Aggiungi</button></div><div id="fb"></div></div>
+      <button class="btn pri" id="gen">Aggiungi</button></div><div id="fb"></div></details>
     ${sez("w")}${sez("b")}`;
   const pre=fam.findIndex(f=>f.nome==="Partita Italiana");if(pre>=0)box.querySelector("#fam").selectedIndex=pre;
-  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{R.rimuovi(rep,b.dataset.del);R.salva(rep);vistaRepertorio(box,cat)});
+  menu(box.querySelector("#mt"),[{t:"Ripassa tutte le linee, anche quelle non in scadenza",href:"#aperture/ripasso/tutto"},{t:"Scopri altre aperture",href:"#aperture"}]);
+  box.querySelectorAll(".ap-mn").forEach(b=>{const l=rep.linee.find(x=>x.id===b.dataset.l);
+    menu(b,[{t:"Apri in Esplora",href:"#aperture/esplora/"+l.mosse.join(",")},{t:"Elimina dal repertorio",f:()=>{R.rimuovi(rep,l.id);R.salva(rep);vistaRepertorio(box,cat)}}])});
   box.querySelector("#gen").onclick=()=>{
     const f=box.querySelector("#fam").value,col=box.querySelector("#col").value;
     const linee=R.generaLinee(cat,f,col,{profondita:10,largo:3});
@@ -254,6 +265,7 @@ function vistaRepertorio(box,cat){
     for(const m of linee){const v=nomePosizione(cat,m);const r=R.aggiungi(rep,{colore:col,mosse:m,nome:v?v.it:f});if(r.stato==="aggiunta")n++;if(r.stato==="conflitto")c++}
     R.salva(rep);vistaRepertorio(box,cat);
     box.querySelector("#fb").innerHTML=`<div class="fb ${n?"ok":"info"}">${n?`Aggiunte ${n} linee di ${esc(f)}.`:"Nessuna linea nuova."}${c?` ${c} linee non aggiunte perché in conflitto con mosse che hai già scelto.`:""}</div>`;
+    box.querySelector(".ap-gen").open=true;
   };
 }
 
@@ -307,7 +319,7 @@ function vistaRipasso(box,cat,tutto){
     }
     function finita(){
       box.querySelector("#turn").textContent="Linea finita";
-      const idea=ideaPer(cat,l.mosse);
+      const idea=ideaPer(cat,l.mosse)||schedaPer(cat,l.mosse);
       pn.innerHTML=testa+`<div class="fb ok">Linea completata.</div><p class="ap-cm" style="margin-top:12px">${testoMosse(l.mosse)}</p>
         ${idea?`<div class="ap-idea"><div class="ap-sez">Ricorda l'idea · ${esc(idea.t)}</div><p>${esc(idea.idea)}</p></div>`:""}
         <div class="actions"><button class="btn pri" id="nx">${li+1<coda.length?"Linea successiva &rarr;":"Vedi il risultato"}</button></div>`;
@@ -322,7 +334,7 @@ function vistaRipasso(box,cat,tutto){
       <div class="ap-stat"><div><b>${tot?Math.round(res.ok/tot*100):0}%</b><span>al primo colpo</span></div><div><b>${res.ok}</b><span>mosse giuste</span></div><div><b>${res.ko}</b><span>da rivedere</span></div></div>
       <p>${res.ko?"Le mosse sbagliate tornano già nel prossimo ripasso; quelle giuste si allontanano (1, 3, 7, 14, 30 giorni…).":"Le mosse giuste tornano sempre più di rado: 1, 3, 7, 14, 30 giorni e oltre."}
       ${prox&&!tutto?` Prossimo ripasso: ${new Date(prox).toLocaleDateString("it",{weekday:"long",day:"numeric",month:"long"})}.`:""}</p>
-      <div class="actions"><a class="btn pri" href="#aperture/repertorio">Torna al repertorio</a><a class="btn" href="#aperture">Scopri altre aperture</a></div></div>`;
+      <div class="actions"><a class="btn pri" href="#aperture/repertorio">Torna al repertorio</a></div></div>`;
   }
   linea();
 }

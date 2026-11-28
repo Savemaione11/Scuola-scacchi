@@ -29,7 +29,7 @@ Board.prototype.render=function(){
     if(canAct)cls.push('can');
     const row=Math.floor(i/8),col=i%8;
     let inner='';
-    if(p)inner+=`<span class="pc ${p.color}${this.dragging&&this.dragging.sq===sq?' held':''}" style="background-image:url(${pezzoUrl(p.color,p.type)})"></span>`;
+    if(p)inner+=`<span class="pc ${p.color}${this.dragging&&this.dragging.sq===sq?' held':''}" style="background-image:url(&quot;${pezzoUrl(p.color,p.type)}&quot;)"></span>`;
     if(row===7)inner+=`<span class="coord f">${sq[0]}</span>`;
     if(col===0)inner+=`<span class="coord r">${sq[1]}</span>`;
     const label=p?`${sq}, ${p.color==='w'?'bianco':'nero'} ${({k:'Re',q:'Donna',r:'Torre',b:'Alfiere',n:'Cavallo',p:'pedone'})[p.type]}`:sq;
@@ -53,7 +53,7 @@ Board.prototype.down=function(e,sq){
   e.preventDefault();
   const wasSel=this.sel===sq,self=this;
   const size=this.el.clientWidth/8;
-  const ghost=document.createElement('div');ghost.className='ghost '+p.color;ghost.style.backgroundImage='url('+pezzoUrl(p.color,p.type)+')';
+  const ghost=document.createElement('div');ghost.className='ghost '+p.color;ghost.style.backgroundImage='url("'+pezzoUrl(p.color,p.type)+'")';
   ghost.style.width=ghost.style.height=(size*.98)+'px';
   const place=(x,y)=>{ghost.style.left=x+'px';ghost.style.top=y+'px'};
   place(e.clientX,e.clientY);document.body.appendChild(ghost);

@@ -91,3 +91,20 @@ export function epdDi(mosse){
   for(const s of mosse)g.move(s);
   return g.fen().split(" ").slice(0,4).join(" ");
 }
+
+/** La scheda dell'apertura più specifica che inizia come la linea corrente (richiede cat.schede). */
+export function schedaPer(cat,mosse){
+  let best=null;
+  for(const x of cat.schede||[]){
+    const k=x.m.split(" ");
+    if(k.length<=mosse.length&&k.every((s,i)=>mosse[i]===s)&&(!best||k.length>best.k.length))best={...x,k};
+  }
+  return best;
+}
+export const ECO={
+  A:"Aperture di fianco e partite di pedone di Donna fuori dagli schemi (1.c4, 1.Cf3, 1.f4…).",
+  B:"Difese semiaperte contro 1.e4: Siciliana, Caro-Kann, Pirc, Alekhine…",
+  C:"Partite aperte (1.e4 e5) e Difesa Francese.",
+  D:"Aperture chiuse e semichiuse con 1.d4 d5: Gambetto di Donna, Slava, Grünfeld…",
+  E:"Difese indiane: Nimzo-Indiana, Indiana di Re, Indiana di Donna…"
+};
