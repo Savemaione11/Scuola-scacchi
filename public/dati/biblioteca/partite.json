@@ -361,7 +361,7 @@
   "temi": [
    "Gli avamposti"
   ],
-  "argomento": "avamposti",
+  "argomento": "case-deboli",
   "intro": "Una partita che mostra bene il tema «Gli avamposti»: una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd6 Nc3 Ne7 O-O O-O f4 Re8 Nb3 f6 f5 b6 Bf4 Bb7 Bxd6 cxd6 Nd4 Rad8 Ne6 Rd7 Rad1 Nc8 Rf2 b5 Rfd2 Rde7 b4 Kf7 a3 Ba8 Kf2 Ra7 g4 h6 Rd3 a5 h4 axb4 axb4 Rae7 Kf3 Rg8 Kf4 g6 Rg3 g5+ Kf3 Nb6 hxg5 hxg5 Rh3 Rd7 Kg3 Ke8 Rdh1 Bb7 e5 dxe5 Ne4 Nd5 N6c5 Bc8 Nxd7 Bxd7 Rh7 Rf8 Ra1 Kd8 Ra8+ Bc8 Nc5 Ne7 Ne6+ Kd7",
   "note": {},
@@ -378,7 +378,7 @@
   "temi": [
    "Gli avamposti"
   ],
-  "argomento": "avamposti",
+  "argomento": "case-deboli",
   "intro": "Una partita che mostra bene il tema «Gli avamposti»: una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
   "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3 d5 cxd5 exd5 exd5 Nb4 Be2 Bc5 O-O O-O Bf3 Bf5 Bg5 Re8 Qd2 b5 Rad1 Nd3 Nab1 h6 Bh4 b4 Na4 Bd6 Bg3 Rc8 b3 g5 Bxd6 Qxd6 g3 Nd7 Bg2 Qf6 a3 a5 axb4 axb4 Qa2 Bg6 d6 g4 Qd2 Kg7 f3 Qxd6 fxg4 Qd4+ Kh1 Nf6 Rf4 Ne4 Qxd3 Nf2+ Rxf2 Bxd3 Rfd2 Qe3 Rxd3 Rc1 Nb2 Qf2 Nd2 Rxd1+ Nxd1 Re1+ Nf1 Rxf1+ Bxf1 Qxf1#",
   "note": {},
@@ -1874,7 +1874,7 @@
   "temi": [
    "Il sacrificio posizionale di qualità"
   ],
-  "argomento": "sacrificio-di-qualita",
+  "argomento": "scambio-qualita",
   "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di qualità»: una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
   "mosse": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 e3 Nbd7 cxd5 exd5 Be2 Bd6 b4 O-O O-O a6 Qb3 Qe7 Rb1 Ne4 a4 Ndf6 b5 Nxc3 Qxc3 Ne4 Qc2 Rfc8 Bb2 c6 bxc6 Bxc6 Qb3 Qd7 Ra1 b5 a5 Bb7 Ne5 Qd8 Rfd1 Qh4 g3 Qe7 f3 Ng5 h4 Ne6 f4 f6 Nf3 Nd8 Kf2 Nf7 Nd2 Rc4 Qd3 Re8 Bf3 Bb4 Ba3 Bxa3 Rxa3 Nd6 Re1 f5 Raa1 Ne4+ Bxe4 fxe4 Qb1 Qd7 Ra2 Rec8 Nxc4 dxc4 d5 Bxd5 Rd1 c3 Rc2 Qh3 Rg1 Qg4 Kg2 Qf3+ Kh2 Qxe3 f5 Qc5 Rf1 b4 f6 b3 Rcf2 c2 Qc1 e3 f7+ Kf8 Rf5 b2 Qxb2 c1=Q Qxg7+ Kxg7 Rg5+",
   "note": {},
@@ -1891,7 +1891,7 @@
   "temi": [
    "Il sacrificio posizionale di qualità"
   ],
-  "argomento": "sacrificio-di-qualita",
+  "argomento": "scambio-qualita",
   "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di qualità»: una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
   "mosse": "d4 Nf6 c4 g6 Nc3 d5 Qb3 dxc4 Qxc4 Bg7 Bf4 c6 Rd1 Qa5 Bd2 b5 Qb3 b4 Na4 Na6 e3 Be6 Qc2 O-O b3 Rab8 Bd3 Rfc8 Ne2 c5 Bxa6 Qxa6 Nxc5 Qb5 Nf4 Bg4 f3 e5 Nfd3 exd4 fxg4 dxe3 Bxe3 Nxg4 Bf4 Bc3+ Rd2 Rxc5 Nxc5 Qxc5 Bxb8 Qe7+ Kd1 Ne3+ Kc1 Nxc2 Rxc2 h5 Rd1 Bg7 h3 a5 Bf4 Qe4 Bc7 Qe3+ Kb1 a4 bxa4 b3 axb3 Qxb3+ Kc1 Bh6+ Rdd2 Qxa4 Be5 Kh7 Bc3 Qb5 Bd4 Qe2 g4 Qe1+ Kb2 Bxd2 Rc8 Bc1+",
   "note": {},
@@ -2129,7 +2129,7 @@
   "temi": [
    "L'attività della Torre nel finale"
   ],
-  "argomento": "attivita-torre-finale",
+  "argomento": "finali-torre-pratici",
   "intro": "Una partita che mostra bene il tema «L'attività della Torre nel finale»: nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
   "mosse": "d4 d5 Nf3 Nf6 c4 c6 Nc3 Qb6 Qc2 Bg4 Bg5 Nbd7 e3 Ne4 Bf4 e6 Bd3 Qa5 O-O Nxc3 bxc3 Bxf3 gxf3 dxc4 Bxc4 Nb6 Qb3 Rd8 Be2 Bd6 Bg3 Bxg3 hxg3 O-O f4 c5 Bf3 Rd7 a4 Nd5 Rfc1 g6 Qb5 Qxb5 axb5 cxd4 cxd4 b6 Rc4 f5 Rc6 Kf7 Bxd5 exd5 Rac1 Rfd8 Kf1 Ke7 Ke2 Rd6 R6c3 R6d7 Kd3 Ra8 Rc6 Rd6 Ke2 Rxc6 Rxc6 Kd7 f3 Re8 Kd3 Re7 g4 Re6 Rc1 Re7 Rh1 Ke6 Rc1 Kd7 Re1 Rf7 Ra1 Kd6 Rc1 Kd7 Rc6 Rf8 Ke2 Rf7 Kf2 Rf8 Kg3 Re8 Rc3 Re7 Kh4 h6 Kg3 h5 Kh4 Rh7 Kg5 fxg4 fxg4 hxg4 Kxg4 Rh1 Kg5 Rb1 Ra3 Rxb5 Rxa7+ Kd6 Kxg6 Rb3 f5 Rxe3 f6 Rg3+ Kh7 Rf3 f7 Rf4 Kg7 Rg4+ Kf6 Rf4+ Kg5 Rf1 Kg6 Rg1+ Kf6 Rf1+ Kg7 Rg1+ Kf8 Rd1 Ke8 Re1+ Kd8 Rf1 Rd7+ Kc6 Ke8 Rf4 Re7 Kb5 Rc7",
   "note": {},
@@ -2146,7 +2146,7 @@
   "temi": [
    "L'attività della Torre nel finale"
   ],
-  "argomento": "attivita-torre-finale",
+  "argomento": "finali-torre-pratici",
   "intro": "Una partita che mostra bene il tema «L'attività della Torre nel finale»: nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
   "mosse": "e4 Nc6 Nf3 e6 d4 d5 exd5 exd5 Bg5 Be7 Bxe7 Qxe7+ Qe2 Bf5 c3 Be4 Nbd2 O-O-O O-O-O Nh6 Ne5 Nxe5 dxe5 Bg6 Nf3 Rhe8 Qe3 Kb8 Qf4 Be4 Re1 Qc5 Nd2 Bg6 Nb3 Qb6 Qd4 f6 f4 fxe5 fxe5 Be4 Nd2 c5 Qe3 Rxe5 Qg3 Qc7 Bd3 Rde8 Bxe4 dxe4 Nc4 R5e6 Qxc7+ Kxc7 Ne3 Nf7 Kc2 Nd6 c4 Kc6 Rhf1 Rh6 h3 Rg6 Re2 a6 Rf4 b5 b3 Rg5 g4 Rge5 Kc3 a5 Ref2 a4 bxa4 bxc4 Rf8 R5e7 Rxe8 Rxe8 Nxc4 Nxc4 Kxc4 Ra8 Rf7 Rxa4+ Kb3 Rb4+ Kc3 Rb7 Rxg7 Ra7 Kc4 Ra4+ Kb3 Rd4",
   "note": {},
@@ -2197,7 +2197,7 @@
   "temi": [
    "Accumulare e convertire i piccoli vantaggi"
   ],
-  "argomento": "accumulare-piccoli-vantaggi",
+  "argomento": "conversione-vantaggio",
   "intro": "Una partita che mostra bene il tema «Accumulare e convertire i piccoli vantaggi»: una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
   "mosse": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Qc2 c5 Rd1 Qa5 Bd3 h6 Bh4 cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 O-O Rac8 Ne5 Bb5 Rfe1 Nbd5 Bxd5 Nxd5 Bxe7 Nxe7 Qb3 Bc6 Nxc6 bxc6 Re5 Qb6 Qc2 Rfd8 Ne2 Rd5 Rxd5 cxd5 Qd2 Nf5 b3 h5 h3 h4 Qd3 Rc6 Kf1 g6 Qb1 Qb4 Kg1 a5 Qb2 a4 Qd2 Qxd2 Rxd2 axb3 axb3 Rb6 Rd3 Ra6 g4 hxg3 fxg3 Ra2 Nc3 Rc2 Nd1 Ne7 Nc3 Rc1+ Kf2 Nc6 Nd1 Rb1 Ke2 Rxb3 Rxb3",
   "note": {},
@@ -2214,7 +2214,7 @@
   "temi": [
    "Accumulare e convertire i piccoli vantaggi"
   ],
-  "argomento": "accumulare-piccoli-vantaggi",
+  "argomento": "conversione-vantaggio",
   "intro": "Una partita che mostra bene il tema «Accumulare e convertire i piccoli vantaggi»: una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
   "mosse": "c4 Nf6 Nc3 e6 d4 Bb4 Qc2 O-O Nf3 c5 dxc5 Na6 Bd2 Nxc5 e3 b6 Be2 Bb7 O-O d6 Rfd1 a6 b3 e5 a3 Bxc3 Bxc3 Qe7 Ne1 Rac8 Rac1 Nfe4 b4 Nxc3 Qxc3 Ne6 Qd3 Rfd8 Bf3 Bxf3 Nxf3 g6 Nd2 Nc7 Ne4 Ne8 Qd5 Kg7 h3 Nf6 Nxf6 Kxf6 Qe4 Kg7 Rd5 Qc7 f4 Re8 fxe5 dxe5 c5 Re6 Qd3 bxc5 Rd7 Qc6 Rb1 Qc7 Rf1 Rf8 Kh1 Qc6 Rb1 Qc7 e4 Rb8 Rf1 Rb7 Qc3 Rb5 a4 Rb8 Rc1 Rc8 Rb1 Kg8 Rbd1",
   "note": {},
@@ -2231,7 +2231,7 @@
   "temi": [
    "La struttura Carlsbad"
   ],
-  "argomento": "struttura-carlsbad",
+  "argomento": "carlsbad",
   "intro": "Una partita che mostra bene il tema «La struttura Carlsbad»: il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
   "mosse": "d4 e6 c4 d5 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nf3 Re8 O-O Nf8 Bxf6 Bxf6 b4 Bg4 Nd2 Rc8 Bf5 Bxf5 Qxf5 g6 Qd3 Qd6 Rfb1 Bg7 a4 Nd7 Ra2 Re6 Rc2 Rce8 Nb3 Nf6 h3 b6 Nc1 Bh6 N1e2 Nh5 b5 Qd7 bxc6 Rxc6 Qb5 Rec8 Rbc1 R8c7 g4 a6 Qxa6 Nf6 Nxd5 Nxd5 Rxc6 Rxc6 Qa8+",
   "note": {},
@@ -2248,7 +2248,7 @@
   "temi": [
    "La struttura Carlsbad"
   ],
-  "argomento": "struttura-carlsbad",
+  "argomento": "carlsbad",
   "intro": "Una partita che mostra bene il tema «La struttura Carlsbad»: il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
   "mosse": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 c6 e3 Be7 Qc2 Bg4 Nge2 Bxe2 Bxe2 Nbd7 O-O O-O Bd3 Re8 f3 Nf8 Bh4 a6 Rad1 Ng6 Bf2 Bd6 e4 dxe4 fxe4 Ng4 e5 Bc7 Bc4 Re7 Kh1 Nxf2+ Qxf2 Qd7 Ne4 Rf8 Qf3 Qe8 Qh5 Kh8 Rd3 h6 Rdf3 Nxe5 dxe5 Rxe5 Rxf7 Rxf7 Qxf7",
   "note": {},
@@ -2588,7 +2588,7 @@
   "temi": [
    "Vantaggi statici e dinamici"
   ],
-  "argomento": "vantaggi-statici-dinamici",
+  "argomento": "dinamica-statica",
   "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
   "mosse": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
   "note": {},
@@ -2605,7 +2605,7 @@
   "temi": [
    "Vantaggi statici e dinamici"
   ],
-  "argomento": "vantaggi-statici-dinamici",
+  "argomento": "dinamica-statica",
   "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
   "mosse": "c4 Nf6 d4 e6 Nc3 Bb4 e3 O-O Bd3 c5 a3 Bxc3+ bxc3 Nc6 e4 cxd4 cxd4 Nxd4 e5 Qa5+ Kf1 Ne8 Bd2 Qd8 Bb4 d6 Bxh7+ Kxh7 Qxd4 a5 Bc3 f6 Qh4+ Kg8 Rd1 Qc7 Rd3 dxe5 Rh3 b6 Nf3 Ba6 Nd2 Rc8 Qh7+ Kf7 g4 Bxc4+ Ke1 Qd6 g5 Qxa3 Qc2 Bd5 Rg1 Qa1+ Nb1 Qa2 g6+ Ke7 Qc1 Nd6 Rh7 Nf5 Rg3 b5 Rd3 b4 Rd2 Qc4 Rc2 Qe4+",
   "note": {},
@@ -2724,7 +2724,7 @@
   "temi": [
    "Trasformare i vantaggi"
   ],
-  "argomento": "trasformare-i-vantaggi",
+  "argomento": "conversione-vantaggio",
   "intro": "Una partita che mostra bene il tema «Trasformare i vantaggi»: lo spazio diventa una colonna aperta, la colonna un'invasione, l'invasione materiale o attacco: saper quando trasformare vale quanto ottenere il vantaggio.",
   "mosse": "d4 d5 c4 c6 Nf3 e6 Bg5 Be7 Bxe7 Qxe7 Nbd2 f5 e3 Nd7 Bd3 Nh6 O-O O-O Qc2 g6 Rab1 Nf6 Ne5 Nf7 f4 Bd7 Ndf3 Rfd8 b4 Be8 Rfc1 a6 Qf2 Nxe5 Nxe5 Nd7 Nf3 Rdc8 c5 Nf6 a4 Ng4 Qe1 Nh6 h3 Nf7 g4 Bd7 Rc2 Kh8 Rg2 Rg8 g5 Qd8 h4 Kg7 h5 Rh8 Rh2 Qc7 Qc3 Qd8 Kf2 Qc7 Rbh1 Rag8 Qa1 Rb8 Qa3 Rbg8 b5 axb5 h6+ Kf8 axb5 Ke7 b6 Qb8 Ra1 Rc8 Qb4 Rhd8 Ra7 Kf8 Rh1 Be8 Rha1 Kg8 R1a4 Kf8 Qa3 Kg8 Kg3 Bd7 Kh4 Kh8 Qa1 Kg8 Kg3 Kf8 Kg2 Be8 Nd2 Bd7 Nb3 Re8 Na5 Nd8 Ba6 bxa6 Rxd7 Re7 Rxd8+ Rxd8 Nxc6",
   "note": {},

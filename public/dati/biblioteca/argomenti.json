@@ -580,7 +580,7 @@
   ],
   "descrizione": "Case che l'avversario non può più controllare coi pedoni, dove un pezzo si installa in modo stabile.",
   "unita": "Case deboli e avamposti",
-  "spiegazione": "Una casa è debole quando nessun pedone amico può più controllarla. Ogni avanzata di pedone lascia dietro di sé case che non si recuperano: dopo ...f5 il pedone f non guarda più e5, dopo ...b5 il pedone b non guarda più c5. Se l'avversario ci arriva, vi installa un pezzo che si può solo scambiare, mai scacciare con un pedone.\n\nIl piano contro una casa debole ha tre tempi: scambiare i pezzi che la difendono, soprattutto l'Alfiere del suo colore; occuparla, meglio con un Cavallo; sfruttarla come base per entrare in settima, attaccare un pedone vicino o avvicinarsi al Re."
+  "spiegazione": "Una casa è debole quando nessun pedone amico può più controllarla. Ogni avanzata di pedone lascia dietro di sé case che non si recuperano: dopo ...f5 il pedone f non guarda più e5, dopo ...b5 il pedone b non guarda più c5. Se l'avversario ci arriva, vi installa un pezzo che si può solo scambiare, mai scacciare con un pedone.\n\nIl piano contro una casa debole ha tre tempi: scambiare i pezzi che la difendono, soprattutto l'Alfiere del suo colore; occuparla, meglio con un Cavallo; sfruttarla come base per entrare in settima, attaccare un pedone vicino o avvicinarsi al Re.\n\nUn avamposto è una casa debole dell'avversario, nella sua metà campo, che possiamo appoggiare con un pedone o un pezzo. Ciò che lo definisce è che nessun pedone avversario può attaccarlo. Un pezzo su un avamposto si elimina solo scambiandolo, e serve il pezzo giusto: contro un Cavallo su casa chiara, l'Alfiere chiaro.\n\nPer questo il piano di solito comincia scambiando quei pezzi e finisce installando un Cavallo, che salta i pedoni e attacca case di entrambi i colori. L'avamposto non è un fine: da lì il pezzo lega i pezzi avversari, che devono sorvegliarlo, mentre l'attacco arriva su un altro settore."
  },
  {
   "id": "colonne-aperte",
@@ -693,7 +693,8 @@
   "temi": [
    "rookEndgame"
   ],
-  "descrizione": "Attività della Torre, taglio del Re e pedone passato lontano: le regole di buon senso dei finali più frequenti."
+  "descrizione": "Attività della Torre, taglio del Re e pedone passato lontano: le regole di buon senso dei finali più frequenti.",
+  "spiegazione": "Nei finali di Torre l'attività vale spesso quanto un pedone. Una Torre attiva attacca pedoni, taglia il Re avversario e guadagna tempi con gli scacchi; una passiva si limita a difendere e lascia l'iniziativa all'altro. Ma l'attività deve produrre qualcosa di concreto: un bersaglio, una traversa o una colonna da cui entrare, un passato da sostenere.\n\nRestano valide le regole classiche: la Torre sta dietro i passati, i propri e quelli dell'avversario; la settima traversa vale quando ci sono pedoni da attaccare o un Re da tagliare; e la migliore difesa contro una Torre attiva è di solito un'altra Torre attiva, non una passiva."
  },
  {
   "id": "valutare",
@@ -763,13 +764,15 @@
   "filone": "Strategia",
   "prerequisiti": [
    "colonne-aperte",
-   "case-deboli"
+   "case-deboli",
+   "attacco-di-minoranza"
   ],
   "temi": [
    "middlegame"
   ],
   "descrizione": "L'attacco di minoranza e le idee centrali dalla struttura più frequente delle partite di Donna.",
-  "unita": "Struttura Carlsbad"
+  "unita": "Struttura Carlsbad",
+  "spiegazione": "La struttura Carlsbad nasce quando il Bianco scambia il pedone c con il pedone d del Nero e il Nero riprende con il pedone e. Il Bianco resta con pedoni in d4 ed e3 contro d5 e c6 del Nero, con la colonna c semiaperta per il Bianco e la colonna e per il Nero.\n\nIl Bianco ha due piani classici. L'attacco di minoranza: a e b contro i tre pedoni neri dell'ala di Donna; dopo la rottura b5 e lo scambio in c6, il Nero resta con un pedone debole in c6 o un isolato in d5. L'altro piano è centrale: preparare e4 con f3, guadagnare spazio e dirigere i pezzi contro il Re nero. Il Nero cerca attività, soprattutto con un Cavallo in e4, o prepara ...c5."
  },
  {
   "id": "profilassi",
@@ -835,12 +838,14 @@
   "filone": "Strategia",
   "prerequisiti": [
    "valutare",
-   "profilassi"
+   "profilassi",
+   "qualita-in-piu"
   ],
   "temi": [
    "sacrifice"
   ],
-  "descrizione": "Dare la Torre per un pezzo leggero in cambio di pedoni, case e iniziativa: quando è giustificato."
+  "descrizione": "Dare la Torre per un pezzo leggero in cambio di pedoni, case e iniziativa: quando è giustificato.",
+  "spiegazione": "Sacrificare la qualità significa dare una Torre per un pezzo leggero. Contato a punti è una perdita, ma la Torre vale di più solo se ha colonne aperte su cui lavorare. Se in cambio si ottiene qualcosa di duraturo, come un passato protetto, una casa forte per il pezzo leggero o un Re avversario scoperto, il pezzo leggero può valere quanto la Torre, o di più.\n\nPrima di sacrificare si conta che cosa resterà in scacchiera dopo le catture, non ciò che si cede. E si distingue il sacrificio posizionale, in cui la compensazione dura molte mosse senza recuperare il materiale, da quello tattico, in cui una serie di colpi lo recupera subito."
  },
  {
   "id": "dinamica-statica",
@@ -849,12 +854,14 @@
   "filone": "Strategia",
   "prerequisiti": [
    "valutare",
-   "carlsbad"
+   "carlsbad",
+   "iniziativa"
   ],
   "temi": [
    "middlegame"
   ],
-  "descrizione": "Due modi di giocare: sfruttare un vantaggio durevole oppure creare squilibri e giocare con iniziativa."
+  "descrizione": "Due modi di giocare: sfruttare un vantaggio durevole oppure creare squilibri e giocare con iniziativa.",
+  "spiegazione": "Un vantaggio statico mantiene il valore per molte mosse: materiale in più, un pedone debole nel campo avversario, una casa forte, la coppia degli Alfieri. Un vantaggio dinamico dipende da attività e tempo: sviluppo migliore, pezzi coordinati contro il Re, iniziativa. Il primo si gestisce con calma; il secondo va usato presto, perché sparisce se l'avversario si riorganizza.\n\nLa distinzione è una guida. Un'iniziativa può trasformarsi in un vantaggio duraturo, e un pedone in più può andare perso se il Re è esposto. Per valutare una posizione si pesano entrambe le cose e si calcola se il lato attivo può agire prima che l'altro si consolidi."
  },
  {
   "id": "conversione-vantaggio",
@@ -863,13 +870,17 @@
   "filone": "Strategia",
   "prerequisiti": [
    "valutare",
-   "finali-torre-pratici"
+   "finali-torre-pratici",
+   "fissare-le-debolezze",
+   "aprire-o-chiudere",
+   "iniziativa"
   ],
   "temi": [
    "advantage",
    "crushing"
   ],
-  "descrizione": "Come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta."
+  "descrizione": "Come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta.",
+  "spiegazione": "Una casa migliore, un pedone debole nel campo avversario, un pezzo più attivo: nessuno di questi vantaggi basta da solo a vincere. La tecnica consiste nel concatenarli. La pressione su un pedone debole costringe a difenderlo, la difesa cede una colonna o una casa, e da lì entrano la Torre o il Re; alla fine compare un pedone in più o un passato.\n\nPrima di ogni scambio ci si chiede quali vantaggi si mantengono e quali si perdono. Scambiare i pezzi favorisce chi gioca contro un pedone debole, perché restano meno difensori, ma non si scambia il pezzo che sfrutta meglio la debolezza. E mentre si accumulano vantaggi si controlla il controgioco avversario.\n\nUn vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi."
  },
  {
   "id": "partite-moderne",
@@ -1110,20 +1121,6 @@
   "spiegazione": "Un cuneo è un pedone avanzato fino alla sesta traversa (la terza per il Nero) che l'avversario non riesce ad eliminare facilmente. Non serve che promuova: vale per le case che controlla. Un pedone bianco in h6 controlla g7, un pedone nero in a3 controlla b2.\n\nHa due effetti: toglie spazio ai pezzi avversari e appoggia i propri, che possono sistemarsi vicino a lui senza che nessuno li scacci. Vicino al Re prepara l'attacco; lontano dal Re lega i pezzi avversari e può diventare un passato. Contro un cuneo si decide presto: o lo si elimina, anche pagando in tempo o struttura, o si bloccano le case che controlla."
  },
  {
-  "id": "avamposti",
-  "titolo": "Gli avamposti",
-  "livello": 4,
-  "filone": "Strategia",
-  "prerequisiti": [
-   "case-deboli"
-  ],
-  "temi": [
-   "middlegame"
-  ],
-  "descrizione": "Una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
-  "spiegazione": "Un avamposto è una casa debole dell'avversario, nella sua metà campo, che possiamo appoggiare con un pedone o un pezzo. Ciò che lo definisce è che nessun pedone avversario può attaccarlo. Un pezzo su un avamposto si elimina solo scambiandolo, e serve il pezzo giusto: contro un Cavallo su casa chiara, l'Alfiere chiaro.\n\nPer questo il piano di solito comincia scambiando quei pezzi e finisce installando un Cavallo, che salta i pedoni e attacca case di entrambi i colori. L'avamposto non è un fine: da lì il pezzo lega i pezzi avversari, che devono sorvegliarlo, mentre l'attacco arriva su un altro settore."
- },
- {
   "id": "complessi-di-colore",
   "titolo": "I complessi di colore",
   "livello": 5,
@@ -1144,7 +1141,7 @@
   "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
-   "avamposti"
+   "case-deboli"
   ],
   "temi": [
    "middlegame"
@@ -1158,7 +1155,7 @@
   "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
-   "avamposti"
+   "case-deboli"
   ],
   "temi": [
    "middlegame"
@@ -1214,7 +1211,7 @@
   "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
-   "avamposti"
+   "case-deboli"
   ],
   "temi": [
    "middlegame"
@@ -1243,7 +1240,7 @@
   "filone": "Strategia",
   "prerequisiti": [
    "alfiere-buono-cattivo",
-   "avamposti"
+   "case-deboli"
   ],
   "temi": [
    "middlegame"
@@ -1285,7 +1282,7 @@
   "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
-   "avamposti"
+   "case-deboli"
   ],
   "temi": [
    "middlegame"
@@ -1833,20 +1830,6 @@
   "spiegazione": "Quando un giocatore perde l'Alfiere di un colore, le case di quel colore intorno al suo Re restano affidate ai pedoni e agli altri pezzi. Se quei pedoni avanzano o si scambiano, compaiono case che nessuno contende, e la Donna e i Cavalli avversari vi si installano. Contro un Re arroccato corto senza l'Alfiere scuro, le case chiave sono f6, g7 e h6.\n\nIl piano ha due fasi. Prima si fissa la debolezza: si scambia l'Alfiere che difende quel colore o si provocano i pedoni di copertura ad avanzare. Poi si aprono linee perché i pezzi possano arrivare, perché una casa debole che nessun pezzo occupa non vince partite."
  },
  {
-  "id": "sacrificio-di-qualita",
-  "titolo": "Il sacrificio posizionale di qualità",
-  "livello": 6,
-  "filone": "Strategia",
-  "prerequisiti": [
-   "qualita-in-piu"
-  ],
-  "temi": [
-   "middlegame"
-  ],
-  "descrizione": "Una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
-  "spiegazione": "Sacrificare la qualità significa dare una Torre per un pezzo leggero. Contato a punti è una perdita, ma la Torre vale di più solo se ha colonne aperte su cui lavorare. Se in cambio si ottiene qualcosa di duraturo, come un passato protetto, una casa forte per il pezzo leggero o un Re avversario scoperto, il pezzo leggero può valere quanto la Torre, o di più.\n\nPrima di sacrificare si conta che cosa resterà in scacchiera dopo le catture, non ciò che si cede. E si distingue il sacrificio posizionale, in cui la compensazione dura molte mosse senza recuperare il materiale, da quello tattico, in cui una serie di colpi lo recupera subito."
- },
- {
   "id": "sacrificio-di-pedone",
   "titolo": "Il sacrificio posizionale di pedone",
   "livello": 6,
@@ -1973,20 +1956,6 @@
   "spiegazione": "Con gli Alfieri di colore opposto ciascuno controlla case che l'altro non può mai contendere. Senza altri pezzi questo favorisce il difensore: gli basta bloccare i pedoni avversari su case del proprio colore, e molti finali con uno o anche due pedoni in meno finiscono patta.\n\nCon le Torri in scacchiera il giudizio cambia. La Torre attacca pedoni di qualsiasi colore, taglia il Re ed entra nel campo avversario, e chi ha l'iniziativa attacca dalle case che l'Alfiere nemico non difende. Un passato protetto dal proprio Alfiere, su una casa che l'Alfiere avversario non controlla, è molto difficile da fermare."
  },
  {
-  "id": "attivita-torre-finale",
-  "titolo": "L'attività della Torre nel finale",
-  "livello": 5,
-  "filone": "Finali",
-  "prerequisiti": [
-   "torre-attiva-contro-passiva"
-  ],
-  "temi": [
-   "endgame"
-  ],
-  "descrizione": "Nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
-  "spiegazione": "Nei finali di Torre l'attività vale spesso quanto un pedone. Una Torre attiva attacca pedoni, taglia il Re avversario e guadagna tempi con gli scacchi; una passiva si limita a difendere e lascia l'iniziativa all'altro. Ma l'attività deve produrre qualcosa di concreto: un bersaglio, una traversa o una colonna da cui entrare, un passato da sostenere.\n\nRestano valide le regole classiche: la Torre sta dietro i passati, i propri e quelli dell'avversario; la settima traversa vale quando ci sono pedoni da attaccare o un Re da tagliare; e la migliore difesa contro una Torre attiva è di solito un'altra Torre attiva, non una passiva."
- },
- {
   "id": "dominio-e-zugzwang",
   "titolo": "Dominio e zugzwang",
   "livello": 5,
@@ -1999,34 +1968,6 @@
   ],
   "descrizione": "Un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi.",
   "spiegazione": "Un pezzo è dominato quando quasi tutte le sue case utili sono controllate dall'avversario: non è immobile, ma le sue mosse non ottengono nulla. Lo zugzwang è più preciso: l'obbligo di muovere peggiora la posizione, e se si potesse passare la difesa reggerebbe. Non vanno confusi, né ogni posizione scomoda è uno zugzwang.\n\nNei finali Alfiere contro Cavallo l'Alfiere domina il Cavallo da lontano: toglie più case insieme senza esporsi. Inoltre il Cavallo fatica a fermare due passati lontani tra loro. Chi ha l'Alfiere cerca quindi di ridurre il Cavallo a una spola avanti e indietro e di creare passati su entrambe le ali."
- },
- {
-  "id": "accumulare-piccoli-vantaggi",
-  "titolo": "Accumulare e convertire i piccoli vantaggi",
-  "livello": 5,
-  "filone": "Strategia",
-  "prerequisiti": [
-   "fissare-le-debolezze"
-  ],
-  "temi": [
-   "middlegame"
-  ],
-  "descrizione": "Una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
-  "spiegazione": "Una casa migliore, un pedone debole nel campo avversario, un pezzo più attivo: nessuno di questi vantaggi basta da solo a vincere. La tecnica consiste nel concatenarli. La pressione su un pedone debole costringe a difenderlo, la difesa cede una colonna o una casa, e da lì entrano la Torre o il Re; alla fine compare un pedone in più o un passato.\n\nPrima di ogni scambio ci si chiede quali vantaggi si mantengono e quali si perdono. Scambiare i pezzi favorisce chi gioca contro un pedone debole, perché restano meno difensori, ma non si scambia il pezzo che sfrutta meglio la debolezza. E mentre si accumulano vantaggi si controlla il controgioco avversario."
- },
- {
-  "id": "struttura-carlsbad",
-  "titolo": "La struttura Carlsbad",
-  "livello": 5,
-  "filone": "Strategia",
-  "prerequisiti": [
-   "attacco-di-minoranza"
-  ],
-  "temi": [
-   "middlegame"
-  ],
-  "descrizione": "Il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
-  "spiegazione": "La struttura Carlsbad nasce quando il Bianco scambia il pedone c con il pedone d del Nero e il Nero riprende con il pedone e. Il Bianco resta con pedoni in d4 ed e3 contro d5 e c6 del Nero, con la colonna c semiaperta per il Bianco e la colonna e per il Nero.\n\nIl Bianco ha due piani classici. L'attacco di minoranza: a e b contro i tre pedoni neri dell'ala di Donna; dopo la rottura b5 e lo scambio in c6, il Nero resta con un pedone debole in c6 o un isolato in d5. L'altro piano è centrale: preparare e4 con f3, guadagnare spazio e dirigere i pezzi contro il Re nero. Il Nero cerca attività, soprattutto con un Cavallo in e4, o prepara ...c5."
  },
  {
   "id": "morsa-maroczy",
@@ -2199,26 +2140,12 @@
   "spiegazione": "Avere l'iniziativa significa costringere l'avversario a rispondere ai nostri piani invece di realizzare i suoi. Non coincide sempre con un vantaggio, e non richiede di dare scacco a ogni mossa: a volte il modo migliore di mantenerla è portare un altro pezzo o aprire una linea.\n\nPer conservarla si concatenano minacce che migliorano anche la posizione: ogni risposta obbligata dell'avversario deve dare il tempo di portare un altro pezzo. Per neutralizzarla il difensore cerca di scambiare gli attaccanti, chiudere le linee o creare controgioco. Quando si è dato materiale il tempo è decisivo: se l'avversario riesce a coordinarsi, il materiale in più alla fine si farà sentire."
  },
  {
-  "id": "vantaggi-statici-dinamici",
-  "titolo": "Vantaggi statici e dinamici",
-  "livello": 5,
-  "filone": "Strategia",
-  "prerequisiti": [
-   "iniziativa"
-  ],
-  "temi": [
-   "middlegame"
-  ],
-  "descrizione": "Il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
-  "spiegazione": "Un vantaggio statico mantiene il valore per molte mosse: materiale in più, un pedone debole nel campo avversario, una casa forte, la coppia degli Alfieri. Un vantaggio dinamico dipende da attività e tempo: sviluppo migliore, pezzi coordinati contro il Re, iniziativa. Il primo si gestisce con calma; il secondo va usato presto, perché sparisce se l'avversario si riorganizza.\n\nLa distinzione è una guida. Un'iniziativa può trasformarsi in un vantaggio duraturo, e un pedone in più può andare perso se il Re è esposto. Per valutare una posizione si pesano entrambe le cose e si calcola se il lato attivo può agire prima che l'altro si consolidi."
- },
- {
   "id": "attivita-coordinazione-pezzi",
   "titolo": "Attività e coordinazione dei pezzi",
   "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
-   "vantaggi-statici-dinamici"
+   "dinamica-statica"
   ],
   "temi": [
    "middlegame"
@@ -2262,7 +2189,7 @@
   "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
-   "vantaggi-statici-dinamici"
+   "dinamica-statica"
   ],
   "temi": [
    "middlegame"
@@ -2283,21 +2210,6 @@
   ],
   "descrizione": "Si decide quali pezzi potranno agire dopo: aprire favorisce chi ha i pezzi pronti, chiudere dà tempo per riorganizzarsi.",
   "spiegazione": "Aprire o chiudere la posizione significa decidere quali pezzi potranno agire dopo. Aprire le linee favorisce chi ha i pezzi pronti a usarle; chiudere dà tempo per riorganizzarsi e fissa i pedoni, ma l'avversario può cercare un altro punto di contatto e aprire in un altro settore.\n\nPrima di scambiare o avanzare un pedone si immagina la posizione dopo tutte le catture: quale colonna si libera, quale diagonale si sgombera e chi arriva per primo alle case d'entrata. Una linea aperta non vale nulla in sé: vale quanto i pezzi che possono occuparla."
- },
- {
-  "id": "trasformare-i-vantaggi",
-  "titolo": "Trasformare i vantaggi",
-  "livello": 6,
-  "filone": "Strategia",
-  "prerequisiti": [
-   "aprire-o-chiudere",
-   "iniziativa"
-  ],
-  "temi": [
-   "middlegame"
-  ],
-  "descrizione": "Lo spazio diventa una colonna aperta, la colonna un'invasione, l'invasione materiale o attacco: saper quando trasformare vale quanto ottenere il vantaggio.",
-  "spiegazione": "Un vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi."
  },
  {
   "id": "scacchi-come-lotta",
