@@ -6,6 +6,7 @@ import {store} from "../../core/store.js";
 import {it} from "../../core/notation.js";
 import {STEPS} from "./lessons/inchiodatura.js";
 import {img3d} from "../../core/icons.js";
+import {registraUnita} from "../allenamento/api.js";
 const $=s=>document.querySelector(s);
 let app=null;
 let progress=null;
@@ -126,9 +127,11 @@ function summary(P,head){
   const practice=[2,3,4,5,7].map(x=>L.results[x]);const pOk=practice.filter(Boolean).length;
   const v=L.verify||[];const vOk=v.filter(Boolean).length;
   const mastery=Math.round(((pOk/practice.length)*.4+(v.length?vOk/v.length:0)*.6)*100);
-  const days=mastery>=90?4:mastery>=60?2:1;
+  /* il ripasso dilazionato (FSRS) lo gestisce l'area Allenamento: registra l'esito e restituisce la prossima scadenza */
+  let scad;try{scad=registraUnita('inchiodatura',['pin'],mastery/100)}catch(e){scad=Date.now()+(mastery>=90?4:mastery>=60?2:1)*864e5}
+  const days=Math.max(1,Math.round((scad-Date.now())/864e5));
   if(!progress.done.includes('inchiodatura'))progress.done.push('inchiodatura');
-  progress.reviews.inchiodatura=Date.now()+days*864e5;store.set('scuola.progress',progress);
+  progress.reviews.inchiodatura=scad;store.set('scuola.progress',progress);
   resetBoard('3r2k1/pp4pp/8/3q4/2B5/1P6/5PPP/6K1 b - - 1 1');L.board.arrows=[['c4','g8']];L.board.hl=['d5'];L.board.render();
   const weak=[];if(!L.results[5])weak.push('controllare se un\'inchiodatura relativa può essere rotta');if(!L.results[3]||!L.results[4])weak.push('sfruttare il pezzo inchiodato');if(v.length&&!v[2])weak.push('le regole del pezzo inchiodato');
   P.innerHTML=head+`<div class="done">${img3d('trofeo','i3d md')}<p>Hai completato l'unità sull'inchiodatura.</p></div>
