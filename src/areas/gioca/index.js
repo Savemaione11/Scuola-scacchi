@@ -19,18 +19,18 @@ const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const LIVELLI = [1100, 1300, 1500, 1700, 1900];
 // Livelli con gli stessi nomi del percorso della Scuola. «Debole» = Stockfish a bassa profondità con errori umani.
 const AVVERSARI = [
-  { id: "deb-400", nome: "Il primo giorno", gruppo: "Principiante", d: "Muove quasi a caso: lascia pezzi in presa e non vede i matti. Per chi ha appena imparato le regole.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
-  { id: "deb-600", nome: "Sa muovere i pezzi", gruppo: "Principiante", d: "Prende i pezzi che trova in presa, ma si dimentica di difendere i suoi.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
-  { id: "deb-800", nome: "Apprendista", gruppo: "Apprendista", d: "Vede le minacce di una mossa, non di due. Cade nelle forchette.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
-  { id: "deb-1000", nome: "Allievo", gruppo: "Allievo", d: "Gioca decentemente, ma ogni tanto regala un pezzo.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
-  { id: "maia-1100", nome: "Maia 1100", gruppo: "Giocatore di circolo", d: "Gioca come una persona da circa 1100: attacca, ma lascia pezzi in presa." },
-  { id: "maia-1300", nome: "Maia 1300", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nelle trappole." },
-  { id: "maia-1500", nome: "Maia 1500", gruppo: "Intermedio", d: "Tattica discreta, qualche svista nei finali." },
-  { id: "maia-1700", nome: "Maia 1700", gruppo: "Intermedio", d: "Giocatore solido: pochi regali." },
-  { id: "maia-1900", nome: "Maia 1900", gruppo: "Avanzato", d: "Forte giocatore di club: sbaglia di rado." },
-  { id: "sf-2200", nome: "Stockfish 2200", gruppo: "Esperto", d: "Il motore con forza limitata: a volte gioca mosse che nessuna persona farebbe." },
-  { id: "sf-2800", nome: "Stockfish 2800", gruppo: "Esperto", d: "Livello da grande maestro." },
-  { id: "sf-max", nome: "Stockfish al massimo", gruppo: "Esperto", d: "Non perdona nulla." },
+  { id: "deb-400", elo: 400, nome: "Il primo giorno", gruppo: "Principiante", d: "Muove quasi a caso: lascia pezzi in presa e non vede i matti. Per chi ha appena imparato le regole.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
+  { id: "deb-600", elo: 600, nome: "Sa muovere i pezzi", gruppo: "Principiante", d: "Prende i pezzi che trova in presa, ma si dimentica di difendere i suoi.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
+  { id: "deb-800", elo: 800, nome: "Apprendista", gruppo: "Apprendista", d: "Vede le minacce di una mossa, non di due. Cade nelle forchette.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
+  { id: "deb-1000", elo: 1000, nome: "Allievo", gruppo: "Allievo", d: "Gioca decentemente, ma ogni tanto regala un pezzo.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
+  { id: "maia-1100", elo: 1100, nome: "Maia", gruppo: "Giocatore di circolo", d: "Gioca come una persona da circa 1100: attacca, ma lascia pezzi in presa." },
+  { id: "maia-1300", elo: 1300, nome: "Maia", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nelle trappole." },
+  { id: "maia-1500", elo: 1500, nome: "Maia", gruppo: "Intermedio", d: "Tattica discreta, qualche svista nei finali." },
+  { id: "maia-1700", elo: 1700, nome: "Maia", gruppo: "Intermedio", d: "Giocatore solido: pochi regali." },
+  { id: "maia-1900", elo: 1900, nome: "Maia", gruppo: "Avanzato", d: "Forte giocatore di club: sbaglia di rado." },
+  { id: "sf-2200", elo: 2200, nome: "Stockfish", gruppo: "Esperto", d: "Il motore con forza limitata: a volte gioca mosse che nessuna persona farebbe." },
+  { id: "sf-2800", elo: 2800, nome: "Stockfish", gruppo: "Esperto", d: "Livello da grande maestro." },
+  { id: "sf-max", elo: 3300, nome: "Stockfish al massimo", gruppo: "Esperto", d: "Non perdona nulla." },
 ];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -81,7 +81,7 @@ function menu(rich = null) {
         <div class="etich">Il tuo colore</div>
         <div class="riga" id="col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
         <div class="etich">Avversario</div>
-        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: a.nome, d: a.d, gruppo: a.gruppo })), sc.opp)}
+        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: `${a.nome} · ~${a.elo}`, d: a.d, gruppo: a.gruppo })), sc.opp)}
         <p class="nota" id="oppd"></p>
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
