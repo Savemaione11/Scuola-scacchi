@@ -1,4 +1,4 @@
-/* Area «Aperture»: galleria per tipologia, schede dettagliate, explorer, repertorio e ripasso. */
+/* Area «Aperture»: galleria per tipologia, schede dettagliate, explorer, preferiti e ripasso. */
 import {Chess} from "chess.js";
 import {Board} from "../../core/board.js";
 import {store} from "../../core/store.js";
@@ -31,16 +31,17 @@ async function schede(){
 }
 
 const AIUTO={
-  "":"Scegli con quale colore giochi e apri la scheda di un'apertura: trovi l'idea, perché sceglierla, i punti di forza e deboli e la partita spiegata mossa per mossa. Dal menu «⋯» sotto la scacchiera puoi aggiungerla al tuo repertorio.",
-  esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo. Con la ricerca vai dritto a una variante. Dal pulsante «Repertorio» salvi la linea.",
-  repertorio:"Il repertorio è l'elenco delle linee che vuoi sapere a memoria. In ogni posizione il repertorio tiene una sola mossa tua. Aggiungi linee dalle schede o da Esplora, poi ripassale.",
-  ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa del repertorio. Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
+  "":"Scegli con quale colore giochi e apri la scheda di un'apertura: trovi l'idea, perché sceglierla, i punti di forza e deboli e la partita spiegata mossa per mossa. Dal pulsante «Aggiungi ai preferiti» la salvi per ripassarla.",
+  esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo. Con la ricerca vai dritto a una variante. Dal pulsante «Aggiungi ai preferiti» salvi la linea.",
+  preferiti:"I preferiti sono l'elenco delle linee che vuoi sapere a memoria. In ogni posizione tengono una sola mossa tua. Aggiungi linee dalle schede o da Esplora, poi ripassale.",
+  ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa dei preferiti. Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
 };
 export function mount(root,ctx){
   el=root;
-  const [vista,arg]=(ctx.sub||"").split("/");
+  const [vista0,arg]=(ctx.sub||"").split("/");
+  const vista=vista0==="repertorio"?"preferiti":vista0;
   el.innerHTML=`<section><div class="eyebrow">Allenati</div><h1>Aperture</h1>
-    <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["repertorio","Repertorio"],["ripasso","Ripasso"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v===""&&vista==="scheda")?"on":""}">${t}</a>`).join("")}</nav>
+    <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"],["ripasso","Ripasso"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v===""&&vista==="scheda")?"on":""}">${t}</a>`).join("")}</nav>
     ${AIUTO[vista||""]?`<details class="ap-aiuto"><summary>Come funziona</summary><p>${AIUTO[vista||""]}</p></details>`:""}
     <div id="ap"><p class="lead">Carico le aperture…</p></div></section>`;
   const box=el.querySelector("#ap");
@@ -49,7 +50,7 @@ export function mount(root,ctx){
     cat.schede=sc.schede;
     if(vista==="scheda")vistaScheda(box,cat,sc,arg);
     else if(vista==="esplora")vistaEsplora(box,cat,arg);
-    else if(vista==="repertorio")vistaRepertorio(box,cat);
+    else if(vista==="preferiti"||vista==="repertorio")vistaRepertorio(box,cat);
     else if(vista==="ripasso")vistaRipasso(box,cat,arg==="tutto");
     else vistaScopri(box,cat,sc);
   }).catch(e=>{box.innerHTML=`<p class="lead">Non riesco a caricare i dati delle aperture (${esc(e.message)}). Controlla la connessione e ricarica.</p>`});
@@ -132,7 +133,7 @@ function vistaScheda(box,cat,sc,id){
      ${(()=>{const fig=sc.schede.filter(x=>x.approfondisce===s.id);return fig.length?`<details class="ap-det"><summary>Approfondimenti (${fig.length})</summary><div class="ap-righe">${fig.map(x=>`<a class="ap-var" href="#aperture/scheda/${x.id}"><b>${esc(x.t)}</b><span>${esc(x.slogan||"")}</span></a>`).join("")}</div></details>`:""})()}
      ${s.approfondisce?`<p class="ap-nota"><a href="#aperture/scheda/${s.approfondisce}">&larr; Torna alla scheda generale: ${esc((sc.schede.find(x=>x.id===s.approfondisce)||{}).t||"")}</a></p>`:""}
      ${s.celebri?`<p class="ap-nota">${esc(s.celebri)}</p>`:""}
-     <div class="actions"><span class="ap-host"><button class="btn pri" id="rp">Aggiungi al repertorio &#9662;</button></span></div>
+     <div class="actions"><span class="ap-host"><button class="btn pri" id="rp">Aggiungi ai preferiti &#9662;</button></span></div>
      <div id="fb"></div>
    </div></div>`;
   const board=new Board(box.querySelector("#bd"),{});
@@ -155,25 +156,25 @@ function vistaScheda(box,cat,sc,id){
   box.querySelector("#pf").onclick=()=>{ply=Math.min(linea.length,ply+1);draw()};
   keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"){ply=Math.max(0,ply-1);draw()}if(e.key==="ArrowRight"){ply=Math.min(linea.length,ply+1);draw()}};
   window.addEventListener("keydown",keyH);
-  const add=col=>{const rep=R.leggi();const mm=linea.slice(0,ply);
+  const add=col=>{const rep=R.leggi();const mm=ply?linea.slice(0,ply):linea;
     const r=R.aggiungi(rep,{colore:col,mosse:mm,nome:s.t+(titolo!=="Linea principale"?": "+titolo:"")});
     esito(box.querySelector("#fb"),r,rep,col,mm,s.t)};
   menu(box.querySelector("#mn"),()=>[
     {t:"Torna all'inizio",f:()=>{ply=0;draw()}},{t:"Vai alla fine",f:()=>{ply=linea.length;draw()}},
     {t:"Capovolgi la scacchiera",f:()=>{board.orient=board.orient==="w"?"b":"w";draw()}},{sep:true},
     {t:"Esplora da questa posizione",href:"#aperture/esplora/"+linea.slice(0,ply).join(",")}]);
-  menu(box.querySelector("#rp"),[{t:"Nel repertorio del Bianco",f:()=>add("w")},{t:"Nel repertorio del Nero",f:()=>add("b")}]);
+  menu(box.querySelector("#rp"),[{t:"Nei preferiti del Bianco",f:()=>add("w")},{t:"Nei preferiti del Nero",f:()=>add("b")}]);
   draw();
 }
 
-/** Messaggio dopo «aggiungi al repertorio», con la possibilità di sostituire in caso di conflitto. */
+/** Messaggio dopo «aggiungi ai preferiti», con la possibilità di sostituire in caso di conflitto. */
 function esito(fb,r,rep,col,mosse,nome){
   const lato=col==="w"?"del Bianco":"del Nero";
-  if(r.stato==="aggiunta"){R.salva(rep);fb.innerHTML=`<div class="fb ok">Linea aggiunta al repertorio ${lato}. <a href="#aperture/ripasso">Ripassala ora</a>.</div>`}
-  else if(r.stato==="gia")fb.innerHTML=`<div class="fb info">Questa linea è già nel repertorio ${lato}.</div>`;
+  if(r.stato==="aggiunta"){R.salva(rep);fb.innerHTML=`<div class="fb ok">Linea aggiunta ai preferiti ${lato}. <a href="#aperture/ripasso">Ripassala ora</a>.</div>`}
+  else if(r.stato==="gia")fb.innerHTML=`<div class="fb info">Questa linea è già nei preferiti ${lato}.</div>`;
   else if(r.stato==="vuota")fb.innerHTML=`<div class="fb info">Gioca almeno una mossa prima di aggiungere la linea.</div>`;
   else{
-    fb.innerHTML=`<div class="fb bad">Nel repertorio ${lato} hai già un'altra mossa in una di queste posizioni (${r.conflitti.map(l=>esc(l.nome||testoMosse(l.mosse))).join("; ")}). In ogni posizione il repertorio tiene una sola mossa tua.
+    fb.innerHTML=`<div class="fb bad">Nei preferiti ${lato} hai già un'altra mossa in una di queste posizioni (${r.conflitti.map(l=>esc(l.nome||testoMosse(l.mosse))).join("; ")}). In ogni posizione i preferiti tengono una sola mossa tua.
       <div class="actions"><button class="btn" id="sost">Sostituisci con questa linea</button></div></div>`;
     fb.querySelector("#sost").onclick=()=>{const r2=R.aggiungi(rep,{colore:col,mosse,nome},{sostituisci:true});esito(fb,r2,rep,col,mosse,nome)};
   }
@@ -217,11 +218,11 @@ function vistaEsplora(box,cat,arg){
       ${fig.length?`<div class="ap-sez">Continuazioni note</div><div class="ap-next">${fig.slice(0,12).map(f=>`<button data-s="${esc(f.san)}"><b>${it(f.san)}</b><small>${esc(nomeDi(f))||`${f.n} varianti`}</small></button>`).join("")}</div>`:""}
       ${spiega}
       ${sch&&idea?`<p class="ap-nota"><a href="#aperture/scheda/${sch.id}">Leggi la scheda completa: ${esc(sch.t)} &rarr;</a></p>`:sch?`<p class="ap-nota"><a href="#aperture/scheda/${sch.id}">Perché sceglierla, punti di forza e deboli: scheda completa &rarr;</a></p>`:""}
-      <div class="actions"><span class="ap-host"><button class="btn pri" id="rp"${mosse.length?"":" disabled"}>Aggiungi al repertorio &#9662;</button></span></div><div id="fb"></div>`;
+      <div class="actions"><span class="ap-host"><button class="btn pri" id="rp"${mosse.length?"":" disabled"}>Aggiungi ai preferiti &#9662;</button></span></div><div id="fb"></div>`;
     box.querySelectorAll("#info .ap-next button").forEach(b=>b.onclick=()=>{mosse=[...mosse,b.dataset.s];draw()});
     box.querySelectorAll("#info .ap-linea button").forEach(b=>b.onclick=()=>{mosse=mosse.slice(0,+b.dataset.i);draw()});
     const add=col=>{const rep=R.leggi();const r=R.aggiungi(rep,{colore:col,mosse,nome:v?v.it:""});esito(box.querySelector("#fb"),r,rep,col,mosse,v?v.it:"")};
-    menu(box.querySelector("#rp"),[{t:"Nel repertorio del Bianco",f:()=>add("w")},{t:"Nel repertorio del Nero",f:()=>add("b")}]);
+    menu(box.querySelector("#rp"),[{t:"Nei preferiti del Bianco",f:()=>add("w")},{t:"Nei preferiti del Nero",f:()=>add("b")}]);
   }
   box.querySelector("#pb").onclick=()=>{mosse=mosse.slice(0,-1);draw()};
   menu(box.querySelector("#mn"),[{t:"Torna all'inizio",f:()=>{mosse=[];draw()}},{t:"Capovolgi la scacchiera",f:()=>{orient=orient==="w"?"b":"w";draw()}}]);
@@ -250,7 +251,7 @@ function vistaRepertorio(box,cat){
   const dovute=tutte.filter(c=>S.scaduta(carte[c.chiave],ora)).length;
   box.innerHTML=`<div class="ap-stat"><div><b>${rep.linee.length}</b><span>linee</span></div><div><b>${tutte.length}</b><span>mosse da sapere</span></div><div><b>${dovute}</b><span>da ripassare oggi</span></div></div>
     <div class="actions"><a class="btn pri" href="#aperture/ripasso">${dovute?"Ripassa ora":"Ripassa"}</a><span class="ap-host"><button class="btn" id="mt" aria-label="Altri modi di ripassare">&#8943;</button></span></div>
-    <details class="ap-det ap-gen"${rep.linee.length?"":" open"}><summary>Costruisci un repertorio in un minuto</summary>
+    <details class="ap-det ap-gen"${rep.linee.length?"":" open"}><summary>Costruisci i preferiti in un minuto</summary>
       <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono dalle schede o da Esplora.</p>
       <div class="ap-form"><select class="ap-select" id="fam">${fam.map(f=>`<option>${esc(f.nome)}</option>`).join("")}</select>
       <select class="ap-select" id="col"><option value="w">con il Bianco</option><option value="b">con il Nero</option></select>
@@ -259,7 +260,7 @@ function vistaRepertorio(box,cat){
   const pre=fam.findIndex(f=>f.nome==="Partita Italiana");if(pre>=0)box.querySelector("#fam").selectedIndex=pre;
   menu(box.querySelector("#mt"),[{t:"Ripassa tutte le linee, anche quelle non in scadenza",href:"#aperture/ripasso/tutto"},{t:"Scopri altre aperture",href:"#aperture"}]);
   box.querySelectorAll(".ap-mn").forEach(b=>{const l=rep.linee.find(x=>x.id===b.dataset.l);
-    menu(b,[{t:"Apri in Esplora",href:"#aperture/esplora/"+l.mosse.join(",")},{t:"Elimina dal repertorio",f:()=>{R.rimuovi(rep,l.id);R.salva(rep);vistaRepertorio(box,cat)}}])});
+    menu(b,[{t:"Apri in Esplora",href:"#aperture/esplora/"+l.mosse.join(",")},{t:"Elimina dai preferiti",f:()=>{R.rimuovi(rep,l.id);R.salva(rep);vistaRepertorio(box,cat)}}])});
   box.querySelector("#gen").onclick=()=>{
     const f=box.querySelector("#fam").value,col=box.querySelector("#col").value;
     const linee=R.generaLinee(cat,f,col,{profondita:10,largo:3});
@@ -274,7 +275,7 @@ function vistaRepertorio(box,cat){
 /* ---------- Ripasso mossa per mossa ---------- */
 function vistaRipasso(box,cat,tutto){
   const rep=R.leggi();
-  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto">Il repertorio è vuoto. Aggiungi qualche linea da <a href="#aperture">Scopri</a> o costruiscine uno in <a href="#aperture/repertorio">Repertorio</a>, poi torna qui.</div>`;return}
+  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto">Non hai ancora preferiti. Aggiungi qualche linea da <a href="#aperture">Scopri</a> o costruiscili in <a href="#aperture/preferiti">Preferiti</a>, poi torna qui.</div>`;return}
   let carte=store.get(KC,{});
   const ora=Date.now();
   const dovuteDi=l=>R.mosseUtente(l).filter(x=>S.scaduta(carte[l.colore+"|"+x.epd],ora)).length;
@@ -297,7 +298,7 @@ function vistaRipasso(box,cat,tutto){
     box.querySelector("#cnt").textContent=`Linea ${li+1} di ${coda.length}`;
     const testa=`<span class="kind">Ripasso</span><h2>${esc(l.nome||"La tua linea")}</h2>
       <div class="ap-miei">${coda.map((_,i)=>`<span class="${i<li?"ok":i===li?"cur":""}"></span>`).join("")}</div>`;
-    const msg=(t,cls="info")=>{pn.innerHTML=testa+`<p>Giochi con il <b>${l.colore==="w"?"Bianco":"Nero"}</b>. Trova le mosse del tuo repertorio.</p><div class="fb ${cls}">${t}</div><div class="actions" id="act"></div>`};
+    const msg=(t,cls="info")=>{pn.innerHTML=testa+`<p>Giochi con il <b>${l.colore==="w"?"Bianco":"Nero"}</b>. Trova le mosse dei tuoi preferiti.</p><div class="fb ${cls}">${t}</div><div class="actions" id="act"></div>`};
     function passo(){
       if(ply>=l.mosse.length){res.linee++;return finita()}
       const g=board.game;
@@ -314,8 +315,8 @@ function vistaRipasso(box,cat,tutto){
         }else{
           errori++;board.flashSq(to,"flashbad");
           if(errori===1){res.ko++;if(!tutto)carte[chiave]=S.esito(carte[chiave],false);store.set(KC,carte)}
-          if(errori>=2){const m=new Chess(g.fen()).move(atteso);board.arrows=[[m.from,m.to]];board.render();msg(`Nel tuo repertorio qui si gioca <b>${it(atteso)}</b>. Giocala tu.`,"bad")}
-          else msg(`${it(mv.san)} non è la mossa del tuo repertorio. Riprova.`,"bad");
+          if(errori>=2){const m=new Chess(g.fen()).move(atteso);board.arrows=[[m.from,m.to]];board.render();msg(`Nei tuoi preferiti qui si gioca <b>${it(atteso)}</b>. Giocala tu.`,"bad")}
+          else msg(`${it(mv.san)} non è la mossa dei tuoi preferiti. Riprova.`,"bad");
         }
       };
     }
@@ -336,7 +337,7 @@ function vistaRipasso(box,cat,tutto){
       <div class="ap-stat"><div><b>${tot?Math.round(res.ok/tot*100):0}%</b><span>al primo colpo</span></div><div><b>${res.ok}</b><span>mosse giuste</span></div><div><b>${res.ko}</b><span>da rivedere</span></div></div>
       <p>${res.ko?"Le mosse sbagliate tornano già nel prossimo ripasso; quelle giuste si allontanano (1, 3, 7, 14, 30 giorni…).":"Le mosse giuste tornano sempre più di rado: 1, 3, 7, 14, 30 giorni e oltre."}
       ${prox&&!tutto?` Prossimo ripasso: ${new Date(prox).toLocaleDateString("it",{weekday:"long",day:"numeric",month:"long"})}.`:""}</p>
-      <div class="actions"><a class="btn pri" href="#aperture/repertorio">Torna al repertorio</a></div></div>`;
+      <div class="actions"><a class="btn pri" href="#aperture/preferiti">Torna ai preferiti</a></div></div>`;
   }
   linea();
 }
