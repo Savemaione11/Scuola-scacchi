@@ -6,6 +6,7 @@ import * as aperture from "./areas/aperture/index.js";
 import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
+import {img3d,ICONE_3D} from "./core/icons.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 const AREAS={scuola,allenamento,aperture,gioca,biblioteca,profilo};
@@ -13,18 +14,48 @@ const app=document.querySelector("#app");
 let current=null;
 
 /* Voci del menu: barra laterale su PC, barra in basso su telefono. */
-const SVG=(d)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const NAV=[
-  {id:"scuola",label:"Scuola",short:"Scuola",icon:'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>'},
-  {id:"allenamento",label:"Allenamento",short:"Allenati",icon:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'},
-  {id:"aperture",label:"Aperture",short:"Aperture",icon:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M16.5 9.5C14 13 8 13 6 17"/>'},
-  {id:"gioca",label:"Gioca e analizza",short:"Gioca",icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/>'},
-  {id:"biblioteca",label:"Biblioteca",short:"Biblioteca",icon:'<path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.4-.9 3.1 15-3.4.9z"/>'},
-  {id:"profilo",label:"Progressi",short:"Progressi",icon:'<path d="M3 20h18M6 16v-5M11 16V6M16 16v-8"/>'}
+  {id:"scuola",label:"Scuola",short:"Scuola"},
+  {id:"allenamento",label:"Allenamento",short:"Allenati"},
+  {id:"aperture",label:"Aperture",short:"Aperture"},
+  {id:"gioca",label:"Gioca e analizza",short:"Gioca"},
+  {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
+  {id:"profilo",label:"Progressi",short:"Progressi"}
 ];
-const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${SVG(n.icon)}<span>${short?n.short:n.label}</span></a>`;
+const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${img3d(n.id,"ni")}<span>${short?n.short:n.label}</span></a>`;
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
 document.querySelector("#bottomnav").innerHTML=NAV.map(n=>voce(n,true)).join("");
+
+let osserva=null;
+function iconaTitolo(key){
+  if(osserva){osserva.disconnect();osserva=null}
+  if(key==="scuola")return;
+  const metti=()=>{
+    const h1=app.querySelector("h1");
+    if(!h1)return false;
+    if(!h1.closest(".ahead,.lhead")&&!h1.querySelector(".h1i"))h1.insertAdjacentHTML("afterbegin",`<img class="h1i" src="${ICONE_3D[key]}" alt="" width="48" height="48">`);
+    return true;
+  };
+  if(metti())return;
+  osserva=new MutationObserver(()=>{if(metti()){osserva.disconnect();osserva=null}});
+  osserva.observe(app,{childList:true,subtree:true});
+  setTimeout(()=>{if(osserva){osserva.disconnect();osserva=null}},4000);
+}
+
+/* Misura quanto in basso comincia la scacchiera, così le schermate con scacchiera stanno nell'altezza della finestra. */
+let misuraInCorso=false;
+function misuraLezione(){
+  if(misuraInCorso)return;
+  misuraInCorso=true;
+  requestAnimationFrame(()=>{
+    misuraInCorso=false;
+    const l=app.querySelector(".lesson");
+    if(l)app.style.setProperty("--lt",Math.round(l.getBoundingClientRect().top+window.scrollY)+"px");
+    else app.style.removeProperty("--lt");
+  });
+}
+new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true});
+window.addEventListener("resize",misuraLezione);
 
 function route(){
   const [name,...rest]=(location.hash||"#scuola").slice(1).split("/");
@@ -38,6 +69,9 @@ function route(){
   current=AREAS[key];
   app.innerHTML="";
   current.mount(app,{sub});
+  /* titolo di pagina di ogni area (non Scuola, non le pagine già col titolo illustrato): icona 3D dell'area.
+     Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
+  iconaTitolo(key);
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
