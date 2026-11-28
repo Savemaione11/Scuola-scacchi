@@ -6,6 +6,7 @@ import {it} from "../../core/notation.js";
 import "./aperture.css";
 import {caricaCatalogo,nomePosizione,seguiti,ideaPer,schedaPer,ECO,cerca,famiglie,nodo} from "./catalogo.js";
 import {menu} from "./menu.js";
+import {scelta,impostaScelta} from "../../core/menu.js";
 import * as R from "./repertorio.js";
 import * as S from "./srs.js";
 
@@ -77,7 +78,7 @@ function vistaScopri(box,cat,sc){
     const mie=sc.schede.filter(x=>colDi(x)===col);
     const cats=Object.entries(sc.categorie).filter(([k])=>mie.some(x=>x.cat===k));
     const dest=box.querySelector("#scc");
-    dest.innerHTML=`<div class="ap-filtri"><label for="flt">Tipologia</label><select class="ap-select" id="flt">${[["","Tutte le tipologie"],...cats].map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>
+    dest.innerHTML=`<div class="ap-filtri"><span class="ap-fl">Tipologia</span>${scelta("flt",[["","Tutte le tipologie"],...cats].map(([k,t])=>({v:k,nome:t})),"")}</div>
     ${cats.map(([k,t])=>{
       const l=mie.filter(x=>x.cat===k);
       return `<section class="ap-cat" data-k="${k}"><h2>${t}</h2><p class="ap-catd">${DESCR[k]||""}</p><div class="ap-griglia">${l.map(x=>`
@@ -86,8 +87,8 @@ function vistaScopri(box,cat,sc){
           <div class="ap-cbody"><b>${esc(x.t)}</b>${x.slogan?`<span class="ap-slogan">${esc(x.slogan)}</span>`:""}<span class="ap-cm">${testoMosse(x.m.split(" "))}</span>
           <span class="ap-tags">${x.approfondisce?`<i class="ap-appr">Approfondimento</i>`:""}${x.stile.map(y=>`<i>${esc(y)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(x.diff)}${"○".repeat(3-x.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}`;
     dest.querySelectorAll(".ap-mini").forEach(m=>{const r=replay(m.dataset.m.split(" "));const b=new Board(m,{fen:r.g.fen(),orient:col});b.last=r.last;b.render()});
-    dest.querySelector("#flt").onchange=e=>{const k=e.target.value;
-      dest.querySelectorAll(".ap-cat").forEach(x=>x.hidden=!!k&&x.dataset.k!==k)};
+    dest.querySelector("#flt").addEventListener("change",e=>{const k=e.currentTarget.dataset.v;
+      dest.querySelectorAll(".ap-cat").forEach(x=>x.hidden=!!k&&x.dataset.k!==k)});
   };
   box.querySelector(".ap-seg").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b||b.dataset.c===col)return;col=b.dataset.c;store.set(KS,col);disegna()};
   disegna();
@@ -112,9 +113,7 @@ function vistaScheda(box,cat,sc,id){
   const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
   box.innerHTML=`<div class="ap-barra"><a class="back" href="#aperture">&larr; Indietro</a><h1 class="ap-mtit">${esc(s.t)}</h1><span></span></div><div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
      <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
-     <div class="ap-riga2"><select class="ap-select" id="lsel" aria-label="Vedi la linea"><option value="">Linea principale</option>
-       ${s.varianti.length?`<optgroup label="Varianti">${s.varianti.map((v,i)=>`<option value="v${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}
-       ${s.trappole.length?`<optgroup label="Trappole">${s.trappole.map((v,i)=>`<option value="t${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}</select>
+     <div class="ap-riga2">${scelta("lsel",[{v:"",nome:"Linea principale"},...s.varianti.map((v,i)=>({v:"v"+i,nome:v.t,gruppo:"Varianti"})),...s.trappole.map((v,i)=>({v:"t"+i,nome:v.t,gruppo:"Trappole"}))],"")}
        <button type="button" class="ap-stella" id="rp" aria-pressed="false" aria-label="Aggiungi ai preferiti" title="Aggiungi ai preferiti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></div></div>
    <div class="panel ap-idea">
      <div class="ap-top"><div class="comment ap-spiega" id="sp"></div><div id="fb"></div>
@@ -157,10 +156,10 @@ function vistaScheda(box,cat,sc,id){
     tim=setInterval(()=>{if(ply>=linea.length){ferma();return}ply++;draw();if(ply>=linea.length)ferma()},3000);timers.push(tim)}};
   const scegli=g=>{
     ferma();
-    if(!g){linea=princ;ply=s.spiega?0:princ.length;titolo="Linea principale";desc="";box.querySelector("#lsel").value="";draw()}
-    else{const v=trova(g);linea=v.m.split(" ");ply=0;titolo=v.t;desc=v.d;box.querySelector("#lsel").value=g;avvia()}
+    if(!g){linea=princ;ply=s.spiega?0:princ.length;titolo="Linea principale";desc="";impostaScelta(box.querySelector("#lsel"),"");draw()}
+    else{const v=trova(g);linea=v.m.split(" ");ply=0;titolo=v.t;desc=v.d;impostaScelta(box.querySelector("#lsel"),g);avvia()}
   };
-  box.querySelector("#lsel").onchange=e=>scegli(e.target.value);
+  box.querySelector("#lsel").addEventListener("change",e=>scegli(e.currentTarget.dataset.v));
   box.querySelectorAll(".ap-vedi").forEach(b=>b.onclick=()=>{scegli(b.dataset.g);box.querySelector("#bd").scrollIntoView({behavior:"smooth",block:"center"})});
   box.querySelector("#pb").onclick=()=>{ferma();ply=Math.max(0,ply-1);draw()};
   box.querySelector("#pf").onclick=()=>{ferma();ply=Math.min(linea.length,ply+1);draw()};
@@ -268,16 +267,15 @@ function vistaRepertorio(box,cat){
     <div class="actions"><a class="btn pri" href="#aperture/ripasso">Ripassa ora</a><span class="ap-host"><button class="btn" id="mt" aria-label="Altri modi di ripassare">&#8943;</button></span></div>
     <details class="ap-det ap-gen"${rep.linee.length?"":" open"}><summary>Costruisci i preferiti in un minuto</summary>
       <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono dalle schede o da Esplora.</p>
-      <div class="ap-form"><select class="ap-select" id="fam">${fam.map(f=>`<option>${esc(f.nome)}</option>`).join("")}</select>
-      <select class="ap-select" id="col"><option value="w">con il Bianco</option><option value="b">con il Nero</option></select>
+      <div class="ap-form">${scelta("fam",fam.map(f=>({v:f.nome,nome:f.nome})),(fam.find(f=>f.nome==="Partita Italiana")||fam[0]||{}).nome)}
+      ${scelta("col",[{v:"w",nome:"con il Bianco"},{v:"b",nome:"con il Nero"}],"w")}
       <button class="btn pri" id="gen">Aggiungi</button></div><div id="fb"></div></details>
     ${sez("w")}${sez("b")}`;
-  const pre=fam.findIndex(f=>f.nome==="Partita Italiana");if(pre>=0)box.querySelector("#fam").selectedIndex=pre;
   menu(box.querySelector("#mt"),[{t:"Ripassa tutte le linee, anche quelle non in scadenza",href:"#aperture/ripasso/tutto"},{t:"Scopri altre aperture",href:"#aperture"}]);
   box.querySelectorAll(".ap-mn").forEach(b=>{const l=rep.linee.find(x=>x.id===b.dataset.l);
     menu(b,[{t:"Apri in Esplora",href:"#aperture/esplora/"+l.mosse.join(",")},{t:"Elimina dai preferiti",f:()=>{R.rimuovi(rep,l.id);R.salva(rep);vistaRepertorio(box,cat)}}])});
   box.querySelector("#gen").onclick=()=>{
-    const f=box.querySelector("#fam").value,col=box.querySelector("#col").value;
+    const f=box.querySelector("#fam").dataset.v,col=box.querySelector("#col").dataset.v;
     const linee=R.generaLinee(cat,f,col,{profondita:10,largo:3});
     let n=0,c=0;
     for(const m of linee){const v=nomePosizione(cat,m);const r=R.aggiungi(rep,{colore:col,mosse:m,nome:v?v.it:f});if(r.stato==="aggiunta")n++;if(r.stato==="conflitto")c++}

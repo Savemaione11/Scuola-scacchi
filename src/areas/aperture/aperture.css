@@ -161,3 +161,9 @@ a.ap-var{text-decoration:none}
 .ap-stella:hover{color:var(--fg)}
 .ap-stella.on{color:#f2b93b;border-color:#f2b93b}
 .ap-stella.on svg{fill:currentColor}
+
+/* menu a comparsa al posto delle tendine */
+.ap-riga2 .mnu.sel{flex:1;min-width:0}
+.ap-riga2 .mnu.sel .mnu-b{width:100%}
+.ap-fl{color:var(--muted);font-size:var(--fs-s)}
+.ap-form .mnu.sel{min-width:200px}
