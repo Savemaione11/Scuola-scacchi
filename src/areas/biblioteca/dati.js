@@ -1,0 +1,31 @@
+/* Dati della Biblioteca, caricati una volta sola e tenuti in memoria tra una pagina e l'altra. */
+import {store} from "../../core/store.js";
+import {PARTITE,caricaDati} from "./partite.js";
+import {sezioneDi} from "./sezioni.js";
+const url=f=>import.meta.env.BASE_URL+"dati/biblioteca/"+f;
+const json=f=>fetch(url(f)).then(r=>r.ok?r.json():Promise.reject(r.status));
+let base=null,posizioni=null;
+
+/* Argomenti (con .sez, .dopo = argomenti che lo hanno come prerequisito), anteprime e partite. */
+export function carica(){
+  if(!base)base=Promise.all([json("argomenti.json"),json("anteprime.json").catch(()=>({arg:{},par:{}})),caricaDati()]).then(([A,anteprime])=>{
+    const per={};A.forEach(a=>{a.sez=sezioneDi(a);a.dopo=[];per[a.id]=a});
+    A.forEach(a=>a.prerequisiti.forEach(p=>per[p]&&per[p].dopo.push(a.id)));
+    return {A,per,anteprime,partite:PARTITE};
+  }).catch(e=>{base=null;throw e});
+  return base;
+}
+export function caricaPosizioni(){
+  if(!posizioni)posizioni=json("posizioni.json").then(X=>{const m={};X.forEach(x=>m[x.id]=x);return m}).catch(()=>{posizioni=null;return {}});
+  return posizioni;
+}
+
+/* Progressi di studio: argomenti studiati, salvati e visti di recente. */
+const lista=k=>store.get("biblioteca."+k,[]);
+export const studiato=id=>lista("studiati").includes(id);
+export const salvato=id=>lista("salvati").includes(id);
+export const studiati=()=>lista("studiati");
+export const salvati=()=>lista("salvati");
+export const recenti=()=>lista("recenti");
+export function alterna(k,id){const l=lista(k),i=l.indexOf(id);if(i<0)l.push(id);else l.splice(i,1);store.set("biblioteca."+k,l);return i<0}
+export function visto(id){const l=lista("recenti").filter(x=>x!==id);l.unshift(id);store.set("biblioteca.recenti",l.slice(0,12))}
