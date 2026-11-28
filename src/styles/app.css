@@ -261,7 +261,9 @@ a.on .ni{transform:scale(1.08)}
   .lesson{--bd:min(640px,max(340px,calc(100dvh - var(--lt,150px) - 24px - 64px)));grid-template-columns:var(--bd) minmax(0,1fr);gap:32px;align-items:start}
   .lesson .boardbox{width:var(--bd);max-width:var(--bd)}
   .lesson .underboard{max-width:var(--bd)}
-  .lesson>:last-child{max-height:calc(var(--bd) + 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 6px 28px 0;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
+  .lesson>:last-child{max-height:calc(var(--bd) + 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 6px 28px 0}
+  /* la dissolvenza in basso c'è solo se resta da scorrere: altrimenti coprirebbe il bordo del riquadro */
+  .lesson>:last-child.fade{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
   .lesson .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px}
   .lesson .steps button{padding:0 12px;min-height:38px;font-size:var(--fs-s)}
   .lesson .panel{padding:20px 22px}

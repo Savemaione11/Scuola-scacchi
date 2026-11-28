@@ -59,9 +59,16 @@ function misuraLezione(){
     const l=app.querySelector(".lesson");
     if(l)app.style.setProperty("--lt",Math.round(l.getBoundingClientRect().top+window.scrollY)+"px");
     else app.style.removeProperty("--lt");
+    aggiornaFade();
   });
 }
-new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true});
+/* colonna di destra della lezione: dissolvenza in basso solo se c'è ancora da scorrere */
+function aggiornaFade(){
+  const c=app.querySelector(".lesson>:last-child");
+  if(c)c.classList.toggle("fade",c.scrollHeight-c.clientHeight>4&&c.scrollTop+c.clientHeight<c.scrollHeight-4);
+}
+app.addEventListener("scroll",aggiornaFade,true);
+new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 window.addEventListener("resize",misuraLezione);
 
 function route(){
