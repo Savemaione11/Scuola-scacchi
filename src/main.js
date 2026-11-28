@@ -3,6 +3,7 @@ import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 import "@fontsource-variable/fraunces/opsz.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
+import * as home from "./areas/home/index.js";
 import * as scuola from "./areas/scuola/index.js";
 import * as allenamento from "./areas/allenamento/index.js";
 import * as aperture from "./areas/aperture/index.js";
@@ -14,18 +15,20 @@ import {initMenu} from "./core/menu.js";
 import {avviaOffline} from "./core/offline.js";
 import {avviso} from "./core/avviso.js";
 import {avviaSinc} from "./core/sinc.js";
+import {benvenuto} from "./core/benvenuto.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
-const AREAS={scuola,allenamento,aperture,gioca,biblioteca,profilo};
+const AREAS={home,scuola,allenamento,aperture,gioca,biblioteca,profilo};
 const app=document.querySelector("#app");
 let current=null;
 
 /* Voci del menu: barra laterale su PC, barra in basso su telefono. */
 const NAV=[
+  {id:"home",label:"Home",short:"Home"},
+  {id:"gioca",label:"Gioca e analizza",short:"Gioca"},
   {id:"scuola",label:"Scuola",short:"Scuola"},
   {id:"allenamento",label:"Allenamento",short:"Allenati"},
   {id:"aperture",label:"Aperture",short:"Aperture"},
-  {id:"gioca",label:"Gioca e analizza",short:"Gioca"},
   {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
   {id:"profilo",label:"Profilo",short:"Profilo"}
 ];
@@ -36,7 +39,7 @@ document.querySelector("#bottomnav").innerHTML=NAV.map(n=>voce(n,true)).join("")
 let osserva=null;
 function iconaTitolo(key){
   if(osserva){osserva.disconnect();osserva=null}
-  if(key==="scuola")return;
+  if(key==="scuola"||key==="home")return;
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
@@ -72,8 +75,8 @@ new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true,att
 window.addEventListener("resize",misuraLezione);
 
 function route(){
-  const [name,...rest]=(location.hash||"#scuola").slice(1).split("/");
-  const key=AREAS[name]?name:"scuola";
+  const [name,...rest]=(location.hash||"#home").slice(1).split("/");
+  const key=AREAS[name]?name:"home";
   const sub=key===name?rest.join("/"):"";
   document.querySelectorAll("[data-v]").forEach(a=>{const on=a.dataset.v===key;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.body.dataset.area=key;
@@ -94,3 +97,4 @@ avviaOffline(avviso);
 avviaSinc((chiavi,motivo)=>{avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
 window.addEventListener("hashchange",route);
 route();
+benvenuto();

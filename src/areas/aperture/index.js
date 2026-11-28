@@ -115,7 +115,7 @@ function vistaScheda(box,cat,sc,id){
      <div class="ap-riga2"><select class="ap-select" id="lsel" aria-label="Vedi la linea"><option value="">Linea principale</option>
        ${s.varianti.length?`<optgroup label="Varianti">${s.varianti.map((v,i)=>`<option value="v${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}
        ${s.trappole.length?`<optgroup label="Trappole">${s.trappole.map((v,i)=>`<option value="t${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}</select>
-       <span class="ap-host"><button class="btn pri" id="rp">Ai preferiti &#9662;</button></span></div></div>
+       <button type="button" class="ap-stella" id="rp" aria-pressed="false" aria-label="Aggiungi ai preferiti" title="Aggiungi ai preferiti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></div></div>
    <div class="panel ap-idea">
      <div class="ap-top"><div class="comment ap-spiega" id="sp"></div><div id="fb"></div>
        <div class="ap-tabs2" role="tablist">${[["pan","Panoramica"],["piani","Piani"],["str","Struttura"],["var","Varianti ("+s.varianti.length+")"],...(s.trappole.length?[["trap","Trappole ("+s.trappole.length+")"]]:[]),...(fig.length?[["app","Approfondimenti ("+fig.length+")"]]:[])].map(([k,t],i)=>`<button type="button" role="tab" data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("")}</div></div>
@@ -142,7 +142,7 @@ function vistaScheda(box,cat,sc,id){
   const board=new Board(box.querySelector("#bd"),{});
   let linea=princ,ply=s.spiega?0:princ.length,titolo="Linea principale",desc="";
   const trova=g=>g[0]==="v"?s.varianti[+g.slice(1)]:s.trappole[+g.slice(1)];
-  function draw(){
+  let draw=function(){
     const {g,last}=replay(linea,ply);board.setFen(g.fen());board.last=last;board.render();
     const sp=box.querySelector("#sp");
     if(linea===princ&&s.spiega)sp.innerHTML=ply?`<b>${Math.ceil(ply/2)}${ply%2?".":"..."} ${it(linea[ply-1])}</b> ${esc(s.spiega[ply-1])}`:`<b>Mossa per mossa.</b> Premi la freccia &rarr; per vedere come nasce la ${esc(s.t)}: ogni mossa ha la sua spiegazione.`;
@@ -166,14 +166,19 @@ function vistaScheda(box,cat,sc,id){
   box.querySelector("#pf").onclick=()=>{ferma();ply=Math.min(linea.length,ply+1);draw()};
   keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"){ferma();ply=Math.max(0,ply-1);draw()}if(e.key==="ArrowRight"){ferma();ply=Math.min(linea.length,ply+1);draw()}};
   window.addEventListener("keydown",keyH);
-  const add=col=>{const rep=R.leggi();const mm=ply?linea.slice(0,ply):linea;
+  const col=colDi(s),stella=box.querySelector("#rp");
+  const corr=()=>ply?linea.slice(0,ply):linea;
+  const nei=()=>R.leggi().linee.filter(l=>l.colore===col&&corr().length&&corr().every((m,i)=>l.mosse[i]===m));
+  const aggStella=()=>{const on=nei().length>0;stella.classList.toggle("on",on);stella.setAttribute("aria-pressed",on);const t=on?"Togli dai preferiti":"Aggiungi ai preferiti";stella.setAttribute("aria-label",t);stella.title=t};
+  stella.onclick=()=>{const rep=R.leggi(),mm=corr(),fb=box.querySelector("#fb"),gia=nei();
+    if(gia.length){gia.forEach(l=>R.rimuovi(rep,l.id));R.salva(rep);fb.innerHTML=`<div class="fb info">Tolta dai preferiti.</div>`;aggStella();return}
     const r=R.aggiungi(rep,{colore:col,mosse:mm,nome:s.t+(titolo!=="Linea principale"?": "+titolo:"")});
-    esito(box.querySelector("#fb"),r,rep,col,mm,s.t)};
+    esito(fb,r,rep,col,mm,s.t);aggStella()};
   menu(box.querySelector("#mn"),()=>[
     {t:"Riproduci la linea",f:avvia},{t:"Torna all'inizio",f:()=>{ferma();ply=0;draw()}},{t:"Vai alla fine",f:()=>{ferma();ply=linea.length;draw()}},
     {t:"Capovolgi la scacchiera",f:()=>{board.orient=board.orient==="w"?"b":"w";draw()}},{sep:true},
     {t:"Esplora da questa posizione",href:"#aperture/esplora/"+linea.slice(0,ply).join(",")}]);
-  menu(box.querySelector("#rp"),[{t:"Nei preferiti del Bianco",f:()=>add("w")},{t:"Nei preferiti del Nero",f:()=>add("b")}]);
+  const draw0=draw;draw=function(){draw0();aggStella()};
   draw();
 }
 
