@@ -10,5 +10,5 @@ export const LEVELS=[
  {n:6,t:'Esperto',d:'Oltre 2100. Calcolo profondo, studi, preparazione, autoanalisi.',u:[['Calcolo alla Dvoretsky','dvoretsky'],['Studi artistici','studi'],['Analisi delle proprie partite','autoanalisi']]}
 ];
 for(const l of LEVELS)for(const u of (EXTRA[l.n]||[]))if(!l.u.some(x=>x[1]===u[1]))l.u.push(u);
-export const TRACKS=['Tutti','Tattica','Strategia','Finali','Aperture','Calcolo','Partite magistrali','Psicologia'];
+export const TRACKS=['Tutti','Tattica','Strategia','Finali','Aperture','Calcolo','Partite magistrali','Psicologia','Storia'];
 export const TUTTE=LEVELS.flatMap(l=>l.u.map(([nome,id])=>({id,nome,livello:l.n,livelloNome:l.t})));
