@@ -10478,5 +10478,765 @@
   "soluzione": "c6c7 d5d6 b6b5 d6d5 b5b4 d5d4 b4b3 d4d3 b3c2 d3d4 c7c8r",
   "spiegazione": "Il pedone c7 vuole promuovere, ma il Nero lo ferma con una serie di scacchi di Torre. Alla fine il Re bianco si rifugia in c2 e il pedone promuove a Torre, non a Donna: con la Donna il Nero riesce a pattare, mentre con la Torre il Bianco vince. È l'esempio classico di sottopromozione, cioè promuovere a un pezzo diverso dalla Donna.",
   "fonte": "Posizione classica (fatto), verificata con Stockfish e chess.js; spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-pea-1",
+  "fen": "n4K2/1Nb1B3/B1kP1N2/2P5/8/5p2/8/2Q5 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "e7d8 c7d6 c5d6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ad8 Axd6+ cxd6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-pea-3",
+  "fen": "8/Kp1P4/pR4p1/2kB1nN1/6Rr/4r1Q1/4N3/2B1b3 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "d5b3 f5g3 c1e3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ab3 Cxg3 Axe3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-pea-9",
+  "fen": "4b1R1/1BKnpp2/4N2p/3N1k1P/2Q1p3/1n2P3/7B/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "b7c8 f5e6 c4e4",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ac8 Rxe6 Dxe4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-pea-12",
+  "fen": "4NB1n/1pn1r3/8/b2pk2r/3N4/4Pp2/K1Q3R1/1B6 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "c2h7 e7e8 h7g7",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh7 Txe8 Dg7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-pea-23",
+  "fen": "8/1K6/2p5/1kb5/6Q1/2BP4/b7/5B2 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "f1g2 c5f8 g2c6 b5c5 g4d4",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ag2 Af8 Axc6+ Rc5 Dd4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-1",
+  "fen": "8/8/3K4/2P1P3/1B1k1P2/N5QP/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "b4d2 d4e4 d6e6 e4d4 g3e3",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ad2 Re4 Re6 Rd4 De3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-4",
+  "fen": "8/1Pkpp3/2P2N2/2P2p2/2P2p2/2P2p2/2K2P2/1NBBR3 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "e1e7 c7c6 b7b8q c6c5 b8c7",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Txe7 Rxc6 b8=Q Rxc5 Dc7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-6",
+  "fen": "8/2pKppp1/3p2p1/3p4/3kP3/3P4/3B4/2NBN3 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "c1b3 d4e5 e1f3 e5f6 d2g5",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Cb3+ Re5 Cf3+ Rf6 Ag5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-10",
+  "fen": "8/8/1PK3pp/2pp1PP1/2p1k1P1/2p3P1/1NPP1BPN/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "b2a4 h6g5 c6d6 g6f5 a4c5",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ca4 hxg5 Rd6 gxf5 Cxc5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-17",
+  "fen": "8/8/k5N1/1N3R2/2P1B3/3K4/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "f5f6 a6a5 d3c3 a5a4 f6a6",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Tf6+ Ra5 Rc3 Ra4 Ta6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-18",
+  "fen": "8/2P3P1/3P1k2/4N3/4K3/4B3/4P3/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "g7g8r f6e6 g8g6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: g8=R Re6 Tg6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-19",
+  "fen": "8/8/1pPkN3/3P4/2P5/1NBRK3/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "c3f6 b6b5 c4c5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Af6 b5 c5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-22",
+  "fen": "8/K7/6B1/N1kN2B1/4P3/3P4/2P5/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "a5b7 c5c6 g6e8",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Cb7+ Rc6 Ae8#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-37",
+  "fen": "8/8/3pp1K1/8/6k1/6Pp/2B1p2P/4BbN1 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "c2e4 f1g2 e4g2 h3g2 h2h3",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ae4 Ag2 Axg2 hxg2 h3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-86",
+  "fen": "8/2K5/8/2Nk4/8/4Q3/4P3/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "c5a6 d5c4 e3d3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ca6 Rc4 Dd3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-102",
+  "fen": "7Q/5PK1/p2P1PpP/5Pk1/P5p1/6P1/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "h8c8 g6f5 a4a5 g5h5 c8f5",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dc8 gxf5 a5 Rh5 Dxf5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-108",
+  "fen": "1nk5/8/P1B1K3/3N4/2N5/8/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "c4d6 c8d8 d6f7 d8c8 c6b7",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Cd6+ Rd8 Cf7+ Rc8 Ab7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-wil-110",
+  "fen": "8/p7/p7/k2N4/8/P7/1PPK4/4B3 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "c2c4 a5a4 d2c2 a6a5 d5c3",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: c4 Ra4 Rc2 a5 Cc3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-19",
+  "fen": "8/4KQ2/8/8/4k3/4P3/1B6/2N5 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "b2e5 e4e5 f7e6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ae5 Rxe5 De6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-20",
+  "fen": "2k5/4BK2/8/6b1/4Q3/8/8/3R4 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "d1d7 c8d7 e4b7",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Td7 Rxd7 Db7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-25",
+  "fen": "8/b1R2p2/8/2n5/2kN4/2P5/3K2Q1/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "g2a8 a7b8 a8a2",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Da8 Ab8 Da2#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-26",
+  "fen": "8/8/3Qb3/3R2n1/1Pn1kB2/2P2pK1/5P2/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "d6a6 e6d5 a6g6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Da6 Axd5 Dg6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-27",
+  "fen": "4r2B/5b2/8/8/1N1R2B1/Ppk5/8/1KN5 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "g4e6 e8h8 d4d3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ae6 Txh8 Td3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-28",
+  "fen": "1Rn5/8/pb6/k2p4/1N1P4/6Q1/4K3/3B4 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "g3c7 b6c7 b4c6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dc7 Axc7 Cc6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-30",
+  "fen": "3kn2R/2p5/1N6/2Q2b2/6p1/6K1/B7/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "c5c6 c7b6 h8e8",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dc6 cxb6 Txe8#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-31",
+  "fen": "8/8/8/2p1N2p/2P1p2P/4k3/1N6/3K1Q2 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "f1g1 e3f4 g1g5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dg1+ Rf4 Dg5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-33",
+  "fen": "7b/3B4/3QNk2/5P2/7P/8/1p6/1K6 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "d7c8 f6f5 e6g5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ac8 Rxf5 Cg5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-35",
+  "fen": "2n5/5K2/2p2B2/1Np2k2/4bp2/7P/8/1B1R4 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "d1d3 e4d3 b1d3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Td3 Axd3 Axd3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-37",
+  "fen": "6b1/p1np4/3kpB2/2p1N3/7r/5B2/7P/1Q3K2 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "b1h7 g8h7 e5f7",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh7 Axh7 Cf7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-39",
+  "fen": "8/4rp2/3p1N2/4k3/Q4NK1/3P4/1b1n4/6B1 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "a4e8 e7e8 f6d7",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: De8 Txe8 Cd7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-40",
+  "fen": "2K5/3N4/p1k1p3/5N1B/2P4Q/1R2b3/3r4/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "h4d4 e3d4 h5f3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dd4 Axd4 Af3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-42",
+  "fen": "5n2/2Q1p3/1p6/1R6/p2k2Kp/8/2B2P2/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "c2e4 d4e4 c7c4",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ae4 Rxe4 Dc4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-68",
+  "fen": "8/2B5/3p1K2/p2k4/3N2Q1/5P2/2P5/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "g4e4 d5c5 e4c6 c5d4 c7b6",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: De4+ Rc5 Dc6+ Rxd4 Ab6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-74",
+  "fen": "1B6/2r5/3k1P1N/6pb/2p1Q3/2Kpp3/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "e4c4 d6d7 c4c7 d7e8 c7c8",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dxc4 Rd7 Dxc7+ Re8 Dc8#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-85",
+  "fen": "1Qn4b/8/8/1RNb2B1/2k1p3/3p4/1P4N1/7K w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "b5b4 c4c5 g5e7 c8e7 b8b6",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Tb4+ Rxc5 Ae7+ Cxe7 Db6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-hea-108",
+  "fen": "2N5/3n4/4p3/P3knKp/R2p4/8/6B1/4BN2 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "f1e3 d4e3 e1c3 f5d4 c3d4",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ce3 dxe3 Ac3+ Cd4 Axd4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-1",
+  "fen": "B7/3K1N2/1Q5p/p2P1nq1/5kN1/3r1r1P/1B2P3/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "b2e5 f4e4 b6e3 g5e3 g4f6",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ae5+ Re4 De3+ Dxe3 Cf6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-2",
+  "fen": "1K6/5N1n/5n2/5k2/1Q3N2/8/6RP/4q3 w - - 0 1",
+  "titolo": "Problema: matto in 4",
+  "tema": "mateIn5",
+  "livello": 6,
+  "soluzione": "f7d6 f5e5 g2e2 f6e4 b4e4 e5d6 e4d5",
+  "spiegazione": "Il Bianco muove e dà matto in 4. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Cd6+ Re5 Te2+ Ce4 Dxe4+ Rxd6 Dd5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-3",
+  "fen": "n4N2/7p/4PR2/7p/4k2p/7P/2pR1P2/2Kb1N2 w - - 0 1",
+  "titolo": "Problema: matto in 4",
+  "tema": "mateIn5",
+  "livello": 6,
+  "soluzione": "d2d7 e4e5 f1d2 e5f6 f2f4 a8b6 d7f7",
+  "spiegazione": "Il Bianco muove e dà matto in 4. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Td7 Re5 Cd2 Rxf6 f4 Cb6 Tf7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-4",
+  "fen": "8/8/7K/8/4Q3/6pR/1kP5/RB2B3 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "e4h1 b2a1 e1c3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh1 Rxa1 Ac3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-6",
+  "fen": "8/8/5N2/4B2B/8/N7/8/2k3K1 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "f6d7 c1d2 d7c5 d2e3 a3c4",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Cd7 Rd2 Cc5 Re3 Cc4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-14",
+  "fen": "8/4KR2/4p3/1N6/2b1kB2/3R4/4np2/Q3n3 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "a1h8 e4d3 h8h7",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh8 Rxd3 Dh7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-25",
+  "fen": "Q7/K1Bp4/4n3/N1k1P3/8/3n4/N7/3B1b2 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "c7b6 c5b5 a5b7 d3e5 b7d6",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ab6+ Rb5 Cb7 Cxe5 Cd6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-42",
+  "fen": "8/8/3B2p1/6K1/1PPkp3/2RnN2Q/8/nN6 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "h3h5 d4e3 d6c5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh5 Rxe3 Ac5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-49",
+  "fen": "8/8/8/8/K4p1B/2Q5/6pp/6Nk w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "c3h8 h2g1q h4g3 g1h2 h8h2",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh8 hxg1=Q Ag3+ Dh2 Dxh2#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-52",
+  "fen": "8/8/5r2/4B3/8/N7/4pP1Q/2k1K3 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "h2h8 f6f2 h8c8",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh8 Txf2 Dc8#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-54",
+  "fen": "7Q/3P4/8/4K3/R3b2P/3B3k/6R1/4N3 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "h8a8 e4a8 d3f5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Da8 Axa8 Af5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-55",
+  "fen": "1B6/2r5/1n1R4/3pk1p1/3N2K1/QB3P2/3P4/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "a3a7 c7a7 d4c6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Da7 Txa7 Cc6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-58",
+  "fen": "8/8/N7/3pkBK1/2n5/B7/2Q5/5N2 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "c2a4 c4a3 a4f4",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Da4 Cxa3 Df4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-61",
+  "fen": "k4K2/8/2P5/8/B7/8/5Q1B/R1r4b w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "f2e1 h1c6 a4c6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: De1 Axc6 Axc6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-66",
+  "fen": "Q7/B3N3/5q2/1P1B4/Pk6/8/1P3p2/RR3K2 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "a8h8 f6h8 e7c6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh8 Dxh8 Cc6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-70",
+  "fen": "4Q3/1R3P2/pP1p4/K2k4/6PB/4P3/2P5/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "e8a8 d5e6 b7e7",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Da8 Re6 Te7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-71",
+  "fen": "1Q6/4n3/3pp3/4k2K/8/2P3N1/5R2/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "b8e8 e7g8 f2f5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: De8 Cg8 Tf5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-74",
+  "fen": "Q7/4Rn2/8/4nk1K/2B5/4p3/4N3/6N1 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "a8a1 e5c4 a1f1",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Da1 Cxc4 Df1#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-75",
+  "fen": "8/4N3/1P1k1p2/4RB2/8/3Kn1Q1/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "g3e1 d6e5 e1g3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: De1 Rxe5 Dg3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-76",
+  "fen": "8/1K3B2/5P2/p1k5/P6Q/2Np4/3n4/B7 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "h4e1 c5d6 e1e7",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: De1 Rd6 De7#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-77",
+  "fen": "8/p3B3/1p6/3Q4/p3p3/2k4b/4B3/1K6 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "d5g5 h3c8 g5e3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dg5 Ac8 De3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-mer-100",
+  "fen": "8/n7/8/R3B1n1/1p5N/1k1B4/4P3/3K4 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "d3h7 g5h7 h4f3 h7f8 f3d2",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Ah7 Cxh7 Cf3 Cf8 Cd2#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin2-5",
+  "fen": "8/4p2N/5p2/2Q1nP1p/1B2K2k/3R2R1/4N2b/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "c5e5 h2g3 e5g3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dxe5 Axg3 Dxg3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin2-6",
+  "fen": "4N2n/4b2k/Q5p1/1r4P1/1p1BN3/p7/8/K7 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "a6f6 e7f6 e4f6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Df6 Axf6 C4xf6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin2-7",
+  "fen": "8/6p1/3K2Q1/8/3kp3/1n6/4B3/5R2 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "f1f3 e4f3 g6d3",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Tf3 exf3 Dd3#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin2-8",
+  "fen": "5Q2/8/8/3pp3/4k3/1K6/8/5R2 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "f1f3 e4d4 f8b4",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Tf3 Rd4 Db4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin2-9",
+  "fen": "8/1n1b4/7R/2pkN1n1/5Q2/3K4/8/8 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "e5c6 d7c6 f4g5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Cc6 Axc6 Dxg5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin2-15",
+  "fen": "8/4bQ1b/N1p4r/1pr2R1p/1Pp1k2P/5RpN/4B3/2K5 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "f5d5 e7h4 a6c5",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Td5 Axh4 Cxc5#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin2-16",
+  "fen": "8/8/2p5/K2kBP2/1QN5/4p3/2R1p1P1/4R3 w - - 0 1",
+  "titolo": "Problema: matto in 2",
+  "tema": "mateIn2",
+  "livello": 4,
+  "soluzione": "b4b1 d5c5 c4b6",
+  "spiegazione": "Il Bianco muove e dà matto in 2. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Db1 Rc5 Cb6#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin3-6",
+  "fen": "5R2/8/2k5/8/2KPp3/4B3/8/7b w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "f8f7 c6d6 d4d5 d6e5 e3f4",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Tf7 Rd6 d5 Re5 Af4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin3-9",
+  "fen": "2qN3n/8/2ppn2R/3k3N/b1Rp3b/3P1K2/5P2/7B w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "h6e6 c8e6 f3f4 e6e4 h1e4",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Txe6 Dxe6 Rf4+ De4+ Axe4#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "prob-chn-mattiin3-10",
+  "fen": "8/2p5/2p5/1p6/2N5/3kNK2/B4p1Q/8 w - - 0 1",
+  "titolo": "Problema: matto in 3",
+  "tema": "mateIn3",
+  "livello": 5,
+  "soluzione": "h2f2 b5c4 e3c4 d3c3 f2d2",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dxf2 bxc4 Cxc4 Rc3 Dd2#.",
+  "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-1",
+  "fen": "7Q/4k1p1/p7/4r3/8/3q1P2/1P3P1P/R4RK1 b - - 0 39",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "e5g5 g1h1 d3f3",
+  "spiegazione": "Il Nero sembrerebbe voler riprendere subito (Dxf3), ma prima c'è Tg5+, che cambia tutto: il motore valuta Tg5+ matto in 2 contro una posizione persa per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-2",
+  "fen": "2R2rk1/5ppp/3qpn2/n7/3P4/4rPPP/4N1B1/2Q2RK1 w - - 0 24",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "c8f8 d6f8 c1e3",
+  "spiegazione": "Il Bianco sembrerebbe voler riprendere subito (Dxe3), ma prima c'è Txf8+, che cambia tutto: il motore valuta Txf8+ +4.0 pedoni contro parità per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-3",
+  "fen": "r5r1/1p1k1p2/p3b3/3Bb3/8/P2Q3q/1P3PP1/R4RK1 w - - 0 25",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "d5e6 d7e6 d3h3",
+  "spiegazione": "Il Bianco sembrerebbe voler riprendere subito (Dxh3), ma prima c'è Axe6+, che cambia tutto: il motore valuta Axe6+ +6.5 pedoni contro -1.1 pedoni per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-4",
+  "fen": "2kr2r1/1pp1bp1p/p1n5/3NP2q/3PnPp1/4B1R1/PPB1QP1P/R6K b - - 0 19",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "e4g3 f2g3 d8d5",
+  "spiegazione": "Il Nero sembrerebbe voler riprendere subito (Txd5), ma prima c'è Cxg3+, che cambia tutto: il motore valuta Cxg3+ +1.6 pedoni contro -2.8 pedoni per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-5",
+  "fen": "8/p1r3pk/8/3R4/2Rp4/3r1P2/P3K1PP/8 b - - 0 36",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "d3e3 e2d2 c7c4",
+  "spiegazione": "Il Nero sembrerebbe voler riprendere subito (Txc4), ma prima c'è Te3+, che cambia tutto: il motore valuta Te3+ +3.4 pedoni contro -0.3 pedoni per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-6",
+  "fen": "4r1k1/pp2qR2/3p2pB/2nP4/P1P5/2P5/5QPP/4rRK1 b - - 0 24",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "e1f1 g1f1 e7f7 f2f7 g8f7",
+  "spiegazione": "Il Nero sembrerebbe voler riprendere subito (Dxf7), ma prima c'è Txf1+, che cambia tutto: il motore valuta Txf1+ +3.9 pedoni contro un matto subito per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-7",
+  "fen": "r1b2rk1/ppp3pp/2n5/3n4/4p2q/P1P1b2P/1P2BPPN/RN1Q1RK1 w - - 0 13",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "d1d5 g8h8 f2e3",
+  "spiegazione": "Il Bianco sembrerebbe voler riprendere subito (fxe3), ma prima c'è Dxd5+, che cambia tutto: il motore valuta Dxd5+ +2.3 pedoni contro -0.7 pedoni per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "inter-8",
+  "fen": "r3k2r/pp1q1ppp/8/3Qb3/8/2N5/PP3PPP/R3K2R b KQkq - 0 14",
+  "titolo": "Mossa intermedia",
+  "tema": "intermezzo",
+  "livello": 4,
+  "soluzione": "e5c3 b2c3 d7d5",
+  "spiegazione": "Il Nero sembrerebbe voler riprendere subito (Dxd5), ma prima c'è Axc3+, che cambia tutto: il motore valuta Axc3+ +5.5 pedoni contro parità per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
  }
 ]

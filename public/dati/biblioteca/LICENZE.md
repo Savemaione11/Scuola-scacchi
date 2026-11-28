@@ -12,4 +12,5 @@ Le posizioni `tat-NNN` e `fin-NNN` sono posizioni (fatti) con soluzione calcolat
 Le posizioni `tac-NNN`, `mat-NNN` e `bril-NNN` sono posizioni (fatti: disposizione dei pezzi) con soluzione controllata con Stockfish e chess.js: per i matti la soluzione arriva fino al matto e `mosse_giuste` elenca tutte le prime mosse equivalenti; per le altre sono le prime quattro semimosse. Spiegazioni scritte per il progetto. Il repository non contiene testi, diagrammi o scansioni di libri.
 
 - Posizioni «ill-*»: costruite per il progetto (matti di base, stallo, matto arabo) e due studi classici (Réti, Saavedra, fatti storici); verificate con chess.js e Stockfish, testi scritti per il progetto.
-- `esempi-lichess.json`: puzzle Lichess (CC0) con tema «intermezzo» scelti per l'argomento «La mossa intermedia» (id, FEN, mosse UCI, punteggio, temi).
+
+- Le posizioni `prob-…` sono problemi di matto (matto in 2, 3 e 4 mosse) tratti da raccolte storiche di dominio pubblico: sono fatti (disposizione dei pezzi), la chiave è stata verificata con chess.js e controllata con Stockfish. Le posizioni `inter-…` vengono da partite reali del database Lichess (CC0) con confronto Stockfish 15.1. Le partite `greco-…` sono linee dimostrative tramandate nelle raccolte di Greco (dominio pubblico), con giocatori ignoti; mosse verificate con chess.js. Spiegazioni scritte per il progetto.
