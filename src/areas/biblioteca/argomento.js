@@ -19,7 +19,7 @@ export const unitaDi=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita||x.
 const NOMI_TEMA={mateIn1:"Matto in una",mateIn2:"Matto in due",mateIn3:"Matto in tre",mateIn5:"Matto lungo",fork:"Doppio attacco",pin:"Inchiodatura",skewer:"Infilata",discoveredAttack:"Attacco di scoperta",
   deflection:"Deviazione",attraction:"Attrazione",clearance:"Sgombero",interference:"Interferenza",sacrifice:"Sacrificio",promotion:"Promozione",advancedPawn:"Pedone avanzato",quietMove:"Mossa tranquilla",
   pawnEndgame:"Finale di pedoni",rookEndgame:"Finale di Torre",endgame:"Finale",crushing:"Colpo decisivo",advantage:"Vantaggio",equality:"Salvare la patta",hangingPiece:"Pezzo in presa",capturingDefender:"Eliminare il difensore",
-  trappedPiece:"Pezzo intrappolato",backRankMate:"Matto del corridoio",xRayAttack:"Raggio X",smotheredMate:"Matto soffocato",exposedKing:"Re esposto",attackingF2F7:"Attacco a f7",bishopEndgame:"Finale d'Alfiere",
+  intermezzo:"Mossa intermedia",trappedPiece:"Pezzo intrappolato",backRankMate:"Matto del corridoio",xRayAttack:"Raggio X",smotheredMate:"Matto soffocato",exposedKing:"Re esposto",attackingF2F7:"Attacco a f7",bishopEndgame:"Finale d'Alfiere",
   knightEndgame:"Finale di Cavallo",queenEndgame:"Finale di Donna",defensiveMove:"Difesa",zugzwang:"Zugzwang",middlegame:"Mediogioco",opening:"Apertura",long:"Calcolo lungo",veryLong:"Calcolo molto lungo"};
 
 /* Il testo: paragrafi, con le case (e4, Cf3, …) che si accendono sulla scacchiera. */
