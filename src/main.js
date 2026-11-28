@@ -6,7 +6,6 @@ import "./styles/app.css";
 import * as home from "./areas/home/index.js";
 import * as scuola from "./areas/scuola/index.js";
 import * as allenamento from "./areas/allenamento/index.js";
-import * as aperture from "./areas/aperture/index.js";
 import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
@@ -18,7 +17,7 @@ import {avviaSinc} from "./core/sinc.js";
 import {benvenuto} from "./core/benvenuto.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
-const AREAS={home,scuola,allenamento,aperture,gioca,biblioteca,profilo};
+const AREAS={home,scuola,allenamento,gioca,biblioteca,profilo};
 const app=document.querySelector("#app");
 let current=null;
 
@@ -28,7 +27,6 @@ const NAV=[
   {id:"gioca",label:"Gioca e analizza",short:"Gioca"},
   {id:"scuola",label:"Scuola",short:"Scuola"},
   {id:"allenamento",label:"Allenamento",short:"Allenati"},
-  {id:"aperture",label:"Aperture",short:"Aperture"},
   {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
   {id:"profilo",label:"Profilo",short:"Profilo"}
 ];
@@ -75,7 +73,9 @@ new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true,att
 window.addEventListener("resize",misuraLezione);
 
 function route(){
-  const [name,...rest]=(location.hash||"#home").slice(1).split("/");
+  let [name,...rest]=(location.hash||"#home").slice(1).split("/");
+  /* le Aperture sono una sezione dell'Allenamento: i vecchi indirizzi #aperture/... restano validi */
+  if(name==="aperture"){rest=["aperture",...rest];name="allenamento"}
   const key=AREAS[name]?name:"home";
   const sub=key===name?rest.join("/"):"";
   document.querySelectorAll("[data-v]").forEach(a=>{const on=a.dataset.v===key;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});

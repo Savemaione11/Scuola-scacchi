@@ -1,0 +1,91 @@
+/* Le sezioni dell'allenamento, nell'ordine in cui un maestro le farebbe studiare:
+   prima le abilità di base (tattica, matti), poi le tre fasi della partita, poi il calcolo.
+   Ogni sezione ha un'emoji, un colore e i temi dei puzzle che le appartengono. */
+
+export const CATEGORIE = [
+  { id: 'aperture', emoji: '📖', nome: 'Aperture', colore: '#46bfa5', fase: 'apertura',
+    breve: 'Idee, schede e i tuoi preferiti da ripassare',
+    temi: [['Puzzle d’apertura', ['opening']]] },
+  { id: 'tattica', emoji: '⚔️', nome: 'Tattica', colore: '#ec6b57', fase: 'base',
+    breve: 'Doppi attacchi, inchiodature e combinazioni',
+    temi: [
+      ['I colpi di base', ['hangingPiece', 'fork', 'pin', 'skewer', 'discoveredAttack', 'trappedPiece']],
+      ['Le combinazioni', ['capturingDefender', 'deflection', 'attraction', 'sacrifice', 'clearance', 'interference', 'xRayAttack']],
+    ] },
+  { id: 'matti', emoji: '👑', nome: 'Matti', colore: '#e9b04a', fase: 'base',
+    breve: 'Dal matto in una al matto in cinque',
+    temi: [
+      ['Quante mosse', ['mateIn1', 'mateIn2', 'mateIn3', 'mateIn5']],
+      ['Schemi da riconoscere', ['backRankMate', 'smotheredMate', 'attackingF2F7', 'exposedKing']],
+    ] },
+  { id: 'strategia', emoji: '🧭', nome: 'Mediogioco', colore: '#c79ae0', fase: 'mediogioco',
+    breve: 'Mosse tranquille, difesa e sfruttamento del vantaggio',
+    temi: [
+      ['Pensare la posizione', ['middlegame', 'quietMove', 'defensiveMove', 'zugzwang']],
+      ['Vantaggio e risorse', ['advantage', 'crushing', 'equality']],
+    ] },
+  { id: 'finali', emoji: '🏁', nome: 'Finali', colore: '#7eb3e0', fase: 'finale',
+    breve: 'Finali teorici contro la difesa perfetta e puzzle di finale',
+    temi: [
+      ['Puzzle di finale', ['pawnEndgame', 'rookEndgame', 'bishopEndgame', 'knightEndgame', 'queenEndgame', 'endgame']],
+      ['Pedoni che corrono', ['advancedPawn', 'promotion']],
+    ] },
+  { id: 'calcolo', emoji: '🧠', nome: 'Calcolo', colore: '#a3c862', fase: 'base',
+    breve: 'Scacchiera a mente e combinazioni lunghe',
+    temi: [['Combinazioni lunghe', ['long', 'veryLong']]] },
+];
+
+/* Esercizi trasversali: stanno sotto le sezioni per argomento. */
+export const ESERCIZI = [
+  { id: 'puzzle', emoji: '🧩', nome: 'Puzzle', colore: '#f08a5d', breve: 'Puzzle su misura, puzzle del giorno, test d’ingresso' },
+  { id: 'ripasso', emoji: '🔁', nome: 'Ripasso', colore: '#e9b04a', breve: 'Quello che hai sbagliato torna al momento giusto' },
+];
+
+export const RIEPILOGO = { id: '', emoji: '🏠', nome: 'Riepilogo' };
+
+export const categoria = id => CATEGORIE.find(c => c.id === id) || ESERCIZI.find(c => c.id === id) || null;
+export const temiDi = c => (c && c.temi ? c.temi.flatMap(([, t]) => t) : []);
+export const categoriaDelTema = t => CATEGORIE.find(c => temiDi(c).includes(t)) || null;
+
+/* Una riga per tema, con la voce del maestro: che cosa si allena e che cosa cercare. */
+export const SPIEGA = {
+  hangingPiece: 'Un pezzo lasciato senza difesa: prima di tutto, guarda che cosa è in presa.',
+  fork: 'Un solo pezzo attacca due bersagli: l’avversario ne salva uno solo.',
+  pin: 'Il pezzo davanti non può muoversi senza scoprire quello più prezioso dietro.',
+  skewer: 'L’inchiodatura al contrario: davanti c’è il pezzo grosso, che deve spostarsi.',
+  discoveredAttack: 'Sposti un pezzo e scopri l’attacco di quello che stava dietro.',
+  trappedPiece: 'Un pezzo senza case di fuga: attaccalo e cade da solo.',
+  capturingDefender: 'Elimina il pezzo che difende, poi prendi quello che era difeso.',
+  deflection: 'Allontana il difensore dalla casa o dal pezzo che proteggeva.',
+  attraction: 'Attira un pezzo avversario sulla casa dove diventa un bersaglio.',
+  sacrifice: 'Dai materiale per ottenere di più: matto, promozione o un attacco vincente.',
+  clearance: 'Togli di mezzo un tuo pezzo per liberare una casa o una linea.',
+  interference: 'Metti un pezzo fra il difensore e ciò che difende: il collegamento si spezza.',
+  xRayAttack: 'Un pezzo agisce attraverso un altro, come se lo vedesse in trasparenza.',
+  mateIn1: 'Il colpo finale: trova lo scacco che non lascia scampo.',
+  mateIn2: 'Una mossa che prepara, una che chiude. Guarda prima gli scacchi.',
+  mateIn3: 'Tre mosse forzate: scacchi e catture finché il Re non ha più case.',
+  mateIn5: 'Sequenze lunghe di matto: ogni mossa deve essere forzante.',
+  backRankMate: 'Il Re chiuso dai suoi pedoni sull’ultima traversa.',
+  smotheredMate: 'Il Cavallo dà matto a un Re soffocato dai suoi stessi pezzi.',
+  attackingF2F7: 'La casa più debole all’inizio: f7 (o f2), difesa solo dal Re.',
+  exposedKing: 'Un Re senza riparo: apri le linee e porta i pezzi all’attacco.',
+  middlegame: 'Posizioni di mediogioco con un’idea concreta da trovare.',
+  quietMove: 'Nessuno scacco, nessuna cattura: eppure è la mossa che decide.',
+  defensiveMove: 'Non sempre si attacca: trova la difesa che tiene in piedi la posizione.',
+  zugzwang: 'L’avversario deve muovere, e ogni sua mossa peggiora le cose.',
+  advantage: 'Hai qualcosa in più: trova la mossa che lo rende concreto.',
+  crushing: 'La posizione è vinta: scegli la strada più netta, senza regalare nulla.',
+  equality: 'Sei in difficoltà: trova l’unica mossa che salva la partita.',
+  opening: 'Errori delle prime mosse e trappole: impara a punirli.',
+  pawnEndgame: 'Opposizione, quadrato, case critiche: ogni tempo conta.',
+  rookEndgame: 'I finali più frequenti: Torre attiva, Re vicino ai pedoni.',
+  bishopEndgame: 'Alfiere buono e cattivo, case del colore giusto.',
+  knightEndgame: 'Il Cavallo è lento: conta bene le mosse per arrivare in tempo.',
+  queenEndgame: 'Scacchi perpetui e Re che si nasconde: precisione assoluta.',
+  endgame: 'Finali misti: Re attivo, pedoni passati, tecnica.',
+  advancedPawn: 'Un pedone vicino alla promozione vale quanto un pezzo.',
+  promotion: 'Porta il pedone a Donna, anche a costo di un sacrificio.',
+  long: 'Quattro mosse o più: calcola fino in fondo prima di muovere.',
+  veryLong: 'Sequenze molto lunghe: la vera prova del calcolo.',
+};

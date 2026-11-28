@@ -1,101 +1,406 @@
-/* Area «Allenamento»: test d'ingresso, puzzle adattivi per tema, ripasso dilazionato (FSRS), profilo delle debolezze. */
+/* Area «Allenamento»: un riepilogo e un sottomenu di sezioni (aperture, tattica, matti, mediogioco, finali, calcolo),
+   più i puzzle su misura e il ripasso. Su PC il sottomenu sta a sinistra, su telefono è una fila di schede in alto. */
 import './allenamento.css';
-import { menu, scelta } from '../../core/menu.js';
 import { giocaPuzzle } from './sessione.js';
 import { ripassa, votoPuzzle } from './fsrs.js';
 import { registra, debolezze, TEMI } from './profilo.js';
 import * as ing from './ingresso.js';
-import { elencoFinali, giocaFinale, finaliDaRipassare } from './finali.js';
+import { finaliHtml, giocaFinale, finaliDaRipassare, mini } from './finali.js';
 import * as cieca from './cieca.js';
 import { caricaIndice, caricaTema, piuVicino } from './puzzle.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
-import { nomeLivello } from '../../core/livelli.js';
+import { proponi, puzzleDelGiorno } from './api.js';
+import { CATEGORIE, ESERCIZI, RIEPILOGO, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
+import * as aperture from '../aperture/index.js';
+import * as R from '../aperture/repertorio.js';
+import * as S from '../aperture/srs.js';
+import { store } from '../../core/store.js';
+import { nomeLivello, pips } from '../../core/livelli.js';
+import { salvaCopia, annullaCaricamento } from '../../core/backup.js';
+import { avviso } from '../../core/avviso.js';
 
-const GRUPPI = [
-  ['Matti', ['mateIn1', 'mateIn2', 'mateIn3', 'mateIn5', 'backRankMate', 'smotheredMate']],
-  ['Tattica', ['fork', 'pin', 'skewer', 'discoveredAttack', 'sacrifice', 'deflection', 'attraction', 'interference', 'clearance', 'xRayAttack', 'trappedPiece', 'hangingPiece', 'quietMove', 'capturingDefender', 'attackingF2F7', 'exposedKing']],
-  ['Finali', ['endgame', 'pawnEndgame', 'rookEndgame', 'bishopEndgame', 'knightEndgame', 'queenEndgame', 'promotion', 'advancedPawn']],
-  ['Mediogioco', ['middlegame', 'advantage', 'equality', 'crushing', 'defensiveMove', 'zugzwang', 'long', 'veryLong', 'opening']],
-];
-const SFIDE = [{ v: '-250', nome: 'Più facile' }, { v: '0', nome: 'Adatta a te' }, { v: '250', nome: 'Più difficile' }];
+const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatta a te' }, { v: 250, nome: 'Più difficile' }];
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const vaiA = h => { location.hash = h; };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const livDi = r => ing.livelloPercorso(r);
+const vivo = el => radice && radice.contains(el);
+
+/* ---------- dove siamo: dalla rotta alla sezione ---------- */
+function sezioneDi(sub) {
+  const [a, b] = sub.split('/');
+  if (!a) return '';
+  if (a === 'aperture') return 'aperture';
+  if (a === 'cieca') return 'calcolo';
+  if (a === 'tema') return categoriaDelTema(decodeURIComponent(b || ''))?.id || 'puzzle';
+  if (a === 'mix') return categoria(b) ? b : 'puzzle';
+  if (['allenati', 'ingresso', 'giorno'].includes(a)) return 'puzzle';
+  return categoria(a) ? a : '';
+}
+
+/* Quante cose tornano oggi, per area. */
+export function contaRipassi(adesso = Date.now()) {
+  const carte = leggiCarte();
+  const puzzle = ripassiScaduti(carte, adesso).length;
+  const unita = Object.entries(carte).filter(([k, c]) => k.startsWith('u:') && c.scad <= adesso).length;
+  const finali = finaliDaRipassare();
+  let ap = 0;
+  try { const cs = store.get('aperture.carte', {}); ap = R.carte(R.leggi()).filter(c => S.scaduta(cs[c.chiave], adesso)).length; } catch (e) { ap = 0; }
+  return { puzzle, unita, finali, aperture: ap, tot: puzzle + unita + finali + ap };
+}
+
+function menuLaterale(sez, sub) {
+  const rip = contaRipassi().tot;
+  const voce = (c, extra = '') => `<a href="#allenamento${c.id ? '/' + c.id : ''}" class="al-v${sez === c.id ? ' on' : ''}" style="--c:${c.colore || 'var(--accent)'}" title="${esc(c.nome)}"${sez === c.id ? ' aria-current="page"' : ''}>
+    <span class="e" aria-hidden="true">${c.emoji}</span><span class="t">${esc(c.nome)}</span>${extra}</a>`;
+  const apSub = sez === 'aperture' ? (() => {
+    const v = sub.split('/')[1] || '';
+    const on = x => (x === 'preferiti' ? ['preferiti', 'repertorio', 'ripasso'].includes(v) : x === 'esplora' ? v === 'esplora' : !['esplora', 'preferiti', 'repertorio', 'ripasso'].includes(v));
+    return `<div class="al-subv">${[['', 'Scopri'], ['esplora', 'Esplora'], ['preferiti', 'Preferiti']].map(([x, t]) => `<a href="#aperture${x ? '/' + x : ''}" class="${on(x) ? 'on' : ''}">${t}</a>`).join('')}</div>`;
+  })() : '';
+  return `<nav class="al-side" aria-label="Sezioni dell’allenamento">
+    ${voce(RIEPILOGO)}
+    <div class="al-sep">Per argomento</div>
+    ${CATEGORIE.map(c => voce(c) + (c.id === 'aperture' ? apSub : '')).join('')}
+    <div class="al-sep">Esercizi</div>
+    ${ESERCIZI.map(c => voce(c, c.id === 'ripasso' && rip ? `<span class="al-badge">${rip}</span>` : '')).join('')}
+  </nav>`;
+}
 
 export function mount(el, ctx) {
   radice = el; stop();
   const sub = (ctx && ctx.sub) || '';
-  if (sub === 'ingresso') return ingressoUI(el);
-  if (sub === 'allenati') return sessioneUI(el, null);
-  if (sub.startsWith('tema/')) return sessioneUI(el, decodeURIComponent(sub.slice(5)));
-  if (sub === 'ripasso') return sessioneUI(el, null, true);
-  if (sub === 'finali') { elencoFinali(el); return; }
-  if (sub.startsWith('finali/')) { ferma = giocaFinale(el, sub.slice(7)); return; }
-  if (sub === 'cieca') { ferma = cieca.pagina(el); return; }
-  if (sub === 'cieca/mosse') { ferma = cieca.seguireMosse(el); return; }
-  if (sub === 'cieca/colori') { ferma = cieca.coloriCase(el); return; }
-  return casa(el);
+  const sez = sezioneDi(sub);
+  const col = categoria(sez)?.colore;
+  el.innerHTML = `<div class="al-shell" data-sez="${sez || 'riepilogo'}">${menuLaterale(sez, sub)}<div class="al-main"${col ? ` style="--accent:${col};--accent-soft:color-mix(in srgb,${col} 16%,transparent);--sq-hl:color-mix(in srgb,${col} 60%,transparent)"` : ''}></div></div>`;
+  const nav = el.querySelector('.al-side .on');
+  if (nav && window.matchMedia('(max-width:900px)').matches) nav.scrollIntoView({ block: 'nearest', inline: 'center' });
+  pagina(el.querySelector('.al-main'), sub);
 }
 export function unmount() { stop(); radice = null; }
 
-/* ---------- pagina principale ---------- */
-async function casa(el) {
-  const p = leggiProfilo(), carte = leggiCarte(), indice = await caricaIndice();
-  if (!radice) return;
-  const scaduti = ripassiScaduti(carte).length + Object.entries(carte).filter(([k, c]) => k.startsWith('u:') && c.scad <= Date.now()).length + finaliDaRipassare();
-  const fatto = archivio.get('ingresso', null);
-  const disponibili = Object.keys(indice).filter(t => TEMI[t]);
-  const deb = debolezze(p, disponibili.length ? disponibili : Object.keys(TEMI)).filter(x => x.n > 0);
-  const generale = Math.round(p.gen.r);
-  const tema = archivio.get('tema', 'auto'), sfida = archivio.get('sfida', 0);
-  const vai = tema === 'auto' || !indice[tema] ? '#allenamento/allenati' : '#allenamento/tema/' + encodeURIComponent(tema);
-  const barre = lista => lista.map(x => {
-    const pct = x.r == null ? 0 : Math.max(4, Math.min(100, (x.r - 400) / 20));
-    return `<div class="al-bar${x.dist > 80 && x.fiducia > .3 ? ' deb' : ''}"><span>${esc(x.nome)}</span><span class="trk"><i style="width:${pct}%"></i></span><small>${x.r ?? '–'}</small></div>`;
-  }).join('');
-  el.innerHTML = `<section class="al-wrap">
-    <div class="al-hero"><div><h1>Esercizi su misura</h1></div>
-      <div class="stat"><div><b>${fatto || p.gen.n ? generale : '–'}</b><span>il tuo livello</span></div><div><b>${scaduti}</b><span>ripassi di oggi</span></div></div></div>
-    ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app: appena ci sono, qui si accendono tutti i pulsanti.</div>'}
-    <div class="al-barra"><div class="al-scelte">
-      ${scelta('al-tema', [{ v: 'auto', nome: 'Tema scelto per te', d: 'Quelli in cui hai più bisogno' }, ...GRUPPI.flatMap(([g, ts]) => ts.filter(t => indice[t] && TEMI[t]).map(t => ({ v: t, nome: TEMI[t], d: indice[t] + ' esercizi', gruppo: g })))], tema)}
-      ${scelta('al-sfida', SFIDE, String(sfida))}
+function pagina(main, sub) {
+  const [a, b, c] = sub.split('/');
+  if (!a) return riepilogo(main);
+  if (a === 'aperture') {
+    aperture.mount(main, { sub: sub.split('/').slice(1).join('/') });
+    ferma = () => aperture.unmount();
+    const h = main.querySelector('h1');
+    if (h) h.insertAdjacentHTML('afterbegin', '<span class="h1i al-e" aria-hidden="true">📖</span>');
+    if (!b) main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/tema/opening"><span class="e" aria-hidden="true">🧩</span>
+      <span><b>Puzzle d’apertura</b><small>${esc(SPIEGA.opening)}</small></span><i class="vai">›</i></a>`);
+    return;
+  }
+  if (a === 'finali' && b) { ferma = giocaFinale(main, b); return; }
+  if (a === 'cieca' && b === 'mosse') { ferma = cieca.seguireMosse(main); return; }
+  if (a === 'cieca' && b === 'colori') { ferma = cieca.coloriCase(main); return; }
+  if (a === 'cieca') return paginaSezione(main, categoria('calcolo'));
+  if (a === 'tema' && b) {
+    const t = decodeURIComponent(b), cat = categoriaDelTema(t);
+    return sessioneUI(main, { temi: [t], titolo: TEMI[t] || t, esci: cat ? '#allenamento/' + cat.id : '#allenamento/puzzle', nomeEsci: cat ? cat.nome : 'Puzzle' });
+  }
+  if (a === 'mix' && categoria(b)) {
+    const cat = categoria(b);
+    return sessioneUI(main, { temi: temiDi(cat), titolo: `${cat.nome}: un po’ di tutto`, esci: '#allenamento/' + cat.id, nomeEsci: cat.nome });
+  }
+  if (a === 'allenati') return sessioneUI(main, { titolo: 'Puzzle su misura', esci: '#allenamento/puzzle', nomeEsci: 'Puzzle' });
+  if (a === 'ripasso' && b === 'puzzle') return sessioneUI(main, { soloRipasso: true, titolo: 'Ripasso dei puzzle', esci: '#allenamento/ripasso', nomeEsci: 'Ripasso' });
+  if (a === 'ripasso') return paginaRipasso(main);
+  if (a === 'ingresso') return ingressoUI(main);
+  if (a === 'giorno') return giornoUI(main);
+  if (a === 'puzzle') return paginaPuzzle(main);
+  if (categoria(a)) return paginaSezione(main, categoria(a));
+  return riepilogo(main);
+}
+
+/* ---------- pezzi comuni ---------- */
+const titolo = (c, testo = c.nome) => `<h1><span class="h1i al-e" aria-hidden="true">${c.emoji}</span>${esc(testo)}</h1>`;
+
+/* Livello medio di una sezione (sui temi provati almeno 3 volte). */
+function livelloSezione(p, cat) {
+  const v = temiDi(cat).map(t => p.temi[t]).filter(x => x && x.n >= 3);
+  if (!v.length) return null;
+  return Math.round(v.reduce((a, x) => a + x.r, 0) / v.length);
+}
+function statoSezione(p, cat) {
+  if (cat.id === 'ripasso') { const n = contaRipassi().tot; return n ? `${n} da ripassare oggi` : 'Niente per oggi'; }
+  if (cat.id === 'puzzle') return p.gen.n ? `${pips(livDi(p.gen.r))} ${esc(nomeLivello(livDi(p.gen.r)))}` : 'Comincia dal test';
+  if (cat.id === 'aperture') { const n = R.leggi().linee.length; return n ? `${n} ${n === 1 ? 'linea' : 'linee'} nei preferiti` : 'Nessun preferito'; }
+  if (cat.id === 'calcolo') { const s = cieca.datiCieca(); if (s.prove) return `Alla cieca: ${s.n} mosse`; }
+  if (cat.id === 'finali') { const f = finaliHtml(); if (f.fatti) return `${f.fatti} finali su ${f.totale}`; }
+  const r = livelloSezione(p, cat);
+  return r == null ? 'Da scoprire' : `${pips(livDi(r))} ${esc(nomeLivello(livDi(r)))}`;
+}
+
+function sfidaHtml() {
+  const s = +archivio.get('sfida', 0);
+  return `<div class="al-seg" role="radiogroup" aria-label="Difficoltà">${SFIDE.map(x => `<button type="button" role="radio" aria-checked="${x.v === s}" data-s="${x.v}" class="${x.v === s ? 'on' : ''}">${x.nome}</button>`).join('')}</div>`;
+}
+function collegaSfida(el) {
+  el.querySelectorAll('.al-seg [data-s]').forEach(b => b.onclick = () => {
+    archivio.set('sfida', +b.dataset.s);
+    el.querySelectorAll('.al-seg [data-s]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+  });
+}
+
+/* Anteprima al passaggio del mouse: una posizione d'esempio del tema, vicina al livello del giocatore. */
+function collegaAnteprime(el) {
+  if (!window.matchMedia('(hover:hover)').matches) return;
+  el.querySelectorAll('[data-prev]').forEach(a => {
+    a.addEventListener('mouseenter', async () => {
+      const box = a.querySelector('.al-prev');
+      if (!box || box.dataset.ok) return;
+      box.dataset.ok = '1';
+      const t = a.dataset.prev, p = leggiProfilo();
+      const elenco = await caricaTema(t);
+      const pz = piuVicino(elenco, (p.temi[t] || p.gen).r, new Set());
+      if (!pz) { box.remove(); return; }
+      let fen = pz.fen, lato;
+      if (!pz.subito) { const { Chess } = await import('chess.js'); const g = new Chess(pz.fen); const m = pz.mosse[0]; g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = g.fen(); }
+      lato = fen.split(' ')[1];
+      box.innerHTML = `${mini(fen, lato)}<span>Muove il ${lato === 'w' ? 'Bianco' : 'Nero'} · clicca per provare</span>`;
+      box.classList.add('pronta');
+    });
+  });
+}
+
+function temaCard(t, indice, p) {
+  const v = p.temi[t];
+  const st = v && v.n >= 3 ? `${pips(livDi(v.r))} ${esc(nomeLivello(livDi(v.r)))}` : v && v.n ? 'Appena cominciato' : 'Da scoprire';
+  return `<a class="al-tema" href="#allenamento/tema/${encodeURIComponent(t)}" data-prev="${t}">
+    <span class="al-prev" aria-hidden="true"></span>
+    <b>${esc(TEMI[t] || t)}</b><span class="d">${esc(SPIEGA[t] || '')}</span>
+    <span class="st"><span>${st}</span><small>${(indice[t] || 0).toLocaleString('it')} esercizi</small></span></a>`;
+}
+
+/* Il consiglio del maestro per una sezione: prima un tema debole, poi il prossimo mai provato, nell'ordine di studio. */
+function consiglio(p, cat, indice) {
+  const temi = temiDi(cat).filter(t => indice[t]);
+  if (!temi.length) return null;
+  const deb = debolezze(p, temi).find(x => x.dist > 80 && x.fiducia > .3);
+  if (deb) return { t: deb.tema, perche: 'Qui sei sotto il tuo livello generale: vale la pena rinforzarlo.' };
+  const nuovo = temi.find(t => !p.temi[t] || p.temi[t].n < 4);
+  if (nuovo) return { t: nuovo, perche: temi.indexOf(nuovo) === 0 ? 'È il primo tema da conoscere in questa sezione.' : 'È il prossimo tema da scoprire, nell’ordine di studio.' };
+  const d = debolezze(p, temi)[0];
+  return { t: d.tema, perche: 'È il tema di questa sezione in cui hai più margine.' };
+}
+
+/* ---------- riepilogo ---------- */
+async function riepilogo(main) {
+  const p = leggiProfilo(), indice = await caricaIndice();
+  if (!vivo(main)) return;
+  const fatto = archivio.get('ingresso', null), conta = contaRipassi();
+  const r = Math.round(p.gen.r), haDati = fatto || p.gen.n;
+  const oggiN = p.storia.filter(([t]) => new Date(t).toDateString() === new Date().toDateString()).length;
+  const piano = proponi(15);
+  const EMO = { ingresso: '🎯', ripasso: '🔁', puzzle: '🧩' };
+  const tile = c => `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
+      <span class="e" aria-hidden="true">${c.emoji}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
+      <span class="st">${statoSezione(p, c)}</span>
+      ${c.temi ? `<span class="al-chips">${temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => `<i>${esc(TEMI[t])}</i>`).join('')}</span>` : ''}</a>`;
+  const fase = id => tile(categoria(id));
+  const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n >= 3);
+  const forti = deb.slice().sort((a, b) => b.r - a.r).slice(0, 3), deboli = deb.filter(x => x.dist > 40).slice(0, 3);
+  main.innerHTML = `<section class="al-wrap">
+    <div class="al-hero"><h1>Allenamento</h1>
+      <div class="al-numeri">
+        <div><b>${haDati ? `${pips(livDi(r))}` : '–'}</b><span>${haDati ? `${esc(nomeLivello(livDi(r)))} · ${r} punti` : 'Livello da scoprire'}</span></div>
+        <div><b>${oggiN}</b><span>puzzle oggi</span></div>
+        <a href="#allenamento/ripasso"><b>${conta.tot}</b><span>da ripassare</span></a>
+      </div></div>
+    ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
+    <div class="al-oggi">
+      <div class="al-card al-piano"><h2>Il piano di oggi <small>15 minuti</small></h2>
+        <ol>${piano.map((x, i) => `<li><a href="${x.href}"><span class="e" aria-hidden="true">${EMO[x.tipo] || '🧩'}</span><span><b>${esc(x.titolo)}</b><small>${esc(x.nota)} · ${x.min} min</small></span>${i === 0 ? '<i class="btn pri">Comincia</i>' : '<i class="vai">›</i>'}</a></li>`).join('')}</ol></div>
+      <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
-    <div class="al-actions">
-      ${fatto ? `<a class="btn pri" data-vai href="${vai}">Allenati adesso</a>` : '<a class="btn pri" href="#allenamento/ingresso">Comincia dal test (12 puzzle)</a>'}
-      ${scaduti ? `<a class="btn" href="#allenamento/ripasso">Ripasso (${scaduti})</a>` : ''}
-      ${menu('Altro', `${fatto ? '<a href="#allenamento/ingresso">Rifai il test d’ingresso</a>' : `<a data-vai href="${vai}">Allenati adesso</a>`}${scaduti ? '' : '<a href="#allenamento/ripasso">Ripasso</a>'}`, 'dx')}</div></div>
-    <div class="fn-porte">
-      <a class="fn-porta" href="#allenamento/finali"><b>Finali teorici</b><span>Le posizioni da sapere, giocate contro la difesa perfetta della tablebase${finaliDaRipassare() ? ` · ${finaliDaRipassare()} da ripassare` : ''}.</span><i>Apri</i></a>
-      <a class="fn-porta" href="#allenamento/cieca"><b>Calcolo alla cieca</b><span>Segui le mosse senza scacchiera e ricostruisci la posizione a mente · ${cieca.statoCieca()}.</span><i>Apri</i></a></div>
+    <h2 class="al-h2">Le sezioni</h2>
+    <div class="al-mappa">
+      <div class="al-fasi"><span class="al-fase">Le tre fasi della partita</span>
+        <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
+      <div class="al-fasi"><span class="al-fase">Le abilità che servono in ogni fase</span>
+        <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
+      <div class="al-fasi"><span class="al-fase">Esercizi</span>
+        <div class="al-riga due">${ESERCIZI.map(c => tile(c).replace('</b>', `</b>${c.id === 'ripasso' && conta.tot ? `<span class="al-badge">${conta.tot}</span>` : ''}`)).join('')}</div></div>
+    </div>
+    ${deb.length ? `<div class="al-card"><h2>Punti forti e da rinforzare</h2><div class="al-fd">
+      <div><h3>Forti</h3>${forti.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('')}</div>
+      <div><h3>Da rinforzare</h3>${deboli.length ? deboli.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('') : '<p class="al-note">Nessun tema sotto il tuo livello: ottimo.</p>'}</div></div></div>` : ''}
+    <div class="al-piede"><button type="button" class="btn" data-azzera>Azzera statistiche o livello</button></div>
+  </section>`;
+  main.querySelector('[data-azzera]').onclick = () => apriAzzera();
+  puzzleDelGiorno().then(g => {
+    const a = main.querySelector('[data-giorno]');
+    if (!a || !vivo(a)) return;
+    if (!g) { a.remove(); return; }
+    let fen = g.pz.fen;
+    import('chess.js').then(({ Chess }) => {
+      if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
+      a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
+      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? '✅ Risolto' : '↩️ Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
+    });
+  });
+}
+
+/* ---------- pagina di una sezione ---------- */
+async function paginaSezione(main, cat) {
+  const p = leggiProfilo(), indice = await caricaIndice();
+  if (!vivo(main)) return;
+  const cons = consiglio(p, cat, indice);
+  let extra = '';
+  if (cat.id === 'finali') {
+    const f = finaliHtml();
+    extra = `<h2 class="al-h2">Finali da sapere <small>${f.fatti} su ${f.totale}</small></h2>
+      ${f.cons ? `<div class="al-actions"><a class="btn pri" href="#allenamento/finali/${f.cons.id}">▶ ${esc(f.consTesto)}</a></div>` : ''}
+      ${f.gruppi}${f.come}`;
+  }
+  if (cat.id === 'calcolo') {
+    const s = cieca.datiCieca();
+    extra = `<h2 class="al-h2">Scacchiera a mente</h2><div class="al-temi">
+      <a class="al-tema grande" href="#allenamento/cieca/mosse"><span class="e" aria-hidden="true">🙈</span><b>Seguire le mosse</b>
+        <span class="d">Guardi una posizione di una partita vera, poi la scacchiera sparisce e ti leggo alcune mosse. Alla fine: dov’è finito un pezzo?</span>
+        <span class="st"><span>${s.prove ? `${s.n} mosse alla volta · record ${s.migliore || s.n}` : 'Da scoprire'}</span><small>${s.prove ? `${s.giuste} giuste su ${s.prove}` : 'Si parte da 3 mosse'}</small></span></a>
+      <a class="al-tema grande" href="#allenamento/cieca/colori"><span class="e" aria-hidden="true">⬛</span><b>Colore delle case</b>
+        <span class="d">Dieci domande veloci: di che colore è e4? E h7? È la base per vedere le diagonali senza scacchiera.</span>
+        <span class="st"><span>${s.colori ? `Record: ${s.colori} su 10` : 'Da scoprire'}</span><small>Riscaldamento</small></span></a></div>
+      <details class="info"><summary>Come allenare il calcolo</summary><div>
+        <p>Nel <b>seguire le mosse</b> la lunghezza si adatta: se rispondi giusto aggiungo una mossa, se sbagli ne tolgo una. I maestri arrivano a seguirne dieci o più.</p>
+        <p>Non muovere i pezzi con le dita sulla scacchiera e prova a rivedere la posizione «come una fotografia» prima di ogni mossa. Nelle <b>combinazioni lunghe</b> calcola tutta la sequenza prima di toccare un pezzo.</p></div></details>`;
+  }
+  const gruppi = (cat.temi || []).map(([g, ts]) => {
+    const v = ts.filter(t => indice[t] && TEMI[t]);
+    return v.length ? `<h2 class="al-h2">${esc(g)}</h2><div class="al-temi">${v.map(t => temaCard(t, indice, p)).join('')}</div>` : '';
+  }).join('');
+  const nTemi = temiDi(cat).filter(t => indice[t]).length;
+  main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
+    <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${statoSezione(p, cat)}</b><span>il tuo livello qui</span></div></div></div>
+    ${cons ? `<div class="al-consiglio"><span class="e" aria-hidden="true">♟️</span><div><small>Il consiglio del maestro</small><b>${esc(TEMI[cons.t])}</b><span>${esc(cons.perche)}</span></div>
+      <div class="al-actions"><a class="btn pri" href="#allenamento/tema/${encodeURIComponent(cons.t)}">▶ Allenati</a>${nTemi > 1 ? `<a class="btn" href="#allenamento/mix/${cat.id}">🎲 Un po’ di tutto</a>` : ''}</div></div>
+      <div class="al-diff"><span>Difficoltà dei puzzle</span>${sfidaHtml()}</div>` : ''}
+    ${cat.id === 'finali' || cat.id === 'calcolo' ? extra : ''}
+    ${gruppi}
+  </section>`;
+  collegaSfida(main); collegaAnteprime(main);
+}
+
+/* ---------- Puzzle ---------- */
+async function paginaPuzzle(main) {
+  const p = leggiProfilo(), indice = await caricaIndice();
+  if (!vivo(main)) return;
+  const fatto = archivio.get('ingresso', null), r = Math.round(p.gen.r);
+  const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n > 0);
+  const barre = deb.slice().sort((a, b) => b.n - a.n).slice(0, 10).map(x => {
+    const pct = x.r == null ? 0 : Math.max(4, Math.min(100, (x.r - 400) / 20));
+    return `<a class="al-bar${x.dist > 80 && x.fiducia > .3 ? ' deb' : ''}" href="#allenamento/tema/${encodeURIComponent(x.tema)}"><span>${esc(x.nome)}</span><span class="trk"><i style="width:${pct}%"></i></span><small>${x.r ?? '–'}</small></a>`;
+  }).join('');
+  const cat = categoria('puzzle');
+  main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
+    <div class="al-hero">${titolo(cat)}<div class="al-numeri">
+      <div><b>${fatto || p.gen.n ? pips(livDi(r)) : '–'}</b><span>${fatto || p.gen.n ? `${esc(nomeLivello(livDi(r)))} · ${r} punti` : 'Livello da scoprire'}</span></div>
+      <div><b>${p.gen.n}</b><span>puzzle fatti</span></div></div></div>
+    <div class="al-pz3">
+      <div class="al-card al-big-c"><span class="e" aria-hidden="true">🧩</span><h2>Puzzle su misura</h2>
+        <p class="al-note">Ti propongo i temi in cui hai più bisogno, alla tua misura. Gli errori tornano nel ripasso.</p>
+        ${sfidaHtml()}
+        <div class="al-actions">${fatto ? '<a class="btn pri" href="#allenamento/allenati">▶ Allenati adesso</a>' : '<a class="btn pri" href="#allenamento/ingresso">▶ Comincia dal test</a><a class="btn" href="#allenamento/allenati">Salta il test</a>'}</div></div>
+      <div class="al-card al-test"><span class="e" aria-hidden="true">🎯</span><div><h2>Test d’ingresso</h2>
+        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle senza aiuti, che si adattano a come rispondi: trovano il tuo livello di partenza.`}</p></div>
+        <a class="btn${fatto ? '' : ' pri'}" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
+      <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
+    </div>
+    <h2 class="al-h2">Puzzle per argomento</h2>
+    <div class="al-chipbar">${CATEGORIE.map(c => `<a href="#allenamento/${c.id}" style="--c:${c.colore}"><span aria-hidden="true">${c.emoji}</span>${esc(c.nome)}</a>`).join('')}</div>
+    <div class="al-card"><h2>I tuoi temi</h2>${barre || '<p class="al-note">Ancora nessun dato: compariranno dopo i primi puzzle.</p>'}</div>
     <details class="info"><summary>Come funziona</summary><div>
-      <p>Il <b>test d’ingresso</b> sono 12 puzzle che si adattano a come rispondi: serve a trovare il tuo livello di partenza, non è un voto.</p>
-      <p>Poi <b>Allenati adesso</b> ti propone puzzle del tema in cui hai più bisogno, sempre alla tua misura.</p>
-      <p>Gli errori tornano nel <b>ripasso</b> al momento giusto: ogni puzzle sbagliato ricompare dopo pochi giorni, poi dopo sempre di più, finché non lo sai.</p></div></details>
-    <div class="al-card"><h3>I tuoi temi</h3>${deb.length ? barre(deb.slice().sort((a, b) => b.n - a.n).slice(0, 12)) :
-      '<p class="al-note">Ancora nessun dato: compariranno dopo i primi puzzle.</p>'}</div>
-    ${deb.filter(x => x.dist > 80 && x.fiducia > .3).length ? `<div class="al-card"><h3>Da rinforzare</h3><p class="al-note">Sotto il tuo livello generale.</p>
-      <div class="al-actions">${deb.filter(x => x.dist > 80 && x.fiducia > .3).slice(0, 4).map(x => `<a class="btn" href="#allenamento/tema/${encodeURIComponent(x.tema)}">${esc(x.nome)}</a>`).join('')}</div></div>` : ''}
-    </section>`;
-  const aggiorna = () => {
-    const t = el.querySelector('#al-tema').dataset.v, f = el.querySelector('#al-sfida').dataset.v;
-    archivio.set('tema', t); archivio.set('sfida', +f);
-    const href = t === 'auto' ? '#allenamento/allenati' : '#allenamento/tema/' + encodeURIComponent(t);
-    el.querySelectorAll('[data-vai]').forEach(a => { a.href = href; });
-  };
-  el.querySelector('.al-scelte').addEventListener('change', aggiorna);
+      <p>Il <b>test d’ingresso</b> serve a trovare il tuo livello di partenza, non è un voto. Poi ogni puzzle sposta un poco il tuo punteggio, tema per tema.</p>
+      <p>I <b>puzzle su misura</b> scelgono il tema in cui hai più bisogno e una difficoltà con cui riesci circa tre volte su quattro: abbastanza difficili da insegnarti qualcosa.</p>
+      <p>Ogni puzzle sbagliato torna nel <b>ripasso</b> dopo pochi giorni, poi sempre più di rado, finché non lo sai.</p></div></details>
+    <div class="al-piede"><button type="button" class="btn" data-azzera>Azzera statistiche o livello</button></div>
+  </section>`;
+  collegaSfida(main);
+  main.querySelector('[data-azzera]').onclick = () => apriAzzera();
+  puzzleDelGiorno().then(g => {
+    const a = main.querySelector('[data-giorno]');
+    if (!a || !vivo(a)) return;
+    if (!g) { a.remove(); return; }
+    import('chess.js').then(({ Chess }) => {
+      let fen = g.pz.fen;
+      if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
+      a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
+      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? '✅ Risolto' : '↩️ Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
+    });
+  });
+}
+
+/* ---------- Ripasso: tutto quello che torna oggi, da ogni sezione ---------- */
+function paginaRipasso(main) {
+  const c = contaRipassi(), cat = categoria('ripasso');
+  const riga = (emoji, nome, n, href, testo) => `<a class="al-rip${n ? '' : ' zero'}" href="${href}"><span class="e" aria-hidden="true">${emoji}</span>
+    <span><b>${nome}</b><small>${n ? testo : 'Niente in scadenza'}</small></span><span class="n">${n}</span><i class="vai">›</i></a>`;
+  main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
+    <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${c.tot}</b><span>da ripassare oggi</span></div></div></div>
+    <div class="al-rips">
+      ${riga('🧩', 'Puzzle sbagliati', c.puzzle, '#allenamento/ripasso/puzzle', 'Li rigiochi uno dopo l’altro')}
+      ${riga('🏁', 'Finali teorici', c.finali, '#allenamento/finali', 'Tornano i finali fatti qualche giorno fa')}
+      ${riga('📖', 'Aperture nei preferiti', c.aperture, '#aperture/ripasso', 'Rigiochi le tue linee mossa per mossa')}
+      ${riga('🎓', 'Lezioni della Scuola', c.unita, '#scuola', 'Le unità da ripassare sono segnate nella mappa')}
+    </div>
+    <details class="info"><summary>Perché ripassare</summary><div>
+      <p>Quello che si impara si dimentica in fretta, se non lo si rivede. Il ripasso lo riporta davanti <b>proprio quando stai per dimenticarlo</b>: la prima volta dopo pochi giorni, poi dopo settimane, poi dopo mesi.</p>
+      <p>Bastano pochi minuti al giorno. Se sbagli, l’esercizio torna presto; se lo sai bene, si allontana.</p></div></details>
+  </section>`;
+}
+
+/* ---------- reset ---------- */
+const CIECA0 = { n: 3, migliore: 0, giuste: 0, prove: 0, colori: 0 };
+function apriAzzera() {
+  const d = document.createElement('dialog');
+  d.className = 'al-dlg';
+  const voce = (n, t, s, on) => `<label class="al-chk"><input type="checkbox" name="${n}"${on ? ' checked' : ''}><span><b>${t}</b><small>${s}</small></span></label>`;
+  d.innerHTML = `<form method="dialog">
+    <h2>Che cosa vuoi azzerare?</h2>
+    ${voce('livello', 'Il tuo livello', 'Riparti da Principiante e puoi rifare il test d’ingresso.', true)}
+    ${voce('temi', 'Le statistiche per tema', 'I punti forti e deboli ripartono da zero.', true)}
+    ${voce('visti', 'I puzzle già visti', 'Possono tornare a capitare.', false)}
+    ${voce('ripassi', 'I ripassi dei puzzle', 'Gli errori in programma non tornano più.', false)}
+    ${voce('finali', 'I finali teorici', 'Tutti tornano «da fare».', false)}
+    ${voce('cieca', 'Il calcolo alla cieca', 'Si riparte da 3 mosse.', false)}
+    ${voce('aperture', 'Il ripasso delle aperture', 'Le linee restano nei preferiti, ma la memoria riparte da zero.', false)}
+    <p class="al-note">Le lezioni della Scuola non si toccano.</p>
+    <div class="al-actions"><button class="btn" value="no">Annulla</button><button class="btn al-danger" value="si">Azzera</button></div>
+  </form>`;
+  document.body.append(d);
+  d.addEventListener('click', e => { if (e.target === d) d.close('no'); });
+  d.addEventListener('close', () => {
+    const f = new FormData(d.querySelector('form'));
+    const sel = new Set(f.keys());
+    d.remove();
+    if (d.returnValue !== 'si' || !sel.size) return;
+    salvaCopia();
+    const p = leggiProfilo();
+    if (sel.has('livello')) { p.gen = { r: 1000, n: 0 }; p.storia = []; archivio.set('ingresso', null); }
+    if (sel.has('temi')) p.temi = {};
+    salvaProfilo(p);
+    if (sel.has('visti')) salvaVisti([]);
+    if (sel.has('ripassi')) { const cs = leggiCarte(); for (const k of Object.keys(cs)) if (k.startsWith('p:')) delete cs[k]; salvaCarte(cs); }
+    if (sel.has('finali')) archivio.set('finali', {});
+    if (sel.has('cieca')) archivio.set('cieca', CIECA0);
+    if (sel.has('aperture')) store.set('aperture.carte', {});
+    avviso('Fatto: l’allenamento è stato azzerato.', 'Annulla', () => { if (annullaCaricamento()) location.reload(); }, 10000);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+  d.showModal();
 }
 
 /* ---------- test d'ingresso ---------- */
 async function ingressoUI(el) {
   const indice = await caricaIndice();
+  if (!vivo(el)) return;
   const temi = ing.TEMI_TEST.filter(t => indice[t]);
-  if (!temi.length) { el.innerHTML = `<section class="al-wrap"><h1>Test d’ingresso</h1><div class="al-vuoto">Servono i puzzle: non sono ancora stati caricati.</div><a class="btn" href="#allenamento">&larr; Allenamento</a></section>`; return; }
+  if (!temi.length) { el.innerHTML = `<section class="al-wrap"><h1>Test d’ingresso</h1><div class="al-vuoto">Servono i puzzle: non sono ancora stati caricati.</div><a class="btn" href="#allenamento/puzzle">&larr; Puzzle</a></section>`; return; }
   const t = ing.nuovoTest(); const visti = new Set(); const esiti = [];
-  el.innerHTML = `<section class="al-wrap"><div class="al-hero"><div><div class="eyebrow">Test d’ingresso</div><h1>Quanto sei forte?</h1>
-    <p class="lead">${ing.DOMANDE} puzzle, senza aiuti, per trovare il tuo punto di partenza.</p></div></div>
+  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento/puzzle">&larr; Puzzle</a><h1>Test d’ingresso</h1></div>
     <div class="al-prog" data-prog></div><div data-area></div></section>`;
   const area = el.querySelector('[data-area]'), prog = el.querySelector('[data-prog]');
   const barra = () => { prog.innerHTML = Array.from({ length: ing.DOMANDE }, (_, i) => `<span class="${i < esiti.length ? (esiti[i] ? 'ok' : 'bad') : i === esiti.length ? 'cur' : ''}"></span>`).join(''); };
@@ -105,7 +410,7 @@ async function ingressoUI(el) {
     let tema = temi[t.fatte % temi.length], pz = piuVicino(await caricaTema(tema), t.r, visti);
     if (!pz) for (const alt of temi) { pz = piuVicino(await caricaTema(alt), t.r, visti); if (pz) { tema = alt; break; } }
     if (!pz) return risultato();
-    if (!radice) return;
+    if (!vivo(area)) return;
     visti.add(pz.id);
     ferma = giocaPuzzle(area, pz, {
       etichetta: `Domanda ${t.fatte + 1} di ${ing.DOMANDE}`, senzaAiuti: true, mostraTemi: false,
@@ -122,48 +427,69 @@ async function ingressoUI(el) {
     p.gen.r = Math.round(t.r); salvaProfilo(p); archivio.set('ingresso', { quando: Date.now(), r: Math.round(t.r) });
     const liv = ing.livelloPercorso(t.r);
     prog.innerHTML = '';
-    area.innerHTML = `<div class="al-card"><div class="eyebrow">Il tuo punto di partenza</div><div class="al-big">${Math.round(t.r)}</div>
-      <p>Ti consiglio di cominciare dal livello <b>${nomeLivello(liv)}</b> del percorso. Giusti: ${esiti.filter(Boolean).length} su ${esiti.length}.</p>
-      <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Comincia ad allenarti</a><a class="btn" href="#scuola">Vai al percorso</a><a class="btn" href="#allenamento">Il mio profilo</a></div></div>`;
+    area.innerHTML = `<div class="al-card"><h2>Il tuo punto di partenza</h2><div class="al-big">${pips(liv)} ${esc(nomeLivello(liv))}</div>
+      <p>${Math.round(t.r)} punti. Giusti: ${esiti.filter(Boolean).length} su ${esiti.length}. Nel percorso della Scuola ti consiglio di cominciare dal livello <b>${nomeLivello(liv)}</b>.</p>
+      <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Comincia ad allenarti</a><a class="btn" href="#scuola">Vai al percorso</a><a class="btn" href="#allenamento">Riepilogo</a></div></div>`;
   }
   prossima();
 }
 
-/* ---------- allenamento: ripassi scaduti, poi puzzle adattivi ---------- */
-async function sessioneUI(el, temaFisso, soloRipasso = false) {
+/* ---------- puzzle del giorno ---------- */
+async function giornoUI(el) {
+  const g = await puzzleDelGiorno();
+  if (!vivo(el)) return;
+  if (!g) { el.innerHTML = `<section class="al-wrap"><h1>Puzzle del giorno</h1><div class="al-vuoto">I puzzle non sono ancora stati caricati.</div></section>`; return; }
+  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento/puzzle">&larr; Puzzle</a><h1>Puzzle del giorno</h1></div><div data-area></div></section>`;
+  const area = el.querySelector('[data-area]');
+  ferma = giocaPuzzle(area, g.pz, {
+    etichetta: new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' }),
+    fine: r => {
+      const pr = leggiProfilo();
+      if (!g.fatto) { registra(pr, { temi: g.pz.temi.filter(t => TEMI[t]), rating: g.pz.r, esito: r.giusto ? 1 : r.aiuti ? 0.5 : 0 }); salvaProfilo(pr); }
+      store.set('scuola.puzzleGiorno', { giorno: g.data, ok: !!r.giusto });
+      r.prossimo('<a class="btn pri" href="#allenamento/allenati">Altri puzzle &rarr;</a><span class="al-note"> Domani ne arriva un altro.</span>');
+    },
+  });
+}
+
+/* ---------- sessione: ripassi scaduti, poi puzzle adattivi ---------- */
+async function sessioneUI(el, { temi = null, titolo: tit = 'Puzzle', soloRipasso = false, esci = '#allenamento', nomeEsci = 'Allenamento' }) {
   const indice = await caricaIndice();
+  if (!vivo(el)) return;
   const disponibili = Object.keys(indice).filter(t => TEMI[t]);
-  if (!disponibili.length) { el.innerHTML = `<section class="al-wrap"><h1>Allenamento</h1><div class="al-vuoto">I puzzle non sono ancora stati caricati.</div><a class="btn" href="#allenamento">&larr; Allenamento</a></section>`; return; }
-  el.innerHTML = `<section class="al-wrap"><div class="al-hero"><div><div class="eyebrow">${soloRipasso ? 'Ripasso' : temaFisso ? esc(TEMI[temaFisso] || temaFisso) : 'Allenati adesso'}</div>
-    <h1 data-t>Pronti?</h1></div><a class="btn" href="#allenamento">Esci</a></div><div data-area></div></section>`;
+  const scelti = temi ? temi.filter(t => indice[t]) : null;
+  if (!disponibili.length || (scelti && !scelti.length)) { el.innerHTML = `<section class="al-wrap"><h1>${esc(tit)}</h1><div class="al-vuoto">I puzzle di questo tema non sono ancora stati caricati.</div><a class="btn" href="${esci}">&larr; ${esc(nomeEsci)}</a></section>`; return; }
+  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="${esci}">&larr; ${esc(nomeEsci)}</a><h1>${esc(tit)}</h1><span class="al-score" data-t></span></div><div data-area></div></section>`;
   const area = el.querySelector('[data-area]');
   let fatti = 0, giusti = 0;
   async function prossima() {
-    if (!radice) return;
+    if (!vivo(area)) return;
     const carte = leggiCarte(), visti = leggiVisti(); const p = leggiProfilo();
     let pz = null, ripasso = false;
     const dovuti = ripassiScaduti(carte).filter(id => carte['p:' + id].pz);
-    if (dovuti.length && !temaFisso) { pz = carte['p:' + dovuti[0]].pz; ripasso = true; pz = { ...pz }; }
+    if (dovuti.length && !scelti) { pz = { ...carte['p:' + dovuti[0]].pz }; ripasso = true; }
     if (!pz && !soloRipasso) {
-      const tema = temaFisso || scegliTema(p, disponibili);
-      pz = await prossimoPuzzle(p, tema, visti, undefined, archivio.get('sfida', 0));
-      if (!pz) pz = await prossimoPuzzle(p, disponibili[0], [], undefined, archivio.get('sfida', 0));
+      const lista = scelti || disponibili;
+      const tema = lista.length === 1 ? lista[0] : scegliTema(p, lista) || lista[0];
+      pz = await prossimoPuzzle(p, tema, visti, undefined, +archivio.get('sfida', 0));
+      if (!pz) for (const alt of lista) { pz = await prossimoPuzzle(p, alt, visti, undefined, +archivio.get('sfida', 0)); if (pz) break; }
     }
-    if (!pz) { area.innerHTML = `<div class="al-card"><h3>${soloRipasso ? 'Niente da ripassare oggi' : 'Hai finito i puzzle di questo tema'}</h3>
-      <p class="al-note">${fatti ? `Oggi: ${giusti} giusti su ${fatti}.` : 'Torna domani: i ripassi arrivano da soli.'}</p><a class="btn pri" href="#allenamento">Torna al profilo</a></div>`; return; }
+    if (!vivo(area)) return;
+    if (!pz) { area.innerHTML = `<div class="al-card"><h2>${soloRipasso ? 'Ripasso finito' : 'Hai finito i puzzle di questo tema'}</h2>
+      <p class="al-note">${fatti ? `Oggi: ${giusti} giusti su ${fatti}.` : 'Torna domani: i ripassi arrivano da soli.'}</p><a class="btn pri" href="${esci}">&larr; ${esc(nomeEsci)}</a></div>`; return; }
     ferma = giocaPuzzle(area, pz, {
       etichetta: ripasso ? 'Ripasso' : 'Puzzle',
       fine: r => {
         fatti++; if (r.giusto) giusti++;
         const voto = votoPuzzle({ giusto: r.giusto, aiuti: r.aiuti, secondi: r.secondi });
-        const pr = leggiProfilo(); const temi = pz.temi.filter(t => TEMI[t]);
-        registra(pr, { temi, rating: pz.r, esito: r.giusto ? (r.aiuti ? 0.5 : 1) : 0 }); salvaProfilo(pr);
+        const pr = leggiProfilo(); const ts = pz.temi.filter(t => TEMI[t]);
+        registra(pr, { temi: ts, rating: pz.r, esito: r.giusto ? (r.aiuti ? 0.5 : 1) : 0 }); salvaProfilo(pr);
         const cs = leggiCarte(), chiave = 'p:' + pz.id;
         if (cs[chiave] || voto <= 2) { cs[chiave] = { ...ripassa(cs[chiave] || null, voto), pz: { id: pz.id, fen: pz.fen, mosse: pz.mosse, r: pz.r, temi: pz.temi, ...(pz.subito ? { subito: true, titolo: pz.titolo, spiegazione: pz.spiegazione, giuste: pz.giuste } : {}) } }; }
         salvaCarte(cs); const vs = leggiVisti(); vs.push(pz.id); salvaVisti(vs);
         const quando = cs[chiave] ? `<span class="al-note"> Tornerà tra ${Math.max(1, Math.round((cs[chiave].scad - Date.now()) / 86400000))} g.</span>` : '';
         const n = r.prossimo(`<button class="btn pri">Prossimo &rarr;</button>${voto <= 2 ? quando : ''}`); n.querySelector('button').onclick = prossima;
-        el.querySelector('[data-t]').textContent = `${giusti} giusti su ${fatti}`;
+        const sc = el.querySelector('[data-t]'); if (sc) sc.textContent = `${giusti} su ${fatti}`;
       },
     });
   }
