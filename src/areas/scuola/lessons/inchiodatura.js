@@ -19,7 +19,7 @@ const PASSI=[
   html:`<p>Il Cavallo c6 è inchiodato al Re. Un pezzo inchiodato è un bersaglio ideale: non può scappare. <b>Muove il Bianco e vince materiale.</b></p>`,
   hints:['Quale pezzo bianco costa poco e può attaccare il Cavallo?','Spingi il pedone d: dopo d5 il Cavallo è attaccato e non può muoversi.'],hintSq:'d4',
   ok:'Perfetto: 1.d5! Il Cavallo non può muoversi e il Bianco lo vince al turno successivo. Regola pratica: attacca il pezzo inchiodato con il pezzo meno prezioso.'},
- {kind:'Esercizio guidato',title:'Crea tu l\'inchiodatura',skill:'creare un\'inchiodatura',type:'play',fen:'3r2k1/pp4pp/8/3q4/8/1P6/5PPP/5BK1 w - - 0 1',line:['f1c4'],
+ {kind:'Esercizio guidato',title:'Crea tu l\'inchiodatura',skill:'creare un\'inchiodatura',type:'play',fen:'5rk1/pp4pp/8/3q4/8/1P6/5PPP/R4BK1 w - - 0 1',line:['f1c4'],
   html:`<p>Questa volta l'inchiodatura non c'è ancora: devi crearla. <b>Muove il Bianco e vince la Donna.</b></p>`,
   hints:['La Donna nera e il Re g8 stanno sulla stessa diagonale.','L\'Alfiere va in c4, protetto dal pedone b3.'],hintSq:'f1',
   ok:'Esatto: 1.Ac4! inchioda la Donna al Re. Il pedone b3 protegge l\'Alfiere, quindi su 1…Dxc4 2.bxc4 il Bianco guadagna la Donna per un Alfiere.'},
