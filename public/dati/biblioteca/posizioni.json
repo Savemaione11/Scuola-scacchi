@@ -1,0 +1,52 @@
+[
+ {
+  "id": "reti-matto-in-1",
+  "fen": "rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
+  "titolo": "Matto di Alfiere",
+  "tema": "mateIn1",
+  "livello": 2,
+  "soluzione": "g5d8",
+  "spiegazione": "L'Alfiere in g5 ha già dato scacco e il Re è in c7: una mossa dell'Alfiere in d8 chiude ogni via di fuga, protetto dalla Torre in d1.",
+  "fonte": "Posizione ricavata da una partita storica; soluzione verificata con chess.js (matto forzato)."
+ },
+ {
+  "id": "reti-matto-in-2",
+  "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
+  "titolo": "Scacco doppio e matto",
+  "tema": "mateIn2",
+  "livello": 3,
+  "soluzione": "d2g5 d8c7 g5d8",
+  "spiegazione": "Il Re nero non ha pezzi per proteggersi sulla colonna d. L'Alfiere dà scacco scoprendo la Torre: qualunque mossa il Re faccia, c'è il matto nella mossa successiva.",
+  "fonte": "Posizione ricavata da una partita storica; soluzione verificata con chess.js (matto forzato)."
+ },
+ {
+  "id": "lasker-matto-in-2",
+  "fen": "rn3r2/pbppq1p1/1p2pN2/8/3P2NP/6P1/PPP1BPk1/R3K2R w KQ - 3 17",
+  "titolo": "Il Re sulla prima traversa",
+  "tema": "mateIn2",
+  "livello": 3,
+  "soluzione": "h1h2 g2g1 e1d2",
+  "spiegazione": "Il Re nero è già in g2, circondato dai propri pezzi e dai pedoni bianchi. Uno scacco di Torre lo costringe in g1 e il Re bianco dà matto scoprendo l'altra Torre sulla prima traversa.",
+  "fonte": "Posizione ricavata da una partita storica; soluzione verificata con chess.js (matto forzato)."
+ },
+ {
+  "id": "pastore-matto-in-1",
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+  "titolo": "Il matto del pastore",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "h5f7",
+  "spiegazione": "Donna e Alfiere puntano su f7, difeso solo dal Re. La Donna cattura il pedone, protetta dall'Alfiere, e il Re non ha case libere né può catturare.",
+  "fonte": "Posizione ricavata da una partita storica; soluzione verificata con chess.js (matto forzato)."
+ },
+ {
+  "id": "barbiere-matto-in-1",
+  "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+  "titolo": "Il matto del barbiere",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "d8h4",
+  "spiegazione": "Il Bianco ha indebolito il proprio Re con f3 e g4. La Donna nera arriva in h4 con scacco e il Re non ha vie di fuga.",
+  "fonte": "Posizione ricavata da una partita storica; soluzione verificata con chess.js (matto forzato)."
+ }
+]
