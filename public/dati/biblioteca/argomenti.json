@@ -115,7 +115,8 @@
    "endgame"
   ],
   "descrizione": "Come portare il Re avversario sul bordo e dargli matto con la Donna senza mai fare stallo.",
-  "unita": "Matto con Donna e Re"
+  "unita": "Matto con Donna e Re",
+  "spiegazione": "Con Re e Donna contro Re si porta il Re avversario sul bordo restringendo le case a sua disposizione con la Donna a distanza di un salto di Cavallo, poi si avvicina il proprio Re. Il pericolo è lo stallo: prima di ogni mossa si controlla che l'avversario abbia almeno una mossa legale. Il matto arriva con la Donna accanto al Re avversario, protetta dal proprio Re."
  },
  {
   "id": "matto-torre-re",
@@ -130,7 +131,8 @@
    "endgame"
   ],
   "descrizione": "Il metodo della scatola che si restringe per dare matto con una sola Torre e il Re.",
-  "unita": "Matto con Torre e Re"
+  "unita": "Matto con Torre e Re",
+  "spiegazione": "Con Re e Torre contro Re si costringe il Re avversario sul bordo con la tecnica della scatola che si restringe: la Torre taglia una linea e il Re la segue. Quando il Re avversario è sul bordo e il proprio Re è in opposizione, la Torre dà matto sull'ultima linea. Ogni mossa si controlla per evitare lo stallo e per non lasciare la Torre in presa."
  },
  {
   "id": "sviluppo-centro",
@@ -144,7 +146,8 @@
    "opening"
   ],
   "descrizione": "I tre principi di ogni apertura: occupare il centro, portare fuori i pezzi leggeri e mettere il Re al sicuro.",
-  "unita": "Sviluppo e centro"
+  "unita": "Sviluppo e centro",
+  "spiegazione": "In apertura si fa tre cose: si occupa il centro con i pedoni (e4, d4), si portano fuori Cavalli e Alfieri verso case attive e si mette il Re al sicuro arroccando. Si muove ogni pezzo una volta sola finché possibile, si evitano mosse inutili di pedoni di fianco e non si porta fuori la Donna troppo presto, perché verrebbe attaccata con tempo guadagnato dall'avversario."
  },
  {
   "id": "arrocco-sicurezza",
@@ -158,7 +161,8 @@
   "temi": [
    "opening"
   ],
-  "descrizione": "Perché si arrocca presto, quando conviene rimandare e quali errori rendono il Re un bersaglio."
+  "descrizione": "Perché si arrocca presto, quando conviene rimandare e quali errori rendono il Re un bersaglio.",
+  "spiegazione": "L'arrocco porta il Re al riparo e mette la Torre in gioco. Si fa presto, di solito entro le prime dieci mosse, quando i pezzi leggeri sono usciti. Si rimanda se l'avversario ha già puntato forte sul lato del Re o se si prepara un attacco dall'altro lato. Dopo l'arrocco i pedoni davanti al Re si muovono il meno possibile. Errori tipici: arroccare dove ci sono già pezzi avversari che minacciano, e spostare il pedone davanti al Re senza motivo."
  },
  {
   "id": "matti-miniatura",
@@ -199,7 +203,8 @@
    "fork"
   ],
   "descrizione": "Una mossa che minaccia due bersagli insieme: la forchetta del Cavallo e le altre forme del doppio attacco.",
-  "unita": "Il doppio attacco"
+  "unita": "Il doppio attacco",
+  "spiegazione": "Un doppio attacco minaccia due bersagli con una sola mossa: l'avversario ne può salvare uno solo. La forma più nota è la forchetta del Cavallo, che colpisce insieme Re e Donna o due pezzi non protetti, ma lo fanno anche la Donna, la Torre, l'Alfiere e perfino il pedone. Il pezzo che attacca deve essere al sicuro, o almeno costare all'avversario più di quanto guadagna.\n\nPer vederlo si guardano le case da cui un nostro pezzo colpirebbe due cose insieme e si controlla se si può arrivarci con uno scacco o con una minaccia che non lasci tempo di reagire. In difesa, prima di muovere ci si chiede se il pezzo che sposto lascia una forchetta possibile."
  },
  {
   "id": "inchiodatura",
@@ -214,7 +219,8 @@
    "pin"
   ],
   "descrizione": "Un pezzo che non può muoversi perché dietro c'è un bersaglio più prezioso. Si riconosce, si sfrutta e ci si difende.",
-  "unita": "L'inchiodatura"
+  "unita": "L'inchiodatura",
+  "spiegazione": "Un pezzo è inchiodato quando non può muoversi perché, dietro di lui sulla stessa linea, c'è un bersaglio di più valore. Se il bersaglio è il Re, l'inchiodatura è assoluta e la mossa è illegale; se è un altro pezzo, il pezzo può muovere ma perde materiale. L'Alfiere, la Torre e la Donna sono i pezzi che inchiodano.\n\nChi inchioda vuole aumentare la pressione: attacca di nuovo il pezzo inchiodato con un pedone o un altro pezzo, perché non può scappare né essere difeso da altri. Chi subisce l'inchiodatura può romperla interponendo un pezzo, scacciando il pezzo che inchioda, o mettendo il Re fuori dalla linea."
  },
  {
   "id": "infilata",
@@ -228,7 +234,8 @@
    "skewer"
   ],
   "descrizione": "Come l'inchiodatura ma al contrario: il pezzo di valore sta davanti, deve spostarsi e lascia in presa quello che c'è dietro.",
-  "unita": "L'infilata"
+  "unita": "L'infilata",
+  "spiegazione": "Nell'infilata un pezzo di valore sta davanti e uno meno prezioso dietro, sulla stessa linea. Se si attacca quello davanti, deve spostarsi e lascia in presa quello dietro. È l'inchiodatura al contrario: lì il pezzo debole sta davanti, qui sta dietro. Il caso più noto è l'infilata di Re e Donna con la Torre o con l'Alfiere.\n\nSi cerca guardando le linee lunghe, in particolare dopo uno scacco, e si evita mettendo Re e Donna su linee diverse."
  },
  {
   "id": "scacco-scoperta",
@@ -242,7 +249,8 @@
    "discoveredAttack"
   ],
   "descrizione": "Muovere un pezzo per liberare la linea di un altro, che attacca in contemporanea. È uno dei colpi più difficili da parare.",
-  "unita": "Scacco di scoperta"
+  "unita": "Scacco di scoperta",
+  "spiegazione": "Si muove un pezzo che libera la linea di un altro pezzo a lunga gittata, che minaccia qualcosa. Il pezzo che si muove può a sua volta minacciare, e così nasce un doppio colpo che l'avversario non riesce a parare. Se il bersaglio è il Re si parla di scacco di scoperta, e il pezzo che si muove può muovere o catturare liberamente, perché l'avversario deve prima rispondere allo scacco. Un caso estremo è lo scacco doppio, trattato a parte.\n\nPer prepararlo si dispone un Alfiere o una Torre con un proprio pezzo davanti al Re avversario, poi si cerca la mossa con cui quel pezzo si muove catturando o minacciando."
  },
  {
   "id": "attacco-al-difensore",
@@ -255,7 +263,8 @@
   "temi": [
    "capturingDefender"
   ],
-  "descrizione": "Per prendere un pezzo ben protetto si cattura prima chi lo protegge."
+  "descrizione": "Per prendere un pezzo ben protetto si cattura prima chi lo protegge.",
+  "spiegazione": "Per prendere un pezzo ben protetto si cattura o si scaccia prima chi lo protegge. Si individua il difensore, si guarda se può essere attaccato o scambiato, e ci si assicura che non sia lui a proteggere altro. Spesso un'unica mossa colpisce il difensore mentre crea anche un'altra minaccia, e l'avversario non riesce a rimediare a tutte."
  },
  {
   "id": "pezzo-intrappolato",
@@ -268,7 +277,8 @@
   "temi": [
    "trappedPiece"
   ],
-  "descrizione": "Un pezzo con tutte le vie d'uscita bloccate o controllate: come si cattura e come si evita che accada ai propri."
+  "descrizione": "Un pezzo con tutte le vie d'uscita bloccate o controllate: come si cattura e come si evita che accada ai propri.",
+  "spiegazione": "Un pezzo è intrappolato quando tutte le sue vie di fuga sono bloccate o controllate: può essere catturato anche se vale molto. I casi più comuni sono l'Alfiere che prende un pedone sul bordo e resta chiuso dai pedoni avversari, o la Donna che va a prendere un pedone lontano. Per intrappolare si chiude l'ultima via d'uscita con un pedone o un pezzo, evitando di dare tempo di riscattarlo con scacchi o scambi. Per non cadere nella trappola, prima di mandare un pezzo in territorio nemico si controlla che abbia sempre una via di ritorno."
  },
  {
   "id": "matto-del-corridoio",
@@ -281,7 +291,8 @@
   "temi": [
    "backRankMate"
   ],
-  "descrizione": "Il Re bloccato dai propri pedoni sull'ultima traversa e la Torre che arriva a dare matto. Si impara a vederlo e a prevenirlo."
+  "descrizione": "Il Re bloccato dai propri pedoni sull'ultima traversa e la Torre che arriva a dare matto. Si impara a vederlo e a prevenirlo.",
+  "spiegazione": "Il Re arroccato, con i pedoni f, g e h ancora sulla seconda traversa, non ha case libere davanti a sé. Una Torre o una Donna che arriva sull'ultima traversa gli dà matto. Prevenire è semplice: si dà aria al Re muovendo un pedone (di solito h3 o h6) o si tiene una Torre a difesa dell'ultima traversa. Per attaccare, si cerca di eliminare o deviare chi difende l'ultima traversa."
  },
  {
   "id": "matto-in-due",
@@ -367,7 +378,8 @@
   "temi": [
    "attraction"
   ],
-  "descrizione": "Sacrificare un pezzo per costringere il Re o la Donna avversaria su una casa in cui si può colpirli."
+  "descrizione": "Sacrificare un pezzo per costringere il Re o la Donna avversaria su una casa in cui si può colpirli.",
+  "spiegazione": "Si sacrifica un pezzo per costringere il Re, o la Donna, a catturare e a finire su una casa dove un colpo successivo, come uno scacco o una forchetta, lo colpisce. L'attrazione si prepara in tre passi: si sceglie la casa del colpo finale, si guarda quale pezzo può costringere il bersaglio ad andarci, e si calcola che la risposta dell'avversario sia davvero forzata."
  },
  {
   "id": "deviazione",
@@ -380,7 +392,8 @@
   "temi": [
    "deflection"
   ],
-  "descrizione": "Allontanare un difensore dal compito che svolge, così che l'obiettivo resti scoperto."
+  "descrizione": "Allontanare un difensore dal compito che svolge, così che l'obiettivo resti scoperto.",
+  "spiegazione": "Si allontana un difensore dal suo compito, spesso con un sacrificio o con un attacco al difensore, così che l'obiettivo resti scoperto. È uno dei motivi tattici più frequenti: il difensore guarda una casa chiave, o protegge un pezzo, e viene costretto a muoversi. Per vederlo si elenca per ogni bersaglio chi lo difende e si chiede se qualcuno di loro può essere attirato altrove."
  },
  {
   "id": "sgombero",
@@ -393,7 +406,8 @@
   "temi": [
    "clearance"
   ],
-  "descrizione": "Liberare una casa o una linea sacrificando un proprio pezzo che la ostruisce."
+  "descrizione": "Liberare una casa o una linea sacrificando un proprio pezzo che la ostruisce.",
+  "spiegazione": "Si libera una casa o una linea sacrificando un proprio pezzo che la ostruisce, così che un altro pezzo possa usarla per dare scacco, mettere in presa o promuovere. Si usa spesso per far passare la Donna o la Torre, o per lasciare libera la casa dove deve finire il Cavallo che dà matto."
  },
  {
   "id": "interferenza",
@@ -407,7 +421,8 @@
   "temi": [
    "interference"
   ],
-  "descrizione": "Mettere un pezzo sulla linea di collegamento di due difensori in modo che non si aiutino più."
+  "descrizione": "Mettere un pezzo sulla linea di collegamento di due difensori in modo che non si aiutino più.",
+  "spiegazione": "Si inserisce un pezzo sulla linea che collega due difensori, o un difensore e il suo bersaglio, perché non si aiutino più. Il pezzo inserito può anche essere sacrificato: vale la pena se la rete di difesa crolla. Si vede cercando due pezzi avversari che si proteggono lungo una riga, una colonna o una diagonale."
  },
  {
   "id": "raggi-x",
@@ -420,7 +435,8 @@
   "temi": [
    "xRayAttack"
   ],
-  "descrizione": "Un pezzo che esercita il proprio effetto attraverso un altro pezzo, quando le linee si aprono."
+  "descrizione": "Un pezzo che esercita il proprio effetto attraverso un altro pezzo, quando le linee si aprono.",
+  "spiegazione": "Un pezzo a lunga gittata, Torre, Alfiere o Donna, agisce attraverso un altro pezzo sulla stessa linea. Se il pezzo in mezzo si sposta o viene scambiato, la forza si libera. Può servire per difendere una casa che sembra scoperta, o per minacciare un bersaglio oltre un pezzo avversario. Si sfrutta spesso quando la prima casa è presa con un cambio e la seconda minaccia riappare."
  },
  {
   "id": "matto-soffocato",
@@ -433,7 +449,8 @@
   "temi": [
    "smotheredMate"
   ],
-  "descrizione": "Il matto del Cavallo contro un Re circondato dai propri pezzi: lo schema classico e come ci si arriva."
+  "descrizione": "Il matto del Cavallo contro un Re circondato dai propri pezzi: lo schema classico e come ci si arriva.",
+  "spiegazione": "Il Re circondato dai propri pezzi non può muoversi e un Cavallo gli dà matto. Lo schema classico è con il Re nell'angolo e la Donna che si sacrifica sulla casa vicina, costringendo la Torre a prenderla: poi il Cavallo dà matto. Si prepara portando il Cavallo su una casa da cui possa dare scacco in una mossa, e cercando scacchi forzati che spingano le Torri e il Re ad auto-bloccarsi. In difesa conviene sempre lasciare una casa libera al Re."
  },
  {
   "id": "attacco-re-base",
@@ -462,7 +479,8 @@
    "rookEndgame"
   ],
   "descrizione": "Il finale di Torre in cui un pedone sull'ultima traversa vince, con il metodo del ponte.",
-  "unita": "Posizione di Lucena"
+  "unita": "Posizione di Lucena",
+  "spiegazione": "La posizione di Lucena è la vittoria standard con Torre e pedone su Torre: il pedone è sulla settima traversa, il Re attaccante davanti al pedone sull'ultima traversa, ma il Re avversario è tagliato fuori di almeno una colonna. Il metodo si chiama «ponte»: la Torre attaccante si porta sulla quarta traversa e usa questa linea come riparo dagli scacchi, mentre il Re esce di lato e si ripara dietro la Torre."
  },
  {
   "id": "philidor",
@@ -476,7 +494,8 @@
    "rookEndgame"
   ],
   "descrizione": "Il metodo per pattare con la Torre contro Torre e pedone quando il Re difensore è davanti al pedone.",
-  "unita": "Posizione di Philidor"
+  "unita": "Posizione di Philidor",
+  "spiegazione": "La posizione di Philidor è la difesa standard con Torre contro Torre e pedone quando il Re difensore è davanti al pedone. La Torre difensore si mette sulla sesta traversa, la terza dal punto di vista del difensore, per impedire al Re attaccante di avanzare. Quando il pedone raggiunge la sesta, la Torre torna indietro e dà scacchi da dietro al Re, che non ha più rifugio."
  },
  {
   "id": "finali-cavallo-alfiere",
@@ -604,7 +623,8 @@
    "middlegame"
   ],
   "descrizione": "Come occuparle con le Torri, raddoppiarle e penetrare alla settima traversa.",
-  "unita": "Colonne aperte"
+  "unita": "Colonne aperte",
+  "spiegazione": "Una colonna aperta non ha pedoni, e la Torre vi si muove senza ostacoli. Si occupa con una Torre, si raddoppia con l'altra e si penetra nella casa più vantaggiosa, di solito la settima traversa. Quando la colonna è contesa, chi la controlla meglio può scambiare le Torri e arrivare con l'altra. Se ne guarda sempre la casa finale e si evita di aprire colonne dove l'avversario è più forte."
  },
  {
   "id": "alfiere-buono-cattivo",
@@ -647,7 +667,8 @@
    "mateIn3"
   ],
   "descrizione": "Mosse candidate, linee forzate, controllo delle risposte dell'avversario: un metodo per calcolare senza perdersi.",
-  "unita": "Tecnica del calcolo"
+  "unita": "Tecnica del calcolo",
+  "spiegazione": "Per calcolare senza perdersi si parte dalle mosse candidate: scacchi, catture e minacce, in quest'ordine. Per ognuna si guarda la risposta più forte dell'avversario, e non quella che speriamo. Si calcola una linea fino a una posizione tranquilla, la si valuta, e si passa alla successiva senza ricominciare da capo. Se due linee portano a posizioni simili si sceglie quella più semplice. Una regola preziosa: dopo aver trovato una buona mossa si cerca ancora se ne esiste una migliore."
  },
  {
   "id": "matto-in-tre",
@@ -814,7 +835,8 @@
    "rookEndgame"
   ],
   "descrizione": "Posizioni di Vancura e di Tarrasch, la terza traversa e le principali eccezioni da sapere a memoria.",
-  "unita": "Finali di Torre teorici"
+  "unita": "Finali di Torre teorici",
+  "spiegazione": "Nei finali di Torre alcune posizioni sono da conoscere a memoria. La regola di Tarrasch dice che la Torre va messa dietro il pedone passato, proprio o dell'avversario. Nella posizione di Vancura, la Torre difensore attacca da lato contro un pedone di torre e trova scacchi finché il Re non può ripararsi. La terza traversa tiene lontano il Re avversario e nel Philidor la Torre sta sulla sesta. Imparare le posizioni chiave permette di distinguere subito se un finale è vinto o patto."
  },
  {
   "id": "finali-pedoni-avanzati",
