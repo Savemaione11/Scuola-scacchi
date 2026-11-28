@@ -58,7 +58,7 @@ function vistaScopri(box,cat,sc){
       return `<section class="ap-cat" data-k="${k}"><h2>${t}</h2><p class="ap-catd">${DESCR[k]||""}</p><div class="ap-griglia">${l.map(s=>`
         <a class="ap-card" href="#aperture/scheda/${s.id}">
           <div class="ap-mini" data-m="${esc(s.m)}"></div>
-          <div class="ap-cbody"><b>${esc(s.t)}</b><span class="ap-cm">${testoMosse(s.m.split(" "))}</span>
+          <div class="ap-cbody"><b>${esc(s.t)}</b>${s.slogan?`<span class="ap-slogan">${esc(s.slogan)}</span>`:""}<span class="ap-cm">${testoMosse(s.m.split(" "))}</span>
           <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}
     <p class="ap-nota">Non trovi la tua? In <a href="#aperture/esplora">Esplora</a> ci sono tutte le ${cat.voci.length.toLocaleString("it")} varianti del catalogo, con il nome italiano.</p>`;
   box.querySelectorAll(".ap-mini").forEach(m=>{const b=new Board(m,{fen:replay(m.dataset.m.split(" ")).g.fen()});b.last=replay(m.dataset.m.split(" ")).last;b.render()});
@@ -83,17 +83,22 @@ function vistaScheda(box,cat,sc,id){
   const princ=s.m.split(" ");
   const nomeCat=sc.categorie[s.cat];
   box.innerHTML=`<a class="back" href="#aperture">&larr; ${esc(nomeCat)}</a>
-   <div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
-     <div class="underboard"><span id="lnome"></span><span class="ap-nav"><button class="btn" id="p0" aria-label="Inizio">&#8676;</button><button class="btn" id="pb" aria-label="Indietro">&larr;</button><button class="btn" id="pf" aria-label="Avanti">&rarr;</button><button class="btn" id="pe" aria-label="Fine">&#8677;</button><button class="btn" id="fl" aria-label="Capovolgi">&#8645;</button></span></div>
-     <div class="ap-linea" id="mv"></div></div>
+   <h1 class="ap-mtit">${esc(s.t)}</h1>${s.slogan?`<p class="ap-slogan grande ap-mtit">${esc(s.slogan)}</p>`:""}<div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
+     <div class="underboard"><span id="lnome"></span><span class="ap-nav"><button class="btn" id="p0" aria-label="Inizio">&#8676;</button><button class="btn" id="pb" aria-label="Indietro">&larr;</button><button class="btn pri" id="pf" aria-label="Avanti">&rarr;</button><button class="btn" id="pe" aria-label="Fine">&#8677;</button><button class="btn" id="fl" aria-label="Capovolgi">&#8645;</button></span></div>
+     <div class="ap-linea" id="mv"></div><div class="comment ap-spiega" id="sp"></div></div>
    <div class="panel ap-idea">
      <span class="kind">${esc(nomeCat)}</span><h2>${esc(s.t)}</h2>
+     ${s.slogan?`<p class="ap-slogan grande">${esc(s.slogan)}</p>`:""}
      <p class="ap-cm">${testoMosse(princ)}</p>
      <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff">Difficoltà ${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span>
-     <p style="margin-top:14px">${esc(s.idea)}</p>
+     <h3 class="ap-h">In breve</h3><p>${esc(s.idea)}</p>
+     ${s.perche?`<h3 class="ap-h">Perché sceglierla</h3><p>${esc(s.perche)}</p>`:""}
+     ${s.forza?`<div class="ap-pro"><div class="pro"><h3>Punti di forza</h3><ul>${s.forza.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+       <div class="contro"><h3>Punti deboli</h3><ul>${s.deboli.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`:""}
      <div class="callout"><b>Per chi è.</b> ${esc(s.per)}</div>
-     <div class="ap-due"><div><h3>Piani del Bianco</h3><ul>${s.bianco.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-     <div><h3>Piani del Nero</h3><ul>${s.nero.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+     <h3 class="ap-h">I piani</h3>
+     <div class="ap-due"><div><h3>Con il Bianco</h3><ul>${s.bianco.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+     <div><h3>Con il Nero</h3><ul>${s.nero.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
      <h3>Struttura tipica</h3><p>${esc(s.strutture)}</p>
      <div class="ap-sez">Varianti principali</div><div class="ap-righe">${s.varianti.map((v,i)=>`<button class="ap-var" data-v="${i}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span></button>`).join("")}</div>
      ${s.trappole.length?`<div class="ap-sez">Trappole e attenzioni</div><div class="ap-righe">${s.trappole.map((v,i)=>`<button class="ap-var trap" data-t="${i}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span></button>`).join("")}</div>`:""}
@@ -103,15 +108,19 @@ function vistaScheda(box,cat,sc,id){
      <div id="fb"></div>
    </div></div>`;
   const board=new Board(box.querySelector("#bd"),{});
-  let linea=princ,ply=princ.length,titolo="Linea principale";
+  let linea=princ,ply=s.spiega?0:princ.length,titolo="Linea principale",desc="";
   function draw(){
     const {g,last}=replay(linea,ply);board.setFen(g.fen());board.last=last;board.render();
     box.querySelector("#lnome").textContent=titolo;
     box.querySelector("#mv").innerHTML=linea.map((x,i)=>`${i%2===0?`<span class="n">${i/2+1}.</span>`:""}<button data-i="${i+1}" class="${i+1===ply?"on":""}">${it(x)}</button>`).join("");
+    const sp=box.querySelector("#sp");
+    if(linea===princ&&s.spiega)sp.innerHTML=ply?`<b>${Math.ceil(ply/2)}${ply%2?".":"..."} ${it(linea[ply-1])}</b> ${esc(s.spiega[ply-1])}`:`<b>Mossa per mossa.</b> Usa le frecce per vedere come nasce la ${esc(s.t)}: ogni mossa ha la sua spiegazione.`;
+    else sp.innerHTML=desc?`<b>${esc(titolo)}.</b> ${esc(desc)}`:"";
     box.querySelector("#esp").href="#aperture/esplora/"+linea.slice(0,ply).join(",");
   }
-  const set=(m,t)=>{linea=m;ply=m.length;titolo=t;draw();if(innerWidth<860)box.querySelector("#bd").scrollIntoView({behavior:"smooth",block:"center"})};
+  const set=(m,t,dd)=>{linea=m;ply=m.length;titolo=t;desc=dd||"";draw();if(innerWidth<860)box.querySelector("#bd").scrollIntoView({behavior:"smooth",block:"center"})};
   box.querySelector("#mv").onclick=e=>{if(e.target.dataset.i){ply=+e.target.dataset.i;draw()}};
+  box.querySelector("#lnome").onclick=()=>{if(linea!==princ){box.querySelectorAll(".ap-var").forEach(x=>x.classList.remove("on"));linea=princ;ply=0;titolo="Linea principale";desc="";draw()}};
   box.querySelector("#p0").onclick=()=>{ply=0;draw()};
   box.querySelector("#pb").onclick=()=>{ply=Math.max(0,ply-1);draw()};
   box.querySelector("#pf").onclick=()=>{ply=Math.min(linea.length,ply+1);draw()};
@@ -122,7 +131,7 @@ function vistaScheda(box,cat,sc,id){
   box.querySelectorAll(".ap-var").forEach(b=>b.onclick=()=>{
     const v=b.dataset.v!==undefined?s.varianti[+b.dataset.v]:s.trappole[+b.dataset.t];
     box.querySelectorAll(".ap-var").forEach(x=>x.classList.toggle("on",x===b));
-    set(v.m.split(" "),v.t)});
+    set(v.m.split(" "),v.t,v.d)});
   const add=col=>{const rep=R.leggi();const mm=linea.slice(0,ply);
     const r=R.aggiungi(rep,{colore:col,mosse:mm,nome:s.t+(titolo!=="Linea principale"?": "+titolo:"")});
     esito(box.querySelector("#fb"),r,rep,col,mm,s.t)};

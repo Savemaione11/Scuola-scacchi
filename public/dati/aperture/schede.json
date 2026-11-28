@@ -55,7 +55,27 @@
      "d": "È la Variante aperta: il Nero prende il pedone e4, ma il Bianco riprende l'iniziativa con d4 e un buon sviluppo. Chi gioca il Nero deve conoscerla bene."
     }
    ],
-   "celebri": "Fischer, Kasparov, Karpov e Carlsen l'hanno giocata per decenni."
+   "celebri": "Fischer, Kasparov, Karpov e Carlsen l'hanno giocata per decenni.",
+   "slogan": "La pressione che non finisce mai.",
+   "perche": "Si sceglie la Spagnola perché porta a posizioni ricche, dove vince chi capisce meglio i piani e non chi ricorda più mosse. Insegna tutto: il centro, la manovra dei pezzi, l'attacco al Re e i finali. Chi la studia migliora come giocatore completo.",
+   "forza": [
+    "Pressione duratura sul centro nero, senza rischi per il Bianco.",
+    "Piani chiari: c3 e d4, poi la manovra del Cavallo d2-f1-g3.",
+    "Funziona a ogni livello, dal circolo al Campionato del mondo.",
+    "Il Bianco sceglie spesso il tipo di partita (tranquilla o tagliente)."
+   ],
+   "deboli": [
+    "Moltissima teoria: il Nero ha tante difese diverse (Berlinese, Marshall, Aperta...).",
+    "Contro la Berlinese il Bianco fatica a ottenere qualcosa.",
+    "Partite lunghe e manovrate: chi vuole tattica immediata può annoiarsi."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro e libera Donna e Alfiere.",
+    "Il Nero risponde allo stesso modo: centro conteso.",
+    "Il Cavallo si sviluppa attaccando il pedone e5.",
+    "Il Nero difende e5 sviluppando un pezzo.",
+    "L'Alfiere attacca il difensore di e5: è l'idea della Spagnola."
+   ]
   },
   {
    "id": "italiana",
@@ -104,7 +124,27 @@
      "d": "Se il Nero ignora la minaccia su f7 e gioca ...Cf6?? invece di difenderla, finisce matto in quattro mosse."
     }
    ],
-   "celebri": "Era popolare ai tempi di Greco; oggi è tornata di moda anche ad alto livello."
+   "celebri": "Era popolare ai tempi di Greco; oggi è tornata di moda anche ad alto livello.",
+   "slogan": "L'Alfiere punta f7, il punto debole.",
+   "perche": "La Partita Italiana è la scelta più naturale per chi comincia: ogni mossa segue i principi d'apertura (sviluppa, prendi il centro, arrocca). Nello stesso tempo è abbastanza profonda per essere giocata ai massimi livelli, quindi può accompagnarti per tutta la carriera.",
+   "forza": [
+    "Sviluppo rapido e naturale, facile da ricordare.",
+    "Pressione immediata su f7.",
+    "Si può giocare tranquilla (d3) o aggressiva (c3-d4, Gambetto Evans).",
+    "Poche trappole contro il Bianco."
+   ],
+   "deboli": [
+    "Se il Nero gioca preciso, la posizione resta equilibrata.",
+    "Il piano lento con d3 richiede pazienza e conoscenza delle manovre.",
+    "Il Nero può scegliere la Due Cavalli e portare la partita in tattica pura."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero fa lo stesso.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende con il Cavallo.",
+    "L'Alfiere va in c4 e mira al punto f7, protetto solo dal Re."
+   ]
   },
   {
    "id": "scozzese",
@@ -145,7 +185,26 @@
     }
    ],
    "trappole": [],
-   "celebri": "Kasparov la rilanciò negli anni Novanta."
+   "celebri": "Kasparov la rilanciò negli anni Novanta.",
+   "slogan": "Apri il centro subito, gioca con i pezzi.",
+   "perche": "Chi sceglie la Scozzese vuole evitare la teoria lunga della Spagnola e arrivare subito a una posizione aperta, dove i pezzi contano più della struttura. È diretta e chiara: il Bianco apre il centro alla terza mossa.",
+   "forza": [
+    "Molto meno teoria della Spagnola.",
+    "Pezzi bianchi attivi e spazio al centro.",
+    "Posizioni chiare, facili da capire."
+   ],
+   "deboli": [
+    "Aprendo subito il centro il Bianco libera anche i pezzi neri.",
+    "Il Nero pareggia lo sviluppo abbastanza in fretta.",
+    "Il Cavallo in d4 può diventare un bersaglio."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende.",
+    "Il Bianco sfida subito il centro: il pedone e5 deve decidere."
+   ]
   },
   {
    "id": "petrov",
@@ -182,7 +241,25 @@
      "d": "Se il Nero prende e4 senza ...d6, perde un pezzo: la Donna bianca cattura il Cavallo."
     }
    ],
-   "celebri": "Karpov e Kramnik l'hanno usata nei match decisivi."
+   "celebri": "Karpov e Kramnik l'hanno usata nei match decisivi.",
+   "slogan": "Contrattacca invece di difendere.",
+   "perche": "La Petrov si sceglie quando si vuole una difesa quasi impossibile da sfondare. Il Nero copia l'idea del Bianco e attacca e4, arrivando a posizioni simmetriche e sicure. È l'arma di chi, col Nero, vuole prima di tutto non perdere.",
+   "forza": [
+    "Solidissima: il Nero raramente finisce in posizioni pericolose.",
+    "Teoria limitata e logica.",
+    "Toglie al Bianco le aperture d'attacco come la Spagnola e l'Italiana."
+   ],
+   "deboli": [
+    "Poche chance di vittoria per il Nero: le posizioni sono spesso simmetriche.",
+    "Bisogna conoscere bene l'ordine delle mosse (prima ...d6, poi ...Cxe4).",
+    "Contro un avversario più debole può essere troppo tranquilla."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Invece di difendere, il Nero attacca e4: è la Difesa Russa."
+   ]
   },
   {
    "id": "gambetto_re",
@@ -229,7 +306,24 @@
      "d": "Il Nero difende il pedone con ...g5, ma dopo h4 g4 il Cavallo bianco si piazza in e5 con una forte iniziativa: la teoria è lunga e aguzza."
     }
    ],
-   "celebri": "Boris Spassky la giocò spesso con successo."
+   "celebri": "Boris Spassky la giocò spesso con successo.",
+   "slogan": "Un pedone per l'attacco.",
+   "perche": "Il Gambetto di Re si sceglie per divertirsi e per sorprendere: porta subito a posizioni aperte e taglienti dove l'avversario deve risolvere problemi concreti. È l'apertura ideale per imparare l'attacco e la tattica.",
+   "forza": [
+    "Iniziativa e linee aperte già dalla seconda mossa.",
+    "Molti avversari non lo conoscono bene.",
+    "Allena il calcolo e il gioco d'attacco."
+   ],
+   "deboli": [
+    "Il Re bianco resta esposto sulla diagonale e1-h4.",
+    "Contro una difesa precisa il Nero può restare con un pedone in più.",
+    "Rischioso: un errore costa la partita."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Bianco offre il pedone f per aprire la colonna f e attaccare e5."
+   ]
   },
   {
    "id": "siciliana",
@@ -287,7 +381,23 @@
      "d": "La Donna nera cattura b2, ma resta lontana dal Re: il Bianco ha un'iniziativa fortissima. Fischer la giocò con coraggio, altri la evitano."
     }
    ],
-   "celebri": "Fischer, Kasparov, Carlsen: tutti l'hanno usata come arma principale."
+   "celebri": "Fischer, Kasparov, Carlsen: tutti l'hanno usata come arma principale.",
+   "slogan": "Squilibrio fin dalla prima mossa.",
+   "perche": "La Siciliana si sceglie per giocare per vincere con il Nero. Il pedone c5 controlla d4 senza copiare il Bianco: nasce subito una posizione asimmetrica, dove entrambi hanno piani diversi. È la difesa più popolare a ogni livello proprio perché dà al Nero vere chance di vittoria.",
+   "forza": [
+    "Posizioni sbilanciate con ottime possibilità di vittoria per il Nero.",
+    "Maggioranza di pedoni centrali dopo lo scambio ...cxd4.",
+    "Tantissime varianti per ogni stile: Najdorf, Drago, Sveshnikov, Taimanov..."
+   ],
+   "deboli": [
+    "Enorme quantità di teoria, soprattutto nelle linee aperte.",
+    "Il Nero è spesso in ritardo di sviluppo e subisce attacchi pericolosi.",
+    "Il Bianco può evitare la teoria con sistemi anti-siciliani (Alapin, Chiusa, Rossolimo)."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero controlla d4 con il pedone di lato: nasce la Siciliana."
+   ]
   },
   {
    "id": "francese",
@@ -334,7 +444,23 @@
     }
    ],
    "trappole": [],
-   "celebri": "Botvinnik e Korchnoi la giocarono per anni."
+   "celebri": "Botvinnik e Korchnoi la giocarono per anni.",
+   "slogan": "La catena di pedoni contro il centro.",
+   "perche": "La Francese si sceglie per avere una struttura solida e piani chiari. Il Nero accetta un po' di spazio in meno, ma sa sempre cosa fare: attaccare la catena bianca con ...c5 e ...f6. È ideale per chi ama la strategia e le posizioni chiuse.",
+   "forza": [
+    "Struttura solida, difficile da sfondare.",
+    "Piani tipici chiari (attacco alla base della catena).",
+    "Contrattacco sul lato di Donna molto efficace."
+   ],
+   "deboli": [
+    "L'Alfiere c8 resta spesso chiuso e passivo.",
+    "Il Nero ha meno spazio e può soffrire un attacco sul lato di Re.",
+    "Alcune varianti (Winawer) richiedono molta teoria."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero prepara ...d5 per sfidare e4 con un pedone protetto."
+   ]
   },
   {
    "id": "caro_kann",
@@ -382,7 +508,24 @@
      "d": "Dopo ...Cd7 il Bianco gioca De2: se il Nero risponde ...Cgf6?? subisce Cd6 matto, perché il suo Re non ha vie di fuga."
     }
    ],
-   "celebri": "Karpov e Anand ne hanno fatto un'arma fidata."
+   "celebri": "Karpov e Anand ne hanno fatto un'arma fidata.",
+   "slogan": "Solidità senza chiudere l'Alfiere.",
+   "perche": "La Caro-Kann si sceglie per avere la solidità della Francese senza il suo difetto: l'Alfiere di casa chiara esce prima di ...e6. È perfetta per chi vuole una difesa affidabile, con strutture sane e finali favorevoli.",
+   "forza": [
+    "Struttura di pedoni sanissima.",
+    "L'Alfiere c8 viene sviluppato bene.",
+    "Teoria più contenuta di Siciliana e Francese.",
+    "Ottimi finali per il Nero."
+   ],
+   "deboli": [
+    "Il Nero è un po' passivo: poche chance di vittoria rapida.",
+    "Contro l'avanzamento (e5) il Bianco ha molto spazio.",
+    "Lo sviluppo del Nero è più lento."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero prepara ...d5 tenendo libera la diagonale dell'Alfiere c8."
+   ]
   },
   {
    "id": "scandinava",
@@ -419,7 +562,23 @@
     }
    ],
    "trappole": [],
-   "celebri": ""
+   "celebri": "",
+   "slogan": "Attacca subito il centro.",
+   "perche": "La Scandinava si sceglie per semplicità: il Nero decide la partita dalla prima mossa, e le strutture sono sempre simili. Ideale per chi ha poco tempo per studiare e vuole una difesa pronta all'uso.",
+   "forza": [
+    "Pochissima teoria da imparare.",
+    "Il Nero decide il tipo di posizione, non il Bianco.",
+    "Struttura solida dopo ...c6 e ...Af5."
+   ],
+   "deboli": [
+    "La Donna esce presto e perde tempi.",
+    "Il Bianco ha un piccolo vantaggio di sviluppo e di spazio.",
+    "Posizioni un po' passive se il Bianco gioca bene."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero attacca subito e4 con il pedone d."
+   ]
   },
   {
    "id": "pirc",
@@ -456,7 +615,27 @@
     }
    ],
    "trappole": [],
-   "celebri": "Bent Larsen ha giocato molto la Difesa Moderna."
+   "celebri": "Bent Larsen ha giocato molto la Difesa Moderna.",
+   "slogan": "Lascia il centro, poi attaccalo.",
+   "perche": "La Pirc si sceglie per evitare le strutture classiche e lasciare all'avversario la responsabilità del centro. Il Nero si sviluppa in modo compatto e contrattacca: piace a chi ama le posizioni elastiche e i giochi di contropiede.",
+   "forza": [
+    "Flessibile: si adatta a molte impostazioni del Bianco.",
+    "L'Alfiere in g7 è molto forte quando il centro si apre.",
+    "Spesso coglie impreparati gli avversari."
+   ],
+   "deboli": [
+    "Il Bianco ottiene molto spazio gratis.",
+    "Contro l'Attacco Austriaco (f4) il Nero deve essere preciso.",
+    "Posizioni difficili da giocare se non si conoscono i piani."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero controlla e5 ma senza occupare il centro.",
+    "Il Bianco prende anche d4.",
+    "Il Cavallo attacca e4.",
+    "Il Bianco difende e4 sviluppando.",
+    "Il Nero prepara il fianchetto dell'Alfiere in g7."
+   ]
   },
   {
    "id": "alekhine",
@@ -491,7 +670,23 @@
     }
    ],
    "trappole": [],
-   "celebri": "Alexander Alekhine la rese famosa negli anni Venti."
+   "celebri": "Alexander Alekhine la rese famosa negli anni Venti.",
+   "slogan": "Provoca, poi colpisci.",
+   "perche": "La Alekhine si sceglie per provocare: il Nero invita i pedoni bianchi ad avanzare, sperando che diventino deboli. È una difesa per chi ama le posizioni originali e non ha paura di stare un po' stretto per qualche mossa.",
+   "forza": [
+    "Molto sorprendente: pochi avversari la conoscono a fondo.",
+    "Il centro bianco avanzato diventa un bersaglio.",
+    "Posizioni originali, lontane dai binari classici."
+   ],
+   "deboli": [
+    "Il Nero perde tempi spostando più volte il Cavallo.",
+    "Se il Bianco consolida il centro, il Nero resta senza spazio.",
+    "Varianti tranquille del Bianco tolgono gran parte del contrattacco."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo attacca subito e4: è la provocazione."
+   ]
   },
   {
    "id": "gambetto_donna",
@@ -539,7 +734,24 @@
      "d": "Prendere il pedone in d5 sembra guadagnare materiale, ma dopo Cxd5 il Bianco cattura la Donna e subito dopo perde la propria: il Nero resta con un pezzo in più."
     }
    ],
-   "celebri": "Capablanca, Karpov, Kramnik: i maestri di questa strategia."
+   "celebri": "Capablanca, Karpov, Kramnik: i maestri di questa strategia.",
+   "slogan": "Un pedone laterale per il centro.",
+   "perche": "Il Gambetto di Donna si sceglie per giocare scacchi strategici di alto livello: piani chiari, strutture classiche, poca tattica casuale. È stato per un secolo l'apertura principale dei Campionati del mondo.",
+   "forza": [
+    "Il Bianco ottiene un vantaggio di spazio senza rischi.",
+    "Il pedone 'offerto' si recupera quasi sempre.",
+    "Insegna le strutture fondamentali (minoranza, pedone isolato, catena)."
+   ],
+   "deboli": [
+    "Il Nero ha molte difese solide e diverse da conoscere.",
+    "Le partite possono essere lente e tecniche.",
+    "Richiede comprensione posizionale più che memoria."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro con il pedone di Donna.",
+    "Il Nero risponde allo stesso modo.",
+    "Il pedone c offre uno scambio per togliere al Nero il controllo del centro."
+   ]
   },
   {
    "id": "slava",
@@ -580,7 +792,25 @@
     }
    ],
    "trappole": [],
-   "celebri": ""
+   "celebri": "",
+   "slogan": "Solida, ma con l'Alfiere libero.",
+   "perche": "La Slava si sceglie per difendere d5 con un pedone senza chiudere l'Alfiere c8. È la versione 'contro d4' della Caro-Kann: solida, ma con più possibilità di contrattacco. La Semislava, invece, porta a partite molto tattiche.",
+   "forza": [
+    "Struttura solida e Alfiere sviluppato bene.",
+    "Si può giocare in modo tranquillo o molto tagliente (Semislava, Merano).",
+    "Difficile da sfondare."
+   ],
+   "deboli": [
+    "Teoria vasta nella Semislava.",
+    "Il Nero rinuncia a ...c5 per un po' e resta un poco passivo.",
+    "Nelle linee con ...dxc4 il pedone si recupera spesso."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde con il pedone di Donna.",
+    "Il Bianco offre il pedone c.",
+    "Il Nero difende d5 con un pedone, lasciando libero l'Alfiere c8."
+   ]
   },
   {
    "id": "londra",
@@ -617,7 +847,24 @@
     }
    ],
    "trappole": [],
-   "celebri": ""
+   "celebri": "",
+   "slogan": "Sempre la stessa struttura, sempre chiara.",
+   "perche": "Il Londra si sceglie per risparmiare tempo di studio: il Bianco gioca quasi sempre le stesse mosse contro qualsiasi difesa. È ideale per giocatori di club che vogliono una posizione solida e capire i piani, invece di imparare a memoria.",
+   "forza": [
+    "Pochissima teoria, si impara in fretta.",
+    "Struttura solidissima.",
+    "Piani ricorrenti: attacco sul lato di Re con Ce5 e la spinta e4."
+   ],
+   "deboli": [
+    "Poco ambizioso: il Nero ottiene facilmente l'equilibrio.",
+    "Il pedone b2 diventa un bersaglio dopo ...Db6.",
+    "Rischio di giocare 'col pilota automatico'."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "L'Alfiere esce subito, prima che e3 lo chiuda: è l'idea del Londra."
+   ]
   },
   {
    "id": "catalana",
@@ -654,7 +901,26 @@
     }
    ],
    "trappole": [],
-   "celebri": "Kramnik e Carlsen la giocano spesso."
+   "celebri": "Kramnik e Carlsen la giocano spesso.",
+   "slogan": "La lunga diagonale che preme.",
+   "perche": "La Catalana si sceglie per una pressione posizionale duratura e quasi senza rischi. Unisce il Gambetto di Donna e il fianchetto: l'Alfiere in g2 lavora per tutta la partita sul lato di Donna nero.",
+   "forza": [
+    "Pressione costante e poco rischio.",
+    "Il Nero fatica a sviluppare l'Alfiere c8.",
+    "Molto apprezzata nei finali: il Bianco conserva un piccolo vantaggio."
+   ],
+   "deboli": [
+    "Richiede una buona comprensione posizionale.",
+    "Il Nero può prendere c4 e tenerlo per un po'.",
+    "Lenta: non porta ad attacchi rapidi."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4 e d5.",
+    "Il Bianco guadagna spazio sul lato di Donna.",
+    "Il Nero prepara ...d5 e libera l'Alfiere f8.",
+    "Il fianchetto: l'Alfiere andrà in g2 sulla lunga diagonale."
+   ]
   },
   {
    "id": "nimzo",
@@ -692,7 +958,27 @@
     }
    ],
    "trappole": [],
-   "celebri": "Aron Nimzowitsch la inventò; Kasparov e Karpov l'hanno usata nei loro match."
+   "celebri": "Aron Nimzowitsch la inventò; Kasparov e Karpov l'hanno usata nei loro match.",
+   "slogan": "Inchiodatura contro il centro.",
+   "perche": "La Nimzo-Indiana si sceglie perché è una delle difese più rispettate contro 1.d4: il Nero lotta per il centro con i pezzi e accetta squilibri (coppia degli alfieri contro pedoni doppiati). Ottima per chi ama la strategia e le partite ricche.",
+   "forza": [
+    "Il Nero controlla e4 in modo molto efficace.",
+    "Squilibri strutturali che danno gioco al Nero.",
+    "Molto solida e allo stesso tempo ambiziosa."
+   ],
+   "deboli": [
+    "Il Nero cede spesso la coppia degli alfieri.",
+    "Teoria ampia contro le principali risposte del Bianco.",
+    "Il Bianco può evitarla con 3.Cf3."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4 e d5.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero apre la diagonale all'Alfiere f8.",
+    "Il Bianco sviluppa e prepara e4.",
+    "L'Alfiere inchioda il Cavallo e impedisce e4."
+   ]
   },
   {
    "id": "indiana_re",
@@ -729,7 +1015,25 @@
     }
    ],
    "trappole": [],
-   "celebri": "Fischer, Kasparov e Nakamura ne hanno fatto un marchio."
+   "celebri": "Fischer, Kasparov e Nakamura ne hanno fatto un marchio.",
+   "slogan": "Lascia il centro, attacca il Re.",
+   "perche": "L'Indiana di Re si sceglie per giocare all'attacco con il Nero contro 1.d4. Il Nero si arrocca in fretta e lancia i pedoni sul lato di Re, mentre il Bianco attacca sul lato opposto: è una corsa, con partite spettacolari.",
+   "forza": [
+    "Grandi chance di vittoria per il Nero.",
+    "Piani chiari: ...e5, ...f5 e attacco sul lato di Re.",
+    "Struttura flessibile e conosciuta."
+   ],
+   "deboli": [
+    "Il Bianco ottiene molto spazio.",
+    "Se l'attacco nero arriva tardi, il Bianco vince sul lato di Donna.",
+    "Teoria lunga nelle linee principali."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero prepara il fianchetto in g7: inizia l'Indiana di Re."
+   ]
   },
   {
    "id": "grunfeld",
@@ -766,7 +1070,27 @@
     }
    ],
    "trappole": [],
-   "celebri": "Gata Kamsky e Kasparov hanno usato questa difesa nei grandi match."
+   "celebri": "Gata Kamsky e Kasparov hanno usato questa difesa nei grandi match.",
+   "slogan": "Il centro avversario come bersaglio.",
+   "perche": "La Grünfeld si sceglie per una lotta dinamica: il Nero lascia costruire al Bianco un grande centro e poi lo attacca con tutto. È una difesa da giocatori ambiziosi e preparati: le linee sono concrete e serve conoscere bene la teoria.",
+   "forza": [
+    "Contrattacco immediato e attivo.",
+    "L'Alfiere in g7 è fortissimo.",
+    "Ottime chance di vittoria per il Nero."
+   ],
+   "deboli": [
+    "Teoria molto ampia e concreta.",
+    "Se il centro bianco regge, il Nero rischia molto.",
+    "Richiede precisione in ogni mossa."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero prepara il fianchetto.",
+    "Il Bianco sviluppa il Cavallo verso il centro.",
+    "Il Nero sfida subito il centro con ...d5: è la Grünfeld."
+   ]
   },
   {
    "id": "inglese",
@@ -809,7 +1133,22 @@
     }
    ],
    "trappole": [],
-   "celebri": "Kasparov, Botvinnik e Carlsen la usano come arma di sorpresa."
+   "celebri": "Kasparov, Botvinnik e Carlsen la usano come arma di sorpresa.",
+   "slogan": "Flessibilità prima di tutto.",
+   "perche": "L'Inglese si sceglie per avere il controllo della partita: il Bianco non mostra subito le sue carte e può portare l'avversario fuori dalla sua preparazione. È ottima per chi ama la manovra e le posizioni strategiche.",
+   "forza": [
+    "Molto flessibile: si può trasporre in tante strutture.",
+    "Evita gran parte della teoria più forzata.",
+    "Buon controllo della casa d5."
+   ],
+   "deboli": [
+    "Il Nero può prendere il centro con ...e5 e ...d5.",
+    "Servono conoscenze strutturali ampie.",
+    "Poco diretta: poco attacco immediato."
+   ],
+   "spiega": [
+    "Il pedone c controlla d5 senza impegnare il centro."
+   ]
   },
   {
    "id": "reti",
@@ -847,7 +1186,22 @@
     }
    ],
    "trappole": [],
-   "celebri": "Richard Réti la propose negli anni Venti come alternativa alle aperture classiche."
+   "celebri": "Richard Réti la propose negli anni Venti come alternativa alle aperture classiche.",
+   "slogan": "Controlla il centro da lontano.",
+   "perche": "La Réti si sceglie per giocare in modo ipermoderno: i pezzi controllano il centro prima che arrivino i pedoni. Lascia al Nero l'iniziativa apparente, ma il Bianco tiene sempre in mano la scelta della struttura.",
+   "forza": [
+    "Massima flessibilità.",
+    "Difficile da preparare per l'avversario.",
+    "Poca teoria forzata."
+   ],
+   "deboli": [
+    "Il Nero può occupare il centro senza difficoltà.",
+    "Richiede buona comprensione strategica.",
+    "Poche chance di vittoria rapida."
+   ],
+   "spiega": [
+    "Il Cavallo controlla d4 ed e5 e aspetta di vedere le mosse del Nero."
+   ]
   },
   {
    "id": "bird",
@@ -879,7 +1233,531 @@
     }
    ],
    "trappole": [],
-   "celebri": "Henry Bird la giocò per decenni, anche contro i grandi maestri."
+   "celebri": "Henry Bird la giocò per decenni, anche contro i grandi maestri.",
+   "slogan": "Il controllo della casa e5.",
+   "perche": "La Bird si sceglie per uscire subito dai sentieri battuti: il Bianco controlla e5 con il pedone f e prepara un attacco sul lato di Re. È poco conosciuta, quindi utile per sorprendere.",
+   "forza": [
+    "Sorprendente e originale.",
+    "Controllo forte di e5.",
+    "Attacco sul lato di Re già pronto."
+   ],
+   "deboli": [
+    "Il Re bianco si indebolisce (diagonale e1-h4).",
+    "Il Nero può rispondere con il Gambetto From (...e5).",
+    "Sviluppo meno naturale."
+   ],
+   "spiega": [
+    "Il pedone f controlla e5 e prepara l'attacco sul lato di Re."
+   ]
+  },
+  {
+   "id": "quattro_cavalli",
+   "cat": "aperte",
+   "t": "Partita dei Quattro Cavalli",
+   "m": "e4 e5 Nf3 Nc6 Nc3 Nf6",
+   "stile": [
+    "classica",
+    "solida"
+   ],
+   "diff": 1,
+   "slogan": "Quattro cavalli, quattro sviluppi perfetti.",
+   "per": "Principianti e giocatori che vogliono imparare i principi senza trappole.",
+   "idea": "Entrambi sviluppano i Cavalli verso il centro prima degli Alfieri, come insegnano i principi. Si arriva a posizioni simmetriche e sane, dove vince chi capisce meglio il centro.",
+   "perche": "Si sceglie per giocare in modo pulito e sicuro: nessun rischio, sviluppo naturale, piani semplici. È un'ottima palestra per imparare i principi d'apertura e il gioco nel centro.",
+   "forza": [
+    "Sviluppo esemplare per entrambi.",
+    "Pochissimi rischi e poca teoria.",
+    "Ottima per imparare i principi."
+   ],
+   "deboli": [
+    "Simmetrica: difficile ottenere vantaggio.",
+    "Il Nero pareggia facilmente.",
+    "Poco adatta a chi vuole partite taglienti."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende con il Cavallo.",
+    "Il Bianco sviluppa l'altro Cavallo e protegge e4.",
+    "Il Nero fa lo stesso: quattro Cavalli in gioco."
+   ],
+   "bianco": [
+    "Spagnola dei Quattro Cavalli con Ab5, oppure Scozzese con d4.",
+    "Arroccare e cercare la spinta d4."
+   ],
+   "nero": [
+    "Simmetria con ...Ab4 o ...Ac5.",
+    "Arroccare e giocare ...d6 per difendere e5."
+   ],
+   "strutture": "Centro simmetrico e4/e5: la lotta riguarda le case d4 e d5.",
+   "varianti": [
+    {
+     "t": "Spagnola dei Quattro Cavalli",
+     "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5",
+     "d": "L'Alfiere va in b5 come nella Spagnola."
+    },
+    {
+     "t": "Scozzese dei Quattro Cavalli",
+     "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4",
+     "d": "Il Bianco apre il centro."
+    },
+    {
+     "t": "Gambetto Belgrado",
+     "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5",
+     "d": "Il Bianco offre un pedone per l'attività."
+    }
+   ],
+   "trappole": [],
+   "celebri": ""
+  },
+  {
+   "id": "viennese",
+   "cat": "aperte",
+   "t": "Partita Viennese",
+   "m": "e4 e5 Nc3",
+   "stile": [
+    "flessibile",
+    "d'attacco"
+   ],
+   "diff": 2,
+   "slogan": "Prepara f4 con il Cavallo già in gioco.",
+   "per": "Chi vuole un Gambetto di Re più controllato.",
+   "idea": "Il Bianco sviluppa il Cavallo in c3 invece di Cf3 per tenere libero il pedone f: può spingere f4 come nel Gambetto di Re, ma con il centro meglio difeso.",
+   "perche": "La Viennese si sceglie per avere l'attacco del Gambetto di Re con meno rischi, e per evitare la Petrov e la teoria della Spagnola. Si può giocare tranquilla o molto aggressiva.",
+   "forza": [
+    "Evita Petrov e Spagnola.",
+    "Prepara f4 con il centro protetto.",
+    "Flessibile: lenta o tagliente secondo i gusti."
+   ],
+   "deboli": [
+    "Il Nero può reagire subito con ...d5.",
+    "Meno pressione immediata su e5.",
+    "Le linee con f4 restano rischiose per il Re bianco."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo protegge e4 e lascia libero il pedone f."
+   ],
+   "bianco": [
+    "Spingere f4 al momento giusto (Gambetto Viennese).",
+    "Oppure g3 e Ag2 per un gioco lento."
+   ],
+   "nero": [
+    "Rispondere ...Cf6 e preparare ...d5.",
+    "Sviluppare con ...Ac5 o ...Ab4."
+   ],
+   "strutture": "Colonna f che si apre dopo f4: il Bianco attacca sul lato di Re.",
+   "varianti": [
+    {
+     "t": "Gambetto Viennese",
+     "m": "e4 e5 Nc3 Nf6 f4",
+     "d": "Il Bianco spinge f4 come nel Gambetto di Re."
+    },
+    {
+     "t": "Variante Max Lange",
+     "m": "e4 e5 Nc3 Nc6",
+     "d": "Il Nero sviluppa il Cavallo di Donna."
+    }
+   ],
+   "trappole": [
+    {
+     "t": "La Donna in h5",
+     "m": "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5",
+     "d": "Dopo ...Cxe4 la Donna minaccia matto in f7: il Nero deve rispondere con ...Cd6 e la partita diventa tagliente."
+    }
+   ],
+   "celebri": ""
+  },
+  {
+   "id": "philidor",
+   "cat": "aperte",
+   "t": "Difesa Philidor",
+   "m": "e4 e5 Nf3 d6",
+   "stile": [
+    "solida",
+    "passiva"
+   ],
+   "diff": 1,
+   "slogan": "Difendi e5 con un pedone.",
+   "per": "Chi vuole una difesa semplice e compatta contro 1.e4.",
+   "idea": "Il Nero difende e5 con il pedone d invece che con il Cavallo. La struttura è solida ma chiude l'Alfiere f8 e lascia al Bianco più spazio.",
+   "perche": "La Philidor si sceglie per evitare la teoria delle grandi aperture aperte e giocare una struttura sempre uguale. È adatta a chi preferisce difendere con solidità e contrattaccare più tardi.",
+   "forza": [
+    "Struttura solida e facile da capire.",
+    "Poca teoria.",
+    "Evita Spagnola e Italiana."
+   ],
+   "deboli": [
+    "Il Nero è passivo e con meno spazio.",
+    "L'Alfiere f8 resta chiuso.",
+    "Il Bianco ottiene un vantaggio comodo con d4."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende con il pedone d."
+   ],
+   "bianco": [
+    "Spingere d4 e svilupparsi con Cc3, Ac4.",
+    "Approfittare dello spazio in più."
+   ],
+   "nero": [
+    "Sviluppare con ...Cf6, ...Cbd7, ...Ae7 (Sistema Hanham).",
+    "Tenere e5 il più a lungo possibile."
+   ],
+   "strutture": "Pedoni neri in d6 ed e5: struttura chiusa e compatta.",
+   "varianti": [
+    {
+     "t": "Variante Hanham",
+     "m": "e4 e5 Nf3 d6 d4 Nd7",
+     "d": "Il Nero tiene e5 con i pezzi."
+    },
+    {
+     "t": "Variante dei Cambi",
+     "m": "e4 e5 Nf3 d6 d4 exd4",
+     "d": "Il Nero cede il centro per liberarsi."
+    }
+   ],
+   "trappole": [
+    {
+     "t": "La trappola di Légal",
+     "m": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#",
+     "d": "Se il Nero prende la Donna, il Bianco dà matto con i pezzi minori."
+    }
+   ],
+   "celebri": "Porta il nome di Philidor, il più forte giocatore del Settecento."
+  },
+  {
+   "id": "danese",
+   "cat": "gambetti",
+   "t": "Gambetto Danese",
+   "m": "e4 e5 d4 exd4 c3",
+   "stile": [
+    "romantica",
+    "tattica"
+   ],
+   "diff": 2,
+   "slogan": "Due pedoni per due alfieri scatenati.",
+   "per": "Chi ama i sacrifici e l'attacco rapido.",
+   "idea": "Il Bianco offre uno o due pedoni per sviluppare rapidamente gli Alfieri su c4 e b2, puntati contro il Re nero. Il Nero deve restituire materiale al momento giusto.",
+   "perche": "Il Gambetto Danese si sceglie per allenare l'attacco: due Alfieri liberi e linee aperte già dopo cinque mosse. Contro chi non lo conosce è devastante.",
+   "forza": [
+    "Sviluppo velocissimo.",
+    "Alfieri fortissimi su diagonali aperte.",
+    "Molti avversari non sanno difendersi."
+   ],
+   "deboli": [
+    "Il Bianco sacrifica due pedoni.",
+    "Con la difesa giusta (...d5) il Nero pareggia facilmente.",
+    "Se l'attacco fallisce, il finale è perso."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Bianco apre subito il centro.",
+    "Il Nero prende il pedone.",
+    "Il Bianco offre un secondo pedone per sviluppare i pezzi."
+   ],
+   "bianco": [
+    "Dopo ...dxc3 Ac4 cxb2 Axb2: due Alfieri contro f7 e g7.",
+    "Attaccare subito prima che il Nero si sviluppi."
+   ],
+   "nero": [
+    "Restituire i pedoni con ...d5 per sviluppare.",
+    "Non prendere troppo materiale."
+   ],
+   "strutture": "Centro completamente aperto: contano gli Alfieri e lo sviluppo.",
+   "varianti": [
+    {
+     "t": "Gambetto accettato",
+     "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2",
+     "d": "Il Bianco ha due pedoni in meno ma due Alfieri dominanti."
+    },
+    {
+     "t": "Difesa Schlechter",
+     "m": "e4 e5 d4 exd4 c3 d5",
+     "d": "Il Nero restituisce il materiale e pareggia."
+    }
+   ],
+   "trappole": [],
+   "celebri": ""
+  },
+  {
+   "id": "olandese",
+   "cat": "chiuse",
+   "t": "Difesa Olandese",
+   "m": "d4 f5",
+   "stile": [
+    "combattiva",
+    "asimmetrica"
+   ],
+   "diff": 2,
+   "slogan": "Il pedone f per controllare e4.",
+   "per": "Chi gioca il Nero e vuole uno squilibrio contro 1.d4.",
+   "idea": "Il Nero controlla e4 con il pedone f, come fa il Bianco nella Siciliana con c5. Si creano posizioni asimmetriche con possibilità di attacco sul lato di Re.",
+   "perche": "L'Olandese si sceglie per evitare le posizioni simmetriche e tranquille di 1.d4 d5 e giocare per vincere con il Nero. Ha tre impostazioni molto diverse (Leningrado, Stonewall, Classica) per gusti diversi.",
+   "forza": [
+    "Posizioni sbilanciate e ricche.",
+    "Attacco sul lato di Re già pronto.",
+    "Il Bianco spesso non la conosce bene."
+   ],
+   "deboli": [
+    "Il Re nero si indebolisce (diagonale e8-h5).",
+    "La casa e5 o e6 può diventare debole.",
+    "Contro il Gambetto Staunton (e4) serve precisione."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il pedone f controlla e4: è la Difesa Olandese."
+   ],
+   "bianco": [
+    "Fianchettare con g3 e Ag2 e giocare c4.",
+    "Cercare la spinta e4 per aprire il centro."
+   ],
+   "nero": [
+    "Leningrado: ...Cf6, ...g6, ...Ag7 e attacco con ...e5.",
+    "Stonewall: pedoni in c6, d5, e6, f5 e Cavallo in e4."
+   ],
+   "strutture": "Stonewall: pedoni neri a scala su case chiare, con un Cavallo in e4.",
+   "varianti": [
+    {
+     "t": "Leningrado",
+     "m": "d4 f5 g3 Nf6 Bg2 g6",
+     "d": "Il Nero fianchetta come nell'Indiana di Re."
+    },
+    {
+     "t": "Stonewall",
+     "m": "d4 f5 c4 Nf6 g3 e6 Bg2 d5",
+     "d": "Struttura a muro, molto solida."
+    },
+    {
+     "t": "Gambetto Staunton",
+     "m": "d4 f5 e4",
+     "d": "Il Bianco offre un pedone per aprire subito."
+    }
+   ],
+   "celebri": "Usata da Botvinnik e, in tempi recenti, da Carlsen.",
+   "trappole": []
+  },
+  {
+   "id": "indiana_donna",
+   "cat": "indiane",
+   "t": "Difesa Indiana di Donna",
+   "m": "d4 Nf6 c4 e6 Nf3 b6",
+   "stile": [
+    "solida",
+    "posizionale"
+   ],
+   "diff": 2,
+   "slogan": "L'Alfiere in b7 sorveglia e4.",
+   "per": "Chi vuole una difesa solida e strategica contro 1.d4.",
+   "idea": "Il Nero fianchetta l'Alfiere di Donna in b7 per controllare e4. È la risposta naturale quando il Bianco evita la Nimzo-Indiana giocando 3.Cf3.",
+   "perche": "La si sceglie per avere una difesa affidabile e logica, adatta a chi ama i fianchetti e la lotta per le case centrali. Si abbina perfettamente alla Nimzo-Indiana.",
+   "forza": [
+    "Solidissima e molto logica.",
+    "Buon controllo di e4.",
+    "Si abbina alla Nimzo in un repertorio completo."
+   ],
+   "deboli": [
+    "Poche chance di vittoria se il Bianco gioca con calma.",
+    "La casa c6 e il lato di Donna possono indebolirsi.",
+    "Contro a3 (Petrosian) serve conoscenza."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero apre la diagonale all'Alfiere f8.",
+    "Il Bianco evita l'inchiodatura della Nimzo.",
+    "Il Nero prepara ...Ab7 per controllare e4."
+   ],
+   "bianco": [
+    "Fianchetto con g3 e Ag2 per contrastare l'Alfiere b7.",
+    "Oppure a3 e Cc3 per prendere il centro."
+   ],
+   "nero": [
+    "...Ab7 o ...Aa6 contro c4.",
+    "Arroccare e giocare ...d5 o ...c5."
+   ],
+   "strutture": "Fianchetti contrapposti sulla grande diagonale: la lotta è per e4.",
+   "varianti": [
+    {
+     "t": "Fianchetto",
+     "m": "d4 Nf6 c4 e6 Nf3 b6 g3",
+     "d": "Il Bianco contrasta l'Alfiere b7."
+    },
+    {
+     "t": "Variante Petrosian",
+     "m": "d4 Nf6 c4 e6 Nf3 b6 a3",
+     "d": "Il Bianco toglie b4 all'Alfiere nero."
+    }
+   ],
+   "celebri": "Karpov e Anand l'hanno usata molto.",
+   "trappole": []
+  },
+  {
+   "id": "benoni",
+   "cat": "indiane",
+   "t": "Benoni Moderna",
+   "m": "d4 Nf6 c4 c5 d5 e6",
+   "stile": [
+    "tagliente",
+    "asimmetrica"
+   ],
+   "diff": 3,
+   "slogan": "Maggioranza contro maggioranza.",
+   "per": "Chi vuole lo squilibrio massimo contro 1.d4.",
+   "idea": "Il Nero sfida il centro con ...c5: il Bianco avanza in d5 e il Nero apre la colonna e. Nascono maggioranze opposte: il Nero sul lato di Donna, il Bianco al centro.",
+   "perche": "La Benoni si sceglie per giocare per vincere con il Nero in posizioni molto dinamiche. Il Nero accetta una struttura un po' peggiore in cambio di attività e chance tattiche.",
+   "forza": [
+    "Grande dinamismo e chance di vittoria.",
+    "L'Alfiere in g7 e la colonna e lavorano bene.",
+    "Spinta ...b5 come arma tipica."
+   ],
+   "deboli": [
+    "Il pedone d6 è arretrato e debole.",
+    "Il Bianco ha spazio e la spinta e4-e5.",
+    "Linee molto pericolose per il Nero se gioca impreciso."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero sfida subito il centro con il pedone c.",
+    "Il Bianco avanza e prende spazio.",
+    "Il Nero prepara lo scambio in d5 per aprire la colonna e."
+   ],
+   "bianco": [
+    "Spingere e4-e5 al centro.",
+    "Bloccare il lato di Donna con a4."
+   ],
+   "nero": [
+    "Fianchettare in g7 e giocare ...b5.",
+    "Usare la colonna e aperta."
+   ],
+   "strutture": "Pedoni bianchi in d5 ed e4 contro pedoni neri in c5 e d6.",
+   "varianti": [
+    {
+     "t": "Linea principale",
+     "m": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6",
+     "d": "La struttura tipica della Benoni."
+    },
+    {
+     "t": "Attacco dei Pedoni",
+     "m": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4",
+     "d": "Il Bianco minaccia e5 subito."
+    }
+   ],
+   "celebri": "Fischer la usò nei match per il titolo, Tal la amava.",
+   "trappole": []
+  },
+  {
+   "id": "benko",
+   "cat": "gambetti",
+   "t": "Gambetto Benko",
+   "m": "d4 Nf6 c4 c5 d5 b5",
+   "stile": [
+    "posizionale",
+    "gambetto"
+   ],
+   "diff": 2,
+   "slogan": "Un pedone per le colonne aperte.",
+   "per": "Chi vuole un gambetto con piani chiari e duraturi.",
+   "idea": "Il Nero sacrifica un pedone sul lato di Donna per aprire le colonne a e b. Il compenso non è un attacco rapido, ma una pressione che dura fino al finale.",
+   "perche": "Il Benko si sceglie perché è un gambetto 'posizionale': il compenso è stabile e i piani sono sempre gli stessi. Si gioca bene anche senza calcolare molto.",
+   "forza": [
+    "Compenso duraturo, anche nei finali.",
+    "Piani semplici e ricorrenti.",
+    "Pressione sulle colonne a e b."
+   ],
+   "deboli": [
+    "Un pedone in meno.",
+    "Il Bianco può rifiutarlo.",
+    "Se il Bianco consolida, il Nero resta senza compenso."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero sfida subito il centro.",
+    "Il Bianco avanza.",
+    "Il Nero offre il pedone b per aprire il lato di Donna."
+   ],
+   "bianco": [
+    "Accettare con cxb5 e consolidare con e4.",
+    "Rifiutare con Cf3 o a4."
+   ],
+   "nero": [
+    "Dopo ...a6 e ...Axa6 portare le Torri su a8 e b8.",
+    "Fianchettare in g7 per aumentare la pressione."
+   ],
+   "strutture": "Colonne a e b aperte per il Nero, maggioranza centrale per il Bianco.",
+   "varianti": [
+    {
+     "t": "Benko accettato",
+     "m": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6",
+     "d": "La linea classica: il Nero sviluppa l'Alfiere in a6."
+    }
+   ],
+   "celebri": "Porta il nome di Pal Benko, che lo rese popolare negli anni Sessanta.",
+   "trappole": []
+  },
+  {
+   "id": "kia",
+   "cat": "fianco",
+   "t": "Attacco Indiano di Re",
+   "m": "Nf3 d5 g3 Nf6 Bg2 c5 O-O Nc6 d3",
+   "stile": [
+    "sistema",
+    "d'attacco"
+   ],
+   "diff": 1,
+   "slogan": "L'Indiana di Re con un tempo in più.",
+   "per": "Chi vuole un sistema unico da giocare contro tutto.",
+   "idea": "Il Bianco si sistema come il Nero nell'Indiana di Re: Cf3, g3, Ag2, arrocco, d3, Cbd2 ed e4. Poi attacca sul lato di Re con e5, Te1 e il Cavallo verso h2-g4.",
+   "perche": "L'Attacco Indiano di Re si sceglie per giocare sempre la stessa impostazione, indipendentemente dalle mosse del Nero. È molto efficace contro la Francese e la Siciliana con ...e6.",
+   "forza": [
+    "Un sistema unico contro quasi tutto.",
+    "Piani d'attacco chiari sul lato di Re.",
+    "Pochissima teoria."
+   ],
+   "deboli": [
+    "Poco ambizioso dal punto di vista dell'apertura.",
+    "Il Nero ottiene spazio sul lato di Donna.",
+    "Richiede di conoscere bene le manovre tipiche."
+   ],
+   "spiega": [
+    "Il Cavallo controlla il centro.",
+    "Il Nero occupa il centro.",
+    "Il Bianco prepara il fianchetto.",
+    "Il Nero sviluppa.",
+    "L'Alfiere va sulla lunga diagonale.",
+    "Il Nero prende spazio.",
+    "Il Bianco arrocca subito.",
+    "Il Nero sviluppa il Cavallo.",
+    "Il pedone d prepara e4: la struttura dell'Indiana di Re a colori invertiti."
+   ],
+   "bianco": [
+    "Cbd2, e4 e poi e5 per attaccare.",
+    "Te1, Cf1-h2-g4 contro il Re nero."
+   ],
+   "nero": [
+    "Espansione sul lato di Donna con ...b5-b4.",
+    "Tenere il centro con ...e5 o ...e6."
+   ],
+   "strutture": "Catena d3-e4-e5 per il Bianco contro pedoni neri sul lato di Donna.",
+   "varianti": [
+    {
+     "t": "Contro la Francese",
+     "m": "e4 e6 d3 d5 Nd2 Nf6 Ngf3",
+     "d": "Lo stesso schema arrivando da 1.e4."
+    }
+   ],
+   "celebri": "Fischer la giocò per anni con risultati notevoli.",
+   "trappole": []
   }
  ]
 }
