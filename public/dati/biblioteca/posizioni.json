@@ -48,5 +48,135 @@
   "soluzione": "d8h4",
   "spiegazione": "Il Bianco ha indebolito il proprio Re con f3 e g4. La Donna nera arriva in h4 con scacco e il Re non ha vie di fuga.",
   "fonte": "Posizione ricavata da una partita storica; soluzione verificata con chess.js (matto forzato)."
+ },
+ {
+  "id": "finale-casa-chiave",
+  "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+  "titolo": "Il Re sulla casa chiave",
+  "tema": "pawnEndgame",
+  "livello": 2,
+  "esito": "vince",
+  "mosse_giuste": [
+   "e6d6",
+   "e6f6"
+  ],
+  "soluzione": "e6d6",
+  "spiegazione": "Il Re bianco sta davanti al pedone, su una delle tre case chiave (d6, e6, f6). Quando il Re raggiunge una casa chiave il pedone arriva alla promozione qualunque cosa faccia il Nero. La mossa giusta porta il Re a sinistra o a destra della sesta traversa, mantenendo l'opposizione laterale.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "finale-opposizione-patta",
+  "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+  "titolo": "Chi ha l'opposizione?",
+  "tema": "pawnEndgame",
+  "livello": 2,
+  "esito": "patta",
+  "mosse_giuste": [
+   "e5d4",
+   "e5d5",
+   "e5f4",
+   "e5f5"
+  ],
+  "soluzione": "e5d4",
+  "spiegazione": "Re bianco e Re nero sono uno di fronte all'altro con una casa in mezzo, ma tocca al Bianco muovere: ha perso l'opposizione. Qualunque mossa faccia, il Nero risponde e non lascia passare il Re. Se invece toccasse al Nero, il Bianco vincerebbe: è tutta questione di tempo.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "finale-casa-chiave-d",
+  "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+  "titolo": "Un'altra casa chiave",
+  "tema": "pawnEndgame",
+  "livello": 2,
+  "esito": "vince",
+  "mosse_giuste": [
+   "d6c6",
+   "d6e6"
+  ],
+  "soluzione": "d6c6",
+  "spiegazione": "Stessa idea con il pedone in d5: il Re in d6 occupa una casa chiave. Si vince portando il Re sulla sesta traversa e non lasciando mai al Nero l'opposizione.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "finale-pedone-di-torre",
+  "fen": "7k/8/6K1/7P/8/8/8/8 w - - 0 1",
+  "titolo": "Il pedone di Torre",
+  "tema": "pawnEndgame",
+  "livello": 3,
+  "esito": "patta",
+  "mosse_giuste": [
+   "g6f5",
+   "g6f6",
+   "g6f7",
+   "g6g5",
+   "g6h6",
+   "h5h6"
+  ],
+  "soluzione": "g6f5",
+  "spiegazione": "Con un pedone di Torre il Re nero si rifugia nell'angolo e non può più essere scacciato. Qualunque cosa faccia il Bianco, il Re nero resta in h8 o g8 e, se il pedone arriva in h7, è stallo. Prima di scambiare i pezzi si controlla sempre se l'avversario può raggiungere l'angolo.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "finale-pedone-in-sesta",
+  "fen": "7k/5K2/6P1/8/8/8/8/8 w - - 0 1",
+  "titolo": "Il pedone sulla sesta traversa",
+  "tema": "pawnEndgame",
+  "livello": 3,
+  "esito": "vince",
+  "mosse_giuste": [
+   "f7f6",
+   "g6g7"
+  ],
+  "soluzione": "f7f6",
+  "spiegazione": "Il Re bianco è in f7 e il pedone in g6: due mosse vincono, la ritirata del Re in f6 o il pedone in g7 con scacco. Le altre mosse del Re lasciano al Nero un'ancora di salvezza. Occhio allo stallo: il Re nero in h8 con pochissime case libere.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "finale-re-dietro-il-pedone",
+  "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+  "titolo": "Prima il Re, poi il pedone",
+  "tema": "pawnEndgame",
+  "livello": 3,
+  "esito": "vince",
+  "mosse_giuste": [
+   "e1d2",
+   "e1f2"
+  ],
+  "soluzione": "e1d2",
+  "spiegazione": "Il Re bianco è dietro il pedone e il Nero è lontano. Spingere subito il pedone sembra naturale e fa perdere la vittoria: bisogna prima avvicinare il Re (in d2 o f2) e solo dopo avanzare. Una regola semplice: il Re comanda, il pedone segue.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "finale-stallo-b6",
+  "fen": "k7/8/1PK5/8/8/8/8/8 w - - 0 1",
+  "titolo": "Stallo in agguato",
+  "tema": "pawnEndgame",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "c6b5",
+   "c6c5",
+   "c6c7",
+   "c6d5",
+   "c6d6",
+   "c6d7",
+   "b6b7"
+  ],
+  "soluzione": "c6b5",
+  "spiegazione": "Il Re nero è chiuso in a8 e il Bianco sembra a un passo dalla promozione. Ma se il Re bianco si allontana, il pedone in b7 dà stallo. Un pareggio che si vede solo conoscendo il trucco.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "finale-g7-nero-muove",
+  "fen": "7k/6P1/6K1/8/8/8/8/8 b - - 0 1",
+  "titolo": "Il pedone in settima",
+  "tema": "pawnEndgame",
+  "livello": 3,
+  "esito": "vince",
+  "mosse_giuste": [
+   "h8g8"
+  ],
+  "soluzione": "h8g8",
+  "spiegazione": "Il Re nero può solo andare in g8, poi il Bianco gira intorno al pedone e lo promuove. Con il Re bianco davanti al pedone e un tempo di vantaggio, la vittoria è sicura.",
+  "fonte": "Posizione di finale teorico; esito e mosse giuste calcolati con un risolutore esatto Re+pedone contro Re. Spiegazione scritta per il progetto."
  }
 ]

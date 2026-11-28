@@ -1,8 +1,8 @@
 # Licenze dei dati della Biblioteca
 
 - `argomenti.json`: mappa degli argomenti scritta per questo progetto. I temi usano i nomi dei puzzle Lichess (CC0) già presenti in `public/dati/allenamento/puzzle/`.
-- `partite.json`: sequenze di mosse di partite storiche (fatti non coperti da diritto d'autore). Legalità e matto finale verificati con chess.js. Presentazioni e commenti scritti per il progetto.
-- `posizioni.json`: posizioni ricavate da quelle partite, con soluzione verificata (matto forzato) con chess.js. Spiegazioni scritte per il progetto.
+- `partite.json`: sequenze di mosse di partite storiche (fatti non coperti da diritto d'autore). Legalità verificata con chess.js. Le partite di Rotlewi, Fischer e Kasparov sono ricostruite e vanno confrontate con un database (non è stato possibile scaricarlo). Presentazioni e commenti scritti per il progetto.
+- `posizioni.json`: matti ricavati da quelle partite (soluzione verificata con chess.js) e finali di Re e pedone contro Re, con esito e mosse giuste calcolati da un risolutore esatto (analisi retrograda). Campi in più rispetto allo schema base: `esito` (vince/patta) e `mosse_giuste` (UCI). Per le posizioni patta `soluzione` è una mossa qualsiasi tra quelle che mantengono la patta. Spiegazioni scritte per il progetto.
 
 Il campo `fonte` serve solo ai dati interni e non va mostrato nell'interfaccia.
 Non contiene testi, diagrammi o scansioni di libri.

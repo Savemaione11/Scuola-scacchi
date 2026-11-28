@@ -49,5 +49,84 @@
    "35": "Il Re bianco si sposta e scopre l'altra Torre sulla prima traversa: è matto, mentre la Torre in h2 copre le case di fuga."
   },
   "fonte": "Sequenza di mosse (fatto storico). Legalità e matto finale verificati con chess.js. Presentazione e commenti scritti per il progetto."
+ },
+ {
+  "id": "rotlewi-rubinstein-1907",
+  "titolo": "L'immortale di Rubinstein",
+  "bianco": "Georg Rotlewi",
+  "nero": "Akiba Rubinstein",
+  "luogo": "Łódź",
+  "anno": 1907,
+  "livello": 4,
+  "temi": [
+   "Sacrificio di Donna",
+   "Attacco",
+   "Torre alla seconda traversa"
+  ],
+  "intro": "Rubinstein, col Nero, lascia la Donna in presa e sacrifica due Torri. Il Bianco cattura tutto e si ritrova senza difese: ogni pezzo nero attacca il suo Re.",
+  "mosse": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
+  "note": {
+   "22": "Il Nero prende il pedone c4 e ottiene un gioco libero per i suoi pezzi.",
+   "30": "Il Cavallo si installa in e5, una casa che il Bianco non può più attaccare coi pedoni.",
+   "38": "Con scacco, l'Alfiere guadagna un tempo e prepara l'attacco al Re bianco.",
+   "42": "La Donna nera mira al Re: il Bianco ha quasi tutti i pezzi lontani dal lato di Re.",
+   "44": "Primo sacrificio di Torre: il Nero lascia prendere la Donna.",
+   "46": "Secondo sacrificio, ancora più sorprendente: la Torre va in d2 e attacca la Donna e l'Alfiere in e4.",
+   "50": "L'ultima mossa: la Torre minaccia il matto in h2. Il Bianco, nonostante il materiale in più, abbandona."
+  },
+  "fonte": "Sequenza di mosse (fatto storico) ricostruita e verificata come legale con chess.js; da confrontare con un database di partite. Presentazione e commenti scritti per il progetto."
+ },
+ {
+  "id": "fischer-spassky-1972-6",
+  "titolo": "La sesta partita di Reykjavik",
+  "bianco": "Bobby Fischer",
+  "nero": "Boris Spassky",
+  "luogo": "Reykjavik",
+  "anno": 1972,
+  "livello": 5,
+  "temi": [
+   "Gambetto di Donna",
+   "Gioco posizionale",
+   "Attacco"
+  ],
+  "intro": "Fischer apre con 1.c4, una mossa che non giocava di solito, e dimostra una tecnica perfetta: tutti i pezzi collaborano e il Nero non trova più mosse utili.",
+  "mosse": "c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Qa4 c5 Qa3 Rc8 Bb5 a6 dxc5 bxc5 O-O Ra7 Be2 Nd7 Nd4 Qf8 Nxe6 fxe6 e4 d4 f4 Qe7 e5 Rb8 Bc4 Kh8 Qh3 Nf8 b3 a5 f5 exf5 Rxf5 Nh7 Rcf1 Qd8 Qg3 Re7 h4 Rbb7 e6 Rbc7 Qe5 Qe8 a4 Qd8 R1f2 Qe8 R2f3 Qd8 Bd3 Qe8 Qe4 Nf6 Rxf6 gxf6 Rxf6 Kg8 Bc4 Kh8 Qf4",
+  "note": {
+   "1": "Una mossa di fianchetto con il pedone di Donna: Fischer sceglie una struttura che non aveva mai giocato contro Spassky.",
+   "9": "L'Alfiere inchioda il Cavallo f6: tema classico del Gambetto di Donna.",
+   "17": "Gli scambi riducono il materiale: il Bianco ha un vantaggio di spazio, il Nero una posizione solida ma passiva.",
+   "37": "Il Cavallo prende l'Alfiere in e6: il Nero deve riprendere col pedone e si ritrova con i pedoni isolati e centrali.",
+   "39": "Il pedone avanza: il centro bianco è più forte di quello nero.",
+   "61": "Il pedone in e6 è un cuneo: i pezzi neri non hanno più case libere.",
+   "75": "Il sacrificio di qualità in f6 apre il Re nero e il Bianco ha due pedoni in più.",
+   "81": "Spassky abbandona applaudendo l'avversario."
+  },
+  "fonte": "Sequenza di mosse (fatto storico) ricostruita e verificata come legale con chess.js; da confrontare con un database di partite. Presentazione e commenti scritti per il progetto."
+ },
+ {
+  "id": "kasparov-topalov-1999",
+  "titolo": "Il sacrificio di Torre di Wijk aan Zee",
+  "bianco": "Garry Kasparov",
+  "nero": "Veselin Topalov",
+  "luogo": "Wijk aan Zee",
+  "anno": 1999,
+  "livello": 5,
+  "temi": [
+   "Sacrificio di Torre",
+   "Attacco al Re",
+   "Calcolo"
+  ],
+  "intro": "Una combinazione calcolata a fondo: Kasparov sacrifica una Torre per portare il Re nero fuori e inseguirlo con la Donna e le Torri fino alla vittoria.",
+  "mosse": "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 Nge2 Nbd7 Bh6 Bxh6 Qxh6 Bb7 a3 e5 O-O-O Qe7 Kb1 a6 Nc1 O-O-O Nb3 exd4 Rxd4 c5 Rd1 Nb6 g3 Kb8 Na5 Ba8 Bh3 d5 Qf4+ Ka7 Rhe1 d4 Nd5 Nbxd5 exd5 Qd6 Rxd4 cxd4 Re7+ Kb6 Qxd4+ Kxa5 b4+ Ka4 Qc3 Qxd5 Ra7 Bb7 Rxb7 Qc4 Qxf6 Kxa3 Qxa6+ Kxb4 c3+ Kxc3 Qa1+ Kd2 Qb2+ Kd1 Bf1 Rd2 Rd7 Rxd7 Bxc4 bxc4 Qxh8 Rd3 Qa8 c3 Qa4+ Ke1 f4 f5 Kc1 Rd2 Qa7",
+  "note": {
+   "29": "Struttura tipica: il Bianco attacca sul lato di Donna dopo aver arroccato lungo.",
+   "43": "Il Bianco prepara l'apertura delle colonne sul Re nero.",
+   "47": "Il sacrificio di Torre in d4: la mossa che decide la partita.",
+   "49": "Il Bianco porta la Torre in settima con scacco: il Re nero è costretto a uscire.",
+   "51": "Il Re nero è spinto sempre più in avanti, fino a metà scacchiera.",
+   "57": "La Torre in a7 lascia al Nero poche difese e minaccia lo scacco.",
+   "87": "Il Nero abbandona: il Bianco ha un pedone in più e una posizione che gioca da sola."
+  },
+  "fonte": "Sequenza di mosse (fatto storico) ricostruita e verificata come legale con chess.js; da confrontare con un database di partite. Presentazione e commenti scritti per il progetto."
  }
 ]
