@@ -6,7 +6,7 @@ import * as aperture from "./areas/aperture/index.js";
 import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
-import {img3d} from "./core/icons.js";
+import {img3d,ICONE_3D} from "./core/icons.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 const AREAS={scuola,allenamento,aperture,gioca,biblioteca,profilo};
@@ -26,6 +26,22 @@ const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">$
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
 document.querySelector("#bottomnav").innerHTML=NAV.map(n=>voce(n,true)).join("");
 
+let osserva=null;
+function iconaTitolo(key){
+  if(osserva){osserva.disconnect();osserva=null}
+  if(key==="scuola")return;
+  const metti=()=>{
+    const h1=app.querySelector("h1");
+    if(!h1)return false;
+    if(!h1.closest(".ahead,.lhead")&&!h1.querySelector(".h1i"))h1.insertAdjacentHTML("afterbegin",`<img class="h1i" src="${ICONE_3D[key]}" alt="" width="48" height="48">`);
+    return true;
+  };
+  if(metti())return;
+  osserva=new MutationObserver(()=>{if(metti()){osserva.disconnect();osserva=null}});
+  osserva.observe(app,{childList:true,subtree:true});
+  setTimeout(()=>{if(osserva){osserva.disconnect();osserva=null}},4000);
+}
+
 function route(){
   const [name,...rest]=(location.hash||"#scuola").slice(1).split("/");
   const key=AREAS[name]?name:"scuola";
@@ -38,6 +54,9 @@ function route(){
   current=AREAS[key];
   app.innerHTML="";
   current.mount(app,{sub});
+  /* titolo di pagina di ogni area (non Scuola, non le pagine già col titolo illustrato): icona 3D dell'area.
+     Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
+  iconaTitolo(key);
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
