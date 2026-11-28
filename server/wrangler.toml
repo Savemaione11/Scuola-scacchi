@@ -1,0 +1,8 @@
+name = "scuola-scacchi-sinc"
+main = "sinc-worker.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scuola-scacchi"
+database_id = "INCOLLA-QUI-L-ID-DEL-DATABASE"

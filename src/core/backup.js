@@ -9,7 +9,7 @@ export const ULTIMO = "profilo.ultimoSalvataggio";
 const PREF = "SS1";            // codice compresso
 const PREF_NUDO = "SS0";       // codice senza compressione (browser vecchi)
 
-const nostra = (k) => AREE.some((p) => k.startsWith(p)) && !ESCLUSE.has(k);
+export const nostra = (k) => AREE.some((p) => k.startsWith(p)) && !ESCLUSE.has(k);
 
 export function raccogli() {
   const dati = {};
@@ -108,6 +108,9 @@ function valida(b) {
 
 /* Sostituisce i progressi di questo dispositivo con quelli del salvataggio.
    Prima tiene una copia di quelli attuali, per poter tornare indietro. */
+export function salvaCopia() {
+  try { localStorage.setItem(COPIA, JSON.stringify(raccogli())); } catch (e) {}
+}
 export function carica(b) {
   const prima = raccogli();
   try {
