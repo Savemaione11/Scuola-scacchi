@@ -29,6 +29,9 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 ## Progressi salvati
 `core/backup.js` copia tutte le chiavi dell'archivio che iniziano per `scuola.`, `allenamento.`, `aperture.`, `gioca.`, `biblioteca.`, `profilo.`, `suoni.`. Una nuova area con un prefisso diverso va aggiunta all'elenco `AREE` in quel file, altrimenti i suoi dati non verrebbero salvati.
 
+## Salvataggio automatico (facoltativo)
+`core/sinc.js` copia le stesse chiavi su un Cloudflare Worker con database D1 (`server/sinc-worker.js`, piano gratuito). Nessun account: ogni gruppo di dispositivi ha un codice segreto di 16 caratteri e il server riceve solo la sua impronta SHA-256. Per ogni chiave vince la modifica più recente; le scritture si intercettano in `Storage.prototype.setItem/removeItem` (solo chiavi delle aree), con l'ora annotata in `sinc.tempi`. L'indirizzo del server è `SERVER_PREDEFINITO` in `sinc.js`; per provare in locale `localStorage["sinc.server"]="http://localhost:8787"`. Guida all'attivazione: `server/LEGGIMI.md`.
+
 ## Convenzioni
 1. **Un'area, una cartella.** Ogni thread modifica solo `src/areas/<area>/` e `public/dati/<area>/`. Per cambiare `src/core/`, `src/main.js`, gli stili comuni o `package.json` si chiede al thread «struttura».
 2. **Interfaccia di un'area.** `src/areas/<area>/index.js` esporta `mount(el, ctx)` e `unmount()`. `ctx.sub` è la parte dell'indirizzo dopo `#area/` (per esempio `#scuola/inchiodatura` dà `sub="inchiodatura"`). In `unmount` si liberano timer, motori e listener.

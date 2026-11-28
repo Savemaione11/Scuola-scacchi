@@ -13,6 +13,7 @@ import {img3d,ICONE_3D} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {avviaOffline} from "./core/offline.js";
 import {avviso} from "./core/avviso.js";
+import {avviaSinc} from "./core/sinc.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 const AREAS={scuola,allenamento,aperture,gioca,biblioteca,profilo};
@@ -82,5 +83,7 @@ function route(){
 }
 initMenu();
 avviaOffline(avviso);
+/* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
+avviaSinc((chiavi,motivo)=>{avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
 window.addEventListener("hashchange",route);
 route();

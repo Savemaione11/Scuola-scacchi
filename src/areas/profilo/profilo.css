@@ -79,3 +79,8 @@
 .pf-sw[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
 .pf-sw[aria-checked="true"] i{transform:translateX(22px);background:var(--accent-fg)}
 @media (max-width:520px){.pf-avm .mnu-b{width:64px;height:64px}.pf-av{width:46px;height:46px}.pf-tabs a{font-size:var(--fs-s);padding:0 8px}}
+/* Salvataggio automatico */
+.pf-cod{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--accent);word-break:break-all;user-select:all}
+.pf-in{width:100%;max-width:340px;min-height:var(--tap);font:inherit;font-size:var(--fs-l);font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:var(--r-md);padding:0 12px}
+.pf-conf-i{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r-md);padding:12px 16px}
+#pfSinc summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}
