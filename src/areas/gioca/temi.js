@@ -4,11 +4,11 @@ import { ETICHETTE_TEMI } from './motivi.js';
 
 export const TEMI = {
   inchiodatura: { lezione: 'inchiodatura', puzzle: 'pin', titolo: "L'inchiodatura" },
-  forchetta: { lezione: null, puzzle: 'fork', titolo: 'Il doppio attacco' },
-  matto: { lezione: null, puzzle: 'mate', titolo: 'Scacco matto' },
-  scoperta: { lezione: null, puzzle: 'discoveredAttack', titolo: 'Scacco di scoperta' },
-  'pezzo-in-presa': { lezione: null, puzzle: 'hangingPiece', titolo: 'Pezzi in presa' },
-  'scambio-sfavorevole': { lezione: null, puzzle: 'advantage', titolo: 'Il valore dei pezzi' },
+  forchetta: { lezione: 'doppio-attacco', puzzle: 'fork', titolo: 'Il doppio attacco' },
+  matto: { lezione: 'scacco-matto', puzzle: 'mateIn2', titolo: 'Scacco matto' },
+  scoperta: { lezione: 'scoperta', puzzle: 'discoveredAttack', titolo: 'Scacco di scoperta' },
+  'pezzo-in-presa': { lezione: 'valore-pezzi', puzzle: 'hangingPiece', titolo: 'Pezzi in presa' },
+  'scambio-sfavorevole': { lezione: 'valore-pezzi', puzzle: 'advantage', titolo: 'Il valore dei pezzi' },
   finale: { lezione: null, puzzle: 'endgame', titolo: 'I finali' },
   posizionale: { lezione: null, puzzle: null, titolo: null },
   generico: { lezione: null, puzzle: null, titolo: null },

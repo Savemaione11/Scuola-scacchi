@@ -46,7 +46,8 @@
 .hm-lista{display:flex;flex-direction:column;gap:8px}
 .hm-lista a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:var(--tap);padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2);text-decoration:none;color:var(--fg);border:1px solid transparent;transition:border-color .15s,transform .15s}
 .hm-lista a:hover{border-color:var(--accent);transform:translateX(2px)}
-.hm-lista .tx{display:flex;flex-direction:column;min-width:0}
+.hm-lista .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.hm-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--fg);font-weight:700;font-size:14px}
 .hm-lista .tx span{font-size:14px;color:var(--muted)}
 /* festa per un traguardo nuovo */
 .hm-festa{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:auto;background:rgba(10,7,4,.35);animation:hm-sfondo .3s ease}
@@ -67,6 +68,7 @@
 @keyframes hm-scuoti{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (max-width:900px){
   .hm-griglia{grid-template-columns:minmax(0,1fr)}
+  .hm-lez{order:1}.hm-all{order:2}.hm-puz{order:3}.hm-serie{order:4}
   .hm-lez .miniboard{width:38%}
   .hm-pz .boardbox{width:46%}
 }

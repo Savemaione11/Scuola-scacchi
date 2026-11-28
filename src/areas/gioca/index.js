@@ -15,6 +15,8 @@ import { leggiRichiesta } from "./api.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { interroga as interrogaTb, inverti as invertiTb } from "./tablebase.js";
 import { finaliDaGiocare, apertureDaGiocare, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
+import { parere, parereHtml } from "./maestro.js";
+import { disponibile } from "../scuola/lessons/index.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -66,6 +68,9 @@ export function mount(root, ctx) {
   const rich = leggiRichiesta();
   if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }); }
   if (rich?.tipo === "gioca") return menu(rich);
+  // #gioca/rivedi/<id>: apre la revisione di una partita salvata (da Oggi o dal Profilo)
+  const [a, id] = String(ctx?.sub || "").split("/");
+  if (a === "rivedi" && id) { const p = partite().find((x) => x.id === decodeURIComponent(id)); if (p) { history.replaceState(null, "", "#gioca"); return apriRevisione(p); } }
   menu();
 }
 export function unmount() { vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
@@ -694,6 +699,7 @@ function mostraRevisione(R, t) {
       <div><b>${cnt("b").precisione ?? "–"}<small>%</small></b><span>precisione ${esc(nome("b"))}</span></div>
       <div><b>${[...rev.plies].filter((x) => ["errore", "grave"].includes(x.classe) && (!R.mio || x.col === R.mio)).length}</b><span>${R.mio ? "tuoi errori" : "errori"}</span></div>
     </div>
+    ${parereHtml(parere(rev, R.mio, R.partita.risultato), esc, disponibile)}
     <div class="moves" id="mv"></div>
     <div id="dett"></div>
     ${ric.length ? `<h2 style="margin-top:18px">Errori ricorrenti in questa partita</h2><div class="lista">${ric.map((x) => rigaTema(x, "in questa partita")).join("")}</div>` : ""}
@@ -701,6 +707,7 @@ function mostraRevisione(R, t) {
       <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select> punti</label>
       <button class="btn" id="pgn">Copia il PGN</button></div>`;
   $("#liv").onchange = (e) => { R.liv = +e.target.value; store.set("gioca.livello", R.liv); };
+  p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); $("#dett")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
   $("#pgn").onclick = async () => { try { await navigator.clipboard.writeText(esportaPgn(R.partita, R.partita.risultato)); $("#pgn").textContent = "Copiato"; } catch { $("#pgn").textContent = "Non riesco a copiare"; } };
   // grafico
   $("#sotto").innerHTML = grafico(rev);
@@ -765,11 +772,12 @@ function dettaglio(R, t) {
     </div>
     <div class="actions">
       ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))} è meglio?</button>` : `<button class="btn" id="perche">Perché è una buona mossa?</button>`}
-      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la mossa migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button>`, "dx")}
+      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la mossa migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="daqui">Gioca da qui contro il computer</button>`, "dx")}
     </div>
     <div class="spiega" id="spiega" aria-live="polite"></div>`;
   $("#perche").onclick = () => chiediPerche(R, p, t);
   $("#mostra")?.addEventListener("click", () => { R.vista = "prima"; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = [[p.migliore.slice(0, 2), p.migliore.slice(2, 4)]]; R.board.render(); });
+  $("#daqui").onclick = () => { if (R.annulla) R.annulla.v = true; nuovaPartita({ colore: p.col, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen: p.fenPrima, titolo: "Dalla tua partita", tempo: "inf" }); };
   $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">La scacchiera mostra la posizione prima della mossa. Gioca la mossa che ti interessa: ti spiego come si confronta con quella di Stockfish.</p>`; };
 }
 

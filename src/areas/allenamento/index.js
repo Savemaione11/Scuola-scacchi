@@ -20,6 +20,7 @@ import { nomeLivello, pips } from '../../core/livelli.js';
 import { salvaCopia, annullaCaricamento } from '../../core/backup.js';
 import { avviso } from '../../core/avviso.js';
 import { collegaFen } from '../../core/anteprima.js';
+import { paginaErrori, erroriDovuti } from './errori.js';
 
 const FEN_INIZIO = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const FEN_ITALIANA = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
@@ -52,7 +53,9 @@ export function contaRipassi(adesso = Date.now()) {
   const finali = finaliDaRipassare();
   let ap = 0;
   try { const cs = store.get('aperture.carte', {}); ap = R.carte(R.leggi()).filter(c => S.scaduta(cs[c.chiave], adesso)).length; } catch (e) { ap = 0; }
-  return { puzzle, unita, finali, aperture: ap, tot: puzzle + unita + finali + ap };
+  let errori = 0;
+  try { errori = erroriDovuti(adesso).dovuti.length; } catch (e) { errori = 0; }
+  return { puzzle, unita, finali, aperture: ap, errori, tot: puzzle + unita + finali + ap + errori };
 }
 
 function menuLaterale(sez, sub) {
@@ -116,6 +119,7 @@ function pagina(main, sub) {
   if (a === 'ingresso') return ingressoUI(main);
   if (a === 'giorno') return giornoUI(main);
   if (a === 'puzzle') return paginaPuzzle(main);
+  if (a === 'errori') return paginaErrori(main, sub.split('/').slice(1).join('/'), vivo, f => { ferma = f; });
   if (categoria(a)) return paginaSezione(main, categoria(a));
   return riepilogo(main);
 }
@@ -130,6 +134,7 @@ function livelloSezione(p, cat) {
   return Math.round(v.reduce((a, x) => a + x.r, 0) / v.length);
 }
 function statoSezione(p, cat) {
+  if (cat.id === 'errori') { const { dovuti, tutti } = erroriDovuti(); return tutti.length ? (dovuti.length ? `${dovuti.length} da rifare oggi` : 'Niente per oggi') : 'Arrivano dalle tue partite'; }
   if (cat.id === 'ripasso') { const n = contaRipassi().tot; return n ? `${n} da ripassare oggi` : 'Niente per oggi'; }
   if (cat.id === 'puzzle') return p.gen.n ? `${pips(livDi(p.gen.r))} ${esc(nomeLivello(livDi(p.gen.r)))}` : 'Comincia dal test';
   if (cat.id === 'aperture') { const n = R.leggi().linee.length; return n ? `${n} ${n === 1 ? 'linea' : 'linee'} nei preferiti` : 'Nessun preferito'; }
@@ -222,7 +227,7 @@ async function riepilogo(main) {
       <div class="al-fasi"><span class="al-fase">Le abilità che servono in ogni fase</span>
         <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
       <div class="al-fasi"><span class="al-fase">Esercizi</span>
-        <div class="al-riga due">${ESERCIZI.map(c => tile(c).replace('</b>', `</b>${c.id === 'ripasso' && conta.tot ? `<span class="al-badge">${conta.tot}</span>` : ''}`)).join('')}</div></div>
+        <div class="al-riga">${ESERCIZI.map(tile).join('')}</div></div>
     </div>
     ${deb.length ? `<div class="al-card"><h2>Punti forti e da rinforzare</h2><div class="al-fd">
       <div><h3>Forti</h3>${forti.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('')}</div>
@@ -327,6 +332,7 @@ function paginaRipasso(main) {
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${c.tot}</b><span>da ripassare oggi</span></div></div></div>
     <div class="al-rips">
+      ${riga('🎯', 'Errori delle tue partite', c.errori, '#allenamento/errori', 'Le posizioni che hai sbagliato giocando', FEN_ITALIANA, 'Esempio di posizione')}
       ${riga('🧩', 'Puzzle sbagliati', c.puzzle, '#allenamento/ripasso/puzzle', 'Li rigiochi uno dopo l’altro', FEN_MATTO, 'Esempio di puzzle')}
       ${riga('🏁', 'Finali teorici', c.finali, '#allenamento/finali', 'Tornano i finali fatti qualche giorno fa', FEN_FINALE, 'Esempio: finale di pedone')}
       ${riga('📖', 'Aperture nei preferiti', c.aperture, '#aperture/ripasso', 'Rigiochi le tue linee mossa per mossa', FEN_ITALIANA, 'Esempio: Partita Italiana')}

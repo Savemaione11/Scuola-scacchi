@@ -14,6 +14,7 @@ import {leggiProfilo,leggiCarte} from "../allenamento/archivio.js";
 import {TUTTE,CAPITOLI} from "../scuola/curriculum.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {apriAzzera} from "../allenamento/azzera.js";
+import {andamento,temiDeboli} from "../gioca/api.js";
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const giorni=ms=>{const d=Math.ceil((ms-Date.now())/864e5);return d<=0?"da ripassare ora":d===1?"domani":`tra ${d} giorni`};
@@ -125,6 +126,7 @@ function progressi(){
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
      :`<div class="vuoto"><span class="ve" aria-hidden="true">📊</span><p>Qui vedrai quanto sei forte in ogni tema, dalla tattica ai finali. Bastano pochi puzzle.</p><a class="btn pri" href="#allenamento/puzzle">Fai i primi puzzle</a></div>`}
    ${deboli.length?`<h2>Da rinforzare</h2><div class="pr-chips">${deboli.map(d=>`<a class="pr-chip" href="#allenamento">${esc(d.nome)} <em>${d.r}</em></a>`).join("")}</div>`:""}
+   ${partiteHtml()}
    <h2>Prossimi ripassi</h2>
    ${scad.length?`<ul class="pr-rip">${scad.map(([id,s])=>`<li><a href="#scuola/${id}">${esc(nome(id))}</a><span>${giorni(s)}</span></li>`).join("")}</ul>`
      :`<p class="muted">Nessun ripasso in programma.</p>`}
@@ -132,6 +134,25 @@ function progressi(){
    <div class="pr-lvls">${CAPITOLI.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
      return `<div class="pr-lv"><b>${l.n}. ${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>
    <div class="pf-box pf-azz"><div><h2>Ricominciare da zero</h2><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div>`;
+}
+
+/* Le partite rivedute in Gioca: precisione nel tempo, errori ricorrenti, ultime partite */
+function partiteHtml(){
+  let and=[],temi=[];
+  try{and=andamento(12);temi=temiDeboli(4)}catch(e){return ""}
+  if(!and.length)return `<h2>Le tue partite</h2><p class="muted">Gioca una partita e rivedila con Stockfish: qui vedrai come cambia la tua precisione e quali errori ripeti. <a href="#gioca">Vai a Gioca</a></p>`;
+  const prec=and.filter(x=>x.precisione!=null);
+  const ultime=prec.slice(-5),media=ultime.length?Math.round(ultime.reduce((a,x)=>a+x.precisione,0)/ultime.length):null;
+  const spark=prec.length<2?"":(()=>{const pts=prec.map((x,i)=>`${(i/(prec.length-1)*200).toFixed(1)},${(38-x.precisione/100*34).toFixed(1)}`).join(" ");
+    return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Precisione nelle ultime partite"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`})();
+  const esito=x=>x.risultato==="1/2-1/2"?"½":(x.risultato==="1-0")===(x.mio==="w")?"vinta":x.risultato==="*"?"":"persa";
+  return `<h2>Le tue partite</h2>
+   <div class="pr-grid">
+    <div class="pr-card"><b>${media??"–"}%</b><span>precisione media nelle ultime ${ultime.length} partite rivedute</span>${spark}</div>
+    <div class="pr-card"><b>${and.reduce((a,x)=>a+x.errori,0)}</b><span>errori seri in ${and.length} partite · <a href="#allenamento/errori">rifalli</a></span></div>
+   </div>
+   ${temi.length?`<div class="pr-chips">${temi.map(t=>`<a class="pr-chip" href="${t.puzzle?"#allenamento/tema/"+t.puzzle:"#allenamento/errori"}">${esc(t.nome)} <em>${t.n}</em></a>`).join("")}</div>`:""}
+   <ul class="pr-rip">${and.slice(-5).reverse().map(x=>`<li><a href="#gioca/rivedi/${encodeURIComponent(x.id)}">Contro ${esc(x.avversario)}</a><span>${esc(esito(x))}${x.precisione!=null?` · ${x.precisione}%`:""}</span></li>`).join("")}</ul>`;
 }
 
 /* ---------------- Salva e trasferisci ---------------- */
