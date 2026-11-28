@@ -6,8 +6,7 @@ import {store} from "../../core/store.js";
 import {Board} from "../../core/board.js";
 import {Chess} from "chess.js";
 import {img3d} from "../../core/icons.js";
-import {nomeLivello} from "../../core/livelli.js";
-import {TUTTE,LEVELS} from "../scuola/curriculum.js";
+import {TUTTE} from "../scuola/curriculum.js";
 import {prossimaUnita,componiSessione} from "../scuola/index.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {scelta} from "../../core/menu.js";
@@ -45,7 +44,7 @@ export function mount(el){
   const prossima=prossimaUnita(progress);
   const unita=prossima?TUTTE.find(u=>u.id===prossima.id):null;
   const passo=unita?store.get("scuola.passo."+unita.id,0):0;
-  const fatte=progress.done.length,tot=LEVELS.reduce((a,l)=>a+l.u.length,0);
+  const fatte=progress.done.length,tot=TUTTE.length;
   el.innerHTML=`<div class="hm">
    <header class="hm-testa"><div><p class="muted">${data}</p><h1>${saluto}${nome?", "+esc(nome):""}</h1></div>
     <div class="pill" title="Giorni consecutivi in cui hai aperto la scuola">${img3d("fuoco","i3d sm")}<span>${giorni} ${giorni===1?"giorno":"giorni"} di fila</span></div></header>
@@ -53,7 +52,7 @@ export function mount(el){
     <section class="card hm-lez">
      <div class="miniboard boardbox" id="hmMini" aria-hidden="true"></div>
      <div class="hm-corpo">
-      <p class="eyebrow">Lezione del giorno${unita?" · "+nomeLivello(unita.livello):""}</p>
+      <p class="eyebrow">${unita?`Lezione ${unita.num} · ${esc(unita.capitolo)}`:"Lezione del giorno"}</p>
       <h2>${unita?esc(unita.nome):"Percorso completato"}</h2>
       <p class="muted">${unita?(passo>0?"Hai già cominciato: riprendi da dove eri.":"10 passi, circa 10 minuti."):"Hai finito le unità disponibili: ripassa e allenati."}</p>
       <a class="btn pri big" href="${unita?"#scuola/"+unita.id:"#allenamento"}">${unita?(passo>0?"Riprendi la lezione":"Inizia la lezione"):"Vai all'Allenamento"}</a>

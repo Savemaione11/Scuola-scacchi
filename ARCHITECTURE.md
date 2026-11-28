@@ -47,7 +47,7 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 ## Ruoli delle aree (un posto solo per ogni cosa)
 - **Oggi** (`home`): l'unica pagina «cosa faccio adesso»: lezione da riprendere, piano per il tempo disponibile, puzzle del giorno, settimana.
 - **Gioca**: partite contro il computer e analisi.
-- **Scuola**: il percorso a livelli e le lezioni a 10 passi (`#scuola` = livelli, `#scuola/<unità>` = lezione).
+- **Scuola**: il percorso a capitoli con lezioni numerate e le lezioni a 10 passi (`#scuola` = capitoli, `#scuola/<unità>` = lezione).
 - **Allenamento**: solo esercizi (aperture, tattica, matti, mediogioco, finali, calcolo, puzzle, ripasso).
 - **Biblioteca**: solo consultazione degli argomenti (sezioni → argomento). Nessuna mappa di collegamenti.
 - **Partite**: l'archivio delle partite dei maestri, per epoca (`#partite`, `#partite/<epoca>`, `#partite/p/<id>`).

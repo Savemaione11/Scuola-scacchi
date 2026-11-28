@@ -9,13 +9,12 @@ import {it} from "../../core/notation.js";
 import {img3d} from "../../core/icons.js";
 import {registraUnita} from "../allenamento/api.js";
 import {menu as tendina} from '../../core/menu.js';
-import {nomeLivello,pips} from '../../core/livelli.js';
 const $=s=>document.querySelector(s);
 const INIZIO='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 let app=null;
 let progress=null;
 let U=null; // unità in corso
-let X=null; // contesto: {prossima:{id,titolo}|null, livelloNome}
+let X=null; // contesto: {prossima:{id,titolo,num}|null, info:{num,cap,capitolo}}
 let L=null; // stato lezione
 let STEPS=[];
 
@@ -23,7 +22,7 @@ export function startLesson(el,unit,ctx={}){
   app=el;U=unit;X=ctx;STEPS=unit.passi;progress=store.get("scuola.progress",{done:[],reviews:{}});
   L={i:0,results:{},board:null};
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
-  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div><div class="eyebrow">${pips(U.livello)} ${nomeLivello(U.livello)}</div><h1>${U.titolo}</h1></div></div>
+  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div>${X.info?`<div class="eyebrow">Lezione ${X.info.num} · Capitolo ${X.info.cap}, ${X.info.capitolo}</div>`:''}<h1>${U.titolo}</h1></div></div>
    <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span>${tendina('Aiuto','<div class="mnu-p"><p>Dieci passi: spiegazione, esempi, esercizi con aiuto, una partita storica e la verifica.</p><p>Muovi i pezzi trascinandoli, o toccando il pezzo e poi la casa. Se sbagli ti spiego perché. Per tornare a un passo usa l\'elenco dei passi.</p></div>','dx up')}<button class="btn" id="snd" aria-pressed="${Sound.on}" style="padding:4px 10px;font-size:13px">${Sound.on?'Suoni attivi':'Suoni spenti'}</button></div></div>
    <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
@@ -165,7 +164,7 @@ function summary(P,head){
   P.innerHTML=head+`<div class="done">${img3d('trofeo','i3d md')}<p>Hai completato l'unità «${U.titolo}».</p></div>
    <div class="summary"><div><b>${mastery}%</b><span>padronanza stimata</span></div><div><b>${pOk}/${practice.length}</b><span>esercizi al primo colpo</span></div><div><b>${vOk}/${ver?ver.items.length:0}</b><span>verifica</span></div></div>
    <div class="callout"><b>Prossimo ripasso tra ${days} ${days===1?'giorno':'giorni'}.</b> ${weak.length?'Da rinforzare: '+weak.join('; ')+'. Il ripasso partirà da qui.':'Nessun punto debole emerso: il ripasso sarà breve.'}</div>
-   <div class="actions">${X.prossima?`<a class="btn pri" href="#scuola/${X.prossima.id}" style="text-decoration:none">Prossima: ${X.prossima.titolo}</a>`:`<a class="btn pri" href="#scuola" style="text-decoration:none">Torna alla Scuola</a>`}
+   <div class="actions">${X.prossima?`<a class="btn pri" href="#scuola/${X.prossima.id}" style="text-decoration:none">Lezione ${X.prossima.num}: ${X.prossima.titolo}</a>`:`<a class="btn pri" href="#scuola" style="text-decoration:none">Torna alla Scuola</a>`}
     ${tema?`<a class="btn" href="#allenamento/tema/${tema}" style="text-decoration:none">Puzzle su questo tema</a>`:''}
     <button class="btn" id="again">Ripeti la lezione</button></div>`;
   $('#again').onclick=()=>startLesson(app,U,X);

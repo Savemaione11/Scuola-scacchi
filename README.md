@@ -1,10 +1,10 @@
 # Scuola di Scacchi
 
-Una scuola di scacchi digitale: percorso a livelli, lezioni interattive, allenamento, ripasso dilazionato.
+Una scuola di scacchi digitale: percorso progressivo a capitoli, lezioni interattive, allenamento, ripasso dilazionato.
 Uso personale. Gratis, senza abbonamenti né chiavi API.
 
 ## Stato
-Prototipo: percorso a livelli e una lezione completa («L'inchiodatura»).
+Prototipo: percorso a capitoli e una lezione completa («L'inchiodatura»).
 Sito statico costruito con Vite: vedi `ARCHITECTURE.md` per cartelle e convenzioni.
 
 ## Pubblicazione
