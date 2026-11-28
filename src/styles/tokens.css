@@ -11,8 +11,8 @@
   --sp-1:6px; --sp-2:10px; --sp-3:16px; --sp-4:24px; --sp-5:36px;
   --fs-s:14px; --fs-m:16px; --fs-l:18px; --fs-xl:22px; --fs-xxl:clamp(28px,4vw,38px);
   --tap:44px;
-  --font-display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --font-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Fraunces Variable","Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-body:"Atkinson Hyperlegible Next Variable","Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
 /* Colore di ogni sezione (preso dalle icone della barra) */
