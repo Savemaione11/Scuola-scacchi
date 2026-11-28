@@ -9,7 +9,7 @@ import {nostra, salvaCopia} from "./backup.js";
 
 /* Indirizzo del server. Vuoto = funzione non ancora disponibile.
    Per le prove si può impostare a mano: localStorage["sinc.server"] = "http://localhost:8787". */
-const SERVER_PREDEFINITO = "";
+const SERVER_PREDEFINITO = "https://scuola-scacchi-sinc.savemaione11.workers.dev";
 const K_STATO = "sinc.stato", K_TEMPI = "sinc.tempi";
 const ATTESA = 4000;           // dopo una modifica si aspetta un attimo, per raccogliere le successive
 const OGNI = 3 * 60_000;       // controllo periodico mentre l'app è aperta
