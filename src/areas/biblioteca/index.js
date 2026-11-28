@@ -89,7 +89,7 @@ function sezione(el,D,s){
   main.style.setProperty("--sc",`var(--c-${s.c})`);
   let L="t";
   const disegna=()=>{const box=main.querySelector("#vista");
-    box.innerHTML=liv.filter(l=>L==="t"||l===+L).map(l=>`<h2 class="bk-rt">${pips(l)} ${nomeLivello(l)}</h2><div class="bk-grid">${v.filter(a=>a.livello===l).map(a=>scheda(a,D,{grande:true})).join("")}</div>`).join("");
+    box.innerHTML=`<div class="bk-grid">${v.filter(a=>L==="t"||a.livello===+L).map(a=>scheda(a,D,{grande:true})).join("")}</div>`;
     animaSchede(box,D)};
   main.querySelector("#lv")?.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;L=b.dataset.l;main.querySelectorAll("#lv button").forEach(x=>x.classList.toggle("on",x===b));disegna()});
   disegna();
