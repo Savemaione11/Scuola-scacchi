@@ -1,0 +1,39 @@
+# Architettura
+
+Sito statico in JavaScript (moduli ES) costruito con Vite. Nessun server, nessuna chiave API, nessun costo.
+
+## Comandi
+- `npm install` — installa le dipendenze
+- `npm run dev` — server locale con ricarica automatica
+- `npm run build` — genera `dist/` (è quello che pubblica GitHub Pages)
+
+## Cartelle
+```
+index.html            guscio: barra di navigazione e contenitore #app
+src/main.js           router (hash) e registro delle aree
+src/styles/           tokens.css (colori, caratteri) e app.css (componenti)
+src/core/             parti condivise (le gestisce il thread «struttura»)
+  board.js            scacchiera: tocco, trascinamento, frecce, evidenziazioni
+  sound.js            suoni delle mosse
+  store.js            archivio locale, chiavi «area.nome»
+  notation.js         notazione italiana (R D T A C)
+  placeholder.js      pagina provvisoria per le aree non ancora costruite
+src/areas/<area>/     una cartella per area: scuola, allenamento, aperture, gioca, biblioteca, profilo
+public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti così come sono
+```
+
+## Convenzioni
+1. **Un'area, una cartella.** Ogni thread modifica solo `src/areas/<area>/` e `public/dati/<area>/`. Per cambiare `src/core/`, `src/main.js`, gli stili comuni o `package.json` si chiede al thread «struttura».
+2. **Interfaccia di un'area.** `src/areas/<area>/index.js` esporta `mount(el, ctx)` e `unmount()`. `ctx.sub` è la parte dell'indirizzo dopo `#area/` (per esempio `#scuola/inchiodatura` dà `sub="inchiodatura"`). In `unmount` si liberano timer, motori e listener.
+3. **Indirizzi.** Solo hash: `#area` oppure `#area/percorso`.
+4. **Scacchiera.** Si usa `core/board.js`. Non se ne fanno altre.
+5. **Archivio.** Chiavi `area.nome` (es. `allenamento.profilo`). Ogni area legge e scrive solo le proprie. Per scambiarsi dati si esporta una funzione da `src/areas/<area>/api.js`, non si leggono le chiavi altrui.
+6. **Colori e caratteri.** Solo variabili CSS di `tokens.css`, mai colori fissi nei componenti: l'identità visiva si cambia in un punto solo.
+7. **Dati grandi.** Oltre circa 100 KB vanno in `public/dati/<area>/` e si caricano con `fetch` a richiesta (`import.meta.env.BASE_URL + "dati/..."`), non dentro il codice.
+8. **Lingua.** Tutto il testo in italiano.
+9. **Licenze (il repository è pubblico).** Si carica solo materiale libero o scritto da noi: niente testi, PDF, suoni o immagini di cui non si sia verificata la licenza. La provenienza dei dati si registra nei file dati o in un `LICENZE.md` dell'area.
+10. **Branch e PR.** Un branch per thread (`area/descrizione`), poi pull request su `main`. Prima di aprirla: `npm run build` senza errori.
+
+## Contratti tra aree
+- `src/areas/allenamento/api.js` → `registraUnita(idUnita, temi, esito)`: la Scuola la chiama a fine unità. La mappa unità → temi Lichess è in `src/areas/scuola/curriculum.js`.
+- `src/areas/gioca/api.js` → da concordare (per esempio «gioca questa posizione contro Maia»).
