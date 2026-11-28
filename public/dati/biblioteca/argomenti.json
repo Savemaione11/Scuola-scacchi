@@ -2491,5 +2491,52 @@
   ],
   "descrizione": "Con una mossa di Re si minaccia insieme di prendere il pedone avversario e di sostenere il proprio.",
   "spiegazione": "Nella celebre posizione di Réti il Re del Bianco è lontano dal pedone nero, che sembra in grado di promuovere, e dal proprio pedone. Eppure con una mossa in diagonale il Re minaccia due cose insieme: raggiungere il pedone nero e unirsi al proprio. L'avversario non può fermarle entrambe e il finale è patta, o vinto se si inverte la situazione.\n\nL'idea generale è che il Re può muoversi lungo una diagonale tenendosi a distanza giusta da due obiettivi contemporaneamente: il quadrato del pedone nemico e l'avvicinamento al proprio pedone. È una delle risorse per cui nei finali di pedoni non si abbandona una posizione apparentemente persa senza prima contare le mosse."
+ },
+ {
+  "id": "matto-alfiere-cavallo",
+  "titolo": "Matto con Alfiere e Cavallo",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "matto-torre-re",
+   "finali-cavallo-alfiere"
+  ],
+  "temi": [
+   "bishopEndgame",
+   "knightEndgame"
+  ],
+  "descrizione": "Il matto più difficile dei finali di base: il Re va spinto nell'angolo del colore dell'Alfiere.",
+  "spiegazione": "Il matto con Alfiere, Cavallo e Re contro Re è il più difficile dei finali di base e si può dare solo in un angolo del colore dell'Alfiere. Il Re avversario va spinto sul bordo e poi condotto, con una manovra a W del Cavallo, verso l'angolo giusto: se è nell'angolo sbagliato, bisogna spingerlo fuori e portarlo nell'altro. Bastano circa trenta mosse, quindi si ha tempo prima della regola delle cinquanta mosse, ma bisogna conoscere il metodo.\n\nLe regole di fondo sono tre: i tre pezzi lavorano insieme, il Re va tenuto vicino al Re avversario e a ogni passo si controlla di non lasciare un pezzo sotto presa né di fare stallo. Un esercizio utile è imparare prima la posizione del matto e andare a ritroso."
+ },
+ {
+  "id": "donna-contro-torre",
+  "titolo": "Donna contro Torre",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-donna",
+   "matto-torre-re"
+  ],
+  "temi": [
+   "queenEndgame",
+   "rookEndgame"
+  ],
+  "descrizione": "La Donna vince contro la Torre con tecnica: forchette e scacchi per catturarla, senza permettere la fortezza.",
+  "spiegazione": "In genere la Donna vince contro una Torre, ma serve tecnica, perché la partita può durare decine di mosse. L'idea è usare gli scacchi per costringere il Re avversario a una casa da cui la Donna forchetta Re e Torre e vince il pezzo. Si prende di mira la Torre con scacchi e doppie minacce, e si cerca di portare il proprio Re vicino per impedire gli scacchi di disturbo.\n\nChi difende cerca di tenere il Re vicino alla Torre, in modo che la Donna non possa dare una forchetta, e di costruire una posizione in cui lo stallo o la fortezza salva la partita. La regola pratica per chi attacca: non cercare subito il matto, ma sempre la forchetta; e non lasciare mai la Donna dove una Torre sostenuta può darle scacco con tempo."
+ },
+ {
+  "id": "pezzi-tagliati-fuori",
+  "titolo": "Tagliare fuori i pezzi dal campo di battaglia",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "gioco-su-due-ali",
+   "punti-deboli-e-forti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Si attacca su un'ala dove i pezzi avversari non arrivano in tempo: pedoni e linee li escludono dall'azione.",
+  "spiegazione": "Un esercito vale quanto i pezzi che possono arrivare sul campo di battaglia. Tagliare fuori i pezzi dell'avversario significa impedire che raggiungano il settore dell'attacco, con i pedoni che chiudono le strade, con un Alfiere o una Torre che occupano una linea chiave, o con una struttura che li lascia bloccati dietro i loro stessi pedoni. Chi attacca a quel punto gioca con più pezzi del difensore, anche se il materiale è pari.\n\nPer trovare l'occasione si guarda dove i pezzi avversari sono più lontani dal proprio Re, o dove hanno meno case per arrivare. Prima di lanciare l'attacco si controlla che la linea di taglio regga e che l'avversario non possa riaprirla con una rottura di pedone."
  }
 ]
