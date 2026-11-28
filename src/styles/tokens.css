@@ -1,24 +1,24 @@
 /* Identità visiva «Notte»: scura, font leggibile, un colore per sezione.
    Si cambia solo qui. Ogni area imposta body[data-area] e prende il proprio colore. */
 :root{
-  --bg:#111318; --surface:#1b1f26; --surface-2:#232833; --fg:#eceef2; --muted:#a2a9b5; --line:#2a303a;
-  --accent:#f5a65b; --accent-fg:#14110b; --accent-soft:rgba(245,166,91,.16);
-  --ok:#6fcf97; --ok-soft:rgba(111,207,151,.14); --bad:#ff8a75; --bad-soft:rgba(255,138,117,.14); --warn:#f5a65b;
+  --bg:#17120e; --surface:#211a14; --surface-2:#2c231a; --fg:#f4ead8; --muted:#b8a890; --line:#3b2f23;
+  --accent:#e9b04a; --accent-fg:#1a1208; --accent-soft:rgba(233,176,74,.16);
+  --ok:#9acb72; --ok-soft:rgba(154,203,114,.15); --bad:#ee866a; --bad-soft:rgba(238,134,106,.15); --warn:#e9b04a;
   --sq-light:#eed7ae; --sq-dark:#a26d45; --sq-sel:#f5c451; --sq-last:rgba(245,196,81,.42); --sq-hl:rgba(245,166,91,.6);
-  --arrow:#ff6b8a;
+  --arrow:#ee6a52;
   /* Scala unica di raggi, spazi e testi: usarla sempre, senza valori sparsi. */
   --radius:18px; --r-md:12px; --r-sm:10px;
   --sp-1:6px; --sp-2:10px; --sp-3:16px; --sp-4:24px; --sp-5:36px;
   --fs-s:14px; --fs-m:16px; --fs-l:18px; --fs-xl:22px; --fs-xxl:clamp(28px,4vw,38px);
   --tap:44px;
-  --font-display:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --font-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
 /* Colore di ogni sezione (preso dalle icone della barra) */
-body[data-area="scuola"]{--accent:#f5a65b;--accent-soft:rgba(245,166,91,.16);--sq-hl:rgba(245,166,91,.6)}
-body[data-area="allenamento"]{--accent:#ff6b8a;--accent-soft:rgba(255,107,138,.16);--sq-hl:rgba(255,107,138,.6)}
-body[data-area="aperture"]{--accent:#4fd1c5;--accent-soft:rgba(79,209,197,.16);--sq-hl:rgba(79,209,197,.6)}
-body[data-area="gioca"]{--accent:#b39dff;--accent-soft:rgba(179,157,255,.16);--sq-hl:rgba(179,157,255,.6)}
-body[data-area="biblioteca"]{--accent:#86d47a;--accent-soft:rgba(134,212,122,.16);--sq-hl:rgba(134,212,122,.6)}
-body[data-area="profilo"]{--accent:#6cb4ff;--accent-soft:rgba(108,180,255,.16);--sq-hl:rgba(108,180,255,.6)}
+body[data-area="scuola"]{--accent:#e9b04a;--accent-soft:rgba(233,176,74,.16);--sq-hl:rgba(233,176,74,.6)}
+body[data-area="allenamento"]{--accent:#ec6b57;--accent-soft:rgba(236,107,87,.16);--sq-hl:rgba(236,107,87,.6)}
+body[data-area="aperture"]{--accent:#46bfa5;--accent-soft:rgba(70,191,165,.16);--sq-hl:rgba(70,191,165,.6)}
+body[data-area="gioca"]{--accent:#c79ae0;--accent-soft:rgba(199,154,224,.16);--sq-hl:rgba(199,154,224,.6)}
+body[data-area="biblioteca"]{--accent:#a3c862;--accent-soft:rgba(163,200,98,.16);--sq-hl:rgba(163,200,98,.6)}
+body[data-area="profilo"]{--accent:#7eb3e0;--accent-soft:rgba(126,179,224,.16);--sq-hl:rgba(126,179,224,.6)}
