@@ -11,7 +11,7 @@ export const CLASSI = {
   buona: { nome: 'Buona', simbolo: '', colore: 'muted' },
   imprecisione: { nome: 'Imprecisione', simbolo: '?!', colore: 'warn' },
   errore: { nome: 'Errore', simbolo: '?', colore: 'bad' },
-  grave: { nome: 'Errore grave', simbolo: '??', colore: 'bad' },
+  grave: { nome: 'Svista', simbolo: '??', colore: 'bad' },
 };
 
 export function classifica(perdita, uguale) {

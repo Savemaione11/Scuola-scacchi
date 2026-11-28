@@ -47,3 +47,34 @@
 .gioca details.panel[open]>summary::after{transform:rotate(225deg)}
 .gioca details.panel[open]>summary{margin-bottom:var(--sp-2)}
 .gioca .mnu.sel{max-width:420px}
+
+/* ---- partita: orologi, qualità delle mosse, pannello senza scorrimenti inutili ---- */
+.gioca .clk{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:var(--bd,560px);margin:6px 0;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:var(--fs-s)}
+.gioca .gwrap+.clk{margin-top:8px}
+.gioca .clk .cn{color:var(--muted);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gioca .clk .ct{font-family:var(--font-display);font-size:var(--fs-l);font-variant-numeric:tabular-nums;color:var(--muted)}
+.gioca .clk.on{border-color:var(--sec)}
+.gioca .clk.on .ct{color:var(--fg)}
+.gioca .clk.low.on{border-color:var(--bad);background:var(--bad-soft)}
+.gioca .clk.low.on .ct{color:var(--bad)}
+.gioca .qcard{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:var(--r-sm);padding:10px 14px;margin:8px 0;background:var(--surface-2);min-width:0}
+.gioca .qcard.vuota{border-left-color:var(--line);color:var(--muted);font-size:var(--fs-s)}
+.gioca .qcard p{margin:6px 0 0;font-size:var(--fs-s)}
+.gioca .qt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gioca .qb{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--muted);color:var(--bg);font-weight:700;font-size:var(--fs-s);padding:0 4px}
+.gioca .qm{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+.gioca .qcard.q-migliore,.gioca .qcard.q-ottima{border-left-color:var(--ok)} .gioca .q-migliore .qb,.gioca .q-ottima .qb{background:var(--ok)}
+.gioca .qcard.q-buona{border-left-color:var(--ok)} .gioca .q-buona .qb{background:var(--ok);opacity:.7}
+.gioca .qcard.q-imprecisione{border-left-color:var(--warn)} .gioca .q-imprecisione .qb{background:var(--warn)}
+.gioca .qcard.q-errore,.gioca .qcard.q-grave{border-left-color:var(--bad)} .gioca .q-errore .qb,.gioca .q-grave .qb{background:var(--bad)}
+.gioca .qcard .btn{margin-top:8px}
+.gioca .opz{gap:6px 16px}
+.gioca .opz label{font-size:var(--fs-s);color:var(--muted)}
+.gioca .moves button:disabled{opacity:1;cursor:default}
+@media (min-width:901px){
+  /* la colonna di destra non scorre: scorre solo l'elenco delle mosse, e solo se è lungo */
+  .gioca .lesson{--bd:min(600px,max(320px,calc(100dvh - var(--lt,150px) - 24px - 150px)))}
+  .gioca .lesson>:last-child{max-height:none;overflow:visible;padding:20px 22px;-webkit-mask-image:none;mask-image:none}
+  .gioca .gpartita .lesson>.panel{display:flex;flex-direction:column;min-height:0;height:calc(var(--bd) + 150px)}
+  .gioca .gpartita .lesson>.panel .moves{flex:1 1 auto;min-height:72px;overflow-y:auto;align-content:flex-start;scrollbar-width:thin}
+}
