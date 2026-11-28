@@ -2,7 +2,7 @@
 .gioca{--sec:var(--sec-gioca,var(--accent))}
 .gioca h1{margin:4px 0 4px}
 .gioca .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
-.gioca .panel+.panel{margin-top:16px}
+.gioca .panel+.panel,.gioca>.grid2+.panel,.gioca>.panel+.grid2{margin-top:16px}
 .gioca .grid2 .panel+.panel{margin-top:0}
 .gioca h2{font-size:var(--fs-l);margin:0 0 10px}
 .gioca .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
