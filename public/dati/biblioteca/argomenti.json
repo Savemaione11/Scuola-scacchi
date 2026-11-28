@@ -2589,7 +2589,7 @@
  {
   "id": "compensazione",
   "titolo": "La compensazione",
-  "livello": 4,
+  "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
    "valutare",
