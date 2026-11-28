@@ -237,3 +237,5 @@
 /* Articolo senza scacchiera laterale: solo testo, con i diagrammi nel flusso */
 .bk-tg.solo{grid-template-columns:minmax(0,760px);grid-template-areas:"head" "read" "links"}
 .bk-lab[hidden]{display:none}
+/* In riproduzione si vede solo la pausa; frecce e «avanti» compaiono quando il diagramma è fermo */
+.bk-fig.auto [data-k]{display:none}
