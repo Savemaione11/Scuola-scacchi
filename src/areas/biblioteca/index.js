@@ -37,7 +37,7 @@ function indice(el){
 
 async function argomenti(el){
   let A=[];try{A=await (await fetch(import.meta.env.BASE_URL+'dati/biblioteca/argomenti.json')).json()}catch(e){}
-  const nomeUnita=a=>{const u=TUTTE.find(x=>x.nome===a.unita);return u&&disponibile(u.id)?u:null};
+  const nomeUnita=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita);return u&&disponibile(u.id)?u:null};
   const livelli=[...new Set(A.map(a=>a.livello))].sort((a,b)=>a-b);
   el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
    <header class="bhead"><h1>Mappa degli argomenti</h1><p class="lead">Tutto ciò che c’è da imparare, per livello. Toccando un argomento con la lezione pronta la apri.</p></header>
