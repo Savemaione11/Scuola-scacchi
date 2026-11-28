@@ -70,7 +70,7 @@ function renderHome(app){
       <div class="contbody">
        <p class="eyebrow">${corrente?(passo>0?'Continua':'Prossima lezione')+' · '+nomeLivello(corrente.livello):'Percorso completato'}</p>
        <h2>${corrente?corrente.nome:'Hai finito le unità disponibili'}</h2>
-       <p class="muted">${corrente?'10 passi · teoria, esercizi, partita storica, verifica':'Nuove unità arriveranno: intanto ripassa e allenati.'}</p>
+       <p class="muted">${corrente?'10 passi':'Nuove unità arriveranno: intanto ripassa e allenati.'}</p>
        <div class="bar"><i style="width:${pct}%"></i></div>
        ${corrente?`<a class="btn pri big" href="#scuola/${corrente.id}">${passo>0?'Riprendi la lezione':'Inizia la lezione'}</a>`:'<a class="btn pri big" href="#allenamento">Vai ad Allenati</a>'}
       </div>
@@ -86,7 +86,6 @@ function renderHome(app){
       <div class="rowh"><h2>Quanto tempo hai?</h2><span class="muted" id="tot"></span></div>
       <div class="tempo">${scelta("tmenu",vociTempo(store.get('scuola.minuti',30)),String(store.get('scuola.minuti',30)))}</div>
       <div class="card plan" id="piano"></div>
-      <p class="muted" style="margin:10px 0 0;font-size:14px">La sessione si compone da sola in base al tempo, a ciò che devi ripassare e a dove sei arrivato.</p>
      </section>
     </div>
    </div></div>`;
@@ -164,8 +163,8 @@ async function renderMap(app){
     app.querySelector('#livelli').innerHTML=h||'<p class="muted">Nessuna unità con questo filtro.</p>';
     app.querySelector('#soon').hidden=!soon;
   };
-  app.innerHTML=`<p style="margin:0 0 14px"><a class="back" href="#scuola">&larr; Oggi</a></p><section class="hero"><div><div class="eyebrow">Il tuo percorso</div><h1>Dalla prima mossa al gioco da maestro</h1>
-   <p class="lead">Sette livelli, dalle regole al gioco da maestro. Tocca un livello per aprirlo.</p></div>
+  app.innerHTML=`<p style="margin:0 0 14px"><a class="back" href="#scuola">&larr; Oggi</a></p><section class="hero"><div><h1>Dalla prima mossa al gioco da maestro</h1>
+   </div>
    <div class="stat"><div><b>${done}/${LEVELS.reduce((a,l)=>a+l.u.length,0)}</b><span>unità completate</span></div><div><b>${due}</b><span>ripassi di oggi</span></div></div></section>
    <details class="info"><summary>Come funziona il percorso</summary><div><p>Sette livelli, dal primo movimento dei pezzi al gioco da maestro. Ogni livello è fatto di <b>unità</b> brevi: teoria, esercizi guidati, una partita storica e una verifica.</p><p>L'unità colorata è la <b>prossima</b> da fare; quelle con il pallino verde sono già completate e puoi ripeterle. Quelle grigie sono in preparazione.</p><p>Quello che sbagli torna nel <b>ripasso</b> al momento giusto.</p></div></details>
    ${filoni.length?`<div class="bfilt mapfil">${scelta("fl",[{v:"t",nome:"Tutti i filoni"},...filoni.map(f=>({v:f,nome:f}))],"t")}</div>`:''}

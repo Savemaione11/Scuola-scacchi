@@ -82,8 +82,8 @@ export function pagina(el) {
   const s = leggi();
   el.innerHTML = `<section class="al-wrap">
     <p><a class="back" href="#allenamento">&larr; Allenamento</a></p>
-    <div class="al-hero"><div><div class="eyebrow">Allenamento</div><h1>Calcolo alla cieca</h1>
-      <p class="lead">Leggi le mosse senza guardare la scacchiera e ricostruisci la posizione a mente. È l’esercizio che allena davvero il calcolo.</p></div>
+    <div class="al-hero"><div><h1>Calcolo alla cieca</h1>
+      <p class="lead">Leggi le mosse senza guardare la scacchiera e ricostruisci la posizione a mente.</p></div>
       <div class="stat"><div><b>${s.n}</b><span>mosse alla volta</span></div><div><b>${s.migliore || '–'}</b><span>il tuo record</span></div></div></div>
     <div class="al-actions"><a class="btn pri" href="#allenamento/cieca/mosse">Seguire le mosse</a><a class="btn" href="#allenamento/cieca/colori">Colore delle case</a></div>
     <details class="info"><summary>Come funziona</summary><div>

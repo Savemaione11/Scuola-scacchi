@@ -66,7 +66,7 @@ function testa(){
   if(s.dal)bits.push(`con noi dal ${dataIt(new Date(s.dal))}`);
   return `<div class="pf-head">
     ${menu(`<img class="pf-av" src="${pezzoUrl("w",av)}" alt="">`,`<div class="pf-avs">${AVATAR.map(t=>`<button type="button" data-av="${t}" aria-label="Scegli questo pezzo"${t===av?' class="on"':""}><img src="${pezzoUrl("w",t)}" alt=""></button>`).join("")}</div>`,"pf-avm")}
-    <div class="pf-who"><div class="eyebrow">Profilo</div>
+    <div class="pf-who">
       <h1 id="pfNome">${nome?esc(nome):"Il tuo profilo"}</h1>
       <p class="pf-meta">${bits.join(" · ")}</p>
       <button type="button" class="pf-lnk pf-edit" id="pfEdit">${nome?"Cambia nome":"Scegli il tuo nome"}</button></div>
@@ -116,16 +116,16 @@ function progressi(){
   return `${ricorda}
    <details class="info"><summary>Come leggere i numeri</summary><div><p>Il <b>punteggio</b> è una stima della tua forza negli esercizi: sale quando risolvi puzzle difficili, scende quando sbagli quelli facili. Parte da circa 1000.</p><p>Il <b>livello per tema</b> dice dove vai forte e dove no. I temi <b>da rinforzare</b> sono quelli sotto la tua media.</p></div></details>
    <div class="pr-grid">
-    <div class="pr-card"><b>${Math.round(p.gen.r)}</b><span>punteggio generale${p.gen.n?` · ${p.gen.n} esercizi`:" · inizia ad allenarti per calcolarlo"}</span>${spark()}</div>
+    <div class="pr-card"><b>${Math.round(p.gen.r)}</b><span>punteggio generale${p.gen.n?` · ${p.gen.n} esercizi`:""}</span>${spark()}</div>
     <div class="pr-card"><b>${fatte.length}/${disp.length}</b><span>unità della Scuola completate</span></div>
    </div>
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
-     :`<p class="muted">Ancora nessun tema valutato. <a href="#allenamento">Fai qualche esercizio</a> e il livello per tema comparirà qui.</p>`}
+     :`<p class="muted">Ancora nessun tema valutato. <a href="#allenamento">Allenati</a></p>`}
    ${deboli.length?`<h2>Da rinforzare</h2><div class="pr-chips">${deboli.map(d=>`<a class="pr-chip" href="#allenamento">${esc(d.nome)} <em>${d.r}</em></a>`).join("")}</div>`:""}
    <h2>Prossimi ripassi</h2>
    ${scad.length?`<ul class="pr-rip">${scad.map(([id,s])=>`<li><a href="#scuola/${id}">${esc(nome(id))}</a><span>${giorni(s)}</span></li>`).join("")}</ul>`
-     :`<p class="muted">Completa un'unità della <a href="#scuola">Scuola</a> e i ripassi verranno programmati da soli.</p>`}
+     :`<p class="muted">Nessun ripasso in programma.</p>`}
    <h2>Percorso per livelli</h2>
    <div class="pr-lvls">${LEVELS.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
      return `<div class="pr-lv"><b>${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>`;

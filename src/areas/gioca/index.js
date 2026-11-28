@@ -64,9 +64,7 @@ function menu(rich = null) {
   const salvate = partite();
   const deboli = puntiDeboli();
   el.innerHTML = `<div class="gioca">
-    <p class="eyebrow">Partite e revisione</p>
     <h1>Gioca e analizza</h1>
-    <p class="lead">Scegli un avversario, gioca, poi rivedi la partita: ti mostro gli errori e ti spiego perché un'altra mossa era meglio.</p>
     <details class="info"><summary>Come funziona</summary><div>
       <p><b>Maia</b> è un avversario che imita le persone: sceglie le mosse che farebbe un giocatore di quel livello, errori compresi. <b>Stockfish</b> è il motore: più forte di qualsiasi persona.</p>
       <p>Dopo la partita Stockfish rivede ogni mossa e segnala le svarioni. Su ogni errore puoi chiedere «perché questa mossa è meglio?».</p>
@@ -87,7 +85,7 @@ function menu(rich = null) {
         ${salvate.length ? `<div class="lista">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`}
       </div>
     </div>
-    ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><p class="nota">Dalle ultime partite riviste: ogni tema rimanda alla lezione che lo spiega.</p><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
+    ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
     <details class="panel" id="importa">
       <summary>Importa le tue partite <small>da Lichess, Chess.com o PGN</small></summary>
       <div class="grid2" style="margin-top:0">
