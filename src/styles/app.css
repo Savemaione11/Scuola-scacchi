@@ -364,3 +364,7 @@ h1,h2,h3{letter-spacing:.005em;font-optical-sizing:auto}
 .avviso .btn{min-height:38px;white-space:nowrap}
 .avviso-x{background:none;border:0;color:var(--muted);font-size:22px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;border-radius:var(--r-sm)}
 @media (min-width:900px){.avviso{bottom:24px}}
+/* Livello: nome + fila di pallini che dice quanto è avanzato (src/core/livelli.js) */
+.pips{display:inline-flex;gap:3px;vertical-align:middle;margin-right:2px}
+.pips i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.pips i.on{background:var(--accent)}

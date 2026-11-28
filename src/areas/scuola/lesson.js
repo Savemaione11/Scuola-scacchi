@@ -9,6 +9,7 @@ import {it} from "../../core/notation.js";
 import {img3d} from "../../core/icons.js";
 import {registraUnita} from "../allenamento/api.js";
 import {menu as tendina} from '../../core/menu.js';
+import {nomeLivello,pips} from '../../core/livelli.js';
 const $=s=>document.querySelector(s);
 const INIZIO='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 let app=null;
@@ -22,7 +23,7 @@ export function startLesson(el,unit,ctx={}){
   app=el;U=unit;X=ctx;STEPS=unit.passi;progress=store.get("scuola.progress",{done:[],reviews:{}});
   L={i:0,results:{},board:null};
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
-  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola/mappa">&larr; Percorso</a><div><div class="eyebrow">Livello ${U.livello}${X.livelloNome?' · '+X.livelloNome:''}</div><h1>${U.titolo}</h1></div></div>
+  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola/mappa">&larr; Percorso</a><div><div class="eyebrow">${pips(U.livello)} ${nomeLivello(U.livello)}</div><h1>${U.titolo}</h1></div></div>
    <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span>${tendina('Aiuto','<div class="mnu-p"><p>Dieci passi: spiegazione, esempi, esercizi con aiuto, una partita storica e la verifica.</p><p>Muovi i pezzi trascinandoli, o toccando il pezzo e poi la casa. Se sbagli ti spiego perché. Per tornare a un passo usa l\'elenco dei passi.</p></div>','dx up')}<button class="btn" id="snd" aria-pressed="${Sound.on}" style="padding:4px 10px;font-size:13px">${Sound.on?'Suoni attivi':'Suoni spenti'}</button></div></div>
    <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});

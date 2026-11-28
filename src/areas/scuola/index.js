@@ -7,6 +7,7 @@ import {startLesson} from "./lesson.js";
 import {img3d} from "../../core/icons.js";
 import {proponi} from "../allenamento/api.js";
 import {scelta} from "../../core/menu.js";
+import {nomeLivello,pips} from "../../core/livelli.js";
 
 export function mount(el,ctx){
   const info=TUTTE.find(x=>x.id===ctx.sub);
@@ -67,7 +68,7 @@ function renderHome(app){
      <section class="card cont">
       <div class="miniboard boardbox" id="mini" aria-hidden="true"></div>
       <div class="contbody">
-       <p class="eyebrow">${corrente?(passo>0?'Continua':'Prossima lezione')+' · Livello '+corrente.livello:'Percorso completato'}</p>
+       <p class="eyebrow">${corrente?(passo>0?'Continua':'Prossima lezione')+' · '+nomeLivello(corrente.livello):'Percorso completato'}</p>
        <h2>${corrente?corrente.nome:'Hai finito le unità disponibili'}</h2>
        <p class="muted">${corrente?'10 passi · teoria, esercizi, partita storica, verifica':'Nuove unità arriveranno: intanto ripassa e allenati.'}</p>
        <div class="bar"><i style="width:${pct}%"></i></div>
@@ -77,7 +78,7 @@ function renderHome(app){
      <section>
       <div class="rowh"><h2>Il tuo percorso</h2><a href="#scuola/mappa">Apri la mappa</a></div>
       <p class="muted" style="margin:0 0 12px">${fatteU} unità su ${totU}</p>
-      <div class="lvgrid">${LEVELS.map(l=>{const f=unitaFatte(l,progress),p=Math.round(f/l.u.length*100);return `<a class="lvcard" href="#scuola/mappa"><span class="lv">Livello ${l.n}</span><b>${l.t}</b><span class="muted">${f}/${l.u.length} unità</span><div class="bar"><i style="width:${p}%"></i></div></a>`}).join('')}</div>
+      <div class="lvgrid">${LEVELS.map(l=>{const f=unitaFatte(l,progress),p=Math.round(f/l.u.length*100);return `<a class="lvcard" href="#scuola/mappa"><span class="lv">${pips(l.n)}</span><b>${l.t}</b><span class="muted">${f}/${l.u.length} unità</span><div class="bar"><i style="width:${p}%"></i></div></a>`}).join('')}</div>
      </section>
     </div>
     <div class="dcol">
@@ -142,7 +143,7 @@ function renderMap(app){
   let prossimaVista=false,inPreparazione=false;
   LEVELS.forEach(l=>{
     const cur=l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)));
-    h+=`<details class="level${l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))?' cur':''}"${cur||!telefono?' open':''}><summary><span class="lvt"><span class="lv">Livello ${l.n}</span><h3>${l.t}</h3><p>${l.d}</p></span><small>${unitaFatte(l,progress)}/${l.u.length}</small></summary><div class="units">`;
+    h+=`<details class="level${l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))?' cur':''}"${cur||!telefono?' open':''}><summary><span class="lvt"><span class="lv">${pips(l.n)}</span><h3>${l.t}</h3><p>${l.d}</p></span><small>${unitaFatte(l,progress)}/${l.u.length}</small></summary><div class="units">`;
     l.u.forEach(([name,id])=>{
       const d=progress.done.includes(id);
  /* solo la prossima da fare è piena di colore; le altre sono sobrie, così la mappa si legge */

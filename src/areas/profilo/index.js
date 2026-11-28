@@ -120,7 +120,7 @@ function progressi(){
      :`<p class="muted">Completa un'unità della <a href="#scuola">Scuola</a> e i ripassi verranno programmati da soli.</p>`}
    <h2>Percorso per livelli</h2>
    <div class="pr-lvls">${LEVELS.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
-     return `<div class="pr-lv"><b>Livello ${l.n} · ${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>`;
+     return `<div class="pr-lv"><b>${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>`;
 }
 
 /* ---------------- Salva e trasferisci ---------------- */
