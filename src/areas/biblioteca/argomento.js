@@ -24,7 +24,8 @@ const NOMI_TEMA={mateIn1:"Matto in una",mateIn2:"Matto in due",mateIn3:"Matto in
   knightEndgame:"Finale di Cavallo",queenEndgame:"Finale di Donna",defensiveMove:"Difesa",zugzwang:"Zugzwang",middlegame:"Mediogioco",opening:"Apertura",long:"Calcolo lungo",veryLong:"Calcolo molto lungo"};
 
 /* Il testo: paragrafi, con le case (e4, Cf3, …) che si accendono sulla scacchiera. */
-const conCase=t=>esc(t).replace(/(^|[^\wÀ-ÿ])([RDTAC]?x?)([a-h][1-8])(?![\w])/g,(m,pre,pz,sq)=>`${pre}<button type="button" class="bk-sq" data-sq="${sq}">${pz}${sq}</button>`);
+const grassetto=h=>h.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const conCase=t=>grassetto(esc(t)).replace(/(^|[^\wÀ-ÿ])([RDTAC]?x?)([a-h][1-8])(?![\w])/g,(m,pre,pz,sq)=>`${pre}<button type="button" class="bk-sq" data-sq="${sq}">${pz}${sq}</button>`);
 /* Il testo si scrive a blocchi (vedi testo.js): paragrafi, titoli «## », riquadri «> » e «!> », elenchi «- »
    e diagrammi «@ FEN | mosse {commento} | didascalia». */
 const titoloId=(t,i)=>"s"+i+"-"+t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
@@ -35,14 +36,16 @@ function htmlTesto(B){
     else if(b.t==="p"){out.push(`<p${primo?' class="first"':""}>${conCase(b.x)}</p>`);primo=false}
     else if(b.t==="ul")out.push(`<ul class="bk-ul">${b.x.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
-      out.push(`<aside class="bk-box ${b.t}"><b>${b.t==="warn"?"⚠️":"📌"} ${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase(m?m[2]:b.x)}</p></aside>`)}
+      out.push(`<aside class="bk-box ${b.t}"><b>${b.t==="warn"?"⚠️":"📌"} ${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
     else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn pri" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
   });
   return out.join("");
 }
 /* Un diagramma nel testo: si sfogliano le mosse, ognuna con il suo commento. */
 function diagramma(fig,d){
-  const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn");let i=0;
+  const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn");
+  /* dall'inizio della partita si parte dall'ultima mossa (si vede la posizione di cui si parla), altrimenti dal problema */
+  let i=d.fen.startsWith("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w")?s.pos.length-1:0;
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato);
     if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=s.pos.length-1}};
@@ -92,7 +95,8 @@ export async function paginaArgomento(el,a,D){
     ...(pv.par||[]).map(trovaPartita).filter(Boolean).map(p=>({tipo:"par",p}))
   ];
   if(!esempi.length&&pv.p)esempi.push({tipo:"demo",p:pv.p});
-  if(!esempi.length){lab.innerHTML=`<div class="bk-empty"><span aria-hidden="true">${s.emoji}</span><p>Per questo argomento non ci sono ancora esempi sulla scacchiera.${u?" Li trovi nella lezione della Scuola.":""}</p></div>`;lab.classList.add("vuoto")}
+  if(!esempi.length&&dia.length){lab.hidden=true;el.querySelector(".bk-tg").classList.add("solo");el.querySelectorAll(".bk-sq").forEach(b=>b.replaceWith(document.createTextNode(b.textContent)))}
+  else if(!esempi.length){lab.innerHTML=`<div class="bk-empty"><span aria-hidden="true">${s.emoji}</span><p>Per questo argomento non ci sono ancora esempi sulla scacchiera.${u?" Li trovi nella lezione della Scuola.":""}</p></div>`;lab.classList.add("vuoto")}
   else{
     const etichetta=(x,i)=>x.tipo==="par"?`📜 ${esc(x.p.bianco.split(" ").pop())} ${x.p.anno}`:x.tipo==="demo"?"♟️ Esempio":`🧩 ${esempi.slice(0,i+1).filter(y=>y.tipo==="pos").length}`;
     lab.innerHTML=`<div class="bk-lh"><h2>♟️ Sulla scacchiera</h2><small>${esempi.some(x=>x.tipo==="pos")?"Prova a risolvere, poi guarda la soluzione":esempi.some(x=>x.tipo==="par")?"Sfoglia le mosse della partita":"Guarda l'esempio"}</small></div>
