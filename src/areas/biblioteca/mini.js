@@ -1,0 +1,42 @@
+/* Scacchiere in miniatura (solo disegno, in SVG) e anteprime animate per schede e finestre a comparsa. */
+import {Chess} from "chess.js";
+import {pezzoUrl} from "../../core/pezzi.js";
+const F="abcdefgh";
+
+/* SVG di una posizione. ultima = [da,a] per evidenziare l'ultima mossa. */
+export function svgPosizione(fen,ultima,orient="w"){
+  const righe=fen.split(" ")[0].split("/");let h="";
+  for(let r=0;r<8;r++){let c=0;for(const ch of righe[r]){if(/\d/.test(ch)){c+=+ch;continue}
+    const x=orient==="w"?c:7-c,y=orient==="w"?r:7-r;
+    h+=`<image href="${pezzoUrl(ch===ch.toUpperCase()?"w":"b",ch.toLowerCase())}" x="${x}" y="${y}" width="1" height="1"/>`;c++}}
+  let q="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=F[orient==="w"?c:7-c]+(orient==="w"?8-r:r+1);
+    const scura=(r+c)%2===1,ev=ultima&&(ultima[0]===sq||ultima[1]===sq);
+    q+=`<rect x="${c}" y="${r}" width="1" height="1" fill="var(${scura?"--sq-dark":"--sq-light"})"/>${ev?`<rect x="${c}" y="${r}" width="1" height="1" fill="var(--sq-last)"/>`:""}`}
+  return `<svg class="mini" viewBox="0 0 8 8" role="img" aria-label="Posizione sulla scacchiera" shape-rendering="crispEdges">${q}<g shape-rendering="auto">${h}</g></svg>`;
+}
+/* Posizioni di un'anteprima {f,m,k}: fen dopo ogni mossa e mosse giocate. */
+export function sequenza(p){
+  const g=new Chess(p.f),out=[{fen:p.f,ultima:null}];
+  for(const m of p.m||[]){const r=g.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]||"q"});if(!r)break;out.push({fen:g.fen(),ultima:[r.from,r.to]})}
+  return out;
+}
+const lato=fen=>fen.split(" ")[1]==="b"?"b":"w";
+/* Miniatura statica: la posizione k dell'anteprima, vista dal lato che muove all'inizio. */
+export function miniatura(p){const s=sequenza(p),i=Math.min(p.k||0,s.length-1);return svgPosizione(s[i].fen,s[i].ultima,p.o||lato(p.f))}
+
+/* Anima un'anteprima dentro el. Restituisce la funzione che la ferma. */
+export function anima(el,p,passo=850){
+  const s=sequenza(p),o=p.o||lato(p.f);let i=0,t=null;
+  const disegna=()=>{el.innerHTML=svgPosizione(s[i].fen,s[i].ultima,o)};
+  disegna();
+  if(s.length>1){const vai=()=>{i=i+1<s.length?i+1:0;disegna();t=setTimeout(vai,i===s.length-1?passo*2.2:i===0?passo*1.4:passo)};t=setTimeout(vai,passo*1.2)}
+  return ()=>clearTimeout(t);
+}
+
+/* Disegna le miniature quando la scheda entra nello schermo (le pagine hanno centinaia di schede). */
+export function pigro(radice,disegna){
+  const els=[...radice.querySelectorAll("[data-mini]")];
+  if(!("IntersectionObserver" in window)){els.forEach(disegna);return ()=>{}}
+  const io=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);disegna(e.target)}}),{rootMargin:"300px"});
+  els.forEach(e=>io.observe(e));return ()=>io.disconnect();
+}

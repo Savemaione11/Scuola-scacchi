@@ -1,0 +1,104 @@
+/* Prepara public/dati/biblioteca/anteprime.json: per ogni argomento le posizioni e le partite d'esempio
+   e una breve sequenza di mosse per l'anteprima animata; per ogni partita la sua anteprima.
+   Uso: node strumenti/anteprime-biblioteca.mjs */
+import fs from "node:fs";
+import ChessMod from "chess.js";
+import {PARTITE} from "../src/areas/biblioteca/partite.js";
+import {sezioneDi,epocaDi} from "../src/areas/biblioteca/sezioni.js";
+const Chess=ChessMod.Chess||ChessMod;
+const D="public/dati/biblioteca/";
+const A=JSON.parse(fs.readFileSync(D+"argomenti.json","utf8"));
+const X=JSON.parse(fs.readFileSync(D+"posizioni.json","utf8"));
+const P=[...PARTITE,...JSON.parse(fs.readFileSync(D+"partite.json","utf8")).filter(p=>!PARTITE.some(x=>x.id===p.id))];
+
+/* Partite senza «argomento» nei dati: a quali argomenti fanno da esempio. */
+const EXTRA_PARTITE={
+  "legal-saint-brie-1750":["trappole-apertura","inchiodatura","matti-miniatura"],
+  "morphy-brunswick-1858":["vantaggio-di-sviluppo","inchiodatura","aperture-prime"],
+  "anderssen-kieseritzky-1851":["attacco-con-sacrificio","trappole-apertura"],
+  "anderssen-dufresne-1852":["attacco-con-sacrificio","scacco-doppio"],
+  "byrne-fischer-1956":["scacco-scoperta","combinazioni-due-mosse"],
+  "reti-tartakower-1910":["matti-miniatura","attacco-re-base"],
+  "lasker-thomas-1912":["attacco-con-sacrificio","attrazione"],
+  "rotlewi-rubinstein-1907":["attacco-con-sacrificio","lunghe-diagonali"],
+  "fischer-spassky-1972-6":["medio-gioco-piano","repertorio-base"],
+  "kasparov-topalov-1999":["calcolo-profondo","re-al-centro"]
+};
+/* Temi troppo generici per scegliere posizioni d'esempio. */
+const GENERICI=new Set(["middlegame","opening","advantage","crushing","equality","endgame","long","veryLong","sacrifice","quietMove","defensiveMove"]);
+/* Materiale richiesto (pezzi diversi dai Re, per colore che vince) per alcuni finali. */
+const MATERIALE={"matto-donna-re":"Q/","matto-torre-re":"R/","matto-due-torri":"RR/","matto-due-alfieri":"BB/","matto-alfiere-cavallo":"BN/"};
+
+/* Diagrammi scritti a mano per gli argomenti di base (posizione e, se c'è, la sequenza dell'anteprima). */
+const MANUALI={
+  "scacchiera":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:[]},
+  "movimento-pezzi":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["g1f3","b8c6","e2e4","e7e5","f1b5"]},
+  "notazione":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4"]},
+  "valore-pezzi":{f:"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",m:["f3e5","c6e5","d2d4","e5c6"]},
+  "patta":{f:"7k/8/5QK1/8/8/8/8/8 w - - 0 1",m:["f6f7"]},
+  "matto-donna-re":{f:"6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1",m:["d1d8"]},
+  "matto-torre-re":{f:"6k1/8/6K1/8/8/8/8/R7 w - - 0 1",m:["a1a8"]},
+  "matto-due-torri":{f:"6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",m:["b1b8"]},
+  "matto-due-alfieri":{f:"7k/8/6K1/3B4/8/8/1B6/8 w - - 0 1",m:["b2e5"]},
+  "matto-alfiere-cavallo":{f:"7k/4N3/6K1/8/8/8/1B6/8 w - - 0 1",m:["b2e5"]},
+  "sviluppo-centro":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5","d2d3","g8f6"]},
+  "arrocco-sicurezza":{f:"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",m:["e1g1","e8g8"]},
+  "valore-delle-case":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","d7d5","e4d5","d8d5","b1c3"]},
+  "regole-di-torneo":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["d2d4","g8f6","c2c4","e7e6"]}
+};
+/* argomenti la cui scheda usa il disegno della sezione invece della scacchiera (la posizione iniziale si ripeterebbe) */
+const ARTE=new Set(["scacchiera","movimento-pezzi","notazione","regole-di-torneo","valore-delle-case"]);
+const RATING=[700,900,1100,1350,1650,1950,2250];
+const lichess=(tema,liv)=>{const f="public/dati/allenamento/puzzle/"+tema+".json";if(!fs.existsSync(f))return [];
+  const r=JSON.parse(fs.readFileSync(f,"utf8")).map(([id,fen,mosse,rating])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r:rating}});
+  return r.sort((a,b)=>Math.abs(a.r-RATING[liv])-Math.abs(b.r-RATING[liv])).slice(0,4)};
+
+const giocata=(p)=>{const g=new Chess(),fens=[g.fen()],u=[];for(const m of p.mosse.split(" ")){const r=g.move(m,{sloppy:true});if(!r)throw new Error(p.id+" "+m);u.push(r.from+r.to+(r.promotion||""));fens.push(g.fen())}return {fens,u}};
+const pezzi=fen=>fen.split(" ")[0].replace(/[^a-zA-Z]/g,"");
+const firma=fen=>{const s=pezzi(fen),w=[...s].filter(c=>/[QRBNP]/.test(c)).sort().join(""),b=[...s].filter(c=>/[qrbnp]/.test(c)).sort().join("").toUpperCase();return [w+"/"+b,b+"/"+w]};
+
+const out={arg:{},par:{}};
+const cacheG={};
+for(const p of P){
+  const {fens,u}=giocata(p);cacheG[p.id]={fens,u};
+  const n=u.length,da=Math.max(0,n-10);
+  out.par[p.id]={f:fens[da],m:u.slice(da),k:n-da,o:"w"};
+}
+/* momento chiave di una partita: la mossa commentata più vicina a metà partita (almeno dalla decima semimossa) */
+const chiave=p=>{const n=cacheG[p.id].u.length,note=Object.keys(p.note||{}).map(Number).filter(x=>x>=10&&x<=n);
+  if(!note.length)return Math.min(n,Math.max(10,Math.round(n*.6)));return note.sort((a,b)=>Math.abs(a-n*.6)-Math.abs(b-n*.6))[0]};
+
+for(const a of A){
+  const sez=sezioneDi(a);
+  /* partite collegate */
+  let par=P.filter(p=>p.argomento===a.id||(EXTRA_PARTITE[p.id]||[]).includes(a.id));
+  const ep=["partite-romantiche","partite-classiche","partite-moderne","partite-contemporanee"].includes(a.id);
+  if(ep)par=P.filter(p=>epocaDi(p.anno)?.arg===a.id).sort((x,y)=>Object.keys(y.note||{}).length-Object.keys(x.note||{}).length);
+  par=par.slice(0,ep?8:6);
+  /* posizioni collegate */
+  const temi=a.temi.filter(t=>!GENERICI.has(t));
+  let pos=[];
+  if(MATERIALE[a.id])pos=X.filter(x=>firma(x.fen).includes(MATERIALE[a.id]));
+  else if(temi.length){
+    pos=X.filter(x=>temi.includes(x.tema));
+    if(sez==="finali")pos=pos.filter(x=>pezzi(x.fen).length<=12);
+  }
+  pos=pos.map(x=>({x,d:Math.abs((x.livello??a.livello)-a.livello)+(x.spiegazione?0:2)+(temi[0]===x.tema?0:.5)}))
+    .sort((p,q)=>p.d-q.d||p.x.id.localeCompare(q.x.id)).slice(0,6).map(o=>o.x);
+  const e={};
+  if(pos.length)e.pos=pos.map(x=>x.id);
+  if(par.length)e.par=par.map(p=>p.id);
+  /* anteprima: la prima posizione (con la soluzione) oppure il momento chiave della prima partita */
+  if(!pos.length&&!MANUALI[a.id]){const t=temi.find(t=>fs.existsSync("public/dati/allenamento/puzzle/"+t+".json"));if(t){e.lic=lichess(t,a.livello).map(x=>({...x,t}))}}
+  if(MANUALI[a.id])e.p={...MANUALI[a.id],k:MANUALI[a.id].m.length,o:"w",...(ARTE.has(a.id)?{art:1}:{})};
+  else if(pos.length){const x=pos[0];e.p={f:x.fen,m:String(x.soluzione||"").split(/[ ,]+/).filter(Boolean).slice(0,6),k:0}}
+  else if(e.lic?.length){const x=e.lic[0];e.p={f:x.f,m:x.m.slice(0,6),k:0}}
+  else if(par.length){const p=par[0],{fens,u}=cacheG[p.id],k=chiave(p),da=Math.max(0,k-8);e.p={f:fens[da],m:u.slice(da,k),k:k-da,o:"w"}}
+  out.arg[a.id]=e;
+}
+/* verifica: tutte le mosse delle anteprime sono legali */
+for(const v of [...Object.values(out.arg).map(e=>e.p).filter(Boolean),...Object.values(out.par)]){const g=new Chess(v.f);for(const m of v.m){if(!g.move({from:m.slice(0,2),to:m.slice(2,4),promotion:m[4]}))throw new Error("illegale "+v.f+" "+m)}}
+fs.writeFileSync(D+"anteprime.json",JSON.stringify(out));
+const senza=A.filter(a=>!out.arg[a.id].p).map(a=>a.id);
+console.log("argomenti",A.length,"con anteprima",A.length-senza.length,"partite",P.length,"byte",fs.statSync(D+"anteprime.json").size);
+console.log("senza anteprima:",senza.join(" "));

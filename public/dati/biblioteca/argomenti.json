@@ -7,7 +7,8 @@
   "prerequisiti": [],
   "temi": [],
   "descrizione": "Come è fatta la scacchiera: colonne, traverse, diagonali e case chiare e scure. Si impara a trovare ogni casa dal suo nome.",
-  "unita": "La scacchiera"
+  "unita": "La scacchiera",
+  "spiegazione": "La scacchiera ha 64 case, alternate chiare e scure, disposte in 8 righe e 8 colonne. Si sistema sempre con la casa chiara nell'angolo in basso a destra di ciascun giocatore: è la prima cosa da controllare prima di iniziare.\n\nLe colonne sono le file verticali e si indicano con le lettere da a a h, da sinistra a destra visto dal Bianco. Le traverse sono le file orizzontali e si indicano con i numeri da 1 a 8, a partire dal lato del Bianco. Ogni casa ha quindi un nome fatto di lettera e numero: e4 è l'incrocio tra la colonna e e la quarta traversa.\n\nLe diagonali sono le file di case dello stesso colore che si toccano per gli angoli. Le più lunghe, a1–h8 e h1–a8, attraversano il centro: un Alfiere che le controlla agisce su tutta la scacchiera.\n\nIl centro, cioè le case d4, e4, d5 ed e5, è la zona più importante: un pezzo al centro raggiunge più case che sul bordo. Per questo quasi tutti i piani cominciano con la lotta per il centro."
  },
  {
   "id": "movimento-pezzi",
@@ -19,7 +20,8 @@
   ],
   "temi": [],
   "descrizione": "Il percorso e la presa di Re, Donna, Torre, Alfiere, Cavallo e pedone, uno per uno, con esempi da provare sulla scacchiera.",
-  "unita": "Come si muovono i pezzi"
+  "unita": "Come si muovono i pezzi",
+  "spiegazione": "Ogni pezzo ha un suo modo di muoversi e, tranne il pedone, cattura nello stesso modo in cui si muove, occupando la casa del pezzo avversario.\n\nLa Torre si muove in linea retta lungo colonne e traverse, per quante case vuole. L'Alfiere si muove in diagonale e resta sempre sulle case del suo colore. La Donna unisce Torre e Alfiere: è il pezzo più forte. Il Re si muove di una casa in ogni direzione e non può mai andare su una casa attaccata.\n\nIl Cavallo salta: fa una mossa a forma di L, due case in una direzione e una di lato, e scavalca qualsiasi pezzo. Va sempre su una casa di colore diverso da quella di partenza.\n\nIl pedone avanza di una casa, oppure di due alla prima mossa, e non torna mai indietro. Cattura però in diagonale, una casa avanti. Questa differenza tra come muove e come cattura è la fonte di molte idee: un pedone bloccato frontalmente non può avanzare, ma continua a controllare le due case diagonali davanti a sé."
  },
  {
   "id": "scacco-matto",
@@ -33,7 +35,8 @@
    "mateIn1"
   ],
   "descrizione": "Che cosa significa essere sotto scacco, come si para e quando la partita finisce perché il Re non ha scampo.",
-  "unita": "Scacco e scaccomatto"
+  "unita": "Scacco e scaccomatto",
+  "spiegazione": "Il Re è sotto scacco quando un pezzo avversario lo attacca. Lo scacco va sempre parato subito, e i modi sono tre: spostare il Re su una casa sicura, catturare il pezzo che dà scacco, oppure mettere un pezzo in mezzo (non si può contro il Cavallo, che salta).\n\nSe nessuno dei tre modi funziona, è scaccomatto e la partita è finita. Per riconoscerlo conviene guardare in quest'ordine: dove può andare il Re, chi può catturare il pezzo che attacca, chi può coprire.\n\nLa maggior parte dei matti nasce da un Re chiuso dai propri pezzi: i pedoni dell'arrocco che non si sono mossi, un Alfiere o una Torre che occupano le case di fuga. Per questo, anche da principianti, conviene ogni tanto creare una «finestra» per il proprio Re e guardare quali case di fuga mancano a quello avversario.\n\nNon è scaccomatto, ma stallo, quando chi deve muovere non è sotto scacco e non ha mosse legali: in questo caso la partita è patta."
  },
  {
   "id": "mosse-speciali",
@@ -71,7 +74,8 @@
    "movimento-pezzi"
   ],
   "temi": [],
-  "descrizione": "La notazione algebrica con le lettere italiane dei pezzi (R, D, T, A, C): come leggere una partita e come annotare la propria."
+  "descrizione": "La notazione algebrica con le lettere italiane dei pezzi (R, D, T, A, C): come leggere una partita e come annotare la propria.",
+  "spiegazione": "La notazione è il modo di scrivere le mosse. Quella usata ovunque è la notazione algebrica: ogni mossa si scrive con l'iniziale del pezzo seguita dalla casa di arrivo. In italiano le iniziali sono R (Re), D (Donna), T (Torre), A (Alfiere), C (Cavallo); il pedone non ha lettera. Così Cf3 vuol dire Cavallo in f3, e4 vuol dire pedone in e4.\n\nLa cattura si indica con una x: Axf7 è l'Alfiere che cattura in f7, exd5 è il pedone della colonna e che cattura in d5. Lo scacco si segna con +, il matto con #. L'arrocco corto si scrive 0-0, quello lungo 0-0-0, e la promozione con la lettera del nuovo pezzo, per esempio e8=D.\n\nQuando due pezzi uguali possono andare sulla stessa casa si aggiunge la colonna o la traversa di partenza: Tad1 indica la Torre che parte dalla colonna a.\n\nNei commenti si usano anche simboli di valutazione: ! per una mossa buona, !! per una mossa brillante, ? per un errore, ?? per un grave errore. Saper leggere la notazione apre tutto il patrimonio delle partite dei maestri."
  },
  {
   "id": "valore-pezzi",
@@ -175,7 +179,8 @@
   "temi": [
    "mateIn1"
   ],
-  "descrizione": "Il matto del barbiere e le altre trappole brevi: come funzionano e come non farle capitare a sé stessi."
+  "descrizione": "Il matto del barbiere e le altre trappole brevi: come funzionano e come non farle capitare a sé stessi.",
+  "spiegazione": "Alcune partite finiscono in pochissime mosse perché un giocatore trascura lo sviluppo o la sicurezza del Re. Conoscere questi matti serve soprattutto a non subirli.\n\nIl più famoso è il matto del barbiere: la Donna e l'Alfiere bianchi puntano entrambi sulla casa f7, difesa solo dal Re, e la Donna cattura dando matto. Si evita sviluppando un pezzo che difenda f7 o che attacchi la Donna, per esempio il Cavallo in f6 al momento giusto.\n\nIl matto dell'imbecille, in due mosse, nasce da due spinte di pedone sull'ala di Re che aprono la diagonale e1–h4 (o e8–h4): la Donna avversaria arriva in h4 o h5 e il Re non ha difese.\n\nLa lezione comune è la stessa: nelle prime mosse si sviluppano i pezzi, non si muovono i pedoni davanti al Re, e prima di ogni mossa si guarda dove punta la Donna avversaria. Le case f7 e f2 sono le più deboli all'inizio della partita, perché sono difese soltanto dal Re."
  },
  {
   "id": "matto-in-uno",
@@ -188,7 +193,8 @@
   "temi": [
    "mateIn1"
   ],
-  "descrizione": "Allenarsi a vedere subito se esiste una mossa che dà matto, controllando tutti gli scacchi possibili."
+  "descrizione": "Allenarsi a vedere subito se esiste una mossa che dà matto, controllando tutti gli scacchi possibili.",
+  "spiegazione": "Trovare il matto in una mossa è l'esercizio di base del calcolo. Il metodo è sempre lo stesso: prima di tutto si guardano le mosse forzanti, cioè gli scacchi.\n\nPer ogni scacco possibile ci si chiede: il Re ha una casa di fuga? Il pezzo che dà scacco può essere catturato? Si può mettere un pezzo in mezzo? Se a tutte e tre le domande la risposta è no, è matto.\n\nAiuta molto guardare prima il Re avversario e le sue case libere. Spesso il matto è già «preparato» dai pezzi dell'avversario stesso, che chiudono le uscite: i pedoni dell'arrocco fermi in seconda traversa sono il caso più comune, e allora basta una Torre o una Donna sull'ultima traversa.\n\nAllenare questo sguardo con molte posizioni rende automatico il controllo degli scacchi. È un'abitudine che serve in ogni fase della partita, anche per accorgersi in tempo delle minacce dell'avversario."
  },
  {
   "id": "doppio-attacco",
@@ -305,7 +311,8 @@
   "temi": [
    "mateIn2"
   ],
-  "descrizione": "La prima vera combinazione: trovare la mossa che costringe il Re a una sola risposta e poi dà matto."
+  "descrizione": "La prima vera combinazione: trovare la mossa che costringe il Re a una sola risposta e poi dà matto.",
+  "spiegazione": "Nel matto in due mosse la prima mossa prepara il matto e la seconda lo dà, qualunque cosa risponda l'avversario. Qui il calcolo vero comincia: bisogna considerare tutte le difese.\n\nL'ordine di ricerca è: scacchi, catture, minacce. Gli scacchi vanno guardati per primi perché lasciano all'avversario pochissime risposte. Spesso però la prima mossa più forte non è uno scacco ma una mossa tranquilla che toglie una casa di fuga o minaccia un matto impossibile da parare.\n\nMolti matti in due nascono da un sacrificio: si offre un pezzo per attirare il Re su una casa precisa o per eliminare un difensore, e il matto arriva subito dopo. Quando un sacrificio sembra assurdo, conviene chiedersi che cosa succede se viene accettato.\n\nPrima di scegliere la mossa si controllano tutte le risposte dell'avversario, una per una. Se anche una sola difesa evita il matto, la soluzione è un'altra."
  },
  {
   "id": "quadrato-opposizione",
@@ -349,7 +356,8 @@
   "temi": [
    "opening"
   ],
-  "descrizione": "Una scelta semplice di aperture per cominciare (Italiana, Spagnola, Londra) e le idee che le legano."
+  "descrizione": "Una scelta semplice di aperture per cominciare (Italiana, Spagnola, Londra) e le idee che le legano.",
+  "spiegazione": "Le prime aperture da imparare sono quelle dove i principi si vedono chiaramente: occupare il centro, sviluppare i pezzi, arroccare.\n\nCon il Bianco la scelta più naturale è 1.e4. Dopo 1…e5 2.Cf3 Cc6 si arriva alla Partita Italiana con 3.Ac4, dove l'Alfiere punta su f7, oppure alla Spagnola con 3.Ab5, che mette pressione sul Cavallo difensore di e5. Sono aperture dove il gioco è aperto e i pezzi si sviluppano in fretta.\n\nCon il Nero contro 1.e4 rispondere 1…e5 insegna a difendersi nelle posizioni aperte; contro 1.d4 la risposta 1…d5 porta a posizioni più tranquille dove conta la struttura.\n\nAll'inizio non serve memorizzare lunghe varianti: conta capire perché si gioca ogni mossa. Le domande guida sono sempre le stesse: questa mossa sviluppa un pezzo? Controlla il centro? Prepara l'arrocco? Se la risposta è no, bisogna avere un buon motivo per giocarla."
  },
  {
   "id": "combinazioni-due-mosse",
@@ -365,7 +373,8 @@
    "sacrifice"
   ],
   "descrizione": "Unire un sacrificio e un motivo tattico per ottenere più di quanto si è dato.",
-  "unita": "Combinazioni a due mosse"
+  "unita": "Combinazioni a due mosse",
+  "spiegazione": "Una combinazione è una serie di mosse forzate, spesso con un sacrificio, che porta a un vantaggio concreto: matto, guadagno di materiale o un finale vinto. Quelle a due mosse sono il primo passo per unire più motivi tattici.\n\nLo schema tipico è questo: la prima mossa crea un bersaglio (attira il Re su una casa, devia un difensore, sgombera una linea), la seconda lo sfrutta con un doppio attacco, un'inchiodatura o un matto.\n\nPer trovarle si cercano gli indizi: pezzi indifesi, Re poco protetto, pezzi allineati sulla stessa colonna o diagonale, un pezzo che difende due cose contemporaneamente. Quando ci sono questi segnali, una combinazione è probabile.\n\nDopo averla trovata va verificata: si controllano le risposte dell'avversario, soprattutto le mosse intermedie e gli scacchi. Una combinazione che funziona contro la risposta più naturale ma non contro quella migliore è solo una speranza."
  },
  {
   "id": "attrazione",
@@ -465,7 +474,8 @@
    "exposedKing",
    "attackingF2F7"
   ],
-  "descrizione": "I segnali che dicono che è il momento di attaccare: pezzi in più vicino al Re, linee aperte, difensori mancanti."
+  "descrizione": "I segnali che dicono che è il momento di attaccare: pezzi in più vicino al Re, linee aperte, difensori mancanti.",
+  "spiegazione": "Attaccare il Re arroccato richiede tre ingredienti: pezzi vicini al Re avversario, una debolezza nella sua copertura e la possibilità di aprire una linea.\n\nI pedoni dell'arrocco sono lo scudo del Re. Finché stanno in f7, g7 e h7 il Re è solido; ogni spinta crea case deboli. La mossa h6 offre un bersaglio per sacrifici in h6; la mossa g6 indebolisce le case scure f6 e h6; la mossa f6 apre la diagonale verso g8.\n\nI pezzi d'attacco più efficaci sono la Donna e i Cavalli, sostenuti da un Alfiere puntato verso h7 o g7 e da una Torre che può spostarsi sull'ala. Prima di lanciare l'attacco si contano i pezzi: se gli attaccanti sono più dei difensori, l'attacco ha buone probabilità.\n\nAlcuni schemi si ripetono continuamente: il sacrificio dell'Alfiere in h7, l'attacco della Donna e del Cavallo sulla casa g7, la Torre che entra in terza traversa per passare sulla colonna h. Riconoscerli fa risparmiare molto calcolo."
  },
  {
   "id": "lucena",
@@ -539,7 +549,8 @@
   "temi": [
    "middlegame"
   ],
-  "descrizione": "Come passare da un'apertura giocata a memoria a un piano: valutare, scegliere un obiettivo, muovere con uno scopo."
+  "descrizione": "Come passare da un'apertura giocata a memoria a un piano: valutare, scegliere un obiettivo, muovere con uno scopo.",
+  "spiegazione": "Un piano nasce dalla posizione, non dal desiderio di attaccare. La domanda da farsi è: quali sono i punti deboli dell'avversario e dove sono più forte io?\n\nPer rispondere si guarda la struttura dei pedoni, perché cambia lentamente e decide dove vanno i pezzi. Una colonna aperta chiama le Torri, una casa debole chiama un Cavallo, una maggioranza di pedoni su un'ala chiama un'avanzata. Si guardano poi i pezzi: quale dei miei è il peggiore e come può migliorare?\n\nUn buon piano si scrive in poche parole: «porto il Cavallo in d5», «raddoppio le Torri sulla colonna c», «avanzo i pedoni dell'ala di Donna». Poi si eseguono le mosse una alla volta, controllando ogni volta cosa fa l'avversario.\n\nSi cambia piano quando la posizione cambia: dopo uno scambio, un'apertura del centro o una nuova debolezza. Avere un piano mediocre è meglio che non averne nessuno: chi muove senza scopo finisce per peggiorare la propria posizione."
  },
  {
   "id": "repertorio-base",
@@ -552,7 +563,8 @@
   "temi": [
    "opening"
   ],
-  "descrizione": "Una linea semplice per il Bianco e per ogni risposta del Nero, imparata con le idee e non con le sequenze a memoria."
+  "descrizione": "Una linea semplice per il Bianco e per ogni risposta del Nero, imparata con le idee e non con le sequenze a memoria.",
+  "spiegazione": "Un repertorio è l'insieme delle aperture che si giocano sempre: una scelta con il Bianco, una difesa contro 1.e4 e una contro 1.d4. Giocare sempre le stesse aperture permette di conoscerne i piani tipici e di arrivare al mediogioco con posizioni familiari.\n\nIl repertorio si sceglie in base al proprio stile. Chi ama l'attacco e le posizioni aperte sceglierà aperture con gioco rapido e scambi al centro; chi preferisce manovrare sceglierà strutture chiuse e piani lenti. All'inizio conviene preferire aperture fondate su principi semplici piuttosto che varianti taglienti da memorizzare.\n\nPer ogni apertura bisogna conoscere tre cose: le prime mosse principali con il loro scopo, le strutture di pedoni tipiche che ne nascono e i piani di mediogioco che ne derivano. Le trappole più comuni vanno conosciute per non caderci.\n\nIl repertorio cresce con le partite: dopo ogni partita si controlla dove si è usciti dalla teoria e si aggiunge la mossa giusta. Così le conoscenze si costruiscono dove servono davvero."
  },
  {
   "id": "trappole-apertura",
@@ -567,7 +579,8 @@
    "opening",
    "sacrifice"
   ],
-  "descrizione": "Le trappole più famose, tra cui il matto di Légal, e come riconoscerle quando capitano contro di noi."
+  "descrizione": "Le trappole più famose, tra cui il matto di Légal, e come riconoscerle quando capitano contro di noi.",
+  "spiegazione": "I gambetti sono aperture in cui si offre un pedone, a volte più di uno, per guadagnare tempo, aprire linee o conquistare il centro. Il Gambetto di Re, il Gambetto Evans e il Gambetto di Donna sono gli esempi classici. Chi accetta il pedone deve restituire qualcosa o difendersi con precisione; chi lo offre deve sfruttare subito il vantaggio di sviluppo, perché col tempo il pedone in meno pesa.\n\nLe trappole d'apertura sono sequenze in cui una mossa naturale perde materiale o porta al matto. Molte sfruttano la debolezza di f7 o f2, un'inchiodatura sul Cavallo o un pezzo uscito troppo presto. Conoscerle serve a riconoscere il pericolo, non a sperare che l'avversario sbagli.\n\nIl principio generale è che le trappole funzionano quasi sempre contro chi trascura lo sviluppo o muove due volte lo stesso pezzo senza motivo. Chi sviluppa i pezzi, arrocca in tempo e controlla le minacce dell'avversario prima di ogni mossa cade raramente in una trappola."
  },
  {
   "id": "partite-romantiche",
@@ -581,7 +594,8 @@
   "temi": [
    "sacrifice"
   ],
-  "descrizione": "Anderssen, Morphy e i loro contemporanei: attacchi spettacolari che mostrano lo sviluppo rapido e il sacrificio per iniziativa."
+  "descrizione": "Anderssen, Morphy e i loro contemporanei: attacchi spettacolari che mostrano lo sviluppo rapido e il sacrificio per iniziativa.",
+  "spiegazione": "Nell'Ottocento gli scacchi erano un gioco di attacco. I maestri di quel periodo, come Anderssen e Morphy, giocavano gambetti, sacrificavano pezzi per aprire linee contro il Re e cercavano il matto più spettacolare. La difesa era trascurata, e un attacco ben condotto spesso travolgeva l'avversario.\n\nLe loro partite sono una scuola straordinaria di tattica e di sviluppo. Morphy, in particolare, mostrò che l'attacco funziona perché si fonda sullo sviluppo rapido e sull'apertura delle linee: i suoi sacrifici arrivano quando tutti i suoi pezzi sono in gioco e quelli dell'avversario sono ancora a casa.\n\nStudiando queste partite conviene chiedersi a ogni sacrificio: quanti pezzi attaccano e quanti difendono? Quali linee si aprono? Quasi sempre la risposta spiega perché il sacrificio funziona.\n\nMolte di queste partite oggi non reggerebbero contro una difesa precisa, ma restano il modo migliore per imparare a vedere le combinazioni e a valutare il tempo."
  },
  {
   "id": "tempo-ed-errori",
@@ -682,7 +696,8 @@
   "temi": [
    "mateIn3"
   ],
-  "descrizione": "Combinazioni con sacrifici che portano al matto in tre: si allena la visione di sequenze forzate."
+  "descrizione": "Combinazioni con sacrifici che portano al matto in tre: si allena la visione di sequenze forzate.",
+  "spiegazione": "Con il matto in tre mosse le varianti si moltiplicano e serve ordine. Il segreto è restringere le risposte dell'avversario: si calcolano prima le mosse forzanti, perché dopo uno scacco l'avversario ha poche scelte e l'albero delle varianti resta piccolo.\n\nConviene partire dalla posizione finale: quale disposizione di pezzi darebbe matto? Quale casa deve occupare il Re avversario, quale pezzo deve sparire? Da qui si risale alle mosse che costringono il Re ad andarci, spesso con un sacrificio di attrazione o di deviazione.\n\nOgni ramo va chiuso: per ogni risposta difensiva bisogna avere il seguito che dà matto. Le difese più insidiose sono le mosse che danno scacco a loro volta, le catture del pezzo attaccante e le interposizioni.\n\nQuando il calcolo si allunga, aiuta fissare la posizione dopo la prima e la seconda mossa e «guardarla» con calma, invece di ripetere tutto da capo."
  },
  {
   "id": "attacco-con-sacrificio",
@@ -697,7 +712,8 @@
    "exposedKing",
    "sacrifice"
   ],
-  "descrizione": "Quando il sacrificio è giustificato dall'attacco: contare gli attaccanti, i difensori e le vie di fuga."
+  "descrizione": "Quando il sacrificio è giustificato dall'attacco: contare gli attaccanti, i difensori e le vie di fuga.",
+  "spiegazione": "Un sacrificio contro il Re è giustificato quando apre la posizione nel momento in cui l'attaccante ha più pezzi vicini al Re di quanti l'avversario ne possa portare in difesa.\n\nI sacrifici tipici sono pochi e si ripetono: l'Alfiere in h7 (o h2) quando il Cavallo può arrivare in g5 e la Donna in h5; il Cavallo o l'Alfiere in f7 quando il Re è ancora al centro; il sacrificio in g7 o h6 per distruggere lo scudo di pedoni; il doppio sacrificio degli Alfieri in h7 e g7, che lascia il Re senza pedoni.\n\nPrima di sacrificare si fanno tre controlli. Quali pezzi partecipano all'attacco dopo il sacrificio? Il Re avversario può fuggire verso il centro o l'altra ala? Quali pezzi difensivi possono arrivare in tempo?\n\nNon sempre serve calcolare fino al matto. A volte basta capire che il Re resterà esposto a lungo e che l'avversario dovrà restituire materiale. Questo è il sacrificio intuitivo, che va però sostenuto da un attacco con molte risorse."
  },
  {
   "id": "finali-donna",
@@ -772,7 +788,8 @@
   "temi": [
    "middlegame"
   ],
-  "descrizione": "Steinitz, Lasker e la nascita dei principi posizionali: accumulare piccoli vantaggi prima di attaccare."
+  "descrizione": "Steinitz, Lasker e la nascita dei principi posizionali: accumulare piccoli vantaggi prima di attaccare.",
+  "spiegazione": "Alla fine dell'Ottocento Steinitz cambiò il modo di pensare agli scacchi: un attacco è giustificato solo se la posizione lo permette, e un vantaggio si costruisce accumulando piccoli elementi come una casa debole, un pedone isolato o la coppia degli Alfieri. Nasce così il gioco posizionale.\n\nI grandi campioni che seguirono, da Lasker a Capablanca, Alekhine e Botvinnik, unirono questi principi al calcolo concreto. Capablanca è il modello della semplicità e della tecnica nei finali; Alekhine dell'attacco preparato con cura; Lasker della lotta psicologica e della difesa tenace.\n\nLe partite classiche sono ideali per studiare i piani: si vede bene come un giocatore individua una debolezza, la fissa, ci porta i pezzi e la sfrutta. Spesso la vittoria arriva senza combinazioni spettacolari, con una serie di mosse logiche.\n\nPer studiarle conviene fermarsi ai momenti di passaggio, come l'uscita dall'apertura o il primo scambio importante, e chiedersi quale piano si sceglierebbe prima di guardare la mossa giocata."
  },
  {
   "id": "pedone-isolato",
@@ -930,7 +947,8 @@
   "temi": [
    "middlegame"
   ],
-  "descrizione": "Capablanca, Alekhine e la scuola ipermoderna: tecnica pura, attacchi preparati e controllo del centro a distanza."
+  "descrizione": "Capablanca, Alekhine e la scuola ipermoderna: tecnica pura, attacchi preparati e controllo del centro a distanza.",
+  "spiegazione": "Nella seconda metà del Novecento gli scacchi diventano più dinamici. Giocatori come Tal, Petrosjan, Fischer, Karpov e Kasparov mostrano che le regole posizionali hanno eccezioni: un pedone può essere sacrificato per l'iniziativa, una struttura apparentemente debole può nascondere grande energia, e il calcolo concreto vale più dei principi generali.\n\nTal porta il sacrificio intuitivo al massimo livello; Petrosjan fa della profilassi un'arte, prevenendo i piani dell'avversario prima ancora che nascano; Fischer unisce precisione e chiarezza; Karpov vince stringendo lentamente la posizione; Kasparov fonde preparazione profonda e attacco.\n\nIn queste partite le aperture sono più studiate e il mediogioco più complesso. Si vedono le grandi strutture moderne come la Siciliana, l'Indiana di Re e il Riccio, con piani tipici che vale la pena conoscere.\n\nStudiarle aiuta a capire che ogni regola va applicata alla posizione concreta: la domanda giusta non è «cosa dice la regola?» ma «cosa succede davvero sulla scacchiera?»."
  },
  {
   "id": "calcolo-profondo",
@@ -946,7 +964,8 @@
    "long"
   ],
   "descrizione": "Calcolo profondo, varianti ramificate, errori tipici e la disciplina di non fermarsi alla prima mossa buona.",
-  "unita": "Calcolo alla Dvoretsky"
+  "unita": "Calcolo alla Dvoretsky",
+  "spiegazione": "Il calcolo profondo è la capacità di vedere con precisione posizioni lontane molte mosse. Si allena risolvendo esercizi difficili senza muovere i pezzi, come in partita, e scrivendo le varianti prima di controllare la soluzione.\n\nIl primo passo è scegliere le mosse candidate: tutte le mosse serie nella posizione, comprese quelle che sembrano strane. Molti errori nascono dal non aver considerato la mossa giusta, non dal calcolo sbagliato. Poi si calcola ogni candidata fino a una posizione chiara, valutandola onestamente.\n\nSi cerca sempre la risposta migliore dell'avversario, non quella che si spera. Anche le mosse di difesa tranquille vanno considerate: sono quelle che si trascurano più spesso.\n\nUtili anche le tecniche di eliminazione: se una mossa ha una sola difesa e la si confuta, la mossa si scarta senza calcolare il resto. E quando il calcolo non porta a una conclusione, conviene affidarsi alla valutazione: quale posizione finale si preferisce?"
  },
  {
   "id": "studi-artistici",
@@ -961,7 +980,8 @@
    "endgame"
   ],
   "descrizione": "Composizioni in cui il Bianco vince o patta con soluzioni sorprendenti: allenamento alla fantasia tattica.",
-  "unita": "Studi artistici"
+  "unita": "Studi artistici",
+  "spiegazione": "Gli studi sono posizioni composte, in genere con pochi pezzi, dove un lato deve vincere o pattare con una soluzione unica e sorprendente. Sembrano finali di partita, ma ogni pezzo ha uno scopo preciso e la soluzione nasconde un'idea elegante.\n\nI temi tipici sono la promozione a un pezzo minore per evitare lo stallo, il pezzo intrappolato al centro della scacchiera, la corsa del Re su due obiettivi contemporaneamente, le fortezze e le patte per stallo inaspettato.\n\nRisolvere studi allena la fantasia e il calcolo di precisione: la prima mossa naturale quasi sempre non funziona, e bisogna trovare una risorsa nascosta per entrambi i lati. Allena anche la disciplina di cercare le difese migliori dell'avversario.\n\nMolte idee degli studi si ritrovano poi nei finali delle partite vere: riconoscerle permette di salvare posizioni che sembrano perse o di vincere posizioni che sembrano pari."
  },
  {
   "id": "preparazione-aperture",
@@ -975,7 +995,8 @@
   "temi": [
    "opening"
   ],
-  "descrizione": "Costruire e tenere aggiornato un repertorio, trovare novità e arrivare alla partita con un piano."
+  "descrizione": "Costruire e tenere aggiornato un repertorio, trovare novità e arrivare alla partita con un piano.",
+  "spiegazione": "Preparare le aperture significa costruire un repertorio che si conosce bene e adattarlo all'avversario. Al livello avanzato non basta sapere le prime mosse: bisogna capire le strutture che nascono, i piani di entrambi i lati e i finali tipici.\n\nSi lavora a partire dalle proprie partite: dove si è usciti dalla teoria, dove la posizione è diventata difficile, quali piani dell'avversario hanno sorpreso. Il motore aiuta a controllare le varianti, ma ogni mossa va capita, non solo memorizzata.\n\nPrima di una partita importante si studiano le aperture dell'avversario: cosa gioca di solito, quali posizioni preferisce, dove sbaglia. A volte conviene portarlo in posizioni che non ama, anche a costo di scegliere varianti meno ambiziose.\n\nUna buona preparazione si conserva in modo ordinato, per esempio come albero di varianti con brevi note sui piani. Si ripassa con regolarità e si aggiorna dopo ogni partita."
  },
  {
   "id": "analisi-partite",
@@ -988,7 +1009,8 @@
   ],
   "temi": [],
   "descrizione": "Un metodo per rivedere le partite: prima da soli, poi con il motore, annotando i temi che tornano.",
-  "unita": "Analisi delle proprie partite"
+  "unita": "Analisi delle proprie partite",
+  "spiegazione": "Analizzare le proprie partite è il modo più efficace per migliorare, perché mostra i propri errori tipici. La regola è analizzare prima da soli, poi con il motore.\n\nSubito dopo la partita si annotano i momenti critici: dove si è pensato di più, dove l'avversario ha sorpreso, dove si è sbagliato. Poi si riguarda la partita con calma, scrivendo le varianti considerate durante il gioco e cercando alternative.\n\nSolo alla fine si usa il motore, per verificare. Non basta vedere la valutazione: per ogni errore si cerca di capire perché è stato commesso. Era una svista tattica? Un piano sbagliato? Mancanza di tempo? Una valutazione errata della posizione?\n\nRaccogliendo questi errori su molte partite emergono schemi: forse si trascurano le mosse tranquille dell'avversario, forse si sbaglia la gestione del tempo, forse certi finali non sono chiari. È lì che conviene indirizzare lo studio."
  },
  {
   "id": "finali-tablebase",
@@ -1002,7 +1024,8 @@
   "temi": [
    "endgame"
   ],
-  "descrizione": "Posizioni risolte con il gioco perfetto: come leggerle e quali regole se ne ricavano."
+  "descrizione": "Posizioni risolte con il gioco perfetto: come leggerle e quali regole se ne ricavano.",
+  "spiegazione": "Le tablebase sono database che contengono la soluzione esatta di tutte le posizioni con pochi pezzi, oggi fino a sette compresi i Re. Per ogni posizione dicono se è vinta, patta o persa e quale mossa porta al risultato nel modo più rapido.\n\nHanno cambiato la teoria dei finali: molti finali che si consideravano patti sono vinti, e viceversa. Ci sono posizioni che richiedono decine di mosse precise per vincere, spesso con manovre che un umano non troverebbe mai.\n\nPer lo studio pratico conviene usarle in modo mirato: per capire se un finale è vinto, per trovare la mossa giusta in una posizione critica e per verificare le proprie analisi. Le conoscenze utili per la partita restano le posizioni chiave, come Lucena e Philidor nei finali di Torre o le case critiche nei finali di pedone.\n\nIl valore maggiore delle tablebase è insegnare quali posizioni puntare: sapere che un finale è teoricamente patto permette di semplificare con fiducia in una posizione difficile."
  },
  {
   "id": "partite-contemporanee",
@@ -1016,7 +1039,8 @@
   "temi": [
    "middlegame"
   ],
-  "descrizione": "Il gioco dei grandi maestri di oggi, con l'aiuto dei motori: novità, strutture mobili e preparazione profonda."
+  "descrizione": "Il gioco dei grandi maestri di oggi, con l'aiuto dei motori: novità, strutture mobili e preparazione profonda.",
+  "spiegazione": "Negli scacchi di oggi il motore di analisi ha cambiato la preparazione e il modo di giocare. I migliori giocatori arrivano alla partita con aperture analizzate in profondità, e la lotta spesso comincia solo dopo molte mosse di teoria.\n\nIl gioco contemporaneo è molto concreto: si accettano posizioni squilibrate, si sacrifica materiale per l'iniziativa a lungo termine, si spingono i pedoni laterali anche davanti al proprio Re. Carlsen ha mostrato inoltre il valore della pazienza: partite lunghe in posizioni apparentemente pari, vinte con piccoli vantaggi e una tecnica di finale impeccabile.\n\nStudiando queste partite conviene concentrarsi sulle idee, non sulle varianti: perché un pedone h avanza così presto? Perché si accetta una struttura debole in cambio di attività? Come si converte un vantaggio minimo?\n\nAnche il motore va usato con giudizio: serve a verificare le proprie idee, non a sostituirle. Prima si pensa da soli, poi si controlla."
  },
  {
   "id": "psicologia-torneo",
