@@ -351,3 +351,9 @@ details.level>.units{padding:0 20px 18px}
 .underboard .mnu-b{min-height:36px;padding:0 12px;font-size:var(--fs-s)}
 .underboard{gap:var(--sp-2);flex-wrap:wrap}
 .underboard{position:relative}.underboard .mnu{position:static}
+
+/* ---- Tono caldo: noce e feltro, titoli con grazie ---- */
+body{background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3{letter-spacing:.005em;font-optical-sizing:auto}
+.content h1{font-weight:700}
+.card,.panel,.level,.pr-card,.bcard,.lvcard{box-shadow:0 1px 0 rgba(255,235,200,.04) inset,0 6px 18px rgba(0,0,0,.22)}
