@@ -579,7 +579,8 @@
    "middlegame"
   ],
   "descrizione": "Case che l'avversario non può più controllare coi pedoni, dove un pezzo si installa in modo stabile.",
-  "unita": "Case deboli e avamposti"
+  "unita": "Case deboli e avamposti",
+  "spiegazione": "Una casa è debole quando nessun pedone amico può più controllarla. Ogni avanzata di pedone lascia dietro di sé case che non si recuperano: dopo ...f5 il pedone f non guarda più e5, dopo ...b5 il pedone b non guarda più c5. Se l'avversario ci arriva, vi installa un pezzo che si può solo scambiare, mai scacciare con un pedone.\n\nIl piano contro una casa debole ha tre tempi: scambiare i pezzi che la difendono, soprattutto l'Alfiere del suo colore; occuparla, meglio con un Cavallo; sfruttarla come base per entrare in settima, attaccare un pedone vicino o avvicinarsi al Re."
  },
  {
   "id": "colonne-aperte",
@@ -608,7 +609,8 @@
    "middlegame"
   ],
   "descrizione": "Un Alfiere vale quanto i pedoni sul suo colore gli permettono. Come migliorarlo o scambiarlo.",
-  "unita": "Alfiere buono e cattivo"
+  "unita": "Alfiere buono e cattivo",
+  "spiegazione": "Un Alfiere è cattivo quando i suoi pedoni centrali sono fissi su case del suo colore: ci sbatte contro e non può difendere le case dell'altro colore, che sono proprio quelle deboli. È buono quando i pedoni stanno sul colore opposto e lasciano libere le sue diagonali. L'etichetta descrive la struttura, non l'attività del momento.\n\nChi ha l'Alfiere buono scambia gli altri pezzi leggeri, soprattutto il Cavallo avversario, porta il Re su una casa del colore che l'Alfiere nemico non attacca e apre un secondo fronte che l'Alfiere cattivo non raggiunge. Chi ha l'Alfiere cattivo ha due uscite: scambiarlo o portarlo fuori dalla catena."
  },
  {
   "id": "coppia-alfieri",
@@ -621,7 +623,8 @@
   "temi": [
    "advantage"
   ],
-  "descrizione": "Quando i due Alfieri valgono più di Alfiere e Cavallo, e come sfruttarli nelle posizioni aperte."
+  "descrizione": "Quando i due Alfieri valgono più di Alfiere e Cavallo, e come sfruttarli nelle posizioni aperte.",
+  "spiegazione": "Due Alfieri insieme agiscono su case di entrambi i colori e passano da un'ala all'altra in una sola mossa: nessun'altra coppia di pezzi leggeri lo fa. Ma da soli non vincono: servono diagonali aperte e bersagli, e rendono di più quando i Cavalli avversari restano senza case stabili.\n\nIl piano classico ha tre tempi. Avanzare i pedoni per togliere case ai Cavalli e guadagnare tempi. Aprire la posizione al momento giusto, quando gli Alfieri già puntano su qualcosa. Trasformare: scambiare un Alfiere quando ne risulta un vantaggio più concreto, come un Cavallo senza mosse, un Re attivo o un finale di pedoni vinto."
  },
  {
   "id": "tecnica-calcolo",
@@ -720,7 +723,8 @@
    "defensiveMove",
    "quietMove"
   ],
-  "descrizione": "Difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema."
+  "descrizione": "Difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema.",
+  "spiegazione": "Difendersi attivamente significa rispondere a ogni minaccia con una mossa che, oltre a pararla, crea una minaccia propria o elimina un pezzo attaccante. Un attacco ha bisogno di più pezzi, e il difensore vince se riesce a ridurne il numero: scambiando un attaccante, vincendo il pedone che guida l'assalto o attaccando i pezzi che lo sostengono. Il difensore passivo, che accumula pezzi accanto al proprio Re, dà all'avversario tutto il tempo per portare altre forze.\n\nPrima di scegliere ci si chiede quale pezzo avversario è indispensabile all'attacco e come attaccarlo o scambiarlo. Anche il Re può partecipare: se le linee d'attacco convergono sul suo rifugio, a volte è più sicuro qualche casa più in là, protetto dai suoi pezzi."
  },
  {
   "id": "partite-classiche",
@@ -749,7 +753,8 @@
    "middlegame"
   ],
   "descrizione": "Forza e debolezza del pedone di donna isolato: quando giocare per l'attacco e quando puntare al finale.",
-  "unita": "Il pedone isolato"
+  "unita": "Il pedone isolato",
+  "spiegazione": "Il pedone isolato ha due facce. Da una parte regala spazio, sostiene un Cavallo avanzato e lascia le colonne libere alle Torri. Dall'altra nessun pedone può difenderlo, e la casa davanti a lui è un ottimo avamposto per l'avversario.\n\nChi ha il pedone isolato gioca con i pezzi: li attiva, cerca l'attacco al Re e prepara la spinta che apre il gioco e libera il pedone. Chi lo affronta vuole il contrario: bloccare la casa davanti, scambiare i pezzi d'attacco e arrivare a una posizione tranquilla in cui il pedone resta solo una debolezza. Il blocco da solo non basta se l'avversario mantiene l'iniziativa: prima si scambiano i pezzi pericolosi."
  },
  {
   "id": "carlsbad",
@@ -779,7 +784,8 @@
    "quietMove"
   ],
   "descrizione": "Impedire il piano dell'avversario prima che diventi pericoloso: la mossa che sembra non fare niente.",
-  "unita": "Profilassi"
+  "unita": "Profilassi",
+  "spiegazione": "La profilassi comincia con una domanda: che cosa farebbe l'avversario se toccasse a lui? Prima di proseguire col proprio piano si cercano le rotture, gli scambi e le case che l'avversario vuole usare, e si decide se impedirli o prepararsi. Una mossa profilattica non è passiva: toglie all'avversario il suo piano migliore e lascia intatto il proprio.\n\nTre forme comuni: piazzare un pezzo che sorvegli la casa chiave della rottura avversaria; scambiare il pezzo che genera più controgioco; chiudere il settore dove l'avversario potrebbe contrattaccare prima di iniziare l'attacco. Tutte hanno un prezzo, perché chiudere un settore di solito concede spazio in un altro, e va calcolato."
  },
  {
   "id": "finali-torre-teorici",
@@ -976,5 +982,1321 @@
   ],
   "temi": [],
   "descrizione": "Preparazione, gestione dell'orologio, rimonte e scelta del rischio durante un torneo."
+ },
+ {
+  "id": "pedoni-sospesi",
+  "titolo": "I pedoni sospesi",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano.",
+  "spiegazione": "I pedoni sospesi sono due pedoni affiancati, di solito in c5 e d5 (o c4 e d4), senza pedoni amici sulle colonne b ed e. Insieme controllano quattro case centrali e danno spazio ai pezzi, ma nessun pedone può difenderli: a proteggerli devono essere i pezzi.\n\nChi li possiede cerca attività e il momento giusto per avanzarne uno. Quando uno avanza la coppia si trasforma: l'altro può diventare un pedone passato oppure una debolezza, perciò la spinta deve portare qualcosa in cambio, come una colonna, un passato o un attacco. L'avversario attacca i pedoni con i pezzi pesanti, scambia chi li difende e punta a provocare una spinta prematura."
+ },
+ {
+  "id": "pedoni-doppiati",
+  "titolo": "I pedoni doppiati",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Due pedoni dello stesso colore sulla stessa colonna: né buoni né cattivi in sé, dipende da cosa si ottiene in cambio.",
+  "spiegazione": "I pedoni doppiati nascono da una ripresa, e la ripresa porta sempre qualcosa in cambio: una colonna semiaperta, un pedone in più al centro o la coppia degli Alfieri. Per questo non sono buoni né cattivi in sé.\n\nPer valutarli bastano due domande. Possono muoversi? Se sono bloccati non guadagnano spazio e lasciano case fisse all'avversario. Hanno un pedone vicino che li protegge? Se sì sono solidi, se no diventano un bersaglio. Chi gioca contro di loro ha due strade: bloccarli e giocare altrove, oppure eliminare il pedone vicino e poi attaccarli."
+ },
+ {
+  "id": "pedone-arretrato",
+  "titolo": "Il pedone arretrato",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedoni-sospesi"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pedone che i vicini hanno superato e che non può più essere difeso né spinto in sicurezza: bersaglio ideale sulla colonna semiaperta.",
+  "spiegazione": "Un pedone è arretrato quando i pedoni vicini sono avanzati e nessuno può più difenderlo o appoggiarne l'avanzata. Di solito si trova su una colonna semiaperta, dove le Torri avversarie lo attaccano, e la casa davanti non è controllata da nessun pedone amico.\n\nIl piano contro di lui ha tre tempi. Prima gli si impedisce di avanzare, perché se avanza e viene scambiato la debolezza sparisce. Poi si occupa la casa davanti con un pezzo, meglio un Cavallo. Infine si attacca lungo la colonna e, quando l'avversario è costretto a difenderlo con i pezzi, si apre un secondo fronte. Chi lo ha cerca la spinta liberatoria o il gioco altrove."
+ },
+ {
+  "id": "pedone-passato-protetto",
+  "titolo": "Il pedone passato protetto",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-passato"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo.",
+  "spiegazione": "Un pedone passato non ha pedoni avversari davanti né sulle colonne vicine. Se è difeso da un altro pedone si dice protetto, e la differenza è grande: non ha bisogno di pezzi che lo accudiscano e conserva il valore anche nel finale.\n\nUn pedone passato si fabbrica, di solito mobilitando una maggioranza. Funziona in due modi: minaccia di andare a promozione e costringe l'avversario a bloccarlo con un pezzo, che così resta legato. Chi difende deve bloccarlo subito con un pezzo che non soffre su quella casa e cercare gioco su un altro settore."
+ },
+ {
+  "id": "maggioranze-pedonali",
+  "titolo": "Le maggioranze di pedoni",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-passato"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Avere più pedoni dell'avversario su un'ala serve a creare un pedone passato: si avanza prima il candidato.",
+  "spiegazione": "C'è una maggioranza quando da una parte si hanno più pedoni dell'avversario: tre contro due sull'ala di Donna, per esempio. Quasi sempre chi ha la maggioranza su un'ala la lascia all'altro sull'ala opposta, quindi il punto è capire quale vale di più.\n\nLa maggioranza serve a fabbricare un passato. Si avanza prima il pedone senza avversario diretto, il candidato, e si scambia finché è libero. Prima di muovere si controlla che i pedoni non diventino deboli lungo la strada e che l'avversario non arrivi prima con la sua maggioranza. Quella dell'ala di Donna di solito vale di più nel finale, perché il passato che crea è lontano dai Re."
+ },
+ {
+  "id": "catene-di-pedoni",
+  "titolo": "Le catene di pedoni",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una diagonale di pedoni che si difendono: si attacca dalla parte verso cui punta e si colpisce la base.",
+  "spiegazione": "Una catena è una diagonale di pedoni che si difendono a vicenda, come d4-e5 nella Francese. Il pedone più indietro, la base, non ha difensori; quello più avanzato, la testa, guadagna spazio. La catena punta verso un'ala, che è quella in cui il suo proprietario ha spazio per attaccare.\n\nDa qui due regole classiche. Ognuno attacca sull'ala verso cui puntano i suoi pedoni. L'attacco più efficace contro una catena è sulla base, perché se cade la base cade tutto. Sono punti di partenza: la posizione dei Re, le colonne che si aprono e gli Alfieri chiusi dietro ai pedoni possono cambiare il piano."
+ },
+ {
+  "id": "isole-di-pedoni",
+  "titolo": "Le isole di pedoni",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Meno isole significano struttura migliore, ma spesso le isole sono il prezzo di un vantaggio altrove.",
+  "spiegazione": "Un'isola è un gruppo di pedoni su colonne vicine, separato dagli altri da almeno una colonna senza pedoni amici. Con pedoni in a2, b2, f2, g2 e h2 il Bianco ha due isole; con a7, b7, d6 e h7 il Nero ne ha tre. Un pedone che forma un'isola da solo è isolato.\n\nLa regola generale dice che chi ha meno isole ha la struttura migliore. Ma le isole si pagano quasi sempre con qualcosa: una colonna aperta, la coppia degli Alfieri, una combinazione. Contano soprattutto nel finale: con molti pezzi in campo l'attività compensa, quando si scambia ogni pedone isolato diventa un bersaglio."
+ },
+ {
+  "id": "strutture-simmetriche",
+  "titolo": "Le strutture simmetriche",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Senza debolezze nei pedoni decidono i pezzi: si migliora la posizione e poi si rompe la simmetria al momento giusto.",
+  "spiegazione": "Una struttura è simmetrica quando i pedoni stanno sulle stesse colonne per entrambi. Senza debolezze da attaccare fanno la differenza i pezzi: chi è più sviluppato, chi controlla la colonna aperta, quali pezzi leggeri restano, dove sono i Re. Il vantaggio è di solito piccolo e il piano consiste nel farlo crescere.\n\nPrima si migliorano i pezzi, poi si cerca una spinta di pedone che rompa la simmetria a proprio favore: guadagnare spazio, togliere case ai pezzi avversari o aprire una linea. La rottura ha un rischio, perché il pedone che avanza lascia case dietro di sé, quindi si fa quando i pezzi sono pronti a sfruttare ciò che si apre."
+ },
+ {
+  "id": "cuneo-di-pedone",
+  "titolo": "Il cuneo di pedone",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-passato-protetto"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pedone spinto in territorio nemico che non si riesce a eliminare: vale per le case che controlla.",
+  "spiegazione": "Un cuneo è un pedone avanzato fino alla sesta traversa (la terza per il Nero) che l'avversario non riesce ad eliminare facilmente. Non serve che promuova: vale per le case che controlla. Un pedone bianco in h6 controlla g7, un pedone nero in a3 controlla b2.\n\nHa due effetti: toglie spazio ai pezzi avversari e appoggia i propri, che possono sistemarsi vicino a lui senza che nessuno li scacci. Vicino al Re prepara l'attacco; lontano dal Re lega i pezzi avversari e può diventare un passato. Contro un cuneo si decide presto: o lo si elimina, anche pagando in tempo o struttura, o si bloccano le case che controlla."
+ },
+ {
+  "id": "avamposti",
+  "titolo": "Gli avamposti",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "case-deboli"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
+  "spiegazione": "Un avamposto è una casa debole dell'avversario, nella sua metà campo, che possiamo appoggiare con un pedone o un pezzo. Ciò che lo definisce è che nessun pedone avversario può attaccarlo. Un pezzo su un avamposto si elimina solo scambiandolo, e serve il pezzo giusto: contro un Cavallo su casa chiara, l'Alfiere chiaro.\n\nPer questo il piano di solito comincia scambiando quei pezzi e finisce installando un Cavallo, che salta i pedoni e attacca case di entrambi i colori. L'avamposto non è un fine: da lì il pezzo lega i pezzi avversari, che devono sorvegliarlo, mentre l'attacco arriva su un altro settore."
+ },
+ {
+  "id": "complessi-di-colore",
+  "titolo": "I complessi di colore",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "case-deboli",
+   "alfiere-buono-cattivo"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più.",
+  "spiegazione": "Un complesso di colore debole è un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non può più difendere. Di solito nasce da due fatti insieme: i pedoni stanno su case di un colore e sparisce l'Alfiere dell'altro colore. Il classico è lo Stonewall: i pedoni stanno su case chiare e le case scure dietro, soprattutto e5 e g5, restano affidate all'Alfiere scuro.\n\nIl piano è scambiare quell'Alfiere e poi occupare le case del colore debole con i propri pezzi: Cavalli, Alfiere di quel colore e nel finale il Re. I propri pedoni aiutano se stanno sull'altro colore."
+ },
+ {
+  "id": "dominio-casa-centrale",
+  "titolo": "Dominare una casa centrale",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "avamposti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pezzo installato al centro dove nessun pedone lo scaccia limita tutto l'esercito avversario.",
+  "spiegazione": "Dominare una casa centrale significa installarvi un pezzo che l'avversario non può scacciare con un pedone. Dal centro un pezzo raggiunge le due ali, e un pezzo ben piazzato su e3, e5, d4 o d5 limita tutto l'esercito nemico. Non deve essere per forza un Cavallo.\n\nServono due cose: che nessun pedone avversario possa contendere la casa e un appoggio proprio, quasi sempre un pedone, che permetta di riprendere se il pezzo viene scambiato. Un pezzo centrale raramente vince da solo: la sua forza sta in ciò che impedisce, perché i pezzi avversari devono sorvegliarlo e perdono libertà mentre si prepara l'attacco altrove."
+ },
+ {
+  "id": "buco-in-d5",
+  "titolo": "Il buco in d5",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "avamposti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Nelle strutture siciliane con ...e5 la casa d5 non è più difendibile dai pedoni neri: si scambiano i difensori e si occupa.",
+  "spiegazione": "La casa d5 è il punto debole tipico delle strutture in cui il Nero gioca ...e5 dopo aver scambiato il pedone c, come in molte varianti della Siciliana. Nessun pedone nero la controlla più: restano i pezzi, soprattutto il Cavallo da f6 o b6 e l'Alfiere chiaro.\n\nIl piano del Bianco è scambiare quei difensori e poi occupare d5, di norma con un Cavallo. Contro il Cavallo serve Ag5xf6; contro l'Alfiere Ah3 o Ag4, o anche un sacrificio di qualità. Quando il Nero ha perso l'Alfiere chiaro il controllo di d5 si estende a tutte le case chiare del centro."
+ },
+ {
+  "id": "blocco-pedone-passato",
+  "titolo": "Il blocco del pedone passato",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-passato-protetto"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove.",
+  "spiegazione": "Un pedone passato è forte perché minaccia di avanzare, e ogni passo costringe l'avversario a dedicargli più pezzi. Il rimedio, formulato da Nimzowitsch, è bloccarlo: mettere un pezzo sulla casa davanti. Un passato bloccato smette di essere una minaccia e protegge anche il pezzo che lo blocca dagli attacchi frontali.\n\nIl miglior bloccante è di solito il Cavallo, perché dalla casa di blocco continua ad attaccare le case intorno. Alfiere e Torre bloccano peggio perché perdono parte della loro portata. Bloccare non è l'unica difesa: se chi ha il passato deve difendere il proprio Re, non ha tempo per spingerlo."
+ },
+ {
+  "id": "eliminare-il-difensore-strategia",
+  "titolo": "Eliminare il difensore: la versione strategica",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "attacco-al-difensore"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Ogni difesa poggia su pochi pezzi precisi: si scambiano, si allontanano o si deviano per lasciare scoperto l'obiettivo.",
+  "spiegazione": "Ogni difesa poggia su pochi pezzi: quello che protegge un pedone, quello che controlla una casa d'entrata, quello che impedisce un sacrificio. Eliminare il difensore significa scambiare, deviare o scacciare quel pezzo, in modo che ciò che proteggeva resti senza protezione.\n\nIl metodo ha due tempi. Prima ci si chiede che cosa difende ogni pezzo avversario: se uno svolge un compito importante e nessun altro può sostituirlo, è il bersaglio. Poi si cerca come toglierlo: uno scambio, un pedone che lo attacca, uno scacco. Prima di cominciare ci si assicura di poter sfruttare ciò che rimane scoperto. L'idea vale anche nel finale."
+ },
+ {
+  "id": "sovraprotezione",
+  "titolo": "La sovraprotezione",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "profilassi"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Difendere un punto forte con più pezzi del necessario: i pezzi, senza volerlo, finiscono ben piazzati.",
+  "spiegazione": "Sovraprotegge un punto strategico chi lo difende con più pezzi del necessario: un pedone avanzato al centro, una casa forte, un passato. Contare attaccanti e difensori non basta a dire se c'è sovraprotezione: contano anche le catture legali e le conseguenze degli scambi.\n\nNimzowitsch, che coniò il termine, notò che i pezzi che sovraprotegono un punto forte finiscono, quasi senza volerlo, ben piazzati, perché quel punto è al centro della lotta. Nella Francese una Torre in e1, un Cavallo in f3 e una Donna in g3 difendono il pedone e5 e intanto controllano la colonna e, il centro e l'ala di Re. Il punto non va tenuto per sempre: quando la struttura cambia i pezzi sono già pronti ad agire."
+ },
+ {
+  "id": "pezzo-dominato",
+  "titolo": "Imprigionare o dominare un pezzo",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "avamposti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pezzo vale quanto le case che ha a disposizione: togliergliele lo rende inutile.",
+  "spiegazione": "Un pezzo vale quanto le sue case. Un Cavallo senza salti utili o una Torre senza colonna possono valere meno di un pedone, qualunque cosa dica il conto del materiale. Chiudere un pezzo avversario vuol dire togliergli quelle case, con i pedoni o con i pezzi, finché non può partecipare alla lotta.\n\nI pedoni sono lo strumento più duraturo, perché controllano case senza esporsi agli scambi: un pedone nero in b4 controlla a3 e c3, un pedone bianco in d5 controlla c6 ed e6. I pezzi completano il lavoro: un Alfiere davanti a una Torre la lascia senza colonna. Non vince da solo, ma riduce le forze utili dell'avversario: se su un'ala gioca con meno pezzi, quella è l'ala da attaccare."
+ },
+ {
+  "id": "debolezze-re-arroccato",
+  "titolo": "Le debolezze dell'arrocco",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "attacco-re-base"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Ogni avanzata dei pedoni davanti al Re crea case deboli: l'attacco apre linee, elimina il difensore chiave e porta i pezzi pesanti.",
+  "spiegazione": "Il Re arroccato è protetto da tre pedoni e quasi sempre da un Cavallo in f3 o f6. Ogni avanzata di quei pedoni crea case deboli accanto al Re, e ogni difensore che scompare lascia case senza guardia. Le debolezze dell'arrocco sono le case che i pezzi attaccanti possono raggiungere.\n\nL'attacco segue un ordine. Prima si aprono linee con i pedoni: con arrocchi opposti l'attaccante può avanzarli senza esporre il proprio Re. Poi si elimina il difensore chiave, spesso il Cavallo in f6, che protegge h7. Infine si portano i pezzi pesanti sulle colonne aperte o con una Torre che sale in terza o quarta traversa."
+ },
+ {
+  "id": "cavallo-contro-alfiere-cattivo",
+  "titolo": "Cavallo buono contro Alfiere cattivo",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "alfiere-buono-cattivo",
+   "avamposti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Se i pedoni avversari sono fissi sul colore dell'Alfiere, il Cavallo ha case sicure e bersagli che l'Alfiere non attacca.",
+  "spiegazione": "Un Cavallo batte un Alfiere cattivo quando i pedoni avversari sono fissi su case del colore dell'Alfiere. L'Alfiere sbatte contro i propri pedoni e le case dell'altro colore restano al Cavallo e al Re avversario. Il Cavallo, inoltre, attacca case di entrambi i colori: un pedone fisso su casa chiara è un bersaglio per lui, anche se l'Alfiere lo difende.\n\nIl piano ha tre parti. Creare la situazione scambiando l'Alfiere buono dell'avversario e i pezzi che potrebbero occupare o difendere l'avamposto. Trovare una casa stabile per il Cavallo, appoggiata da un pedone e di colore diverso da quello dell'Alfiere. Usare il vantaggio: nel finale con l'entrata del Re e gli attacchi ai pedoni fissi."
+ },
+ {
+  "id": "alfieri-colore-opposto-mediogioco",
+  "titolo": "Alfieri di colore opposto nel mediogioco",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "coppia-alfieri"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri.",
+  "spiegazione": "Con alfieri di colore opposto ognuno regna sulle case del proprio colore e l'avversario non può contenderle con il suo Alfiere. Nel finale questo favorisce la difesa, perché il più debole blocca i pedoni su case che l'Alfiere attaccante non tocca. Nel mediogioco succede il contrario: l'attaccante gioca quasi con un pezzo in più sulle case del suo Alfiere, perché l'Alfiere avversario non può aiutare a difenderle.\n\nPer attaccare si tengono Donne e Torri, si sceglie il colore d'attacco, quello del proprio Alfiere, e si piazzano i pezzi pesanti su case di quel colore. Chi difende cerca di chiudere la diagonale con pedoni su quel colore e di scambiare i pezzi pesanti."
+ },
+ {
+  "id": "alfiere-contro-cavallo",
+  "titolo": "L'Alfiere superiore al Cavallo",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "cavallo-contro-alfiere-cattivo"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "In posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro.",
+  "spiegazione": "L'Alfiere è superiore al Cavallo quando la posizione è aperta e ci sono pedoni su entrambe le ali. Un pezzo a lungo raggio attraversa la scacchiera in una mossa; il Cavallo ne impiega tre o quattro per passare da un'ala all'altra. Se il gioco si sviluppa su due settori insieme, l'Alfiere arriva sempre per primo.\n\nChi ha l'Alfiere cerca tre cose: aprire il centro per dargli diagonali; fissare i pedoni avversari sulle case del suo colore, dove diventano bersagli; creare minacce su entrambe le ali, così il Cavallo deve scegliere cosa difendere. Quando il vantaggio ha già cambiato la struttura, conviene spesso scambiarlo per il Cavallo e passare a un finale più semplice."
+ },
+ {
+  "id": "cavallo-su-avamposto",
+  "titolo": "Il Cavallo su un avamposto",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "avamposti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile.",
+  "spiegazione": "Un Cavallo su un avamposto si elimina solo scambiandolo. Se un pedone lo sostiene è quasi indistruttibile, e da lì controlla otto case, taglia le comunicazioni tra i pezzi avversari e prepara l'attacco.\n\nL'ordine è questo. Prima si crea l'avamposto, con un'avanzata o uno scambio di pedoni che mette la casa fuori dalla portata dei pedoni nemici. Poi si eliminano i pezzi che potrebbero scambiare il Cavallo, soprattutto l'Alfiere del colore della casa. Infine si porta il Cavallo, anche con più mosse, e lo si usa."
+ },
+ {
+  "id": "manovre-del-cavallo",
+  "titolo": "Le manovre del Cavallo",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "cavallo-su-avamposto"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Il Cavallo è lento: si pianifica il percorso partendo dalla casa d'arrivo e andando a ritroso.",
+  "spiegazione": "Il Cavallo è il pezzo più lento: per passare da un'ala all'altra servono tre o quattro mosse. Per questo le sue manovre si pianificano al contrario: prima si sceglie la casa da cui farà il lavoro importante, poi si cerca il percorso, anche lungo il bordo o iniziando con una ritirata.\n\nTre domande aiutano. Quale casa voglio e cosa farà il Cavallo da lì? Per quali case intermedie può passare senza essere attaccato da pedoni? Può guadagnare tempo lungo la strada attaccando qualcosa? Se all'arrivo l'avversario può scambiarlo, conviene avere un secondo Cavallo pronto a subentrare."
+ },
+ {
+  "id": "scambi-pezzi-leggeri",
+  "titolo": "Scambiare i pezzi leggeri",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "alfiere-buono-cattivo"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore.",
+  "spiegazione": "Ogni scambio di pezzi leggeri si valuta guardando ciò che resta, non ciò che esce. La domanda non è se il pezzo che cedo è buono, ma se la posizione che ne risulta è migliore per me. Per questo a volte è giusto scambiare un pezzo magnifico: se con lui sparisce il miglior pezzo dell'avversario o l'ultimo difensore di una casa chiave, lo scambio conviene.\n\nTre criteri guidano la scelta. Si scambia il pezzo più attivo dell'avversario o quello che difende qualcosa di importante. Si tiene il pezzo che avrà più futuro nella struttura che nasce. E si conta il Re: dopo gli scambi diventa un pezzo in più, e chi lo ha più attivo vince di solito il finale."
+ },
+ {
+  "id": "pezzo-cattivo-avversario",
+  "titolo": "Il pezzo cattivo dell'avversario: non scambiarlo",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "alfiere-buono-cattivo"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta.",
+  "spiegazione": "Se un pezzo avversario è cattivo, lo si lascia in scacchiera. Ogni scambio in cui interviene toglie un problema al difensore e restituisce libertà agli altri pezzi. Di solito si fa il contrario: si scambiano i pezzi attivi dell'avversario, si tiene quello cattivo e si gioca dove non può aiutare.\n\nNon è un divieto assoluto. Se catturarlo vince materiale, o se sta per liberarsi, lo scambio può essere buono. Ma finché resta chiuso, ogni mossa che lo tiene lì è una mossa guadagnata. Il piano ha tre passi: fissare i pedoni che lo chiudono, aprire il gioco sull'altra ala e costringere l'avversario a difendersi con i pezzi che ha."
+ },
+ {
+  "id": "due-pezzi-leggeri-contro-torre",
+  "titolo": "Due pezzi leggeri contro una Torre",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "scambi-pezzi-leggeri"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce.",
+  "spiegazione": "Due pezzi leggeri valgono un po' più di una Torre, e nel mediogioco sono quasi sempre più forti: si proteggono a vicenda, attaccano case di entrambi i colori e creano doppie minacce. La Torre ha bisogno di colonne aperte e di bersagli fissi; senza, si riduce a dare scacchi. Per questo di solito la Torre porta in dote uno o due pedoni.\n\nChi ha i pezzi leggeri coordina i due pezzi, conquista i pedoni deboli che sono la compensazione avversaria e crea un passato scortato da entrambi. Chi ha la Torre cerca il contrario: passati propri, pezzi avversari separati e, nel finale, la possibilità di scambiare gli ultimi pedoni."
+ },
+ {
+  "id": "colonne-aperte-penetrazione",
+  "titolo": "Colonne aperte e penetrazione",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "colonne-aperte"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "La colonna aperta non è il fine: conta la casa d'entrata in ottava o in settima da cui la Torre attacca da dietro.",
+  "spiegazione": "Una colonna aperta è un'autostrada per le Torri, ma serve solo se porta da qualche parte. Lo scopo non è la colonna in sé, è la casa d'entrata in fondo, quasi sempre in settima o in ottava traversa, da cui la Torre attacca i pedoni da dietro e stringe il Re.\n\nIl piano ha tre fasi. Si mettono le Torri sulla colonna prima che si apra, oppure la si apre con uno scambio di pedoni al momento giusto. Poi si conquista il controllo raddoppiando le Torri, così se l'avversario offre lo scambio un'altra Torre resta sulla linea. Infine si penetra, meglio con tempo, attaccando qualcosa all'arrivo."
+ },
+ {
+  "id": "colonne-semiaperte",
+  "titolo": "Le colonne semiaperte",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "colonne-aperte"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri.",
+  "spiegazione": "Una colonna è semiaperta per un giocatore quando non ha pedoni propri su di essa ma ce n'è uno avversario. Quel pedone è il bersaglio naturale delle Torri: lo si attacca frontalmente, si raddoppiano le Torri contro di lui e l'avversario deve difenderlo con i pezzi. Se è anche arretrato o non può avanzare, diventa una debolezza permanente.\n\nIl piano ha quattro passi: creare la colonna, di solito con uno scambio o una ripresa verso il centro; fissare il pedone perché non avanzi né si scambi; aumentare la pressione con Torri raddoppiate e Donna o pezzo leggero; e, dato che un solo bersaglio raramente basta, aprire un secondo fronte sull'altra ala."
+ },
+ {
+  "id": "settima-traversa",
+  "titolo": "Il controllo della settima traversa",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "colonne-aperte-penetrazione"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava.",
+  "spiegazione": "Una Torre in settima attacca lateralmente i pedoni ancora sulla casa di partenza e relega il Re in ottava, con la minaccia di unirsi a un altro pezzo per dare scacchi. Per il Nero l'equivalente è la seconda traversa del Bianco. Il motivo della forza è semplice: i pedoni non si difendono di lato, quindi ciascuno deve essere protetto da un pezzo.\n\nServe una strada d'ingresso: di solito si apre una colonna con uno scambio di pedoni, la si occupa con una Torre e la si raddoppia, così l'entrata non può essere impedita. Con due Torri in settima la minaccia cresce: si proteggono, cambiano colonna senza perdere contatto e danno una serie di scacchi al Re bloccato."
+ },
+ {
+  "id": "torri-raddoppiate-batterie",
+  "titolo": "Torri raddoppiate e batterie",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "colonne-aperte-penetrazione"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L'ordine decide chi si scambia per primo.",
+  "spiegazione": "Raddoppiare le Torri significa metterle una dietro l'altra sulla stessa colonna o traversa; la batteria è la stessa idea con la Donna. Il pezzo davanti attacca e quelli dietro lo sostengono, così l'avversario non può scambiare il primo senza che il successivo prenda il suo posto. Contro un punto fisso ogni pezzo in più costringe il difensore ad aggiungerne uno.\n\nConta l'ordine. Se il bersaglio è molto difeso, avanti vanno le Torri e dietro la Donna, che è il pezzo più prezioso e non deve essere scambiata per prima. Se c'è una casa d'entrata vicino al Re, la Donna può stare davanti con le Torri a sostenerla. Una batteria non vince da sola: bisogna prima limitare i pezzi avversari e spesso servono due bersagli."
+ },
+ {
+  "id": "lunghe-diagonali",
+  "titolo": "Il controllo delle lunghe diagonali",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "alfiere-buono-cattivo"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea.",
+  "spiegazione": "Le lunghe diagonali a1-h8 e h1-a8 attraversano il centro e arrivano agli angoli dove di solito sta il Re arroccato. Un Alfiere su di esse, tipicamente in b2 o g2, agisce sul centro e sull'ala opposta insieme. Ma la sua portata si ferma al primo ostacolo, e il lavoro consiste nel rimuoverli.\n\nTre modi comuni. Avanzare o scambiare il pedone che chiude la diagonale. Attaccare o scambiare il pezzo che la blocca, anche a costo di materiale. Attaccare attraverso di esso un pezzo più prezioso che sta dietro, così non può muoversi senza perdere materiale."
+ },
+ {
+  "id": "torre-attiva-contro-passiva",
+  "titolo": "Torre attiva contro Torre passiva",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "colonne-aperte-penetrazione"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una Torre è attiva se attacca qualcosa, passiva se può solo difendere: la differenza decide molti finali.",
+  "spiegazione": "Una Torre è attiva quando attacca: un pedone, il Re o una traversa avversaria. È passiva quando il suo solo compito è difendere. La differenza si vede soprattutto nei finali, ma comincia nel mediogioco, quando una Torre trova la strada nel campo nemico e l'altra resta murata dietro un pedone.\n\nLe Torri non arrivano sempre per una colonna aperta: possono salire lungo una traversa, la terza o la quarta, e spostarsi di lato verso l'ala del bersaglio: è il sollevamento della Torre. Una volta dentro, la Torre attiva lega i pezzi nemici alla difesa. Regola pratica: a ogni mossa chiedersi che cosa sta attaccando ciascuna Torre."
+ },
+ {
+  "id": "donna-al-centro",
+  "titolo": "Centralizzare la Donna",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "scambi-pezzi-leggeri"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "La Donna rende al centro, ma solo se nessun pezzo leggero può cacciarla con guadagno di tempo.",
+  "spiegazione": "La Donna è il pezzo che guadagna di più dal centro: da d4, d5, e4 o e5 raggiunge entrambe le ali e cambia bersaglio in una mossa. Ma è anche il pezzo più vulnerabile, perché ogni pezzo leggero che la attacca le fa perdere un tempo. Si centralizza solo quando l'avversario non può cacciarla guadagnando tempo.\n\nCentralizzare non vuol dire per forza occupare una casa centrale: una Donna in b2 sulla lunga diagonale, o su una colonna aperta, controlla il centro da lontano ed è più al sicuro. Conta che sorvegli più case importanti insieme e sostenga gli altri pezzi."
+ },
+ {
+  "id": "qualita-in-piu",
+  "titolo": "La qualità in più",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "colonne-aperte-penetrazione"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una Torre contro un pezzo leggero vale circa due pedoni, ma solo se trova linee aperte.",
+  "spiegazione": "Avere la qualità in più significa una Torre dove l'avversario ha un pezzo leggero. Vale circa due pedoni in più, ma solo se la Torre trova linee aperte: in una posizione chiusa un Cavallo ben sostenuto o un Alfiere dominante possono eguagliarla.\n\nIl piano è lungo e richiede pazienza. Prima si aprono linee con scambi di pedoni. Poi si scambia il pezzo leggero più fastidioso, perché meno pezzi restano più la differenza conta. Si attiva il Re, che nel finale aiuta le Torri a vincere pedoni. Infine si crea un passato che il pezzo leggero faticherà a fermare."
+ },
+ {
+  "id": "donna-contro-torre-pezzo",
+  "titolo": "Donna contro Torre e pezzo leggero",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "qualita-in-piu"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti.",
+  "spiegazione": "Sulla carta la Donna (9) equivale a una Torre e un pezzo leggero (5+3) più un pedone. L'esito dipende da due cose: se i pezzi possono proteggersi tra loro e se ci sono pedoni da vincere. La Donna è forte contro pezzi sciolti, e la sua arma è il doppio attacco: uno scacco che attacca anche un pezzo non difeso, o una minaccia a due pedoni su ali diverse.\n\nChi ha la Donna cerca bersagli separati, apre il Re avversario e porta avanti il proprio Re per sostenere i pedoni. Torre e pezzo sono forti se restano insieme, protetti da pedoni o a vicenda, e se hanno pedoni in più: costruiscono una fortezza, chiudono fuori la Donna e spingono un passato."
+ },
+ {
+  "id": "donna-contro-due-torri",
+  "titolo": "Donna contro due Torri",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "qualita-in-piu"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Due Torri valgono un po' più della Donna, ma decidono coordinazione e pedoni.",
+  "spiegazione": "Due Torri valgono un po' più di una Donna (5+5 contro 9), ma l'equilibrio lo decidono coordinazione e pedoni. Le Torri sono forti se lavorano insieme: raddoppiano su un bersaglio, si proteggono e spingono un passato. La Donna è forte se le Torri sono separate o non protette, perché può attaccarle con scacchi doppi, e se il Re avversario è esposto a scacchi perpetui.\n\nChi ha le Torri le tiene unite e porta il Re in un rifugio dove finiscono gli scacchi, poi avanza il passato con entrambe dietro. Chi ha la Donna cerca scacchi che vincano una Torre sciolta, attacca pedoni lontani e, se ne ha in più, li spinge: la Donna difende e attacca insieme."
+ },
+ {
+  "id": "centro-classico",
+  "titolo": "Il centro classico di pedoni",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "sviluppo-centro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "La coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata.",
+  "spiegazione": "Il centro classico è la coppia di pedoni in d4 ed e4 (o d5 ed e5 per il Nero). Controlla c5, d5, e5 e f5, lascia sviluppare i pezzi dietro di sé e minaccia di avanzare per cacciare i pezzi nemici. È alla base di quasi ogni piano d'apertura.\n\nMa un centro di pedoni è forte solo se sostenuto dai pezzi. Ogni avanzata lascia case alle spalle che nessun pedone guarda, e un pedone avanzato può restare isolato e diventare bersaglio. Chi lo affronta lo attacca con rotture di pedone, come ...c5 o ...c6, e con la pressione dei pezzi sui pedoni che lo formano. La domanda chiave è chi lo sostiene meglio."
+ },
+ {
+  "id": "centro-ridotto",
+  "titolo": "Il piccolo centro",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-classico"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi.",
+  "spiegazione": "Si parla di piccolo centro quando, dopo gli scambi, un giocatore ha un solo pedone centrale avanzato, d4 o e4, e l'altro ha un pedone più arretrato, e6 o d6. Il pedone avanzato dà più spazio e soprattutto una casa protetta nel campo avversario, e5 o d5, dove i suoi pezzi si installano senza essere cacciati.\n\nChi ha meno spazio ha una posizione solida ma passiva e deve liberarsi con una rottura, di solito ...c5 o ...e5 contro d4, ...d5 o ...f5 contro e4. Se ci riesce in tempo pareggia. Chi ha spazio deve impedirlo e sfruttare le colonne centrali per manovrare: una Torre in colonna e può salire in e3 o e5 e da lì passare sull'ala di Re."
+ },
+ {
+  "id": "centro-chiuso",
+  "titolo": "Il centro chiuso",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "catene-di-pedoni"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Con le catene bloccate il gioco passa alle ali: ognuno attacca dove puntano i suoi pedoni, ma il centro può riaprirsi.",
+  "spiegazione": "Il centro è chiuso quando le catene di pedoni si bloccano a vicenda, per esempio d5 ed e4 contro d6 ed e5. I pezzi attraversano il centro a fatica, il gioco si sposta sulle ali e c'è tempo per manovrare. La regola classica dice che ognuno attacca sull'ala verso cui puntano i suoi pedoni: con d5 ed e4 il Bianco attacca sul lato di Donna con c4-c5, il Nero sull'ala di Re con ...f5.\n\nMa la corsa non è automatica. Prima di lanciarla conviene ridurre il controgioco avversario, scambiando i pezzi che attaccheranno o il pedone che guida la sua rottura. E il centro chiuso può aprirsi: uno scambio di pedoni o un'avanzata centrale lo trasforma, e allora comandano i pezzi meglio piazzati."
+ },
+ {
+  "id": "centro-mobile",
+  "titolo": "Il centro mobile",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-classico"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un centro che può continuare ad avanzare senza essere bloccato: la forza sta nella minaccia, e il tempismo conta.",
+  "spiegazione": "Un centro è mobile quando i suoi pedoni possono ancora avanzare senza essere bloccati dai pedoni avversari. La sua forza sta nella minaccia: ogni avanzata può cacciare un pezzo, aprire una diagonale a un Alfiere o dare una casa a un Cavallo. Finché non avanza, l'avversario deve sorvegliarlo con i pezzi.\n\nIl tempismo è tutto. Un pedone che avanza smette di controllare le case ai lati e, se va troppo presto, può essere bloccato o isolato. Si avanza quando l'avanzata guadagna qualcosa di concreto: un tempo contro un pezzo, una casa d'appoggio per un altro pezzo o un passato."
+ },
+ {
+  "id": "tensione-centrale",
+  "titolo": "La tensione centrale",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-classico"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla.",
+  "spiegazione": "C'è tensione centrale quando pedoni dei due colori sono a contatto e possono catturarsi, come e4 contro d5 o d4 contro e5. Finché nessuno cattura, entrambi tengono aperte più opzioni e la struttura finale è ancora incerta. Per questo mantenere la tensione è di solito più difficile, e più prezioso, che scioglierla.\n\nScioglierla significa catturare. Chi cattura rinuncia di solito al controllo di una casa centrale, e in cambio apre una colonna, guadagna un tempo o libera una casa a un pezzo. Prima di catturare ci si chiede chi riprenderà e quali case si libereranno per ciascuno: una cattura prematura spesso regala una casa centrale o una colonna."
+ },
+ {
+  "id": "rotture-centrali",
+  "titolo": "Le rotture centrali",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "tensione-centrale"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata.",
+  "spiegazione": "Una rottura centrale è l'avanzata di un pedone centrale che urta la struttura avversaria per modificarla: può aprire una colonna o una diagonale, cacciare un pezzo difensore o lasciare un pedone avanzato che toglie case all'avversario. Si distingue da una semplice avanzata perché provoca una risposta: l'avversario deve catturare, avanzare o ritirare un pezzo.\n\nVa preparata. Prima di lanciarla i pezzi devono stare dietro, pronti a sfruttare le linee che si aprono, e va calcolata la risposta: con cosa cattura l'avversario e quali case si liberano. Le rotture spesso vengono a catena: la prima devia un pedone avversario e la seconda scaccia il pezzo che quel pedone proteggeva."
+ },
+ {
+  "id": "rotture-laterali",
+  "titolo": "Le rotture sull'ala",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-chiuso"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "L'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso.",
+  "spiegazione": "Una rottura laterale è l'avanzata di un pedone d'ala, sulle colonne a, b, c, f, g o h, contro la struttura avversaria. Si usa soprattutto quando il centro è fisso o chiuso: i pedoni centrali non possono avanzare e la partita si decide su un'ala. Serve ad aprire una colonna, deviare un pedone che ne difende un altro, creare un passato o togliere protezione al Re.\n\nSi prepara in due tempi. Prima un'avanzata che guadagna spazio, come b4 o f4. Poi la rottura vera, che entra in contatto con i pedoni avversari, come c5-c6 o f5. Nel mezzo si portano i pezzi che sfrutteranno le linee aperte e si controlla che il centro regga mentre si gioca su un'ala."
+ },
+ {
+  "id": "attacco-base-catena",
+  "titolo": "Attaccare la base della catena",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "catene-di-pedoni"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge.",
+  "spiegazione": "Una catena di pedoni è una diagonale in cui i pedoni si proteggono a vicenda, come d5 ed e4 per il Bianco o d6 ed e5 per il Nero. Il pedone più arretrato, la base, protegge gli altri e nessuno protegge lui. Da qui la regola di Nimzowitsch: attaccare la catena alla base, perché se cade o si scambia il resto perde il sostegno.\n\nIn pratica l'attacco non è sempre sulla base esatta, ma su uno dei pedoni che reggono la catena. Con una catena nera d6-e5 contro d5, il Bianco attacca d6 con c4-c5; contro una catena con f6 attacca quel pedone con g4-g5. La rottura costringe l'avversario a catturare o a lasciar catturare, e apre una colonna o una casa ai pezzi."
+ },
+ {
+  "id": "centro-a-distanza",
+  "titolo": "Controllare il centro a distanza",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-classico",
+   "lunghe-diagonali"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Si sorvegliano le case centrali con pezzi e pedoni d'ala invece di occuparle subito: i pedoni avversari diventano bersagli.",
+  "spiegazione": "Controllare il centro a distanza significa sorvegliare le case centrali con pezzi e pedoni d'ala invece di occuparle subito con i pedoni. Un Alfiere in fianchetto guarda il centro lungo la diagonale, un Cavallo in f3 controlla d4 ed e5, i pedoni in c4 o f4 attaccano d5 o e5 di fianco. Se l'avversario occupa il centro con i pedoni, quei pedoni diventano bersagli: vanno difesi e non possono avanzare senza lasciare case dietro di sé.\n\nNon è rinunciare al centro, è seguire un ordine: prima si sorveglia la casa, poi la si occupa con un pezzo, e solo quando nessuno può attaccarla avanzano i propri pedoni. La pressione deve essere reale: se l'avversario consolida il centro senza pagare nulla, ha più spazio e pezzi migliori."
+ },
+ {
+  "id": "contrattacco-centrale",
+  "titolo": "Contrattacco centrale contro l'attacco d'ala",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "rotture-centrali"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Contro un attacco su un'ala la risposta classica è una rottura al centro, prima che il Re avversario si metta al sicuro.",
+  "spiegazione": "Contro un attacco su un'ala la risposta classica è il contrattacco al centro. Se l'attaccante ha ancora il Re al centro, o i suoi pezzi sono andati sull'ala, una rottura centrale apre linee dove è meno preparato. Un attacco d'ala ha bisogno di tempo e di un centro stabile: se il centro si apre, i pezzi attaccanti sono lontani e il Re è esposto.\n\nLa regola ha condizioni. La rottura deve arrivare in tempo ed essere sostenuta dai pezzi, e l'attaccante può neutralizzarla mettendo il Re al sicuro prima che le linee si aprano. Chi invece contrattacca sull'ala opposta, invece che al centro, arriva di solito troppo tardi: un attacco al Re pesa più della conquista di un pedone dall'altra parte."
+ },
+ {
+  "id": "attacco-di-minoranza",
+  "titolo": "L'attacco di minoranza",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-arretrato",
+   "pedone-isolato"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Due pedoni contro tre su un'ala, per lasciare all'avversario un pedone debole: tipico delle strutture Carlsbad.",
+  "spiegazione": "L'attacco di minoranza consiste nell'avanzare due pedoni contro tre su un'ala per creare una debolezza nel campo avversario. L'esempio classico è la struttura Carlsbad del Gambetto di Donna: dopo cxd5 exd5 il Bianco ha i pedoni a e b contro a, b e c del Nero e avanza b4-b5. Quando il pedone in b5 si scambia in c6, il Nero deve scegliere: se riprende di pedone b, il pedone c6 resta arretrato su colonna semiaperta; se riprende con un pezzo, il pedone d5 resta isolato.\n\nNon vince materiale subito. Lo scopo è lasciare all'avversario un pedone debole da difendere con i pezzi per tutto il resto della partita. Intanto l'attaccante apre colonne per le Torri e, con l'avversario legato alla difesa, può spostarsi sull'altra ala o attaccare il Re."
+ },
+ {
+  "id": "due-debolezze",
+  "titolo": "Il principio delle due debolezze",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-arretrato",
+   "case-deboli"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una debolezza sola raramente basta: ne serve una seconda, lontana, che i difensori non raggiungano in tempo.",
+  "spiegazione": "Una sola debolezza non basta quasi mai a vincere: il difensore concentra i pezzi su di essa e la tiene. Il principio delle due debolezze dice di crearne una seconda, lontana dalla prima, in modo che i pezzi che difendono una non possano arrivare in tempo all'altra. La prima può essere un pedone debole, una casa o l'obbligo di fermare un passato; la seconda sta di solito sull'altra ala.\n\nIl metodo è stirare la difesa. Si attacca un bersaglio finché l'avversario non vi concentra i pezzi, e poi si cambia ala. Il pezzo decisivo è quello che cambia ala più in fretta: un Alfiere, una Torre o, nel finale, un Re attivo."
+ },
+ {
+  "id": "migliorare-pezzo-peggiore",
+  "titolo": "Migliorare il pezzo peggiore",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "profilassi"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Nelle posizioni senza azione immediata si cerca il pezzo che fa meno e si studia la strada per portarlo dove serve.",
+  "spiegazione": "Migliorare il pezzo peggiore è un modo di pensare per le posizioni senza azione immediata. Ci si chiede quale dei propri pezzi fa meno, dove sarebbe utile e per quale strada può arrivarci. Un pezzo mal piazzato è come giocare con un pezzo in meno: portarlo sulla sua casa vale spesso più di un attacco affrettato.\n\nLa casa migliore non è sempre la più avanzata. A volte si deve ritirare il pezzo per prendere un'altra strada, scambiare il pezzo avversario che occupa il posto desiderato o spingere un pedone per creare una casa stabile che nessun pedone nemico attacchi. Il riposizionamento richiede tempo, quindi lo si fa quando l'avversario non può approfittarne."
+ },
+ {
+  "id": "fissare-le-debolezze",
+  "titolo": "Fissare le debolezze",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-arretrato"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca.",
+  "spiegazione": "Fissare una debolezza vuol dire impedire all'avversario di muoverla, scambiarla o difenderla con un altro pedone. Un pedone fisso è un bersaglio che non può sfuggire: prima di attaccare un pedone debole conviene assicurarsi che non possa avanzare. Di solito si ottiene controllando, o meglio occupando, la casa davanti a lui.\n\nQuando il bersaglio è fisso, il piano è aggiungere attaccanti, scambiare i difensori e catturarlo quando gli attaccanti superano i difensori. Ma anche il difensore ha risorse, e mentre protegge un pedone debole i suoi pezzi diventano passivi: questo apre spesso altre porte, come una colonna o la settima."
+ },
+ {
+  "id": "provocare-debolezze",
+  "titolo": "Provocare debolezze",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "fissare-le-debolezze"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una minaccia che l'avversario può parare solo avanzando un pedone o cedendo una casa: la concessione è indotta, non forzata.",
+  "spiegazione": "Provocare una debolezza significa porre una minaccia che l'avversario può parare solo avanzando un pedone, scambiando un pezzo o abbandonando una casa. La concessione non si prende con la forza: la si induce. Un pedone che avanza non torna indietro, e la casa che lascia può restare per sempre in mano all'avversario.\n\nLa provocazione funziona quando la difesa più comoda crea un bersaglio. Prima di ogni minaccia ci si chiede che cosa dovrà fare l'avversario per fermarla e che cosa resterà debole dopo. Poi serve pazienza: prima si fissa il bersaglio e si coordinano i pezzi, e solo dopo si attacca."
+ },
+ {
+  "id": "semplificazione-favorevole",
+  "titolo": "La semplificazione favorevole",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "scambi-pezzi-leggeri"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali.",
+  "spiegazione": "Semplificare significa scambiare pezzi per arrivare a una posizione più adatta a noi. Il criterio non è quanti pezzi restano, ma quali: l'attività dei Re, i passati, le debolezze che non si possono più difendere e i pezzi sopravvissuti. Una semplificazione è buona se la posizione che ne esce è migliore di quella di partenza.\n\nCi sono situazioni tipiche. Con pedoni passati o avanzati, lo scambio delle Donne toglie il controgioco all'avversario. Contro un pedone isolato, lo scambio dei pezzi leggeri toglie l'attività che lo compensa. E scambiare l'ultimo pezzo per entrare in un finale di soli pedoni è corretto solo se calcolato fino in fondo, perché quel finale non ammette correzioni."
+ },
+ {
+  "id": "cambiare-piano",
+  "titolo": "Passare da un piano all'altro",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "migliorare-pezzo-peggiore"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto.",
+  "spiegazione": "Un piano è valido finché risponde alla posizione. Quando un settore si chiude, quando la struttura cambia o quando l'avversario crea una nuova minaccia, il piano va rivisto. Cambiare piano non è improvvisare: è riconoscere che le circostanze sono cambiate e cercare il piano adatto adesso, senza perdere i vantaggi lasciati dalla fase precedente.\n\nIl cambiamento può essere geografico, da un'ala all'altra, o di natura, dalla difesa al controgioco. In entrambi i casi si individuano il momento del cambio, la ragione che lo giustifica e il pezzo che assume il nuovo compito. I pezzi senza lavoro su un'ala chiusa sono i primi da trasferire."
+ },
+ {
+  "id": "quali-pezzi-scambiare",
+  "titolo": "Quali pezzi scambiare",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "scambi-pezzi-leggeri"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Prima di scambiare si confronta la funzione dei pezzi, non solo il valore.",
+  "spiegazione": "Prima di scambiare si confronta la funzione dei pezzi, non solo il valore. Un pezzo passivo può essere un difensore indispensabile, e uno molto attivo può non avere bersagli. La domanda utile è che cosa resterà dopo lo scambio: quali pezzi, quali case, quali pedoni, e chi potrà sfruttarli.\n\nIn generale conviene scambiare i pezzi attivi dell'avversario e i suoi difensori, e tenere i propri pezzi che hanno futuro. Ma nessun pezzo è sacro: un ottimo posto o la coppia degli Alfieri si cedono se in cambio si ottiene qualcosa di meglio, come un passato o l'iniziativa."
+ },
+ {
+  "id": "gioco-su-due-ali",
+  "titolo": "Gioco su entrambe le ali e cambio d'ala",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "torri-raddoppiate-batterie"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati.",
+  "spiegazione": "Giocare su entrambe le ali significa creare bersagli in settori lontani e sfruttare il fatto che il difensore non può occuparsi di tutti insieme. Prima si lega la difesa su un'ala, in modo che parte dei suoi pezzi vi resti bloccata; poi si apre un secondo fronte sull'altra con i pezzi liberati.\n\nIl cambio d'ala richiede strade: una colonna o traversa aperta per la Torre, una diagonale per l'Alfiere o la Donna e un centro stabile che lasci tempo. Inoltre i pezzi che restano sulla prima ala devono continuare a lavorare: se smettono di legare la difesa, l'avversario si riorganizza."
+ },
+ {
+  "id": "attacco-arrocchi-opposti",
+  "titolo": "L'attacco con arrocchi opposti",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "debolezze-re-arroccato"
+  ],
+  "temi": [
+   "middlegame",
+   "exposedKing"
+  ],
+  "descrizione": "Con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi.",
+  "spiegazione": "Con i Re arroccati su ali opposte, ciascuno può lanciare i pedoni contro il Re avversario senza indebolire il proprio. Per questo la lotta diventa di solito una gara, e un tempo vale spesso più di un pedone. I pedoni avanzano per provocare scambi e aprire colonne, e i pezzi si preparano dietro per entrare da quelle colonne.\n\nDue precauzioni. Ogni scambio di pedoni apre linee per entrambi, quindi prima di avanzare ci si chiede chi potrà usarle. E l'attacco non deve per forza finire in matto: i pedoni avanzati contro il Re possono diventare passati e decidere il finale."
+ },
+ {
+  "id": "tempesta-di-pedoni",
+  "titolo": "La tempesta di pedoni",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "attacco-arrocchi-opposti"
+  ],
+  "temi": [
+   "middlegame",
+   "exposedKing"
+  ],
+  "descrizione": "Più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio.",
+  "spiegazione": "La tempesta di pedoni è l'avanzata di più pedoni insieme contro la posizione avversaria. Non avanzano per guadagnare spazio ma per forzare il contatto: cacciare un pezzo difensore, fissare un pedone come bersaglio o aprire una colonna. Prima di lanciarla si immagina la struttura che resterà dopo gli scambi, che è ciò che conta davvero.\n\nI pedoni che avanzano lasciano case dietro di sé, e una tempesta senza pezzi a sostenerla si ferma. Anche nel finale una maggioranza che avanza unita, con il Re e i pezzi dietro, è una tempesta: prima o poi crea un passato."
+ },
+ {
+  "id": "pedone-h-ariete",
+  "titolo": "Il pedone h come ariete",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "attacco-arrocchi-opposti"
+  ],
+  "temi": [
+   "middlegame",
+   "exposedKing"
+  ],
+  "descrizione": "Contro l'arrocco corto il pedone h avanza fino al contatto e, scambiato, apre la colonna per la Torre.",
+  "spiegazione": "Il pedone h è l'ariete naturale contro il Re arroccato corto: avanza fino a scontrarsi con i pedoni di copertura e, quando si scambia, la colonna h si apre per la Torre che aspetta dietro. Ma il pedone apre solo la porta: l'attacco lo decidono i pezzi che entrano, quindi la Torre deve essere sulla colonna h prima che si apra e la Donna e i pezzi leggeri devono poter arrivare in tempo.\n\nL'ariete si sacrifica spesso: un pedone h perso che apre la colonna vale più di un pedone in più che la tiene chiusa. Non va dimenticato l'ultimo ostacolo, di solito il pedone h7 e il pezzo che lo difende: finché restano in piedi, la colonna h non dà matto."
+ },
+ {
+  "id": "re-al-centro",
+  "titolo": "Attaccare il Re al centro",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "sviluppo-centro"
+  ],
+  "temi": [
+   "middlegame",
+   "exposedKing"
+  ],
+  "descrizione": "Un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi.",
+  "spiegazione": "Un Re che resta al centro ha davanti le colonne d ed e, le prime ad aprirsi. Finché non arrocca la sua Torre in h8 non gioca, e ogni pezzo tra lui e un pezzo nemico è inchiodato. Quando l'avversario ha il Re al centro, il piano è aprire il centro il prima possibile, anche a costo di un pedone, e giocare con guadagno di tempo, così che non trovi il momento di arroccare.\n\nContano i tempi e i pezzi sviluppati, non il materiale. Se entrambi i Re sono ancora al centro, apre il gioco chi ha più pezzi fuori, e appena l'attacco è deciso conviene mettere al sicuro il proprio Re."
+ },
+ {
+  "id": "case-di-un-colore",
+  "titolo": "Attaccare le case di un colore",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "complessi-di-colore"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Senza l'Alfiere di un colore, le case di quel colore vicino al Re restano a pedoni e pezzi: si fissa la debolezza, poi si aprono linee.",
+  "spiegazione": "Quando un giocatore perde l'Alfiere di un colore, le case di quel colore intorno al suo Re restano affidate ai pedoni e agli altri pezzi. Se quei pedoni avanzano o si scambiano, compaiono case che nessuno contende, e la Donna e i Cavalli avversari vi si installano. Contro un Re arroccato corto senza l'Alfiere scuro, le case chiave sono f6, g7 e h6.\n\nIl piano ha due fasi. Prima si fissa la debolezza: si scambia l'Alfiere che difende quel colore o si provocano i pedoni di copertura ad avanzare. Poi si aprono linee perché i pezzi possano arrivare, perché una casa debole che nessun pezzo occupa non vince partite."
+ },
+ {
+  "id": "sacrificio-di-qualita",
+  "titolo": "Il sacrificio posizionale di qualità",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "qualita-in-piu"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
+  "spiegazione": "Sacrificare la qualità significa dare una Torre per un pezzo leggero. Contato a punti è una perdita, ma la Torre vale di più solo se ha colonne aperte su cui lavorare. Se in cambio si ottiene qualcosa di duraturo, come un passato protetto, una casa forte per il pezzo leggero o un Re avversario scoperto, il pezzo leggero può valere quanto la Torre, o di più.\n\nPrima di sacrificare si conta che cosa resterà in scacchiera dopo le catture, non ciò che si cede. E si distingue il sacrificio posizionale, in cui la compensazione dura molte mosse senza recuperare il materiale, da quello tattico, in cui una serie di colpi lo recupera subito."
+ },
+ {
+  "id": "sacrificio-di-pedone",
+  "titolo": "Il sacrificio posizionale di pedone",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "sviluppo-centro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all'avversario per neutralizzare la compensazione.",
+  "spiegazione": "Un pedone ceduto può comprare tempi di sviluppo, una colonna aperta o una casa per un pezzo. La compensazione non si misura in punti ma in quanto tempo serve all'avversario per neutralizzarla: se riesce ad arroccare, scambiare i pezzi attivi e consolidare, il pedone in più alla fine si farà sentire. Per questo chi sacrifica ha fretta e ogni mossa deve creare una minaccia o migliorare un pezzo.\n\nCi sono due tipi di compensazione. Quella dinamica, basata su sviluppo e iniziativa, si esaurisce se non la si usa presto, quindi bisogna aprire linee mentre il Re avversario è ancora al centro. Quella duratura, come un passato avanzato o una casa forte, non ha fretta: lavora da sola mossa dopo mossa."
+ },
+ {
+  "id": "fortezze-difensive",
+  "titolo": "Le fortezze difensive",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "difesa-attiva"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d'entrata coperte, pezzi che si muovono senza perdere il compito.",
+  "spiegazione": "Una fortezza è una posizione in cui chi ha più materiale non riesce a far progressi, anche avendo tutto il tempo. Per costruirne una il difensore ha bisogno di tre cose: i pedoni devono essere fissi, così non ci sono rotture; i suoi pezzi devono coprire tutte le case da cui il Re nemico potrebbe entrare; e quei pezzi devono potersi muovere tra case sicure senza abbandonare il compito, per non cadere in zugzwang.\n\nUn pezzo che blocca un passato dalla casa davanti è alla base di molte fortezze: il pedone smette di essere una minaccia e l'avversario deve cercare un'altra via. E quando si deve scegliere tra tenere il materiale e raggiungere una posizione inespugnabile, a volte conviene restituire materiale."
+ },
+ {
+  "id": "dalla-difesa-al-contrattacco",
+  "titolo": "Dalla difesa al contrattacco",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "difesa-attiva"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire.",
+  "spiegazione": "Ogni attacco costa qualcosa: pedoni che avanzano e non tornano, pezzi che si allontanano dal centro, tempi non spesi per la sicurezza del proprio Re. Il difensore che ha retto la prima ondata cerca il momento in cui quelle concessioni si possono punire. Di solito arriva quando l'attaccante esaurisce le minacce forzanti e lascia un pezzo senza difesa.\n\nLe migliori mosse di transizione fanno due cose insieme: parano la minaccia immediata e aprono una linea, attaccano un pezzo o danno scacco. Prima di contrattaccare ci si assicura che il proprio Re resista al colpo successivo; poi si gioca con guadagno di tempo, così l'avversario deve rispondere invece di continuare ad attaccare."
+ },
+ {
+  "id": "re-attivo-centralizzato",
+  "titolo": "L'attività del Re e la centralizzazione",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "quadrato-opposizione"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Nel finale il Re diventa un pezzo d'attacco: si porta al centro e poi dove c'è lavoro da fare.",
+  "spiegazione": "Nel mediogioco il Re si nasconde, perché Donne e Torri possono dargli matto. Nel finale, con meno pezzi, il pericolo scompare e il Re diventa un pezzo d'attacco: può bloccare un passato, sostenere l'avanzata dei propri pedoni o attaccare quelli avversari. Perciò, appena le Donne si scambiano, conviene portarlo verso il centro, da dove raggiunge entrambe le ali in tempo.\n\nMa la centralizzazione è un mezzo, non il fine. Il Re deve andare dove ha lavoro da fare: a volte al centro, a volte verso i pedoni deboli avversari, anche se sono sul bordo. E in un finale di soli pedoni ogni tempo conta, perché non ci sono pezzi che compensino un Re mal piazzato."
+ },
+ {
+  "id": "passato-lontano",
+  "titolo": "Creare un passato lontano",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "pedone-passato"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Un pedone passato lontano dai pedoni centrali costringe il Re avversario a seguirlo, lasciando via libera al proprio.",
+  "spiegazione": "Un passato lontano è lontano dal grosso dei pedoni e soprattutto dal Re avversario. La sua forza sta nel costringere il difensore a occuparsene con un pezzo o con il Re, mentre l'attaccante agisce sull'altra ala. In un finale di pedoni attira il Re avversario e libera la strada al proprio; con i pezzi in scacchiera lega uno di loro alla casa di promozione.\n\nSi crea sull'ala in cui l'avversario ha meno pedoni, o scambiandoli: ogni scambio su quell'ala avvicina il momento in cui l'ultimo pedone rimasto è passato. Prima di crearlo si controllano due cose: che avrà sostegno per avanzare e che l'avversario non abbia controgioco contro il Re nel frattempo."
+ },
+ {
+  "id": "maggioranze-nel-finale",
+  "titolo": "Le maggioranze di pedoni nel finale",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "maggioranze-pedonali"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli.",
+  "spiegazione": "Una maggioranza è un numero maggiore di pedoni su un'ala. Il suo valore è che, ben guidata, produce alla fine un passato: ogni scambio su quell'ala avvicina il momento in cui l'ultimo pedone non ha più nessuno davanti. Per questo i pedoni della maggioranza devono poter avanzare insieme, con il Re o i pezzi a sostenerli, senza lasciare case deboli alle spalle.\n\nI pedoni doppiati non annullano una maggioranza: si possono trasformare con gli scambi o impiegare per difendere un passato. E non sempre vince chi ottiene per primo un passato: contano la distanza dalla casa di promozione, l'attività del Re e la forza dei pezzi rimasti."
+ },
+ {
+  "id": "alfiere-buono-finali",
+  "titolo": "Finali con Alfiere buono contro Alfiere cattivo",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "alfiere-buono-cattivo"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "L'Alfiere cattivo è limitato dai propri pedoni su case del suo colore: è una restrizione, non una condanna.",
+  "spiegazione": "L'Alfiere è cattivo quando i suoi pedoni sono fissi su case del suo colore: ha poco spazio, non può attaccare i pedoni avversari sull'altro colore e non controlla le case da cui entra il Re nemico. È una restrizione, non una condanna: l'Alfiere cattivo può difendere proprio quei pedoni, e a volte è quello buono a restare chiuso dai pedoni avversari.\n\nChi gioca contro l'Alfiere cattivo cerca di fissare i pedoni avversari su case di quel colore, scambiare i pezzi che potrebbero aiutarlo e portare il Re dalle case dell'altro colore. Quando il difensore tiene su un'ala, si apre un secondo fronte sull'altra."
+ },
+ {
+  "id": "cavallo-contro-alfiere-finale",
+  "titolo": "Finali Cavallo contro Alfiere",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "cavallo-contro-alfiere-cattivo"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Il Cavallo prevale con case forti, bersagli vicini e pedoni nemici fissi sul colore dell'Alfiere; l'Alfiere preferisce posizioni aperte.",
+  "spiegazione": "Il Cavallo supera l'Alfiere quando ha case forti dove installarsi, bersagli vicini e pedoni avversari fissi su case del colore dell'Alfiere. L'Alfiere invece preferisce le posizioni aperte, i pedoni su entrambe le ali e i passati da sostenere o fermare da lontano. Nessuna di queste regole decide da sola: si guarda anche quali pezzi pesanti restano, quanti pedoni ci sono e dove stanno i Re.\n\nChi ha il Cavallo cerca case che nessun pedone avversario attacca, fissa i pedoni nemici sul colore dell'Alfiere e scambia le Torri quando il finale di pezzi leggeri gli conviene. Il Re è spesso decisivo: entra dalle case che l'Alfiere non controlla e passa da un'ala all'altra."
+ },
+ {
+  "id": "alfieri-colore-opposto-finale",
+  "titolo": "Alfieri di colore opposto nel finale",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "alfieri-colore-opposto-mediogioco"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Senza altri pezzi favoriscono la difesa; con le Torri in scacchiera chi ha l'iniziativa attacca dove l'Alfiere nemico non arriva.",
+  "spiegazione": "Con gli Alfieri di colore opposto ciascuno controlla case che l'altro non può mai contendere. Senza altri pezzi questo favorisce il difensore: gli basta bloccare i pedoni avversari su case del proprio colore, e molti finali con uno o anche due pedoni in meno finiscono patta.\n\nCon le Torri in scacchiera il giudizio cambia. La Torre attacca pedoni di qualsiasi colore, taglia il Re ed entra nel campo avversario, e chi ha l'iniziativa attacca dalle case che l'Alfiere nemico non difende. Un passato protetto dal proprio Alfiere, su una casa che l'Alfiere avversario non controlla, è molto difficile da fermare."
+ },
+ {
+  "id": "attivita-torre-finale",
+  "titolo": "L'attività della Torre nel finale",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "torre-attiva-contro-passiva"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
+  "spiegazione": "Nei finali di Torre l'attività vale spesso quanto un pedone. Una Torre attiva attacca pedoni, taglia il Re avversario e guadagna tempi con gli scacchi; una passiva si limita a difendere e lascia l'iniziativa all'altro. Ma l'attività deve produrre qualcosa di concreto: un bersaglio, una traversa o una colonna da cui entrare, un passato da sostenere.\n\nRestano valide le regole classiche: la Torre sta dietro i passati, i propri e quelli dell'avversario; la settima traversa vale quando ci sono pedoni da attaccare o un Re da tagliare; e la migliore difesa contro una Torre attiva è di solito un'altra Torre attiva, non una passiva."
+ },
+ {
+  "id": "dominio-e-zugzwang",
+  "titolo": "Dominio e zugzwang",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "alfiere-contro-cavallo"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi.",
+  "spiegazione": "Un pezzo è dominato quando quasi tutte le sue case utili sono controllate dall'avversario: non è immobile, ma le sue mosse non ottengono nulla. Lo zugzwang è più preciso: l'obbligo di muovere peggiora la posizione, e se si potesse passare la difesa reggerebbe. Non vanno confusi, né ogni posizione scomoda è uno zugzwang.\n\nNei finali Alfiere contro Cavallo l'Alfiere domina il Cavallo da lontano: toglie più case insieme senza esporsi. Inoltre il Cavallo fatica a fermare due passati lontani tra loro. Chi ha l'Alfiere cerca quindi di ridurre il Cavallo a una spola avanti e indietro e di creare passati su entrambe le ali."
+ },
+ {
+  "id": "accumulare-piccoli-vantaggi",
+  "titolo": "Accumulare e convertire i piccoli vantaggi",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "fissare-le-debolezze"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
+  "spiegazione": "Una casa migliore, un pedone debole nel campo avversario, un pezzo più attivo: nessuno di questi vantaggi basta da solo a vincere. La tecnica consiste nel concatenarli. La pressione su un pedone debole costringe a difenderlo, la difesa cede una colonna o una casa, e da lì entrano la Torre o il Re; alla fine compare un pedone in più o un passato.\n\nPrima di ogni scambio ci si chiede quali vantaggi si mantengono e quali si perdono. Scambiare i pezzi favorisce chi gioca contro un pedone debole, perché restano meno difensori, ma non si scambia il pezzo che sfrutta meglio la debolezza. E mentre si accumulano vantaggi si controlla il controgioco avversario."
+ },
+ {
+  "id": "struttura-carlsbad",
+  "titolo": "La struttura Carlsbad",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "attacco-di-minoranza"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
+  "spiegazione": "La struttura Carlsbad nasce quando il Bianco scambia il pedone c con il pedone d del Nero e il Nero riprende con il pedone e. Il Bianco resta con pedoni in d4 ed e3 contro d5 e c6 del Nero, con la colonna c semiaperta per il Bianco e la colonna e per il Nero.\n\nIl Bianco ha due piani classici. L'attacco di minoranza: a e b contro i tre pedoni neri dell'ala di Donna; dopo la rottura b5 e lo scambio in c6, il Nero resta con un pedone debole in c6 o un isolato in d5. L'altro piano è centrale: preparare e4 con f3, guadagnare spazio e dirigere i pezzi contro il Re nero. Il Nero cerca attività, soprattutto con un Cavallo in e4, o prepara ...c5."
+ },
+ {
+  "id": "morsa-maroczy",
+  "titolo": "La morsa Maróczy",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-ridotto"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "I pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione.",
+  "spiegazione": "La morsa Maróczy si forma con i pedoni bianchi in c4 ed e4, di solito dopo lo scambio del pedone d del Bianco con il pedone c del Nero. I due pedoni controllano d5 e ostacolano la rottura liberatoria ...d5; il pedone c4 frena anche ...b5. È un vantaggio di spazio, ma non vince da solo: il Bianco deve migliorare i pezzi senza lasciare debolezze dietro ai pedoni.\n\nIl Nero, con meno spazio, cerca scambi di pezzi per alleggerire la posizione e prepara una rottura, soprattutto ...b5 o ...f5. Con l'Alfiere in g7, la lunga diagonale e la casa c5 per un Cavallo sono le sue risorse migliori."
+ },
+ {
+  "id": "struttura-riccio",
+  "titolo": "La struttura a Riccio",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "morsa-maroczy"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5.",
+  "spiegazione": "Il Riccio è una formazione nera compatta, con pedoni in a6, b6, d6 ed e6 contro i pedoni bianchi in c4 ed e4. Il Bianco ha più spazio; il Nero manovra dietro la sua barriera aspettando il momento di rompere. Dietro l'apparenza difensiva ci sono due rotture essenziali: ...d5 e ...b5. Quando una arriva al momento giusto, i pezzi neri, ben piazzati dietro i pedoni, si attivano di colpo.\n\nPer il Bianco non basta impedire le rotture: deve controllare le case d'entrata e non lasciare pezzi mal protetti. E non ogni posizione nata dal Riccio ne conserva il carattere: se il Nero gioca ...e5 scambia flessibilità con un centro chiuso, e il piano diventa guadagnare spazio su un'ala."
+ },
+ {
+  "id": "struttura-stonewall",
+  "titolo": "La struttura Stonewall",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "complessi-di-colore"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Pedoni neri in c6, d5, e6, f5: controllano e4 ma lasciano e5 al Bianco e chiudono l'Alfiere in c8.",
+  "spiegazione": "Lo Stonewall riunisce i pedoni neri in c6, d5, e6 ed f5. Controlla saldamente la casa e4, dove può installarsi un Cavallo, ma lascia libera e5 ai pezzi bianchi e chiude inizialmente l'Alfiere in c8. Prima di pensare all'attacco al Re, il Nero deve risolvere la coordinazione dei suoi pezzi.\n\nIl Bianco di solito occupa e5, scambia i pezzi più pericolosi del Nero o apre l'ala di Donna. Il Nero cerca attività con i pezzi e, se il centro è chiuso, con i pedoni davanti al Re: ...f4 o ...g5 aprono linee. Quando il Bianco scambia in d5 e il Nero riprende col pedone e, il pedone e6 sparisce, l'Alfiere c8 guadagna una diagonale e la struttura smette di essere un muro intatto."
+ },
+ {
+  "id": "catena-francese",
+  "titolo": "La catena francese",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "catene-di-pedoni"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "d4-e5 contro e6-d5: il Bianco ha spazio sull'ala di Re, il Nero deve attaccare la catena con ...c5 o ...f6.",
+  "spiegazione": "La catena francese contrappone i pedoni bianchi in d4 ed e5 a quelli neri in e6 e d5. Il Bianco ha spazio, soprattutto sull'ala di Re; il Nero deve attaccare la catena prima di restare chiuso. Le rotture sono due: ...c5 colpisce la base, il pedone d4, e ...f6 colpisce la testa, il pedone e5.\n\nUna rottura non si giudica dal nome, ma dalla posizione che lascia: quali colonne si aprono, quale Alfiere migliora, quale Re resta esposto. Se la catena sparisce presto, la lotta passa ai pezzi e i pedoni neri rimasti in d5 ed e6 possono diventare bersagli. Se il Nero chiude il centro con ...c4 rinuncia alla pressione su d4, ma guadagna spazio sull'ala di Donna per aprirla più tardi con ...b5 e ...b4."
+ },
+ {
+  "id": "centro-indiana-di-re",
+  "titolo": "Il centro nell'Indiana di Re",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-chiuso",
+   "tensione-centrale"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5.",
+  "spiegazione": "L'Indiana di Re non ha un solo centro. Se il Bianco avanza d5 contro il pedone nero e5, il centro è bloccato e ognuno gioca dove puntano i suoi pedoni: il Bianco, con la catena e4-d5, sull'ala di Donna con b4 e c5; il Nero, con la catena d6-e5, sull'ala di Re con ...f5. Se il Nero scambia con ...exd4, il centro si apre e contano lo sviluppo, la colonna e e la rottura ...d5.\n\nPrima di scegliere un piano si guarda quali pedoni sono a contatto e dove possono entrare i pezzi. Un piano adatto al centro chiuso può smettere di funzionare quando il centro si apre, e viceversa. Sicurezza del Re, linee disponibili e tempo necessario vanno rivalutati."
+ },
+ {
+  "id": "strutture-benoni",
+  "titolo": "Le strutture Benoni",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-chiuso"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d'ala come ...f5 o ...b5.",
+  "spiegazione": "Nel Benoni il pedone bianco in d5 contro i pedoni neri in c5 e d6 dà spazio al Bianco. Quando il Nero gioca anche ...e5 il centro è chiuso, come nel Benoni ceco. Non ci sono colonne centrali aperte: la partita si decide con rotture d'ala. Il Bianco ha più spazio e può manovrare con calma dietro i pedoni, preparare f4 o agire sull'ala di Donna. Il Nero cerca controgioco con ...f5 o con ...b5.\n\nUn'avanzata come ...f4 guadagna spazio e chiude pezzi avversari, ma fissa la struttura: il suo valore dipende da ciò che segue. La domanda chiave è sempre la stessa: quando una linea si apre, chi avrà i pezzi pronti per usarla?"
+ },
+ {
+  "id": "struttura-scheveningen",
+  "titolo": "La struttura Scheveningen",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-ridotto"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4.",
+  "spiegazione": "Nella struttura Scheveningen i pedoni neri in d6 ed e6 fronteggiano il pedone bianco in e4, dopo la scomparsa del pedone c nero e del pedone d bianco. È un centro piccolo ma solido, che lascia al Nero la scelta del momento per rompere con ...d5 o ...e5 o per premere sulla colonna c. Il Bianco ha più spazio e di solito cerca l'attacco con f4 ed e5, o con g4.\n\nL'avanzata e5 guadagna tempo contro il Cavallo f6 e apre diagonali, ma il pedone che avanza si allontana dalla propria base: se il Nero scambia in e5 e il Bianco riprende con il pedone f, il pedone e5 resta isolato e va sostenuto dai pezzi."
+ },
+ {
+  "id": "struttura-boleslavsky",
+  "titolo": "La struttura Boleslavsky",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "case-deboli",
+   "pedone-arretrato"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato.",
+  "spiegazione": "Nella struttura Boleslavsky il Nero scambia il pedone c con il pedone d del Bianco e gioca ...e5 con il pedone ancora in d6. Guadagna spazio, controlla d4 ed f4 e ottiene gioco attivo. In cambio accetta due debolezze: la casa d5, che nessun pedone nero può più attaccare, e il pedone arretrato in d6.\n\nTutta la lotta ruota intorno a d5. Il Bianco deve eliminare o deviare i difensori di quella casa, l'Alfiere in e6 e i Cavalli, prima di installarvi un pezzo: se la occupa troppo presto, il Nero scambia e non resta nulla. Il Nero prepara ...d5: se riesce a farlo in buone condizioni, la debolezza sparisce e il pedone e diventa una forza."
+ },
+ {
+  "id": "centro-spagnola-chiusa",
+  "titolo": "Il centro della Spagnola chiusa",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-chiuso"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna.",
+  "spiegazione": "Nella Spagnola chiusa l'avanzata d5 fissa il centro: pedone bianco in d5 contro pedone nero in d6, con i pedoni e4 ed e5, se ancora presenti, bloccati. Il Bianco ha più spazio e può manovrare con calma dietro i pedoni: i Cavalli puntano all'ala di Re, soprattutto alla casa f5, e le Torri arrivano per la terza traversa. Il Nero cerca controgioco sull'ala di Donna con ...c4, ...b4 o aprendo la colonna c.\n\nIl blocco d5-e4 contro d6-e5 somiglia a quello di un'Indiana di Re chiusa, con i colori invertiti nei ruoli. Ma la posizione dei pezzi, le rotture disponibili e lo spazio sulle ali possono condurre a piani diversi. Prima di scegliere si guarda quali pedoni restano al centro, dove sono i pedoni c e quali colonne possono usare le Torri."
+ },
+ {
+  "id": "vantaggio-di-spazio",
+  "titolo": "Il vantaggio di spazio",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "centro-ridotto"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Lo spazio vale ciò che permette ai pezzi: più case, strade da un'ala all'altra, meno spazio per l'avversario.",
+  "spiegazione": "Il vantaggio di spazio vale ciò che permette ai pezzi: più case dove sistemarli, strade più facili da un'ala all'altra e meno spazio per i pezzi avversari. Non basta contare i pedoni avanzati: si guarda quali case restano disponibili e quali rotture possono cambiare la struttura.\n\nChi ha meno spazio cerca scambi o una rottura che liberi la posizione. Chi ha più spazio tiene i pezzi che mantengono la restrizione e si prepara ad aprire una linea utilizzabile dalle proprie Torri. Lo spazio è un vantaggio che va convertito in qualcosa di concreto: una colonna aperta, un'invasione, un passato."
+ },
+ {
+  "id": "vantaggio-di-sviluppo",
+  "titolo": "Il vantaggio di sviluppo",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "sviluppo-centro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Più pezzi pronti a partecipare, prima dell'avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo.",
+  "spiegazione": "Un vantaggio di sviluppo significa avere più pezzi in grado di partecipare, prima dell'avversario. Il suo valore dipende dalle linee aperte e dalla sicurezza dei Re: tre pezzi sviluppati dietro un centro bloccato non sono lo stesso di tre attaccanti davanti a un Re non arroccato. È un vantaggio temporaneo: se l'avversario completa lo sviluppo, scompare.\n\nPer questo va usato presto, aprendo il centro o creando minacce che guadagnano tempo e gli impediscono di finire lo sviluppo. A volte conviene dare materiale, ma solo se i pezzi rimasti possono agire subito. Può anche trasformarsi in qualcosa di duraturo: spazio, un pedone in più o un finale superiore."
+ },
+ {
+  "id": "iniziativa",
+  "titolo": "L'iniziativa",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "vantaggio-di-sviluppo"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione.",
+  "spiegazione": "Avere l'iniziativa significa costringere l'avversario a rispondere ai nostri piani invece di realizzare i suoi. Non coincide sempre con un vantaggio, e non richiede di dare scacco a ogni mossa: a volte il modo migliore di mantenerla è portare un altro pezzo o aprire una linea.\n\nPer conservarla si concatenano minacce che migliorano anche la posizione: ogni risposta obbligata dell'avversario deve dare il tempo di portare un altro pezzo. Per neutralizzarla il difensore cerca di scambiare gli attaccanti, chiudere le linee o creare controgioco. Quando si è dato materiale il tempo è decisivo: se l'avversario riesce a coordinarsi, il materiale in più alla fine si farà sentire."
+ },
+ {
+  "id": "vantaggi-statici-dinamici",
+  "titolo": "Vantaggi statici e dinamici",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "iniziativa"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
+  "spiegazione": "Un vantaggio statico mantiene il valore per molte mosse: materiale in più, un pedone debole nel campo avversario, una casa forte, la coppia degli Alfieri. Un vantaggio dinamico dipende da attività e tempo: sviluppo migliore, pezzi coordinati contro il Re, iniziativa. Il primo si gestisce con calma; il secondo va usato presto, perché sparisce se l'avversario si riorganizza.\n\nLa distinzione è una guida. Un'iniziativa può trasformarsi in un vantaggio duraturo, e un pedone in più può andare perso se il Re è esposto. Per valutare una posizione si pesano entrambe le cose e si calcola se il lato attivo può agire prima che l'altro si consolidi."
+ },
+ {
+  "id": "attivita-coordinazione-pezzi",
+  "titolo": "Attività e coordinazione dei pezzi",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "vantaggi-statici-dinamici"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli.",
+  "spiegazione": "Un pezzo attivo ha opzioni utili; più pezzi coordinati combinano quelle opzioni e creano minacce che nessuno produrrebbe da solo. La coordinazione si riconosce dai ruoli: un pezzo elimina un difensore, un altro occupa la linea aperta, un terzo controlla le case di fuga. Perciò non basta contare gli attaccanti o portarli vicino al Re: bisogna verificare che non si intralcino, che possano entrare con tempo e che l'avversario non abbia uno scambio che smonta l'attacco.\n\nSpesso la mossa decisiva non è muovere ancora il pezzo più attivo, ma portare quello che non partecipa ancora."
+ },
+ {
+  "id": "sicurezza-del-re",
+  "titolo": "La sicurezza del Re",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "debolezze-re-arroccato"
+  ],
+  "temi": [
+   "middlegame",
+   "exposedKing"
+  ],
+  "descrizione": "Dipende dalle minacce che l'avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga.",
+  "spiegazione": "La sicurezza del Re dipende dalle minacce che l'avversario può creare, non solo dalla casa in cui sta. Un Re arroccato può essere in pericolo se davanti a lui si aprono colonne e mancano difensori; un Re al centro, o perfino avanzato, può sopravvivere se le linee che portano a lui sono controllate e i pezzi nemici non riescono a coordinarsi.\n\nPer valutarla si contano gli scacchi disponibili, le rotture possibili, le case di fuga e i pezzi che possono unirsi all'attacco. Conta anche il controgioco: un difensore che minaccia il Re avversario costringe l'attaccante a pensare al proprio."
+ },
+ {
+  "id": "debolezze-permanenti-temporanee",
+  "titolo": "Debolezze permanenti e temporanee",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-isolato",
+   "pedone-arretrato"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito.",
+  "spiegazione": "Una debolezza conta solo se l'avversario può attaccarla o usarla. Le debolezze di pedone tendono a essere durature, perché un pedone non torna indietro: un isolato, un arretrato o una casa senza protezione di pedoni possono restare anche dopo gli scambi di pezzi. Non sono immutabili: una rottura, uno scambio di pedoni o una trasformazione della struttura possono eliminarle o ridurne l'importanza.\n\nAltre sono temporanee: un pezzo mal piazzato, un Re non ancora arroccato, una coordinazione incompleta. Spariscono in poche mosse se l'avversario ha tempo. Ne deriva una regola pratica: una debolezza temporanea richiede azione prima che l'avversario la corregga; una duratura consente di preparare l'attacco. Non significa perdere tempo: bisogna controllare che l'avversario non possa liberarsi."
+ },
+ {
+  "id": "squilibri-posizionali",
+  "titolo": "Gli squilibri posizionali",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "vantaggi-statici-dinamici"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Spazio contro attività, struttura contro coppia degli Alfieri, materiale contro iniziativa: si sceglie quali sfruttare e quanto presto.",
+  "spiegazione": "Uno squilibrio è una differenza significativa tra le due posizioni: spazio contro attività, struttura migliore contro coppia degli Alfieri, materiale contro iniziativa, passati contro un pezzo. Quasi ogni posizione interessante ne ha più d'uno insieme. Valutare non vuol dire fare un elenco, ma decidere quali si possono sfruttare e con che rapidità.\n\nIl piano giusto è quello che accresce il valore dei propri squilibri e riduce quello degli avversari. Un vantaggio in un settore può convivere con uno svantaggio in un altro: decide quale dei due si fa sentire per primo."
+ },
+ {
+  "id": "aprire-o-chiudere",
+  "titolo": "Aprire o chiudere la posizione",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "tensione-centrale"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Si decide quali pezzi potranno agire dopo: aprire favorisce chi ha i pezzi pronti, chiudere dà tempo per riorganizzarsi.",
+  "spiegazione": "Aprire o chiudere la posizione significa decidere quali pezzi potranno agire dopo. Aprire le linee favorisce chi ha i pezzi pronti a usarle; chiudere dà tempo per riorganizzarsi e fissa i pedoni, ma l'avversario può cercare un altro punto di contatto e aprire in un altro settore.\n\nPrima di scambiare o avanzare un pedone si immagina la posizione dopo tutte le catture: quale colonna si libera, quale diagonale si sgombera e chi arriva per primo alle case d'entrata. Una linea aperta non vale nulla in sé: vale quanto i pezzi che possono occuparla."
+ },
+ {
+  "id": "trasformare-i-vantaggi",
+  "titolo": "Trasformare i vantaggi",
+  "livello": 6,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "aprire-o-chiudere",
+   "iniziativa"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Lo spazio diventa una colonna aperta, la colonna un'invasione, l'invasione materiale o attacco: saper quando trasformare vale quanto ottenere il vantaggio.",
+  "spiegazione": "Un vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi."
  }
 ]

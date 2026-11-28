@@ -128,5 +128,2606 @@
    "87": "Il Nero abbandona: il Bianco ha un pedone in più e una posizione che gioca da sola."
   },
   "fonte": "Sequenza di mosse (fatto storico) ricostruita e verificata come legale con chess.js; da confrontare con un database di partite. Presentazione e commenti scritti per il progetto."
+ },
+ {
+  "id": "botvinnik-vidmar-1936",
+  "titolo": "Botvinnik – Vidmar",
+  "bianco": "Botvinnik",
+  "nero": "Vidmar",
+  "luogo": "Nottingham",
+  "anno": 1936,
+  "livello": 5,
+  "temi": [
+   "Il pedone isolato"
+  ],
+  "argomento": "pedone-isolato",
+  "intro": "Una partita che mostra bene il tema «Il pedone isolato»: un pedone senza pedoni amici sulle colonne vicine: dà spazio e iniziativa, ma non può essere difeso da altri pedoni.",
+  "mosse": "c4 e6 Nf3 d5 d4 Nf6 Bg5 Be7 Nc3 O-O e3 Nbd7 Bd3 c5 O-O cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 Qd3 Nbd5 Ne5 Bc6 Rad1 Nb4 Qh3 Bd5 Nxd5 Nbxd5 f4 Rc8 f5 exf5 Rxf5 Qd6 Nxf7 Rxf7 Bxf6 Bxf6 Rxd5 Qc6 Rd6 Qe8 Rd7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "bernstein-capablanca-1914",
+  "titolo": "Bernstein – Capablanca",
+  "bianco": "Bernstein",
+  "nero": "Capablanca",
+  "luogo": "Moscow",
+  "anno": 1914,
+  "livello": 4,
+  "temi": [
+   "I pedoni sospesi"
+  ],
+  "argomento": "pedoni-sospesi",
+  "intro": "Una partita che mostra bene il tema «I pedoni sospesi»: due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano.",
+  "mosse": "d4 d5 Nf3 Nf6 c4 e6 Nc3 Be7 Bg5 O-O e3 Nbd7 Rc1 b6 cxd5 exd5 Qa4 Bb7 Ba6 Bxa6 Qxa6 c5 Bxf6 Nxf6 dxc5 bxc5 O-O Qb6 Qe2 c4 Rfd1 Rfd8 Nd4 Bb4 b3 Rac8 bxc4 dxc4 Rc2 Bxc3 Rxc3 Nd5 Rc2 c3 Rdc1 Rc5 Nb3 Rc6 Nd4 Rc7 Nb5 Rc5 Nxc3 Nxc3 Rxc3 Rxc3 Rxc3 Qb2 Qxb2 Rd1#",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kasparov-torre-1981",
+  "titolo": "Kasparov – Torre",
+  "bianco": "Kasparov",
+  "nero": "Torre",
+  "luogo": "Moscow",
+  "anno": 1981,
+  "livello": 4,
+  "temi": [
+   "I pedoni sospesi"
+  ],
+  "argomento": "pedoni-sospesi",
+  "intro": "Una partita che mostra bene il tema «I pedoni sospesi»: due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5 O-O c5 dxc5 Bxc3 bxc3 bxc5 Rb1 Qe7 Qb3 Bc6 Qa3 Rc8 Nd4 Rc7 Nb3 Nd7 Rfd1 Nb6 Bf3 Bb7 Na5 Rd8 Nxb7 Rxb7 h3 Rbd7 Rb5 Rc7 Qb3 Rcd7 a4 d4 exd4 cxd4 a5 Nc8 cxd4 Rxd4 Rxd4 Rxd4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "anand-carlsen-2013",
+  "titolo": "Anand – Carlsen",
+  "bianco": "Anand",
+  "nero": "Carlsen",
+  "luogo": "World Championship, Chennai",
+  "anno": 2013,
+  "livello": 4,
+  "temi": [
+   "I pedoni doppiati"
+  ],
+  "argomento": "pedoni-doppiati",
+  "intro": "Una partita che mostra bene il tema «I pedoni doppiati»: due pedoni dello stesso colore sulla stessa colonna: né buoni né cattivi in sé, dipende da cosa si ottiene in cambio.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O Re8 Re1 a6 Ba4 b5 Bb3 d6 Bg5 Be6 Nbd2 h6 Bh4 Bxb3 axb3 Nb8 h3 Nbd7 Nh2 Qe7 Ndf1 Bb6 Ne3 Qe6 b4 a5 bxa5 Bxa5 Nhg4 Bb6 Bxf6 Nxf6 Nxf6+ Qxf6 Qg4 Bxe3 fxe3 Qe7 Rf1 c5 Kh2 c4 d4 Rxa1 Rxa1 Qb7 Rd1 Qc6 Qf5 exd4 Rxd4 Rxe4 Qf3 Qc7 Kh1 Qe7 Qg4 Kh7 Qf4 g6 Kh2 Kg7 Qf3 Re6 Qg3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kasparov-yermolinsky-1996",
+  "titolo": "Kasparov – Yermolinsky",
+  "bianco": "Kasparov",
+  "nero": "Yermolinsky",
+  "luogo": "Yerevan Olympiad",
+  "anno": 1996,
+  "livello": 4,
+  "temi": [
+   "Il pedone arretrato"
+  ],
+  "argomento": "pedone-arretrato",
+  "intro": "Una partita che mostra bene il tema «Il pedone arretrato»: un pedone che i vicini hanno superato e che non può più essere difeso né spinto in sicurezza: bersaglio ideale sulla colonna semiaperta.",
+  "mosse": "d4 Nf6 c4 Nc6 Nf3 e6 a3 d5 Nc3 a6 cxd5 exd5 Bg5 Be7 e3 h6 Bh4 O-O Bd3 Be6 O-O Nd7 Bg3 Bd6 Rc1 Bxg3 hxg3 Ne7 Na4 c6 Qc2 a5 b4 b5 Nc5 Nb6 bxa5 Nc4 a6 Bc8 a4 Bxa6 Ra1 Qd6 axb5 Bxb5 Qc3 Qc7 Rfb1 Nd6 Bc2 Nb7 Nxb7 Qxb7 Qc5 Rfb8 Ne5 Rxa1 Rxa1 Nc8 g4 Nb6 Bf5 Rd8 Rb1 Na4 Qc2 Nb6 Bh7+ Kh8 Bd3 Bxd3 Qxd3 f6 Ng6+ Kg8 Qf5 Re8 Nf4 Qc7 Qg6 Re7 Nh5 Nd7 Rc1 Nf8 Qc2 Re6 Nf4 Rd6 Ra1 Qc8 Qc5 Rd8 Qb6 Rd6 Ra7 Qxg4 Qb8 Rd7 f3 Qf5 g4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-capablanca-1938",
+  "titolo": "Botvinnik – Capablanca",
+  "bianco": "Botvinnik",
+  "nero": "Capablanca",
+  "luogo": "AVRO Tournament",
+  "anno": 1938,
+  "livello": 4,
+  "temi": [
+   "Il pedone passato protetto"
+  ],
+  "argomento": "pedone-passato-protetto",
+  "intro": "Una partita che mostra bene il tema «Il pedone passato protetto»: un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "topalov-kramnik-1998",
+  "titolo": "Topalov – Kramnik",
+  "bianco": "Topalov",
+  "nero": "Kramnik",
+  "luogo": "Linares",
+  "anno": 1998,
+  "livello": 4,
+  "temi": [
+   "Il pedone passato protetto"
+  ],
+  "argomento": "pedone-passato-protetto",
+  "intro": "Una partita che mostra bene il tema «Il pedone passato protetto»: un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5 b4 c6 O-O a5 b5 c5 Re1 Re8 Rc1 Nd7 g3 Nf8 Na4 c4 Bf1 Qd6 Bg2 Rad8 h4 Ne6 Nc3 g6 Nd2 Ba8 h5 g5 Nf1 Be7 g4 Qd7 Ng3 Ng7 a4 Bb4 Bh3 Bb7 Qc2 Bd6 Nf5 Nxf5 gxf5 Bb4 Kg2 Qd6 f3 Re7 Re2 Rde8 Rce1 Qf6 Bg4 Bd6 Qd1 Bb4 Qc2 Rd8 Rd1 Bc8 e4 Bxc3 e5 Rxe5 dxe5 Bxe5 Rde1 Bc7 Re8+ Kg7 Rxd8 Bxd8 Rd1 Bb7 f4 d4+ Bf3 d3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "karpov-dolmatov-1980",
+  "titolo": "Karpov – Dolmatov",
+  "bianco": "Karpov",
+  "nero": "Dolmatov",
+  "luogo": "IBM Tournament, Amsterdam",
+  "anno": 1980,
+  "livello": 4,
+  "temi": [
+   "Le maggioranze di pedoni"
+  ],
+  "argomento": "maggioranze-pedonali",
+  "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni»: avere più pedoni dell'avversario su un'ala serve a creare un pedone passato: si avanza prima il candidato.",
+  "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2 Rb8 Be2 Bg5 O-O Be6 Qd3 Qd7 Qg3 f6 Rfd1 a5 Na3 Na7 h3 Kh8 Bg4 Rfc8 Bxe6 Qxe6 Qd3 Rc5 Nc2 g6 b4 axb4 Ncxb4 Rb7 a4 bxa4 Rxa4 f5 Ra6 Nc8 Ra8 Kg7 Qe2 fxe4 Qxe4 Qf5 Qe2 Rf7 c4 Bh4 Rf1 Ne7 Ra6 Qd7 Qe4 Nxd5 Nxd5 Be7 Rfa1 Bf8 Qe2 Rc6 R6a3 Rc5 Rf3 Rxf3 Qxf3 Qf7 Qg4 h5 Qe4 Rc8 Ra3 Qf5 Ra7+ Kh6 Qe3+ g5 Qe2 Rb8 g4 hxg4 hxg4 Qb1+ Kg2 Rb7 Rxb7 Qxb7 Qf3 Qc8 Qf6+ Kh7 Qf7+ Kh8 Nf6 Qxg4+ Nxg4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "gelfand-carlsen-2013",
+  "titolo": "Gelfand – Carlsen",
+  "bianco": "Gelfand",
+  "nero": "Carlsen",
+  "luogo": "Candidates Tournament, London",
+  "anno": 2013,
+  "livello": 4,
+  "temi": [
+   "Le maggioranze di pedoni"
+  ],
+  "argomento": "maggioranze-pedonali",
+  "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni»: avere più pedoni dell'avversario su un'ala serve a creare un pedone passato: si avanza prima il candidato.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Nbd7 Bg5 c6 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 bxc3 Ba3 Rc2 b6 Bd3 Ba6 O-O Bxd3 Qxd3 O-O e4 Rfe8 e5 h6 Bh4 c5 Nd2 cxd4 cxd4 Rac8 Nc4 Qb5 f4 Rc7 Qxa3 Rxc4 Rxc4 Qxc4 Bf2 Qc7 Rc1 Qb7 Qd6 Nf8 g3 Rc8 Rxc8 Qxc8 d5 exd5 Qxd5 g6 Kg2 Ne6 Qf3 Kg7 a3 h5 h4 Qc2 Qb7 Qa4 Qf3 b5 f5 gxf5 Qxf5 Qxa3 Qxh5 a5 Qg4+ Kf8 h5 Qc1 Qe4 b4 Be3 Qc7 Qa8+ Kg7 h6+ Kh7 Qe4+ Kg8 Qa8+ Qd8 Qxd8+ Nxd8 Kf3 a4 Ke4 Nc6 Bc1 Na5 Bd2 b3 Kd3 Nc4 Bc3 a3 Kxc4 b2 Bxb2 axb2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-salwe-1911",
+  "titolo": "Nimzowitsch – Salwe",
+  "bianco": "Nimzowitsch",
+  "nero": "Salwe",
+  "luogo": "Karlsbad",
+  "anno": 1911,
+  "livello": 4,
+  "temi": [
+   "Le catene di pedoni"
+  ],
+  "argomento": "catene-di-pedoni",
+  "intro": "Una partita che mostra bene il tema «Le catene di pedoni»: una diagonale di pedoni che si difendono: si attacca dalla parte verso cui punta e si colpisce la base.",
+  "mosse": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 Bd7 dxc5 Bxc5 O-O f6 b4 Be7 Bf4 fxe5 Nxe5 Nxe5 Bxe5 Nf6 Nd2 O-O Nf3 Bd6 Qe2 Rac8 Bd4 Qc7 Ne5 Be8 Rae1 Bxe5 Bxe5 Qc6 Bd4 Bd7 Qc2 Rf7 Re3 b6 Rg3 Kh8 Bxh7 e5 Bg6 Re7 Re1 Qd6 Be3 d4 Bg5 Rxc3 Rxc3 dxc3 Qxc3 Kg8 a3 Kf8 Bh4 Be8 Bf5 Qd4 Qxd4 exd4 Rxe7 Kxe7 Bd3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "carlsen-kramnik-2013",
+  "titolo": "Carlsen – Kramnik",
+  "bianco": "Carlsen",
+  "nero": "Kramnik",
+  "luogo": "Tal Memorial, Moscow",
+  "anno": 2013,
+  "livello": 4,
+  "temi": [
+   "Le isole di pedoni"
+  ],
+  "argomento": "isole-di-pedoni",
+  "intro": "Una partita che mostra bene il tema «Le isole di pedoni»: meno isole significano struttura migliore, ma spesso le isole sono il prezzo di un vantaggio altrove.",
+  "mosse": "d4 Nf6 Bg5 d5 e3 c5 Bxf6 gxf6 dxc5 e6 Nf3 Nd7 c4 dxc4 c6 Nb6 Nbd2 c3 bxc3 bxc6 Qc2 Bg7 Bd3 f5 e4 Qf6 Rc1 O-O O-O c5 Rfe1 Rd8 a4 c4 Bf1 fxe4 Nxe4 Qf5 Nd4 Bxd4 cxd4 Bb7 Nc5 Qxc2 Rxc2 Bc6 a5 Rxd4 axb6 axb6 Nxe6 fxe6 Bxc4 Bd7 h3 Kf7 Bb3 Ke7 Rce2 Rd6 Re4 Ra3 R1e3 h5 Rh4 Be8 Kh2 Bg6 Rb4 Kf6 Kg3 e5 Kh4 Rd4+ Rxd4 exd4 Re6+ Kg7 Rxb6 d3 Bd1 Ra2 Kg3 h4+ Kxh4 Rxf2 Kg3 Rf6 Rxf6 Kxf6 Kf4 d2 Ke3 Ke5 g3 Bf5 h4 Be6 Kxd2 Ke4 Ke2 Bg4+ Ke1 Be6 Kf2 Ke5 Ke3 Bd7 Bc2 Bg4 Bg6 Bd7 h5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "malakhov-narciso-dublan-2004",
+  "titolo": "Malakhov – Narciso Dublan",
+  "bianco": "Malakhov",
+  "nero": "Narciso Dublan",
+  "luogo": "Spanish Team Championship, Sanxenxo",
+  "anno": 2004,
+  "livello": 4,
+  "temi": [
+   "Le strutture simmetriche"
+  ],
+  "argomento": "strutture-simmetriche",
+  "intro": "Una partita che mostra bene il tema «Le strutture simmetriche»: senza debolezze nei pedoni decidono i pezzi: si migliora la posizione e poi si rompe la simmetria al momento giusto.",
+  "mosse": "Nf3 d5 d4 Nf6 c4 dxc4 e3 e6 Bxc4 a6 O-O c5 dxc5 Qxd1 Rxd1 Bxc5 Be2 Nbd7 Nbd2 b6 Nc4 Bb7 b3 Bd5 Bb2 Ke7 Nce5 Nxe5 Nxe5 Bb7 Nd3 Bd6 f3 Rhc8 e4 Bc7 Rac1 g6 Ne5 b5 a4 Bxe5 Bxe5 bxa4 bxa4 Bc6 Bd6+ Ke8 Rd4 Nd7 Rdc4 Bb7 Rc7 Kd8 a5 Rab8 Bd1 Ba8 Ba4 Rb2 Rd1 Rb7 Rxb7 Bxb7 Be7+ Kxe7 Rxd7+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-yates-1922",
+  "titolo": "Alekhine – Yates",
+  "bianco": "Alekhine",
+  "nero": "Yates",
+  "luogo": "London",
+  "anno": 1922,
+  "livello": 4,
+  "temi": [
+   "Case deboli e avamposti"
+  ],
+  "argomento": "case-deboli",
+  "intro": "Una partita che mostra bene il tema «Case deboli e avamposti»: una casa che nessun pedone amico può più controllare: l'avversario può installarci un pezzo che non si scaccia.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7 Rc1 c6 Qc2 Re8 Bd3 dxc4 Bxc4 Nd5 Ne4 f5 Bxe7 Qxe7 Ned2 b5 Bxd5 cxd5 O-O a5 Nb3 a4 Nc5 Nxc5 Qxc5 Qxc5 Rxc5 b4 Rfc1 Ba6 Ne5 Reb8 f3 b3 a3 h6 Kf2 Kh7 h4 Rf8 Kg3 Rfb8 Rc7 Bb5 R1c5 Ba6 R5c6 Re8 Kf4 Kg8 h5 Bf1 g3 Ba6 Rf7 Kh7 Rcc7 Rg8 Nd7 Kh8 Nf6 Rgf8 Rxg7 Rxf6 Ke5 Rf7 Rgxf7 Kg8 Rg7+ Kh8 Rh7+ Kg8",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "lasker-capablanca-1914",
+  "titolo": "Lasker – Capablanca",
+  "bianco": "Lasker",
+  "nero": "Capablanca",
+  "luogo": "St Petersburg",
+  "anno": 1914,
+  "livello": 4,
+  "temi": [
+   "Gli avamposti"
+  ],
+  "argomento": "avamposti",
+  "intro": "Una partita che mostra bene il tema «Gli avamposti»: una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd6 Nc3 Ne7 O-O O-O f4 Re8 Nb3 f6 f5 b6 Bf4 Bb7 Bxd6 cxd6 Nd4 Rad8 Ne6 Rd7 Rad1 Nc8 Rf2 b5 Rfd2 Rde7 b4 Kf7 a3 Ba8 Kf2 Ra7 g4 h6 Rd3 a5 h4 axb4 axb4 Rae7 Kf3 Rg8 Kf4 g6 Rg3 g5+ Kf3 Nb6 hxg5 hxg5 Rh3 Rd7 Kg3 Ke8 Rdh1 Bb7 e5 dxe5 Ne4 Nd5 N6c5 Bc8 Nxd7 Bxd7 Rh7 Rf8 Ra1 Kd8 Ra8+ Bc8 Nc5 Ne7 Ne6+ Kd7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "karpov-kasparov-1985",
+  "titolo": "Karpov – Kasparov",
+  "bianco": "Karpov",
+  "nero": "Kasparov",
+  "luogo": "World Championship, Moscow",
+  "anno": 1985,
+  "livello": 4,
+  "temi": [
+   "Gli avamposti"
+  ],
+  "argomento": "avamposti",
+  "intro": "Una partita che mostra bene il tema «Gli avamposti»: una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
+  "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3 d5 cxd5 exd5 exd5 Nb4 Be2 Bc5 O-O O-O Bf3 Bf5 Bg5 Re8 Qd2 b5 Rad1 Nd3 Nab1 h6 Bh4 b4 Na4 Bd6 Bg3 Rc8 b3 g5 Bxd6 Qxd6 g3 Nd7 Bg2 Qf6 a3 a5 axb4 axb4 Qa2 Bg6 d6 g4 Qd2 Kg7 f3 Qxd6 fxg4 Qd4+ Kh1 Nf6 Rf4 Ne4 Qxd3 Nf2+ Rxf2 Bxd3 Rfd2 Qe3 Rxd3 Rc1 Nb2 Qf2 Nd2 Rxd1+ Nxd1 Re1+ Nf1 Rxf1+ Bxf1 Qxf1#",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "lasker-janowsky-1909",
+  "titolo": "Lasker – Janowsky",
+  "bianco": "Lasker",
+  "nero": "Janowsky",
+  "luogo": "World Championship, Paris",
+  "anno": 1909,
+  "livello": 5,
+  "temi": [
+   "I complessi di colore"
+  ],
+  "argomento": "complessi-di-colore",
+  "intro": "Una partita che mostra bene il tema «I complessi di colore»: un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Bg4 Nc3 Qxd4 Nxd4 O-O-O Be3 Bb4 Ne2 Bxe2 Kxe2 Bxc3 bxc3 Nf6 f3 Nd7 Rad1 Ne5 Rd4 b6 f4 Nd7 Rhd1 c5 R4d3 Nb8 Kf3 Rde8 f5 f6 g4 Re7 Bf4 Rhe8 Re3 Nc6 g5 Na5 h4 Nc4 Re2 Rf7 Rg1 Kd7 h5 Nd6 h6 fxg5 Rxg5 g6 fxg6 hxg6 Rxg6 Ref8 Rg7 Rxg7 hxg7 Rg8 Rg2 Ne8 Be5 Ke6 Kf4 Kf7 Kf5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "sasikiran-iljushin-2005",
+  "titolo": "Sasikiran – Iljushin",
+  "bianco": "Sasikiran",
+  "nero": "Iljushin",
+  "luogo": "World Cup, Khanty-Mansiysk",
+  "anno": 2005,
+  "livello": 5,
+  "temi": [
+   "I complessi di colore"
+  ],
+  "argomento": "complessi-di-colore",
+  "intro": "Una partita che mostra bene il tema «I complessi di colore»: un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più.",
+  "mosse": "d4 e6 c4 f5 g3 Nf6 Bg2 d5 Nf3 c6 Bf4 Be7 Qc2 O-O Nbd2 Nbd7 h4 Ne4 Rb1 h6 Rc1 a5 h5 Bf6 e3 a4 Nh4 Nb6 Bxe4 fxe4 Ng6 Re8 f3 exf3 c5 Nd7 Nxf3 b6 cxb6 Nxb6 O-O Ba6 Rf2 Bb5 Nfe5 Nc4 Ng4 Bg5 N6e5 Nxe5 Nxe5 Qf6 Kh2 Rac8 Bxg5 Qxg5 Qg6 Qxg6 hxg6 Re7 Rcc2 Rf8 g4 Rf6 Kg3 Rc7 Rf4 Kf8 Kh4 Ke7 g5 hxg5+ Kxg5 Rc8 Rh2 Rxf4 exf4 c5 dxc5 d4 Rh7 Rg8 Nf7 d3 Nh6 d2 Nxg8+ Kd7 Rh1 Be2 Nf6+ Kc6 Ne8 e5 fxe5 d1=Q Rxd1 Bxd1 Nxg7 Kd5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "yates-nimzowitsch-1926",
+  "titolo": "Yates – Nimzowitsch",
+  "bianco": "Yates",
+  "nero": "Nimzowitsch",
+  "luogo": "Semmering",
+  "anno": 1926,
+  "livello": 5,
+  "temi": [
+   "Dominare una casa centrale"
+  ],
+  "argomento": "dominio-casa-centrale",
+  "intro": "Una partita che mostra bene il tema «Dominare una casa centrale»: un pezzo installato al centro dove nessun pedone lo scaccia limita tutto l'esercito avversario.",
+  "mosse": "e4 e6 d4 d5 Nc3 Bb4 exd5 exd5 Bd3 Ne7 Ne2 O-O O-O Bg4 f3 Bh5 Nf4 Bg6 Nce2 Bd6 Qe1 c5 dxc5 Bxc5+ Kh1 Nbc6 Bd2 Re8 Nxg6 hxg6 f4 Nf5 c3 d4 c4 Qb6 Rf3 Bb4 a3 Bxd2 Qxd2 a5 Ng1 Re3 Qf2 Rae8 Rd1 Qb3 Rd2 Nd6 c5 Nc4 Bxc4 Qxc4 Rc2 Qd5 Rc1 Qe4 f5 Rxf3 Nxf3 Qxf5 b4 axb4 axb4 Nxb4 Qxd4 Nd3 Rc2 Rc8 Rc3 Nxc5 h4 b6 Ng5 Rf8 Rf3 Qd7 Qc4 Ne6 Rd3 Qc8 Qb5 Qc1+ Kh2 Qf4+ g3 Qf2+ Kh1 Qf1+ Kh2 Nc5 Rb3 Qf2+ Kh3 Nxb3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "fischer-bolbochan-1962",
+  "titolo": "Fischer – Bolbochan",
+  "bianco": "Fischer",
+  "nero": "Bolbochan",
+  "luogo": "Stockholm Interzonal",
+  "anno": 1962,
+  "livello": 5,
+  "temi": [
+   "Il buco in d5"
+  ],
+  "argomento": "buco-in-d5",
+  "intro": "Una partita che mostra bene il tema «Il buco in d5»: nelle strutture siciliane con ...e5 la casa d5 non è più difendibile dai pedoni neri: si scambiano i difensori e si occupa.",
+  "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 Nc6 g4 Nxd4 Qxd4 e5 Qd3 Be7 g5 Nd7 Be3 Nc5 Qd2 Be6 O-O-O O-O f3 Rc8 Kb1 Nd7 h4 b5 Bh3 Bxh3 Rxh3 Nb6 Bxb6 Qxb6 Nd5 Qd8 f4 exf4 Qxf4 Qd7 Qf5 Rcd8 Ra3 Qa7 Rc3 g6 Qg4 Qd7 Qf3 Qe6 Rc7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kasparov-shirov-1994",
+  "titolo": "Kasparov – Shirov",
+  "bianco": "Kasparov",
+  "nero": "Shirov",
+  "luogo": "Horgen",
+  "anno": 1994,
+  "livello": 5,
+  "temi": [
+   "Il buco in d5"
+  ],
+  "argomento": "buco-in-d5",
+  "intro": "Una partita che mostra bene il tema «Il buco in d5»: nelle strutture siciliane con ...e5 la casa d5 non è più difendibile dai pedoni neri: si scambiano i difensori e si occupa.",
+  "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Ndb5 d6 Bf4 e5 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 Bb7 Nc2 Nb8 a4 bxa4 Rxa4 Nd7 Rb4 Nc5 Rxb7 Nxb7 b4 Bg5 Na3 O-O Nc4 a5 Bd3 axb4 cxb4 Qb8 h4 Bh6 Ncb6 Ra2 O-O Rd2 Qf3 Qa7 Nd7 Nd8 Nxf8 Kxf8 b5 Qa3 Qf5 Ke8 Bc4 Rc2 Qxh7 Rxc4 Qg8+ Kd7 Nb6+ Ke7 Nxc4 Qc5 Ra1 Qd4 Ra3 Bc1 Ne3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "leonhardt-nimzowitsch-1912",
+  "titolo": "Leonhardt – Nimzowitsch",
+  "bianco": "Leonhardt",
+  "nero": "Nimzowitsch",
+  "luogo": "San Sebastian",
+  "anno": 1912,
+  "livello": 5,
+  "temi": [
+   "Il blocco del pedone passato"
+  ],
+  "argomento": "blocco-pedone-passato",
+  "intro": "Una partita che mostra bene il tema «Il blocco del pedone passato»: un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove.",
+  "mosse": "e4 e5 Nf3 d6 d4 Nf6 Nc3 exd4 Nxd4 Be7 Be2 O-O O-O Nc6 Nxc6 bxc6 b3 d5 e5 Ne8 f4 f5 Be3 g6 Na4 Ng7 Qd2 Qd7 Qa5 Ne6 Rad1 Rd8 Nc5 Bxc5 Bxc5 Bb7 Rf3 Kf7 Rh3 Kg7 Rf1 Re8 Rhf3 Rad8 Rd1 a6 b4 Kh8 Qa3 Rg8 Qc3 Rg7 Kh1 Rdg8 Be3 c5 Rg3 d4 Qa3 g5 Bc4 gxf4 Bxe6 Bxg2+ Kg1 Qxe6 Bxf4 Bb7 bxc5 Qd5 c6 Bxc6 Kf2 Rxg3 Bxg3 Qg2+ Ke1 Bf3 Qxa6 Qg1+ Qf1 Qe3+ Qe2 Qxe2#",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "te-kolste-nimzowitsch-1925",
+  "titolo": "Te Kolste – Nimzowitsch",
+  "bianco": "Te Kolste",
+  "nero": "Nimzowitsch",
+  "luogo": "Baden-Baden",
+  "anno": 1925,
+  "livello": 5,
+  "temi": [
+   "Il blocco del pedone passato"
+  ],
+  "argomento": "blocco-pedone-passato",
+  "intro": "Una partita che mostra bene il tema «Il blocco del pedone passato»: un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove.",
+  "mosse": "e4 Nc6 d4 d5 e5 f6 f4 Bf5 Ne2 e6 Ng3 fxe5 fxe5 Qd7 Nxf5 exf5 Bb5 a6 Be2 g6 O-O Bh6 Bxh6 Nxh6 Qd2 Qg7 Nc3 Ne7 Bf3 Rd8 Ne2 g5 c4 O-O Qb4 c6 g3 f4 gxf4 g4 Bg2 Nhf5 Qb3 dxc4 Qxc4+ Kh8 Qc3 h5 Rad1 h4 Rd3 Nd5 Qd2 Rg8 Bxd5 cxd5 Kh1 g3 hxg3 hxg3 Kg2 Nh4+ Kg1 Rdf8 Nxg3 Qxg3+ Rxg3 Rxg3+ Kh2 Rg7 Qd3 Rfg8 Rf3 Nxf3+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-sorokin-1931",
+  "titolo": "Botvinnik – Sorokin",
+  "bianco": "Botvinnik",
+  "nero": "Sorokin",
+  "luogo": "USSR Championship, Moscow",
+  "anno": 1931,
+  "livello": 5,
+  "temi": [
+   "Eliminare il difensore: la versione strategica"
+  ],
+  "argomento": "eliminare-il-difensore-strategia",
+  "intro": "Una partita che mostra bene il tema «Eliminare il difensore: la versione strategica»: ogni difesa poggia su pochi pezzi precisi: si scambiano, si allontanano o si deviano per lasciare scoperto l'obiettivo.",
+  "mosse": "d4 d5 Nf3 Nf6 c4 e6 Nc3 Nbd7 Bg5 Be7 e3 O-O Bd3 c6 O-O a6 a4 dxc4 Bxc4 c5 dxc5 Bxc5 Qe2 h6 Bh4 Be7 Rfd1 Nh5 Bxe7 Qxe7 Rd2 Nb6 Rad1 Qc5 Ba2 Nf6 e4 e5 Qe3 Qxe3 fxe3 Bg4 a5 Nc8 Rc1 Bxf3 gxf3 Ne7 Nd5 Nc6 Nxf6+ gxf6 Rd7 Rab8 Kf2 Nxa5 Rcc7 Rbc8 Rxf7 Rxc7 Rxc7+ Kh8 Bd5 b5 b3 Rd8 Kg3 f5 Kh4 fxe4 fxe4 Rd6 Kh5 Rf6 h3 Rd6 h4 Rb6 Kg4 Rf6 Ra7 Rb6 Re7 Rd6 Rc7 Rf6 Ra7 Rb6 Rc7 Rf6 Kh5 Rd6 Bf7 Rf6 Bg6 Nxb3 Kxh6 Rf8 Rh7+ Kg8 Rg7+ Kh8 Bf7 Rxf7 Rxf7 Kg8 Kg6 Nd2 Rd7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-freymann-1913",
+  "titolo": "Nimzowitsch – Freymann",
+  "bianco": "Nimzowitsch",
+  "nero": "Freymann",
+  "luogo": "St Petersburg",
+  "anno": 1913,
+  "livello": 5,
+  "temi": [
+   "La sovraprotezione"
+  ],
+  "argomento": "sovraprotezione",
+  "intro": "Una partita che mostra bene il tema «La sovraprotezione»: difendere un punto forte con più pezzi del necessario: i pezzi, senza volerlo, finiscono ben piazzati.",
+  "mosse": "e4 e6 d4 d5 e5 c5 Nf3 cxd4 Qxd4 Nc6 Qf4 Qc7 Bb5 Ne7 O-O Ng6 Qg3 Bd7 Re1 O-O-O Bxc6 bxc6 Bg5 Re8 c4 f6 Bf4 Bb4 Nc3 Rhf8 cxd5 fxe5 dxc6 Bxc6 Bxe5 Nxe5 Nxe5 Bc5 Re2 Bb7 Nb5 Qb6 Rc1 Qxb5 Rec2 Kb8 Rxc5 Rc8 Nd3+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-szekely-1927",
+  "titolo": "Nimzowitsch – Székely",
+  "bianco": "Nimzowitsch",
+  "nero": "Székely",
+  "luogo": "Kecskemét",
+  "anno": 1927,
+  "livello": 5,
+  "temi": [
+   "La sovraprotezione"
+  ],
+  "argomento": "sovraprotezione",
+  "intro": "Una partita che mostra bene il tema «La sovraprotezione»: difendere un punto forte con più pezzi del necessario: i pezzi, senza volerlo, finiscono ben piazzati.",
+  "mosse": "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 Nge7 O-O Ng6 Re1 Qc7 Qg3 Bc5 h4 Kf8 h5 Nge7 h6 g6 a3 a5 Bg5 Ng8 Nbd2 f6 Nb3 b6 exf6 Qxg3 fxg3 Bd6 Bb5 Na7 Nfxd4 Kf7 c4 e5 cxd5 exd4 Be8+ Kf8 f7 Bf5 Nxd4 Bc5 Rad1 Nb5 fxg8=Q+ Rxg8 Bxb5 Kf7 d6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "samisch-nimzowitsch-1923",
+  "titolo": "Sämisch – Nimzowitsch",
+  "bianco": "Sämisch",
+  "nero": "Nimzowitsch",
+  "luogo": "Copenhagen",
+  "anno": 1923,
+  "livello": 5,
+  "temi": [
+   "Imprigionare o dominare un pezzo"
+  ],
+  "argomento": "pezzo-dominato",
+  "intro": "Una partita che mostra bene il tema «Imprigionare o dominare un pezzo»: un pezzo vale quanto le case che ha a disposizione: togliergliele lo rende inutile.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 O-O O-O d5 Ne5 c6 cxd5 cxd5 Bf4 a6 Rc1 b5 Qb3 Nc6 Nxc6 Bxc6 h3 Qd7 Kh2 Nh5 Bd2 f5 Qd1 b4 Nb1 Bb5 Rg1 Bd6 e4 fxe4 Qxh5 Rxf2 Qg5 Raf8 Kh1 R8f5 Qe3 Bd3 Rce1 h6 Bc1 Bxb1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "szabo-bisguier-1955",
+  "titolo": "Szabó – Bisguier",
+  "bianco": "Szabó",
+  "nero": "Bisguier",
+  "luogo": "Buenos Aires",
+  "anno": 1955,
+  "livello": 5,
+  "temi": [
+   "Le debolezze dell'arrocco"
+  ],
+  "argomento": "debolezze-re-arroccato",
+  "intro": "Una partita che mostra bene il tema «Le debolezze dell'arrocco»: ogni avanzata dei pedoni davanti al Re crea case deboli: l'attacco apre linee, elimina il difensore chiave e porta i pezzi pesanti.",
+  "mosse": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 Bd6 e4 dxe4 Nxe4 Nxe4 Bxe4 Nf6 Bc2 Bb4+ Bd2 Bxd2+ Qxd2 O-O Ne5 Qc7 O-O-O c5 Qe3 b6 dxc5 bxc5 g4 Rb8 Rhg1 Qb6 b3 Rb7 g5 Ne8 Bxh7+ Kxh7 Qh3+ Kg8 Rg4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "englisch-steinitz-1883",
+  "titolo": "Englisch – Steinitz",
+  "bianco": "Englisch",
+  "nero": "Steinitz",
+  "luogo": "London",
+  "anno": 1883,
+  "livello": 4,
+  "temi": [
+   "La coppia degli Alfieri"
+  ],
+  "argomento": "coppia-alfieri",
+  "intro": "Una partita che mostra bene il tema «La coppia degli Alfieri»: due Alfieri agiscono su case di entrambi i colori e cambiano ala in una mossa: servono linee aperte e bersagli.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 g6 d4 exd4 Nxd4 Bg7 Be3 Nf6 Nc3 O-O O-O Ne7 Qd2 d5 exd5 Nexd5 Nxd5 Qxd5 Be2 Ng4 Bxg4 Bxg4 Nb3 Qxd2 Nxd2 Rad8 c3 Rfe8 Nb3 b6 h3 Be6 Rfd1 c5 Bg5 f6 Bf4 Kf7 f3 g5 Rxd8 Rxd8 Be3 h6 Re1 f5 f4 Bf6 g3 a5 Nc1 a4 a3 Bc4 Kf2 gxf4 Bxf4 Bg5 Bxg5 hxg5 Ne2 Kf6 h4 gxh4 gxh4 Re8",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "miles-sunye-neto-1994",
+  "titolo": "Miles – Sunye Neto",
+  "bianco": "Miles",
+  "nero": "Sunye Neto",
+  "luogo": "Linares (Mexico)",
+  "anno": 1994,
+  "livello": 4,
+  "temi": [
+   "La coppia degli Alfieri"
+  ],
+  "argomento": "coppia-alfieri",
+  "intro": "Una partita che mostra bene il tema «La coppia degli Alfieri»: due Alfieri agiscono su case di entrambi i colori e cambiano ala in una mossa: servono linee aperte e bersagli.",
+  "mosse": "d4 Nf6 Nf3 e6 c4 Bb4+ Nbd2 b6 a3 Bxd2+ Bxd2 Bb7 e3 O-O Bd3 d6 O-O Nbd7 b4 c5 Bc3 Qe7 Nd2 Rfc8 Rc1 a6 Qe2 d5 dxc5 bxc5 Rfd1 cxb4 axb4 dxc4 Nxc4 Nd5 Bd2 Rab8 Qe1 Ba8 Na5 Rxc1 Rxc1 Qd6 Bf1 Nc7 Nc4 Qe7 e4 Nb5 f3 Rc8 Be3 h6 Qd2 Kh7 Rd1 Rc7 Qb2 e5 Qd2 Qe6 Nd6 Nd4 Bxd4 Qxd6 Be3 Qxd2 Rxd2 Bb7 Rd6 Nb8 Ba7 Nc6 Bb6 Re7 Bc4 f6 Be6 Nxb4 Bc5 a5 Bf5+ g6 Rxf6 Rg7 Be6 Nd3 Bd6 Nf4 Bc4 g5 Bf8 Rc7 Rxh6#",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "tarrasch-teichmann-1912",
+  "titolo": "Tarrasch – Teichmann",
+  "bianco": "Tarrasch",
+  "nero": "Teichmann",
+  "luogo": "San Sebastian",
+  "anno": 1912,
+  "livello": 4,
+  "temi": [
+   "Alfiere buono e alfiere cattivo"
+  ],
+  "argomento": "alfiere-buono-cattivo",
+  "intro": "Una partita che mostra bene il tema «Alfiere buono e alfiere cattivo»: un Alfiere è cattivo quando i suoi pedoni centrali stanno sulle case del suo colore e lo bloccano.",
+  "mosse": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 Qd2 O-O f4 c5 Nf3 Nc6 g3 a6 Bg2 b5 O-O cxd4 Nxd4 Nxd4 Qxd4 Qc5 Qxc5 Nxc5 Ne2 Bd7 Nd4 Rac8 Kf2 Rc7 Ke3 Re8 Rf2 Nb7 Bf1 Na5 b3 h6 Bd3 Nc6 Nxc6 Bxc6 Kd4 Bd7 g4 Bc8 h4 g6 Rh1 Kg7 h5 Rh8 Rfh2 Bd7 g5 hxg5 fxg5 Rxh5 Rxh5 gxh5 Rxh5 Kf8 Rh8+ Ke7 g6 fxg6 Bxg6 b4 Rh7+ Kd8 Bd3 Rc3 Rh8+ Ke7 a3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "keres-botvinnik-1948",
+  "titolo": "Keres – Botvinnik",
+  "bianco": "Keres",
+  "nero": "Botvinnik",
+  "luogo": "World Championship, The Hague and Moscow",
+  "anno": 1948,
+  "livello": 4,
+  "temi": [
+   "Alfiere buono e alfiere cattivo"
+  ],
+  "argomento": "alfiere-buono-cattivo",
+  "intro": "Una partita che mostra bene il tema «Alfiere buono e alfiere cattivo»: un Alfiere è cattivo quando i suoi pedoni centrali stanno sulle case del suo colore e lo bloccano.",
+  "mosse": "c4 e6 g3 d5 Bg2 d4 b4 c5 b5 e5 d3 Bd6 e4 Qc7 Ne2 h5 h4 Nh6 O-O Bg4 f3 Be6 f4 Bg4 f5 Nd7 Nd2 g6 fxg6 fxg6 Nf3 Be7 Rf2 Qd6 Bxh6 Rxh6 Qd2 Rh8 Ng5 Nf6 Re1 Qb6 Nf3 Nd7 Ng5 Rf8 Rxf8+ Bxf8 a4 Bh6 a5 Qf6 Nc1 O-O-O Nb3 Rf8 Ra1 Qe7 Qc1 Kb8 Ra2 Rf7 Qa3 Bxg5 hxg5 Bd1 Qc1 Bxb3 Rb2 Bd1 Qxd1 Qxg5 Qe1 Nf8 Kh2 Qf6 Bh3 Nh7 Qd1 Ng5 b6 h4 Qg4 hxg3+ Kxg3 Rf8 bxa7+ Kxa7 a6 Nxh3 Qxh3 Qf4+ Kg2 Qf1+ Kh2 Rf2+ Rxf2 Qxf2+ Kh1 Qe1+ Kg2 Qe2+ Kg1 Qe3+ Qxe3 dxe3 axb7 Kxb7 Kg2 Kb6 Kf3 Ka5 Kxe3 Kb4 Kd2 g5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "burn-alekhine-1911",
+  "titolo": "Burn – Alekhine",
+  "bianco": "Burn",
+  "nero": "Alekhine",
+  "luogo": "Karlsbad",
+  "anno": 1911,
+  "livello": 5,
+  "temi": [
+   "Cavallo buono contro Alfiere cattivo"
+  ],
+  "argomento": "cavallo-contro-alfiere-cattivo",
+  "intro": "Una partita che mostra bene il tema «Cavallo buono contro Alfiere cattivo»: se i pedoni avversari sono fissi sul colore dell'Alfiere, il Cavallo ha case sicure e bersagli che l'Alfiere non attacca.",
+  "mosse": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Ne4 Bxe7 Qxe7 Bd3 Nxc3 bxc3 c5 Nf3 Nc6 O-O c4 Be2 Bd7 Qd2 b5 Ne1 a5 a3 O-O f4 b4 axb4 axb4 Rxa8 Rxa8 cxb4 Qxb4 c3 Qb3 Bd1 Ra2 Qc1 Qb6 Rf2 Qa7 Rxa2 Qxa2 Nc2 h6 Qa1 Qxa1 Nxa1 Na7 Kf2 Bc6 Ke3 Nb5 Kd2 Kf8 Nc2 Ke7 Ne3 f5 Bf3 Kd7 g4 fxg4 Bxg4 g6 Bd1 Ke7 Ng4 h5 Ne3 Kf7 Ng2 Kg7 Nh4 Be8 Nf3 Kf7 Kc2 Bd7 Kb2 Na7 Ka3 Nc6 Ba4 Ke7 Nh4 Kf7 Bxc6 Bxc6 Kb4 Be8 Nf3 Ke7 Ng5 Bc6 Ka3 Bd7 Kb2 Ba4 Kc1 Bb3 Nf3 Ba4 Nh4 Kf7 Ng2 Bd7 h4 Be8 Kb2 Ba4 Ne3 Ke7 Ka3 Bc6 Kb4 Kd7 Ka5 Kc7 Nc2 Kb7 Nb4 Bd7 Na6 Be8 Nc5+ Kc6 Nxe6 Bd7 Ng5 Bf5 Kb4 Bg4 Ka3 Kd7 Nf7 Be6 Nd6 Kc6 Kb2 Bg4 Kc2 Kd7 Kd2 Ke6 Ke3 Bh3 f5+ gxf5 Kf4 Bg4 Kg5 Bh3 Ne8 Kf7 Nf6 f4 Kxf4 Be6 Kg5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "smyslov-rudakovsky-1945",
+  "titolo": "Smyslov – Rudakovsky",
+  "bianco": "Smyslov",
+  "nero": "Rudakovsky",
+  "luogo": "USSR Championship, Moscow",
+  "anno": 1945,
+  "livello": 5,
+  "temi": [
+   "Cavallo buono contro Alfiere cattivo"
+  ],
+  "argomento": "cavallo-contro-alfiere-cattivo",
+  "intro": "Una partita che mostra bene il tema «Cavallo buono contro Alfiere cattivo»: se i pedoni avversari sono fissi sul colore dell'Alfiere, il Cavallo ha case sicure e bersagli che l'Alfiere non attacca.",
+  "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 Qc7 Qe1 Nxd4 Bxd4 e5 Be3 Be6 f5 Bc4 Bxc4 Qxc4 Bg5 Rfe8 Bxf6 Bxf6 Nd5 Bd8 c3 b5 b3 Qc5+ Kh1 Rc8 Rf3 Kh8 f6 g5 Qh4 Rg8",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "taimanov-averbakh-1953",
+  "titolo": "Taimanov – Averbakh",
+  "bianco": "Taimanov",
+  "nero": "Averbakh",
+  "luogo": "Candidates Tournament, Zurich",
+  "anno": 1953,
+  "livello": 5,
+  "temi": [
+   "Alfieri di colore opposto nel mediogioco"
+  ],
+  "argomento": "alfieri-colore-opposto-mediogioco",
+  "intro": "Una partita che mostra bene il tema «Alfieri di colore opposto nel mediogioco»: nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 b6 O-O Bb7 a3 Bxc3 bxc3 dxc4 Bxc4 c5 Bd3 Nbd7 Re1 Ne4 Bb2 Rc8 c4 Ndf6 Ne5 Rc7 a4 Nd6 a5 Nd7 axb6 axb6 Qh5 g6 Qh6 Nxe5 dxe5 Ne4 Bxe4 Bxe4 Red1 Rd7 Rd6 Bb7 Rad1 Rxd6 exd6 f6 d7 Bc6 h4 Bxd7 h5 gxh5 e4 e5 f4 exf4 Rd6 Qe8 Bxf6 Rf7 Rd5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "gligoric-larsen-1967",
+  "titolo": "Gligoric – Larsen",
+  "bianco": "Gligoric",
+  "nero": "Larsen",
+  "luogo": "Capablanca Memorial, Havana",
+  "anno": 1967,
+  "livello": 5,
+  "temi": [
+   "Alfieri di colore opposto nel mediogioco"
+  ],
+  "argomento": "alfieri-colore-opposto-mediogioco",
+  "intro": "Una partita che mostra bene il tema «Alfieri di colore opposto nel mediogioco»: nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 b6 Bd3 Bb7 Nf3 Ne4 O-O f5 Bxe4 fxe4 Nd2 Bxc3 bxc3 O-O Qg4 Rf5 d5 Rg5 Qf4 exd5 cxd5 Bxd5 c4 Bc6 Nxe4 Rg6 Bb2 Na6 f3 Nb4 Bc3 Nd3 Qf5 Qh4 Nf6+ gxf6 Qxd3 Rh6 h3 Kf7 Rf2 Rg8 Kf1 Rxg2 Rxg2 Qxh3 e4 Rg6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "capablanca-tartakower-1924",
+  "titolo": "Capablanca – Tartakower",
+  "bianco": "Capablanca",
+  "nero": "Tartakower",
+  "luogo": "New York",
+  "anno": 1924,
+  "livello": 5,
+  "temi": [
+   "L'Alfiere superiore al Cavallo"
+  ],
+  "argomento": "alfiere-contro-cavallo",
+  "intro": "Una partita che mostra bene il tema «L'Alfiere superiore al Cavallo»: in posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro.",
+  "mosse": "d4 e6 Nf3 f5 c4 Nf6 Bg5 Be7 Nc3 O-O e3 b6 Bd3 Bb7 O-O Qe8 Qe2 Ne4 Bxe7 Nxc3 bxc3 Qxe7 a4 Bxf3 Qxf3 Nc6 Rfb1 Rae8 Qh3 Rf6 f4 Na5 Qf3 d6 Re1 Qd7 e4 fxe4 Qxe4 g6 g3 Kf8 Kg2 Rf7 h4 d5 cxd5 exd5 Qxe8+ Qxe8 Rxe8+ Kxe8 h5 Rf6 hxg6 hxg6 Rh1 Kf8 Rh7 Rc6 g4 Nc4 g5 Ne3+ Kf3 Nf5 Bxf5 gxf5 Kg3 Rxc3+ Kh4 Rf3 g6 Rxf4+ Kg5 Re4 Kf6 Kg8 Rg7+ Kh8 Rxc7 Re8 Kxf5 Re4 Kf6 Rf4+ Ke5 Rg4 g7+ Kg8 Rxa7 Rg1 Kxd5 Rc1 Kd6 Rc2 d5 Rc1 Rc7 Ra1 Kc6 Rxa4 d6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "chekhover-lasker-1935",
+  "titolo": "Chekhover – Lasker",
+  "bianco": "Chekhover",
+  "nero": "Lasker",
+  "luogo": "Moscow",
+  "anno": 1935,
+  "livello": 5,
+  "temi": [
+   "L'Alfiere superiore al Cavallo"
+  ],
+  "argomento": "alfiere-contro-cavallo",
+  "intro": "Una partita che mostra bene il tema «L'Alfiere superiore al Cavallo»: in posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro.",
+  "mosse": "c4 Nf6 Nc3 e6 Nf3 d5 d4 dxc4 e4 Bb4 Bg5 c5 Bxf6 Qxf6 Bxc4 cxd4 Qxd4 Nc6 Qxf6 gxf6 Rc1 Bd7 O-O Rc8 a3 Bd6 Ne2 Ne5 Nxe5 Bxe5 Bb5 Rxc1 Bxd7+ Kxd7 Rxc1 Rc8 Rxc8 Kxc8 b3 Kc7 Kf1 b5 Ke1 Bb2 a4 bxa4 bxa4 Kc6 Kd2 Kc5 Nc3 Kb4 Nb5 a5 Nd6 Kxa4 Kc2 Be5 Nxf7 Bxh2 Nd8 e5 Nc6 Bg1 f3 Bc5 Nb8 Kb5 g4 Be7 g5 fxg5 Nd7 Bd6 Nf6 Kc4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "ahues-alekhine-1936",
+  "titolo": "Ahues – Alekhine",
+  "bianco": "Ahues",
+  "nero": "Alekhine",
+  "luogo": "Bad Nauheim",
+  "anno": 1936,
+  "livello": 5,
+  "temi": [
+   "Il Cavallo su un avamposto"
+  ],
+  "argomento": "cavallo-su-avamposto",
+  "intro": "Una partita che mostra bene il tema «Il Cavallo su un avamposto»: un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile.",
+  "mosse": "d4 d5 c4 dxc4 Nf3 a6 a4 Nf6 e3 Bg4 Bxc4 e6 Nc3 Nc6 Be2 Bb4 O-O O-O Nd2 Bxe2 Nxe2 e5 Nf3 Re8 Bd2 Bd6 Ng3 e4 Ne1 Bxg3 hxg3 Ne7 b4 Qd7 Nc2 Ned5 Na3 b5 axb5 axb5 Qe2 c6 Nc2 Qf5 Rfc1 h6 Ra5 Rac8 Na1 Ng4 Kf1 Re6 Rxb5 Rf6 Rbc5 Nxf2 Ke1 Nd3+ Kd1 Qf1+ Be1 Rf2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "pachman-szabo-1947",
+  "titolo": "Pachman – Szabó",
+  "bianco": "Pachman",
+  "nero": "Szabó",
+  "luogo": "Zonal Tournament, Hilversum",
+  "anno": 1947,
+  "livello": 5,
+  "temi": [
+   "Il Cavallo su un avamposto"
+  ],
+  "argomento": "cavallo-su-avamposto",
+  "intro": "Una partita che mostra bene il tema «Il Cavallo su un avamposto»: un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile.",
+  "mosse": "d4 e6 c4 d5 Nc3 Nf6 Bg5 Be7 Nf3 O-O e3 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 f5 O-O Nd7 a3 Rf6 Ne5 Nxe5 dxe5 Rh6 g3 Bd7 f3 Ng5 f4 Nh3+ Kh1 g5 cxd5 exd5 Qc2 gxf4 exf4 Qf7 Ne2 Kh8 Nd4 Rf8 Rce1 Be6 Qc5 Rg8 Nxe6 Rxe6 Qxa7 Qh5 Qe3 Rh6 Qe2 Qe8 e6 Rxg3 Qe5+ Kg8 Bxf5 Rg7 Bxh3 Rxh3 Rg1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "matulovic-marjanovic-1979",
+  "titolo": "Matulovic – Marjanovic",
+  "bianco": "Matulovic",
+  "nero": "Marjanovic",
+  "luogo": "Yugoslav Championship, Bjelovar",
+  "anno": 1979,
+  "livello": 4,
+  "temi": [
+   "Le manovre del Cavallo"
+  ],
+  "argomento": "manovre-del-cavallo",
+  "intro": "Una partita che mostra bene il tema «Le manovre del Cavallo»: il Cavallo è lento: si pianifica il percorso partendo dalla casa d'arrivo e andando a ritroso.",
+  "mosse": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 c3 c5 Bd3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7 Nc3 a6 Bg5 O-O Bh4 Bd7 Re1 Kh8 Rc1 Bf4 Bg3 Nh5 Bxf4 Qxf4 Bb1 Rf6 Na4 Raf8 Nc5 Bc8 Nd3 Qh6 Nde5 Nxe5 Nxe5 Qg5 f3 g6 Rc7 Qh4 Qd2 Rf4 Rec1 Rxd4 Qh6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "lasker-tarrasch-1923",
+  "titolo": "Lasker – Tarrasch",
+  "bianco": "Lasker",
+  "nero": "Tarrasch",
+  "luogo": "Ostrava",
+  "anno": 1923,
+  "livello": 5,
+  "temi": [
+   "Scambiare i pezzi leggeri"
+  ],
+  "argomento": "scambi-pezzi-leggeri",
+  "intro": "Una partita che mostra bene il tema «Scambiare i pezzi leggeri»: uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore.",
+  "mosse": "e4 Nf6 e5 Nd5 c4 Nb6 d4 d6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6 Nf3 Bb4 Bd3 Bg4 Be2 Bxf3 gxf3 Qh4+ Bf2 Qf4 Rg1 O-O-O Rg4 Qxh2 Rh4 Qg2 Bf1 Qg5 Qc2 h5 Rd1 Qh6 a3 Be7 Rh3 Bg5 Qe4 f6 exf6 Qxf6 Be2 Qf5 Qxf5 exf5 Bd3 g6 Ne2 h4 f4 Bf6 b4 Kb8 d5 Ne7 Kf1 Nbc8 b5 c6 bxc6 bxc6 Rb1+ Ka8 Nd4 Bxd4 Bxd4 Rh7 Be5 Nd6 c5 Nb7 d6 Nd5 Rc1 Rf8 Ba6 Nf6 Bxf6 Rxf6 Re3 Rf8 Rce1 Rhh8 d7 Kb8 Re8+ Kc7 Bxb7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "fischer-petrosian-1971",
+  "titolo": "Fischer – Petrosian",
+  "bianco": "Fischer",
+  "nero": "Petrosian",
+  "luogo": "Candidates Final, Buenos Aires",
+  "anno": 1971,
+  "livello": 5,
+  "temi": [
+   "Scambiare i pezzi leggeri"
+  ],
+  "argomento": "scambi-pezzi-leggeri",
+  "intro": "Una partita che mostra bene il tema «Scambiare i pezzi leggeri»: uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore.",
+  "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nc6 Nxc6 bxc6 O-O d5 c4 Nf6 cxd5 cxd5 exd5 exd5 Nc3 Be7 Qa4+ Qd7 Re1 Qxa4 Nxa4 Be6 Be3 O-O Bc5 Rfe8 Bxe7 Rxe7 b4 Kf8 Nc5 Bc8 f3 Rea7 Re5 Bd7 Nxd7+ Rxd7 Rc1 Rd6 Rc7 Nd7 Re2 g6 Kf2 h5 f4 h4 Kf3 f5 Ke3 d4+ Kd2 Nb6 Ree7 Nd5 Rf7+ Ke8 Rb7 Nxb4 Bc4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kmoch-alekhine-1927",
+  "titolo": "Kmoch – Alekhine",
+  "bianco": "Kmoch",
+  "nero": "Alekhine",
+  "luogo": "Kecskemét",
+  "anno": 1927,
+  "livello": 5,
+  "temi": [
+   "Il pezzo cattivo dell'avversario: non scambiarlo"
+  ],
+  "argomento": "pezzo-cattivo-avversario",
+  "intro": "Una partita che mostra bene il tema «Il pezzo cattivo dell'avversario: non scambiarlo»: un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta.",
+  "mosse": "Nf3 d5 d4 c6 e3 Bf5 Bd3 e6 O-O Nd7 c4 Ngf6 Qc2 Bxd3 Qxd3 Ne4 Nfd2 Ndf6 Nc3 Nxd2 Bxd2 Be7 e4 dxe4 Nxe4 O-O Bc3 Qc7 Rad1 Rad8 Rd2 Qf4 Nxf6+ Bxf6 Rfd1 Rd7 Qg3 Qf5 f4 Rfd8 Qe3 h5 b4 b5 Qf3 bxc4 Qxc6 Qxf4 Qxc4 e5 Qe2 exd4 Rd3 dxc3 Rxd7 Rxd7 Rxd7 Bd4+ Kh1 Qc1+ Qf1 Qxf1#",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "capablanca-lilienthal-1936",
+  "titolo": "Capablanca – Lilienthal",
+  "bianco": "Capablanca",
+  "nero": "Lilienthal",
+  "luogo": "Moscow",
+  "anno": 1936,
+  "livello": 5,
+  "temi": [
+   "Il pezzo cattivo dell'avversario: non scambiarlo"
+  ],
+  "argomento": "pezzo-cattivo-avversario",
+  "intro": "Una partita che mostra bene il tema «Il pezzo cattivo dell'avversario: non scambiarlo»: un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta.",
+  "mosse": "Nf3 d5 c4 c6 b3 Bf5 Bb2 e6 g3 Nf6 Bg2 Nbd7 O-O h6 d3 Be7 Nbd2 O-O Rc1 a5 a3 Re8 Rc2 Bh7 Qa1 Bf8 Re1 Qb6 Bh3 Bc5 Rf1 Bf8 Rcc1 Rad8 Rfe1 Bc5 Rf1 Bf8 Bg2 Bd6 Ne5 Bxe5 Bxe5 Nxe5 Qxe5 Nd7 Qb2 Nf6 b4 axb4 Qxb4 Qxb4 axb4 Ra8 Ra1 Nd7 Nb3 Kf8 Ra5 dxc4 dxc4 Nb6 Rxa8 Rxa8 Na5 Ra7 Rd1 Ke8 Nxb7 Rxb7 Bxc6+ Rd7 c5 Ke7 Bxd7 Nxd7 c6 Nb6 c7 Bf5 Rd8 e5 Rb8 Nc8 b5 Kd6 b6 Ne7 Rf8 Bc8 Rxf7 Nd5 Rxg7 Nxb6 Rh7 Nd5 Rxh6+ Kxc7 e4 Ne7 f3 Kd7 h4 Ke8 Rf6 Ng8 Rc6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "capablanca-lasker-1915",
+  "titolo": "Capablanca – Lasker",
+  "bianco": "Capablanca",
+  "nero": "Lasker",
+  "luogo": "New York",
+  "anno": 1915,
+  "livello": 5,
+  "temi": [
+   "Due pezzi leggeri contro una Torre"
+  ],
+  "argomento": "due-pezzi-leggeri-contro-torre",
+  "intro": "Una partita che mostra bene il tema «Due pezzi leggeri contro una Torre»: nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 exd4 Re1 d5 Nxd4 Bd6 Nxc6 Bxh2+ Kh1 Qh4 Rxe4+ dxe4 Qd8+ Qxd8 Nxd8+ Kxd8 Kxh2 Be6 Be3 f5 Nc3 Ke7 g4 g6 Kg3 h5 gxf5 h4+ Kh2 gxf5 Ne2 b5 Bb3 Bxb3 axb3 Rhg8 Rd1 Rad8 Rxd8 Kxd8 Nd4 Kd7 Nxf5 a5 Nxh4 a4 bxa4 bxa4 Ng2 Rb8 Bd4 Rb4 Bg7 Rc4 Ne3 Rc6 c4 Rg6 Bc3 Kd6 Bd4 Kd7 Nd5 Rc6 c5 Rg6 Be3 c6 Nc3 Ke6 Nxa4 Rg8 b4 Ke5 Nb6 Rg7 Nc4+ Kd5 Nd6 Rg8 b5 cxb5 Nxb5 Rg6 Nc3+ Ke5 Ne2 Ra6 Nd4 Kd5 c6 Ra7 Kg3 Rg7+ Kf4 Rf7+ Kg5 Rg7+ Kf6 Rh7 Kg6 Rc7 Bf4 Rc8 Be3 Rc7 Kf5 Rf7+ Kg4 Rg7+ Kh3 Rh7+ Kg2 Rg7+ Kf1 Ra7 Ke2 Ra2+ Kd1 Kc4 c7 Ra8 Nf5 Kd3 Nd6 Rh8 Kc1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "timman-karpov-1980",
+  "titolo": "Timman – Karpov",
+  "bianco": "Timman",
+  "nero": "Karpov",
+  "luogo": "Bugojno",
+  "anno": 1980,
+  "livello": 5,
+  "temi": [
+   "Due pezzi leggeri contro una Torre"
+  ],
+  "argomento": "due-pezzi-leggeri-contro-torre",
+  "intro": "Una partita che mostra bene il tema «Due pezzi leggeri contro una Torre»: nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Ng5 Rf8 Nf3 Re8 Nbd2 Bf8 Ng5 Re7 d5 Na5 Bc2 c6 b4 Nc4 Nxc4 bxc4 dxc6 Bxc6 a4 Bb7 Nf3 h6 Qe2 Qc7 Nd2 Rc8 Ba3 d5 b5 d4 cxd4 exd4 Nxc4 axb5 axb5 Qxc4 Qxc4 Rxc4 Bd3 Rc3 Bxe7 Bxe7 Ra7 Rxd3 Rxb7 Bc5 Rb1 Rc3 b6 Bd6 g3 d3 Kg2 g5 Ra7 Kg7 Ra4 Be5 Ra5 Bb8 b7 d2 Rd1 Rb3 Ra4 Rb2 Rd4 Rxb7 R1xd2 h5 Ra4 Rb5 Rdd4 Bc7 Rab4 Re5 Rdc4 Bd6 Ra4 Rb5 Rc2 Be5 Rac4 Rb7 Rc5 Re7 Ra5 Nxe4 Re2 Bf6 f3 Nc5 Rxe7 Bxe7 Ra7 Bd6 Ra8 h4 gxh4 gxh4 Kf2 Ne6 Ra1 Bg3+ Ke3 Nf4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-lilienthal-1936",
+  "titolo": "Botvinnik – Lilienthal",
+  "bianco": "Botvinnik",
+  "nero": "Lilienthal",
+  "luogo": "Moscow",
+  "anno": 1936,
+  "livello": 5,
+  "temi": [
+   "Colonne aperte e penetrazione"
+  ],
+  "argomento": "colonne-aperte-penetrazione",
+  "intro": "Una partita che mostra bene il tema «Colonne aperte e penetrazione»: la colonna aperta non è il fine: conta la casa d'entrata in ottava o in settima da cui la Torre attacca da dietro.",
+  "mosse": "Nf3 Nf6 c4 b6 g3 Bb7 Bg2 c5 O-O g6 d4 cxd4 Nxd4 Bxg2 Kxg2 Bg7 Nc3 O-O e4 Nc6 Be3 Qc8 b3 Qb7 f3 Rfd8 Rc1 Rac8 Qd2 a6 Rfd1 Nxd4 Bxd4 d6 a4 Ne8 Nd5 Rc6 Bxg7 Nxg7 h4 Re8 Rc3 Nh5 Qd4 b5 cxb5 axb5 Rdc1 Rxc3 Rxc3 bxa4 Rc7 Qb5 bxa4 Qe2+ Qf2 Qxf2+ Kxf2 e6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "fischer-reshevsky-1962",
+  "titolo": "Fischer – Reshevsky",
+  "bianco": "Fischer",
+  "nero": "Reshevsky",
+  "luogo": "US Championship, New York",
+  "anno": 1962,
+  "livello": 5,
+  "temi": [
+   "Colonne aperte e penetrazione"
+  ],
+  "argomento": "colonne-aperte-penetrazione",
+  "intro": "Una partita che mostra bene il tema «Colonne aperte e penetrazione»: la colonna aperta non è il fine: conta la casa d'entrata in ottava o in settima da cui la Torre attacca da dietro.",
+  "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 g6 g4 Bg7 g5 Nh5 Be2 e5 Nb3 Nf4 Nd5 Nxd5 Qxd5 Nc6 Bg4 Bxg4 hxg4 Qc8 Qd1 Nd4 c3 Nxb3 axb3 Qe6 Ra5 f6 Qd5 Qxd5 Rxd5 Kd7 gxf6 Bxf6 g5 Be7 Ke2 Raf8 Be3 Rc8 b4 b5 Rdd1 Ke6 Ra1 Rc6 Rh3 Bf8 Rah1 Rc7 Rh4 d5 Ra1 Rc6 exd5+ Kxd5 Rd1+ Ke6 Rd8 Kf5 Ra8 Re6 Rh3 Bg7 Rxh8 Bxh8 Rxh7 Re8 Rf7+ Kg4 f3+ Kg3 Kd3 e4+ fxe4 Rd8+ Bd4 Kg4 Rf1 Be5 Ke3 Bc7 Rg1+ Kh4 Kf3 Rd7 e5 Rf7+ Ke4 Rf5 e6 Bd8 Bf6 Bxf6 gxf6 Rxf6 Kd5 Rf2 Re1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "reshevsky-capablanca-1935",
+  "titolo": "Reshevsky – Capablanca",
+  "bianco": "Reshevsky",
+  "nero": "Capablanca",
+  "luogo": "Margate",
+  "anno": 1935,
+  "livello": 5,
+  "temi": [
+   "Le colonne semiaperte"
+  ],
+  "argomento": "colonne-semiaperte",
+  "intro": "Una partita che mostra bene il tema «Le colonne semiaperte»: una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 d5 Bg5 Nbd7 cxd5 exd5 e3 Be7 Bd3 O-O Qc2 c5 Nf3 c4 Bf5 Re8 O-O g6 Bh3 Nf8 Bxc8 Rxc8 Bxf6 Bxf6 b3 Qa5 b4 Qd8 Qa4 a6 b5 Re6 Rab1 Rb8 Rb2 Be7 bxa6 Rxa6 Qc2 Ne6 Rfb1 Ra7 a4 Nc7 Ne5 Qe8 f4 f6 Ng4 Qd7 h3 Kg7 Nf2 Ba3 Ra2 Bd6 Nfd1 f5 Nb5 Ra5 Nxc7 Bxc7 Nc3 Qd6 Qf2 b6 Qf3 Rd8 Rab2 Qe7 Rb4 Rd7 Kh1 Bd8 g4 fxg4 hxg4 Qd6 Kg1 Bc7 Kf2 Rf7 g5 Bd8 Ke2 Bxg5 Rxb6 Qa3 Kd2 Be7 Rb7 Rxa4 Qxd5 Ra5 Qxc4 Rh5 Kd3 Qa8 Qe6 Qa3 Rd7 Rhf5 Rb3 Qa1 Rxe7 Qf1+ Kd2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "unzicker-botvinnik-1961",
+  "titolo": "Unzicker – Botvinnik",
+  "bianco": "Unzicker",
+  "nero": "Botvinnik",
+  "luogo": "European Team Championship, Oberhausen",
+  "anno": 1961,
+  "livello": 5,
+  "temi": [
+   "Le colonne semiaperte"
+  ],
+  "argomento": "colonne-semiaperte",
+  "intro": "Una partita che mostra bene il tema «Le colonne semiaperte»: una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri.",
+  "mosse": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Qc7 Nf3 Ne7 Bd3 Bd7 a4 Nbc6 Qd2 h6 O-O c4 Be2 a5 Ba3 Na7 g3 Nac8 Nh4 Qd8 f4 Nf5 Nxf5 exf5 Bf3 Be6 Rfb1 b6 Qg2 Ra7 Rb5 Rd7 g4 Ne7 Bxe7 Kxe7 Kh1 g6 Rab1 Kf8 gxf5 Bxf5 Bxd5 Qh4 Be4 Qxf4 Bxf5 gxf5 Rxb6 Ke7 e6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-capablanca-1927",
+  "titolo": "Nimzowitsch – Capablanca",
+  "bianco": "Nimzowitsch",
+  "nero": "Capablanca",
+  "luogo": "New York",
+  "anno": 1927,
+  "livello": 5,
+  "temi": [
+   "Il controllo della settima traversa"
+  ],
+  "argomento": "settima-traversa",
+  "intro": "Una partita che mostra bene il tema «Il controllo della settima traversa»: una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava.",
+  "mosse": "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nc3 Qb6 Nge2 c5 dxc5 Bxc5 O-O Ne7 Na4 Qc6 Nxc5 Qxc5 Be3 Qc7 f4 Nf5 c3 Nc6 Rad1 g6 g4 Nxe3 Qxe3 h5 g5 O-O Nd4 Qb6 Rf2 Rfc8 a3 Rc7 Rd3 Na5 Re2 Re8 Kg2 Nc6 Red2 Rec8 Re2 Ne7 Red2 Rc4 Qh3 Kg7 Rf2 a5 Re2 Nf5 Nxf5+ gxf5 Qf3 Kg6 Red2 Re4 Rd4 Rc4 Qf2 Qb5 Kg3 Rcxd4 cxd4 Qc4 Kg2 b5 Kg1 b4 axb4 axb4 Kg2 Qc1 Kg3 Qh1 Rd3 Re1 Rf3 Rd1 b3 Rc1 Re3 Rf1 Qxf1 Qxf1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "pachman-sefc-1949",
+  "titolo": "Pachman – Sefc",
+  "bianco": "Pachman",
+  "nero": "Sefc",
+  "luogo": "Trenčianske Teplice",
+  "anno": 1949,
+  "livello": 5,
+  "temi": [
+   "Il controllo della settima traversa"
+  ],
+  "argomento": "settima-traversa",
+  "intro": "Una partita che mostra bene il tema «Il controllo della settima traversa»: una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 d5 Bg5 Be7 Nf3 O-O e3 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 f5 O-O Nd7 Qc2 Qf6 b4 g5 cxd5 exd5 b5 g4 Nd2 Nb6 bxc6 bxc6 Ne2 Qh4 Bxe4 fxe4 Qxc6 Bd7 Qd6 Bb5 Qe6+ Kh8 Qe5+ Rf6 g3 Qh6 Nc3 Re8 Nxb5 Rxe5 dxe5 Re6 Rc7 Qh5 Nd4 Rh6 Rfc1 Qxe5 Rxa7 Qb8 Rcc7 Nc8 Rab7 Qa8 N2b3 Nd6 Ra7 Qf8 Ne2 Nc4 Nbd4 Ne5 Nf4 Nf3+ Nxf3 gxf3 Rf7 Qb8 Rab7 Qc8 Rfc7 Qg8 Nxd5 Rd6 Nc3 Rd8 h4 Qe6 Kh2 h5 Re7 Qg4 Nxe4 Qg6 Ng5 Ra8 e4 Rc8 Re6 Rc1 Rb8+ Qg8 Rxg8+ Kxg8",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-nimzowitsch-1930",
+  "titolo": "Alekhine – Nimzowitsch",
+  "bianco": "Alekhine",
+  "nero": "Nimzowitsch",
+  "luogo": "San Remo",
+  "anno": 1930,
+  "livello": 5,
+  "temi": [
+   "Torri raddoppiate e batterie"
+  ],
+  "argomento": "torri-raddoppiate-batterie",
+  "intro": "Una partita che mostra bene il tema «Torri raddoppiate e batterie»: pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L'ordine decide chi si scambia per primo.",
+  "mosse": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 Bd2 Ne7 Nb5 Bxd2+ Qxd2 O-O c3 b6 f4 Ba6 Nf3 Qd7 a4 Nbc6 b4 cxb4 cxb4 Bb7 Nd6 f5 a5 Nc8 Nxb7 Qxb7 a6 Qf7 Bb5 N8e7 O-O h6 Rfc1 Rfc8 Rc2 Qe8 Rac1 Rab8 Qe3 Rc7 Rc3 Qd7 R1c2 Kf8 Qc1 Rbc8 Ba4 b5 Bxb5 Ke8 Ba4 Kd8 h4 h5 Kh2 g6 g3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "rubinstein-alekhine-1926",
+  "titolo": "Rubinstein – Alekhine",
+  "bianco": "Rubinstein",
+  "nero": "Alekhine",
+  "luogo": "Dresden",
+  "anno": 1926,
+  "livello": 5,
+  "temi": [
+   "Torri raddoppiate e batterie"
+  ],
+  "argomento": "torri-raddoppiate-batterie",
+  "intro": "Una partita che mostra bene il tema «Torri raddoppiate e batterie»: pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L'ordine decide chi si scambia per primo.",
+  "mosse": "d4 Nf6 Nf3 e6 Bf4 b6 h3 Bb7 Nbd2 Bd6 Bxd6 cxd6 e3 O-O Be2 d5 O-O Nc6 c3 Ne4 Nxe4 dxe4 Nd2 f5 f4 g5 Nc4 d5 Ne5 Nxe5 dxe5 Kh8 a4 Rg8 Qd2 gxf4 Rxf4 Qg5 Bf1 Qg3 Kh1 Qg7 Qd4 Ba6 Rf2 Qg3 Rc2 Bxf1 Rxf1 Rac8 b3 Rc7 Re2 Rcg7 Rf4 Rc7 Rc2 Rcg7 Re2 Rg6 Qb4 Rh6 h4 Qg7 c4 Rg6 Qd2 Rg3 Qe1 Rxg2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-alexander-1936",
+  "titolo": "Alekhine – Alexander",
+  "bianco": "Alekhine",
+  "nero": "Alexander",
+  "luogo": "Nottingham",
+  "anno": 1936,
+  "livello": 5,
+  "temi": [
+   "Il controllo delle lunghe diagonali"
+  ],
+  "argomento": "lunghe-diagonali",
+  "intro": "Una partita che mostra bene il tema «Il controllo delle lunghe diagonali»: un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 g3 Bb7 Bg2 O-O O-O Bxd2 Qxd2 d6 b3 Nbd7 Bb2 Rb8 Rad1 Ne4 Qe3 f5 d5 exd5 cxd5 Ndf6 Nh4 Qd7 Bh3 g6 f3 Nc5 Qg5 Qg7 b4 Ncd7 e4 Nxe4 Qc1 Nef6 Bxf5 gxf5 Nxf5 Ba6 Rfe1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "keres-platz-1952",
+  "titolo": "Keres – Platz",
+  "bianco": "Keres",
+  "nero": "Platz",
+  "luogo": "Budapest",
+  "anno": 1952,
+  "livello": 5,
+  "temi": [
+   "Il controllo delle lunghe diagonali"
+  ],
+  "argomento": "lunghe-diagonali",
+  "intro": "Una partita che mostra bene il tema «Il controllo delle lunghe diagonali»: un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea.",
+  "mosse": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ Nbd7 Qxc4 a6 Qc2 c5 Nf3 b5 a4 Bb7 O-O Rc8 axb5 axb5 Qb3 Qb6 Na3 Ba6 Nc4 bxc4 Qxb6 Nxb6 Rxa6 Nbd5 Bd2 Ne4 Ba5 c3 Ne5 Nd2 Rd1 c2 Rc1 Nb3 Rxc2 Nxd4 Rd2 Nb3 Bxd5 Nxd2 Bb7 Nb3 Bxc8 Nxa5 Bd7+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "trifunovic-pachman-1947",
+  "titolo": "Trifunovic – Pachman",
+  "bianco": "Trifunovic",
+  "nero": "Pachman",
+  "luogo": "Zonal Tournament, Hilversum",
+  "anno": 1947,
+  "livello": 5,
+  "temi": [
+   "Torre attiva contro Torre passiva"
+  ],
+  "argomento": "torre-attiva-contro-passiva",
+  "intro": "Una partita che mostra bene il tema «Torre attiva contro Torre passiva»: una Torre è attiva se attacca qualcosa, passiva se può solo difendere: la differenza decide molti finali.",
+  "mosse": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 Bxc3 bxc3 d6 Bg5 Qe7 Bxc6 bxc6 Qc1 h6 Bxf6 Qxf6 Qe3 c5 Rfb1 Bd7 d4 cxd4 cxd4 exd4 Nxd4 Rfe8 Re1 Rab8 Nb3 Rb4 f3 Ra4 c3 Re5 Re2 Be6 Rd1 Rxa2 Nd4 Rea5 Rxa2 Rxa2 Ra1 Qg6 g4 Qf6 Re1 c5 Nxe6 Qxe6 Re2 Ra3 Kg2 Qc4 Rc2 Ra1 Rc1 Ra2+ Kg3 Qb3 Qg1 Qb2 e5 dxe5 Rb1 Qxc3 Rc1 Qd2 Rxc5 Qf4+ Kh3 Qxf3+ Qg3 Qxg3+ Kxg3 Ra3+ Kg2 f6 Rc7 Kh7 h4 Ra2+ Kg3 Ra4 g5 hxg5 hxg5 Kg6 gxf6 gxf6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "reti-capablanca-1924",
+  "titolo": "Réti – Capablanca",
+  "bianco": "Réti",
+  "nero": "Capablanca",
+  "luogo": "New York",
+  "anno": 1924,
+  "livello": 5,
+  "temi": [
+   "Centralizzare la Donna"
+  ],
+  "argomento": "donna-al-centro",
+  "intro": "Una partita che mostra bene il tema «Centralizzare la Donna»: la Donna rende al centro, ma solo se nessun pezzo leggero può cacciarla con guadagno di tempo.",
+  "mosse": "Nf3 Nf6 c4 g6 b4 Bg7 Bb2 O-O g3 b6 Bg2 Bb7 O-O d6 d3 Nbd7 Nbd2 e5 Qc2 Re8 Rfd1 a5 a3 h6 Nf1 c5 b5 Nf8 e3 Qc7 d4 Be4 Qc3 exd4 exd4 N6d7 Qd2 cxd4 Bxd4 Qxc4 Bxg7 Kxg7 Qb2+ Kg8 Rxd6 Qc5 Rad1 Ra7 Ne3 Qh5 Nd4 Bxg2 Kxg2 Qe5 Nc4 Qc5 Nc6 Rc7 Ne3 Ne5 R1d5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "korchnoi-polugaevsky-1977",
+  "titolo": "Korchnoi – Polugaevsky",
+  "bianco": "Korchnoi",
+  "nero": "Polugaevsky",
+  "luogo": "Candidates Semi-final, Évian",
+  "anno": 1977,
+  "livello": 5,
+  "temi": [
+   "La qualità in più"
+  ],
+  "argomento": "qualita-in-piu",
+  "intro": "Una partita che mostra bene il tema «La qualità in più»: una Torre contro un pezzo leggero vale circa due pedoni, ma solo se trova linee aperte.",
+  "mosse": "c4 Nf6 Nc3 e6 Nf3 b6 e4 Bb7 Bd3 c5 e5 Ng4 h3 Bxf3 Qxf3 Nxe5 Qxa8 Nxd3+ Ke2 Nf4+ Kf1 Nc6 Qxd8+ Kxd8 b3 Nd3 h4 Be7 Rh3 Nxc1 Rxc1 h5 Rd1 a6 a3 Kc7 Ne2 Bf6 Rb1 b5 Nc3 Rb8 cxb5 axb5 Ne4 Bd4 Rc1 Ra8 Nxc5 Rxa3 Rd3 e5 f4 d6 Ne4 Kd7 fxe5 Bxe5 Ng5 Nb4 Rf3 f6 Nf7 Bd4 Rg3 f5 Ke2 Bf6 Ng5 Nc6 Kd1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "korchnoi-spassky-1959",
+  "titolo": "Korchnoi – Spassky",
+  "bianco": "Korchnoi",
+  "nero": "Spassky",
+  "luogo": "USSR Championship, Tbilisi",
+  "anno": 1959,
+  "livello": 5,
+  "temi": [
+   "Donna contro Torre e pezzo leggero"
+  ],
+  "argomento": "donna-contro-torre-pezzo",
+  "intro": "Una partita che mostra bene il tema «Donna contro Torre e pezzo leggero»: contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti.",
+  "mosse": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 d4 e6 Bd3 dxe4 Nxe4 Qxd4 c3 Qd8 O-O Be7 Rd1 Nbd7 Qg3 Nxe4 Bxe4 g6 Bf4 Qb6 Bc7 Qxb2 Qf3 Rc8 Rab1 Qxb1 Bxb1 Rxc7 Qg3 Rc8 Qe3 Nc5 h4 O-O h5 Rcd8 Rd4 Rd5 hxg6 hxg6 Bc2 Rfd8 Rg4 Bf6 Kf1 Bg7 Rg5 Rxg5 Qxg5 Rd5 Qe3 Bf6 f4 Kg7 g3 b6 Kg2 Nb7 Bb3 Rd6 Kf3 Nc5 Bc2 Rd5 Kg2 Kf8 Kh3 Ke7 Kg2 Nb7 c4 Ra5 a4 Nd6 Qe2 Rc5 Bd3 Nf5 Bxf5 Rxf5 Qf3 Rc5 Qa3 Kf8 Qb4 Kg7 Kf3 Kg8 Qb3 Ra5 Qb4 Rc5 Qb3 Bg7 Kg2 Bf8 Kh3 Ra5 Kg2 Bc5 Kh3 Be7 Kg2 Kg7 Kh3 Bf6 Kg2 e5 Kf3 Rc5 fxe5 Bxe5 g4 Bd4 Kg2 Bf6 Qb4 Re5 Kf3 Bg5 Qb2 Bf6 Qb4 Rc5 Ke2 Bd4 Kd3 Be5 Qb1 Kf6 Qf1+ Ke7 Qf3 Kf8 Qh1 Kg7 Qb1 Bf6 Qg1 Ra5 Qd1 a6 Qg1 c5 Qd1 b5 cxb5 axb5 axb5 Rxb5 Kc4 Ra5 Qf3 Bd4 Kd5 Ra6 Qf4 Rf6 Qe4 Kh6 Qe7 Kg5 Qd7 Rf4 Kc6 Bf2 Kb5 Bd4 Kc4 Kh4 Kd3 g5 Kc4 Kg3 Kd3 Be5 Kc2 c4 Qd5 f6 Qh1 Rf2+ Kd1 c3 Qg1+ Rg2 Qe1+ Kh2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "carlsen-kramnik-2015",
+  "titolo": "Carlsen – Kramnik",
+  "bianco": "Carlsen",
+  "nero": "Kramnik",
+  "luogo": "Gashimov Memorial, Shamkir",
+  "anno": 2015,
+  "livello": 5,
+  "temi": [
+   "Donna contro Torre e pezzo leggero"
+  ],
+  "argomento": "donna-contro-torre-pezzo",
+  "intro": "Una partita che mostra bene il tema «Donna contro Torre e pezzo leggero»: contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 Ne7 d4 Bb6 Bd3 d5 Nbd2 dxe4 Nxe4 Nxe4 Bxe4 exd4 Qc2 h6 a4 c6 Rd1 Nd5 Nxd4 Re8 a5 Bxa5 Nf3 b5 Nd4 Bc7 Nxc6 Qd6 g3 Bb7 Bf4 Qxc6 Bxd5 Re1+ Kh2 Qxd5 Rxd5 Rxa1 Rd1 Rxd1 Qxd1 Rd8 Qe2 Bb6 Be3 Bxe3 Qxe3 Rd1 g4 Bc6 Qc5 Bd7 Qxa7 Rd2 Kg3 Rd3+ Kf4 Kh7 Qb7 Rd2 Ke3 Rd6 f4 g6 Qb8 Rd5 Ke4 Be6 Qb7 Rc5 Kd4 Rc4+ Ke5 b4 cxb4 Rc2 Kf6 Rxb2 Qb8 Rf2 f5 gxf5 Qg3 Rf1 g5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "petrosian-geller-1954",
+  "titolo": "Petrosian – Geller",
+  "bianco": "Petrosian",
+  "nero": "Geller",
+  "luogo": "USSR Championship, Kiev",
+  "anno": 1954,
+  "livello": 5,
+  "temi": [
+   "Donna contro due Torri"
+  ],
+  "argomento": "donna-contro-due-torri",
+  "intro": "Una partita che mostra bene il tema «Donna contro due Torri»: due Torri valgono un po' più della Donna, ma decidono coordinazione e pedoni.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 d5 Bg5 h6 Bxf6 Qxf6 Nc3 c6 e3 Nd7 Bd3 Bb4 a3 Ba5 O-O dxc4 Bxc4 O-O Rc1 Bc7 Ba2 Rd8 Qc2 Nf8 Ne4 Qf5 Qb1 Nd7 Nfd2 e5 d5 Nb8 Rfd1 Qg6 d6 Bb6 Nf3 Nd7 Rc4 Re8 Qc1 Bd8 Ng3 e4 Nd2 Nf6 Ndxe4 Nxe4 d7 Bxd7 Rxd7 Nd6 Rd4 Be7 R4xd6 Bxd6 Bxf7+ Qxf7 Rxf7 Kxf7 Qc4+ Kf8 Ne4 Rad8 g3 Re7 Kg2 Be5 b3 g6 h4 Kg7 Qc5 Rdd7 Qxa7 Bd4 Nc5 Bxc5 Qxc5 Re6 h5 g5 Qc3+ Kh7 Qc2+ Kg7 Qf5 Rde7 f4 gxf4 exf4 Rd6 Kf3 Re1 Qg4+ Kf7 Qc8 Re7 Qf5+ Kg7 a4 Re1 Qg4+ Kf7 Qc8 Re7 b4 Rd3+ Kg4 Kg7 Qf5 Rd6 Qc5 Rdd7 Kh4 Re6 Qc3+ Kh7 Qc2+ Kg7 Qb2+ Kh7 Qb1+ Kg7 Qf5 Rdd6 Kh3 Re7 Kg4 Ree6 Kf3 Re7 Qc2 Ree6 Qf5 Re8 b5 cxb5 Qxb5 Re7 g4 Rf6 a5 Rfe6 Qb2+ Kg8 Qb3 Kh7 Qd3+ Kg8 g5 hxg5 fxg5 Re5 Kf4 R5e6 g6 b6 a6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "karpov-anand-1998",
+  "titolo": "Karpov – Anand",
+  "bianco": "Karpov",
+  "nero": "Anand",
+  "luogo": "FIDE World Championship Final, Lausanne",
+  "anno": 1998,
+  "livello": 5,
+  "temi": [
+   "Donna contro due Torri"
+  ],
+  "argomento": "donna-contro-due-torri",
+  "intro": "Una partita che mostra bene il tema «Donna contro due Torri»: due Torri valgono un po' più della Donna, ma decidono coordinazione e pedoni.",
+  "mosse": "d4 d5 c4 c6 Nc3 Nf6 e3 e6 Nf3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 O-O a6 e4 c5 d5 Qc7 dxe6 fxe6 Bc2 c4 Qe2 Bd6 Nd4 Nc5 f4 e5 Ndxb5 axb5 Nxb5 Qb6 Nxd6+ Qxd6 fxe5 Qxe5 Rf5 Qe7 Qxc4 Rc8 Qb5+ Ncd7 Qxb7 Rxc2 Bg5 Qd6 Qa8+ Kf7 Qxh8 Qd4+ Kh1 Qxe4 Rf3 Rxg2 Kxg2 Ne5 Qxg7+ Kxg7 Bxf6+ Kg6 Bxe5 Qxe5 Rg1 h5 b3 Qe2+ Rf2 Qe4+ Kf1+ Kh6 Rg3 Qb1+ Kg2 Qe4+ Rgf3 Qg6+ Kf1 Qb1+ Kg2 Qg6+ Kh1 Qb1+ Rf1 Qxa2 Rf6+ Kg7 Rf7+ Kh8 Rf8+ Kg7 R8f7+ Kg8 R7f3 Kg7 h3 Qc2 R1f2 Qe4 Kg2 Qb4 Re2 Qd4 Re7+ Kg6 Re6+ Kg7 Rg3+ Kf7 Rge3 Qd5+ Kg3 Qg5+ Kf2 Qh4+ Ke2 Qd4 R6e4 Qa1 Kd3 Kf6 Re6+ Kf5 b4 Qc1 Kd4 Qc8 b5 Qd8+ Kc5 Qc7+ Kb4 Qf4+ Kb3 Qc7 b6 Qd7 R3e5+ Kf4 Re4+ Kg3 Re3+ Kh2 Kc4 h4 Kc5 Qc8+ Kd5 Qd8+ Ke4 Qd7 Kf5 Kg2 Kg5 Qg7+ Kxh4 Kf2 R3e5 Qh8+ Kg4 Qg7+ Kf5 Qh7+ Kf6 Qh4+ Kf7 Qh7+ Ke8 Qb7 h4 Qb8+ Kf7 Qb7+ Kg6 Qb8 h5 Qg8+ Kf5 Qh7+ Kf6 Kf3 Re3+ Kf2 Re2+ Kf3 R2e3+ Kf2 Kg5 Qg8+ Kh4 Qd8+ Kh3 Qd1 Re2+ Kf3 Kh2 Qd8 R6e3+ Kf4 b7 Qb6 Re4+ Kf3 R2e3+ Kf2 Re7 Qd6+ Kh3 Qb8 R3e5 Kg1 Rg7+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "euwe-reshevsky-1938",
+  "titolo": "Euwe – Reshevsky",
+  "bianco": "Euwe",
+  "nero": "Reshevsky",
+  "luogo": "AVRO Tournament",
+  "anno": 1938,
+  "livello": 4,
+  "temi": [
+   "Il centro classico di pedoni"
+  ],
+  "argomento": "centro-classico",
+  "intro": "Una partita che mostra bene il tema «Il centro classico di pedoni»: la coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata.",
+  "mosse": "d4 Nf6 c4 g6 f3 d5 cxd5 Nxd5 e4 Nb6 Nc3 Bg7 Be3 O-O f4 Nc6 d5 Nb8 Nf3 c6 Qb3 cxd5 Nxd5 Nxd5 exd5 Nd7 Be2 Qa5+ Bd2 Qb6 Bc3 Bxc3+ bxc3 Qe3 c4 Qxf4 O-O Qc7 Kh1 Nf6 Qe3 Bg4 Qh6 Bxf3 Rxf3 b5 cxb5 Qe5 Re1 Nxd5 Rh3 Qg7 Qd2 e6 Rd3 Rab8 a4 Nb6 Qb4 Rbc8 a5 Nd5 Qb3 Rc5 Bf3 Rb8 Bxd5 Rcxb5 Qa2 exd5 Rxd5 Qc3 Rf1 Rb2 Qa4 Rb1 Rdd1 Rxd1 Rxd1 a6 h3 Rb5 Ra1 Kg7 Qa2 Qb2 Qa4 Rg5 Ra2 Qc3 Ra1 h5 Qa2 Rf5 Kh2 g5 Qa4 Rf4 Qa2 g4 hxg4 Qe5 g3 Re4 Qb1 Re2+ Kh3 hxg4+ Kh4 Rh2+ Kxg4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "karpov-miles-1992",
+  "titolo": "Karpov – Miles",
+  "bianco": "Karpov",
+  "nero": "Miles",
+  "luogo": "Biel",
+  "anno": 1992,
+  "livello": 4,
+  "temi": [
+   "Il centro classico di pedoni"
+  ],
+  "argomento": "centro-classico",
+  "intro": "Una partita che mostra bene il tema «Il centro classico di pedoni»: la coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata.",
+  "mosse": "d4 e6 c4 Bb4+ Bd2 Bxd2+ Qxd2 b6 Nc3 Bb7 e4 Nh6 f4 f5 e5 Nf7 O-O-O g5 Nf3 Rg8 Be2 Na6 h3 gxf4 Qxf4 Qe7 g4 fxg4 hxg4 Ng5 d5 Nxf3 Bxf3 O-O-O Rh6 Rg7 Rf6 exd5 cxd5 Re8 g5 Kb8 Bh5 Reg8 Bf7 Rc8 e6 dxe6 dxe6 Nb4 a3 Nc6 b4 Qf8 Nd5 Qd6 e7 Rxf7 Rxf7 Qe6 Rf8 Ne5 Rxc8+ Bxc8 Qf6 Qh3 Qxe5 Qxa3+ Kd2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "lasker-capablanca-1935",
+  "titolo": "Lasker – Capablanca",
+  "bianco": "Lasker",
+  "nero": "Capablanca",
+  "luogo": "Moscow",
+  "anno": 1935,
+  "livello": 5,
+  "temi": [
+   "Il piccolo centro"
+  ],
+  "argomento": "centro-ridotto",
+  "intro": "Una partita che mostra bene il tema «Il piccolo centro»: un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi.",
+  "mosse": "e4 e6 d4 d5 Nc3 Bb4 Ne2 dxe4 a3 Be7 Nxe4 Nf6 N2c3 Nbd7 Bf4 Nxe4 Nxe4 Nf6 Bd3 O-O Nxf6+ Bxf6 c3 Qd5 Qe2 c6 O-O Re8 Rad1 Bd7 Rfe1 Qa5 Qc2 g6 Be5 Bg7 h4 Qd8 h5 Qg5 Bxg7 Kxg7 Re5 Qe7 Rde1 Rg8 Qc1 Rad8 R1e3 Bc8 Rh3 Kf8 Qh6+ Rg7 hxg6 hxg6 Bxg6 Qf6 Rg5 Ke7 Rf3 Qxf3 gxf3 Rdg8 Kf1 Rxg6 Rxg6 Rxg6 Qh2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "tarrasch-schlechter-1894",
+  "titolo": "Tarrasch – Schlechter",
+  "bianco": "Tarrasch",
+  "nero": "Schlechter",
+  "luogo": "Leipzig",
+  "anno": 1894,
+  "livello": 5,
+  "temi": [
+   "Il piccolo centro"
+  ],
+  "argomento": "centro-ridotto",
+  "intro": "Una partita che mostra bene il tema «Il piccolo centro»: un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 Nxd4 Nxd4 exd4 Bxd7+ Qxd7 Qxd4 O-O b3 Rfe8 Bb2 Bf8 Rad1 Qc6 Rd3 Re6 Rde3 Rae8 h3 Qb6 Qd3 c6 Na4 Qc7 c4 Nd7 Kh1 f6 Qc2 Ne5 Nc3 Nf7 g4 Qa5 Rd1 Qb6 h4 Ne5 Rg3 Nf7 f3 Nh8 Ne2 Qc7 Rdg1 Qf7 Nd4 R6e7 g5 fxg5 Rxg5 g6 Nf5 Re5 f4 Rxf5 exf5 Bg7 fxg6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "reshevsky-najdorf-1953",
+  "titolo": "Reshevsky – Najdorf",
+  "bianco": "Reshevsky",
+  "nero": "Najdorf",
+  "luogo": "Match, Buenos Aires",
+  "anno": 1953,
+  "livello": 5,
+  "temi": [
+   "Il centro chiuso"
+  ],
+  "argomento": "centro-chiuso",
+  "intro": "Una partita che mostra bene il tema «Il centro chiuso»: con le catene bloccate il gioco passa alle ali: ognuno attacca dove puntano i suoi pedoni, ma il centro può riaprirsi.",
+  "mosse": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Nf3 e5 O-O Nc6 Be3 Ng4 Bg5 f6 Bc1 Kh8 d5 Ne7 Ne1 f5 Bxg4 fxg4 f3 gxf3 Nxf3 h6 Be3 Ng8 Qe1 Bg4 Qg3 Bxf3 Rxf3 Rxf3 Qxf3 Qd7 c5 a6 b4 Kh7 Rc1 Nf6 c6 bxc6 dxc6 Qe6 a4 Qb3 b5 axb5 axb5 Rb8 h3 Qb4 Kh2 Rf8 Qe2 Ra8 b6 cxb6 c7 Rc8 Qb5 Qa3 Qxb6 Qa8 Nb5 Ne8 Qc6 Qa2 Qb7 Qe6 Na7 Rxc7 Rxc7 Nxc7 Qxc7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-keres-1952",
+  "titolo": "Botvinnik – Keres",
+  "bianco": "Botvinnik",
+  "nero": "Keres",
+  "luogo": "USSR Championship, Moscow",
+  "anno": 1952,
+  "livello": 5,
+  "temi": [
+   "Il centro chiuso"
+  ],
+  "argomento": "centro-chiuso",
+  "intro": "Una partita che mostra bene il tema «Il centro chiuso»: con le catene bloccate il gioco passa alle ali: ognuno attacca dove puntano i suoi pedoni, ma il centro può riaprirsi.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nge2 Nf8 O-O c6 Rab1 Bd6 Kh1 Ng6 f3 Be7 Rbe1 Nd7 Bxe7 Rxe7 Ng3 Nf6 Qf2 Be6 Nf5 Bxf5 Bxf5 Qb6 e4 dxe4 fxe4 Rd8 e5 Nd5 Ne4 Nf8 Nd6 Qc7 Be4 Ne6 Qh4 g6 Bxd5 cxd5 Rc1 Qd7 Rc3 Rf8 Nf5 Rfe8 Nh6+ Kf8 Qf6 Ng7 Rcf3 Rc8 Nxf7 Re6 Qg5 Nf5 Nh6 Qg7 g4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-michel-1926",
+  "titolo": "Nimzowitsch – Michel",
+  "bianco": "Nimzowitsch",
+  "nero": "Michel",
+  "luogo": "Semmering",
+  "anno": 1926,
+  "livello": 5,
+  "temi": [
+   "Il centro mobile"
+  ],
+  "argomento": "centro-mobile",
+  "intro": "Una partita che mostra bene il tema «Il centro mobile»: un centro che può continuare ad avanzare senza essere bloccato: la forza sta nella minaccia, e il tempismo conta.",
+  "mosse": "Nf3 d5 b3 Nf6 Bb2 c5 e3 e6 Ne5 Nbd7 Bb5 a6 Bxd7+ Nxd7 Nxd7 Bxd7 O-O f6 c4 dxc4 bxc4 Bd6 Qh5+ g6 Qh6 Bf8 Qh3 Be7 Nc3 O-O a4 Bd6 f4 Qe7 e4 Bc6 g4 f5 gxf5 exf5 e5 Bc7 Nd5 Bxd5 cxd5 Qd7 e6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "tarrasch-alekhine-1925",
+  "titolo": "Tarrasch – Alekhine",
+  "bianco": "Tarrasch",
+  "nero": "Alekhine",
+  "luogo": "Baden-Baden",
+  "anno": 1925,
+  "livello": 5,
+  "temi": [
+   "La tensione centrale"
+  ],
+  "argomento": "tensione-centrale",
+  "intro": "Una partita che mostra bene il tema «La tensione centrale»: pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Bb6 d4 Qe7 O-O Nf6 Re1 d6 a4 a6 h3 O-O Bg5 h6 Be3 Qd8 Bd3 Re8 Nbd2 Ba7 Qc2 exd4 Nxd4 Ne5 Bf1 d5 Rad1 c5 N4b3 Qc7 Bf4 Nf3+ Nxf3 Qxf4 exd5 Bf5 Bd3 Bxh3 gxh3 Qxf3 Rxe8+ Rxe8 Bf1 Re5 c4 Rg5+ Kh2 Ng4+ hxg4 Rxg4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "smyslov-liublinsky-1949",
+  "titolo": "Smyslov – Liublinsky",
+  "bianco": "Smyslov",
+  "nero": "Liublinsky",
+  "luogo": "USSR Championship, Moscow",
+  "anno": 1949,
+  "livello": 5,
+  "temi": [
+   "La tensione centrale"
+  ],
+  "argomento": "tensione-centrale",
+  "intro": "Una partita che mostra bene il tema «La tensione centrale»: pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 Nf6 Nbd2 Be7 O-O O-O Re1 Be8 Bb3 Nd7 Nf1 Bf6 Ne3 Ne7 Ng4 Ng6 g3 Be7 h4 Nf6 Ng5 h6 Nxf6+ Bxf6 Qh5 Nh8 dxe5 dxe5 Be3 Qe7 Bd5 c6 Bb3 Bd7 Rad1 Rad8 Rd2 Bc8 Red1 Rxd2 Rxd2 Qc7 Bc5 Rd8 Rxd8+ Bxd8 Nxf7 Nxf7 Bb6 Qd7 Bxd8 Kh7 Bxf7 Qxd8 Qg6+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "keres-fine-1937",
+  "titolo": "Keres – Fine",
+  "bianco": "Keres",
+  "nero": "Fine",
+  "luogo": "Ostend",
+  "anno": 1937,
+  "livello": 5,
+  "temi": [
+   "Le rotture centrali"
+  ],
+  "argomento": "rotture-centrali",
+  "intro": "Una partita che mostra bene il tema «Le rotture centrali»: un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata.",
+  "mosse": "Nf3 d5 d4 Nf6 c4 e6 Nc3 c5 cxd5 Nxd5 e4 Nxc3 bxc3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Bc4 Nd7 O-O b6 Rad1 Bb7 Rfe1 Rc8 Bb3 Nf6 Qf4 Qc7 Qh4 Rfd8 Re3 b5 Rde1 a5 a4 b4 d5 exd5 e5 Nd7 Ng5 Nf8 Nxh7 Nxh7 Rh3 Qc1 Qxh7+ Kf8 Re3 d4 Qh8+ Ke7 Qxg7 Rf8 Qf6+ Ke8 e6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "smyslov-lilienthal-1942",
+  "titolo": "Smyslov – Lilienthal",
+  "bianco": "Smyslov",
+  "nero": "Lilienthal",
+  "luogo": "Moscow Championship",
+  "anno": 1942,
+  "livello": 5,
+  "temi": [
+   "Le rotture centrali"
+  ],
+  "argomento": "rotture-centrali",
+  "intro": "Una partita che mostra bene il tema «Le rotture centrali»: un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata.",
+  "mosse": "d4 Nf6 c4 g6 g3 d5 cxd5 Nxd5 Bg2 Bg7 Nf3 O-O O-O Nb6 Nc3 Nc6 d5 Nb8 Nd4 e6 e4 exd5 exd5 N8d7 Bf4 Ne5 h3 Nbc4 b3 Nd6 Re1 Re8 Rc1 a6 Na4 Nb5 Ne6 Bxe6 dxe6 Rxe6 Nc5 Qxd1 Rexd1 Rd6 Nxb7 Rxd1+ Rxd1 Rb8 a4 Nc3 Rd2 Re8 Nc5 a5 Rc2 Nd1 Bd2 Bf8 Ne4 Rb8 Bxa5 Rxb3 Bxc7 Nd3 Bf1 N1b2 a5 f5 Nd2 Ra3 Nc4 Nxc4 Rxc4 Ra1 Bb6 Ne5 Rc3 Bb4 Rc8+ Kf7 Kg2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-reshevsky-1938",
+  "titolo": "Botvinnik – Reshevsky",
+  "bianco": "Botvinnik",
+  "nero": "Reshevsky",
+  "luogo": "AVRO Tournament",
+  "anno": 1938,
+  "livello": 5,
+  "temi": [
+   "Le rotture sull'ala"
+  ],
+  "argomento": "rotture-laterali",
+  "intro": "Una partita che mostra bene il tema «Le rotture sull'ala»: l'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso.",
+  "mosse": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 d4 exd4 exd4 O-O O-O Nf5 d5 Ne5 b3 a5 Bb2 Nd7 a3 Nc5 b4 Nd7 Qb3 Nd4 Nxd4 Bxd4 Rad1 Bg7 Rfe1 axb4 axb4 Nf6 h3 h5 c5 Bf5 Nb5 Bd7 c6 bxc6 dxc6 Bc8 Nxd6 Be6 Rxe6 fxe6 Nf5 Qe8 Nxg7 Kxg7 Rd7+ Rf7 Be5 Kg8 Rxc7 Rxc7 Bxc7 Ra1+ Kh2 Ra7 Be5 Rf7 c7 Nd7 Qc2 Rf8 c8=Q",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "karpov-uddenfeldt-1972",
+  "titolo": "Karpov – Uddenfeldt",
+  "bianco": "Karpov",
+  "nero": "Uddenfeldt",
+  "luogo": "Skopje Olympiad",
+  "anno": 1972,
+  "livello": 5,
+  "temi": [
+   "Le rotture sull'ala"
+  ],
+  "argomento": "rotture-laterali",
+  "intro": "Una partita che mostra bene il tema «Le rotture sull'ala»: l'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso.",
+  "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 f4 Qc7 Bd3 e6 O-O Be7 Nf3 Nbd7 Qe1 Nc5 e5 Nfd7 Qg3 g6 Be3 b5 Bd4 Nxd3 cxd3 d5 Rac1 Qb7 f5 gxf5 Qg7 Rf8 Ng5 Bxg5 Qxg5 Qb8 Ne2 Bb7 Nf4 Qd8 Qh5 Ke7 Qxh7 Ke8 Nh5 Qg5 Rc7 Rb8 Ng7+ Ke7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-kholmov-1947",
+  "titolo": "Botvinnik – Kholmov",
+  "bianco": "Botvinnik",
+  "nero": "Kholmov",
+  "luogo": "Chigorin Memorial, Moscow",
+  "anno": 1947,
+  "livello": 5,
+  "temi": [
+   "Attaccare la base della catena"
+  ],
+  "argomento": "attacco-base-catena",
+  "intro": "Una partita che mostra bene il tema «Attaccare la base della catena»: se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge.",
+  "mosse": "c4 Nf6 Nc3 e6 d4 Bb4 e3 O-O Bd3 d6 Ne2 e5 O-O Nc6 d5 Nb8 a3 Bxc3 Nxc3 a5 e4 Ne8 Be3 f6 Qd2 Rf7 b4 Nd7 c5 b6 cxb6 Nxb6 bxa5 Rxa5 Nb5 Ra8 Qc2 Na4 Rfb1 g6 Na7 c5 Nxc8 Qxc8 Bb5 Rfa7 Bc6 f5 f3 f4 Bf2 g5 Rb3 g4 fxg4 Qxg4 Bxa8 Rxa8 Rab1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "korchnoi-barcza-1966",
+  "titolo": "Korchnoi – Barcza",
+  "bianco": "Korchnoi",
+  "nero": "Barcza",
+  "luogo": "Sochi",
+  "anno": 1966,
+  "livello": 5,
+  "temi": [
+   "Attaccare la base della catena"
+  ],
+  "argomento": "attacco-base-catena",
+  "intro": "Una partita che mostra bene il tema «Attaccare la base della catena»: se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge.",
+  "mosse": "c4 e6 d4 Bb4+ Nc3 c5 d5 d6 e4 Nf6 Bd3 Nbd7 Ne2 e5 O-O Bxc3 Nxc3 O-O g3 Ne8 Kh1 f6 f4 Rf7 Qe2 Nf8 Bd2 Qe7 Rae1 Rb8 a3 b6 Rf2 Rb7 Nd1 Qd8 Ne3 Rbe7 f5 Rb7 h4 Bd7 g4 h6 Rh2 Nh7 Rg1 Kf8 Ng2 Qb8 b4 Ke7 Ne1 Kd8 Nf3 Kc8 g5 fxg5 hxg5 Nxg5 Nxg5 hxg5 Rh8 Kc7 Bxg5 Nf6 Rxb8 Rxb8 Rg2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-wolf-1923",
+  "titolo": "Nimzowitsch – Wolf",
+  "bianco": "Nimzowitsch",
+  "nero": "Wolf",
+  "luogo": "Karlsbad",
+  "anno": 1923,
+  "livello": 5,
+  "temi": [
+   "Controllare il centro a distanza"
+  ],
+  "argomento": "centro-a-distanza",
+  "intro": "Una partita che mostra bene il tema «Controllare il centro a distanza»: si sorvegliano le case centrali con pezzi e pedoni d'ala invece di occuparle subito: i pedoni avversari diventano bersagli.",
+  "mosse": "Nf3 d5 b3 Nf6 Bb2 c5 e3 Nc6 Bb5 Bd7 O-O e6 d3 Be7 Nbd2 O-O Bxc6 Bxc6 Ne5 Nd7 Ndf3 Rc8 Qe2 Nxe5 Nxe5 Be8 Qg4 f5 Qe2 Bf6 c4 Qe7 f4 Bf7 h3 Rfd8 Kh2 Rc7 Rf2 Be8 Rg1 dxc4 bxc4 Bxe5 Bxe5 b5 e4 fxe4 dxe4 b4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "reti-rubinstein-1923",
+  "titolo": "Réti – Rubinstein",
+  "bianco": "Réti",
+  "nero": "Rubinstein",
+  "luogo": "Karlsbad",
+  "anno": 1923,
+  "livello": 5,
+  "temi": [
+   "Controllare il centro a distanza"
+  ],
+  "argomento": "centro-a-distanza",
+  "intro": "Una partita che mostra bene il tema «Controllare il centro a distanza»: si sorvegliano le case centrali con pezzi e pedoni d'ala invece di occuparle subito: i pedoni avversari diventano bersagli.",
+  "mosse": "Nf3 d5 g3 Nf6 Bg2 g6 c4 d4 d3 Bg7 b4 O-O Nbd2 c5 Nb3 cxb4 Bb2 Nc6 Nbxd4 Nxd4 Bxd4 b6 a3 Bb7 Bb2 bxa3 Rxa3 Qc7 Qa1 Ne8 Bxg7 Nxg7 O-O Ne6 Rb1 Bc6 d4 Be4 Rd1 a5 d5 Nc5 Nd4 Bxg2 Kxg2 Rfd8 Nc6 Rd6 Re3 Re8 Qe5 f6 Qb2 e5 Qb5 Kf7 Rb1 Nd7 f3 Rc8 Rd3 e4 fxe4 Ne5 Qxb6 Nxc6 c5 Rd7 dxc6 Rxd3 Qxc7+ Rxc7 exd3 Rxc6 Rb7+ Ke8 d4 Ra6 Rb6 Ra8 Rxf6 a4 Rf2 a3 Ra2 Kd7 d5 g5 Kf3 Ra4 Ke3 h5 h4 gxh4 gxh4 Ke7 Kf4 Kd7 Kf5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "spassky-geller-1968",
+  "titolo": "Spassky – Geller",
+  "bianco": "Spassky",
+  "nero": "Geller",
+  "luogo": "Candidates Quarter-final, Sukhumi",
+  "anno": 1968,
+  "livello": 5,
+  "temi": [
+   "Contrattacco centrale contro l'attacco d'ala"
+  ],
+  "argomento": "contrattacco-centrale",
+  "intro": "Una partita che mostra bene il tema «Contrattacco centrale contro l'attacco d'ala»: contro un attacco su un'ala la risposta classica è una rottura al centro, prima che il Re avversario si metta al sicuro.",
+  "mosse": "e4 c5 Nc3 d6 g3 Nc6 Bg2 g6 d3 Bg7 f4 Nf6 Nf3 O-O O-O Rb8 h3 b5 a3 a5 Be3 b4 axb4 axb4 Ne2 Bb7 b3 Ra8 Rc1 Ra2 g4 Qa8 Qe1 Qa6 Qf2 Na7 f5 Nb5 fxg6 hxg6 Ng5 Na3 Qh4 Rc8 Rxf6 exf6 Qh7+ Kf8 Nxf7 Rxc2 Bh6 Rxc1+ Nxc1 Kxf7 Qxg7+ Ke8 g5 f5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-bernstein-1923",
+  "titolo": "Nimzowitsch – Bernstein",
+  "bianco": "Nimzowitsch",
+  "nero": "Bernstein",
+  "luogo": "Karlsbad",
+  "anno": 1923,
+  "livello": 5,
+  "temi": [
+   "Profilassi e limitazione del controgioco"
+  ],
+  "argomento": "profilassi",
+  "intro": "Una partita che mostra bene il tema «Profilassi e limitazione del controgioco»: prima di continuare il proprio piano ci si chiede cosa farebbe l'avversario a parti invertite.",
+  "mosse": "Nf3 Nf6 d4 d5 c4 e6 Nc3 Be7 e3 O-O a3 a6 c5 c6 b4 Nbd7 Bb2 Qc7 Qc2 e5 O-O-O e4 Nh4 Nb8 g3 Ne8 Ng2 f5 h4 Bd8 a4 b6 b5 Nf6 Nf4 axb5 axb5 Qf7 Be2 Bc7 cxb6 Bxf4 gxf4 Bd7 Kd2 cxb5 Ra1 Nc6 Bxb5 Na5 Be2 Rfb8 Na4 Bxa4 Rxa4 Rxb6 Bc3 Rab8",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "samisch-grunfeld-1929",
+  "titolo": "Sämisch – Grünfeld",
+  "bianco": "Sämisch",
+  "nero": "Grünfeld",
+  "luogo": "Karlsbad",
+  "anno": 1929,
+  "livello": 5,
+  "temi": [
+   "Profilassi e limitazione del controgioco"
+  ],
+  "argomento": "profilassi",
+  "intro": "Una partita che mostra bene il tema «Profilassi e limitazione del controgioco»: prima di continuare il proprio piano ci si chiede cosa farebbe l'avversario a parti invertite.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 d6 f3 O-O e4 e5 Bd3 Nc6 Ne2 Nd7 O-O b6 Be3 Ba6 Ng3 Na5 Qe2 Qe8 f4 f6 Rf3 Kh8 Raf1 Qf7 fxe5 dxe5 d5 Nb7 Nf5 Nd6 Rh3 g6 Nh6 Qg7 g4 g5 Rh5 Nc5 Bxc5 bxc5 Rf3 Qe7 Rfh3 Bc8 Qf2 Ne8 Rf3 Ng7 Rhh3 Bd7 Rhg3 Be8 h4 gxh4 Rg2 h3 Rxh3 Bg6 Rf3 Rab8 Qh4 Rb3 Rgf2 Rxc3 g5 Ne8 gxf6 Qd8 Ng4 Rxd3 Rxd3 Bxe4 Re3 Nd6 Nxe5 Bf5 Rxf5 Nxf5 Ng6+ Kg8 Re7 Rf7 Rxf7 Kxf7 Ne5+ Kf8 Qxh7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "fischer-taimanov-1971",
+  "titolo": "Fischer – Taimanov",
+  "bianco": "Fischer",
+  "nero": "Taimanov",
+  "luogo": "Candidates Quarter-final, Vancouver",
+  "anno": 1971,
+  "livello": 5,
+  "temi": [
+   "Il principio delle due debolezze"
+  ],
+  "argomento": "due-debolezze",
+  "intro": "Una partita che mostra bene il tema «Il principio delle due debolezze»: una debolezza sola raramente basta: ne serve una seconda, lontana, che i difensori non raggiungano in tempo.",
+  "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Qc7 Nc3 e6 g3 a6 Bg2 Nf6 O-O Nxd4 Qxd4 Bc5 Bf4 d6 Qd2 h6 Rad1 e5 Be3 Bg4 Bxc5 dxc5 f3 Be6 f4 Rd8 Nd5 Bxd5 exd5 e4 Rfe1 Rxd5 Rxe4+ Kd8 Qe2 Rxd1+ Qxd1+ Qd7 Qxd7+ Kxd7 Re5 b6 Bf1 a5 Bc4 Rf8 Kg2 Kd6 Kf3 Nd7 Re3 Nb8 Rd3+ Kc7 c3 Nc6 Re3 Kd6 a4 Ne7 h3 Nc6 h4 h5 Rd3+ Kc7 Rd5 f5 Rd2 Rf6 Re2 Kd7 Re3 g6 Bb5 Rd6 Ke2 Kd8 Rd3 Kc7 Rxd6 Kxd6 Kd3 Ne7 Be8 Kd5 Bf7+ Kd6 Kc4 Kc6 Be8+ Kb7 Kb5 Nc8 Bc6+ Kc7 Bd5 Ne7 Bf7 Kb7 Bb3 Ka7 Bd1 Kb7 Bf3+ Kc7 Ka6 Nc8 Bd5 Ne7 Bc4 Nc6 Bf7 Ne7 Be8 Kd8 Bxg6 Nxg6 Kxb6 Kd7 Kxc5 Ne7 b4 axb4 cxb4 Nc8 a5 Nd6 b5 Ne4+ Kb6 Kc8 Kc6 Kb8 b6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "fischer-barczay-1967",
+  "titolo": "Fischer – Barczay",
+  "bianco": "Fischer",
+  "nero": "Barczay",
+  "luogo": "Sousse Interzonal",
+  "anno": 1967,
+  "livello": 5,
+  "temi": [
+   "Fissare le debolezze"
+  ],
+  "argomento": "fissare-le-debolezze",
+  "intro": "Una partita che mostra bene il tema «Fissare le debolezze»: un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nh4 exd4 cxd4 Nb6 Nf3 d5 e5 Ne4 Nbd2 Nxd2 Bxd2 Bf5 Bc2 Bxc2 Qxc2 Rc8 b3 Nd7 e6 fxe6 Rxe6 c5 Ba5 Qxa5 Rxe7 Qd8 Ng5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "smyslov-denker-1946",
+  "titolo": "Smyslov – Denker",
+  "bianco": "Smyslov",
+  "nero": "Denker",
+  "luogo": "USSR v USA Match, Moscow",
+  "anno": 1946,
+  "livello": 5,
+  "temi": [
+   "Fissare le debolezze"
+  ],
+  "argomento": "fissare-le-debolezze",
+  "intro": "Una partita che mostra bene il tema «Fissare le debolezze»: un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca.",
+  "mosse": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 e6 Be3 Nd4 Nce2 d6 c3 Nc6 d4 cxd4 Nxd4 Nxd4 Bxd4 e5 Be3 Ne7 Ne2 O-O O-O Be6 Qd2 Qc7 Rfc1 f5 c4 fxe4 Nc3 Nf5 Nxe4 Nxe3 Qxe3 h6 Rd1 Rfd8 Rac1 Rac8 b3 b6 Nc3 Qe7 Bd5 Kh7 Bxe6 Qxe6 Rd3 Rc7 Rcd1 Rf7 Ne4 Bf8 Rd5 Qg4 R1d3 Be7 Nxd6 Bxd6 Rxd6 Rdf8 Qxe5 Rxf2 Rd7+ R8f7 Rxf7+ Rxf7 Rd8 Rg7 Qe8 g5 Qh8+ Kg6 Rd6+ Kf7 Qxh6 Qf5 Rd1 Qc5+ Kg2 Qe7 Rf1+ Kg8 Qf6 Qe8 Qf5 g4 Rf2 Qe7 Qd3 Rg5 Re2 Qf8 Qe4 Rg7 Qd5+ Qf7 Re6 Qc7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "hertneck-karpov-1994",
+  "titolo": "Hertneck – Karpov",
+  "bianco": "Hertneck",
+  "nero": "Karpov",
+  "luogo": "Bundesliga",
+  "anno": 1994,
+  "livello": 5,
+  "temi": [
+   "Provocare debolezze"
+  ],
+  "argomento": "provocare-debolezze",
+  "intro": "Una partita che mostra bene il tema «Provocare debolezze»: una minaccia che l'avversario può parare solo avanzando un pedone o cedendo una casa: la concessione è indotta, non forzata.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O Nf3 c5 dxc5 Na6 e3 Nxc5 Bd2 b6 a3 Bxc3 Bxc3 Bb7 Be2 d6 b3 e5 O-O Rc8 Rfc1 Qe7 b4 Nce4 Be1 Rc7 Qb2 Qe6 a4 Ba6 b5 Bb7 a5 h6 Rd1 Rfc8 h3 Nd7 Nd2 Nec5 axb6 axb6 f3 e4 fxe4 Nxe4 Nxe4 Bxe4 Bg3 Qg6 Kh2 d5 Rac1 Nf6 Bf1 Rc5 cxd5 Nxd5 Rxc5 Rxc5 Qd4 Kh7 Rd2 h5 Rf2 f6 Be2 Nc3 Bf1 Nd5 Be2 f5 Be5 Nc3 Bf1 Nxb5 Qb2 Nc7 Bxc7 Rxc7 g3 h4 Qe5 Rc1 Qf4 hxg3+ Qxg3 Qxg3+ Kxg3 g5 Ba6 Rg1+ Kh2 Rb1 Bf1 Rb3 Bg2 Kg6 Bxe4 fxe4 Kg2 b5 Rc2 Kh5 Kf2 Kh4 Rc5 Rb2+ Ke1 b4 Kd1 b3 Rb5 Kxh3 Rxg5 Rg2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "lasker-tartakower-1923",
+  "titolo": "Lasker – Tartakower",
+  "bianco": "Lasker",
+  "nero": "Tartakower",
+  "luogo": "Ostrava",
+  "anno": 1923,
+  "livello": 5,
+  "temi": [
+   "La semplificazione favorevole"
+  ],
+  "argomento": "semplificazione-favorevole",
+  "intro": "Una partita che mostra bene il tema «La semplificazione favorevole»: si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali.",
+  "mosse": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 g6 h3 Bg7 Nf3 Ne4 Nbd2 f5 O-O O-O Ne5 Nxe5 Bxe5 Bxe5 dxe5 Nxd2 Qxd2 f4 Rad1 Qc7 Rfe1 e6 Rc1 Qd8 Be2 Qa5 b4 Qc7 c4 Qxe5 cxd5 Qd6 Bf3 Rd8 Qd4 Bd7 Qc5 Qxc5 bxc5 Rac8 c6 bxc6 dxc6 Be8 c7 Rd7 Rxe6 Bf7 Rec6 Bd5 Bxd5+ Rxd5 Ra6 Kf7 Rxa7 Ke7 Ra4 g5 Rac4 Kd7 Rc5 Rxc5 Rxc5 Rxc7 Rxc7+ Kxc7 Kf1 Kd6 Ke2 Ke5 a4 Kd4 Kf3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-zagoriansky-1943",
+  "titolo": "Botvinnik – Zagoriansky",
+  "bianco": "Botvinnik",
+  "nero": "Zagoriansky",
+  "luogo": "Sverdlovsk",
+  "anno": 1943,
+  "livello": 5,
+  "temi": [
+   "La semplificazione favorevole"
+  ],
+  "argomento": "semplificazione-favorevole",
+  "intro": "Una partita che mostra bene il tema «La semplificazione favorevole»: si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali.",
+  "mosse": "Nf3 d5 c4 e6 b3 Nf6 Bb2 Be7 e3 O-O Nc3 c5 cxd5 Nxd5 Nxd5 exd5 d4 cxd4 Qxd4 Bf6 Qd2 Nc6 Be2 Be6 O-O Bxb2 Qxb2 Qa5 Rfd1 Rad8 Rd2 Rd7 Rad1 Rfd8 h3 h6 Ne5 Nxe5 Qxe5 Qc5 Bf3 b6 Qb2 Rc8 Qe5 Rcd8 Rd4 a5 g4 Qc6 g5 hxg5 Qxg5 f6 Qg6 Bf7 Qg3 f5 Qg5 Qe6 Kh1 Qe5 Rg1 Rf8 Qh6 Rb8 Rh4 Kf8 Qh8+ Bg8 Rf4 Rbb7 Rg5 Rf7 Qh5 Qa1+ Kg2 g6 Qxg6 Bh7 Qd6+ Rfe7 Qd8+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-chajes-1923",
+  "titolo": "Alekhine – Chajes",
+  "bianco": "Alekhine",
+  "nero": "Chajes",
+  "luogo": "Karlsbad",
+  "anno": 1923,
+  "livello": 5,
+  "temi": [
+   "Passare da un piano all'altro"
+  ],
+  "argomento": "cambiare-piano",
+  "intro": "Una partita che mostra bene il tema «Passare da un piano all'altro»: un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Nbd7 Bg5 Be7 e3 O-O Rc1 c6 Qc2 a6 a3 Re8 h3 b5 c5 Nh5 Bf4 Nxf4 exf4 a5 Bd3 g6 h4 Bf6 h5 Nf8 g3 Ra7 Nd1 Bg7 Ne3 f5 Qe2 a4 Nc2 Rae7 Kf1 Bf6 Ne5 Bxe5 Qxe5 Qc7 Qf6 Rf7 Qh4 Qe7 hxg6 Nxg6 Qh5 Qf6 Be2 Rg7 Qf3 Nf8 Qe3 Ree7 Nb4 Bd7 Bh5 Ng6 Nd3 Be8 Ke2 Kf8 Kd2 Rb7 Bf3 Ke7 Rhe1 Nf8 Nb4 Kd8 Kd3 Rge7 Qd2 Ra7 Rh1 Rec7 Rh2 Bg6 Qe3 Kc8 Rch1 Kb7 Kd2 Re7 Nd3 Nd7 Bh5 Ra8 Bxg6 hxg6 Rh7 Rae8 Ne5 Nf8 Rh8 Rg7 Nf3 Rb8 Ng5 Re7 Qe5 Qxe5 fxe5 Ra8 Rg8 b4 Rhh8 Ree8 axb4 Ka7 Kc3 Ka6 Nf7 Rec8 Nd6 Rd8 Rh1 Rd7 Ra1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "sokolov-andersson-1988",
+  "titolo": "Sokolov – Andersson",
+  "bianco": "Sokolov",
+  "nero": "Andersson",
+  "luogo": "Reggio Emilia",
+  "anno": 1988,
+  "livello": 5,
+  "temi": [
+   "Passare da un piano all'altro"
+  ],
+  "argomento": "cambiare-piano",
+  "intro": "Una partita che mostra bene il tema «Passare da un piano all'altro»: un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 cxd5 exd5 Ne2 Nc6 O-O Ne7 f3 Ng6 Bc2 c6 Kh1 Be6 a3 Bd6 h3 Nh5 e4 dxe4 fxe4 Ng3+ Nxg3 Bxg3 Be3 Bc7 e5 Bb6 Qd2 Qd7 Rf3 Rad8 Rd1 Qc8 Qf2 Rd7 Rg3 Bd8 Bg5 Bxg5 Rxg5 Qd8 Qe3 Qe7 Ne4 b6 Rf1 Rfd8 Nd6 Rxd6 exd6 Rxd6 Rg3 Qd7 Rd1 Ne7 Qe5 g6 Be4 Bf5 Re3 h5 b4 Bxe4 Rxe4 Nd5 Qe8+ Kg7 Rc1 Qxe8 Rxe8 Nf4 Rc8 Ne2 R8xc6 Rxd4 R1c2 Rd1+ Kh2 Nd4 Rc1 Rd2 Rc7 a5 bxa5 bxa5 Ra7 h4 Kh1 Ne2 Rb1 Rd5 Kh2 Rf5 Rab7 Rf4 R7b5 Nc3 R1b3 Nxb5 Rxb5 Ra4 Rb3 g5 Kg1 Kg6 Kf2 f6 Ke3 Rc4 Kd3 Rf4 Ke3 Rc4 Kd3 Rc5 a4 Rf5 Kc4 Rf2 g3 hxg3 Rxg3 Rb2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "capablanca-bogoljubov-1922",
+  "titolo": "Capablanca – Bogoljubov",
+  "bianco": "Capablanca",
+  "nero": "Bogoljubov",
+  "luogo": "London",
+  "anno": 1922,
+  "livello": 5,
+  "temi": [
+   "Quali pezzi scambiare"
+  ],
+  "argomento": "quali-pezzi-scambiare",
+  "intro": "Una partita che mostra bene il tema «Quali pezzi scambiare»: prima di scambiare si confronta la funzione dei pezzi, non solo il valore.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O d4 exd4 cxd4 Bg4 Be3 Na5 Bc2 Nc4 Bc1 c5 b3 Na5 Bb2 Nc6 d5 Nb4 Nbd2 Nxc2 Qxc2 Re8 Qd3 h6 Nf1 Nd7 h3 Bh5 N3d2 Bf6 Bxf6 Qxf6 a4 c4 bxc4 Nc5 Qe3 bxa4 f4 Qe7 g4 Bg6 f5 Bh7 Ng3 Qe5 Kg2 Rab8 Rab1 f6 Nf3 Rb2+ Rxb2 Qxb2+ Re2 Qb3 Nd4 Qxe3 Rxe3 Rb8 Rc3 Kf7 Kf3 Rb2 Nge2 Bg8 Ne6 Nb3 c5 dxc5 Nxc5 Nd2+ Kf2 Ke7 Ke1 Nb1 Rd3 a3 d6+ Kd8 Nd4 Rb6 Nde6+ Bxe6 fxe6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "teichmann-nimzowitsch-1911",
+  "titolo": "Teichmann – Nimzowitsch",
+  "bianco": "Teichmann",
+  "nero": "Nimzowitsch",
+  "luogo": "San Sebastian",
+  "anno": 1911,
+  "livello": 5,
+  "temi": [
+   "Gioco su entrambe le ali e cambio d'ala"
+  ],
+  "argomento": "gioco-su-due-ali",
+  "intro": "Una partita che mostra bene il tema «Gioco su entrambe le ali e cambio d'ala»: si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati.",
+  "mosse": "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Qe2 c6 Bg5 h6 Bh4 Nh5 Bg3 Nxg3 hxg3 b5 Bd3 a6 a4 Bb7 Rad1 Qc7 axb5 axb5 g4 Rfe8 d5 b4 dxc6 Bxc6 Nb1 Nc5 Nbd2 Qc8 Bc4 g6 g3 Kg7 Nh2 Bg5 f3 Qc7 Rfe1 Rh8 Ndf1 h5 gxh5 Rxh5 Bd5 Rah8 Bxc6 Qxc6 Qc4 Qb6 Kg2 Ne6 Re2 Nd4 Ree1 Qb7 Rxd4 exd4 Ng4 Qb6 f4 Be7 Rd1 f5 Nf2 fxe4 Qxd4+ Qxd4 Rxd4 d5 g4 Bc5 Rd1 Rh4 Rxd5 Bxf2 Kxf2 Rxg4 Ke3 Rc8 Kxe4 Rc4+ Kd3 Rcxf4 Ne3 Rg3 Re5 Kf6 Re8 Kf7 Re5 Rf6 c4 b3 Kd4 Re6 Rxe6 Kxe6 Nd5 g5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "nimzowitsch-capablanca-1914",
+  "titolo": "Nimzowitsch – Capablanca",
+  "bianco": "Nimzowitsch",
+  "nero": "Capablanca",
+  "luogo": "St Petersburg",
+  "anno": 1914,
+  "livello": 5,
+  "temi": [
+   "Gioco su entrambe le ali e cambio d'ala"
+  ],
+  "argomento": "gioco-su-due-ali",
+  "intro": "Una partita che mostra bene il tema «Gioco su entrambe le ali e cambio d'ala»: si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati.",
+  "mosse": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 Bd7 Bxc6 Bxc6 Qd3 exd4 Nxd4 g6 Nxc6 bxc6 Qa6 Qd7 Qb7 Rc8 Qxa7 Bg7 O-O O-O Qa6 Rfe8 Qd3 Qe6 f3 Nd7 Bd2 Ne5 Qe2 Nc4 Rab1 Ra8 a4 Nxd2 Qxd2 Qc4 Rfd1 Reb8 Qe3 Rb4 Qg5 Bd4+ Kh1 Rab8 Rxd4 Qxd4 Rd1 Qc4 h4 Rxb2 Qd2 Qc5 Re1 Qh5 Ra1 Qxh4+ Kg1 Qh5 a5 Ra8 a6 Qc5+ Kh1 Qc4 a7 Qc5 e5 Qxe5 Ra4 Qh5+ Kg1 Qc5+ Kh2 d5 Rh4 Rxa7 Nd1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "taimanov-botvinnik-1952",
+  "titolo": "Taimanov – Botvinnik",
+  "bianco": "Taimanov",
+  "nero": "Botvinnik",
+  "luogo": "USSR Championship Play-off, Moscow",
+  "anno": 1952,
+  "livello": 6,
+  "temi": [
+   "L'attacco con arrocchi opposti"
+  ],
+  "argomento": "attacco-arrocchi-opposti",
+  "intro": "Una partita che mostra bene il tema «L'attacco con arrocchi opposti»: con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi.",
+  "mosse": "d4 Nf6 c4 c6 Nc3 d5 Nf3 e6 e3 Nbd7 Qc2 Bd6 Bd2 O-O O-O-O c5 cxd5 exd5 Kb1 a6 Bc1 c4 g4 Nb6 h3 Re8 Bg2 Bb4 Ne5 Bxc3 Qxc3 Ne4 Qc2 Nd6 Bd2 a5 Be1 f6 Nf3 Bd7 Rc1 Ba4 Qe2 Bb5 Bc3 Na4 g5 Bd7 gxf6 Bf5+ Ka1 Bd3 Qd1 Nxc3 bxc3 gxf6 Nh4 Be4 Bxe4 Nxe4 Rc2 Kh8 Ng2 Rg8 Nf4 Qd7 f3 Ng5 Rb2 b5 Re1 Rae8 h4 Ne6 Nxe6 Rxe6 e4 Rge8 Rbe2 b4 Qd2 Qe7 e5 bxc3 Qxc3 Qb4 Qb2 fxe5 Qxb4 axb4 Rxe5 Rxe5 Rxe5 Rxe5 dxe5 d4 e6 Kg7 f4 Kf6 f5 d3 Kb1 h5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "petrosian-gligoric-1953",
+  "titolo": "Petrosian – Gligoric",
+  "bianco": "Petrosian",
+  "nero": "Gligoric",
+  "luogo": "Candidates Tournament, Zurich",
+  "anno": 1953,
+  "livello": 6,
+  "temi": [
+   "L'attacco con arrocchi opposti"
+  ],
+  "argomento": "attacco-arrocchi-opposti",
+  "intro": "Una partita che mostra bene il tema «L'attacco con arrocchi opposti»: con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi.",
+  "mosse": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O f4 Bf2 Bf6 Nge2 Bh4 Bg1 g5 c5 g4 Kb1 gxf3 gxf3 Na6 c6 Nf6 cxb7 Bxb7 Ng3 Bc8 Nge2 Nc5 Bxc5 dxc5 Nc1 Qe7 Nb3 Bd7 Qg2+ Kh8 Qg1 Ne8 Qxc5 Nd6 Rc1 Be8 Bh3 a5 Nxa5 Bf2 Qxf2 Rxa5 Rhg1 Bg6 Bf1 Rb8 Rc2 Nf7 h4 Nd6 Bd3 Rb4 Rgc1 Rd4 Bf1 Qd8 Ne2 Rda4 Nc3 Rd4 b3 Qb8 h5 Bxh5 Qh4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "sullivan-ivanchuk-1986",
+  "titolo": "Sullivan – Ivanchuk",
+  "bianco": "Sullivan",
+  "nero": "Ivanchuk",
+  "luogo": "European Junior Championship, Groningen",
+  "anno": 1986,
+  "livello": 6,
+  "temi": [
+   "La tempesta di pedoni"
+  ],
+  "argomento": "tempesta-di-pedoni",
+  "intro": "Una partita che mostra bene il tema «La tempesta di pedoni»: più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio.",
+  "mosse": "Nf3 Nf6 g3 d5 Bg2 e6 O-O Be7 d3 c5 Nbd2 Nc6 e4 b6 Re1 Bb7 e5 Nd7 h4 Qc7 Qe2 h6 h5 b5 Nf1 b4 c4 bxc3 bxc3 c4 d4 Qa5 Qc2 Nb6 Bd2 Qa4 Ne3 Qxc2 Nxc2 Kd7 Rab1 Rab8 Bh3 Kc7 Kf1 Bc8 Ng1 Bd7 Ne2 Na4 Ne3 a6 f4 g6 hxg6 fxg6 Kg1 h5 Kg2 Rb5 Rxb5 axb5 Rb1 Rb8 Nc2 Ra8 Nc1 Nd8 Nb4 Nf7 Nxd5+ exd5 e6 Nd6 exd7 Ne4 Be1 Naxc3 Rb2 Ba3 Rc2 Bxc1 Bxc3 Nxc3 Rxc1 Rxa2+ Kf3 Ra3 Kg2 Ne2 Re1 Ra2 Kf1 Nxg3+ Kg1 Ne2+ Kf1 Nxf4 Re8 Ra1+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "grischuk-shirov-2006",
+  "titolo": "Grischuk – Shirov",
+  "bianco": "Grischuk",
+  "nero": "Shirov",
+  "luogo": "Tal Memorial, Moscow",
+  "anno": 2006,
+  "livello": 6,
+  "temi": [
+   "La tempesta di pedoni"
+  ],
+  "argomento": "tempesta-di-pedoni",
+  "intro": "Una partita che mostra bene il tema «La tempesta di pedoni»: più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio.",
+  "mosse": "e4 c5 Nf3 Nc6 Bb5 e6 Bxc6 bxc6 d3 Ne7 Qe2 Qc7 Ng5 e5 f4 exf4 O-O Ng6 Qh5 d6 Bxf4 h6 Nxf7 Qxf7 Bxd6 Qe6 Bxf8 Rxf8 Nd2 Bd7 Qxc5 Qe7 Rxf8+ Kxf8 Rf1+ Kg8 Qxe7 Nxe7 Nb3 Rd8 Nc5 Bc8 Kf2 Rf8+ Ke2 Rxf1 Kxf1 Ng6 b4 Kf7 Ke2 Nf4+ Kf3 Ne6 Nb3 Ke7 Ke3 Kd6 d4 Nc7 c4 Be6 Kd3 Bg8 a4 Ne6 g3 Ng5 Nd2 a6 h4 Nh3 Ke3 g5 d5 cxd5 exd5 gxh4 gxh4 Bh7 Ne4+ Ke5 Nc5 Nf4 d6 Ne6 d7 Nd8 Nxa6 Kd6 Nc5 Bg8 Kd4 Nc6+ Kc3 Ke7 b5 Ne5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "karpov-korchnoi-1974",
+  "titolo": "Karpov – Korchnoi",
+  "bianco": "Karpov",
+  "nero": "Korchnoi",
+  "luogo": "Candidates Final, Moscow",
+  "anno": 1974,
+  "livello": 6,
+  "temi": [
+   "Il pedone h come ariete"
+  ],
+  "argomento": "pedone-h-ariete",
+  "intro": "Una partita che mostra bene il tema «Il pedone h come ariete»: contro l'arrocco corto il pedone h avanza fino al contatto e, scambiato, apre la colonna per la Torre.",
+  "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4 h5 Nxh5 g4 Nf6 Nde2 Qa5 Bh6 Bxh6 Qxh6 Rfc8 Rd3 R4c5 g5 Rxg5 Rd5 Rxd5 Nxd5 Re8 Nef4 Bc6 e5 Bxd5 exf6 exf6 Qxh7+ Kf8 Qh8+ Ke7 Nxd5+ Qxd5 Re1+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-denker-1945",
+  "titolo": "Botvinnik – Denker",
+  "bianco": "Botvinnik",
+  "nero": "Denker",
+  "luogo": "USA v USSR Radio Match",
+  "anno": 1945,
+  "livello": 6,
+  "temi": [
+   "Attaccare il Re al centro"
+  ],
+  "argomento": "re-al-centro",
+  "intro": "Una partita che mostra bene il tema «Attaccare il Re al centro»: un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi.",
+  "mosse": "d4 d5 Nf3 Nf6 c4 c6 cxd5 cxd5 Nc3 Nc6 Bf4 Qa5 e3 Ne4 Qb3 e6 Bd3 Bb4 Rc1 Nxc3 bxc3 Ba3 Rb1 b6 e4 dxe4 Bb5 Bd7 Nd2 a6 Bxc6 Bxc6 Nc4 Qf5 Bd6 e3 Nxe3 Qxb1+ Qxb1 Bxd6 Qxb6 Kd7 Qb3 Rab8 Qc2 Rb5 O-O Rh5 h3 Rb8 c4 g6 Ng4 Rf5 Ne5+ Bxe5 dxe5 Rxe5 Qd2+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "petrosian-taimanov-1955",
+  "titolo": "Petrosian – Taimanov",
+  "bianco": "Petrosian",
+  "nero": "Taimanov",
+  "luogo": "USSR Championship, Moscow",
+  "anno": 1955,
+  "livello": 6,
+  "temi": [
+   "Attaccare il Re al centro"
+  ],
+  "argomento": "re-al-centro",
+  "intro": "Una partita che mostra bene il tema «Attaccare il Re al centro»: un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 c6 e3 Nbd7 Bd3 Bb4 O-O O-O Qc2 Bd6 b3 dxc4 bxc4 e5 Bb2 Re8 Ne4 Nxe4 Bxe4 h6 Rad1 exd4 Bh7+ Kh8 Rxd4 Bc5 Rf4 Qe7 Re4 Qf8 Rh4 f6 Bg6 Re7 Rh5 Bd6 Rd1 Be5 Ba3 c5 Nh4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-capablanca-1938-2",
+  "titolo": "Botvinnik – Capablanca",
+  "bianco": "Botvinnik",
+  "nero": "Capablanca",
+  "luogo": "AVRO Tournament",
+  "anno": 1938,
+  "livello": 6,
+  "temi": [
+   "Attaccare le case di un colore"
+  ],
+  "argomento": "case-di-un-colore",
+  "intro": "Una partita che mostra bene il tema «Attaccare le case di un colore»: senza l'Alfiere di un colore, le case di quel colore vicino al Re restano a pedoni e pezzi: si fissa la debolezza, poi si aprono linee.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "spassky-petrosian-1969",
+  "titolo": "Spassky – Petrosian",
+  "bianco": "Spassky",
+  "nero": "Petrosian",
+  "luogo": "World Championship, Moscow",
+  "anno": 1969,
+  "livello": 6,
+  "temi": [
+   "Il sacrificio posizionale di qualità"
+  ],
+  "argomento": "sacrificio-di-qualita",
+  "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di qualità»: una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 e3 Nbd7 cxd5 exd5 Be2 Bd6 b4 O-O O-O a6 Qb3 Qe7 Rb1 Ne4 a4 Ndf6 b5 Nxc3 Qxc3 Ne4 Qc2 Rfc8 Bb2 c6 bxc6 Bxc6 Qb3 Qd7 Ra1 b5 a5 Bb7 Ne5 Qd8 Rfd1 Qh4 g3 Qe7 f3 Ng5 h4 Ne6 f4 f6 Nf3 Nd8 Kf2 Nf7 Nd2 Rc4 Qd3 Re8 Bf3 Bb4 Ba3 Bxa3 Rxa3 Nd6 Re1 f5 Raa1 Ne4+ Bxe4 fxe4 Qb1 Qd7 Ra2 Rec8 Nxc4 dxc4 d5 Bxd5 Rd1 c3 Rc2 Qh3 Rg1 Qg4 Kg2 Qf3+ Kh2 Qxe3 f5 Qc5 Rf1 b4 f6 b3 Rcf2 c2 Qc1 e3 f7+ Kf8 Rf5 b2 Qxb2 c1=Q Qxg7+ Kxg7 Rg5+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "euwe-alekhine-1935",
+  "titolo": "Euwe – Alekhine",
+  "bianco": "Euwe",
+  "nero": "Alekhine",
+  "luogo": "World Championship, Netherlands",
+  "anno": 1935,
+  "livello": 6,
+  "temi": [
+   "Il sacrificio posizionale di qualità"
+  ],
+  "argomento": "sacrificio-di-qualita",
+  "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di qualità»: una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
+  "mosse": "d4 Nf6 c4 g6 Nc3 d5 Qb3 dxc4 Qxc4 Bg7 Bf4 c6 Rd1 Qa5 Bd2 b5 Qb3 b4 Na4 Na6 e3 Be6 Qc2 O-O b3 Rab8 Bd3 Rfc8 Ne2 c5 Bxa6 Qxa6 Nxc5 Qb5 Nf4 Bg4 f3 e5 Nfd3 exd4 fxg4 dxe3 Bxe3 Nxg4 Bf4 Bc3+ Rd2 Rxc5 Nxc5 Qxc5 Bxb8 Qe7+ Kd1 Ne3+ Kc1 Nxc2 Rxc2 h5 Rd1 Bg7 h3 a5 Bf4 Qe4 Bc7 Qe3+ Kb1 a4 bxa4 b3 axb3 Qxb3+ Kc1 Bh6+ Rdd2 Qxa4 Be5 Kh7 Bc3 Qb5 Bd4 Qe2 g4 Qe1+ Kb2 Bxd2 Rc8 Bc1+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "boleslavsky-flohr-1950",
+  "titolo": "Boleslavsky – Flohr",
+  "bianco": "Boleslavsky",
+  "nero": "Flohr",
+  "luogo": "USSR Championship, Moscow",
+  "anno": 1950,
+  "livello": 6,
+  "temi": [
+   "Il sacrificio posizionale di pedone"
+  ],
+  "argomento": "sacrificio-di-pedone",
+  "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di pedone»: un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all'avversario per neutralizzare la compensazione.",
+  "mosse": "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Qxd4 Be3 Qd8 O-O-O Nbd7 Bc4 Qa5 Bd2 Qb6 Rhe1 Nxe4 Rxe4 Nf6 Bxe6 fxe6 Rxe6+ Be7 Rde1 Nd5 Bg5 O-O-O Bxe7 Nxe7 Rxe7 Rhf8 Qg4+ Kb8 Qxg7 Qxf2 b3 Rg8 Qxh7 Rxg2 Rxb7+ Ka8 Rbe7 Qc5 h4 a5 Re8 Qd4 Kb1 Rd2 Rxd8+ Qxd8 Qe4 Qf6 h5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "chernin-miles-1985",
+  "titolo": "Chernin – Miles",
+  "bianco": "Chernin",
+  "nero": "Miles",
+  "luogo": "Tunis Interzonal",
+  "anno": 1985,
+  "livello": 6,
+  "temi": [
+   "Il sacrificio posizionale di pedone"
+  ],
+  "argomento": "sacrificio-di-pedone",
+  "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di pedone»: un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all'avversario per neutralizzare la compensazione.",
+  "mosse": "d4 Nf6 Nf3 e6 c4 c5 d5 b5 Bg5 h6 Bxf6 Qxf6 Qc2 exd5 cxd5 d6 e4 a6 a4 b4 Nbd2 Bg4 e5 dxe5 Ne4 Qf4 Nfd2 Bf5 Bd3 Bxe4 Nxe4 Nd7 g3 Qg4 h3 Qh5 d6 Qg6 Rd1 b3 Qe2 f5 g4 c4 Bb1 fxg4 Qxc4 Qf7 Qc6 Rd8 hxg4 g6 Nc5 Rg8 Be4 Bg7 Nxa6 Qf4 Nc7+ Kf7 Qc4+ Kf6 Nd5+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kasparov-petrosian-1981",
+  "titolo": "Kasparov – Petrosian",
+  "bianco": "Kasparov",
+  "nero": "Petrosian",
+  "luogo": "Tilburg",
+  "anno": 1981,
+  "livello": 6,
+  "temi": [
+   "La difesa attiva"
+  ],
+  "argomento": "difesa-attiva",
+  "intro": "Una partita che mostra bene il tema «La difesa attiva»: rispondere a ogni minaccia con una mossa che, oltre a pararla, minaccia a sua volta o elimina un attaccante.",
+  "mosse": "d4 d5 c4 dxc4 Nf3 Nf6 e3 Bg4 Bxc4 e6 h3 Bh5 Nc3 a6 g4 Bg6 Ne5 Nbd7 Nxg6 hxg6 Bf1 c6 Bg2 Qc7 O-O Be7 f4 Nb6 g5 Nfd7 Qg4 O-O-O Rb1 Kb8 b4 Nd5 Na4 f5 Qg3 Nxb4 Bd2 Nd5 Rfc1 Ka7 Qe1 Ba3 Rc2 Qd6 Rb3 Qe7 Qe2 Rb8 Qd3 Bd6 Nb2 Rhc8 Nc4 Bc7 a4 b5 axb5 cxb5 Ra2 Kb7 Bb4 Qe8 Bd6 Ra8 Qb1 Kc6 Rba3 bxc4 Rxa6+ Rxa6 Rxa6+ Bb6 Bc5 Qd8 Qa1 Nxc5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "em-lasker-ed-lasker-1924",
+  "titolo": "Em. Lasker – Ed. Lasker",
+  "bianco": "Em. Lasker",
+  "nero": "Ed. Lasker",
+  "luogo": "New York",
+  "anno": 1924,
+  "livello": 6,
+  "temi": [
+   "Le fortezze difensive"
+  ],
+  "argomento": "fortezze-difensive",
+  "intro": "Una partita che mostra bene il tema «Le fortezze difensive»: una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d'entrata coperte, pezzi che si muovono senza perdere il compito.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d6 h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Bd7 Nf1 Rfc8 Re2 Nh5 dxe5 dxe5 Nxe5 Bxh3 Nxf7 Be6 Ng5 Bc4 Bd3 Rd8 Rc2 Nf4 Bxf4 Qxf4 Nh3 Qe5 Bxc4+ Nxc4 Qe2 Rd4 f3 Rad8 Rac1 Bc5 Kh1 Bb4 b3 Nd2 Ne3 Ba3 Rd1 Bb4 a3 Ba5 b4 Bc7 f4 Nxe4 Kh2 Rxd1 Nxd1 Qe7 Rxc7 Qxc7 Qxe4 Qc4 Qe7 Qc8 Ndf2 h6 Qa7 Qe6 Qb7 Qd5 Qb6 Rd6 Qe3 Re6 Qc3 Qc4 Qf3 Qc6 Qd3 Rd6 Qb3+ Qd5 Qb1 Re6 Ng4 Re2 Nxh6+ gxh6 Qg6+ Kf8 Qxh6+ Ke8 Qg6+ Kd8 Qg3 Re8 Qf2 Rg8 Qb2 Qd6 Qc3 Kd7 Qf3 Kc7 Qe4 Rg7 Qf5 Re7 Ng5 Re3 Ne4 Qe7 Nf6 Kb8 g3 Rxa3 Kh3 Ra1 Nd5 Rh1+ Kg2 Qh7 Qxh7 Rxh7 Kf3 Kb7 g4 Kc6 Ke4 Rh8 Ne3 Re8+ Kd4 Rd8+ Ke4 a5 bxa5 b4 a6 Kc5 a7 b3 Nd1 Ra8 g5 Rxa7 g6 Rd7 Nb2 Rd2 Kf3 Rd8 Ke4 Rd2 Kf3 Rd8 Ke4 Kd6 Kd4 Rc8 g7 Ke6 g8=Q+ Rxg8 Kc4 Rg3 Na4 Kf5 Kb4 Kxf4 Nb2 Ke4 Na4 Kd4 Nb2 Rf3 Na4 Re3 Nb2 Ke4 Na4 Kf3 Ka3 Ke4 Kb4 Kd4 Nb2 Rh3 Na4 Kd3 Kxb3 Kd4+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "spielmann-keres-1938",
+  "titolo": "Spielmann – Keres",
+  "bianco": "Spielmann",
+  "nero": "Keres",
+  "luogo": "Noordwijk",
+  "anno": 1938,
+  "livello": 6,
+  "temi": [
+   "Dalla difesa al contrattacco"
+  ],
+  "argomento": "dalla-difesa-al-contrattacco",
+  "intro": "Una partita che mostra bene il tema «Dalla difesa al contrattacco»: ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire.",
+  "mosse": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 dxc5 Nc6 a3 Bxc5 Qg4 g6 Nf3 a6 Bd3 b5 b4 Ba7 h4 h5 Qg3 Qe7 f5 Bb8 fxg6 Ndxe5 gxf7+ Qxf7 Ng5 Qf6 Rf1 Ng4 Rxf6 Bxg3+ Kd1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "diez-del-corral-korchnoi-1968",
+  "titolo": "Diez del Corral – Korchnoi",
+  "bianco": "Diez del Corral",
+  "nero": "Korchnoi",
+  "luogo": "Palma de Mallorca",
+  "anno": 1968,
+  "livello": 6,
+  "temi": [
+   "Dalla difesa al contrattacco"
+  ],
+  "argomento": "dalla-difesa-al-contrattacco",
+  "intro": "Una partita che mostra bene il tema «Dalla difesa al contrattacco»: ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire.",
+  "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e6 Nxc6 bxc6 Bd3 Nf6 O-O d6 b3 Be7 Bb2 e5 Nd2 O-O Nc4 Be6 Qe2 Nd7 Rad1 Re8 Qd2 Nc5 Rfe1 f6 Na5 Qc7 Bc4 Bxc4 Nxc4 Nxe4 Rxe4 d5 Rg4 dxc4 Qh6 Bc5 Qxf6 cxb3 axb3 Re7 Qg5 Rf8 Rf1 Qd7 Rc4 Bxf2+ Kh1 Ref7 Qh5 Qd2 Rxc6 Bb6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "sveshnikov-kasparov-1979",
+  "titolo": "Sveshnikov – Kasparov",
+  "bianco": "Sveshnikov",
+  "nero": "Kasparov",
+  "luogo": "USSR Championship, Minsk",
+  "anno": 1979,
+  "livello": 4,
+  "temi": [
+   "L'attività del Re e la centralizzazione"
+  ],
+  "argomento": "re-attivo-centralizzato",
+  "intro": "Una partita che mostra bene il tema «L'attività del Re e la centralizzazione»: nel finale il Re diventa un pezzo d'attacco: si porta al centro e poi dove c'è lavoro da fare.",
+  "mosse": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nc3 Nxe5 dxe5 Bxb5 Nxb5 Qxd1+ Kxd1 Nd5 Ke2 a6 Rd1 O-O-O Na3 e6 Nc4 Be7 Bd2 b6 g3 Kb7 Ne3 Nc7 Nc4 Rd4 Rac1 Nd5 f3 Rc8 Ne3 Nxe3 Bxe3 Rxd1 Rxd1 Rc2+ Rd2 Rxd2+ Kxd2 Kc6 f4 b5 Kd3 Kd5 h4 h5 Bf2 Bb4 b3 g6 Ke2 Bc5 Bxc5 Kxc5 Kd3 Kb4 Kc2 Ka3 Kb1 a5 Ka1 a4 bxa4 Kxa4 Kb1 Ka3 Ka1 b4 Kb1 b3 axb3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kline-capablanca-1913",
+  "titolo": "Kline – Capablanca",
+  "bianco": "Kline",
+  "nero": "Capablanca",
+  "luogo": "New York",
+  "anno": 1913,
+  "livello": 5,
+  "temi": [
+   "Creare un passato lontano"
+  ],
+  "argomento": "passato-lontano",
+  "intro": "Una partita che mostra bene il tema «Creare un passato lontano»: un pedone passato lontano dai pedoni centrali costringe il Re avversario a seguirlo, lasciando via libera al proprio.",
+  "mosse": "d4 Nf6 Nf3 d6 c3 Nbd7 Bf4 c6 Qc2 Qc7 e4 e5 Bg3 Be7 Bd3 O-O Nbd2 Re8 O-O Nh5 Nc4 Bf6 Ne3 Nf8 dxe5 dxe5 Bh4 Qe7 Bxf6 Qxf6 Ne1 Nf4 g3 Nh3+ Kh1 h5 N3g2 g5 f3 Ng6 Ne3 h4 g4 Nhf4 Rf2 Nxd3 Nxd3 Be6 Rd1 Red8 b3 Nf4 Ng2 Nxd3 Rxd3 Rxd3 Qxd3 Rd8 Qe2 h3 Ne3 a5 Rf1 a4 c4 Rd4 Nc2 Rd7 Ne3 Qd8 Rd1 Rxd1+ Nxd1 Qd4 Nf2 b5 cxb5 axb3 axb3 Bxb3 Nxh3 Bd1 Qf1 cxb5 Kg2 b4 Qb5 b3 Nf2 Kg7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-fine-1937",
+  "titolo": "Alekhine – Fine",
+  "bianco": "Alekhine",
+  "nero": "Fine",
+  "luogo": "Kemeri",
+  "anno": 1937,
+  "livello": 5,
+  "temi": [
+   "Creare un passato lontano"
+  ],
+  "argomento": "passato-lontano",
+  "intro": "Una partita che mostra bene il tema «Creare un passato lontano»: un pedone passato lontano dai pedoni centrali costringe il Re avversario a seguirlo, lasciando via libera al proprio.",
+  "mosse": "d4 d5 c4 dxc4 Nf3 Nf6 Qa4+ Qd7 Qxc4 Qc6 Na3 Qxc4 Nxc4 e6 a3 c5 Bf4 Nc6 dxc5 Bxc5 b4 Be7 b5 Nb8 Nd6+ Bxd6 Bxd6 Ne4 Bc7 Nd7 Nd4 Nb6 f3 Nd5 Ba5 Nef6 Nc2 Bd7 e4 Rc8 Kd2 Nb6 Ne3 O-O a4 Rfd8 Bd3 e5 Rhc1 Be6 Rxc8 Rxc8 Bb4 Ne8 a5 Nd7 Nd5 Bxd5 exd5 Nc5 Bf5 Rd8 Kc3 b6 axb6 axb6 Bxc5 bxc5 b6 Nd6 Bd7 Rxd7 Ra8+ Ne8 b7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "marshall-lasker-1907",
+  "titolo": "Marshall – Lasker",
+  "bianco": "Marshall",
+  "nero": "Lasker",
+  "luogo": "World Championship, USA",
+  "anno": 1907,
+  "livello": 5,
+  "temi": [
+   "Le maggioranze di pedoni nel finale"
+  ],
+  "argomento": "maggioranze-nel-finale",
+  "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni nel finale»: ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d4 exd4 O-O Be7 e5 Ne4 Nxd4 O-O Nf5 d5 Bxc6 bxc6 Nxe7+ Qxe7 Re1 Qh4 Be3 f6 f3 fxe5 fxe4 d4 g3 Qf6 Bxd4 exd4 Rf1 Qxf1+ Qxf1 Rxf1+ Kxf1 Rb8 b3 Rb5 c4 Rh5 Kg1 c5 Nd2 Kf7 Rf1+ Ke7 a3 Rh6 h4 Ra6 Ra1 Bg4 Kf2 Ke6 a4 Ke5 Kg2 Rf6 Re1 d3 Rf1 Kd4 Rxf6 gxf6 Kf2 c6 a5 a6 Nb1 Kxe4 Ke1 Be2 Nd2+ Ke3 Nb1 f5 Nd2 h5 Nb1 Kf3 Nc3 Kxg3 Na4 f4 Nxc5 f3 Ne4+ Kf4 Nd6 c5 b4 cxb4 c5 b3 Nc4 Kg3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "pilnik-geller-1955",
+  "titolo": "Pilnik – Geller",
+  "bianco": "Pilnik",
+  "nero": "Geller",
+  "luogo": "Gothenburg Interzonal",
+  "anno": 1955,
+  "livello": 5,
+  "temi": [
+   "Le maggioranze di pedoni nel finale"
+  ],
+  "argomento": "maggioranze-nel-finale",
+  "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni nel finale»: ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli.",
+  "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6 Bf3 a5 Nd5 Bxd5 exd5 Nb8 c4 Na6 Bd2 b6 Bc3 Nc5 Nxc5 bxc5 Qe1 Nd7 Bd1 a4 Bc2 f5 Rd1 g6 Qe2 Bf6 f3 e4 Bxf6 Qxf6 fxe4 f4 Rf2 Ne5 Rdf1 Qh4 Bd1 Rf7 Qc2 g5 Qc3 Raf8 h3 h5 Be2 g4 Rxf4 Rxf4 Rxf4 Rxf4 g3 Nf3+ Kf2 Qxh3 gxf4 g3+ Kxf3 g2+ Kf2 Qh2 Qg3+ Qxg3+ Kxg3 g1=Q+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "capablanca-ragozin-1936",
+  "titolo": "Capablanca – Ragozin",
+  "bianco": "Capablanca",
+  "nero": "Ragozin",
+  "luogo": "Moscow",
+  "anno": 1936,
+  "livello": 5,
+  "temi": [
+   "Finali Cavallo contro Alfiere"
+  ],
+  "argomento": "cavallo-contro-alfiere-finale",
+  "intro": "Una partita che mostra bene il tema «Finali Cavallo contro Alfiere»: il Cavallo prevale con case forti, bersagli vicini e pedoni nemici fissi sul colore dell'Alfiere; l'Alfiere preferisce posizioni aperte.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 Qb3 Nc6 e3 d5 Nf3 O-O a3 dxc4 Bxc4 Bd6 Bb5 e5 Bxc6 exd4 Nxd4 bxc6 Nxc6 Qd7 Nd4 Qg4 O-O Ba6 h3 Qh4 Nf3 Qh5 Re1 Rab8 Qa4 Bb7 e4 h6 Be3 Rfe8 Bd4 Nh7 Bxa7 Ra8 Qb5 Qxb5 Nxb5 Rxe4 Rxe4 Bxe4 Nd2 Bd3 Nxd6 Rxa7 N6e4 Nf8 Nc5 Bf5 Nf3 Ne6 Rc1 Kf8 Nxe6+ Bxe6 Nd4 Rb7 b4 Bd7 f4 Ke7 Kf2 Ra7 Rc3 Kd6 Rd3 Ke7 Ke3 Ra4 Rc3 Kd6 Rd3 Ke7 Rc3 Kd6 Ne2 g6 Rd3+ Ke6 Kd4 Ra6 Re3+ Kd6 Nc3 f5 b5 Ra8 Kc4 Be6+ Kb4 c5+ bxc6 Bg8 Nb5+ Kxc6 Rd3 g5 Rd6+ Kb7 fxg5 hxg5 Rg6 Rf8 Rxg5 f4 Nd4 Rc8 Rg7+ Kb6 Rg6+ Kb7 Nb5 Rf8 Nd6+ Kb8 h4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-gligoric-1964",
+  "titolo": "Botvinnik – Gligoric",
+  "bianco": "Botvinnik",
+  "nero": "Gligoric",
+  "luogo": "Tel Aviv Olympiad",
+  "anno": 1964,
+  "livello": 5,
+  "temi": [
+   "Alfieri di colore opposto nel finale"
+  ],
+  "argomento": "alfieri-colore-opposto-finale",
+  "intro": "Una partita che mostra bene il tema «Alfieri di colore opposto nel finale»: senza altri pezzi favoriscono la difesa; con le Torri in scacchiera chi ha l'iniziativa attacca dove l'Alfiere nemico non arriva.",
+  "mosse": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Rc1 c5 dxc5 Be6 Nf3 Nc6 Ng5 Bg4 f3 e5 Bg3 d4 fxg4 dxc3 Qxd8 Rfxd8 Rxc3 h6 Nf3 Ne4 Rc1 Nxc5 Be2 e4 Nd4 Nxd4 exd4 Bxd4 b3 Be3 Rd1 Rxd1+ Bxd1 Rd8 Be2 a5 h4 Ne6 Rh3 Bc1 Be5 Nf4 Bxf4 Bxf4 c5 Rd2 Rc3 Rxa2 Kf2 Rb2 h5 gxh5 gxh5 Kg7 g4 Bg5 Kf1 Rb1+ Kg2 Bd2 Rc4 e3 c6 bxc6 Rxc6 Rxb3 Ra6 Rb8 Kf3 Rd8 Ke4 Re8+ Kf4 Re6 Ra8 Rf6+ Ke4 Rf2 Kd3 Kf6 Rh8 Kg7 Ra8 Rf4 Rb8 Rf6 Ke4 Rc6 Ra8 Kf6 Ra7 Re6+ Kf4 Bb4 Kf3 Re5 Kf4 Bd6 Kf3 Be7 Kf4 Bd6 Kf3 Kg7 Bc4 Be7 Be2 Bd8 Bc4 Be7 Be2 Kf6 Kf4 Bb4 Bc4 Re6 Kf3 Rc6 Rxf7+ Ke5 Bb5 Rc3 Rh7 Bf8 Rh8 Bg7 Re8+ Kd4 Re6 Rb3 Be2 Be5 Re8 Rb8 Kg2 Rb2 Kf1 Bf6 Rc8 Ra2 Rc6 Bg5 Rc8 Ke4 Rf8 a4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "rubinstein-alekhine-1911",
+  "titolo": "Rubinstein – Alekhine",
+  "bianco": "Rubinstein",
+  "nero": "Alekhine",
+  "luogo": "Karlsbad",
+  "anno": 1911,
+  "livello": 5,
+  "temi": [
+   "L'attività della Torre nel finale"
+  ],
+  "argomento": "attivita-torre-finale",
+  "intro": "Una partita che mostra bene il tema «L'attività della Torre nel finale»: nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
+  "mosse": "d4 d5 Nf3 Nf6 c4 c6 Nc3 Qb6 Qc2 Bg4 Bg5 Nbd7 e3 Ne4 Bf4 e6 Bd3 Qa5 O-O Nxc3 bxc3 Bxf3 gxf3 dxc4 Bxc4 Nb6 Qb3 Rd8 Be2 Bd6 Bg3 Bxg3 hxg3 O-O f4 c5 Bf3 Rd7 a4 Nd5 Rfc1 g6 Qb5 Qxb5 axb5 cxd4 cxd4 b6 Rc4 f5 Rc6 Kf7 Bxd5 exd5 Rac1 Rfd8 Kf1 Ke7 Ke2 Rd6 R6c3 R6d7 Kd3 Ra8 Rc6 Rd6 Ke2 Rxc6 Rxc6 Kd7 f3 Re8 Kd3 Re7 g4 Re6 Rc1 Re7 Rh1 Ke6 Rc1 Kd7 Re1 Rf7 Ra1 Kd6 Rc1 Kd7 Rc6 Rf8 Ke2 Rf7 Kf2 Rf8 Kg3 Re8 Rc3 Re7 Kh4 h6 Kg3 h5 Kh4 Rh7 Kg5 fxg4 fxg4 hxg4 Kxg4 Rh1 Kg5 Rb1 Ra3 Rxb5 Rxa7+ Kd6 Kxg6 Rb3 f5 Rxe3 f6 Rg3+ Kh7 Rf3 f7 Rf4 Kg7 Rg4+ Kf6 Rf4+ Kg5 Rf1 Kg6 Rg1+ Kf6 Rf1+ Kg7 Rg1+ Kf8 Rd1 Ke8 Re1+ Kd8 Rf1 Rd7+ Kc6 Ke8 Rf4 Re7 Kb5 Rc7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "von-holzhausen-nimzowitsch-1926",
+  "titolo": "von Holzhausen – Nimzowitsch",
+  "bianco": "von Holzhausen",
+  "nero": "Nimzowitsch",
+  "luogo": "Hanover",
+  "anno": 1926,
+  "livello": 5,
+  "temi": [
+   "L'attività della Torre nel finale"
+  ],
+  "argomento": "attivita-torre-finale",
+  "intro": "Una partita che mostra bene il tema «L'attività della Torre nel finale»: nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
+  "mosse": "e4 Nc6 Nf3 e6 d4 d5 exd5 exd5 Bg5 Be7 Bxe7 Qxe7+ Qe2 Bf5 c3 Be4 Nbd2 O-O-O O-O-O Nh6 Ne5 Nxe5 dxe5 Bg6 Nf3 Rhe8 Qe3 Kb8 Qf4 Be4 Re1 Qc5 Nd2 Bg6 Nb3 Qb6 Qd4 f6 f4 fxe5 fxe5 Be4 Nd2 c5 Qe3 Rxe5 Qg3 Qc7 Bd3 Rde8 Bxe4 dxe4 Nc4 R5e6 Qxc7+ Kxc7 Ne3 Nf7 Kc2 Nd6 c4 Kc6 Rhf1 Rh6 h3 Rg6 Re2 a6 Rf4 b5 b3 Rg5 g4 Rge5 Kc3 a5 Ref2 a4 bxa4 bxc4 Rf8 R5e7 Rxe8 Rxe8 Nxc4 Nxc4 Kxc4 Ra8 Rf7 Rxa4+ Kb3 Rb4+ Kc3 Rb7 Rxg7 Ra7 Kc4 Ra4+ Kb3 Rd4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "benko-parma-1964",
+  "titolo": "Benko – Parma",
+  "bianco": "Benko",
+  "nero": "Parma",
+  "luogo": "Belgrade",
+  "anno": 1964,
+  "livello": 5,
+  "temi": [
+   "Dominio e zugzwang"
+  ],
+  "argomento": "dominio-e-zugzwang",
+  "intro": "Una partita che mostra bene il tema «Dominio e zugzwang»: un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi.",
+  "mosse": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 Ne4 Bd2 d5 Ne5 Nxc3 Bxc3 O-O cxd5 exd5 Qa4 Bd6 O-O Qe7 Qb3 c6 e4 c5 exd5 cxd4 Bxd4 Bxe5 Rfe1 Nd7 Bxe5 Nxe5 d6 Qxd6 Bxb7 Rae8 Rad1 Qc7 Bd5 Ng4 Qc4 Qxc4 Bxc4 g6 Bb3 Nf6 Kg2 Rxe1 Rxe1 Re8 Rxe8+ Nxe8 Kf3 Kf8 Ke4 Nc7 h4 Ke7 f4 h6 Bc4 Kf6 g4 Ke7 Ke5 f6+ Ke4 Kf8 h5 g5 fxg5 fxg5 Kf5 Kg7 Ke5 Ne8 Be6 Nf6 b4 Ne8 b5 Nf6 a4 Ne8 Bf5 Nf6 Ke6 Ne8 Be4 Nf6 Bf3 Ng8 Kd6 Kf6 Kc6 Ke7 Kb7 Kd6 Kxa7 Kc5 Ka6 Nf6 Bc6 Nxg4 a5 bxa5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-samisch-1925",
+  "titolo": "Alekhine – Sämisch",
+  "bianco": "Alekhine",
+  "nero": "Sämisch",
+  "luogo": "Baden-Baden",
+  "anno": 1925,
+  "livello": 5,
+  "temi": [
+   "Dominio e zugzwang"
+  ],
+  "argomento": "dominio-e-zugzwang",
+  "intro": "Una partita che mostra bene il tema «Dominio e zugzwang»: un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi.",
+  "mosse": "c4 c5 Nf3 Nf6 d4 cxd4 Nxd4 b6 Nc3 Bb7 Bg5 Ne4 Nxe4 Bxe4 f3 Bb7 e4 f6 Be3 Nc6 Nb5 Qb8 Qd2 g6 O-O-O d6 Bh6 a6 Nc3 Bxh6 Qxh6 Qa7 Nd5 Kf7 c5 bxc5 Nxe7 Nxe7 Rxd6 Bd5 Rxa6 Qb7 Rxa8 Qxa8 exd5 Qxa2 Qf4 c4 d6 Qa1+ Kc2 Qxb2+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "lasker-capablanca-1921",
+  "titolo": "Lasker – Capablanca",
+  "bianco": "Lasker",
+  "nero": "Capablanca",
+  "luogo": "World Championship, Havana",
+  "anno": 1921,
+  "livello": 5,
+  "temi": [
+   "Accumulare e convertire i piccoli vantaggi"
+  ],
+  "argomento": "accumulare-piccoli-vantaggi",
+  "intro": "Una partita che mostra bene il tema «Accumulare e convertire i piccoli vantaggi»: una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
+  "mosse": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Qc2 c5 Rd1 Qa5 Bd3 h6 Bh4 cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 O-O Rac8 Ne5 Bb5 Rfe1 Nbd5 Bxd5 Nxd5 Bxe7 Nxe7 Qb3 Bc6 Nxc6 bxc6 Re5 Qb6 Qc2 Rfd8 Ne2 Rd5 Rxd5 cxd5 Qd2 Nf5 b3 h5 h3 h4 Qd3 Rc6 Kf1 g6 Qb1 Qb4 Kg1 a5 Qb2 a4 Qd2 Qxd2 Rxd2 axb3 axb3 Rb6 Rd3 Ra6 g4 hxg3 fxg3 Ra2 Nc3 Rc2 Nd1 Ne7 Nc3 Rc1+ Kf2 Nc6 Nd1 Rb1 Ke2 Rxb3 Rxb3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "karpov-parma-1970",
+  "titolo": "Karpov – Parma",
+  "bianco": "Karpov",
+  "nero": "Parma",
+  "luogo": "Caracas",
+  "anno": 1970,
+  "livello": 5,
+  "temi": [
+   "Accumulare e convertire i piccoli vantaggi"
+  ],
+  "argomento": "accumulare-piccoli-vantaggi",
+  "intro": "Una partita che mostra bene il tema «Accumulare e convertire i piccoli vantaggi»: una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
+  "mosse": "c4 Nf6 Nc3 e6 d4 Bb4 Qc2 O-O Nf3 c5 dxc5 Na6 Bd2 Nxc5 e3 b6 Be2 Bb7 O-O d6 Rfd1 a6 b3 e5 a3 Bxc3 Bxc3 Qe7 Ne1 Rac8 Rac1 Nfe4 b4 Nxc3 Qxc3 Ne6 Qd3 Rfd8 Bf3 Bxf3 Nxf3 g6 Nd2 Nc7 Ne4 Ne8 Qd5 Kg7 h3 Nf6 Nxf6 Kxf6 Qe4 Kg7 Rd5 Qc7 f4 Re8 fxe5 dxe5 c5 Re6 Qd3 bxc5 Rd7 Qc6 Rb1 Qc7 Rf1 Rf8 Kh1 Qc6 Rb1 Qc7 e4 Rb8 Rf1 Rb7 Qc3 Rb5 a4 Rb8 Rc1 Rc8 Rb1 Kg8 Rbd1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "reshevsky-myagmarsuren-1967",
+  "titolo": "Reshevsky – Myagmarsuren",
+  "bianco": "Reshevsky",
+  "nero": "Myagmarsuren",
+  "luogo": "Sousse Interzonal",
+  "anno": 1967,
+  "livello": 5,
+  "temi": [
+   "La struttura Carlsbad"
+  ],
+  "argomento": "struttura-carlsbad",
+  "intro": "Una partita che mostra bene il tema «La struttura Carlsbad»: il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
+  "mosse": "d4 e6 c4 d5 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nf3 Re8 O-O Nf8 Bxf6 Bxf6 b4 Bg4 Nd2 Rc8 Bf5 Bxf5 Qxf5 g6 Qd3 Qd6 Rfb1 Bg7 a4 Nd7 Ra2 Re6 Rc2 Rce8 Nb3 Nf6 h3 b6 Nc1 Bh6 N1e2 Nh5 b5 Qd7 bxc6 Rxc6 Qb5 Rec8 Rbc1 R8c7 g4 a6 Qxa6 Nf6 Nxd5 Nxd5 Rxc6 Rxc6 Qa8+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "zs-polgar-bonsch-1990",
+  "titolo": "Zs. Polgar – Bönsch",
+  "bianco": "Zs. Polgar",
+  "nero": "Bönsch",
+  "luogo": "Dortmund",
+  "anno": 1990,
+  "livello": 5,
+  "temi": [
+   "La struttura Carlsbad"
+  ],
+  "argomento": "struttura-carlsbad",
+  "intro": "Una partita che mostra bene il tema «La struttura Carlsbad»: il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 c6 e3 Be7 Qc2 Bg4 Nge2 Bxe2 Bxe2 Nbd7 O-O O-O Bd3 Re8 f3 Nf8 Bh4 a6 Rad1 Ng6 Bf2 Bd6 e4 dxe4 fxe4 Ng4 e5 Bc7 Bc4 Re7 Kh1 Nxf2+ Qxf2 Qd7 Ne4 Rf8 Qf3 Qe8 Qh5 Kh8 Rd3 h6 Rdf3 Nxe5 dxe5 Rxe5 Rxf7 Rxf7 Qxf7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "smyslov-timman-1981",
+  "titolo": "Smyslov – Timman",
+  "bianco": "Smyslov",
+  "nero": "Timman",
+  "luogo": "Moscow",
+  "anno": 1981,
+  "livello": 5,
+  "temi": [
+   "La morsa Maróczy"
+  ],
+  "argomento": "morsa-maroczy",
+  "intro": "Una partita che mostra bene il tema «La morsa Maróczy»: i pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione.",
+  "mosse": "d4 Nf6 Nf3 g6 g3 c5 Bg2 cxd4 Nxd4 Bg7 c4 Nc6 Nc3 Nxd4 Qxd4 O-O O-O d6 Qd3 Bf5 e4 Be6 b3 a6 Bb2 Nd7 Qd2 Nc5 f4 Rc8 f5 Bd7 f6 exf6 Nd5 f5 exf5 Bxf5 Bxg7 Kxg7 Qd4+ f6 g4 Be6 Nxf6 Rxf6 g5 Bf5 Rad1 b5 cxb5 axb5 gxf6+ Qxf6 Qxf6+ Kxf6 Rxd6+ Ne6 Rb6 Rc5 Re1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "pavlovic-leon-hoyos-2012",
+  "titolo": "Pavlovic – León Hoyos",
+  "bianco": "Pavlovic",
+  "nero": "León Hoyos",
+  "luogo": "UTD GM Invitational, Richardson",
+  "anno": 2012,
+  "livello": 5,
+  "temi": [
+   "La morsa Maróczy"
+  ],
+  "argomento": "morsa-maroczy",
+  "intro": "Una partita che mostra bene il tema «La morsa Maróczy»: i pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione.",
+  "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Nf6 Nc3 d6 Be2 Bg7 Be3 O-O O-O Nxd4 Bxd4 Bd7 Qd2 Bc6 f3 a5 b3 Nd7 Be3 Nc5 Rab1 e6 Rfc1 Be5 Bf1 Qe7 Rc2 f5 exf5 Rxf5 Bd4 Raf8 Ne2 Bxh2+ Kxh2 Rh5+ Kg1 Qh4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "yermolinsky-salov-1997",
+  "titolo": "Yermolinsky – Salov",
+  "bianco": "Yermolinsky",
+  "nero": "Salov",
+  "luogo": "Wijk aan Zee",
+  "anno": 1997,
+  "livello": 5,
+  "temi": [
+   "La struttura a Riccio"
+  ],
+  "argomento": "struttura-riccio",
+  "intro": "Una partita che mostra bene il tema «La struttura a Riccio»: il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5.",
+  "mosse": "Nf3 Nf6 c4 c5 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Qxd4 O-O Rd1 Nc6 Qf4 Qb8 e4 d6 b3 Ne5 Qe3 Ned7 Qe2 a6 Nd4 Qc7 Bd2 Rfe8 Rac1 Rac8 Be3 Qb8 f3 d5 cxd5 exd5 exd5 Ba3 Rc2 Rxc3 Rxc3 Nxd5 Rcd3 Nc5 f4 Nxd3 Rxd3 Bc5 Bxd5 Bxd5 Nf5 Be4 Bxc5 Bxd3 Qxd3 bxc5 Qc3 f6 Qc4+ Kh8 Qf7 Rg8 h4 Qe8 Qd5 Qe1+ Kg2 Qe2+ Kh3 h5 Nd6 Qg4+ Kg2 Rf8 Kf2 Kh7 Qxc5 Rd8 Qc2+ g6 Qc4 Qd7 Ne4 Qe7 Qc3 Kg7 Kf3 Re8 Qd3 Qb7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "larsen-quinteros-1982",
+  "titolo": "Larsen – Quinteros",
+  "bianco": "Larsen",
+  "nero": "Quinteros",
+  "luogo": "Mar del Plata",
+  "anno": 1982,
+  "livello": 5,
+  "temi": [
+   "La struttura a Riccio"
+  ],
+  "argomento": "struttura-riccio",
+  "intro": "Una partita che mostra bene il tema «La struttura a Riccio»: il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5.",
+  "mosse": "c4 Nf6 Nc3 c5 g3 e6 Nf3 b6 Bg2 Bb7 O-O Be7 Re1 O-O e4 d6 d4 cxd4 Nxd4 Qc7 b3 a6 Bb2 Nbd7 f4 Rfe8 f5 e5 Nc2 b5 Ne3 b4 Ncd5 Nxd5 Nxd5 Bxd5 cxd5 Bg5 h4 Bh6 Bf1 Rec8 Bc4 a5 Kg2 a4 Re2 Ra5 Qe1 Qb6 Kf3 Rac5 Bc1 Bxc1 Rxc1 axb3 axb3 Ra5 g4 Rca8 g5 Nc5 h5 Ra3 Re3 Ra2 Qg3 Rb2 f6 Raa2 Be2 Rc2 g6 fxg6 hxg6 h6 f7+ Kf8 Rxc2 Rxc2 Qg4 Qd8 Kg3 Rc3 Rxc3 bxc3 Bd1 Nd3 Qf3 Qg5+ Qg4 Qxg4+ Kxg4 Nf2+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "botvinnik-smyslov-1958",
+  "titolo": "Botvinnik – Smyslov",
+  "bianco": "Botvinnik",
+  "nero": "Smyslov",
+  "luogo": "World Championship, Moscow",
+  "anno": 1958,
+  "livello": 5,
+  "temi": [
+   "La struttura Stonewall"
+  ],
+  "argomento": "struttura-stonewall",
+  "intro": "Una partita che mostra bene il tema «La struttura Stonewall»: pedoni neri in c6, d5, e6, f5: controllano e4 ma lasciano e5 al Bianco e chiudono l'Alfiere in c8.",
+  "mosse": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 c6 Nc3 d5 Bg5 Nbd7 e3 Qe8 Qc2 Kh8 Ne2 h6 Bxf6 Bxf6 cxd5 exd5 Nf4 g5 Nd3 Rg8 Qc3 Be7 Nfe5 Nf6 f3 Be6 Nc5 Bxc5 Qxc5 Nd7 Nxd7 Qxd7 Rae1 Rg7 Rf2 b6 Qc3 Qd6 Rc2 Bd7 b4 h5 Kh1 h4 gxh4 gxh4 f4 Rag8 Bf3 Be8 Qd2 Qh6 Qe2 h3 Rcc1 Rg2 Bxg2 Rxg2 Qf3 Qh4 b5 Bh5 Qxg2 hxg2+ Kg1 c5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kasparov-ivanchuk-1995",
+  "titolo": "Kasparov – Ivanchuk",
+  "bianco": "Kasparov",
+  "nero": "Ivanchuk",
+  "luogo": "Horgen",
+  "anno": 1995,
+  "livello": 5,
+  "temi": [
+   "La catena francese"
+  ],
+  "argomento": "catena-francese",
+  "intro": "Una partita che mostra bene il tema «La catena francese»: d4-e5 contro e6-d5: il Bianco ha spazio sull'ala di Re, il Nero deve attaccare la catena con ...c5 o ...f6.",
+  "mosse": "e4 e6 d4 d5 Nc3 Bb4 e5 b6 a3 Bf8 Nf3 Ne7 h4 h6 h5 a5 Bb5+ c6 Ba4 Nd7 Ne2 b5 Bb3 c5 c3 Nc6 O-O Qc7 Re1 c4 Bc2 Nb6 Bf4 Be7 Bg3 Rb8 Nh2 Qd8 Ng4 b4 axb4 axb4 cxb4 Nxb4 Bb1 Bd7 b3 Ra8 Rxa8 Qxa8 bxc4 Nxc4 Nc1 Ba4 Qe2 Qa7 Ne3 Qxd4 Nxc4 dxc4 Qf1 O-O",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "gelfand-topalov-1997",
+  "titolo": "Gelfand – Topalov",
+  "bianco": "Gelfand",
+  "nero": "Topalov",
+  "luogo": "Linares",
+  "anno": 1997,
+  "livello": 5,
+  "temi": [
+   "Il centro nell'Indiana di Re"
+  ],
+  "argomento": "centro-indiana-di-re",
+  "intro": "Una partita che mostra bene il tema «Il centro nell'Indiana di Re»: non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5.",
+  "mosse": "d4 Nf6 Nf3 g6 c4 Bg7 Nc3 O-O e4 d6 Be2 e5 Be3 exd4 Nxd4 Re8 f3 c6 Bf2 d5 exd5 cxd5 O-O Nc6 c5 Nh5 g3 Bh3 Re1 Qg5 Ndb5 Rad8 Nd6 Bd4 Qc1 Be3 Bxe3 Rxe3 Kf2 d4 Nd1 Rxe2+ Rxe2 Qd5 Ne4 Ne5 Qg5 Re8 Rd2 Qc4 Ndc3 h6 Qh4 dxc3 Rd8 cxb2 Rxe8+ Kg7 Rd1 Qc2+ Rd2 b1=Q Qxh3 Qcc1",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "carlsen-mcshane-2009",
+  "titolo": "Carlsen – McShane",
+  "bianco": "Carlsen",
+  "nero": "McShane",
+  "luogo": "London Chess Classic, London",
+  "anno": 2009,
+  "livello": 5,
+  "temi": [
+   "Il centro nell'Indiana di Re"
+  ],
+  "argomento": "centro-indiana-di-re",
+  "intro": "Una partita che mostra bene il tema «Il centro nell'Indiana di Re»: non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5.",
+  "mosse": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Na6 Re1 Qe8 Bf1 c6 Rb1 Bg4 d5 c5 Be2 Kh8 a3 Bd7 b4 b6 Bg5 Ng8 Nb5 f6 Bh4 Qe7 Nd2 Nh6 Nf1 Rfc8 Ne3 Nc7 bxc5 Nxb5 cxb5 Rxc5 f3 Rac8 Bd3 Qf8 Bf2 f5 a4 R5c7 h3 Bf6 Qd2 Bg5 a5 fxe4 fxe4 Nf7 axb6 axb6 Qe2 Rb7 Nc4 Qd8 Rf1 Kg7 Kh1 Be8 Qb2 Nh6 Bxb6 Qe7 Qf2 Rcb8 Rb3 Ng8 Be2 Nf6 Bf3 Rxb6 Nxb6 Qc7 h4 Bh6 Na4 Rxb5 Be2 Rxb3 Qxf6+ Kg8 Nc5 Rg3 Ne6 Qf7 Qxf7+ Bxf7 Rb1 Be8 Bf3 Kf7 Rb7+ Kf6 Rxh7 Bf4 Nxf4 exf4 e5+ dxe5 d6 e4 Bxe4 Re3 Bd5 Kf5 Kh2 Re5 Bf3 Kf6 d7",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-castillo-1939",
+  "titolo": "Alekhine – Castillo",
+  "bianco": "Alekhine",
+  "nero": "Castillo",
+  "luogo": "Buenos Aires Olympiad",
+  "anno": 1939,
+  "livello": 5,
+  "temi": [
+   "Le strutture Benoni"
+  ],
+  "argomento": "strutture-benoni",
+  "intro": "Una partita che mostra bene il tema «Le strutture Benoni»: con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d'ala come ...f5 o ...b5.",
+  "mosse": "d4 c5 d5 e5 e4 d6 Nc3 Ne7 g3 Ng6 h4 Be7 h5 Nf8 Bb5+ Nbd7 a4 a6 Be2 h6 Be3 Bg5 Qd2 Nh7 Nf3 Bxe3 Qxe3 O-O Nd2 b6 Nc4 Qc7 f4 Re8 O-O Rb8 b3 f6 Qf2 Kh8 Kh2 Ndf8 Ne3 Ra8 Rh1 Bd7 Qf1 Qb7 Kg2 Re7 Bd3 Bc8 Qf3 Qc7 Rhf1 Qd8 Nc4 Qc7 Kh2 Qd8 Be2 Raa7 Rab1 Qc7 Rf2 Rb7 Ra1 Bd7 Ne3 Ra7 Raf1 Qb8 Ra1 Bc8 Qg2 Re8 Qf1 Qc7 Nc4 Qd8 Qd1 Rae7 Bg4 exf4 gxf4 f5 Bh3 b5 axb5 axb5 Nxb5 Rxe4 Nbxd6 Qh4 Qf3 Nf6 Nxe8 Ng4+ Kg2 Rxe8 Bxg4 fxg4 Qg3 Qxh5 f5 Bb7 Rd1 Ng6 fxg6 Bxd5+ Rxd5 Qxd5+ Kg1 Re1+ Rf1 Rxf1+ Kxf1 Qf5+ Qf2 Qxg6 Qf8+ Kh7 Ne3 Qa6+ Kf2 Qa7 Qf5+ g6 Qxg4 h5 Qf4 Qd7 Qe5",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "najdorf-ivkov-1961",
+  "titolo": "Najdorf – Ivkov",
+  "bianco": "Najdorf",
+  "nero": "Ivkov",
+  "luogo": "Bled",
+  "anno": 1961,
+  "livello": 5,
+  "temi": [
+   "Le strutture Benoni"
+  ],
+  "argomento": "strutture-benoni",
+  "intro": "Una partita che mostra bene il tema «Le strutture Benoni»: con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d'ala come ...f5 o ...b5.",
+  "mosse": "d4 Nf6 c4 c5 d5 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Ng4 Ne1 Nh6 Nd3 Nd7 f4 f5 fxe5 Nxe5 Nxe5 Bxe5 Bf4 Bd4+ Kh1 g5 Bd2 f4 Rb1 Be5 Qc1 Ng4 Bxg4 Bxg4 Qc2 Qe8 Nb5 Be2 Rf2 f3 Bc3 Bxc3 Nxc3 fxg2+ Kxg2 Rxf2+ Kxf2 Bxc4 Kg2 Qh5 Qf2 Rf8 Qg3 Rf4 h3 h6 Re1 Qf7 b3 Bf1+ Kg1 Rf3 Qxd6 Bxh3 Qxh6 Rf1+ Kh2 Qf4+ Kxh3 g4+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "anand-ponomariov-2009",
+  "titolo": "Anand – Ponomariov",
+  "bianco": "Anand",
+  "nero": "Ponomariov",
+  "luogo": "World Blitz Championship, Moscow",
+  "anno": 2009,
+  "livello": 5,
+  "temi": [
+   "La struttura Scheveningen"
+  ],
+  "argomento": "struttura-scheveningen",
+  "intro": "Una partita che mostra bene il tema «La struttura Scheveningen»: pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4.",
+  "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 f4 a6 Be2 Be7 a4 Nc6 Be3 O-O O-O Bd7 Nb3 Na5 e5 Ne8 Nxa5 Qxa5 Qd2 Qc7 Bd4 Bc6 Qe3 dxe5 fxe5 g6 Ne4 Bxe4 Qxe4 Bc5 c3 Ng7 g4 Rad8 Kh1 Bxd4 cxd4 Qb6 Rfd1 Qxb2 Rab1 Qa2 Rxb7 Qxa4 Ra7 a5 h4 Rd7 Rxd7 Qxd7 h5 Qd5 Qxd5 exd5 Ra1 Ne6 Rxa5 Nxd4 Bf1 Rd8 Bg2 Nc6 Rxd5 Rxd5 Bxd5 Nxe5 hxg6 hxg6 g5 Nd3 Kh2 Nf4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "parma-larsen-1972",
+  "titolo": "Parma – Larsen",
+  "bianco": "Parma",
+  "nero": "Larsen",
+  "luogo": "Teesside",
+  "anno": 1972,
+  "livello": 5,
+  "temi": [
+   "La struttura Scheveningen"
+  ],
+  "argomento": "struttura-scheveningen",
+  "intro": "Una partita che mostra bene il tema «La struttura Scheveningen»: pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4.",
+  "mosse": "e4 e6 d4 c5 Nf3 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Nc6 Be3 Bd7 O-O a6 a4 Be7 f4 O-O Nb3 Na5 e5 Ne8 Nxa5 Qxa5 Qd2 Qc7 Bd4 dxe5 fxe5 Bc5 Ne4 Bxd4+ Qxd4 Bc6 Rad1 Qa5 Nc5 Qc7 a5 g6 b4 Ng7 Qd6 Qxd6 exd6 Nf5 Kf2 Rfd8 d7 Kf8 g4 Nh6 Rd6 Ke7 Rfd1 g5 Bf3 Bxf3 Kxf3 Ra7 Rb6 Ng8 Nxb7 Rxd7 Rxd7+ Kxd7 Nc5+ Ke7 Rxa6 Rxa6 Nxa6 Kd6 Nc5 Kc6 c4 h6 Nd3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "unzicker-bronstein-1955",
+  "titolo": "Unzicker – Bronstein",
+  "bianco": "Unzicker",
+  "nero": "Bronstein",
+  "luogo": "Gothenburg Interzonal",
+  "anno": 1955,
+  "livello": 5,
+  "temi": [
+   "La struttura Boleslavsky"
+  ],
+  "argomento": "struttura-boleslavsky",
+  "intro": "Una partita che mostra bene il tema «La struttura Boleslavsky»: il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato.",
+  "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Qc7 a4 b6 Qd2 Be6 Rfd1 Rc8 Qe1 Qb7 Rd2 Nbd7 f3 d5 exd5 Nxd5 Nxd5 Bxd5 Rad1 Nf6 Nc1 e4 Qf2 Bc5 Bxc5 bxc5 Qe3 Re8 f4 c4 b3 Rac8 h3 Be6 Kh2 Qc7 Rd6 a5 bxc4 Bxc4 Nb3 Bxe2 Qxe2 e3 R6d4 Ne4 Qf3 Ng5 Qg4 Ne6 Re4 h5 Qf3 Ng5 Rxe8+ Rxe8 Qg3 Qxc2 Rd5 e2 Rxg5 e1=Q Rxg7+ Kh8 Qg5 Qxg2+ Qxg2 Re2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kasparov-karpov-1990",
+  "titolo": "Kasparov – Karpov",
+  "bianco": "Kasparov",
+  "nero": "Karpov",
+  "luogo": "World Championship, New York and Lyon",
+  "anno": 1990,
+  "livello": 5,
+  "temi": [
+   "Il centro della Spagnola chiusa"
+  ],
+  "argomento": "centro-spagnola-chiusa",
+  "intro": "Una partita che mostra bene il tema «Il centro della Spagnola chiusa»: con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5 Nd7 Ra3 f5 Rae3 Nf6 Nh2 Kh8 b3 bxa4 bxa4 c4 Bb2 fxe4 Nxe4 Nfxd5 Rg3 Re6 Ng4 Qe8 Nxh6 c3 Nf5 cxb2 Qg4 Bc8 Qh4+ Rh6 Nxh6 gxh6 Kh2 Qe5 Ng5 Qf6 Re8 Bf5 Qxh6+ Qxh6 Nf7+ Kh7 Bxf5+ Qg6 Bxg6+ Kg7 Rxa8 Be7 Rb8 a5 Be4+ Kxf7 Bxd5+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "smyslov-keres-1941",
+  "titolo": "Smyslov – Keres",
+  "bianco": "Smyslov",
+  "nero": "Keres",
+  "luogo": "Leningrad and Moscow",
+  "anno": 1941,
+  "livello": 5,
+  "temi": [
+   "Il centro della Spagnola chiusa"
+  ],
+  "argomento": "centro-spagnola-chiusa",
+  "intro": "Una partita che mostra bene il tema «Il centro della Spagnola chiusa»: con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3 Rd8 Bd2 Qb8 d5 Na7 Na5 Bd7 Bd3 Rc8 b4 Bd8 Nb3 Bb6 Nh4 g6 Qf3 Bd8 Bg5 Ne8 Bxd8 Rxd8 Qe3 Nc8 Nf5 Qb6 Qg5 f6 Qg3 Kh8 Nh6 Kg7 Qh4 Ne7 Re3 Ng8 Nxg8 Kxg8 Rg3 Kg7 Kh2 Rdc8 f4 exf4 Qxf4 Qd8 Nd4 Qe7 Nf5+ Bxf5 exf5 Qe5 Qf1 h5 Re1 h4 Rxe5 hxg3+ Kxg3 dxe5 Qe2 g5 Kh2 Rc3 h4 gxh4 Qg4+ Kf8 Be4 Rd8 Qxh4 Kg8 Qg4+ Kf8 Qh5 Ke7 Qh7+ Kf8 Bf3 Rxf3 gxf3 Rxd5 Kg3 Ng7 Qh8+ Kf7 Qc8 Rd2 f4 exf4+ Kg4 Rd4 Qb7+ Kg8 Qxa6 Rxb4 Qxf6 f3+ Kxf3 Rb1 Qd8+ Kf7 Qd5+ Kf8 Qd6+ Kg8 f6 Nf5 Qd3 Re1 Qxf5 Rf1+ Kg4 Rxf5 Kxf5 Kf7 a3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "chigorin-tarrasch-1893",
+  "titolo": "Chigorin – Tarrasch",
+  "bianco": "Chigorin",
+  "nero": "Tarrasch",
+  "luogo": "Match, St Petersburg",
+  "anno": 1893,
+  "livello": 5,
+  "temi": [
+   "Il vantaggio di spazio"
+  ],
+  "argomento": "vantaggio-di-spazio",
+  "intro": "Una partita che mostra bene il tema «Il vantaggio di spazio»: lo spazio vale ciò che permette ai pezzi: più case, strade da un'ala all'altra, meno spazio per l'avversario.",
+  "mosse": "e4 e6 Qe2 c5 g3 Nc6 Nf3 Be7 Bg2 d5 d3 Nf6 O-O O-O Nc3 a6 Bg5 h6 Bf4 b5 Rfe1 d4 Nd1 Nd7 Kh1 Re8 Rg1 e5 Bd2 Nf8 Ne1 Ne6 f4 Bb7 f5 Ng5 Nf2 Rc8 Qh5 Nh7 Nf3 c4 Bf1 cxd3 cxd3 Ng5 Bxg5 Bxg5 Ng4 Kf8 Be2 Bf6 h4 Qd6 Nfh2 Ne7 Raf1 Ng8 Bd1 Rc7 Bb3 Rec8 Nf2 Bd8 Qe2 a5 Nf3 a4 Bd1 Bc6 g4 f6 Nh3 Be8 Qh2 Bf7 a3 Bb3 Nf2 Bxd1 Nxd1 Rc2 Qg3 b4 axb4 Qa6 Nf2 Rxb2 g5 hxg5 hxg5 Rcc2 Ng4 Qd6 gxf6 Bxf6 Qh3 a3 Nxf6 Qxf6 Rg6 a2 Rxf6+ gxf6 Rd1 Rb1 Qf1 Rcb2 Nd2 Rxd1 Qxd1 Rxd2 Qc1 Rxd3 Kg2 Rc3 Qa1 Rc2+ Kf3 d3 Qd1 Rb2 Qa4 d2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "carlsen-jakovenko-2009",
+  "titolo": "Carlsen – Jakovenko",
+  "bianco": "Carlsen",
+  "nero": "Jakovenko",
+  "luogo": "Nanjing",
+  "anno": 2009,
+  "livello": 4,
+  "temi": [
+   "Il vantaggio di sviluppo"
+  ],
+  "argomento": "vantaggio-di-sviluppo",
+  "intro": "Una partita che mostra bene il tema «Il vantaggio di sviluppo»: più pezzi pronti a partecipare, prima dell'avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo.",
+  "mosse": "d4 d5 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 Qc2 Bd6 Bxd6 Qxd6 e3 Ne7 Bd3 b6 Nf3 Ba6 O-O Bxd3 Qxd3 Nd7 e4 O-O e5 Qe6 Rae1 Rfe8 Nh4 Ng6 Nxg6 Qxg6 Qd2 Nf8 f4 Qf5 Nd1 f6 Ne3 Qd7 Qd3 fxe5 dxe5 Ne6 f5 Nc5 Qd4 Ne4 Nxd5 Qxd5 Qxe4 Rad8 e6 Qxe4 Rxe4 Rd6 g4 Kf8 g5 Ke7 Kg2 Rd5 Kg3 Kd6 h4 c5 f6 gxf6 gxf6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "geller-kotov-1955",
+  "titolo": "Geller – Kotov",
+  "bianco": "Geller",
+  "nero": "Kotov",
+  "luogo": "USSR Championship, Moscow",
+  "anno": 1955,
+  "livello": 5,
+  "temi": [
+   "L'iniziativa"
+  ],
+  "argomento": "iniziativa",
+  "intro": "Una partita che mostra bene il tema «L'iniziativa»: costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O d3 d6 c3 Na5 Bc2 c5 Nbd2 Qc7 Nf1 Nc6 Ne3 Re8 d4 exd4 cxd4 Bf8 b3 Nb4 Bb1 Nxe4 Bb2 Bb7 d5 c4 bxc4 bxc4 Bxe4 Rxe4 Ng5 Re7 Qh5 h6 Nf5 Rxe1+ Rxe1 hxg5 Re3 Bc8 Bxg7 Bxg7 Re8+ Bf8 Rxf8+ Kxf8 Qh8#",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "topalov-smirin-1995",
+  "titolo": "Topalov – Smirin",
+  "bianco": "Topalov",
+  "nero": "Smirin",
+  "luogo": "Rubinstein Memorial, Polanica Zdrój",
+  "anno": 1995,
+  "livello": 5,
+  "temi": [
+   "L'iniziativa"
+  ],
+  "argomento": "iniziativa",
+  "intro": "Una partita che mostra bene il tema «L'iniziativa»: costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione.",
+  "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e6 Nc3 Qc7 Be3 a6 Bd3 b5 O-O Bb7 Qe2 Nf6 Kh1 Be7 f4 d6 a4 b4 Na2 d5 e5 Ne4 c3 bxc3 Nxc3 Nb4 Rac1 Nxd3 Qxd3 Qb8 f5 Qxe5 fxe6 fxe6 Ncb5 Nc5 Qe2 Rc8 Na7 Rc7 b4 Nxa4 Nac6 Qe4 Rf4 Qg6 Rg4 Qf7 Rxg7 Qxg7 Nxe6 Qb2 Nxc7+ Kd7 Qxb2 Nxb2 Ne5+ Kd6 Nf7+ Kd7 Ne5+ Kd6 Bf4 Rf8 Nc4+ Kd7 Nb6+ Kd8 Ne6+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "rotlewi-rubinstein-1907-2",
+  "titolo": "Rotlewi – Rubinstein",
+  "bianco": "Rotlewi",
+  "nero": "Rubinstein",
+  "luogo": "Lodz",
+  "anno": 1907,
+  "livello": 5,
+  "temi": [
+   "Vantaggi statici e dinamici"
+  ],
+  "argomento": "vantaggi-statici-dinamici",
+  "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
+  "mosse": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "szabo-smyslov-1956",
+  "titolo": "Szabó – Smyslov",
+  "bianco": "Szabó",
+  "nero": "Smyslov",
+  "luogo": "Alekhine Memorial, Moscow",
+  "anno": 1956,
+  "livello": 5,
+  "temi": [
+   "Vantaggi statici e dinamici"
+  ],
+  "argomento": "vantaggi-statici-dinamici",
+  "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
+  "mosse": "c4 Nf6 d4 e6 Nc3 Bb4 e3 O-O Bd3 c5 a3 Bxc3+ bxc3 Nc6 e4 cxd4 cxd4 Nxd4 e5 Qa5+ Kf1 Ne8 Bd2 Qd8 Bb4 d6 Bxh7+ Kxh7 Qxd4 a5 Bc3 f6 Qh4+ Kg8 Rd1 Qc7 Rd3 dxe5 Rh3 b6 Nf3 Ba6 Nd2 Rc8 Qh7+ Kf7 g4 Bxc4+ Ke1 Qd6 g5 Qxa3 Qc2 Bd5 Rg1 Qa1+ Nb1 Qa2 g6+ Ke7 Qc1 Nd6 Rh7 Nf5 Rg3 b5 Rd3 b4 Rd2 Qc4 Rc2 Qe4+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "keres-unzicker-1956",
+  "titolo": "Keres – Unzicker",
+  "bianco": "Keres",
+  "nero": "Unzicker",
+  "luogo": "Match, Hamburg",
+  "anno": 1956,
+  "livello": 5,
+  "temi": [
+   "Attività e coordinazione dei pezzi"
+  ],
+  "argomento": "attivita-coordinazione-pezzi",
+  "intro": "Una partita che mostra bene il tema «Attività e coordinazione dei pezzi»: pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli.",
+  "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Be7 Qe2 Nd6 Bxc6 bxc6 dxe5 Nb7 Nc3 O-O Nd4 Bc5 Rd1 Bxd4 Rxd4 d5 exd6 cxd6 b4 Re8 Be3 Be6 Qf3 Qd7 Ne4 Bf5 Ng3 Bxc2 Rc1 Ba4 Nh5 f5 Rf4 Re7 Rxf5 Rf7 Nxg7 Rxg7 Bh6 Qe7 Bxg7 Qxg7 h4 h6 Rc4",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "gligoric-rabar-1955",
+  "titolo": "Gligoric – Rabar",
+  "bianco": "Gligoric",
+  "nero": "Rabar",
+  "luogo": "Yugoslav Championship",
+  "anno": 1955,
+  "livello": 5,
+  "temi": [
+   "Attività e coordinazione dei pezzi"
+  ],
+  "argomento": "attivita-coordinazione-pezzi",
+  "intro": "Una partita che mostra bene il tema «Attività e coordinazione dei pezzi»: pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 c5 Nf3 b6 O-O Bb7 Bd2 cxd4 exd4 d5 cxd5 Bxc3 bxc3 exd5 Bg5 Qd6 Bxf6 Qxf6 Ne5 Qd6 Qh5 g6 Qh6 Ba6 Bxa6 Nxa6 Rae1 Rac8 Re3 Rc7 Rfe1 f6 Ng4 Qd8 Re8 Rxe8 Rxe8+ Qxe8 Nxf6+ Kf7 Nxe8 Kxe8 h4 Rf7 h5 gxh5 Qe6+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "alekhine-winter-1932",
+  "titolo": "Alekhine – Winter",
+  "bianco": "Alekhine",
+  "nero": "Winter",
+  "luogo": "London",
+  "anno": 1932,
+  "livello": 5,
+  "temi": [
+   "La sicurezza del Re"
+  ],
+  "argomento": "sicurezza-del-re",
+  "intro": "Una partita che mostra bene il tema «La sicurezza del Re»: dipende dalle minacce che l'avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga.",
+  "mosse": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5 Bb5 Qa5 Qb3 Bxf3 gxf3 Nxc3 bxc3 e6 d5 exd5 O-O O-O-O Bxc6 bxc6 Rb1 Qc7 Qa4 Rd7 Bd2 Bc5 c4 Kd8 Ba5 Bb6 Bxb6 axb6 Qa8+ Qc8 Qa3 Qb8 cxd5 cxd5 Rb4 Qd6 Re1 Rc7 Qb3 Re8 Rd1 Re5 Rxb6 Rc6 Rxc6 Rg5+ Kh1 Qxc6 Re1 Qf6 Qb8+ Kd7 f4 Rg6 Qe8+ Kc7 Rc1+ Kb6 Rb1+ Kc5 Qb5+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "svidler-motylev-2009",
+  "titolo": "Svidler – Motylev",
+  "bianco": "Svidler",
+  "nero": "Motylev",
+  "luogo": "European Club Cup, Ohrid",
+  "anno": 2009,
+  "livello": 5,
+  "temi": [
+   "Debolezze permanenti e temporanee"
+  ],
+  "argomento": "debolezze-permanenti-temporanee",
+  "intro": "Una partita che mostra bene il tema «Debolezze permanenti e temporanee»: le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito.",
+  "mosse": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 Nc3 Nxc3 bxc3 Bg4 Re1 O-O Bf4 Rb8 h3 Bh5 Re3 Bd6 Bxd6 Qxd6 Rb1 f6 c4 dxc4 Bxc4+ Kh8 c3 Rfe8 Ng5 Bg6 Rxe8+ Rxe8 Nf7+ Bxf7 Bxf7 Rf8 Bc4 Na5 Bd3 g6 Qe2 Kg7 h4 Rf7 h5 Re7 Qg4 Qe6 Qg3 Qf7 Rb5 b6 hxg6 hxg6 Rh5 Re8 Rh3 f5 Bxf5 Nc6 Bd3 Re6 Qh4 Qg8 Bc4 Re1+ Kh2 Qxc4 Qh8+ Kf7 Rh7+",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "kotov-botvinnik-1939",
+  "titolo": "Kotov – Botvinnik",
+  "bianco": "Kotov",
+  "nero": "Botvinnik",
+  "luogo": "USSR Championship, Leningrad",
+  "anno": 1939,
+  "livello": 5,
+  "temi": [
+   "Debolezze permanenti e temporanee"
+  ],
+  "argomento": "debolezze-permanenti-temporanee",
+  "intro": "Una partita che mostra bene il tema «Debolezze permanenti e temporanee»: le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito.",
+  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 Nc6 Nf3 d5 e3 O-O a3 Bxc3+ Qxc3 Bd7 b3 a5 Bd3 a4 Nd2 Re8 O-O e5 dxe5 Nxe5 Bb2 axb3 Nxb3 Ne4 Qc2 Nxc4 Bxc4 dxc4 Qxc4 Qg5 f4 Qg6 Rfd1 Nd6 Qd3 Bf5 Qc3 Be4 Rd2 Bc6 Qd3 Nf5 Be5 f6 Bxc7 Rxe3 Qc4+ Kh8 Bb6 Ree8 Qf1 h5 Nd4 Nxd4 Bxd4 Re4 Re1 Rxe1 Qxe1 Rxa3 Kh1 Ra8 Re2 Kh7 h3 Re8 Qf2 Qxg2+ Qxg2 Rxe2",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "capablanca-ilyin-genevsky-1925",
+  "titolo": "Capablanca – Ilyin-Genevsky",
+  "bianco": "Capablanca",
+  "nero": "Ilyin-Genevsky",
+  "luogo": "Moscow",
+  "anno": 1925,
+  "livello": 5,
+  "temi": [
+   "Aprire o chiudere la posizione"
+  ],
+  "argomento": "aprire-o-chiudere",
+  "intro": "Una partita che mostra bene il tema «Aprire o chiudere la posizione»: si decide quali pezzi potranno agire dopo: aprire favorisce chi ha i pezzi pronti, chiudere dà tempo per riorganizzarsi.",
+  "mosse": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nge2 d6 d3 Nf6 O-O O-O h3 a6 Be3 Bd7 Qd2 Re8 Nd1 Rc8 c3 Qa5 g4 Red8 f4 Be8 g5 Nd7 f5 b5 Nf4 b4 f6 Bf8 Nf2 bxc3 bxc3 e6 h4 Rb8 h5 Rb6 hxg6 hxg6 Nd1 Nde5 Qf2 Ng4 Qh4 Nce5 d4 Nxe3 Nxe3 Qxc3 dxe5 Qxe3+ Kh1 dxe5 Rf3 exf4 Rxe3 fxe3 Qe1 Rb2 Qxe3 Rdd2 Bf3 c4 a3 Bd6 Qa7 c3",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "capablanca-treybal-1929",
+  "titolo": "Capablanca – Treybal",
+  "bianco": "Capablanca",
+  "nero": "Treybal",
+  "luogo": "Karlsbad",
+  "anno": 1929,
+  "livello": 6,
+  "temi": [
+   "Trasformare i vantaggi"
+  ],
+  "argomento": "trasformare-i-vantaggi",
+  "intro": "Una partita che mostra bene il tema «Trasformare i vantaggi»: lo spazio diventa una colonna aperta, la colonna un'invasione, l'invasione materiale o attacco: saper quando trasformare vale quanto ottenere il vantaggio.",
+  "mosse": "d4 d5 c4 c6 Nf3 e6 Bg5 Be7 Bxe7 Qxe7 Nbd2 f5 e3 Nd7 Bd3 Nh6 O-O O-O Qc2 g6 Rab1 Nf6 Ne5 Nf7 f4 Bd7 Ndf3 Rfd8 b4 Be8 Rfc1 a6 Qf2 Nxe5 Nxe5 Nd7 Nf3 Rdc8 c5 Nf6 a4 Ng4 Qe1 Nh6 h3 Nf7 g4 Bd7 Rc2 Kh8 Rg2 Rg8 g5 Qd8 h4 Kg7 h5 Rh8 Rh2 Qc7 Qc3 Qd8 Kf2 Qc7 Rbh1 Rag8 Qa1 Rb8 Qa3 Rbg8 b5 axb5 h6+ Kf8 axb5 Ke7 b6 Qb8 Ra1 Rc8 Qb4 Rhd8 Ra7 Kf8 Rh1 Be8 Rha1 Kg8 R1a4 Kf8 Qa3 Kg8 Kg3 Bd7 Kh4 Kh8 Qa1 Kg8 Kg3 Kf8 Kg2 Be8 Nd2 Bd7 Nb3 Re8 Na5 Nd8 Ba6 bxa6 Rxd7 Re7 Rxd8+ Rxd8 Nxc6",
+  "note": {},
+  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  }
 ]
