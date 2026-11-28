@@ -1,15 +1,28 @@
 /* Area «Scuola». #scuola = pagina «Oggi»; #scuola/mappa = mappa dei livelli; #scuola/<unita> = lezione. */
 import {store} from "../../core/store.js";
 import {Board} from "../../core/board.js";
-import {LEVELS,TRACKS} from "./curriculum.js";
+import {LEVELS,TRACKS,TUTTE} from "./curriculum.js";
+import {disponibile,carica} from "./lessons/index.js";
 import {startLesson} from "./lesson.js";
 import {img3d} from "../../core/icons.js";
 import {proponi} from "../allenamento/api.js";
 
 export function mount(el,ctx){
-  if(ctx.sub==='inchiodatura'){startLesson(el);return}
+  const info=TUTTE.find(x=>x.id===ctx.sub);
+  if(info&&disponibile(info.id)){apriLezione(el,info);return}
   if(ctx.sub==='mappa'){renderMap(el);return}
   renderHome(el);
+}
+async function apriLezione(el,info){
+  const unit=await carica(info.id);
+  const progress=store.get("scuola.progress",{done:[],reviews:{}});
+  const prossima=prossimaUnita(progress,info.id);
+  startLesson(el,unit,{prossima,livelloNome:info.livelloNome});
+}
+/* prima unità disponibile non ancora completata, nell'ordine del percorso (saltando `salta`) */
+export function prossimaUnita(progress,salta){
+  const u=TUTTE.find(x=>x.id!==salta&&disponibile(x.id)&&!progress.done.includes(x.id));
+  return u?{id:u.id,titolo:u.nome,livello:u.livello}:null;
 }
 export function unmount(){}
 
@@ -30,7 +43,7 @@ function serie(){
   while(giorni.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}
   return n;
 }
-function unitaFatte(l,progress){return l.u.filter(([,st])=>st===1||(st==='live'&&progress.done.includes('inchiodatura'))).length}
+function unitaFatte(l,progress){return l.u.filter(([,id])=>progress.done.includes(id)).length}
 
 function renderHome(app){
   const progress=store.get("scuola.progress",{done:[],reviews:{}});
@@ -39,9 +52,11 @@ function renderHome(app){
   const saluto=h<5?'Buonanotte':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera';
   let data=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});data=data[0].toUpperCase()+data.slice(1);
   const giorni=serie();
-  const passo=store.get("scuola.passo.inchiodatura",0);
-  const finita=progress.done.includes('inchiodatura');
-  const pct=finita?100:Math.round(passo/9*100);
+  const prossima=prossimaUnita(progress);
+  const corrente=prossima?TUTTE.find(u=>u.id===prossima.id):null;
+  const passo=corrente?store.get("scuola.passo."+corrente.id,0):0;
+  const finita=!corrente;
+  const pct=Math.round(passo/9*100);
   const totU=LEVELS.reduce((a,l)=>a+l.u.length,0),fatteU=LEVELS.reduce((a,l)=>a+unitaFatte(l,progress),0);
   app.innerHTML=`<div class="dash">
    <header class="dhead"><div><p class="muted">${data}</p><h1>${saluto}, Saverio</h1></div>
@@ -51,11 +66,11 @@ function renderHome(app){
      <section class="card cont">
       <div class="miniboard boardbox" id="mini" aria-hidden="true"></div>
       <div class="contbody">
-       <p class="eyebrow">${finita?'Ripeti':'Continua'} · Livello 2</p>
-       <h2>L'inchiodatura</h2>
-       <p class="muted">10 passi · teoria, esercizi, partita storica, verifica</p>
+       <p class="eyebrow">${corrente?(passo>0?'Continua':'Prossima lezione')+' · Livello '+corrente.livello:'Percorso completato'}</p>
+       <h2>${corrente?corrente.nome:'Hai finito le unità disponibili'}</h2>
+       <p class="muted">${corrente?'10 passi · teoria, esercizi, partita storica, verifica':'Nuove unità arriveranno: intanto ripassa e allenati.'}</p>
        <div class="bar"><i style="width:${pct}%"></i></div>
-       <a class="btn pri big" href="#scuola/inchiodatura">${finita?'Ripeti la lezione':(passo>0?'Riprendi la lezione':'Inizia la lezione')}</a>
+       ${corrente?`<a class="btn pri big" href="#scuola/${corrente.id}">${passo>0?'Riprendi la lezione':'Inizia la lezione'}</a>`:'<a class="btn pri big" href="#allenamento">Vai ad Allenati</a>'}
       </div>
      </section>
      <section>
@@ -76,14 +91,14 @@ function renderHome(app){
      </section>
     </div>
    </div></div>`;
-  const b=new Board(app.querySelector('#mini'),{fen:'3r2k1/pp4pp/8/3q4/2B5/1P6/5PPP/6K1 b - - 1 1'});
-  b.arrows=[['c4','g8']];b.hl=['d5'];b.render();
+  const mb=new Board(app.querySelector('#mini'),{fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'});
+  if(corrente)carica(corrente.id).then(u=>{const c=u.copertina||{};if(c.fen)mb.setFen(c.fen);mb.arrows=c.arrows||[];mb.hl=c.hl||[];mb.render()});
   const pianoEl=app.querySelector('#piano'),totEl=app.querySelector('#tot'),inp=app.querySelector('#tmin');
   const mostra=()=>{
     const m=store.get('scuola.minuti',30);
     app.querySelectorAll('.tchip').forEach(c=>{const on=+c.dataset.m===m;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
     if(![10,20,30,45,60].includes(m))inp.value=m;else inp.value='';
-    const blocchi=componiSessione(m,{lezioneFinita:finita,passo});
+    const blocchi=componiSessione(m,{lezioneFinita:finita,passo,unita:corrente});
     totEl.textContent=`${blocchi.reduce((a,x)=>a+x.min,0)} min in tutto`;
     pianoEl.innerHTML=blocchi.map(x=>`<a href="${x.href}"><span class="ic">${ico(x.icon)}</span><span class="tx"><b>${x.titolo}</b><span>${x.nota}</span></span><span class="muted">${x.min} min</span></a>`).join('');
   };
@@ -95,7 +110,7 @@ function renderHome(app){
 /* Compone la sessione in base ai minuti disponibili.
    La Scuola aggiunge la lezione e, con tempo abbondante, la partita; il resto (test d'ingresso, ripasso FSRS,
    puzzle sui temi deboli) lo sceglie l'area Allenamento con proponi(minuti). La partita arriva dall'area Gioca. */
-export function componiSessione(minuti,{lezioneFinita=false,passo=0}={}){
+export function componiSessione(minuti,{lezioneFinita=false,passo=0,unita={id:'inchiodatura',nome:"L'inchiodatura"}}={}){
   const arr=n=>Math.max(1,Math.round(n));
   const lezione=lezioneFinita||minuti<8?0:Math.min(20,Math.max(6,arr(minuti*0.4)));
   const partita=minuti>=40?15:0;
@@ -107,7 +122,7 @@ export function componiSessione(minuti,{lezioneFinita=false,passo=0}={}){
   const ripassi=out.filter(x=>x.tipo==='ingresso'||x.tipo==='ripasso');
   const puzzle=out.filter(x=>!(x.tipo==='ingresso'||x.tipo==='ripasso'));
   const blocchi=[...ripassi];
-  if(lezione)blocchi.push({icon:'lezione',min:lezione,titolo:passo>0&&!lezioneFinita?"Riprendi: L'inchiodatura":"Lezione: L'inchiodatura",nota:lezione>=14?'Spiegazione, esempi ed esercizi':'Qualche passo, poi continui domani',href:'#scuola/inchiodatura'});
+  if(lezione)blocchi.push({icon:'lezione',min:lezione,titolo:(passo>0&&!lezioneFinita?'Riprendi: ':'Lezione: ')+unita.nome,nota:lezione>=14?'Spiegazione, esempi ed esercizi':'Qualche passo, poi continui domani',href:'#scuola/'+unita.id});
   blocchi.push(...puzzle);
   if(partita)blocchi.push({icon:'partita',min:partita,titolo:'Partita di allenamento',nota:'Contro Maia, poi analisi guidata',href:'#gioca'});
   if(!blocchi.length)blocchi.push({icon:'puzzle',min:minuti,titolo:'Puzzle su misura',nota:'Scelti sui temi che hai provato meno',href:'#allenamento/allenati'});
@@ -122,18 +137,18 @@ function renderMap(app){
   const done=progress.done.length, due=Object.values(progress.reviews).filter(r=>r<=Date.now()).length;
   let h=`<p style="margin:0 0 14px"><a class="back" href="#scuola">&larr; Oggi</a></p><section class="hero"><div><div class="eyebrow">Il tuo percorso</div><h1>Dalla prima mossa al gioco da maestro</h1>
    <p class="lead">Sette livelli, ognuno fatto di unità brevi: teoria, esercizi guidati, partite storiche e verifica. Ciò che sbagli torna in ripasso al momento giusto.</p></div>
-   <div class="stat"><div><b>${2+done}/${LEVELS.reduce((a,l)=>a+l.u.length,0)}</b><span>unità completate</span></div><div><b>${due}</b><span>ripassi di oggi</span></div></div></section>
+   <div class="stat"><div><b>${done}/${LEVELS.reduce((a,l)=>a+l.u.length,0)}</b><span>unità completate</span></div><div><b>${due}</b><span>ripassi di oggi</span></div></div></section>
    <div class="tracks" aria-label="Filoni">${TRACKS.map((t,i)=>`<span class="chip${i===0?' on':''}">${t}</span>`).join('')}</div>
    <div class="levels">`;
   LEVELS.forEach(l=>{
-    h+=`<div class="level${l.n===2?' cur':''}"><div><div class="lv">Livello ${l.n}</div><h3>${l.t}</h3><p>${l.d}</p></div><div class="units">`;
-    l.u.forEach(([name,st])=>{
-      if(st==='live'){const d=progress.done.includes('inchiodatura');h+=`<a class="unit live" href="#scuola/inchiodatura"><span class="dot"></span>${name}<small>${d?'ripeti':'disponibile'}</small></a>`}
-      else if(st===1)h+=`<span class="unit done"><span class="dot"></span>${name}</span>`;
+    h+=`<div class="level${l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))?' cur':''}"><div><div class="lv">Livello ${l.n}</div><h3>${l.t}</h3><p>${l.d}</p></div><div class="units">`;
+    l.u.forEach(([name,id])=>{
+      const d=progress.done.includes(id);
+      if(disponibile(id))h+=`<a class="unit ${d?'done':'live'}" href="#scuola/${id}"><span class="dot"></span>${name}<small>${d?'ripeti':'disponibile'}</small></a>`;
       else h+=`<span class="unit soon" title="In preparazione"><span class="dot"></span>${name}</span>`;
     });
     h+='</div></div>';
   });
-  h+=`</div><p class="src" style="margin-top:18px">Prototipo: è disponibile solo l'unità «L'inchiodatura». Le unità verdi sono segnate come completate a titolo d'esempio.</p>`;
+  h+=`</div><p class="src" style="margin-top:18px">Le unità grigie sono in preparazione.</p>`;
   app.innerHTML=h;
 }

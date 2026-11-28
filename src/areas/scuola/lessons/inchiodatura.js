@@ -2,7 +2,7 @@
 const RUY='r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4';
 const QGD='rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4';
 const LEGAL_START='rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5';
-export const STEPS=[
+const PASSI=[
  {kind:'Teoria',title:'Che cos\'è un\'inchiodatura',type:'theory',fen:RUY,arrows:[['b5','e8']],hl:['c6'],
   html:`<p>Un pezzo è <span class="term">inchiodato</span> quando non può muoversi senza esporre un pezzo più importante che sta dietro di lui, sulla stessa linea.</p>
   <p>Qui l'Alfiere in b5 inchioda il Cavallo c6 al Re e8. Se il Cavallo si spostasse, il Re resterebbe sotto scacco: la mossa è <b>illegale</b>. Si parla di <span class="term">inchiodatura assoluta</span>.</p>
@@ -11,19 +11,19 @@ export const STEPS=[
   html:`<p>Nella Difesa Ortodossa del Gambetto di Donna, l'Alfiere g5 inchioda il Cavallo f6 alla <b>Donna</b> d8.</p>
   <p>Il Cavallo <b>può</b> muoversi, ma il Nero perderebbe la Donna. È un'<span class="term">inchiodatura relativa</span>: conviene rispettarla, a meno che rompendola non si ottenga qualcosa di meglio.</p>
   <div class="callout">Ricorda la differenza: dietro c'è il Re, la mossa è vietata. Dietro c'è un altro pezzo, è solo una cattiva idea… di solito.</div>`},
- {kind:'Riconosci',title:'Trova il pezzo inchiodato',type:'click',fen:'3r2k1/pp4pp/8/3q4/2B5/1P6/5PPP/6K1 b - - 1 1',answer:'d5',
+ {kind:'Riconosci',title:'Trova il pezzo inchiodato',skill:'riconoscere un pezzo inchiodato',type:'click',fen:'3r2k1/pp4pp/8/3q4/2B5/1P6/5PPP/6K1 b - - 1 1',answer:'d5',
   html:`<p>Tocca il pezzo nero che è inchiodato.</p>`,
   ok:'Esatto. La Donna d5 è inchiodata al Re g8 dall\'Alfiere c4. Può muoversi solo lungo la diagonale dell\'inchiodatura: anche prendendo in c4 la perde per un Alfiere.',
   hint:'Guarda le linee che partono dai pezzi bianchi a lunga gittata e arrivano fino al Re nero.',arrowsAfter:[['c4','g8']]},
- {kind:'Esercizio guidato',title:'Attacca il pezzo inchiodato',type:'play',fen:'4k2r/pp3ppp/2n5/1B6/3P4/8/PPP2PPP/6K1 w k - 0 1',line:['d4d5'],
+ {kind:'Esercizio guidato',title:'Attacca il pezzo inchiodato',skill:'attaccare il pezzo inchiodato',type:'play',fen:'4k2r/pp3ppp/2n5/1B6/3P4/8/PPP2PPP/6K1 w k - 0 1',line:['d4d5'],
   html:`<p>Il Cavallo c6 è inchiodato al Re. Un pezzo inchiodato è un bersaglio ideale: non può scappare. <b>Muove il Bianco e vince materiale.</b></p>`,
   hints:['Quale pezzo bianco costa poco e può attaccare il Cavallo?','Spingi il pedone d: dopo d5 il Cavallo è attaccato e non può muoversi.'],hintSq:'d4',
   ok:'Perfetto: 1.d5! Il Cavallo non può muoversi e il Bianco lo vince al turno successivo. Regola pratica: attacca il pezzo inchiodato con il pezzo meno prezioso.'},
- {kind:'Esercizio guidato',title:'Crea tu l\'inchiodatura',type:'play',fen:'3r2k1/pp4pp/8/3q4/8/1P6/5PPP/5BK1 w - - 0 1',line:['f1c4'],
+ {kind:'Esercizio guidato',title:'Crea tu l\'inchiodatura',skill:'creare un\'inchiodatura',type:'play',fen:'3r2k1/pp4pp/8/3q4/8/1P6/5PPP/5BK1 w - - 0 1',line:['f1c4'],
   html:`<p>Questa volta l'inchiodatura non c'è ancora: devi crearla. <b>Muove il Bianco e vince la Donna.</b></p>`,
   hints:['La Donna nera e il Re g8 stanno sulla stessa diagonale.','L\'Alfiere va in c4, protetto dal pedone b3.'],hintSq:'f1',
   ok:'Esatto: 1.Ac4! inchioda la Donna al Re. Il pedone b3 protegge l\'Alfiere, quindi su 1…Dxc4 2.bxc4 il Bianco guadagna la Donna per un Alfiere.'},
- {kind:'Attenzione',title:'La trappola dell\'elefante',type:'play',orient:'b',fen:'r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6',
+ {kind:'Attenzione',title:'La trappola dell\'elefante',skill:'rompere un\'inchiodatura relativa',type:'play',orient:'b',fen:'r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6',
   line:['f6d5','g5d8','f8b4','d1d2','b4d2','e1d2','e8d8'],
   html:`<p>1.d4 d5 2.c4 e6 3.Cc3 Cf6 4.Ag5 Cbd7 5.cxd5 exd5 6.Cxd5?? Il Bianco ha preso un pedone convinto che il Cf6 fosse inchiodato alla Donna.</p>
   <p>Ma l'inchiodatura è solo <b>relativa</b>. Giochi con il Nero: punisci l'errore.</p>`,
@@ -47,3 +47,7 @@ export const STEPS=[
  ]},
  {kind:'Fine',title:'Lezione completata',type:'summary'}
 ];
+
+export default {id:'inchiodatura',livello:2,titolo:"L'inchiodatura",temi:['pin'],
+ copertina:{fen:'3r2k1/pp4pp/8/3q4/2B5/1P6/5PPP/6K1 b - - 1 1',arrows:[['c4','g8']],hl:['d5']},
+ passi:PASSI};
