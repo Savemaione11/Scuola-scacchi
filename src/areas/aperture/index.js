@@ -111,6 +111,9 @@ function vistaScheda(box,cat,sc,id){
   const fig=sc.schede.filter(x=>x.approfondisce===s.id);
   const lista=v=>`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
+  /* se la Biblioteca ha l'articolo completo di questa apertura, si offre il collegamento */
+  const cercaArticolo=()=>fetch(BASE+"dati/biblioteca/argomenti.json").then(r=>r.json()).then(L=>{const a=L.find(x=>x.apertura===s.id);const p=box.querySelector("#apBib");
+    if(a&&p){p.innerHTML=`<a href="#biblioteca/a/${a.id}">📖 Studiala a fondo in Biblioteca: idee, piani, strutture ed errori tipici &rarr;</a>`;p.hidden=false}}).catch(()=>{});
   box.innerHTML=`<div class="ap-barra"><a class="back" href="#aperture">&larr; Indietro</a><h1 class="ap-mtit">${esc(s.t)}</h1><span></span></div><div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
      <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
      <div class="ap-riga2">${scelta("lsel",[{v:"",nome:"Linea principale"},...s.varianti.map((v,i)=>({v:"v"+i,nome:v.t,gruppo:"Varianti"})),...s.trappole.map((v,i)=>({v:"t"+i,nome:v.t,gruppo:"Trappole"}))],"")}
@@ -123,6 +126,7 @@ function vistaScheda(box,cat,sc,id){
        ${s.slogan?`<p class="ap-slogan grande">${esc(s.slogan)}</p>`:""}
        <p class="ap-cm">${testoMosse(princ)}</p>
        <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff">Difficoltà ${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span>
+       <p class="ap-nota" id="apBib" hidden></p>
        <h3 class="ap-h">In breve</h3><p>${esc(s.idea)}</p>
        ${s.perche?`<h3 class="ap-h">Perché sceglierla</h3><p>${esc(s.perche)}</p>`:""}
        ${s.forza?`<div class="ap-pro"><div class="pro"><h3>Punti di forza</h3>${lista(s.forza)}</div><div class="contro"><h3>Punti deboli</h3>${lista(s.deboli)}</div></div>`:""}
@@ -138,6 +142,7 @@ function vistaScheda(box,cat,sc,id){
    </div></div>`;
   const apri=k=>{box.querySelectorAll(".ap-tabs2 button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));box.querySelectorAll(".ap-tp").forEach(x=>x.hidden=x.dataset.p!==k)};
   box.querySelectorAll(".ap-tabs2 button").forEach(b=>b.onclick=()=>apri(b.dataset.t));
+  cercaArticolo();
   const board=new Board(box.querySelector("#bd"),{});
   let linea=princ,ply=s.spiega?0:princ.length,titolo="Linea principale",desc="";
   const trova=g=>g[0]==="v"?s.varianti[+g.slice(1)]:s.trappole[+g.slice(1)];

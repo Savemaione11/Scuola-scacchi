@@ -234,3 +234,6 @@
   .bk-ul li{font-size:var(--fs-m)}
   .bk-read h2.bk-sh{font-size:var(--fs-l)}
 }
+/* Articolo senza scacchiera laterale: solo testo, con i diagrammi nel flusso */
+.bk-tg.solo{grid-template-columns:minmax(0,760px);grid-template-areas:"head" "read" "links"}
+.bk-lab[hidden]{display:none}
