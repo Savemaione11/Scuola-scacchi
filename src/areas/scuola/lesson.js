@@ -5,6 +5,7 @@ import {Sound} from "../../core/sound.js";
 import {store} from "../../core/store.js";
 import {it} from "../../core/notation.js";
 import {STEPS} from "./lessons/inchiodatura.js";
+import {img3d} from "../../core/icons.js";
 const $=s=>document.querySelector(s);
 let app=null;
 let progress=null;
@@ -130,7 +131,7 @@ function summary(P,head){
   progress.reviews.inchiodatura=Date.now()+days*864e5;store.set('scuola.progress',progress);
   resetBoard('3r2k1/pp4pp/8/3q4/2B5/1P6/5PPP/6K1 b - - 1 1');L.board.arrows=[['c4','g8']];L.board.hl=['d5'];L.board.render();
   const weak=[];if(!L.results[5])weak.push('controllare se un\'inchiodatura relativa può essere rotta');if(!L.results[3]||!L.results[4])weak.push('sfruttare il pezzo inchiodato');if(v.length&&!v[2])weak.push('le regole del pezzo inchiodato');
-  P.innerHTML=head+`<p>Hai completato l'unità sull'inchiodatura.</p>
+  P.innerHTML=head+`<div class="done">${img3d('trofeo','i3d md')}<p>Hai completato l'unità sull'inchiodatura.</p></div>
    <div class="summary"><div><b>${mastery}%</b><span>padronanza stimata</span></div><div><b>${pOk}/${practice.length}</b><span>esercizi al primo colpo</span></div><div><b>${vOk}/${v.length||3}</b><span>verifica</span></div></div>
    <div class="callout"><b>Prossimo ripasso tra ${days} ${days===1?'giorno':'giorni'}.</b> ${weak.length?'Da rinforzare: '+weak.join('; ')+'. Il ripasso partirà da qui.':'Nessun punto debole emerso: il ripasso sarà breve.'}</div>
    <p class="src">Nell'app completa ora si aprirebbero 20 puzzle Lichess sul tema «pin» della tua difficoltà, e la lezione successiva: l'infilata.</p>

@@ -6,7 +6,11 @@
   --ok:#6fcf97; --ok-soft:rgba(111,207,151,.14); --bad:#ff8a75; --bad-soft:rgba(255,138,117,.14); --warn:#f5a65b;
   --sq-light:#d8dce3; --sq-dark:#7d889a; --sq-sel:#f5c451; --sq-last:rgba(245,196,81,.42); --sq-hl:rgba(245,166,91,.6);
   --arrow:#ff6b8a;
-  --radius:18px;
+  /* Scala unica di raggi, spazi e testi: usarla sempre, senza valori sparsi. */
+  --radius:18px; --r-md:12px; --r-sm:10px;
+  --sp-1:6px; --sp-2:10px; --sp-3:16px; --sp-4:24px; --sp-5:36px;
+  --fs-s:14px; --fs-m:16px; --fs-l:18px; --fs-xl:22px; --fs-xxl:clamp(28px,4vw,38px);
+  --tap:44px;
   --font-display:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;

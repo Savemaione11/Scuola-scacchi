@@ -3,6 +3,7 @@ import {store} from "../../core/store.js";
 import {Board} from "../../core/board.js";
 import {LEVELS,TRACKS} from "./curriculum.js";
 import {startLesson} from "./lesson.js";
+import {img3d} from "../../core/icons.js";
 
 export function mount(el,ctx){
   if(ctx.sub==='inchiodatura'){startLesson(el);return}
@@ -43,7 +44,7 @@ function renderHome(app){
   const totU=LEVELS.reduce((a,l)=>a+l.u.length,0),fatteU=LEVELS.reduce((a,l)=>a+unitaFatte(l,progress),0);
   app.innerHTML=`<div class="dash">
    <header class="dhead"><div><p class="muted">${data}</p><h1>${saluto}, Saverio</h1></div>
-    <div class="pill" title="Giorni consecutivi in cui hai aperto la scuola"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg><span>${giorni} ${giorni===1?'giorno':'giorni'} di fila</span></div></header>
+    <div class="pill" title="Giorni consecutivi in cui hai aperto la scuola">${img3d("fuoco","i3d sm")}<span>${giorni} ${giorni===1?'giorno':'giorni'} di fila</span></div></header>
    <div class="dgrid">
     <div class="dcol">
      <section class="card cont">
