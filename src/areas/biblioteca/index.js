@@ -1,44 +1,88 @@
-/* Area «Biblioteca». Segnaposto: il thread che costruisce quest'area sostituisce questo file. */
-import {renderPlaceholder} from "../../core/placeholder.js";
+/* Area «Biblioteca». #biblioteca = indice; #biblioteca/partite = archivio; #biblioteca/partita/<id> = una partita. */
+import {Chess} from "chess.js";
+import {Board} from "../../core/board.js";
+import {Sound} from "../../core/sound.js";
+import {it} from "../../core/notation.js";
+import {PARTITE,trovaPartita} from "./partite.js";
+import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
+import "./biblioteca.css";
 
-const INFO={
-  "t": "Biblioteca",
-  "d": "Libri classici, partite storiche e video, ordinati per argomento e livello.",
-  "f": [
-    [
-      "Classici di pubblico dominio",
-      "Capablanca, Edward Lasker e altri, adattati in italiano con scacchiere interattive."
-    ],
-    [
-      "Partite commentate",
-      "Le partite storiche più istruttive, collegate ai temi del percorso."
-    ],
-    [
-      "Video selezionati",
-      "Lezioni YouTube scelte e indicizzate per tema, con link diretto."
-    ],
-    [
-      "Glossario",
-      "Tutti i termini tecnici con esempio sulla scacchiera."
-    ]
-  ],
-  "s": [
-    [
-      "Chess Fundamentals (Gutenberg)",
-      "https://www.gutenberg.org/ebooks/33870"
-    ],
-    [
-      "Chess Strategy (Gutenberg)",
-      "https://gutenberg.org/ebooks/5614"
-    ],
-    [
-      "Libri di scacchi su Gutenberg",
-      "https://www.gutenberg.org/ebooks/subject/1677"
-    ]
-  ]
-};
+let pulizia=[];
+export function mount(el,ctx){
+  const [pagina,id]=(ctx.sub||"").split("/");
+  if(pagina==="partita"&&trovaPartita(id)){vediPartita(el,trovaPartita(id));return}
+  if(pagina==="partite"){elenco(el);return}
+  indice(el);
+}
+export function unmount(){pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
 
-/** Chiamata dal router quando l'utente entra nell'area. ctx={sub: parte dopo «#biblioteca/»} */
-export function mount(el,ctx){renderPlaceholder(el,INFO)}
-/** Chiamata quando l'utente esce dall'area (pulire timer, motori, listener). */
-export function unmount(){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function indice(el){
+  el.innerHTML=`<section class="bib">
+   <header class="bhead"><p class="eyebrow">Biblioteca</p><h1>Imparare dai grandi</h1>
+   <p class="lead">Partite storiche da sfogliare mossa per mossa, con il «perché» di ogni scelta. Libri e video arrivano presto.</p></header>
+   <div class="bgrid">
+    <a class="bcard live" href="#biblioteca/partite"><b>Partite storiche</b><span>${PARTITE.length} partite celebri, commentate, con il pulsante «?» che spiega ogni mossa</span><i>Apri l'archivio</i></a>
+    <div class="bcard"><b>Classici di pubblico dominio</b><span>Capablanca, Lasker e altri, adattati con scacchiere interattive</span><i>In arrivo</i></div>
+    <div class="bcard"><b>Video selezionati</b><span>Lezioni scelte e ordinate per tema, con link diretto</span><i>In arrivo</i></div>
+    <div class="bcard"><b>Glossario</b><span>Tutti i termini tecnici con un esempio sulla scacchiera</span><i>In arrivo</i></div>
+   </div></section>`;
+}
+
+function elenco(el){
+  el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
+   <header class="bhead"><h1>Partite storiche</h1><p class="lead">Scegli una partita e sfogliala mossa per mossa. Premi «?» su qualsiasi mossa per capirne il perché.</p></header>
+   <div class="plist">${PARTITE.map(p=>`<a class="pcard" href="#biblioteca/partita/${p.id}">
+     <span class="lv">Livello ${p.livello}</span><b>${esc(p.titolo)}</b>
+     <span class="who">${esc(p.bianco)} – ${esc(p.nero)}</span><span class="muted">${esc(p.luogo)}, ${p.anno}</span>
+     <span class="intro">${esc(p.intro)}</span>
+     <span class="tags">${p.temi.map(t=>`<em>${esc(t)}</em>`).join("")}</span></a>`).join("")}</div></section>`;
+}
+
+function vediPartita(el,p){
+  const g=new Chess(),fens=[g.fen()],sans=[],ucis=[],cattura=[];
+  for(const m of p.mosse.split(" ")){const r=g.move(m);sans.push(r.san);ucis.push(r.from+r.to+(r.promotion||""));cattura.push(!!r.captured);fens.push(g.fen())}
+  const pgn=`[White "${p.bianco}"]\n[Black "${p.nero}"]\n[Site "${p.luogo}"]\n[Date "${p.anno}.??.??"]\n\n${p.mosse} *`;
+  let pos=0;
+  el.innerHTML=`<section class="bib game">
+   <p><a class="back" href="#biblioteca/partite">&larr; Partite storiche</a></p>
+   <div class="lesson">
+    <div><div class="boardbox" id="bb"></div>
+     <div class="underboard"><span id="turno" class="turn"></span>
+      <span class="ctrl"><button class="btn" id="ini" aria-label="Inizio">&#8676;</button><button class="btn" id="ind" aria-label="Mossa precedente">&larr;</button><button class="btn pri" id="avanti" aria-label="Mossa successiva">&rarr;</button><button class="btn" id="fine" aria-label="Fine">&#8677;</button></span></div></div>
+    <div class="sidecol">
+     <div class="panel"><span class="kind">Livello ${p.livello}</span><h2>${esc(p.titolo)}</h2>
+      <p class="muted" style="margin:0 0 6px">${esc(p.bianco)} – ${esc(p.nero)} · ${esc(p.luogo)}, ${p.anno}</p>
+      <p>${esc(p.intro)}</p>
+      <div class="moves" id="mv" role="group" aria-label="Mosse"></div>
+      <div class="comment" id="cm" aria-live="polite"></div>
+      <div class="actions"><button class="btn why" id="perche" disabled aria-label="Perché questa mossa?"><b>?</b> Perché questa mossa</button>
+       <button class="btn" id="analizza">Analizza con Stockfish</button><button class="btn" id="gioca">Gioca da qui</button></div>
+      <div class="whybox" id="box"></div>
+     </div></div></div></section>`;
+  const $=s=>el.querySelector(s);
+  const board=new Board($("#bb"),{fen:fens[0],onRender:b=>{const t=b.game.turn();$("#turno").innerHTML=`<i style="background:${t==="w"?"#fbfaf6":"#1b1d1c"}"></i>Muove il ${t==="w"?"Bianco":"Nero"}`}});
+  const sp=creaSpiegatore();pulizia.push(()=>sp.chiudi());
+  sp.collega($("#perche"),$("#box"),()=>pos>0?{fen:fens[pos-1],uci:ucis[pos-1]}:null);
+  function disegna(suono){
+    board.game=new Chess(fens[pos]);board.last=pos?[ucis[pos-1].slice(0,2),ucis[pos-1].slice(2,4)]:null;board.arrows=[];board.hl=[];board.render();
+    if(suono&&pos)Sound.play(cattura[pos-1]?"capture":"move");
+    let h="";sans.forEach((s,i)=>{if(i%2===0)h+=`<span class="n">${i/2+1}.</span>`;h+=`<button class="${i+1===pos?"on":""}" data-p="${i+1}">${it(s)}${p.note[i+1]?" ★":""}</button>`});
+    $("#mv").innerHTML=h;$("#mv").querySelectorAll("button").forEach(b=>b.onclick=()=>{pos=+b.dataset.p;disegna(true)});
+    const on=$("#mv .on");if(on)on.scrollIntoView({block:"nearest"});
+    $("#cm").textContent=pos?(p.note[pos]||""):"Premi → o la freccia della tastiera per avanzare. Le mosse con ★ hanno un commento.";
+    $("#cm").hidden=pos>0&&!p.note[pos];
+    $("#perche").disabled=pos===0;$("#box").innerHTML="";
+    $("#avanti").disabled=pos>=sans.length;$("#ind").disabled=pos===0;
+  }
+  $("#ini").onclick=()=>{pos=0;disegna()};$("#ind").onclick=()=>{pos=Math.max(0,pos-1);disegna()};
+  $("#avanti").onclick=()=>{pos=Math.min(sans.length,pos+1);disegna(true)};$("#fine").onclick=()=>{pos=sans.length;disegna()};
+  $("#analizza").onclick=()=>analizzaPartita(pgn);
+  $("#gioca").onclick=()=>giocaPosizione(fens[pos]);
+  const tasti=e=>{if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;
+    if(e.key==="ArrowRight"){pos=Math.min(sans.length,pos+1);disegna(true);e.preventDefault()}
+    else if(e.key==="ArrowLeft"){pos=Math.max(0,pos-1);disegna();e.preventDefault()}};
+  document.addEventListener("keydown",tasti);pulizia.push(()=>document.removeEventListener("keydown",tasti));
+  disegna();
+}

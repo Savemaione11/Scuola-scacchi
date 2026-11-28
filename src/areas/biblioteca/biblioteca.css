@@ -1,0 +1,32 @@
+/* Stili dell'area Biblioteca: usano solo le variabili di tokens.css. */
+.bib{display:flex;flex-direction:column;gap:20px}
+.bhead h1{font-size:clamp(28px,4vw,38px);font-weight:800;margin:4px 0 6px}
+.bhead .lead{margin:0}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.bcard{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.bcard b{font-size:19px}
+.bcard span{color:var(--muted);font-size:15px;line-height:1.5}
+.bcard i{margin-top:auto;font-style:normal;font-weight:700;font-size:14px;color:var(--muted)}
+.bcard.live{border-color:var(--accent)}
+.bcard.live i{color:var(--accent)}
+.bcard.live:hover{background:var(--accent-soft)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.pcard:hover{border-color:var(--accent)}
+.pcard .lv{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.pcard b{font-size:20px}
+.pcard .who{font-weight:600}
+.pcard .intro{color:var(--muted);font-size:15px;line-height:1.5;margin-top:4px}
+.pcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pcard .tags em{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.game .ctrl{display:flex;gap:6px}
+.game .moves{max-height:220px;overflow-y:auto}
+.game .btn.why{display:inline-flex;align-items:center;gap:8px}
+.game .btn.why b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:14px}
+.game .btn.why:disabled b{opacity:.4}
+.game .comment[hidden]{display:none}
+.whybox{margin-top:12px}
+.whybox:empty{display:none}
+.whybox p{margin:0 0 8px;font-size:16px;line-height:1.6}
+.whybox .nota{color:var(--muted)}
+.whybox .callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:10px 14px;border-radius:0 8px 8px 0}
