@@ -12,6 +12,7 @@ import { rivedi, temiRicorrenti, CLASSI } from "./review.js";
 import { lezionePerTema } from "./temi.js";
 import { leggiPgn, daLichess, daChessCom, esportaPgn } from "./importa.js";
 import { leggiRichiesta } from "./api.js";
+import { menu as tendina, scelta } from "../../core/menu.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -63,9 +64,13 @@ function menu(rich = null) {
   const salvate = partite();
   const deboli = puntiDeboli();
   el.innerHTML = `<div class="gioca">
-    <p class="eyebrow">Gioca e analizza</p>
-    <h1>Gioca come con una persona, analizza come con un maestro</h1>
-    <p class="lead">Gli avversari Maia imitano il gioco umano a ogni livello. Dopo la partita Stockfish ti mostra gli errori e ti spiega perché una mossa è meglio di un'altra. Tutto gira nel tuo browser, senza costi.</p>
+    <p class="eyebrow">Partite e revisione</p>
+    <h1>Gioca e analizza</h1>
+    <p class="lead">Scegli un avversario, gioca, poi rivedi la partita: ti mostro gli errori e ti spiego perché un'altra mossa era meglio.</p>
+    <details class="info"><summary>Come funziona</summary><div>
+      <p><b>Maia</b> è un avversario che imita le persone: sceglie le mosse che farebbe un giocatore di quel livello, errori compresi. <b>Stockfish</b> è il motore: più forte di qualsiasi persona.</p>
+      <p>Dopo la partita Stockfish rivede ogni mossa e segnala le svarioni. Su ogni errore puoi chiedere «perché questa mossa è meglio?».</p>
+      <p>Tutto gira nel tuo browser, senza account e senza costi.</p></div></details>
     <div class="grid2">
       <div class="panel" id="nuova">
         <h2>Nuova partita</h2>
@@ -73,7 +78,7 @@ function menu(rich = null) {
         <div class="etich">Il tuo colore</div>
         <div class="riga" id="col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
         <div class="etich">Avversario</div>
-        <div class="riga" id="opp">${AVVERSARI.map((a) => `<button class="chip${sc.opp === a.id ? " on" : ""}" data-v="${a.id}">${a.nome}</button>`).join("")}</div>
+        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: a.nome, d: a.d, gruppo: a.id.startsWith("maia") ? "Maia · gioca come una persona" : "Stockfish · il motore" })), sc.opp)}
         <p class="nota" id="oppd"></p>
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
@@ -83,8 +88,8 @@ function menu(rich = null) {
       </div>
     </div>
     ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><p class="nota">Dalle ultime partite riviste: ogni tema rimanda alla lezione che lo spiega.</p><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
-    <div class="panel" id="importa">
-      <h2>Importa le tue partite</h2>
+    <details class="panel" id="importa">
+      <summary>Importa le tue partite <small>da Lichess, Chess.com o PGN</small></summary>
       <div class="grid2" style="margin-top:0">
         <div><div class="etich" style="margin-top:0">Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
         <div><div class="etich" style="margin-top:0">Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>
@@ -94,7 +99,7 @@ function menu(rich = null) {
       <div class="actions"><button class="btn" id="b-pgn">Analizza il PGN</button></div>
       <p class="errore-msg" id="err" role="alert"></p>
       <div class="lista" id="trovate"></div>
-    </div>
+    </details>
   </div>`;
   const aggDesc = () => { $("#oppd").textContent = AVVERSARI.find((a) => a.id === sc.opp)?.d || ""; };
   aggDesc();
@@ -102,7 +107,8 @@ function menu(rich = null) {
     const b = e.target.closest(".chip"); if (!b) return;
     sc[chiave] = b.dataset.v; $(sel).querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b)); aggDesc();
   });
-  chips("#col", "colore"); chips("#opp", "opp");
+  chips("#col", "colore");
+  $("#opp").addEventListener("change", () => { sc.opp = $("#opp").dataset.v; aggDesc(); });
   $("#via").onclick = () => nuovaPartita(sc);
   el.querySelectorAll("[data-riv]").forEach((b) => b.onclick = () => { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); });
   $("#b-li").onclick = () => cerca("lichess");
@@ -200,8 +206,7 @@ function pannelloPartita(G, t) {
     <div class="actions">
       ${G.finita ? `<button class="btn pri" id="riv">Rivedi la partita</button><button class="btn" id="nuova">Nuova partita</button>` : `
       <button class="btn" id="sugg" ${G.pensa ? "disabled" : ""}>Suggerimento</button>
-      <button class="btn" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button>
-      <button class="btn" id="resa">Abbandona</button>`}
+      ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
     </div>
     <div class="riga"><label><input type="checkbox" id="val" ${G.valuta ? "checked" : ""}> Mostra la valutazione di Stockfish</label></div>`;
   $("#val").onchange = (e) => { G.valuta = e.target.checked; store.set("gioca.mostraValutazione", G.valuta); $("#eb").hidden = !G.valuta; if (G.valuta) aggiornaBarra(G, t); };
@@ -469,8 +474,8 @@ function dettaglio(R, t) {
       ${eq ? "<p>È la mossa che consiglia Stockfish.</p>" : miglioreSan ? `<p>Stockfish preferisce <b>${esc(it(miglioreSan))}</b>. Valutazione prima della mossa: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}.${esc(tbTesto)}</p>` : ""}
     </div>
     <div class="actions">
-      ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))} è meglio?</button><button class="btn" id="mostra">Mostra la mossa migliore</button>` : `<button class="btn" id="perche">Perché è una buona mossa?</button>`}
-      <button class="btn" id="prova">Prova un'altra mossa</button>
+      ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))} è meglio?</button>` : `<button class="btn" id="perche">Perché è una buona mossa?</button>`}
+      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la mossa migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button>`, "dx")}
     </div>
     <div class="spiega" id="spiega" aria-live="polite"></div>`;
   $("#perche").onclick = () => chiediPerche(R, p, t);

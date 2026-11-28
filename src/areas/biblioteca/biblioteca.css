@@ -33,3 +33,5 @@
 
 .mapl{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--fs-xl);font-weight:800}
 .pcard.off{opacity:.6}
+.bib .bsoon{color:var(--muted);font-size:var(--fs-s);margin:var(--sp-3) 2px 0}
+.bib .bfilt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-2);margin:var(--sp-3) 0}

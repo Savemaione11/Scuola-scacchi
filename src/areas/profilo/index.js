@@ -24,6 +24,7 @@ export function mount(el){
     return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Andamento del punteggio"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`};
   el.innerHTML=`<section class="area prog"><div class="eyebrow">Progressi</div><h1>Il tuo percorso</h1>
    <p class="lead">Quello che hai imparato, quello che va rinforzato e i ripassi in programma. Tutto resta sul tuo dispositivo.</p>
+   <details class="info"><summary>Come leggere i numeri</summary><div><p>Il <b>punteggio</b> è una stima della tua forza negli esercizi: sale quando risolvi puzzle difficili, scende quando sbagli quelli facili. Parte da circa 1000.</p><p>Il <b>livello per tema</b> dice dove vai forte e dove no. I temi <b>da rinforzare</b> sono quelli sotto la tua media.</p></div></details>
    <div class="pr-grid">
     <div class="pr-card"><b>${Math.round(p.gen.r)}</b><span>punteggio generale${p.gen.n?` · ${p.gen.n} esercizi`:" · inizia ad allenarti per calcolarlo"}</span>${spark()}</div>
     <div class="pr-card"><b>${fatte.length}/${disp.length}</b><span>unità della Scuola completate</span></div>

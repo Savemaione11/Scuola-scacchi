@@ -8,6 +8,7 @@ import {TUTTE} from "../scuola/curriculum.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
 import "./biblioteca.css";
+import {scelta} from "../../core/menu.js";
 
 let pulizia=[];
 export async function mount(el,ctx){
@@ -25,14 +26,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function indice(el){
   el.innerHTML=`<section class="bib">
    <header class="bhead"><p class="eyebrow">Biblioteca</p><h1>Imparare dai grandi</h1>
-   <p class="lead">Partite storiche da sfogliare mossa per mossa, con il «perché» di ogni scelta. Libri e video arrivano presto.</p></header>
+   <p class="lead">Partite storiche mossa per mossa, con il «perché» di ogni scelta, e la mappa di tutto ciò che c’è da imparare.</p></header>
    <div class="bgrid">
     <a class="bcard live" href="#biblioteca/partite"><b>Partite storiche</b><span>${PARTITE.length} partite celebri, commentate, con il pulsante «?» che spiega ogni mossa</span><i>Apri l'archivio</i></a>
     <a class="bcard live" href="#biblioteca/argomenti"><b>Mappa degli argomenti</b><span>Tutto lo scibile scacchistico per livello e filone, con il collegamento alle lezioni</span><i>Esplora la mappa</i></a>
-    <div class="bcard"><b>Classici di pubblico dominio</b><span>Capablanca, Lasker e altri, adattati con scacchiere interattive</span><i>In arrivo</i></div>
-    <div class="bcard"><b>Video selezionati</b><span>Lezioni scelte e ordinate per tema, con link diretto</span><i>In arrivo</i></div>
-    <div class="bcard"><b>Glossario</b><span>Tutti i termini tecnici con un esempio sulla scacchiera</span><i>In arrivo</i></div>
-   </div></section>`;
+   </div>
+   <p class="bsoon">In arrivo: classici di pubblico dominio, video selezionati e glossario.</p></section>`;
 }
 
 async function argomenti(el){
@@ -40,10 +39,15 @@ async function argomenti(el){
   const nomeUnita=a=>{const u=TUTTE.find(x=>x.nome===a.unita);return u&&disponibile(u.id)?u:null};
   const livelli=[...new Set(A.map(a=>a.livello))].sort((a,b)=>a-b);
   el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
-   <header class="bhead"><h1>Mappa degli argomenti</h1><p class="lead">Ogni argomento ha il suo posto: quelli con una lezione pronta si aprono con un tocco, gli altri arrivano presto.</p></header>
-   ${A.length?livelli.map(l=>`<h2 class="mapl">Livello ${l}</h2><div class="plist">${A.filter(a=>a.livello===l).map(a=>{const u=nomeUnita(a);
-     return `<${u?`a href="#scuola/${u.id}"`:"div"} class="pcard${u?"":" off"}"><b>${esc(a.titolo)}</b><span class="muted">${esc(a.filone)}</span><span class="intro">${esc(a.descrizione)}</span><span class="tags">${u?"<em>Lezione pronta</em>":"<em>In arrivo</em>"}</span></${u?"a":"div"}>`}).join("")}</div>`).join(""):`<p class="muted">Impossibile caricare la mappa. Riprova più tardi.</p>`}
+   <header class="bhead"><h1>Mappa degli argomenti</h1><p class="lead">Tutto ciò che c’è da imparare, per livello. Toccando un argomento con la lezione pronta la apri.</p></header>
+   ${A.length?`<div class="bfilt">${scelta("lv",[{v:"0",nome:"Tutti i livelli"},...livelli.map(l=>({v:String(l),nome:"Livello "+l}))],"0")}${scelta("pr",[{v:"0",nome:"Tutti gli argomenti"},{v:"1",nome:"Solo con lezione pronta"}],"0")}</div><div id="mappa"></div>`:`<p class="muted">Impossibile caricare la mappa. Riprova più tardi.</p>`}
    </section>`;
+  if(!A.length)return;
+  const disegna=()=>{const L=+el.querySelector("#lv").dataset.v,P=el.querySelector("#pr").dataset.v==="1";
+    el.querySelector("#mappa").innerHTML=livelli.filter(l=>!L||l===L).map(l=>{const voci=A.filter(a=>a.livello===l&&(!P||nomeUnita(a)));
+      return voci.length?`<h2 class="mapl">Livello ${l}</h2><div class="plist">${voci.map(a=>{const u=nomeUnita(a);
+      return `<${u?`a href="#scuola/${u.id}"`:"div"} class="pcard${u?"":" off"}"><b>${esc(a.titolo)}</b><span class="muted">${esc(a.filone)}</span><span class="intro">${esc(a.descrizione)}</span><span class="tags">${u?"<em>Lezione pronta</em>":"<em>In arrivo</em>"}</span></${u?"a":"div"}>`}).join("")}</div>`:""}).join("")||`<p class="muted">Nessun argomento con questi filtri.</p>`};
+  el.querySelector(".bfilt").addEventListener("change",disegna);disegna();
 }
 
 function elenco(el){

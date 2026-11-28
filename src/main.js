@@ -7,6 +7,7 @@ import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import {img3d,ICONE_3D} from "./core/icons.js";
+import {initMenu} from "./core/menu.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 const AREAS={scuola,allenamento,aperture,gioca,biblioteca,profilo};
@@ -74,5 +75,6 @@ function route(){
   iconaTitolo(key);
   window.scrollTo(0,0);
 }
+initMenu();
 window.addEventListener("hashchange",route);
 route();
