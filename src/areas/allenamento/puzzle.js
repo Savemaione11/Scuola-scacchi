@@ -1,4 +1,4 @@
-/* Puzzle Lichess (database CC0), divisi per tema in file statici `dati/puzzle/<tema>.json`.
+/* Puzzle Lichess (database CC0), divisi per tema in file statici `dati/allenamento/puzzle/<tema>.json`.
    Ogni file è un elenco ordinato per difficoltà di [id, fen, mosse, rating, temi].
    Il FEN è la posizione PRIMA della prima mossa, che è dell'avversario; poi si alternano. */
 
@@ -8,7 +8,7 @@ export function leggiRiga([id, fen, mosse, r, temi]) {
   return { id, fen, mosse: mosse.split(' '), r, temi: temi ? temi.split(' ') : [] };
 }
 
-export async function caricaTema(tema, base = 'dati/puzzle/') {
+export async function caricaTema(tema, base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
   if (!cache.has(tema)) {
     cache.set(tema, fetch(`${base}${tema}.json`).then(r => { if (!r.ok) throw new Error(tema); return r.json(); })
       .then(a => a.map(leggiRiga)).catch(() => []));
@@ -17,7 +17,7 @@ export async function caricaTema(tema, base = 'dati/puzzle/') {
 }
 
 /* Indice dei temi effettivamente presenti: { tema: quantità } */
-export async function caricaIndice(base = 'dati/puzzle/') {
+export async function caricaIndice(base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
   try { const r = await fetch(base + 'indice.json'); return r.ok ? await r.json() : {}; } catch (e) { return {}; }
 }
 

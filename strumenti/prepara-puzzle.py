@@ -3,7 +3,7 @@
 
 Uso:
   curl -O https://database.lichess.org/lichess_db_puzzle.csv.zst
-  python3 strumenti/prepara-puzzle.py lichess_db_puzzle.csv.zst public/dati/puzzle
+  python3 strumenti/prepara-puzzle.py lichess_db_puzzle.csv.zst public/dati/allenamento/puzzle
 
 Accetta anche il .csv già decompresso. Per ogni tema tiene al massimo PER_FASCIA puzzle in ogni
 fascia di 100 punti di difficoltà, scegliendo i più popolari e con stima di difficoltà affidabile.
