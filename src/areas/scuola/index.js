@@ -64,18 +64,50 @@ function renderHome(app){
     </div>
     <div class="dcol">
      <section>
-      <div class="rowh"><h2>Il piano di oggi</h2><span class="muted">circa 35 min</span></div>
-      <div class="card plan">
-       <a href="#allenamento"><span class="ic">${ico('ripasso')}</span><span class="tx"><b>Ripasso</b><span>${due?due+' posizioni da rivedere oggi':'Nessun ripasso in scadenza'}</span></span><span class="muted">6 min</span></a>
-       <a href="#scuola/inchiodatura"><span class="ic">${ico('lezione')}</span><span class="tx"><b>Lezione: L'inchiodatura</b><span>Spiegazione, esempi ed esercizi</span></span><span class="muted">15 min</span></a>
-       <a href="#allenamento"><span class="ic">${ico('puzzle')}</span><span class="tx"><b>Puzzle sul tema «inchiodatura»</b><span>In arrivo con l'area Allenamento</span></span><span class="muted">8 min</span></a>
-       <a href="#gioca"><span class="ic">${ico('partita')}</span><span class="tx"><b>Partita di allenamento</b><span>In arrivo: contro Maia, poi analisi guidata</span></span><span class="muted">10 min</span></a>
+      <div class="rowh"><h2>Quanto tempo hai?</h2><span class="muted" id="tot"></span></div>
+      <div class="tempo" role="group" aria-label="Minuti a disposizione">
+       ${[10,20,30,45,60].map(m=>`<button type="button" class="tchip" data-m="${m}">${m} min</button>`).join('')}
+       <label class="tlib">Altro <input id="tmin" type="number" min="5" max="180" step="5" inputmode="numeric" aria-label="Minuti"> min</label>
       </div>
+      <div class="card plan" id="piano"></div>
+      <p class="muted" style="margin:10px 0 0;font-size:14px">La sessione si compone da sola in base al tempo, a ciò che devi ripassare e a dove sei arrivato.</p>
      </section>
     </div>
    </div></div>`;
   const b=new Board(app.querySelector('#mini'),{fen:'3r2k1/pp4pp/8/3q4/2B5/1P6/5PPP/6K1 b - - 1 1'});
   b.arrows=[['c4','g8']];b.hl=['d5'];b.render();
+  const pianoEl=app.querySelector('#piano'),totEl=app.querySelector('#tot'),inp=app.querySelector('#tmin');
+  const mostra=()=>{
+    const m=store.get('scuola.minuti',30);
+    app.querySelectorAll('.tchip').forEach(c=>{const on=+c.dataset.m===m;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
+    if(![10,20,30,45,60].includes(m))inp.value=m;else inp.value='';
+    const blocchi=componiSessione(m,{due,lezioneFinita:finita,passo});
+    totEl.textContent=`${blocchi.reduce((a,x)=>a+x.min,0)} min in tutto`;
+    pianoEl.innerHTML=blocchi.map(x=>`<a href="${x.href}"><span class="ic">${ico(x.icon)}</span><span class="tx"><b>${x.titolo}</b><span>${x.nota}</span></span><span class="muted">${x.min} min</span></a>`).join('');
+  };
+  app.querySelectorAll('.tchip').forEach(c=>c.onclick=()=>{store.set('scuola.minuti',+c.dataset.m);mostra()});
+  inp.onchange=()=>{const v=Math.max(5,Math.min(180,Math.round(+inp.value||0)));if(v){store.set('scuola.minuti',v)}mostra()};
+  mostra();
+}
+
+/* Compone la sessione in base ai minuti disponibili.
+   Ordine: ripasso (ciò che sta per essere dimenticato) → lezione → puzzle → partita (solo con tempo abbondante).
+   I puzzle e la partita arrivano dalle aree Allenamento e Gioca: finché non ci sono, i blocchi sono segnaposto. */
+export function componiSessione(minuti,{due=0,lezioneFinita=false,passo=0}={}){
+  const arr=n=>Math.max(1,Math.round(n));
+  let resto=minuti;const out=[];
+  if(due>0&&resto>=5){const m=Math.min(arr(due*0.5),arr(minuti*0.3));resto-=m;
+    out.push({icon:'ripasso',min:m,titolo:'Ripasso',nota:`${due} ${due===1?'posizione':'posizioni'} da rivedere`,href:'#allenamento'})}
+  const partita=minuti>=40?15:0;
+  const avanza=resto-partita;
+  if(!lezioneFinita&&avanza>=6){const m=Math.min(20,Math.max(6,arr(avanza*0.55)));resto-=m;
+    out.push({icon:'lezione',min:m,titolo:passo>0?"Riprendi: L'inchiodatura":"Lezione: L'inchiodatura",nota:m>=14?'Spiegazione, esempi ed esercizi':'Qualche passo, poi continui domani',href:'#scuola/inchiodatura'})}
+  const puzzle=resto-partita;
+  if(puzzle>=4){resto-=puzzle;out.push({icon:'puzzle',min:puzzle,titolo:'Puzzle sul tema «inchiodatura»',nota:"In arrivo con l'area Allenamento",href:'#allenamento'})}
+  if(partita&&resto>=10){out.push({icon:'partita',min:resto,titolo:'Partita di allenamento',nota:'In arrivo: contro Maia, poi analisi guidata',href:'#gioca'});resto=0}
+  if(resto>0&&out.length)out[out.length-1].min+=resto;
+  if(!out.length)out.push({icon:'puzzle',min:minuti,titolo:'Qualche puzzle',nota:"In arrivo con l'area Allenamento",href:'#allenamento'});
+  return out;
 }
 
 function renderMap(app){

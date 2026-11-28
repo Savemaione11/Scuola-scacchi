@@ -206,3 +206,12 @@ a.back,.back{display:inline-flex;align-items:center;color:var(--fg);text-decorat
   .lesson{grid-template-columns:minmax(0,1fr);gap:20px}
   .steps{flex-direction:row;flex-wrap:wrap}
 }
+
+/* ---------- Scelta del tempo ---------- */
+.tempo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tchip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;font-size:15px}
+.tchip:hover{border-color:var(--accent)}
+.tchip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.tlib{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px;font-weight:600}
+.tlib input{width:72px;min-height:44px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;padding:0 10px;text-align:center}
+.tlib input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
