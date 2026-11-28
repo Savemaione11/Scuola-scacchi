@@ -2232,7 +2232,7 @@
    "middlegame"
   ],
   "descrizione": "Spazio contro attività, struttura contro coppia degli Alfieri, materiale contro iniziativa: si sceglie quali sfruttare e quanto presto.",
-  "spiegazione": "Uno squilibrio è una differenza significativa tra le due posizioni: spazio contro attività, struttura migliore contro coppia degli Alfieri, materiale contro iniziativa, passati contro un pezzo. Quasi ogni posizione interessante ne ha più d'uno insieme. Valutare non vuol dire fare un elenco, ma decidere quali si possono sfruttare e con che rapidità.\n\nIl piano giusto è quello che accresce il valore dei propri squilibri e riduce quello degli avversari. Un vantaggio in un settore può convivere con uno svantaggio in un altro: decide quale dei due si fa sentire per primo."
+  "spiegazione": "Uno squilibrio è una differenza significativa tra le due posizioni: spazio contro attività, struttura migliore contro coppia degli Alfieri, materiale contro iniziativa, passati contro un pezzo. Quasi ogni posizione interessante ne ha più d'uno insieme. Valutare non vuol dire fare un elenco, ma decidere quali si possono sfruttare e con che rapidità.\n\nIl piano giusto è quello che accresce il valore dei propri squilibri e riduce quello degli avversari. Un vantaggio in un settore può convivere con uno svantaggio in un altro: decide quale dei due si fa sentire per primo.\n\nLe posizioni uguali sono le più difficili: non hanno un obiettivo chiaro, ogni piccola imprecisione diventa un problema e il piano va costruito da zero. L'uguaglianza può nascere dal fatto che un vantaggio in un elemento è bilanciato da uno svantaggio in un altro. Si gioca allora una partita di manovra: si migliora il pezzo peggiore, si cercano differenze anche piccole tra le due posizioni e le si fa pesare, mentre l'avversario cerca di fare lo stesso. Nessuno dei due può ripetere all'infinito le stesse mosse: chi deve evitare la ripetizione per primo, e perché, spesso decide la partita."
  },
  {
   "id": "aprire-o-chiudere",
@@ -2647,5 +2647,20 @@
   "temi": [],
   "descrizione": "Pezzo toccato, mossa completata, orologio e comportamento durante la partita: le regole che servono quando si gioca sul serio.",
   "spiegazione": "Quando si gioca sul serio valgono regole in più. Chi tocca un proprio pezzo deve muoverlo, se può; chi tocca un pezzo dell'avversario deve catturarlo, se può. Se si vuole solo sistemare un pezzo sulla sua casa, si dice «aggiusto» (o «j’adoube») prima di toccarlo. La mossa è completata quando il pezzo si ferma su una casa e si toglie la mano; da lì non si può più cambiare idea, e per questo il pensiero deve arrivare prima del gesto.\n\nIl Re si muove per primo nell'arrocco. Lo scacco non va necessariamente annunciato, ma conviene farlo per cortesia. Se si muove fuori turno, la mossa va ritirata. Se manca un pezzo o la scacchiera è messa male all'inizio, la partita si annulla. L'orologio si ferma per l'avversario quando si completa la mossa e si preme il pulsante con la stessa mano che ha mosso. Chi finisce il tempo perde, a meno che l'avversario non abbia comunque modo di dare matto. Infine si mantiene silenzio: non si dà consiglio a nessuno finché la partita è in corso."
+ },
+ {
+  "id": "difendere-posizione-peggiore",
+  "titolo": "Difendere una posizione peggiore",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "difesa-attiva"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Capire se il vantaggio avversario basta a vincere, togliergli il controllo sulle tue mosse e scegliere tra difesa passiva, contrattacco e gioco di manovra.",
+  "spiegazione": "Quando la posizione è peggiore, la prima domanda è se il vantaggio dell'avversario basta da solo a vincere. Se non basta, lo scopo è semplice: non peggiorare la propria posizione e lasciare che sia l'avversario a dimostrare di poter vincere. Se invece basta, servono piani più complessi.\n\nIl difensore deve prima capire il piano avversario e prevedere le sue minacce: chi si limita a parare una minaccia alla volta, ritirandosi, finisce schiacciato. Il primo obiettivo è togliere all'avversario il controllo sulle proprie mosse, perché una posizione in cui ogni mossa è forzata è una posizione critica. Il modo dipende da dove sta il vantaggio. Se è di spazio, e l'avversario stringe lentamente senza minacce dirette, conviene un diversivo sull'ala opposta, che impedisca di paralizzare i pezzi. Se è di sviluppo, e le minacce dirette ostacolano l'uscita dei pezzi, bisogna parare in modo da non lasciar crescere l'attacco e continuare con minacce proprie.\n\nSpesso la perdita di un pedone o della qualità è inevitabile. Allora si decide che finale si può difendere e si cede materiale nel modo e nel momento che porta a quel finale. Le tre strade sono la difesa passiva, tenuta viva da qualche iniziativa, il contrattacco, frequente quando si è in inferiorità di materiale, e il gioco di manovra, quando le differenze sono piccole."
  }
 ]
