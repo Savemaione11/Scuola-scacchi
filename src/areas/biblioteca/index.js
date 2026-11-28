@@ -3,15 +3,19 @@ import {Chess} from "chess.js";
 import {Board} from "../../core/board.js";
 import {Sound} from "../../core/sound.js";
 import {it} from "../../core/notation.js";
-import {PARTITE,trovaPartita} from "./partite.js";
+import {PARTITE,trovaPartita,caricaDati} from "./partite.js";
+import {TUTTE} from "../scuola/curriculum.js";
+import {disponibile} from "../scuola/lessons/index.js";
 import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
 import "./biblioteca.css";
 
 let pulizia=[];
-export function mount(el,ctx){
+export async function mount(el,ctx){
   const [pagina,id]=(ctx.sub||"").split("/");
+  await caricaDati();
   if(pagina==="partita"&&trovaPartita(id)){vediPartita(el,trovaPartita(id));return}
   if(pagina==="partite"){elenco(el);return}
+  if(pagina==="argomenti"){argomenti(el);return}
   indice(el);
 }
 export function unmount(){pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
@@ -24,10 +28,22 @@ function indice(el){
    <p class="lead">Partite storiche da sfogliare mossa per mossa, con il «perché» di ogni scelta. Libri e video arrivano presto.</p></header>
    <div class="bgrid">
     <a class="bcard live" href="#biblioteca/partite"><b>Partite storiche</b><span>${PARTITE.length} partite celebri, commentate, con il pulsante «?» che spiega ogni mossa</span><i>Apri l'archivio</i></a>
+    <a class="bcard live" href="#biblioteca/argomenti"><b>Mappa degli argomenti</b><span>Tutto lo scibile scacchistico per livello e filone, con il collegamento alle lezioni</span><i>Esplora la mappa</i></a>
     <div class="bcard"><b>Classici di pubblico dominio</b><span>Capablanca, Lasker e altri, adattati con scacchiere interattive</span><i>In arrivo</i></div>
     <div class="bcard"><b>Video selezionati</b><span>Lezioni scelte e ordinate per tema, con link diretto</span><i>In arrivo</i></div>
     <div class="bcard"><b>Glossario</b><span>Tutti i termini tecnici con un esempio sulla scacchiera</span><i>In arrivo</i></div>
    </div></section>`;
+}
+
+async function argomenti(el){
+  let A=[];try{A=await (await fetch(import.meta.env.BASE_URL+'dati/biblioteca/argomenti.json')).json()}catch(e){}
+  const nomeUnita=a=>{const u=TUTTE.find(x=>x.nome===a.unita);return u&&disponibile(u.id)?u:null};
+  const livelli=[...new Set(A.map(a=>a.livello))].sort((a,b)=>a-b);
+  el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
+   <header class="bhead"><h1>Mappa degli argomenti</h1><p class="lead">Ogni argomento ha il suo posto: quelli con una lezione pronta si aprono con un tocco, gli altri arrivano presto.</p></header>
+   ${A.length?livelli.map(l=>`<h2 class="mapl">Livello ${l}</h2><div class="plist">${A.filter(a=>a.livello===l).map(a=>{const u=nomeUnita(a);
+     return `<${u?`a href="#scuola/${u.id}"`:"div"} class="pcard${u?"":" off"}"><b>${esc(a.titolo)}</b><span class="muted">${esc(a.filone)}</span><span class="intro">${esc(a.descrizione)}</span><span class="tags">${u?"<em>Lezione pronta</em>":"<em>In arrivo</em>"}</span></${u?"a":"div"}>`}).join("")}</div>`).join(""):`<p class="muted">Impossibile caricare la mappa. Riprova più tardi.</p>`}
+   </section>`;
 }
 
 function elenco(el){

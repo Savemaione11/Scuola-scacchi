@@ -30,3 +30,6 @@
 .whybox p{margin:0 0 8px;font-size:var(--fs-m);line-height:1.6}
 .whybox .nota{color:var(--muted)}
 .whybox .callout{border-left:3px solid var(--accent);background:var(--surface-2);padding:10px 14px;border-radius:0 8px 8px 0}
+
+.mapl{margin:28px 0 10px;font-size:1.05rem}
+.pcard.off{opacity:.6}
