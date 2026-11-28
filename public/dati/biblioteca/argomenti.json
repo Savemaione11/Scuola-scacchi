@@ -703,14 +703,16 @@
   "filone": "Strategia",
   "prerequisiti": [
    "valore-pezzi",
-   "medio-gioco-piano"
+   "medio-gioco-piano",
+   "valore-delle-case"
   ],
   "temi": [
    "advantage",
    "equality",
    "crushing"
   ],
-  "descrizione": "Un elenco di fattori (materiale, sicurezza del Re, struttura, attività) per capire chi sta meglio e di quanto."
+  "descrizione": "Un elenco di fattori (materiale, sicurezza del Re, struttura, attività) per capire chi sta meglio e di quanto.",
+  "spiegazione": "Per valutare una posizione si contano tre elementi: la forza (il materiale), il tempo (quante mosse ha usato ciascuno per arrivare qui, cioè lo sviluppo) e lo spazio (quante case importanti si occupano o si controllano). Un giocatore ha il vantaggio in un elemento quando ne ha di più dell'altro.\n\nI tre elementi spesso si contraddicono: un pedone in più può costare tempo, un centro avanzato può costare materiale. E anche quando tutti e tre sono a favore, il vantaggio può non essere reale, perché conta la qualità della posizione, non solo il conteggio. Per questo la valutazione va in tre passi: contare i fatti, esaminare con attenzione come lavora ogni pezzo e dove sono i punti forti e deboli, poi confrontare le differenze tra le due posizioni. Da lì nasce il piano.\n\nLe posizioni si dividono in tre gruppi: quelle in cui un lato ha il vantaggio e può giocare attivamente, quelle in cui l'altro lato è costretto a una difesa passiva per via delle debolezze, e quelle equilibrate, le più difficili da giocare."
  },
  {
   "id": "difesa-attiva",
@@ -2266,5 +2268,21 @@
   ],
   "descrizione": "Tre cose decidono se, dove e come attaccare: il rapporto di forze, la natura del terreno, il tempo prima dei rinforzi.",
   "spiegazione": "Prima di lanciare un attacco si guardano tre cose. Il rapporto tra le forze che attaccano e quelle che difendono nel settore. La natura del terreno: quali pezzi avversari sono esposti e quali protetti, dove si può avanzare con sicurezza e dove bisogna passare in fretta. Il tempo: se i rinforzi dell'avversario possono arrivare, l'attacco deve essere rapido; se no, si può procedere passo per passo e risparmiare forze.\n\nSe nessuna delle tre condizioni è favorevole, l'attacco non va lanciato: conviene migliorare la posizione e aspettare."
+ },
+ {
+  "id": "valore-delle-case",
+  "titolo": "Il valore delle case",
+  "livello": 2,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "sviluppo-centro",
+   "valore-pezzi"
+  ],
+  "temi": [
+   "opening",
+   "middlegame"
+  ],
+  "descrizione": "Le case della scacchiera non valgono tutte uguale: centro, colonne, traverse e diagonali hanno forza diversa.",
+  "spiegazione": "Le case non sono tutte uguali. Quelle centrali sono le più forti, perché da lì un pezzo raggiunge ogni punto della scacchiera e aiuta in fretta dove serve; sul bordo, invece, un pezzo ha meno case e meno amici vicino. Più ci si allontana dal centro, più la forza della casa diminuisce.\n\nAnche le linee hanno un valore. Le colonne e le traverse che passano per il centro sono le più potenti, le lunghe diagonali sono le migliori tra le diagonali, e le diagonali in genere pesano meno di colonne e traverse. Un pezzo che controlla solo case di un colore agisce su metà scacchiera, e per questo coppie di pezzi complementari valgono di più. Le linee a un passo dal bordo sono le più deboli, mentre il bordo stesso serve bene alla difesa: lo si può attaccare da un lato solo.\n\nLa metà campo conta: oltrepassata la linea di mezzo, a partire dalla quinta traversa, il gioco diventa più attivo e minaccioso, ma i pezzi avanzati hanno bisogno di appoggio. Restare nelle prime due o tre traverse vuol dire occupare case deboli, perché i pezzi sono limitati e perdono collegamento. La regola pratica: occupare le case forti e impedire all'avversario di farlo."
  }
 ]
