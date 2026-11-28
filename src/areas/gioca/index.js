@@ -181,7 +181,8 @@ function layoutPartita(titolo) {
 async function nuovaPartita(sc) {
   const t = ++token;
   const colore = sc.colore === "r" ? (Math.random() < 0.5 ? "w" : "b") : sc.colore;
-  const opp = AVVERSARI.find((a) => a.id === sc.opp);
+  const base = AVVERSARI.find((a) => a.id === sc.opp);
+  const opp = { ...base, nome: /^(Maia|Stockfish)$/.test(base.nome) ? `${base.nome} ${base.elo}` : base.nome };
   const liv = opp.id.startsWith("maia-") ? +opp.id.slice(5) : null;
   store.set("gioca.avversario", opp.id);
   if (liv) store.set("gioca.livello", liv);
