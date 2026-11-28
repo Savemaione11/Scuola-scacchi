@@ -13,6 +13,7 @@ a{color:var(--accent)}
 /* Scuola */
 .hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:28px}
 .hero h1{font-size:var(--fs-xxl);margin-top:4px;font-weight:800}
+.hero .btn.big{margin-top:16px}
 .stat{display:flex;gap:18px}
 .stat div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;min-width:110px}
 .stat b{display:block;font-family:var(--font-display);font-size:22px;font-variant-numeric:tabular-nums}

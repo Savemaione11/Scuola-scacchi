@@ -1,5 +1,5 @@
-/* Pagina di studio di un argomento: testo, esempi sulla scacchiera (da risolvere o da sfogliare),
-   collegamenti con gli altri argomenti, lezione della Scuola e puzzle sul tema. */
+/* Pagina di un argomento della Biblioteca: testo ed esempi sulla scacchiera (da risolvere o da sfogliare).
+   In fondo, solo due passi pratici: la lezione della Scuola (se c'è) e i puzzle sul tema. */
 import {Chess} from "chess.js";
 import {Board} from "../../core/board.js";
 import {Sound} from "../../core/sound.js";
@@ -30,9 +30,6 @@ export async function paginaArgomento(el,a,D){
   visto(a.id);try{sessionStorage.setItem("biblioteca.da",a.id)}catch(e){}
   const s=trovaSezione(a.sez),pv=D.anteprime.arg[a.id]||{},u=unitaDi(a);
   const tema=a.temi.find(t=>!["middlegame","opening"].includes(t));
-  const prima=a.prerequisiti.map(id=>D.per[id]).filter(Boolean),dopo=a.dopo.map(id=>D.per[id]).filter(Boolean);
-  const vicini=D.A.filter(x=>x.sez===a.sez&&x.id!==a.id&&!a.prerequisiti.includes(x.id)&&!a.dopo.includes(x.id)).sort((x,y)=>Math.abs(x.livello-a.livello)-Math.abs(y.livello-a.livello)).slice(0,6);
-  const nodo=(x,cl="")=>{const sx=trovaSezione(x.sez);return `<a class="bk-node ${cl}${studiato(x.id)?" done":""}" href="#biblioteca/a/${x.id}" style="--sc:var(--c-${sx.c})"><i aria-hidden="true">${sx.emoji}</i><span>${esc(x.titolo)}</span>${studiato(x.id)?"<em>✓</em>":""}</a>`};
   const testo=paragrafi(a.spiegazione);
 
   el.innerHTML=`<section class="bib bk-topic" style="--sc:var(--c-${s.c})">
@@ -47,20 +44,10 @@ export async function paginaArgomento(el,a,D){
       ${testo.length?testo.map((p,i)=>`<p${i===0?' class="first"':""}>${conCase(p)}</p>`).join(""):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esempi sulla scacchiera"></aside>
-    <div class="bk-links">
-      <div class="bk-go">
-       ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">📘</i><b>Fai la lezione</b><small>Spiegazione guidata ed esercizi nella Scuola</small></a>`:""}
+    ${u||tema?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
+       ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">🎓</i><b>Fai la lezione</b><small>Dieci passi guidati nella Scuola</small></a>`:""}
        ${tema?`<a class="bk-act" href="#allenamento/tema/${encodeURIComponent(tema)}"><i aria-hidden="true">🧩</i><b>Allenati sul tema</b><small>Puzzle: ${esc(NOMI_TEMA[tema]||tema)}</small></a>`:""}
-       <a class="bk-act" href="#biblioteca/s/${s.id}"><i aria-hidden="true">${s.emoji}</i><b>Tutta la sezione</b><small>${esc(s.nome)}</small></a>
-      </div>
-      <h2 class="bk-h2">🕸️ Dove si colloca</h2>
-      <div class="bk-flow">
-       <div class="bk-col"><h3>Parte da</h3>${prima.length?prima.map(x=>nodo(x)).join(""):`<p class="muted">Nessun prerequisito: si può partire da qui.</p>`}</div>
-       <div class="bk-col me"><h3>Stai studiando</h3><span class="bk-node cur" style="--sc:var(--c-${s.c})"><i aria-hidden="true">${s.emoji}</i><span>${esc(a.titolo)}</span></span></div>
-       <div class="bk-col"><h3>Porta a</h3>${dopo.length?dopo.map(x=>nodo(x)).join(""):`<p class="muted">È un punto d'arrivo.</p>`}</div>
-      </div>
-      ${vicini.length?`<h2 class="bk-h2">${s.emoji} Nella stessa sezione</h2><div class="bk-near">${vicini.map(x=>nodo(x)).join("")}</div>`:""}
-    </div>
+      </div></div>`:""}
    </div></section>`;
   const $=q=>el.querySelector(q);
   $("#studiato").onclick=e=>{const on=alterna("studiati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"✓ Studiato":"○ Segna come studiato";if(on)avviso("Segnato come studiato")};
@@ -137,7 +124,7 @@ function partita(lab,p){
   info.innerHTML=`<p class="bk-xt"><b>${esc(p.titolo)}</b><br><small class="muted">${p.titolo.includes(p.bianco.split(" ").pop())?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</small></p>
     <div class="bk-ctl"><button class="btn" id="ind" aria-label="Mossa precedente">←</button><span class="bk-mv" id="mv"></span><button class="btn pri" id="av" aria-label="Mossa successiva">→</button>${note.length>1?`<button class="btn" id="nota">★ Nota seguente</button>`:""}</div>
     <div class="comment" id="cm"></div>
-    <div class="bk-ctl"><a class="btn" href="#biblioteca/partita/${p.id}">📜 Partita completa</a></div>`;
+    <div class="bk-ctl"><a class="btn" href="#partite/p/${p.id}">📜 Partita completa</a></div>`;
   const disegna=suono=>{board.game=new Chess(fens[pos]);board.last=pos?[ucis[pos-1].slice(0,2),ucis[pos-1].slice(2,4)]:null;board.render();
     if(suono&&pos)Sound.play("move");
     info.querySelector("#mv").textContent=pos?`${Math.ceil(pos/2)}.${pos%2?"":".."} ${it(sans[pos-1])}`:"Inizio";

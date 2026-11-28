@@ -44,6 +44,16 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 9. **Licenze (il repository è pubblico).** Si carica solo materiale libero o scritto da noi: niente testi, PDF, suoni o immagini di cui non si sia verificata la licenza. La provenienza dei dati si registra nei file dati o in un `LICENZE.md` dell'area.
 10. **Branch e PR.** Un branch per thread (`area/descrizione`), poi pull request su `main`. Prima di aprirla: `npm run build` senza errori.
 
+## Ruoli delle aree (un posto solo per ogni cosa)
+- **Oggi** (`home`): l'unica pagina «cosa faccio adesso»: lezione da riprendere, piano per il tempo disponibile, puzzle del giorno, settimana.
+- **Gioca**: partite contro il computer e analisi.
+- **Scuola**: il percorso a livelli e le lezioni a 10 passi (`#scuola` = livelli, `#scuola/<unità>` = lezione).
+- **Allenamento**: solo esercizi (aperture, tattica, matti, mediogioco, finali, calcolo, puzzle, ripasso).
+- **Biblioteca**: solo consultazione degli argomenti (sezioni → argomento). Nessuna mappa di collegamenti.
+- **Partite**: l'archivio delle partite dei maestri, per epoca (`#partite`, `#partite/<epoca>`, `#partite/p/<id>`).
+- **Profilo**: progressi, salvataggio, impostazioni.
+I vecchi indirizzi (`#scuola/mappa`, `#biblioteca/partite`, `#biblioteca/partita/<id>`) portano alla nuova pagina.
+
 ## Contratti tra aree
 - `src/areas/allenamento/api.js` → `registraUnita(idUnita, temi, esito)`: la Scuola la chiama a fine unità. La mappa unità → temi Lichess è in `src/areas/scuola/curriculum.js`.
 - `src/areas/gioca/api.js` → da concordare (per esempio «gioca questa posizione contro Maia»).

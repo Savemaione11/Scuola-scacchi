@@ -10,6 +10,6 @@ import profilo from "../assets/icons/profilo.png";
 import fuoco from "../assets/icons/fuoco.png";
 import trofeo from "../assets/icons/trofeo.png";
 
-export const ICONE_3D={home,scuola,allenamento,aperture,gioca,biblioteca,profilo,fuoco,trofeo};
+export const ICONE_3D={home,scuola,allenamento,aperture,gioca,biblioteca,profilo,fuoco,trofeo,partite:trofeo};
 /** Tag <img> decorativo (alt vuoto: il testo accanto dice già cosa è). */
 export const img3d=(nome,cls="i3d")=>`<img class="${cls}" src="${ICONE_3D[nome]}" alt="" width="64" height="64" decoding="async">`;
