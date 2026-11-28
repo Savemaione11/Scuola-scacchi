@@ -15,3 +15,11 @@ export function registraUnita(idUnita, temi, esito, livello = 1000) {
   salvaCarte(carte);
   return carte['u:' + idUnita].scad;
 }
+
+/* Ripasso dilazionato per le altre aree (per esempio il repertorio delle aperture).
+   Una carta nuova è null. `esito(carta, ok, ora)` restituisce la carta aggiornata {s, d, ultima, scad, rip, err}
+   con la scadenza `scad` in millisecondi. Voto opzionale 1..4 al posto di ok (1 errore, 2 difficile, 3 bene, 4 facile). */
+import { inScadenza } from './fsrs.js';
+export const nuova = () => null;
+export const esito = (carta, ok, ora = Date.now(), voto) => ripassa(carta || null, voto || (ok ? 3 : 1), ora);
+export const scaduta = (carta, ora = Date.now()) => !carta || inScadenza(carta, ora);
