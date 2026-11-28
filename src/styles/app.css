@@ -397,3 +397,27 @@ a.lz:hover{border-color:var(--accent)}
   details.cap>summary>small{display:none}
   .lzs{grid-template-columns:1fr;padding:0 14px 14px}
 }
+
+/* ---------- Movimento sobrio: cambio pagina, pulsanti, schede, barre di avanzamento ----------
+   Solo per chi non ha chiesto di ridurre le animazioni. Nessun riempimento finale (niente «fill»),
+   così dopo l'entrata non resta alcuna trasformazione che disturbi i pannelli fissi. */
+@media (prefers-reduced-motion:no-preference){
+  .content>*{animation:mv-entra .32s cubic-bezier(.2,.7,.3,1)}
+  .btn{transition:transform .12s ease,background .15s,filter .15s,box-shadow .15s}
+  .btn:active:not(:disabled){transform:scale(.97)}
+  .btn.pri:hover{box-shadow:0 6px 18px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
+  .bar i,.cap-bar i{animation:mv-riempi .7s cubic-bezier(.3,.7,.3,1);transform-origin:left}
+  .sidenav a,.bottomnav a{transition:background .15s,color .15s}
+  .sidenav a:hover .ni,.bottomnav a:hover .ni{transform:translateY(-2px) scale(1.06);opacity:1}
+  .sidenav a.on .ni,.bottomnav a.on .ni{animation:mv-salta .4s cubic-bezier(.3,1.6,.5,1)}
+}
+@keyframes mv-entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes mv-riempi{from{transform:scaleX(0)}}
+@keyframes mv-salta{40%{transform:translateY(-4px) scale(1.12)}}
+/* Barra laterale: scorciatoia alla prossima lezione, in fondo */
+.side-next{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:var(--r-md);text-decoration:none;color:var(--fg);background:linear-gradient(150deg,color-mix(in srgb,var(--oro) 20%,transparent),color-mix(in srgb,var(--oro) 5%,transparent));border:1px solid color-mix(in srgb,var(--oro) 40%,transparent);transition:border-color .15s,transform .15s}
+.side-next:hover{border-color:var(--oro);transform:translateY(-2px)}
+.side-next[hidden]{display:none}
+.side-next .sn-k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
+.side-next b{font-family:var(--font-display);font-size:16px;line-height:1.25}
+.side-next .sn-n{font-size:13px;color:var(--muted)}

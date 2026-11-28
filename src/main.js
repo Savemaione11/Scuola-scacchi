@@ -16,6 +16,19 @@ import {avviaOffline} from "./core/offline.js";
 import {avviso} from "./core/avviso.js";
 import {avviaSinc} from "./core/sinc.js";
 import {benvenuto} from "./core/benvenuto.js";
+import {store} from "./core/store.js";
+
+/* Scorciatoia sempre visibile nella barra laterale (PC): la prossima lezione, da qualunque pagina. */
+const sideNext=document.createElement("a");sideNext.className="side-next";sideNext.hidden=true;
+document.querySelector(".sidebar").appendChild(sideNext);
+function aggiornaProssima(key){
+  const p=scuola.prossimaUnita(store.get("scuola.progress",{done:[]}));
+  sideNext.hidden=!p||key==="home"||key==="scuola";
+  if(!p)return;
+  const avviata=store.get("scuola.passo."+p.id,0)>0;
+  sideNext.href="#scuola/"+p.id;
+  sideNext.innerHTML=`<span class="sn-k">${avviata?"Riprendi":"Ora tocca a te"}</span><b>${p.titolo.replace(/[&<>]/g,"")}</b><span class="sn-n">Lezione ${p.num} <span aria-hidden="true">→</span></span>`;
+}
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 const AREAS={home,scuola,allenamento,gioca,biblioteca,partite,profilo};
@@ -95,6 +108,7 @@ function route(){
   /* titolo di pagina di ogni area (non Scuola, non le pagine già col titolo illustrato): icona 3D dell'area.
      Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
   iconaTitolo(key,sub);
+  aggiornaProssima(key);
   window.scrollTo(0,0);
 }
 initMenu();

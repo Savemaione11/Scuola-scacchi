@@ -6,7 +6,8 @@ import {store} from "../../core/store.js";
 import {Board} from "../../core/board.js";
 import {Chess} from "chess.js";
 import {img3d} from "../../core/icons.js";
-import {TUTTE} from "../scuola/curriculum.js";
+import {TUTTE,CAPITOLI} from "../scuola/curriculum.js";
+import {traguardi,vetrina,festeggia} from "./traguardi.js";
 import {prossimaUnita,componiSessione} from "../scuola/index.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {scelta} from "../../core/menu.js";
@@ -45,30 +46,35 @@ export function mount(el){
   const unita=prossima?TUTTE.find(u=>u.id===prossima.id):null;
   const passo=unita?store.get("scuola.passo."+unita.id,0):0;
   const fatte=progress.done.length,tot=TUTTE.length;
+  const cap=unita?CAPITOLI.find(c=>c.n===unita.cap):null;
+  const capFatte=cap?cap.u.filter(([,id])=>progress.done.includes(id)).length:0;
+  const tr=traguardi({lezioni:fatte,giorni,capitoli:CAPITOLI.filter(c=>c.u.every(([,id])=>progress.done.includes(id))).length});
   el.innerHTML=`<div class="hm">
-   <header class="hm-testa"><div><p class="muted">${data}</p><h1>${saluto}${nome?", "+esc(nome):""}</h1></div>
-    <div class="pill" title="Giorni consecutivi in cui hai aperto la scuola">${img3d("fuoco","i3d sm")}<span>${giorni} ${giorni===1?"giorno":"giorni"} di fila</span></div></header>
+   <header class="hm-testa"><h1>${saluto}${nome?", "+esc(nome):""}</h1><p class="muted">${data}</p>
+    <div class="pill hm-fuoco${giorni>1?" vivo":""}" title="Giorni consecutivi in cui hai aperto la scuola">${img3d("fuoco","i3d sm")}<span>${giorni} ${giorni===1?"giorno":"giorni"} di fila</span></div></header>
    <div class="hm-griglia">
     <section class="card hm-lez">
      <div class="miniboard boardbox" id="hmMini" aria-hidden="true"></div>
      <div class="hm-corpo">
-      <p class="eyebrow">${unita?`Lezione ${unita.num} · ${esc(unita.capitolo)}`:"Lezione del giorno"}</p>
-      <h2>${unita?esc(unita.nome):"Percorso completato"}</h2>
-      <p class="muted">${unita?(passo>0?"Hai già cominciato: riprendi da dove eri.":"10 passi, circa 10 minuti."):"Hai finito le unità disponibili: ripassa e allenati."}</p>
-      <a class="btn pri big" href="${unita?"#scuola/"+unita.id:"#allenamento"}">${unita?(passo>0?"Riprendi la lezione":"Inizia la lezione"):"Vai all'Allenamento"}</a>
+      <p class="hm-ora">${unita?(passo>0?"Riprendi da qui":"Ora tocca a te"):"Percorso completato"}</p>
+      <h2>${unita?esc(unita.nome):"Hai finito tutte le lezioni"}</h2>
+      <p class="muted">${unita?`Lezione ${unita.num} · ${esc(unita.capitolo)}`:"Ripassa e allenati per non perdere la mano."}</p>
+      ${cap?`<div class="hm-cap" title="Lezioni del capitolo completate"><span class="bar"><i style="width:${capFatte/cap.u.length*100}%"></i></span><span>${capFatte}/${cap.u.length}</span></div>`:""}
+      <a class="btn pri big" href="${unita?"#scuola/"+unita.id:"#allenamento"}">${unita?(passo>0?"Riprendi la lezione":"Inizia la lezione"):"Vai all'Allenamento"} <span aria-hidden="true">→</span></a>
      </div>
     </section>
     <section class="card hm-puz" id="hmPuz"><p class="muted">Carico il puzzle del giorno…</p></section>
     <section class="card hm-serie">
-     <h2>La tua settimana</h2>
-     <div class="hm-sett">${settimana(elenco).map(g=>`<span class="${g.on?"on":""}${g.oggi?" oggi":""}"><i></i>${g.l.toUpperCase()}</span>`).join("")}</div>
-     <p class="muted">${fatte} unità su ${tot} completate${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?"o":"i"} da fare</a>`:""}</p>
+     <div class="hm-sett" aria-label="La tua settimana">${settimana(elenco).map(g=>`<span class="${g.on?"on":""}${g.oggi?" oggi":""}"><i></i>${g.l.toUpperCase()}</span>`).join("")}</div>
+     <div class="hm-perc"><span class="bar"><i style="width:${fatte/tot*100}%"></i></span><span><b>${fatte}</b>/${tot} lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?"o":"i"} da fare</a>`:""}</span></div>
+     ${vetrina(tr)}
     </section>
     <section class="card hm-all">
      <div class="hm-tempo"><h2>Quanto tempo hai?</h2>${scelta("tmenu",vociTempo(store.get("scuola.minuti",30)),String(store.get("scuola.minuti",30)))}</div>
      <div class="hm-lista" id="piano"></div>
     </section>
    </div></div>`;
+  festeggia(el,tr);
   const mb=new Board(el.querySelector("#hmMini"),{fen:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"});
   if(unita&&disponibile(unita.id))import("../scuola/lessons/index.js").then(m=>m.carica(unita.id)).then(u=>{if(!vivo)return;const c=u.copertina||{};if(c.fen)mb.setFen(c.fen);mb.arrows=c.arrows||[];mb.hl=c.hl||[];mb.render()}).catch(()=>{});
   const pianoEl=el.querySelector("#piano");
@@ -95,13 +101,12 @@ async function puzzleDelGiorno(box){
   const fatto=store.get("scuola.puzzleGiorno",null);
   const g0=new Chess(p.fen),turno=g0.turn()==="w"?"Bianco":"Nero";
   const giuste=[p.soluzione.slice(0,4),...(p.mosse_giuste||[]).map(m=>String(m).slice(0,4))];
-  box.innerHTML=`<h2>Puzzle del giorno</h2>
-   <div class="hm-pz"><div class="boardbox" id="hmPb"></div>
-   <div class="hm-pzt"><p class="eyebrow">${esc(p.titolo||"Trova la mossa")}</p><p id="hmPm">Muove il <b>${turno}</b>. Trova la mossa migliore.</p><div class="actions"><a class="btn" href="#allenamento/puzzle">Altri puzzle</a></div></div></div>`;
+  box.innerHTML=`<div class="hm-pz"><div class="boardbox" id="hmPb"></div>
+   <div class="hm-pzt"><h2>Puzzle del giorno</h2><p class="eyebrow">${esc(p.titolo||"Trova la mossa")}</p><p id="hmPm">Muove il <b>${turno}</b>. Trova la mossa migliore.</p><div class="actions"><a class="btn" href="#allenamento/puzzle">Altri puzzle</a></div></div></div>`;
   const b=new Board(box.querySelector("#hmPb"),{fen:p.fen,orient:g0.turn()});
   const msg=box.querySelector("#hmPm");
-  const chiudi=ok=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});msg.innerHTML=(ok?"<b>Giusto!</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+". ")+esc(p.spiegazione||"")};
+  const chiudi=(ok,ora)=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});box.classList.add(ok?"ok":"ko");if(ora)box.classList.add("ora");msg.innerHTML=(ok?"<b>Giusto!</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+". ")+esc(p.spiegazione||"")};
   if(fatto&&fatto.giorno===oggi()){b.play(p.soluzione);chiudi(fatto.ok);return}
   b.interactive=true;b.render();
-  b.onMove=(from,to)=>{if(!b.interactive)return;const uci=from+to;b.play(uci+(b.game.get(from)&&b.game.get(from).type==="p"&&(to[1]==="8"||to[1]==="1")?"q":""));chiudi(giuste.includes(uci))};
+  b.onMove=(from,to)=>{if(!b.interactive)return;const uci=from+to;b.play(uci+(b.game.get(from)&&b.game.get(from).type==="p"&&(to[1]==="8"||to[1]==="1")?"q":""));chiudi(giuste.includes(uci),true)};
 }
