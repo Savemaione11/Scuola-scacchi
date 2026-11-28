@@ -78,3 +78,25 @@
   .gioca .gpartita .lesson>.panel{display:flex;flex-direction:column;min-height:0;height:calc(var(--bd) + 150px)}
   .gioca .gpartita .lesson>.panel .moves{flex:1 1 auto;min-height:72px;overflow-y:auto;align-content:flex-start;scrollbar-width:thin}
 }
+
+/* ---- partenza da una posizione e tablebase dei finali ---- */
+.gioca .g-part{display:flex;gap:12px;align-items:center;margin-top:8px}
+.gioca .g-part .nota{margin:0}
+.gioca .g-mini{flex:none;width:96px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #5e3b22}
+.gioca .g-mini i{background:center/contain no-repeat}
+.gioca .g-mini i.l{background-color:var(--sq-light)} .gioca .g-mini i.d{background-color:var(--sq-dark)}
+.gioca #partenza .mnu.sel{margin-top:8px}
+.gioca .g-fen{width:100%;max-width:420px;margin-top:8px;font-family:ui-monospace,monospace;font-size:var(--fs-s)}
+.gioca .tbcard{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:var(--r-sm);padding:8px 12px;margin:6px 0;background:var(--surface-2)}
+.gioca .tbcard.vuota{display:block;color:var(--muted);font-size:var(--fs-s)}
+.gioca .tbcard .tbt{font-size:var(--fs-s);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.gioca .tbcard b{font-family:var(--font-display);font-size:var(--fs-l)}
+.gioca .tbcard small{grid-column:1/-1;color:var(--muted);font-size:var(--fs-s)}
+.gioca .tbcard.ok{border-left-color:var(--ok)} .gioca .tbcard.ok b{color:var(--ok)}
+.gioca .tbcard.bad{border-left-color:var(--bad)} .gioca .tbcard.bad b{color:var(--bad)}
+.gioca .tbcard.pari{border-left-color:var(--warn)}
+.gioca .g-colpart{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.gioca .g-colpart #partenza:empty{display:none}
+.gioca .g-colpart .g-mini{width:84px;margin-bottom:8px}
+.gioca .tbmini{font-size:var(--fs-s);font-weight:700;border-radius:999px;padding:2px 10px;background:var(--surface-2);color:var(--warn)}
+.gioca .tbmini.ok{color:var(--ok);background:var(--ok-soft)} .gioca .tbmini.bad{color:var(--bad);background:var(--bad-soft)}

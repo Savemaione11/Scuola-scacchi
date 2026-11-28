@@ -7,7 +7,7 @@ import { it } from '../../core/notation.js';
 import { menu } from '../../core/menu.js';
 import { nomeLivello, pips } from '../../core/livelli.js';
 import { pezzoUrl } from '../../core/pezzi.js';
-import { interrogaTablebase, invertiTb, Motore } from '../gioca/api.js';
+import { interrogaTablebase, invertiTb, Motore, giocaPosizione } from '../gioca/api.js';
 import { ripassa, inScadenza } from './fsrs.js';
 import { archivio } from './archivio.js';
 import { FINALI, GRUPPI, TIENI, trova } from './finali-dati.js';
@@ -112,7 +112,7 @@ export function giocaFinale(el, id) {
         <div data-fb aria-live="polite"></div>
         <div class="moves" data-mv hidden></div>
         <div class="actions"><button class="btn" data-hint>Suggerimento</button><button class="btn" data-ric>Ricomincia</button>
-          ${menu('Altro', `<button type="button" data-undo>Annulla l’ultima mossa</button>${f.teoria ? `<a href="${f.teoria.href}">Teoria: ${esc(f.teoria.nome)}</a>` : ''}<a href="#allenamento/finali">Tutti i finali</a>`, 'dx up')}</div>
+          ${menu('Altro', `<button type="button" data-undo>Annulla l’ultima mossa</button><button type="button" data-gioca>Giocalo contro un avversario</button>${f.teoria ? `<a href="${f.teoria.href}">Teoria: ${esc(f.teoria.nome)}</a>` : ''}<a href="#allenamento/finali">Tutti i finali</a>`, 'dx up')}</div>
         <details class="info"><summary>L’idea chiave</summary><div>${f.idea.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>
       </div></div></div></section>`;
   const q = s => el.querySelector(s);
@@ -247,6 +247,7 @@ export function giocaFinale(el, id) {
     board.render();
   };
   q('[data-ric]').onclick = inizia;
+  q('[data-gioca]').onclick = () => giocaPosizione(f.fen, { titolo: f.titolo, colore: io });
   q('[data-undo]').onclick = () => { if (storia.length > 1) { fb('', ''); annulla(1); } };
   inizia();
   return () => { vivo = false; clearTimeout(timer); giudice.chiudi(); };

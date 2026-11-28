@@ -9,6 +9,7 @@ import {menu} from "./menu.js";
 import {scelta,impostaScelta} from "../../core/menu.js";
 import * as R from "./repertorio.js";
 import * as S from "./srs.js";
+import {giocaPosizione} from "../gioca/api.js";
 
 const BASE=import.meta.env.BASE_URL;
 let el=null,timers=[],keyH=null,schedeCache=null;
@@ -181,7 +182,8 @@ function vistaScheda(box,cat,sc,id){
   menu(box.querySelector("#mn"),()=>[
     {t:"Riproduci la linea",f:avvia},{t:"Torna all'inizio",f:()=>{ferma();ply=0;draw()}},{t:"Vai alla fine",f:()=>{ferma();ply=linea.length;draw()}},
     {t:"Capovolgi la scacchiera",f:()=>{board.orient=board.orient==="w"?"b":"w";draw()}},{sep:true},
-    {t:"Esplora da questa posizione",href:"#aperture/esplora/"+linea.slice(0,ply).join(",")}]);
+    {t:"Esplora da questa posizione",href:"#aperture/esplora/"+linea.slice(0,ply).join(",")},
+    {t:"Gioca da questa posizione",f:()=>{const {g}=replay(linea,ply||linea.length);giocaPosizione(g.fen(),{titolo:s.t+(titolo!=="Linea principale"?": "+titolo:""),colore:col})}}]);
   const draw0=draw;draw=function(){draw0();aggStella()};
   draw();
 }

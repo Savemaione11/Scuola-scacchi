@@ -13,6 +13,8 @@ import { lezionePerTema } from "./temi.js";
 import { leggiPgn, daLichess, daChessCom, esportaPgn } from "./importa.js";
 import { leggiRichiesta } from "./api.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
+import { interroga as interrogaTb, inverti as invertiTb } from "./tablebase.js";
+import { finaliDaGiocare, apertureDaGiocare, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -75,8 +77,20 @@ const pc = (x) => Math.round(x * 100);
 /* ---------- menu ---------- */
 function menu(rich = null) {
   token++;
-  const sc = { colore: "w", opp: rich?.livello ? "maia-" + rich.livello : store.get("gioca.avversario", "deb-800"), fen: rich?.fen || null, tempo: store.get("gioca.tempo", "inf") };
+  const sc = { colore: "w", opp: rich?.opp && AVVERSARI.some((a) => a.id === rich.opp) ? rich.opp : rich?.livello ? "maia-" + rich.livello : store.get("gioca.avversario", "deb-800"), fen: null, titolo: null, tempo: store.get("gioca.tempo", "inf"),
+    partenza: rich?.fen ? "proposta" : store.get("gioca.partenza", "inizio"), fenTesto: "" };
   if (rich?.colore) sc.colore = rich.colore;
+  else if (rich?.fen) sc.colore = rich.fen.split(" ")[1] === "b" ? "b" : "w";
+  const proposta = rich?.fen ? { fen: rich.fen, titolo: rich.titolo || "La posizione che hai scelto" } : null;
+  // tutte le partenze in un solo elenco: partita normale, posizione proposta, FEN, finali, aperture (caricate dopo)
+  const BASE_PART = [
+    ...(proposta ? [{ v: "proposta", nome: proposta.titolo, d: "La posizione da cui sei arrivato.", fen: proposta.fen, colore: proposta.fen.split(" ")[1] }] : []),
+    { v: "inizio", nome: "La posizione iniziale", d: "Una partita normale, dalla prima mossa." },
+    { v: "fen", nome: "Una posizione mia (FEN)", d: "Incolla la FEN di qualsiasi posizione." },
+    ...finaliDaGiocare(),
+  ];
+  let partenze = BASE_PART;
+  if (!partenze.some((x) => x.v === sc.partenza) && !sc.partenza.startsWith("ap:")) sc.partenza = "inizio";
   const salvate = partite();
   const deboli = puntiDeboli();
   el.innerHTML = `<div class="gioca">
@@ -84,13 +98,16 @@ function menu(rich = null) {
     <details class="info"><summary>Come funziona</summary><div>
       <p><b>Maia</b> è un avversario che imita le persone: sceglie le mosse che farebbe un giocatore di quel livello, errori compresi. <b>Stockfish</b> è il motore: più forte di qualsiasi persona.</p>
       <p>Dopo la partita Stockfish rivede ogni mossa e segnala le svarioni. Su ogni errore puoi chiedere «perché questa mossa è meglio?».</p>
+      <p>Puoi partire anche da un finale, da un'apertura o da una posizione tua. Con 7 pezzi o meno la <b>tablebase</b> dice il risultato esatto (vinta, patta o persa), giudica le tue mosse e fa giocare l'avversario alla perfezione; senza connessione al suo posto c'è Stockfish.</p>
       <p>Tutto gira nel tuo browser, senza account e senza costi.</p></div></details>
     <div class="grid2">
       <div class="panel" id="nuova">
         <h2>Nuova partita</h2>
-        ${sc.fen ? `<p class="callout">Si parte da una posizione particolare, proposta da un'altra sezione.</p>` : ""}
-        <div class="etich">Il tuo colore</div>
-        <div class="riga" id="col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
+        <div class="etich">Si parte da</div>
+        <div id="partsel">${scelta("part", partenze, sc.partenza)}</div>
+        <div id="fenbox"></div>
+        <div class="g-colpart"><div><div class="etich">Il tuo colore</div>
+        <div class="riga" id="col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div></div><div id="partenza"></div></div>
         <div class="etich">Avversario</div>
         ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: `${a.nome} · ~${a.elo}`, d: a.d, gruppo: a.gruppo })), sc.opp)}
         <p class="nota" id="oppd"></p>
@@ -124,9 +141,53 @@ function menu(rich = null) {
     sc[chiave] = b.dataset.v; $(sel).querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b)); aggDesc();
   });
   chips("#col", "colore");
+  const metti = (c) => { sc.colore = c; $("#col").querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x.dataset.v === c)); };
+  // Posizione di partenza: anteprima accanto al colore, colore proposto = chi ha la mossa
+  const orient = () => (sc.colore === "b" ? "b" : "w");
+  const disegnaPartenza = () => {
+    const box = $("#partenza"), fb = $("#fenbox");
+    const x = partenze.find((y) => y.v === sc.partenza);
+    sc.fen = null; sc.titolo = null; box.innerHTML = ""; box.title = "";
+    if (sc.partenza === "fen") {
+      if (!$("#fen")) fb.innerHTML = `<input type="text" id="fen" class="g-fen" placeholder="es. 8/8/8/4k3/8/8/8/3QK3 w - - 0 1" autocomplete="off" spellcheck="false" value="${esc(sc.fenTesto)}"><p class="nota" id="fenm"></p>`;
+      const r = controllaFen(sc.fenTesto);
+      sc.fen = r.fen || null; sc.titolo = r.fen ? "Una posizione tua" : null;
+      $("#fenm").className = sc.fenTesto.trim() && !r.fen ? "errore-msg" : "nota";
+      $("#fenm").textContent = !sc.fenTesto.trim() ? "La FEN descrive una posizione in una riga: la trovi in ogni sito di scacchi, di solito sotto «Condividi»." : r.fen ? `Muove il ${r.fen.split(" ")[1] === "w" ? "Bianco" : "Nero"}${contaPezzi(r.fen) <= 7 ? ": con pochi pezzi giudica la tablebase." : "."}` : r.errore;
+      if (r.fen) box.innerHTML = miniScacchiera(r.fen, orient());
+      return;
+    }
+    fb.innerHTML = "";
+    if (!x?.fen) return;
+    sc.fen = x.fen; sc.titolo = x.nome;
+    box.innerHTML = miniScacchiera(x.fen, orient());
+    box.title = x.d || "";
+  };
+  const caricaAperture = () => apertureDaGiocare().then((ap) => {
+    if (!vivo || !$("#partsel")) return;
+    partenze = [...BASE_PART, ...ap];
+    if (!partenze.some((x) => x.v === sc.partenza)) sc.partenza = "inizio";
+    $("#partsel").innerHTML = scelta("part", partenze, sc.partenza);
+    $("#part").addEventListener("change", cambiaPartenza);
+    disegnaPartenza();
+  }).catch(() => {});
+  const cambiaPartenza = () => {
+    sc.partenza = $("#part").dataset.v; store.set("gioca.partenza", sc.partenza === "proposta" ? "inizio" : sc.partenza);
+    const x = partenze.find((y) => y.v === sc.partenza);
+    if (x?.colore) metti(x.colore);
+    disegnaPartenza();
+    if (sc.partenza === "fen") $("#fen")?.focus();
+  };
+  $("#part").addEventListener("change", cambiaPartenza);
+  $("#fenbox").addEventListener("input", (e) => { if (e.target.id !== "fen") return; sc.fenTesto = e.target.value; disegnaPartenza(); if (sc.fen) metti(sc.fen.split(" ")[1]); });
+  $("#col").addEventListener("click", () => disegnaPartenza());
+  disegnaPartenza(); caricaAperture();
   $("#opp").addEventListener("change", () => { sc.opp = $("#opp").dataset.v; aggDesc(); });
   $("#tempo").addEventListener("change", () => { sc.tempo = $("#tempo").dataset.v; });
-  $("#via").onclick = () => nuovaPartita(sc);
+  $("#via").onclick = () => {
+    if (sc.partenza !== "inizio" && !sc.fen) { $("#fen")?.focus(); return; }
+    nuovaPartita(sc);
+  };
   el.querySelectorAll("[data-riv]").forEach((b) => b.onclick = () => { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); });
   $("#b-li").onclick = () => cerca("lichess");
   $("#b-cc").onclick = () => cerca("chesscom");
@@ -202,11 +263,11 @@ async function nuovaPartita(sc) {
   const liv = opp.id.startsWith("maia-") ? +opp.id.slice(5) : null;
   store.set("gioca.avversario", opp.id);
   if (liv) store.set("gioca.livello", liv);
-  const inizio = sc.fen || START;
+  const inizio = sc.partenza === "inizio" ? START : sc.fen || START;
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
   layoutPartita(`Partita contro ${esc(opp.nome)}`, true);
-  const G = { colore, opp, liv, fens: [inizio], mosse: [], finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
+  const G = { colore, opp, liv, fens: [inizio], mosse: [], finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i style="background:${tt === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
   $("#ck-opp .cn").textContent = opp.nome;
@@ -218,14 +279,17 @@ async function nuovaPartita(sc) {
   pannelloPartita(G, t);
   if (board.game.turn() !== colore) muoveAvversario(G, t); else { board.interactive = true; prepara(G, t); }
   if (G.valuta) aggiornaBarra(G, t);
+  aggiornaTb(G, t);
 }
 
 function pannelloPartita(G, t) {
   const p = $("#pannello"); if (!p) return;
   const g = G.board.game;
   const stato = G.finita ? G.esito : G.pensa ? "L'avversario sta pensando…" : g.turn() === G.colore ? "Tocca a te." : "";
-  p.innerHTML = `<span class="kind">${esc(G.opp.nome)}${G.tm.min ? ` · ${esc(G.tm.nome)}` : ""}</span>
+  const pochi = contaPezzi(g.fen()) <= 7;
+  p.innerHTML = `<span class="kind">${esc(G.opp.nome)}${G.tm.min ? ` · ${esc(G.tm.nome)}` : ""}${G.titolo ? ` · ${esc(G.titolo)}` : ""}</span>
     <p class="stato" id="stato" aria-live="polite">${esc(stato)}</p>
+    ${pochi && G.tbOn && !G.finita ? G.tbhtml || `<div class="tbcard vuota">Finale con pochi pezzi: chiedo il risultato esatto alla tablebase…</div>` : ""}
     ${G.live ? (G.qhtml || `<div class="qcard vuota">Qui vedrai quanto è buona ogni tua mossa, con una breve analisi di Stockfish.</div>`) : ""}
     <div class="moves" id="mv">${listaMosse(G)}</div>
     <div class="comment" id="com" aria-live="polite">${G.nota || "Muovi trascinando un pezzo o toccandolo e poi toccando la casa di arrivo."}</div>
@@ -234,7 +298,8 @@ function pannelloPartita(G, t) {
       <button class="btn" id="sugg" ${G.pensa ? "disabled" : ""}>Suggerimento</button>
       ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
     </div>
-    <div class="riga opz"><label><input type="checkbox" id="live" ${G.live ? "checked" : ""}> Analisi delle mie mosse</label><label><input type="checkbox" id="val" ${G.valuta ? "checked" : ""}> Barra di valutazione</label></div>`;
+    <div class="riga opz"><label><input type="checkbox" id="live" ${G.live ? "checked" : ""}> Analisi delle mie mosse</label><label><input type="checkbox" id="val" ${G.valuta ? "checked" : ""}> Barra di valutazione</label>${pochi ? `<label><input type="checkbox" id="tbon" ${G.tbOn ? "checked" : ""}> Risultato della tablebase</label>` : ""}</div>`;
+  $("#tbon")?.addEventListener("change", (e) => { G.tbOn = e.target.checked; store.set("gioca.tablebase", G.tbOn); pannelloPartita(G, t); aggiornaTb(G, t); });
   $("#val").onchange = (e) => { G.valuta = e.target.checked; store.set("gioca.mostraValutazione", G.valuta); $("#eb").hidden = !G.valuta; if (G.valuta) aggiornaBarra(G, t); };
   $("#live").onchange = (e) => { G.live = e.target.checked; store.set("gioca.analisiLive", G.live); pannelloPartita(G, t); if (G.live) prepara(G, t); };
   $("#eb").hidden = !G.valuta;
@@ -321,6 +386,7 @@ const FRASE_TEMA = {
 };
 async function valutaUtente(G, t, fenPrima, uci, fenDopo, indice) {
   if (!G.live) return;
+  if (contaPezzi(fenPrima) <= 7 && await valutaConTb(G, t, fenPrima, uci, fenDopo, indice)) return;
   try {
     const [a, b] = await Promise.all([analisiPos(G, fenPrima), analisiPos(G, fenDopo)]);
     if (!vivi(t) || G.mosse[indice] !== uci) return;
@@ -357,6 +423,79 @@ async function qPerche(G, t) {
   } catch (e) { console.error(e); if ($("#qsp")) $("#qsp").innerHTML = `<p class="errore-msg">Non sono riuscito a completare il confronto.</p>`; }
 }
 
+/* ---------- finali con pochi pezzi: tablebase ---------- */
+// ordine dei risultati per chi muove; le parole sono dal punto di vista di chi gioca
+const ORD_TB = { loss: 0, "maybe-loss": 0, "blessed-loss": 1, draw: 2, "cursed-win": 2, "maybe-win": 3, win: 4 };
+const PAROLA_MIA = { win: "vinta per te", "maybe-win": "vinta per te", "cursed-win": "patta (vincerla richiederebbe più di 50 mosse)", draw: "patta", "blessed-loss": "patta (ti salva la regola delle 50 mosse)", "maybe-loss": "persa per te", loss: "persa per te" };
+const COLORE_TB = (c) => (ORD_TB[c] >= 3 ? "ok" : ORD_TB[c] <= 0 ? "bad" : "pari");
+
+// Mossa dell'avversario nei finali con 7 pezzi o meno. Maia e Stockfish giocano sempre la tablebase;
+// gli avversari deboli solo se la partita è partita da una posizione scelta (allenamento sui finali).
+async function mossaFinale(G, fen) {
+  if (contaPezzi(fen) > 7) return null;
+  if (G.opp.debole && G.inizio === START) return null;
+  const tb = await interrogaTb(fen);
+  if (tb?.mosse?.length) return tb.mosse[0].uci;
+  // senza rete: Stockfish a piena forza, che nei finali semplici gioca bene
+  if (!G.opp.id.startsWith("sf-2")) return getMotore().mossaAvversario(fen, { elo: null, movetime: 700 });
+  return null;
+}
+
+// Riquadro con il risultato esatto (o la stima del motore senza rete), aggiornato dopo ogni mossa.
+async function aggiornaTb(G, t) {
+  const fen = G.board.game.fen();
+  const meta = (h) => { const m = $("#bmeta"); if (m) m.innerHTML = h; };
+  if (!G.tbOn || G.finita || contaPezzi(fen) > 7) { meta(""); if (G.tbhtml) { G.tbhtml = ""; pannelloPartita(G, t); } return; }
+  const tb = await interrogaTb(fen);
+  if (!vivi(t) || G.board.game.fen() !== fen) return;
+  const mioTurno = G.board.game.turn() === G.colore;
+  let html;
+  if (tb?.cat) {
+    const cat = mioTurno ? tb.cat : invertiTb(tb.cat);
+    const n = tb.dtm != null ? Math.ceil(Math.abs(tb.dtm) / 2) : null;
+    const extra = n && ORD_TB[cat] >= 3 ? ` Matto in ${n} ${n === 1 ? "mossa" : "mosse"} con il gioco perfetto.` : n && ORD_TB[cat] <= 0 ? ` L'avversario dà matto in ${n} con il gioco perfetto.` : "";
+    meta(`<span class="tbmini ${COLORE_TB(cat)}">Tablebase: ${esc(PAROLA_MIA[cat].split(" (")[0])}</span>`);
+    html = `<div class="tbcard ${COLORE_TB(cat)}"><span class="tbt">Tablebase</span><b>${esc(PAROLA_MIA[cat] || cat)}</b><small>Risultato esatto: con ${contaPezzi(fen)} pezzi ogni posizione è già stata calcolata.${extra}</small></div>`;
+  } else {
+    let a; try { a = await analisiPos(G, fen); } catch { return; }
+    if (!vivi(t) || G.board.game.fen() !== fen || a.terminale) return;
+    const cp = a.cp ?? 0, cat0 = a.matto != null ? (a.matto > 0 ? "win" : "loss") : cp >= 250 ? "win" : cp <= -250 ? "loss" : "draw";
+    const cat = mioTurno ? cat0 : invertiTb(cat0);
+    meta(`<span class="tbmini ${COLORE_TB(cat)}">Stima: ${esc(PAROLA_MIA[cat])}</span>`);
+    html = `<div class="tbcard ${COLORE_TB(cat)}"><span class="tbt">Stima</span><b>${esc(PAROLA_MIA[cat])}</b><small>Senza connessione la tablebase non risponde: questa è la stima di Stockfish, che nei finali può sbagliare.</small></div>`;
+  }
+  if (html !== G.tbhtml) { G.tbhtml = html; pannelloPartita(G, t); }
+}
+
+// Qualità della mia mossa giudicata dalla tablebase: conta solo se il risultato cambia. Restituisce false se non risponde.
+async function valutaConTb(G, t, fenPrima, uci, fenDopo, indice) {
+  const [a, b] = await Promise.all([interrogaTb(fenPrima), new Chess(fenDopo).game_over() ? Promise.resolve(null) : interrogaTb(fenDopo)]);
+  if (!a?.cat || !a.mosse?.length) return false;
+  const gDopo = new Chess(fenDopo);
+  const catDopo = gDopo.in_checkmate() ? "win" : gDopo.game_over() ? "draw" : b?.cat ? invertiTb(b.cat) : null;
+  if (!catDopo) return false;
+  if (!vivi(t) || G.mosse[indice] !== uci) return true;
+  const migliore = a.mosse[0];
+  const calo = ORD_TB[a.cat] - ORD_TB[catDopo];
+  const san = it(sanDa(fenPrima, uci) || uci);
+  let classe, riga;
+  if (calo <= 0) {
+    classe = uci === migliore.uci || (a.mosse.find((m) => m.uci === uci)?.cat === migliore.cat && ORD_TB[a.cat] < 3) ? "migliore" : "buona";
+    const lento = ORD_TB[a.cat] >= 3 && classe === "buona";
+    riga = `La tablebase conferma: la posizione resta ${PAROLA_MIA[catDopo]}.${lento ? ` Si vinceva più in fretta con ${it(migliore.san)}.` : ""}`;
+  } else {
+    classe = calo >= 2 || ORD_TB[catDopo] <= 0 ? "grave" : "errore";
+    riga = `Era ${PAROLA_MIA[a.cat]}, ora è ${PAROLA_MIA[catDopo]}. La mossa giusta era ${it(migliore.san)}.`;
+    G.q = { fenPrima, uci, migliore: migliore.uci };
+  }
+  G.qual[indice] = classe;
+  const c = CLASSI[classe];
+  const perche = calo > 0;
+  G.qhtml = `<div class="qcard q-${classe}"><div class="qt"><span class="qb">${esc(c.simbolo || "✓")}</span><b>${esc(c.nome)}</b><span class="qm">${esc(san)}</span></div><p>${esc(riga)}</p>${perche ? `<button class="btn" id="qperche">Perché?</button><div class="spiega" id="qsp"></div>` : ""}</div>`;
+  pannelloPartita(G, t);
+  return true;
+}
+
 function muoviUtente(G, da, a, t) {
   if (!vivi(t) || G.finita || G.pensa) return;
   const g = G.board.game;
@@ -380,6 +519,7 @@ function eseguiMossa(G, uci, t) {
   if (g.insufficient_material()) return finePartita(G, "1/2-1/2", "Patta per materiale insufficiente.", t);
   if (g.in_threefold_repetition()) return finePartita(G, "1/2-1/2", "Patta per triplice ripetizione.", t);
   if (g.in_draw()) return finePartita(G, "1/2-1/2", "Patta per la regola delle 50 mosse.", t);
+  aggiornaTb(G, t);
   if (g.turn() !== G.colore) muoveAvversario(G, t);
   else { b.interactive = true; b.render(); pannelloPartita(G, t); if (G.valuta) aggiornaBarra(G, t); }
   pannelloPartita(G, t);
@@ -390,7 +530,9 @@ async function muoveAvversario(G, t) {
   const fen = G.board.game.fen(); const inizio = Date.now();
   let uci = null;
   try {
-    if (G.liv) {
+    uci = await mossaFinale(G, fen);
+    if (uci) { /* finale con pochi pezzi: gioca la tablebase (o Stockfish a piena forza senza rete) */ }
+    else if (G.liv) {
       const net = await rete(G.liv);
       const cron = G.fens.slice(0, -1).reverse().slice(0, 7);
       const pr = probabilita(net, new Chess(fen), G.inizio === START ? cron : null);
@@ -426,6 +568,7 @@ async function muoveAvversario(G, t) {
   b.interactive = true; b.render(); pannelloPartita(G, t);
   prepara(G, t);
   if (G.valuta) aggiornaBarra(G, t);
+  aggiornaTb(G, t);
 }
 
 // Estrae una mossa dalla distribuzione Maia, scartando le mosse quasi impossibili per una persona.
@@ -439,6 +582,17 @@ function scegli(pr, plyCorrente) {
 async function suggerimento(G, t) {
   const c = $("#com"); c.textContent = "Chiedo a Stockfish…";
   const fen = G.board.game.fen();
+  if (contaPezzi(fen) <= 7) {
+    const tb = await interrogaTb(fen);
+    if (!vivi(t) || G.finita) return;
+    if (tb?.mosse?.length) {
+      const m = tb.mosse[0];
+      G.board.arrows = [[m.uci.slice(0, 2), m.uci.slice(2, 4)]]; G.board.render();
+      c.innerHTML = `La tablebase consiglia <b>${esc(it(m.san))}</b>: la posizione resta ${esc(PAROLA_MIA[tb.cat] || "com'è")}${tb.dtm ? `, matto in ${Math.ceil(Math.abs(tb.dtm) / 2)}` : ""}.`;
+      setTimeout(() => { if (vivi(t)) { G.board.arrows = []; G.board.render(); } }, 6000);
+      return;
+    }
+  }
   const r = await getMotore().analizza(fen, { depth: 13 });
   if (!vivi(t) || G.finita) return;
   const best = r.linee[0]; const u = best.mosse[0];
@@ -454,8 +608,9 @@ function annulla(G, t) {
   G.mosse.splice(-n); G.fens.splice(-n); G.qhtml = "";
   for (const k of Object.keys(G.qual)) if (+k >= G.mosse.length) delete G.qual[k];
   G.board.setFen(G.fens[G.fens.length - 1]); G.board.arrows = []; G.board.interactive = true; G.board.render();
-  G.nota = "Mossa annullata."; pannelloPartita(G, t);
+  G.nota = "Mossa annullata."; G.tbhtml = ""; pannelloPartita(G, t);
   if (G.valuta) aggiornaBarra(G, t);
+  aggiornaTb(G, t);
 }
 
 async function aggiornaBarra(G, t) {
@@ -471,7 +626,7 @@ async function aggiornaBarra(G, t) {
 }
 
 function finePartita(G, risultato, testo, t) {
-  G.finita = true; G.pensa = false; G.esito = testo; clearInterval(G.timer); disegnaOrologi(G);
+  G.finita = true; G.pensa = false; G.esito = testo; { const m = $("#bmeta"); if (m) m.innerHTML = ""; } clearInterval(G.timer); disegnaOrologi(G);
   G.board.interactive = false; G.board.arrows = []; G.board.render();
   const bianco = G.colore === "w" ? "Tu" : G.opp.nome, nero = G.colore === "w" ? G.opp.nome : "Tu";
   const p = { id: "p-" + Date.now(), bianco, nero, mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio, risultato, data: new Date().toISOString().slice(0, 10), origine: "Partita", mio: G.colore };

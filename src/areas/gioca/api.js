@@ -2,7 +2,7 @@
 // Le richieste passano da sessionStorage: l'area si apre e le legge all'ingresso.
 const CHIAVE = 'gioca.richiesta';
 
-/** Gioca una posizione contro un avversario. opz: { livello: 1100..1900 (Maia) o 'stockfish', colore: 'w'|'b' } */
+/** Gioca una posizione contro un avversario a scelta. opz: { titolo: 'Nome della posizione', colore: 'w'|'b', opp: id avversario (es. 'maia-1500'), livello: 1100..1900 (Maia) } */
 export function giocaPosizione(fen, opz = {}) {
   try { sessionStorage.setItem(CHIAVE, JSON.stringify({ tipo: 'gioca', fen, ...opz })); } catch { /* ignora */ }
   location.hash = '#gioca';
