@@ -230,3 +230,7 @@ a.al-bar:hover span:first-child{color:var(--accent)}
 }
 @media (max-width:520px){.al-numeri>*{flex:1;min-width:0}}
 .al-big-c .al-seg{align-self:flex-start}
+/* anteprima generica (data-fen) su schede e righe */
+[data-fen]{position:relative}
+[data-fen]:hover>.al-prev.pronta{display:flex;opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.al-prev{display:none!important}}

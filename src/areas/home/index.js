@@ -10,6 +10,7 @@ import {TUTTE,LEVELS} from "../scuola/curriculum.js";
 import {prossimaUnita} from "../scuola/index.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {proponi} from "../allenamento/api.js";
+import {collegaFen} from "../../core/anteprima.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -66,16 +67,17 @@ export function mount(el){
     </section>
     <section class="card hm-all">
      <h2>Allenamento consigliato</h2>
-     <div class="hm-lista">${piano.length?piano.map(x=>`<a href="${x.href}"><span class="tx"><b>${esc(x.titolo)}</b><span>${esc(x.nota)}</span></span><span class="muted">${x.min} min</span></a>`).join(""):`<a href="#allenamento"><span class="tx"><b>Puzzle su misura</b><span>Scelti sui temi che hai provato meno</span></span></a>`}</div>
+     <div class="hm-lista">${piano.length?piano.map(x=>`<a href="${x.href}" data-fen="6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1" data-txt="Un esempio di puzzle"><span class="tx"><b>${esc(x.titolo)}</b><span>${esc(x.nota)}</span></span><span class="muted">${x.min} min</span></a>`).join(""):`<a href="#allenamento" data-fen="6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1" data-txt="Un esempio di puzzle"><span class="tx"><b>Puzzle su misura</b><span>Scelti sui temi che hai provato meno</span></span></a>`}</div>
     </section>
     <section class="hm-vai">
-     <a class="card" href="#gioca">${img3d("gioca","i3d sm")}<b>Gioca e analizza</b><span class="muted">Una partita contro il computer</span></a>
-     <a class="card" href="#aperture">${img3d("aperture","i3d sm")}<b>Aperture</b><span class="muted">Scegli cosa giocare</span></a>
-     <a class="card" href="#biblioteca">${img3d("biblioteca","i3d sm")}<b>Biblioteca</b><span class="muted">Studia per argomento</span></a>
+     <a class="card" href="#gioca" data-fen="rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2" data-txt="Una partita contro il computer">${img3d("gioca","i3d sm")}<b>Gioca e analizza</b><span class="muted">Una partita contro il computer</span></a>
+     <a class="card" href="#aperture" data-fen="r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4" data-txt="Partita Italiana">${img3d("aperture","i3d sm")}<b>Aperture</b><span class="muted">Scegli cosa giocare</span></a>
+     <a class="card" href="#biblioteca" data-fen="r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 0 9" data-txt="Studia per argomento">${img3d("biblioteca","i3d sm")}<b>Biblioteca</b><span class="muted">Studia per argomento</span></a>
     </section>
    </div></div>`;
   const mb=new Board(el.querySelector("#hmMini"),{fen:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"});
   if(unita&&disponibile(unita.id))import("../scuola/lessons/index.js").then(m=>m.carica(unita.id)).then(u=>{if(!vivo)return;const c=u.copertina||{};if(c.fen)mb.setFen(c.fen);mb.arrows=c.arrows||[];mb.hl=c.hl||[];mb.render()}).catch(()=>{});
+  collegaFen(el);
   puzzleDelGiorno(el.querySelector("#hmPuz"));
 }
 export function unmount(){vivo=false}
