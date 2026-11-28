@@ -18,17 +18,14 @@
 .hm-sett i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--surface-2)}
 .hm-sett .on i{background:var(--accent);border-color:var(--accent)}
 .hm-sett .oggi{color:var(--fg)}
+.hm-tempo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hm-lista{display:flex;flex-direction:column;gap:8px}
 .hm-lista a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:var(--tap);padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2);text-decoration:none;color:var(--fg)}
 .hm-lista a:hover{outline:2px solid var(--accent)}
 .hm-lista .tx{display:flex;flex-direction:column;min-width:0}
 .hm-lista .tx span{font-size:14px;color:var(--muted)}
-.hm-vai{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.hm-vai .card{text-decoration:none;color:var(--fg);flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px}
-.hm-vai .card:hover{border-color:var(--accent)}
-.hm-vai .card .muted{flex-basis:100%}
 @media (max-width:900px){
-  .hm-griglia,.hm-vai{grid-template-columns:minmax(0,1fr)}
+  .hm-griglia{grid-template-columns:minmax(0,1fr)}
   .hm-lez .miniboard{width:38%}
   .hm-pz .boardbox{width:46%}
 }

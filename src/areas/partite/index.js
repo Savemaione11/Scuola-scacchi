@@ -1,0 +1,125 @@
+/* Area «Partite»: l'archivio delle partite dei maestri, separato dalla Biblioteca.
+   #partite              ricerca e le epoche in riquadri grandi
+   #partite/<epoca>      le partite di un'epoca, con l'introduzione al periodo
+   #partite/p/<id>       una partita da sfogliare, con commenti, «Perché questa mossa», analisi e «Gioca da qui» */
+import {Chess} from "chess.js";
+import {Board} from "../../core/board.js";
+import {Sound} from "../../core/sound.js";
+import {it} from "../../core/notation.js";
+import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
+import {carica,trovaPartita,EPOCHE,epocaDi,schedaPartita,animaSchede as anima_,esc} from "../biblioteca/api.js";
+import "../biblioteca/biblioteca.css";
+import "./partite.css";
+
+let pulizia=[];
+const pulisci=f=>pulizia.push(f);
+const animaSchede=(r,D)=>anima_(r,D,pulisci);
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const anni=e=>!e.da?`fino al ${e.a}`:e.a>3000?`dal ${e.da} a oggi`:`${e.da}–${e.a}`;
+const dellEpoca=(D,e)=>D.partite.filter(p=>epocaDi(p.anno)?.id===e.id).sort((a,b)=>a.anno-b.anno);
+
+export async function mount(el,ctx){
+  const [pagina,id]=(ctx.sub||"").split("/");
+  el.innerHTML=`<section class="bib"><p class="muted">Apro l'archivio delle partite…</p></section>`;
+  let D;
+  try{D=await carica()}catch(e){el.innerHTML=`<section class="bib"><h1>Partite</h1><p class="muted">Impossibile caricare le partite. Controlla la connessione e riprova.</p></section>`;return}
+  if(!el.isConnected)return;
+  if(pagina==="p"&&trovaPartita(id))return vediPartita(el,trovaPartita(id),D);
+  const e=EPOCHE.find(x=>x.id===pagina);
+  if(e)return epoca(el,D,e);
+  panoramica(el,D);
+}
+export function unmount(){pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
+
+/* ---------- Guscio: epoche a sinistra (PC) o striscia scorrevole (telefono) ---------- */
+function guscio(el,D,attivo,corpo,{striscia=true}={}){
+  try{sessionStorage.removeItem("biblioteca.da")}catch(e){}
+  const voci=[["","📜","Tutte le epoche",D.partite.length],...EPOCHE.map(e=>[e.id,e.emoji,e.nome,dellEpoca(D,e).length])];
+  el.innerHTML=`<section class="bib bk pt">
+    <nav class="bk-side" aria-label="Epoche">${voci.map(([id,em,nome,n])=>`<a href="#partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true">${em}</i><span>${esc(nome)}</span><small>${n}</small></a>`).join("")}</nav>
+    <div class="bk-main">${striscia?`<nav class="bk-strip" aria-label="Epoche">${voci.map(([id,em,nome])=>`<a href="#partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)">${em} ${esc(id?nome:"Tutte")}</a>`).join("")}</nav>`:""}${corpo}</div>
+    <div class="bk-pop" aria-hidden="true"></div></section>`;
+  const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+  return el.querySelector(".bk-main");
+}
+
+/* ---------- Panoramica: ricerca + epoche ---------- */
+function panoramica(el,D){
+  const main=guscio(el,D,"",`
+   <header class="bk-hero"><h1>Partite</h1>
+    <label class="bk-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Cerca un giocatore, un luogo o un anno" autocomplete="off"></label></header>
+   <div id="ris"></div>
+   <div class="bk-tiles big" id="epoche">${EPOCHE.map(e=>{const a=D.per[e.arg],n=dellEpoca(D,e).length;
+     return `<a href="#partite/${e.id}" style="--sc:var(--c-oro)"><i aria-hidden="true">${e.emoji}</i><b>${esc(e.nome)} <em class="pt-anni">${anni(e)}</em></b><span>${esc(a?a.descrizione:"")}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`,{striscia:false});
+  const q=main.querySelector("#q"),ris=main.querySelector("#ris"),ep=main.querySelector("#epoche");
+  q.addEventListener("input",()=>{const t=norm(q.value.trim());
+    if(t.length<2){ris.innerHTML="";ep.hidden=false;return}
+    const v=D.partite.filter(p=>norm(`${p.titolo} ${p.bianco} ${p.nero} ${p.luogo} ${p.anno}`).includes(t)).sort((a,b)=>a.anno-b.anno);
+    ep.hidden=true;
+    ris.innerHTML=v.length?`<h2 class="bk-rt">Partite <small>${v.length}</small></h2><div class="bk-grid">${v.map(schedaPartita).join("")}</div>`:`<p class="muted">Nessuna partita per «${esc(q.value)}».</p>`;
+    animaSchede(ris,D)});
+}
+
+/* ---------- Un'epoca: introduzione al periodo e partite ---------- */
+function epoca(el,D,e){
+  const a=D.per[e.arg],v=dellEpoca(D,e);
+  const testo=String(a?.spiegazione||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  const main=guscio(el,D,e.id,`
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-big" aria-hidden="true">${e.emoji}</i><div><h1>${esc(e.nome)}</h1><p>${esc(a?a.descrizione:"")} <span class="pt-anni">${anni(e)}</span></p></div></header>
+   ${testo.length?`<details class="info"><summary>Il periodo in breve</summary><div>${testo.map(p=>`<p>${esc(p)}</p>`).join("")}</div></details>`:""}
+   ${v.length?`<div class="bk-grid">${v.map(schedaPartita).join("")}</div>`:`<p class="muted">Nessuna partita di quest'epoca nell'archivio.</p>`}`);
+  animaSchede(main,D);
+}
+
+/* ---------- Una partita ---------- */
+function vediPartita(el,p,D){
+  const g=new Chess(),fens=[g.fen()],sans=[],ucis=[],cattura=[];
+  for(const m of p.mosse.split(" ")){const r=g.move(m);if(!r)break;sans.push(r.san);ucis.push(r.from+r.to+(r.promotion||""));cattura.push(!!r.captured);fens.push(g.fen())}
+  const pgn=`[White "${p.bianco}"]\n[Black "${p.nero}"]\n[Site "${p.luogo}"]\n[Date "${p.anno}.??.??"]\n\n${p.mosse} *`;
+  const e=epocaDi(p.anno);
+  /* arrivando da un argomento della Biblioteca, «indietro» riporta lì */
+  let da=null;try{da=sessionStorage.getItem("biblioteca.da")}catch(x){}
+  const indietro=da&&D.per[da]?{h:"#biblioteca/a/"+da,t:D.per[da].titolo}:e?{h:"#partite/"+e.id,t:e.nome}:{h:"#partite",t:"Partite"};
+  const note=p.note||{};
+  let pos=0;
+  el.innerHTML=`<section class="bib game">
+   <p><a class="back" href="${indietro.h}">&larr; ${esc(indietro.t)}</a></p>
+   <div class="lesson">
+    <div><div class="boardbox" id="bb"></div>
+     <div class="underboard"><span id="turno" class="turn"></span>
+      <span class="ctrl"><button class="btn" id="ini" aria-label="Inizio">&#8676;</button><button class="btn" id="ind" aria-label="Mossa precedente">&larr;</button><button class="btn pri" id="avanti" aria-label="Mossa successiva">&rarr;</button><button class="btn" id="fine" aria-label="Fine">&#8677;</button></span></div></div>
+    <div class="sidecol">
+     <div class="panel"><span class="kind">${e?.emoji||""} ${p.anno}</span><h2>${esc(p.titolo)}</h2>
+      <p class="muted" style="margin:0 0 6px">${esc(p.bianco)} – ${esc(p.nero)} · ${esc(p.luogo)}, ${p.anno}</p>
+      <p>${esc(p.intro||"")}</p>
+      <div class="moves" id="mv" role="group" aria-label="Mosse"></div>
+      <div class="comment" id="cm" aria-live="polite"></div>
+      <div class="actions"><button class="btn why" id="perche" disabled aria-label="Perché questa mossa?"><b>?</b> Perché questa mossa</button>
+       <button class="btn" id="analizza">Analizza</button><button class="btn" id="gioca">Gioca da qui</button></div>
+      <div class="whybox" id="box"></div>
+     </div></div></div></section>`;
+  const $=s=>el.querySelector(s);
+  const board=new Board($("#bb"),{fen:fens[0],onRender:b=>{const t=b.game.turn();$("#turno").innerHTML=`<i style="background:${t==="w"?"#fbfaf6":"#1b1d1c"}"></i>Muove il ${t==="w"?"Bianco":"Nero"}`}});
+  const sp=creaSpiegatore();pulisci(()=>sp.chiudi());
+  sp.collega($("#perche"),$("#box"),()=>pos>0?{fen:fens[pos-1],uci:ucis[pos-1]}:null);
+  function disegna(suono){
+    board.game=new Chess(fens[pos]);board.last=pos?[ucis[pos-1].slice(0,2),ucis[pos-1].slice(2,4)]:null;board.arrows=[];board.hl=[];board.render();
+    if(suono&&pos)Sound.play(cattura[pos-1]?"capture":"move");
+    let h="";sans.forEach((s,i)=>{if(i%2===0)h+=`<span class="n">${i/2+1}.</span>`;h+=`<button class="${i+1===pos?"on":""}" data-p="${i+1}">${it(s)}${note[i+1]?" ★":""}</button>`});
+    $("#mv").innerHTML=h;$("#mv").querySelectorAll("button").forEach(b=>b.onclick=()=>{pos=+b.dataset.p;disegna(true)});
+    const on=$("#mv .on");if(on)on.scrollIntoView({block:"nearest"});
+    $("#cm").textContent=pos?(note[pos]||""):"Premi → o la freccia della tastiera per avanzare. Le mosse con ★ hanno un commento.";
+    $("#cm").hidden=pos>0&&!note[pos];
+    $("#perche").disabled=pos===0;$("#box").innerHTML="";
+    $("#avanti").disabled=pos>=sans.length;$("#ind").disabled=pos===0;
+  }
+  $("#ini").onclick=()=>{pos=0;disegna()};$("#ind").onclick=()=>{pos=Math.max(0,pos-1);disegna()};
+  $("#avanti").onclick=()=>{pos=Math.min(sans.length,pos+1);disegna(true)};$("#fine").onclick=()=>{pos=sans.length;disegna()};
+  $("#analizza").onclick=()=>analizzaPartita(pgn);
+  $("#gioca").onclick=()=>giocaPosizione(fens[pos]);
+  const tasti=ev=>{if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;
+    if(ev.key==="ArrowRight"){pos=Math.min(sans.length,pos+1);disegna(true);ev.preventDefault()}
+    else if(ev.key==="ArrowLeft"){pos=Math.max(0,pos-1);disegna();ev.preventDefault()}};
+  document.addEventListener("keydown",tasti);pulisci(()=>document.removeEventListener("keydown",tasti));
+  disegna();
+}

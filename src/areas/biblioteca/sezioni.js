@@ -1,6 +1,9 @@
 /* Sezioni della Biblioteca: come si raggruppano gli argomenti di argomenti.json per lo studio.
    Ogni argomento sta in una sola sezione: prima conta l'elenco «ids», poi il filone (FILONE_SEZIONE).
    «c» è il nome della variabile di colore definita in biblioteca.css. */
+/* Le partite dei maestri non sono una sezione: hanno un'area propria (Partite). Gli argomenti del filone
+   «Partite magistrali» diventano l'introduzione delle epoche (vedi EPOCHE.arg). */
+export const FUORI="maestri";
 export const SEZIONI=[
   {id:"fondamenti",nome:"Primi passi",emoji:"🧩",c:"oro",d:"Scacchiera, pezzi, regole, notazione e il valore dei pezzi.",
    ids:["scacchiera","movimento-pezzi","scacco-matto","mosse-speciali","patta","notazione","valore-pezzi","valore-delle-case","scacchi-come-lotta"]},
@@ -23,18 +26,16 @@ export const SEZIONI=[
   {id:"attacco",nome:"Attacco e difesa",emoji:"🔥",c:"fuoco",d:"Attaccare il Re, sacrificare al momento giusto e difendersi bene.",
    ids:["attacco-re-base","attacco-con-sacrificio","demolizione-arrocco","debolezze-re-arroccato","attacco-arrocchi-opposti","tempesta-di-pedoni","pedone-h-ariete","re-al-centro","sicurezza-del-re","attacco-togliere-ostacoli","tre-condizioni-attacco","difesa-attiva","fortezze-difensive","dalla-difesa-al-contrattacco","difendere-posizione-peggiore"]},
   {id:"finali",nome:"Finali",emoji:"🏁",c:"verde",d:"Matti elementari, finali di pedoni, di Torre e di pezzi.",ids:["zugzwang"]},
-  {id:"maestri",nome:"I grandi maestri",emoji:"🏆",c:"oro",d:"Le epoche degli scacchi raccontate attraverso le loro partite.",
-   ids:["partite-romantiche","partite-classiche","partite-moderne","partite-contemporanee"]},
   {id:"storia",nome:"Storia degli scacchi",emoji:"🏺",c:"sabbia",d:"Dalle origini in India e Persia fino a Steinitz: come è nato e cambiato il gioco.",ids:[]},
   {id:"mente",nome:"Mente e torneo",emoji:"🧘",c:"azzurro",d:"Tempo, errori, regole e psicologia della partita vera.",
    ids:["tempo-ed-errori","psicologia-torneo","regole-di-torneo"]}
 ];
-const FILONE_SEZIONE={"Tutti":"fondamenti","Aperture":"aperture","Tattica":"tattica","Calcolo":"calcolo","Strategia":"piani","Finali":"finali","Partite magistrali":"maestri","Psicologia":"mente","Storia":"storia"};
+const FILONE_SEZIONE={"Tutti":"fondamenti","Aperture":"aperture","Tattica":"tattica","Calcolo":"calcolo","Strategia":"piani","Finali":"finali","Partite magistrali":FUORI,"Psicologia":"mente","Storia":"storia"};
 const PER_ID={};for(const s of SEZIONI)for(const id of s.ids)PER_ID[id]=s.id;
 export const sezioneDi=a=>PER_ID[a.id]||FILONE_SEZIONE[a.filone]||"piani";
 export const trovaSezione=id=>SEZIONI.find(s=>s.id===id);
 
-/* Epoche delle partite (per l'archivio e per gli argomenti «I grandi maestri»). */
+/* Epoche delle partite (sottomenu dell'area Partite); «arg» = argomento che fa da introduzione all'epoca. */
 export const EPOCHE=[
   {id:"romantica",nome:"Romantici",emoji:"🎭",da:0,a:1879,arg:"partite-romantiche"},
   {id:"classica",nome:"Classici",emoji:"🏛️",da:1880,a:1945,arg:"partite-classiche"},

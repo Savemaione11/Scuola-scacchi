@@ -8,6 +8,7 @@ import * as scuola from "./areas/scuola/index.js";
 import * as allenamento from "./areas/allenamento/index.js";
 import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
+import * as partite from "./areas/partite/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import {img3d,ICONE_3D} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
@@ -17,17 +18,20 @@ import {avviaSinc} from "./core/sinc.js";
 import {benvenuto} from "./core/benvenuto.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
-const AREAS={home,scuola,allenamento,gioca,biblioteca,profilo};
+const AREAS={home,scuola,allenamento,gioca,biblioteca,partite,profilo};
 const app=document.querySelector("#app");
 let current=null;
 
-/* Voci del menu: barra laterale su PC, barra in basso su telefono. */
+/* Voci del menu: barra laterale su PC, barra in basso su telefono. Ogni voce ha un ruolo solo:
+   Oggi = cosa fare adesso · Gioca = partite contro il computer e analisi · Scuola = il percorso a lezioni ·
+   Allenamento = esercizi e ripasso · Biblioteca = consultare un argomento · Partite = l'archivio dei maestri · Profilo = progressi e impostazioni */
 const NAV=[
-  {id:"home",label:"Home",short:"Home"},
-  {id:"gioca",label:"Gioca e analizza",short:"Gioca"},
+  {id:"home",label:"Oggi",short:"Oggi"},
+  {id:"gioca",label:"Gioca",short:"Gioca"},
   {id:"scuola",label:"Scuola",short:"Scuola"},
   {id:"allenamento",label:"Allenamento",short:"Allenati"},
   {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
+  {id:"partite",label:"Partite",short:"Partite"},
   {id:"profilo",label:"Profilo",short:"Profilo"}
 ];
 const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${img3d(n.id,"ni")}<span>${short?n.short:n.label}</span></a>`;
@@ -35,9 +39,9 @@ document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
 document.querySelector("#bottomnav").innerHTML=NAV.map(n=>voce(n,true)).join("");
 
 let osserva=null;
-function iconaTitolo(key){
+function iconaTitolo(key,sub){
   if(osserva){osserva.disconnect();osserva=null}
-  if(key==="scuola"||key==="home")return;
+  if(key==="home"||(key==="scuola"&&sub))return;
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
@@ -76,19 +80,21 @@ function route(){
   let [name,...rest]=(location.hash||"#home").slice(1).split("/");
   /* le Aperture sono una sezione dell'Allenamento: i vecchi indirizzi #aperture/... restano validi */
   if(name==="aperture"){rest=["aperture",...rest];name="allenamento"}
+  /* la mappa della Scuola ora è la pagina della Scuola */
+  if(name==="scuola"&&rest[0]==="mappa"){history.replaceState(null,"","#scuola");rest=[]}
   const key=AREAS[name]?name:"home";
   const sub=key===name?rest.join("/"):"";
   document.querySelectorAll("[data-v]").forEach(a=>{const on=a.dataset.v===key;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.body.dataset.area=key;
   /* in lezione (o altra pagina a tutto schermo) si nasconde la barra in basso su telefono */
-  document.body.classList.toggle("focus",key==="scuola"&&sub!==""&&sub!=="mappa");
+  document.body.classList.toggle("focus",key==="scuola"&&sub!=="");
   if(current&&current.unmount)current.unmount();
   current=AREAS[key];
   app.innerHTML="";
   current.mount(app,{sub});
   /* titolo di pagina di ogni area (non Scuola, non le pagine già col titolo illustrato): icona 3D dell'area.
      Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
-  iconaTitolo(key);
+  iconaTitolo(key,sub);
   window.scrollTo(0,0);
 }
 initMenu();

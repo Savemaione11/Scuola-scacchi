@@ -1,4 +1,4 @@
-/* Area «Allenamento»: un riepilogo e un sottomenu di sezioni (aperture, tattica, matti, mediogioco, finali, calcolo),
+/* Area «Allenamento»: solo pratica (il piano del giorno sta nella pagina Oggi). Un riepilogo e un sottomenu di sezioni (aperture, tattica, matti, mediogioco, finali, calcolo),
    più i puzzle su misura e il ripasso. Su PC il sottomenu sta a sinistra, su telefono è una fila di schede in alto. */
 import './allenamento.css';
 import { giocaPuzzle } from './sessione.js';
@@ -10,7 +10,7 @@ import * as cieca from './cieca.js';
 import { caricaIndice, caricaTema, piuVicino } from './puzzle.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
-import { proponi, puzzleDelGiorno } from './api.js';
+import { puzzleDelGiorno } from './api.js';
 import { CATEGORIE, ESERCIZI, RIEPILOGO, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
 import * as R from '../aperture/repertorio.js';
@@ -199,8 +199,6 @@ async function riepilogo(main) {
   const fatto = archivio.get('ingresso', null), conta = contaRipassi();
   const r = Math.round(p.gen.r), haDati = fatto || p.gen.n;
   const oggiN = p.storia.filter(([t]) => new Date(t).toDateString() === new Date().toDateString()).length;
-  const piano = proponi(15);
-  const EMO = { ingresso: '🎯', ripasso: '🔁', puzzle: '🧩' };
   const tile = c => `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="e" aria-hidden="true">${c.emoji}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
       <span class="st">${statoSezione(p, c)}</span>
@@ -218,12 +216,6 @@ async function riepilogo(main) {
         <a href="#allenamento/ripasso"><b>${conta.tot}</b><span>da ripassare</span></a>
       </div></div>
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
-    <div class="al-oggi">
-      <div class="al-card al-piano"><h2>Il piano di oggi <small>15 minuti</small></h2>
-        <ol>${piano.map((x, i) => `<li><a href="${x.href}" data-fen="${FEN_MATTO}" data-txt="${x.tipo === 'ingresso' ? 'Un esempio: trova il matto' : x.tipo === 'ripasso' ? 'Esempio di puzzle da ripassare' : 'Un esempio di puzzle'}"><span class="e" aria-hidden="true">${EMO[x.tipo] || '🧩'}</span><span><b>${esc(x.titolo)}</b><small>${esc(x.nota)} · ${x.min} min</small></span>${i === 0 ? '<i class="btn pri">Comincia</i>' : '<i class="vai">›</i>'}</a></li>`).join('')}</ol></div>
-      <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
-    </div>
-    <h2 class="al-h2">Le sezioni</h2>
     <div class="al-mappa">
       <div class="al-fasi"><span class="al-fase">Le tre fasi della partita</span>
         <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
@@ -237,17 +229,6 @@ async function riepilogo(main) {
       <div><h3>Da rinforzare</h3>${deboli.length ? deboli.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('') : '<p class="al-note">Nessun tema sotto il tuo livello: ottimo.</p>'}</div></div></div>` : ''}
   </section>`;
   collegaFen(main);
-  puzzleDelGiorno().then(g => {
-    const a = main.querySelector('[data-giorno]');
-    if (!a || !vivo(a)) return;
-    if (!g) { a.remove(); return; }
-    let fen = g.pz.fen;
-    import('chess.js').then(({ Chess }) => {
-      if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
-      a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
-      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? '✅ Risolto' : '↩️ Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
-    });
-  });
 }
 
 /* ---------- pagina di una sezione ---------- */
