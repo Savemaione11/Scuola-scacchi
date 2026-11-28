@@ -5,6 +5,8 @@ import { giocaPuzzle } from './sessione.js';
 import { ripassa, votoPuzzle } from './fsrs.js';
 import { registra, debolezze, TEMI } from './profilo.js';
 import * as ing from './ingresso.js';
+import { elencoFinali, giocaFinale, finaliDaRipassare } from './finali.js';
+import * as cieca from './cieca.js';
 import { caricaIndice, caricaTema, piuVicino } from './puzzle.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
@@ -22,6 +24,11 @@ export function mount(el, ctx) {
   if (sub === 'allenati') return sessioneUI(el, null);
   if (sub.startsWith('tema/')) return sessioneUI(el, decodeURIComponent(sub.slice(5)));
   if (sub === 'ripasso') return sessioneUI(el, null, true);
+  if (sub === 'finali') { elencoFinali(el); return; }
+  if (sub.startsWith('finali/')) { ferma = giocaFinale(el, sub.slice(7)); return; }
+  if (sub === 'cieca') { ferma = cieca.pagina(el); return; }
+  if (sub === 'cieca/mosse') { ferma = cieca.seguireMosse(el); return; }
+  if (sub === 'cieca/colori') { ferma = cieca.coloriCase(el); return; }
   return casa(el);
 }
 export function unmount() { stop(); radice = null; }
@@ -30,7 +37,7 @@ export function unmount() { stop(); radice = null; }
 async function casa(el) {
   const p = leggiProfilo(), carte = leggiCarte(), indice = await caricaIndice();
   if (!radice) return;
-  const scaduti = ripassiScaduti(carte).length + Object.entries(carte).filter(([k, c]) => k.startsWith('u:') && c.scad <= Date.now()).length;
+  const scaduti = ripassiScaduti(carte).length + Object.entries(carte).filter(([k, c]) => k.startsWith('u:') && c.scad <= Date.now()).length + finaliDaRipassare();
   const fatto = archivio.get('ingresso', null);
   const disponibili = Object.keys(indice).filter(t => TEMI[t]);
   const deb = debolezze(p, disponibili.length ? disponibili : Object.keys(TEMI)).filter(x => x.n > 0);
@@ -48,6 +55,9 @@ async function casa(el) {
       ${fatto ? '<a class="btn pri" href="#allenamento/allenati">Allenati adesso</a>' : '<a class="btn pri" href="#allenamento/ingresso">Comincia dal test (12 puzzle)</a>'}
       ${scaduti ? `<a class="btn" href="#allenamento/ripasso">Ripasso (${scaduti})</a>` : ''}
       ${menu('Altro', `${fatto ? '<a href="#allenamento/ingresso">Rifai il test d’ingresso</a>' : '<a href="#allenamento/allenati">Allenati adesso</a>'}${scaduti ? '' : '<a href="#allenamento/ripasso">Ripasso</a>'}`, 'dx')}</div>
+    <div class="fn-porte">
+      <a class="fn-porta" href="#allenamento/finali"><b>Finali teorici</b><span>Le posizioni da sapere, giocate contro la difesa perfetta della tablebase${finaliDaRipassare() ? ` · ${finaliDaRipassare()} da ripassare` : ''}.</span><i>Apri</i></a>
+      <a class="fn-porta" href="#allenamento/cieca"><b>Calcolo alla cieca</b><span>Segui le mosse senza scacchiera e ricostruisci la posizione a mente · ${cieca.statoCieca()}.</span><i>Apri</i></a></div>
     <details class="info"><summary>Come funziona</summary><div>
       <p>Il <b>test d’ingresso</b> sono 12 puzzle che si adattano a come rispondi: serve a trovare il tuo livello di partenza, non è un voto.</p>
       <p>Poi <b>Allenati adesso</b> ti propone puzzle del tema in cui hai più bisogno, sempre alla tua misura.</p>
