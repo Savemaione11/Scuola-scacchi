@@ -18,6 +18,15 @@ export function scelta(id, voci, corrente) {
   return `<div class="mnu sel" id="${id}" data-v="${esc(cur.v)}"><button type="button" class="mnu-b" aria-haspopup="listbox" aria-expanded="false"><span class="mnu-t">${esc(cur.nome)}</span><i class="mnu-c" aria-hidden="true"></i></button><div class="mnu-l" role="menu">${out}</div></div>`;
 }
 
+/* Cambia da codice la voce scelta (senza far scattare «change»). */
+export function impostaScelta(m, v) {
+  const o = [...m.querySelectorAll(".mnu-o")].find((x) => x.dataset.v === v);
+  if (!o) return;
+  m.dataset.v = v;
+  m.querySelector(".mnu-t").textContent = o.querySelector("b").textContent;
+  m.querySelectorAll(".mnu-o").forEach((x) => x.classList.toggle("on", x === o));
+}
+
 const chiudi = (salvo) => document.querySelectorAll(".mnu.open").forEach((m) => { if (m !== salvo) { m.classList.remove("open"); m.querySelector(".mnu-b")?.setAttribute("aria-expanded", "false"); } });
 
 export function initMenu() {
@@ -26,7 +35,16 @@ export function initMenu() {
     chiudi(m);
     if (!m) return;
     const b = e.target.closest(".mnu-b");
-    if (b && m.contains(b)) { const ap = m.classList.toggle("open"); b.setAttribute("aria-expanded", String(ap)); return; }
+    if (b && m.contains(b)) {
+      const ap = m.classList.toggle("open"); b.setAttribute("aria-expanded", String(ap));
+      if (m.dataset.auto === undefined) m.dataset.auto = m.classList.contains("up") ? "0" : "1";
+      if (ap && m.dataset.auto === "1") { /* se sotto non c'è posto, si apre verso l'alto */
+        m.classList.remove("up");
+        const l = m.querySelector(".mnu-l"), r = m.getBoundingClientRect(), h = Math.min(l.scrollHeight, innerHeight * 0.6, 420) + 12;
+        if (innerHeight - r.bottom < h && r.top > innerHeight - r.bottom) m.classList.add("up");
+      }
+      return;
+    }
     const o = e.target.closest(".mnu-o");
     if (o && m.classList.contains("sel")) {
       m.dataset.v = o.dataset.v;
