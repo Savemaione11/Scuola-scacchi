@@ -34,3 +34,12 @@ export { creaSpiegatore } from './perche.js';
  */
 export { interroga as interrogaTablebase, inverti as invertiTb, PAROLA_TB } from './tablebase.js';
 export { Motore } from './engine.js';
+
+/**
+ * Storico delle partite rivedute (senza motore), per Oggi, Allenamento e Profilo.
+ *   partitaDaRivedere() -> ultima partita giocata nell'app non ancora rivista, o null (si apre con #gioca/rivedi/<id>)
+ *   andamento(max) -> [{ id, data, risultato, mio, avversario, precisione, errori }] dalla più vecchia
+ *   temiDeboli(max) -> [{ tema, nome, n, puzzle, lezione }] errori ricorrenti nelle tue partite
+ *   erroriDaRipassare() -> [{ id, fen, migliore, giocata, sanGiocata, tema, perdita, linea, mossa, partita }]
+ */
+export { partitaDaRivedere, andamento, temiDeboli, erroriDaRipassare } from './storico.js';

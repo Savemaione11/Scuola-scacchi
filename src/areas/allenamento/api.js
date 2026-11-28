@@ -30,6 +30,8 @@ export const scaduta = (carta, ora = Date.now()) => !carta || inScadenza(carta, 
 import { debolezze } from './profilo.js';
 import { ripassiScaduti } from './selezione.js';
 import { archivio } from './archivio.js';
+import { erroriDovuti } from './errori.js';
+import { temiDeboli } from '../gioca/api.js';
 
 export function proponi(minuti) {
   const blocchi = []; let resto = Math.max(5, Math.round(minuti));
@@ -45,11 +47,25 @@ export function proponi(minuti) {
     blocchi.push({ tipo: 'ripasso', min, titolo: 'Ripasso', nota: `${puzzleDovuti} ${puzzleDovuti === 1 ? 'posizione torna' : 'posizioni tornano'} oggi${unitaDovute ? `, più ${unitaDovute} ${unitaDovute === 1 ? 'lezione' : 'lezioni'} da rivedere` : ''}`, href: '#allenamento/ripasso' });
     resto -= min;
   }
+  // le posizioni sbagliate nelle proprie partite: l'allenamento più mirato
+  let errori = 0;
+  try { errori = erroriDovuti().dovuti.length; } catch (e) { errori = 0; }
+  if (errori && resto >= 3) {
+    const min = Math.min(resto, Math.max(3, Math.min(10, Math.round(resto * 0.25), Math.ceil(Math.min(errori, 10) * 1.2))));
+    blocchi.push({ tipo: 'errori', min, titolo: 'I tuoi errori', nota: `${errori} ${errori === 1 ? 'posizione' : 'posizioni'} dalle tue partite: trova la mossa che ti era sfuggita`, href: '#allenamento/errori/via' });
+    resto -= min;
+  }
   if (resto >= 3) {
-    const deboli = debolezze(p).filter(x => x.n >= 3 && x.dist > 40).slice(0, resto >= 25 ? 2 : 1);
+    // prima i temi che sbagli in partita (se hanno puzzle), poi quelli deboli nei puzzle
+    let daPartite = [];
+    try { daPartite = temiDeboli(3).filter(x => x.n >= 2 && x.puzzle && TEMI[x.puzzle]); } catch (e) { daPartite = []; }
+    const deboli = [
+      ...daPartite.slice(0, 1).map(x => ({ tema: x.puzzle, nome: TEMI[x.puzzle], nota: `Nelle tue partite: ${x.nome.toLowerCase()} ${x.n} volte` })),
+      ...debolezze(p).filter(x => x.n >= 3 && x.dist > 40).map(x => ({ ...x, nota: `È sotto il tuo livello di ${Math.round(x.dist)} punti` })),
+    ].filter((x, i, l) => l.findIndex(y => y.tema === x.tema) === i).slice(0, resto >= 25 ? 2 : 1);
     if (deboli.length) {
       const min = Math.floor(resto / deboli.length);
-      deboli.forEach(x => blocchi.push({ tipo: 'puzzle', min, titolo: `Puzzle: ${x.nome}`, nota: `È sotto il tuo livello di ${Math.round(x.dist)} punti`, href: `#allenamento/tema/${encodeURIComponent(x.tema)}` }));
+      deboli.forEach(x => blocchi.push({ tipo: 'puzzle', min, titolo: `Puzzle: ${x.nome}`, nota: x.nota, href: `#allenamento/tema/${encodeURIComponent(x.tema)}` }));
     } else {
       blocchi.push({ tipo: 'puzzle', min: resto, titolo: 'Puzzle su misura', nota: 'Scelti sui temi che hai provato meno', href: '#allenamento/allenati' });
     }

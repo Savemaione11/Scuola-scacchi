@@ -12,6 +12,7 @@ import {prossimaUnita,componiSessione} from "../scuola/index.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
+import {andamento} from "../gioca/api.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -68,9 +69,10 @@ export function mount(el){
      <div class="hm-sett" aria-label="La tua settimana">${settimana(elenco).map(g=>`<span class="${g.on?"on":""}${g.oggi?" oggi":""}"><i></i>${g.l.toUpperCase()}</span>`).join("")}</div>
      <div class="hm-perc"><span class="bar"><i style="width:${fatte/tot*100}%"></i></span><span><b>${fatte}</b>/${tot} lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?"o":"i"} da fare</a>`:""}</span></div>
      ${vetrina(tr)}
+     ${partiteRiga()}
     </section>
     <section class="card hm-all">
-     <div class="hm-tempo"><h2>Quanto tempo hai?</h2>${scelta("tmenu",vociTempo(store.get("scuola.minuti",30)),String(store.get("scuola.minuti",30)))}</div>
+     <div class="hm-tempo"><h2>Il tuo piano di oggi</h2>${scelta("tmenu",vociTempo(store.get("scuola.minuti",30)),String(store.get("scuola.minuti",30)))}</div>
      <div class="hm-lista" id="piano"></div>
     </section>
    </div></div>`;
@@ -80,12 +82,20 @@ export function mount(el){
   const pianoEl=el.querySelector("#piano");
   const mostra=()=>{
     const blocchi=componiSessione(store.get("scuola.minuti",30),{lezioneFinita:!unita,passo,unita:unita||undefined});
-    pianoEl.innerHTML=blocchi.map(x=>`<a href="${x.href}"><span class="tx"><b>${esc(x.titolo)}</b><span>${esc(x.nota)}</span></span><span class="muted">${x.min} min</span></a>`).join("");
+    pianoEl.innerHTML=blocchi.map((x,i)=>`<a href="${x.href}"><span class="hm-n">${i+1}</span><span class="tx"><b>${esc(x.titolo)}</b><span>${esc(x.nota)}</span></span><span class="muted">${x.min} min</span></a>`).join("");
   };
   el.querySelector("#tmenu").addEventListener("change",e=>{store.set("scuola.minuti",+e.currentTarget.dataset.v);mostra()});
   mostra();
   collegaFen(el);
   puzzleDelGiorno(el.querySelector("#hmPuz"));
+}
+/* una riga sulle partite rivedute: la precisione dell'ultima e il confronto con la media */
+function partiteRiga(){
+  let a=[];try{a=andamento(6).filter(x=>x.precisione!=null)}catch(e){a=[]}
+  if(!a.length)return "";
+  const u=a[a.length-1],prima=a.slice(0,-1),m=prima.length?Math.round(prima.reduce((s,x)=>s+x.precisione,0)/prima.length):null;
+  const conf=m==null?"":u.precisione>m+2?` (meglio della tua media, ${m}%)`:u.precisione<m-2?` (sotto la tua media, ${m}%)`:"";
+  return `<p class="muted">Ultima partita: <a href="#gioca/rivedi/${encodeURIComponent(u.id)}">${u.precisione}% di precisione</a>${conf}</p>`;
 }
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));

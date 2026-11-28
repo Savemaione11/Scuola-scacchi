@@ -38,6 +38,7 @@ export const CATEGORIE = [
 /* Esercizi trasversali: stanno sotto le sezioni per argomento. */
 export const ESERCIZI = [
   { id: 'puzzle', emoji: '🧩', nome: 'Puzzle', colore: '#f08a5d', breve: 'Puzzle su misura, puzzle del giorno, test d’ingresso' },
+  { id: 'errori', emoji: '🎯', nome: 'I tuoi errori', colore: '#d9645a', breve: 'Le posizioni sbagliate nelle tue partite, da rifare' },
   { id: 'ripasso', emoji: '🔁', nome: 'Ripasso', colore: '#e9b04a', breve: 'Quello che hai sbagliato torna al momento giusto' },
 ];
 

@@ -5,6 +5,7 @@ import {CAPITOLI,TUTTE} from "./curriculum.js";
 import {disponibile,carica} from "./lessons/index.js";
 import {startLesson} from "./lesson.js";
 import {proponi} from "../allenamento/api.js";
+import {partitaDaRivedere} from "../gioca/api.js";
 
 export function mount(el,ctx){
   const info=TUTTE.find(x=>x.id===ctx.sub);
@@ -27,18 +28,24 @@ export function unmount(){}
 /* Compone la sessione in base ai minuti disponibili.
    La Scuola aggiunge la lezione e, con tempo abbondante, la partita; il resto (test d'ingresso, ripasso FSRS,
    puzzle sui temi deboli) lo sceglie l'area Allenamento con proponi(minuti). La partita arriva dall'area Gioca. */
+const haDaRivedere=()=>{try{return !!partitaDaRivedere()}catch(e){return false}};
 export function componiSessione(minuti,{lezioneFinita=false,passo=0,unita={id:'inchiodatura',nome:"L'inchiodatura"}}={}){
   const arr=n=>Math.max(1,Math.round(n));
   const lezione=lezioneFinita||minuti<8?0:Math.min(20,Math.max(6,arr(minuti*0.4)));
   const partita=minuti>=40?15:0;
-  const resto=minuti-lezione-partita;
+  const resto=minuti-lezione-partita-(minuti>=15&&haDaRivedere()?5:0);
   let allena=[];
   try{allena=resto>=5?proponi(resto):[]}catch(e){allena=[]}
-  const ICONA={ingresso:'puzzle',ripasso:'ripasso',puzzle:'puzzle'};
+  const ICONA={ingresso:'puzzle',ripasso:'ripasso',puzzle:'puzzle',errori:'puzzle'};
   const out=allena.map(x=>({icon:ICONA[x.tipo]||'puzzle',min:x.min,titolo:x.titolo,nota:x.nota,href:x.href,tipo:x.tipo}));
-  const ripassi=out.filter(x=>x.tipo==='ingresso'||x.tipo==='ripasso');
-  const puzzle=out.filter(x=>!(x.tipo==='ingresso'||x.tipo==='ripasso'));
-  const blocchi=[...ripassi];
+  const prima=x=>x.tipo==='ingresso'||x.tipo==='ripasso'||x.tipo==='errori';
+  const ripassi=out.filter(prima);
+  const puzzle=out.filter(x=>!prima(x));
+  const blocchi=[];
+  /* una partita giocata e non ancora rivista: guardarla a mente fresca vale più di qualsiasi esercizio */
+  let daRivedere=null;try{daRivedere=minuti>=15?partitaDaRivedere():null}catch(e){daRivedere=null}
+  if(daRivedere){const avv=daRivedere.mio==='b'?daRivedere.bianco:daRivedere.nero;blocchi.push({icon:'partita',min:5,titolo:'Rivedi la tua ultima partita',nota:`Contro ${avv}: Stockfish trova gli errori e i momenti chiave`,href:'#gioca/rivedi/'+encodeURIComponent(daRivedere.id),tipo:'rivedi'})}
+  blocchi.push(...ripassi);
   if(lezione)blocchi.push({icon:'lezione',min:lezione,titolo:(passo>0&&!lezioneFinita?'Riprendi: ':'Lezione: ')+unita.nome,nota:lezione>=14?'Spiegazione, esempi ed esercizi':'Qualche passo, poi continui domani',href:'#scuola/'+unita.id});
   blocchi.push(...puzzle);
   if(partita)blocchi.push({icon:'partita',min:partita,titolo:'Partita di allenamento',nota:'Contro Maia, poi analisi guidata',href:'#gioca'});
