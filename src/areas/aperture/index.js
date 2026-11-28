@@ -33,7 +33,7 @@ async function schede(){
 const AIUTO={
   "":"Scegli con quale colore giochi e apri la scheda di un'apertura: trovi l'idea, perché sceglierla, i punti di forza e deboli e la partita spiegata mossa per mossa. Dal pulsante «Aggiungi ai preferiti» la salvi per ripassarla.",
   esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo. Con la ricerca vai dritto a una variante. Dal pulsante «Aggiungi ai preferiti» salvi la linea.",
-  preferiti:"I preferiti sono l'elenco delle linee che vuoi sapere a memoria. In ogni posizione tengono una sola mossa tua. Aggiungi linee dalle schede o da Esplora, poi ripassale.",
+  preferiti:"I preferiti sono l'elenco delle linee che vuoi sapere a memoria. In ogni posizione tengono una sola mossa tua. Aggiungi linee dalle schede o da Esplora, poi premi «Ripassa ora» per allenarti.",
   ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa dei preferiti. Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
 };
 export function mount(root,ctx){
@@ -41,7 +41,7 @@ export function mount(root,ctx){
   const [vista0,arg]=(ctx.sub||"").split("/");
   const vista=vista0==="repertorio"?"preferiti":vista0;
   el.innerHTML=`<section><div class="eyebrow">Allenati</div><h1>Aperture</h1>
-    <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"],["ripasso","Ripasso"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v===""&&vista==="scheda")?"on":""}">${t}</a>`).join("")}</nav>
+    <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v===""&&vista==="scheda")||(v==="preferiti"&&vista==="ripasso")?"on":""}">${t}</a>`).join("")}</nav>
     ${AIUTO[vista||""]?`<details class="ap-aiuto"><summary>Come funziona</summary><p>${AIUTO[vista||""]}</p></details>`:""}
     <div id="ap"><p class="lead">Carico le aperture…</p></div></section>`;
   const box=el.querySelector("#ap");
@@ -250,7 +250,7 @@ function vistaRepertorio(box,cat){
     ${l.length?`<div class="ap-righe">${l.map(riga).join("")}</div>`:`<div class="ap-vuoto">Nessuna linea con il ${col==="w"?"Bianco":"Nero"}.</div>`}`};
   const dovute=tutte.filter(c=>S.scaduta(carte[c.chiave],ora)).length;
   box.innerHTML=`<div class="ap-stat"><div><b>${rep.linee.length}</b><span>linee</span></div><div><b>${tutte.length}</b><span>mosse da sapere</span></div><div><b>${dovute}</b><span>da ripassare oggi</span></div></div>
-    <div class="actions"><a class="btn pri" href="#aperture/ripasso">${dovute?"Ripassa ora":"Ripassa"}</a><span class="ap-host"><button class="btn" id="mt" aria-label="Altri modi di ripassare">&#8943;</button></span></div>
+    <div class="actions"><a class="btn pri" href="#aperture/ripasso">Ripassa ora</a><span class="ap-host"><button class="btn" id="mt" aria-label="Altri modi di ripassare">&#8943;</button></span></div>
     <details class="ap-det ap-gen"${rep.linee.length?"":" open"}><summary>Costruisci i preferiti in un minuto</summary>
       <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono dalle schede o da Esplora.</p>
       <div class="ap-form"><select class="ap-select" id="fam">${fam.map(f=>`<option>${esc(f.nome)}</option>`).join("")}</select>
