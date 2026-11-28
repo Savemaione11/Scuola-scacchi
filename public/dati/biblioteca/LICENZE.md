@@ -8,3 +8,5 @@ Il campo `fonte` serve solo ai dati interni e non va mostrato nell'interfaccia.
 Non contiene testi, diagrammi o scansioni di libri.
 
 Le posizioni `tat-NNN` e `fin-NNN` sono posizioni (fatti) con soluzione calcolata e controllata con Stockfish (profondità 16) e chess.js; le spiegazioni sono scritte per il progetto. Per i matti la soluzione è completa; per le altre sono le prime quattro semimosse della linea migliore.
+
+Le posizioni `tac-NNN`, `mat-NNN` e `bril-NNN` sono posizioni (fatti: disposizione dei pezzi) con soluzione controllata con Stockfish e chess.js: per i matti la soluzione arriva fino al matto e `mosse_giuste` elenca tutte le prime mosse equivalenti; per le altre sono le prime quattro semimosse. Spiegazioni scritte per il progetto. Il repository non contiene testi, diagrammi o scansioni di libri.
