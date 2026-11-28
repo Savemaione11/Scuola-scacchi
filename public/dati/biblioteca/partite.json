@@ -153,7 +153,7 @@
   "titolo": "Bernstein – Capablanca",
   "bianco": "Bernstein",
   "nero": "Capablanca",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1914,
   "livello": 4,
   "temi": [
@@ -174,7 +174,7 @@
   "titolo": "Kasparov – Torre",
   "bianco": "Kasparov",
   "nero": "Torre",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1981,
   "livello": 4,
   "temi": [
@@ -193,7 +193,7 @@
   "titolo": "Anand – Carlsen",
   "bianco": "Anand",
   "nero": "Carlsen",
-  "luogo": "World Championship, Chennai",
+  "luogo": "Campionato del mondo, Chennai",
   "anno": 2013,
   "livello": 4,
   "temi": [
@@ -214,7 +214,7 @@
   "titolo": "Kasparov – Yermolinsky",
   "bianco": "Kasparov",
   "nero": "Yermolinsky",
-  "luogo": "Yerevan Olympiad",
+  "luogo": "Olimpiadi di Erevan",
   "anno": 1996,
   "livello": 4,
   "temi": [
@@ -231,7 +231,7 @@
   "titolo": "Botvinnik – Capablanca",
   "bianco": "Botvinnik",
   "nero": "Capablanca",
-  "luogo": "AVRO Tournament",
+  "luogo": "Torneo AVRO, Paesi Bassi",
   "anno": 1938,
   "livello": 4,
   "temi": [
@@ -269,7 +269,7 @@
   "titolo": "Karpov – Dolmatov",
   "bianco": "Karpov",
   "nero": "Dolmatov",
-  "luogo": "IBM Tournament, Amsterdam",
+  "luogo": "Torneo IBM, Amsterdam",
   "anno": 1980,
   "livello": 4,
   "temi": [
@@ -289,7 +289,7 @@
   "titolo": "Gelfand – Carlsen",
   "bianco": "Gelfand",
   "nero": "Carlsen",
-  "luogo": "Candidates Tournament, London",
+  "luogo": "Torneo dei Candidati, Londra",
   "anno": 2013,
   "livello": 4,
   "temi": [
@@ -325,7 +325,7 @@
   "titolo": "Carlsen – Kramnik",
   "bianco": "Carlsen",
   "nero": "Kramnik",
-  "luogo": "Tal Memorial, Moscow",
+  "luogo": "Memorial Tal, Mosca",
   "anno": 2013,
   "livello": 4,
   "temi": [
@@ -342,7 +342,7 @@
   "titolo": "Malakhov – Narciso Dublan",
   "bianco": "Malakhov",
   "nero": "Narciso Dublan",
-  "luogo": "Spanish Team Championship, Sanxenxo",
+  "luogo": "Campionato spagnolo a squadre, Sanxenxo",
   "anno": 2004,
   "livello": 4,
   "temi": [
@@ -362,7 +362,7 @@
   "titolo": "Alekhine – Yates",
   "bianco": "Alekhine",
   "nero": "Yates",
-  "luogo": "London",
+  "luogo": "Londra",
   "anno": 1922,
   "livello": 4,
   "temi": [
@@ -379,7 +379,7 @@
   "titolo": "Lasker – Capablanca",
   "bianco": "Lasker",
   "nero": "Capablanca",
-  "luogo": "St Petersburg",
+  "luogo": "San Pietroburgo",
   "anno": 1914,
   "livello": 4,
   "temi": [
@@ -398,7 +398,7 @@
   "titolo": "Karpov – Kasparov",
   "bianco": "Karpov",
   "nero": "Kasparov",
-  "luogo": "World Championship, Moscow",
+  "luogo": "Campionato del mondo, Mosca",
   "anno": 1985,
   "livello": 4,
   "temi": [
@@ -419,7 +419,7 @@
   "titolo": "Lasker – Janowsky",
   "bianco": "Lasker",
   "nero": "Janowsky",
-  "luogo": "World Championship, Paris",
+  "luogo": "Campionato del mondo, Parigi",
   "anno": 1909,
   "livello": 5,
   "temi": [
@@ -436,7 +436,7 @@
   "titolo": "Sasikiran – Iljushin",
   "bianco": "Sasikiran",
   "nero": "Iljushin",
-  "luogo": "World Cup, Khanty-Mansiysk",
+  "luogo": "Coppa del mondo, Chanty-Mansijsk",
   "anno": 2005,
   "livello": 5,
   "temi": [
@@ -475,7 +475,7 @@
   "titolo": "Fischer – Bolbochan",
   "bianco": "Fischer",
   "nero": "Bolbochan",
-  "luogo": "Stockholm Interzonal",
+  "luogo": "Interzonale di Stoccolma",
   "anno": 1962,
   "livello": 5,
   "temi": [
@@ -509,7 +509,7 @@
   "titolo": "Leonhardt – Nimzowitsch",
   "bianco": "Leonhardt",
   "nero": "Nimzowitsch",
-  "luogo": "San Sebastian",
+  "luogo": "San Sebastián",
   "anno": 1912,
   "livello": 5,
   "temi": [
@@ -550,7 +550,7 @@
   "titolo": "Botvinnik – Sorokin",
   "bianco": "Botvinnik",
   "nero": "Sorokin",
-  "luogo": "USSR Championship, Moscow",
+  "luogo": "Campionato sovietico, Mosca",
   "anno": 1931,
   "livello": 5,
   "temi": [
@@ -570,7 +570,7 @@
   "titolo": "Nimzowitsch – Freymann",
   "bianco": "Nimzowitsch",
   "nero": "Freymann",
-  "luogo": "St Petersburg",
+  "luogo": "San Pietroburgo",
   "anno": 1913,
   "livello": 5,
   "temi": [
@@ -612,7 +612,7 @@
   "titolo": "Sämisch – Nimzowitsch",
   "bianco": "Sämisch",
   "nero": "Nimzowitsch",
-  "luogo": "Copenhagen",
+  "luogo": "Copenaghen",
   "anno": 1923,
   "livello": 5,
   "temi": [
@@ -649,7 +649,7 @@
   "titolo": "Englisch – Steinitz",
   "bianco": "Englisch",
   "nero": "Steinitz",
-  "luogo": "London",
+  "luogo": "Londra",
   "anno": 1883,
   "livello": 4,
   "temi": [
@@ -669,7 +669,7 @@
   "titolo": "Miles – Sunye Neto",
   "bianco": "Miles",
   "nero": "Sunye Neto",
-  "luogo": "Linares (Mexico)",
+  "luogo": "Linares (Messico)",
   "anno": 1994,
   "livello": 4,
   "temi": [
@@ -689,7 +689,7 @@
   "titolo": "Tarrasch – Teichmann",
   "bianco": "Tarrasch",
   "nero": "Teichmann",
-  "luogo": "San Sebastian",
+  "luogo": "San Sebastián",
   "anno": 1912,
   "livello": 4,
   "temi": [
@@ -708,7 +708,7 @@
   "titolo": "Keres – Botvinnik",
   "bianco": "Keres",
   "nero": "Botvinnik",
-  "luogo": "World Championship, The Hague and Moscow",
+  "luogo": "Campionato del mondo, L'Aia e Mosca",
   "anno": 1948,
   "livello": 4,
   "temi": [
@@ -745,7 +745,7 @@
   "titolo": "Smyslov – Rudakovsky",
   "bianco": "Smyslov",
   "nero": "Rudakovsky",
-  "luogo": "USSR Championship, Moscow",
+  "luogo": "Campionato sovietico, Mosca",
   "anno": 1945,
   "livello": 5,
   "temi": [
@@ -765,7 +765,7 @@
   "titolo": "Taimanov – Averbakh",
   "bianco": "Taimanov",
   "nero": "Averbakh",
-  "luogo": "Candidates Tournament, Zurich",
+  "luogo": "Torneo dei Candidati, Zurigo",
   "anno": 1953,
   "livello": 5,
   "temi": [
@@ -784,7 +784,7 @@
   "titolo": "Gligoric – Larsen",
   "bianco": "Gligoric",
   "nero": "Larsen",
-  "luogo": "Capablanca Memorial, Havana",
+  "luogo": "Memorial Capablanca, L'Avana",
   "anno": 1967,
   "livello": 5,
   "temi": [
@@ -818,7 +818,7 @@
   "titolo": "Chekhover – Lasker",
   "bianco": "Chekhover",
   "nero": "Lasker",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1935,
   "livello": 5,
   "temi": [
@@ -858,7 +858,7 @@
   "titolo": "Pachman – Szabó",
   "bianco": "Pachman",
   "nero": "Szabó",
-  "luogo": "Zonal Tournament, Hilversum",
+  "luogo": "Torneo zonale, Hilversum",
   "anno": 1947,
   "livello": 5,
   "temi": [
@@ -877,7 +877,7 @@
   "titolo": "Matulovic – Marjanovic",
   "bianco": "Matulovic",
   "nero": "Marjanovic",
-  "luogo": "Yugoslav Championship, Bjelovar",
+  "luogo": "Campionato jugoslavo, Bjelovar",
   "anno": 1979,
   "livello": 4,
   "temi": [
@@ -916,7 +916,7 @@
   "titolo": "Fischer – Petrosian",
   "bianco": "Fischer",
   "nero": "Petrosian",
-  "luogo": "Candidates Final, Buenos Aires",
+  "luogo": "Finale dei Candidati, Buenos Aires",
   "anno": 1971,
   "livello": 5,
   "temi": [
@@ -957,7 +957,7 @@
   "titolo": "Capablanca – Lilienthal",
   "bianco": "Capablanca",
   "nero": "Lilienthal",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1936,
   "livello": 5,
   "temi": [
@@ -1012,7 +1012,7 @@
   "titolo": "Botvinnik – Lilienthal",
   "bianco": "Botvinnik",
   "nero": "Lilienthal",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1936,
   "livello": 5,
   "temi": [
@@ -1029,7 +1029,7 @@
   "titolo": "Fischer – Reshevsky",
   "bianco": "Fischer",
   "nero": "Reshevsky",
-  "luogo": "US Championship, New York",
+  "luogo": "Campionato statunitense, New York",
   "anno": 1962,
   "livello": 5,
   "temi": [
@@ -1066,7 +1066,7 @@
   "titolo": "Unzicker – Botvinnik",
   "bianco": "Unzicker",
   "nero": "Botvinnik",
-  "luogo": "European Team Championship, Oberhausen",
+  "luogo": "Campionato europeo a squadre, Oberhausen",
   "anno": 1961,
   "livello": 5,
   "temi": [
@@ -1206,7 +1206,7 @@
   "titolo": "Trifunovic – Pachman",
   "bianco": "Trifunovic",
   "nero": "Pachman",
-  "luogo": "Zonal Tournament, Hilversum",
+  "luogo": "Torneo zonale, Hilversum",
   "anno": 1947,
   "livello": 5,
   "temi": [
@@ -1247,7 +1247,7 @@
   "titolo": "Korchnoi – Polugaevsky",
   "bianco": "Korchnoi",
   "nero": "Polugaevsky",
-  "luogo": "Candidates Semi-final, Évian",
+  "luogo": "Semifinale dei Candidati, Évian",
   "anno": 1977,
   "livello": 5,
   "temi": [
@@ -1264,7 +1264,7 @@
   "titolo": "Korchnoi – Spassky",
   "bianco": "Korchnoi",
   "nero": "Spassky",
-  "luogo": "USSR Championship, Tbilisi",
+  "luogo": "Campionato sovietico, Tbilisi",
   "anno": 1959,
   "livello": 5,
   "temi": [
@@ -1281,7 +1281,7 @@
   "titolo": "Carlsen – Kramnik",
   "bianco": "Carlsen",
   "nero": "Kramnik",
-  "luogo": "Gashimov Memorial, Shamkir",
+  "luogo": "Memorial Gashimov, Shamkir",
   "anno": 2015,
   "livello": 5,
   "temi": [
@@ -1301,7 +1301,7 @@
   "titolo": "Petrosian – Geller",
   "bianco": "Petrosian",
   "nero": "Geller",
-  "luogo": "USSR Championship, Kiev",
+  "luogo": "Campionato sovietico, Kiev",
   "anno": 1954,
   "livello": 5,
   "temi": [
@@ -1318,7 +1318,7 @@
   "titolo": "Karpov – Anand",
   "bianco": "Karpov",
   "nero": "Anand",
-  "luogo": "FIDE World Championship Final, Lausanne",
+  "luogo": "Finale del campionato del mondo FIDE, Losanna",
   "anno": 1998,
   "livello": 5,
   "temi": [
@@ -1339,7 +1339,7 @@
   "titolo": "Euwe – Reshevsky",
   "bianco": "Euwe",
   "nero": "Reshevsky",
-  "luogo": "AVRO Tournament",
+  "luogo": "Torneo AVRO, Paesi Bassi",
   "anno": 1938,
   "livello": 4,
   "temi": [
@@ -1376,7 +1376,7 @@
   "titolo": "Lasker – Capablanca",
   "bianco": "Lasker",
   "nero": "Capablanca",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1935,
   "livello": 5,
   "temi": [
@@ -1427,7 +1427,7 @@
   "titolo": "Botvinnik – Keres",
   "bianco": "Botvinnik",
   "nero": "Keres",
-  "luogo": "USSR Championship, Moscow",
+  "luogo": "Campionato sovietico, Mosca",
   "anno": 1952,
   "livello": 5,
   "temi": [
@@ -1485,7 +1485,7 @@
   "titolo": "Smyslov – Liublinsky",
   "bianco": "Smyslov",
   "nero": "Liublinsky",
-  "luogo": "USSR Championship, Moscow",
+  "luogo": "Campionato sovietico, Mosca",
   "anno": 1949,
   "livello": 5,
   "temi": [
@@ -1504,7 +1504,7 @@
   "titolo": "Keres – Fine",
   "bianco": "Keres",
   "nero": "Fine",
-  "luogo": "Ostend",
+  "luogo": "Ostenda",
   "anno": 1937,
   "livello": 5,
   "temi": [
@@ -1524,7 +1524,7 @@
   "titolo": "Smyslov – Lilienthal",
   "bianco": "Smyslov",
   "nero": "Lilienthal",
-  "luogo": "Moscow Championship",
+  "luogo": "Campionato di Mosca",
   "anno": 1942,
   "livello": 5,
   "temi": [
@@ -1543,7 +1543,7 @@
   "titolo": "Botvinnik – Reshevsky",
   "bianco": "Botvinnik",
   "nero": "Reshevsky",
-  "luogo": "AVRO Tournament",
+  "luogo": "Torneo AVRO, Paesi Bassi",
   "anno": 1938,
   "livello": 5,
   "temi": [
@@ -1562,7 +1562,7 @@
   "titolo": "Karpov – Uddenfeldt",
   "bianco": "Karpov",
   "nero": "Uddenfeldt",
-  "luogo": "Skopje Olympiad",
+  "luogo": "Olimpiadi di Skopje",
   "anno": 1972,
   "livello": 5,
   "temi": [
@@ -1583,7 +1583,7 @@
   "titolo": "Botvinnik – Kholmov",
   "bianco": "Botvinnik",
   "nero": "Kholmov",
-  "luogo": "Chigorin Memorial, Moscow",
+  "luogo": "Memorial Čigorin, Mosca",
   "anno": 1947,
   "livello": 5,
   "temi": [
@@ -1662,7 +1662,7 @@
   "titolo": "Spassky – Geller",
   "bianco": "Spassky",
   "nero": "Geller",
-  "luogo": "Candidates Quarter-final, Sukhumi",
+  "luogo": "Quarti di finale dei Candidati, Suchumi",
   "anno": 1968,
   "livello": 5,
   "temi": [
@@ -1721,7 +1721,7 @@
   "titolo": "Fischer – Taimanov",
   "bianco": "Fischer",
   "nero": "Taimanov",
-  "luogo": "Candidates Quarter-final, Vancouver",
+  "luogo": "Quarti di finale dei Candidati, Vancouver",
   "anno": 1971,
   "livello": 5,
   "temi": [
@@ -1738,7 +1738,7 @@
   "titolo": "Fischer – Barczay",
   "bianco": "Fischer",
   "nero": "Barczay",
-  "luogo": "Sousse Interzonal",
+  "luogo": "Interzonale di Susa",
   "anno": 1967,
   "livello": 5,
   "temi": [
@@ -1757,7 +1757,7 @@
   "titolo": "Smyslov – Denker",
   "bianco": "Smyslov",
   "nero": "Denker",
-  "luogo": "USSR v USA Match, Moscow",
+  "luogo": "Match URSS–Stati Uniti, Mosca",
   "anno": 1946,
   "livello": 5,
   "temi": [
@@ -1776,7 +1776,7 @@
   "titolo": "Hertneck – Karpov",
   "bianco": "Hertneck",
   "nero": "Karpov",
-  "luogo": "Bundesliga",
+  "luogo": "Bundesliga tedesca",
   "anno": 1994,
   "livello": 5,
   "temi": [
@@ -1866,7 +1866,7 @@
   "titolo": "Capablanca – Bogoljubov",
   "bianco": "Capablanca",
   "nero": "Bogoljubov",
-  "luogo": "London",
+  "luogo": "Londra",
   "anno": 1922,
   "livello": 5,
   "temi": [
@@ -1885,7 +1885,7 @@
   "titolo": "Teichmann – Nimzowitsch",
   "bianco": "Teichmann",
   "nero": "Nimzowitsch",
-  "luogo": "San Sebastian",
+  "luogo": "San Sebastián",
   "anno": 1911,
   "livello": 5,
   "temi": [
@@ -1906,7 +1906,7 @@
   "titolo": "Nimzowitsch – Capablanca",
   "bianco": "Nimzowitsch",
   "nero": "Capablanca",
-  "luogo": "St Petersburg",
+  "luogo": "San Pietroburgo",
   "anno": 1914,
   "livello": 5,
   "temi": [
@@ -1925,7 +1925,7 @@
   "titolo": "Taimanov – Botvinnik",
   "bianco": "Taimanov",
   "nero": "Botvinnik",
-  "luogo": "USSR Championship Play-off, Moscow",
+  "luogo": "Spareggio del campionato sovietico, Mosca",
   "anno": 1952,
   "livello": 6,
   "temi": [
@@ -1946,7 +1946,7 @@
   "titolo": "Petrosian – Gligoric",
   "bianco": "Petrosian",
   "nero": "Gligoric",
-  "luogo": "Candidates Tournament, Zurich",
+  "luogo": "Torneo dei Candidati, Zurigo",
   "anno": 1953,
   "livello": 6,
   "temi": [
@@ -1967,7 +1967,7 @@
   "titolo": "Sullivan – Ivanchuk",
   "bianco": "Sullivan",
   "nero": "Ivanchuk",
-  "luogo": "European Junior Championship, Groningen",
+  "luogo": "Campionato europeo giovanile, Groninga",
   "anno": 1986,
   "livello": 6,
   "temi": [
@@ -1986,7 +1986,7 @@
   "titolo": "Grischuk – Shirov",
   "bianco": "Grischuk",
   "nero": "Shirov",
-  "luogo": "Tal Memorial, Moscow",
+  "luogo": "Memorial Tal, Mosca",
   "anno": 2006,
   "livello": 6,
   "temi": [
@@ -2003,7 +2003,7 @@
   "titolo": "Karpov – Korchnoi",
   "bianco": "Karpov",
   "nero": "Korchnoi",
-  "luogo": "Candidates Final, Moscow",
+  "luogo": "Finale dei Candidati, Mosca",
   "anno": 1974,
   "livello": 6,
   "temi": [
@@ -2022,7 +2022,7 @@
   "titolo": "Botvinnik – Denker",
   "bianco": "Botvinnik",
   "nero": "Denker",
-  "luogo": "USA v USSR Radio Match",
+  "luogo": "Match via radio Stati Uniti–URSS",
   "anno": 1945,
   "livello": 6,
   "temi": [
@@ -2042,7 +2042,7 @@
   "titolo": "Petrosian – Taimanov",
   "bianco": "Petrosian",
   "nero": "Taimanov",
-  "luogo": "USSR Championship, Moscow",
+  "luogo": "Campionato sovietico, Mosca",
   "anno": 1955,
   "livello": 6,
   "temi": [
@@ -2059,7 +2059,7 @@
   "titolo": "Botvinnik – Capablanca",
   "bianco": "Botvinnik",
   "nero": "Capablanca",
-  "luogo": "AVRO Tournament",
+  "luogo": "Torneo AVRO, Paesi Bassi",
   "anno": 1938,
   "livello": 6,
   "temi": [
@@ -2079,7 +2079,7 @@
   "titolo": "Spassky – Petrosian",
   "bianco": "Spassky",
   "nero": "Petrosian",
-  "luogo": "World Championship, Moscow",
+  "luogo": "Campionato del mondo, Mosca",
   "anno": 1969,
   "livello": 6,
   "temi": [
@@ -2098,7 +2098,7 @@
   "titolo": "Euwe – Alekhine",
   "bianco": "Euwe",
   "nero": "Alekhine",
-  "luogo": "World Championship, Netherlands",
+  "luogo": "Campionato del mondo, Paesi Bassi",
   "anno": 1935,
   "livello": 6,
   "temi": [
@@ -2115,7 +2115,7 @@
   "titolo": "Boleslavsky – Flohr",
   "bianco": "Boleslavsky",
   "nero": "Flohr",
-  "luogo": "USSR Championship, Moscow",
+  "luogo": "Campionato sovietico, Mosca",
   "anno": 1950,
   "livello": 6,
   "temi": [
@@ -2132,7 +2132,7 @@
   "titolo": "Chernin – Miles",
   "bianco": "Chernin",
   "nero": "Miles",
-  "luogo": "Tunis Interzonal",
+  "luogo": "Interzonale di Tunisi",
   "anno": 1985,
   "livello": 6,
   "temi": [
@@ -2231,7 +2231,7 @@
   "titolo": "Sveshnikov – Kasparov",
   "bianco": "Sveshnikov",
   "nero": "Kasparov",
-  "luogo": "USSR Championship, Minsk",
+  "luogo": "Campionato sovietico, Minsk",
   "anno": 1979,
   "livello": 4,
   "temi": [
@@ -2288,7 +2288,7 @@
   "titolo": "Marshall – Lasker",
   "bianco": "Marshall",
   "nero": "Lasker",
-  "luogo": "World Championship, USA",
+  "luogo": "Campionato del mondo, Stati Uniti",
   "anno": 1907,
   "livello": 5,
   "temi": [
@@ -2308,7 +2308,7 @@
   "titolo": "Pilnik – Geller",
   "bianco": "Pilnik",
   "nero": "Geller",
-  "luogo": "Gothenburg Interzonal",
+  "luogo": "Interzonale di Göteborg",
   "anno": 1955,
   "livello": 5,
   "temi": [
@@ -2329,7 +2329,7 @@
   "titolo": "Capablanca – Ragozin",
   "bianco": "Capablanca",
   "nero": "Ragozin",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1936,
   "livello": 5,
   "temi": [
@@ -2346,7 +2346,7 @@
   "titolo": "Botvinnik – Gligoric",
   "bianco": "Botvinnik",
   "nero": "Gligoric",
-  "luogo": "Tel Aviv Olympiad",
+  "luogo": "Olimpiadi di Tel Aviv",
   "anno": 1964,
   "livello": 5,
   "temi": [
@@ -2386,7 +2386,7 @@
   "titolo": "von Holzhausen – Nimzowitsch",
   "bianco": "von Holzhausen",
   "nero": "Nimzowitsch",
-  "luogo": "Hanover",
+  "luogo": "Hannover",
   "anno": 1926,
   "livello": 5,
   "temi": [
@@ -2407,7 +2407,7 @@
   "titolo": "Benko – Parma",
   "bianco": "Benko",
   "nero": "Parma",
-  "luogo": "Belgrade",
+  "luogo": "Belgrado",
   "anno": 1964,
   "livello": 5,
   "temi": [
@@ -2444,7 +2444,7 @@
   "titolo": "Lasker – Capablanca",
   "bianco": "Lasker",
   "nero": "Capablanca",
-  "luogo": "World Championship, Havana",
+  "luogo": "Campionato del mondo, L'Avana",
   "anno": 1921,
   "livello": 5,
   "temi": [
@@ -2482,7 +2482,7 @@
   "titolo": "Reshevsky – Myagmarsuren",
   "bianco": "Reshevsky",
   "nero": "Myagmarsuren",
-  "luogo": "Sousse Interzonal",
+  "luogo": "Interzonale di Susa",
   "anno": 1967,
   "livello": 5,
   "temi": [
@@ -2522,7 +2522,7 @@
   "titolo": "Smyslov – Timman",
   "bianco": "Smyslov",
   "nero": "Timman",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1981,
   "livello": 5,
   "temi": [
@@ -2541,7 +2541,7 @@
   "titolo": "Pavlovic – León Hoyos",
   "bianco": "Pavlovic",
   "nero": "León Hoyos",
-  "luogo": "UTD GM Invitational, Richardson",
+  "luogo": "Torneo a inviti, Richardson (Texas)",
   "anno": 2012,
   "livello": 5,
   "temi": [
@@ -2596,7 +2596,7 @@
   "titolo": "Botvinnik – Smyslov",
   "bianco": "Botvinnik",
   "nero": "Smyslov",
-  "luogo": "World Championship, Moscow",
+  "luogo": "Campionato del mondo, Mosca",
   "anno": 1958,
   "livello": 5,
   "temi": [
@@ -2651,7 +2651,7 @@
   "titolo": "Carlsen – McShane",
   "bianco": "Carlsen",
   "nero": "McShane",
-  "luogo": "London Chess Classic, London",
+  "luogo": "London Chess Classic, Londra",
   "anno": 2009,
   "livello": 5,
   "temi": [
@@ -2670,7 +2670,7 @@
   "titolo": "Alekhine – Castillo",
   "bianco": "Alekhine",
   "nero": "Castillo",
-  "luogo": "Buenos Aires Olympiad",
+  "luogo": "Olimpiadi di Buenos Aires",
   "anno": 1939,
   "livello": 5,
   "temi": [
@@ -2708,7 +2708,7 @@
   "titolo": "Anand – Ponomariov",
   "bianco": "Anand",
   "nero": "Ponomariov",
-  "luogo": "World Blitz Championship, Moscow",
+  "luogo": "Campionato del mondo lampo, Mosca",
   "anno": 2009,
   "livello": 5,
   "temi": [
@@ -2742,7 +2742,7 @@
   "titolo": "Unzicker – Bronstein",
   "bianco": "Unzicker",
   "nero": "Bronstein",
-  "luogo": "Gothenburg Interzonal",
+  "luogo": "Interzonale di Göteborg",
   "anno": 1955,
   "livello": 5,
   "temi": [
@@ -2762,7 +2762,7 @@
   "titolo": "Kasparov – Karpov",
   "bianco": "Kasparov",
   "nero": "Karpov",
-  "luogo": "World Championship, New York and Lyon",
+  "luogo": "Campionato del mondo, New York e Lione",
   "anno": 1990,
   "livello": 5,
   "temi": [
@@ -2782,7 +2782,7 @@
   "titolo": "Smyslov – Keres",
   "bianco": "Smyslov",
   "nero": "Keres",
-  "luogo": "Leningrad and Moscow",
+  "luogo": "Leningrado e Mosca",
   "anno": 1941,
   "livello": 5,
   "temi": [
@@ -2801,7 +2801,7 @@
   "titolo": "Chigorin – Tarrasch",
   "bianco": "Chigorin",
   "nero": "Tarrasch",
-  "luogo": "Match, St Petersburg",
+  "luogo": "Match, San Pietroburgo",
   "anno": 1893,
   "livello": 5,
   "temi": [
@@ -2839,7 +2839,7 @@
   "titolo": "Geller – Kotov",
   "bianco": "Geller",
   "nero": "Kotov",
-  "luogo": "USSR Championship, Moscow",
+  "luogo": "Campionato sovietico, Mosca",
   "anno": 1955,
   "livello": 5,
   "temi": [
@@ -2859,7 +2859,7 @@
   "titolo": "Topalov – Smirin",
   "bianco": "Topalov",
   "nero": "Smirin",
-  "luogo": "Rubinstein Memorial, Polanica Zdrój",
+  "luogo": "Memorial Rubinstein, Polanica-Zdrój",
   "anno": 1995,
   "livello": 5,
   "temi": [
@@ -2878,7 +2878,7 @@
   "titolo": "Rotlewi – Rubinstein",
   "bianco": "Rotlewi",
   "nero": "Rubinstein",
-  "luogo": "Lodz",
+  "luogo": "Łódź",
   "anno": 1907,
   "livello": 5,
   "temi": [
@@ -2897,7 +2897,7 @@
   "titolo": "Szabó – Smyslov",
   "bianco": "Szabó",
   "nero": "Smyslov",
-  "luogo": "Alekhine Memorial, Moscow",
+  "luogo": "Memorial Alechin, Mosca",
   "anno": 1956,
   "livello": 5,
   "temi": [
@@ -2918,7 +2918,7 @@
   "titolo": "Keres – Unzicker",
   "bianco": "Keres",
   "nero": "Unzicker",
-  "luogo": "Match, Hamburg",
+  "luogo": "Match, Amburgo",
   "anno": 1956,
   "livello": 5,
   "temi": [
@@ -2935,7 +2935,7 @@
   "titolo": "Gligoric – Rabar",
   "bianco": "Gligoric",
   "nero": "Rabar",
-  "luogo": "Yugoslav Championship",
+  "luogo": "Campionato jugoslavo",
   "anno": 1955,
   "livello": 5,
   "temi": [
@@ -2954,7 +2954,7 @@
   "titolo": "Alekhine – Winter",
   "bianco": "Alekhine",
   "nero": "Winter",
-  "luogo": "London",
+  "luogo": "Londra",
   "anno": 1932,
   "livello": 5,
   "temi": [
@@ -2973,7 +2973,7 @@
   "titolo": "Svidler – Motylev",
   "bianco": "Svidler",
   "nero": "Motylev",
-  "luogo": "European Club Cup, Ohrid",
+  "luogo": "Coppa europea per club, Ocrida",
   "anno": 2009,
   "livello": 5,
   "temi": [
@@ -2990,7 +2990,7 @@
   "titolo": "Kotov – Botvinnik",
   "bianco": "Kotov",
   "nero": "Botvinnik",
-  "luogo": "USSR Championship, Leningrad",
+  "luogo": "Campionato sovietico, Leningrado",
   "anno": 1939,
   "livello": 5,
   "temi": [
@@ -3011,7 +3011,7 @@
   "titolo": "Capablanca – Ilyin-Genevsky",
   "bianco": "Capablanca",
   "nero": "Ilyin-Genevsky",
-  "luogo": "Moscow",
+  "luogo": "Mosca",
   "anno": 1925,
   "livello": 5,
   "temi": [

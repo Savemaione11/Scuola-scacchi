@@ -26,7 +26,40 @@ export function avviaOffline(avvisa) {
     if (primo) return;
     avvisa && avvisa("È pronta una versione nuova della Scuola.", "Aggiorna", () => location.reload());
   });
-  addEventListener("offline", () => avvisa && avvisa("Sei senza Internet: lezioni, esercizi e motore funzionano lo stesso."));
+  /* senza rete: una spia fissa nel menu e un avviso che dice cosa funziona davvero */
+  const segna = () => document.documentElement.classList.toggle("senza-rete", !navigator.onLine);
+  segna();
+  addEventListener("offline", async () => { segna(); avvisa && avvisa(await messaggioSenzaRete(), null, null, 12000); });
+  addEventListener("online", () => { segna(); avvisa && avvisa("Di nuovo in linea."); });
+  /* app installata: alla prima occasione con una buona connessione si scarica anche il resto
+     (puzzle, avversari Maia, caratteri), così funziona tutto anche in viaggio */
+  if (installata()) setTimeout(scaricaInSilenzio, 20000);
+}
+
+/* Cosa si può fare senza rete, in base a quello che è già salvato sul dispositivo. */
+export async function messaggioSenzaRete() {
+  const base = "Sei senza Internet. Lezioni, esercizi, Biblioteca, partite e Stockfish funzionano lo stesso";
+  try {
+    const s = await statoOffline();
+    if (!s.extra) return base + ".";
+    const maia = s.extra.mancanti.some((r) => r.startsWith("dati/gioca/maia/"));
+    const puzzle = s.extra.mancanti.some((r) => r.startsWith("dati/allenamento/puzzle/"));
+    if (!maia && !puzzle) return base + ": hai già tutto sul dispositivo.";
+    const manca = [maia && "gli avversari umani (Maia)", puzzle && "una parte dei puzzle"].filter(Boolean).join(" e ");
+    return `${base}. Mancano ancora ${manca}: scaricali da Profilo › Impostazioni quando torni in linea.`;
+  } catch (e) { return base + "."; }
+}
+
+async function scaricaInSilenzio() {
+  try {
+    const c = navigator.connection;
+    if (!navigator.onLine || (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || "")))) return;
+    const s = await statoOffline();
+    if (!s.pronto || !s.extra || !s.extra.mancanti.length) return;
+    if (localStorage.getItem("profilo.scaricato") === s.versione) return;
+    await scaricaTutto();
+    localStorage.setItem("profilo.scaricato", s.versione);
+  } catch (e) { /* si riproverà alla prossima apertura */ }
 }
 
 /* Elenco dei file del sito, chiesto al service worker. */

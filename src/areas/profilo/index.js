@@ -63,7 +63,7 @@ function testa(){
   const bits=[];
   if(s.n)bits.push(`<span class="pf-fire">${s.n} ${s.n===1?"giorno":"giorni"} di fila</span>`);
   bits.push(p.gen.n?`punteggio ${Math.round(p.gen.r)}`:"punteggio da calcolare");
-  bits.push(`${(pr.done||[]).length} ${(pr.done||[]).length===1?"unità":"unità"} completate`);
+  bits.push(`${(pr.done||[]).length} ${(pr.done||[]).length===1?"lezione completata":"lezioni completate"}`);
   if(s.dal)bits.push(`con noi dal ${dataIt(new Date(s.dal))}`);
   return `<div class="pf-head">
     ${menu(`<img class="pf-av" src="${pezzoUrl("w",av)}" alt="">`,`<div class="pf-avs">${AVATAR.map(t=>`<button type="button" data-av="${t}" aria-label="Scegli questo pezzo"${t===av?' class="on"':""}><img src="${pezzoUrl("w",t)}" alt=""></button>`).join("")}</div>`,"pf-avm")}
@@ -118,8 +118,8 @@ function progressi(){
   return `${ricorda}
    <details class="info"><summary>Come leggere i numeri</summary><div><p>Il <b>punteggio</b> è una stima della tua forza negli esercizi: sale quando risolvi puzzle difficili, scende quando sbagli quelli facili. Parte da circa 1000.</p><p>Il <b>livello per tema</b> dice dove vai forte e dove no. I temi <b>da rinforzare</b> sono quelli sotto la tua media.</p></div></details>
    <div class="pr-grid">
-    <div class="pr-card"><b>${Math.round(p.gen.r)}</b><span>punteggio generale${p.gen.n?` · ${p.gen.n} esercizi`:""}</span>${spark()}</div>
-    <div class="pr-card"><b>${fatte.length}/${disp.length}</b><span>unità della Scuola completate</span></div>
+    <div class="pr-card"><b>${p.gen.n?Math.round(p.gen.r):"–"}</b><span>${p.gen.n?`punteggio generale · ${p.gen.n} esercizi`:"punteggio: si calcola dopo i primi esercizi"}</span>${spark()}</div>
+    <div class="pr-card"><b>${fatte.length}/${disp.length}</b><span>lezioni della Scuola completate</span></div>
    </div>
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
@@ -137,7 +137,7 @@ function progressi(){
 /* ---------------- Salva e trasferisci ---------------- */
 function righe(r){
   const x=[];
-  x.push(`${r.unita} unità`);x.push(`${r.esercizi} esercizi`);
+  x.push(`${r.unita} ${r.unita===1?"lezione":"lezioni"}`);x.push(`${r.esercizi} esercizi`);
   if(r.aperture)x.push(`${r.aperture} linee di repertorio`);
   if(r.partite)x.push(`${r.partite} partite`);
   return x.join(" · ");
