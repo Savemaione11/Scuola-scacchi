@@ -357,3 +357,8 @@ body{background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--a
 h1,h2,h3{letter-spacing:.005em;font-optical-sizing:auto}
 .content h1{font-weight:700}
 .card,.panel,.level,.pr-card,.bcard,.lvcard{box-shadow:0 1px 0 rgba(255,235,200,.04) inset,0 6px 18px rgba(0,0,0,.22)}
+
+/* Livello: nome + fila di pallini che dice quanto è avanzato (src/core/livelli.js) */
+.pips{display:inline-flex;gap:3px;vertical-align:middle;margin-right:2px}
+.pips i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.pips i.on{background:var(--accent)}

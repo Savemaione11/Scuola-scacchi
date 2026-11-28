@@ -9,6 +9,7 @@ import {disponibile} from "../scuola/lessons/index.js";
 import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
 import "./biblioteca.css";
 import {scelta} from "../../core/menu.js";
+import {nomeLivello,pips} from "../../core/livelli.js";
 
 let pulizia=[];
 export async function mount(el,ctx){
@@ -40,12 +41,12 @@ async function argomenti(el){
   const livelli=[...new Set(A.map(a=>a.livello))].sort((a,b)=>a-b);
   el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
    <header class="bhead"><h1>Mappa degli argomenti</h1><p class="lead">Tutto ciò che c’è da imparare, per livello. Toccando un argomento con la lezione pronta la apri.</p></header>
-   ${A.length?`<div class="bfilt">${scelta("lv",[{v:"0",nome:"Tutti i livelli"},...livelli.map(l=>({v:String(l),nome:"Livello "+l}))],"0")}${scelta("pr",[{v:"0",nome:"Tutti gli argomenti"},{v:"1",nome:"Solo con lezione pronta"}],"0")}</div><div id="mappa"></div>`:`<p class="muted">Impossibile caricare la mappa. Riprova più tardi.</p>`}
+   ${A.length?`<div class="bfilt">${scelta("lv",[{v:"t",nome:"Tutti i livelli"},...livelli.map(l=>({v:String(l),nome:nomeLivello(l)}))],"t")}${scelta("pr",[{v:"0",nome:"Tutti gli argomenti"},{v:"1",nome:"Solo con lezione pronta"}],"0")}</div><div id="mappa"></div>`:`<p class="muted">Impossibile caricare la mappa. Riprova più tardi.</p>`}
    </section>`;
   if(!A.length)return;
-  const disegna=()=>{const L=+el.querySelector("#lv").dataset.v,P=el.querySelector("#pr").dataset.v==="1";
-    el.querySelector("#mappa").innerHTML=livelli.filter(l=>!L||l===L).map(l=>{const voci=A.filter(a=>a.livello===l&&(!P||nomeUnita(a)));
-      return voci.length?`<h2 class="mapl">Livello ${l}</h2><div class="plist">${voci.map(a=>{const u=nomeUnita(a);
+  const disegna=()=>{const Lv=el.querySelector("#lv").dataset.v,L=Lv==="t"?null:+Lv,P=el.querySelector("#pr").dataset.v==="1";
+    el.querySelector("#mappa").innerHTML=livelli.filter(l=>L===null||l===L).map(l=>{const voci=A.filter(a=>a.livello===l&&(!P||nomeUnita(a)));
+      return voci.length?`<h2 class="mapl">${nomeLivello(l)}</h2><div class="plist">${voci.map(a=>{const u=nomeUnita(a);
       return `<${u?`a href="#scuola/${u.id}"`:"div"} class="pcard${u?"":" off"}"><b>${esc(a.titolo)}</b><span class="muted">${esc(a.filone)}</span><span class="intro">${esc(a.descrizione)}</span><span class="tags">${u?"<em>Lezione pronta</em>":"<em>In arrivo</em>"}</span></${u?"a":"div"}>`}).join("")}</div>`:""}).join("")||`<p class="muted">Nessun argomento con questi filtri.</p>`};
   el.querySelector(".bfilt").addEventListener("change",disegna);disegna();
 }
@@ -54,7 +55,7 @@ function elenco(el){
   el.innerHTML=`<section class="bib"><p><a class="back" href="#biblioteca">&larr; Biblioteca</a></p>
    <header class="bhead"><h1>Partite storiche</h1><p class="lead">Scegli una partita e sfogliala mossa per mossa. Premi «?» su qualsiasi mossa per capirne il perché.</p></header>
    <div class="plist">${PARTITE.map(p=>`<a class="pcard" href="#biblioteca/partita/${p.id}">
-     <span class="lv">Livello ${p.livello}</span><b>${esc(p.titolo)}</b>
+     <span class="lv">${pips(p.livello)} ${nomeLivello(p.livello)}</span><b>${esc(p.titolo)}</b>
      <span class="who">${esc(p.bianco)} – ${esc(p.nero)}</span><span class="muted">${esc(p.luogo)}, ${p.anno}</span>
      <span class="intro">${esc(p.intro)}</span>
      <span class="tags">${p.temi.map(t=>`<em>${esc(t)}</em>`).join("")}</span></a>`).join("")}</div></section>`;
@@ -72,7 +73,7 @@ function vediPartita(el,p){
      <div class="underboard"><span id="turno" class="turn"></span>
       <span class="ctrl"><button class="btn" id="ini" aria-label="Inizio">&#8676;</button><button class="btn" id="ind" aria-label="Mossa precedente">&larr;</button><button class="btn pri" id="avanti" aria-label="Mossa successiva">&rarr;</button><button class="btn" id="fine" aria-label="Fine">&#8677;</button></span></div></div>
     <div class="sidecol">
-     <div class="panel"><span class="kind">Livello ${p.livello}</span><h2>${esc(p.titolo)}</h2>
+     <div class="panel"><span class="kind">${nomeLivello(p.livello)}</span><h2>${esc(p.titolo)}</h2>
       <p class="muted" style="margin:0 0 6px">${esc(p.bianco)} – ${esc(p.nero)} · ${esc(p.luogo)}, ${p.anno}</p>
       <p>${esc(p.intro)}</p>
       <div class="moves" id="mv" role="group" aria-label="Mosse"></div>

@@ -8,6 +8,7 @@ import * as ing from './ingresso.js';
 import { caricaIndice, caricaTema, piuVicino } from './puzzle.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
+import { nomeLivello } from '../../core/livelli.js';
 
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
@@ -93,7 +94,7 @@ async function ingressoUI(el) {
     const liv = ing.livelloPercorso(t.r);
     prog.innerHTML = '';
     area.innerHTML = `<div class="al-card"><div class="eyebrow">Il tuo punto di partenza</div><div class="al-big">${Math.round(t.r)}</div>
-      <p>Ti consiglio di cominciare dal <b>livello ${liv}</b> del percorso. Giusti: ${esiti.filter(Boolean).length} su ${esiti.length}.</p>
+      <p>Ti consiglio di cominciare dal livello <b>${nomeLivello(liv)}</b> del percorso. Giusti: ${esiti.filter(Boolean).length} su ${esiti.length}.</p>
       <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Comincia ad allenarti</a><a class="btn" href="#scuola">Vai al percorso</a><a class="btn" href="#allenamento">Il mio profilo</a></div></div>`;
   }
   prossima();
