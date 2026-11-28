@@ -13,7 +13,7 @@ let err=0,warn=0;const E=(id,m)=>{err++;console.log(`  ERRORE ${id}: ${m}`)},W=(
 /* motore */
 let proc=null,buf='',waiter=null;
 function avvia(){if(!process.env.SF||proc)return;proc=spawn('node',[process.env.SF]);proc.stdout.on('data',d=>{buf+=d;if(waiter&&/bestmove/.test(buf)){const w=waiter;waiter=null;w()}});proc.stdin.write('uci\n')}
-async function valuta(fen,depth=13){buf='';proc.stdin.write(`position fen ${fen}\ngo depth ${depth}\n`);await new Promise(r=>waiter=r);
+async function valuta(fen,depth=13){if(process.env.DBG)console.log("  valuta",fen);buf='';proc.stdin.write(`position fen ${fen}\ngo depth ${depth}\n`);await new Promise(r=>waiter=r);
   const m=[...buf.matchAll(/score (cp|mate) (-?\d+)/g)].pop();const best=/bestmove (\S+)/.exec(buf)[1];
   const v=m?(m[1]==='mate'?(m[2]>0?1:-1)*(10000-Math.abs(+m[2])):+m[2]):0;return {cp:v,best}}
 /* valore dal punto di vista di chi muove in fen */
@@ -22,7 +22,9 @@ async function perdita(fen,uci){
   if(g.game_over())return {a:a.cp,b:g.in_checkmate()?10000:0,best:a.best};
   const b=await valuta(g.fen());return {a:a.cp,b:-b.cp,best:a.best}}
 
-function fenOk(id,fen,dove){const g=new Chess();if(!g.load(fen)||g.fen().split(' ').slice(0,4).join(' ')!==fen.split(' ').slice(0,4).join(' ')&&!g.validate_fen?.(fen).valid)E(id,`FEN non valida (${dove}): ${fen}`);return g}
+function fenOk(id,fen,dove){
+  {const c=fen.split(' ');if(c.length>=2&&fen.includes('k')&&fen.includes('K')){c[1]=c[1]==='w'?'b':'w';c[3]='-';const h=new Chess();if(h.load(c.join(' '))&&h.in_check())E(id,`posizione illegale (${dove}): il lato che non muove è sotto scacco`)}}
+  const g=new Chess();if(!g.load(fen)||g.fen().split(' ').slice(0,4).join(' ')!==fen.split(' ').slice(0,4).join(' ')&&!g.validate_fen?.(fen).valid)E(id,`FEN non valida (${dove}): ${fen}`);return g}
 function quadrato(id,sq,dove){if(!/^[a-h][1-8]$/.test(sq))E(id,`casa non valida «${sq}» (${dove})`)}
 
 async function passoGioco(id,s,dove,motore){
