@@ -17,12 +17,12 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     <div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
     <div data-fb aria-live="polite"></div>
     <div class="actions"><button class="btn" data-hint ${senzaAiuti ? 'hidden' : ''}>Suggerimento</button>
-    <button class="btn" data-sol ${senzaAiuti ? 'hidden' : ''}>Mostra soluzione</button><span data-next></span></div></div></div>`;
+    <button class="btn" data-sol>${senzaAiuti ? 'Non lo so' : 'Mostra soluzione'}</button><span data-next></span></div></div></div>`;
   const q = s => el.querySelector(s);
   const fb = (c, t) => { q('[data-fb]').innerHTML = `<div class="fb ${c}">${t}</div>`; };
   const board = new Board(q('[data-b]'), {
     fen: pz.fen, orient: lato,
-    onRender: b => { const t = b.game.turn(); q('[data-turno]').innerHTML = `<i style="background:${t === 'w' ? 'var(--fg)' : 'var(--bg)'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`; },
+    onRender: b => { if (!q('[data-turno]')) return; const t = b.game.turn(); q('[data-turno]').innerHTML = `<i style="background:${t === 'w' ? 'var(--fg)' : 'var(--bg)'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`; },
   });
   const t0 = Date.now(); let k = 0, aiuti = 0, sbagliato = false, chiuso = false, timer = null, vivo = true;
 
@@ -30,6 +30,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     if (chiuso) return; chiuso = true; board.interactive = false; board.hl = []; board.render();
     const temi = mostraTemi ? pz.temi.filter(t => TEMI[t]).map(t => TEMI[t]) : [];
     q('[data-titolo]').textContent = giusto ? (aiuti || sbagliato ? 'Risolto, con qualche aiuto' : 'Risolto!') : 'Questa era da rivedere';
+    q('[data-fb]').innerHTML = '';
     if (temi.length) fb(giusto ? 'ok' : 'info', `${giusto ? 'Il tema era' : 'Il tema è'}: ${temi.join(', ')}. Livello del puzzle: ${pz.r}.`);
     fine({ giusto: giusto && !sbagliato, aiuti, secondi: Math.round((Date.now() - t0) / 1000), prossimo: html => { q('[data-next]').innerHTML = html; return q('[data-next]'); } });
   };
@@ -52,7 +53,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     if (uci === atteso || (atteso.length === 4 && uci.slice(0, 4) === atteso) || matto) {
       board.hl = []; mossa(matto && uci !== atteso ? from + to + (mv.promotion || '') : atteso); k = matto ? pz.mosse.length : k + 1;
       if (k >= pz.mosse.length) { termina(true); return; }
-      board.interactive = false; board.render(); fb('ok', 'Esatto, continua…'); rispostaAvversario(); k; 
+      board.interactive = false; board.render(); fb('ok', 'Esatto, continua…'); rispostaAvversario();
       // la risposta avversaria avanza k da sola
     } else {
       sbagliato = true; board.flashSq(to, 'flashbad');

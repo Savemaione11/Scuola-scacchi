@@ -4,7 +4,7 @@ import { ripassa } from './fsrs.js';
 import { leggiProfilo, salvaProfilo, leggiCarte, salvaCarte } from './archivio.js';
 
 /* esito: 0..1 = quota di risposte giuste al primo tentativo nella verifica finale dell'unità.
-   `livello` = punteggio tipico dell'unità (di default 1000 + 300 per livello del percorso). */
+   `livello` = punteggio tipico dell'unità (di default 1000). Restituisce la data (ms) del prossimo ripasso. */
 export function registraUnita(idUnita, temi, esito, livello = 1000) {
   const p = leggiProfilo();
   registra(p, { temi: temi.filter(t => TEMI[t]), rating: livello, esito: esito >= 0.8 ? 1 : esito >= 0.5 ? 0.5 : 0 });
