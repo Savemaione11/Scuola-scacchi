@@ -1,21 +1,27 @@
-.prog h2{margin:28px 0 10px;font-size:1.05rem}
-   .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-   .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:4px}
-   .pcard b{font-size:2rem;color:var(--accent)}
-.pcard span{color:var(--muted);font-size:.9rem}
-.spark{width:100%;height:40px;margin-top:6px}
-   .bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:minmax(110px,1fr) 2fr 44px;gap:10px;align-items:center;font-size:.92rem}
-   .bar i{display:block;height:8px;border-radius:4px;background:var(--surface-2);position:relative}
-.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--accent);border-radius:4px}
-   .bar em{font-style:normal;color:var(--muted);text-align:right}
-   .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--accent-soft);color:var(--fg);padding:8px 12px;border-radius:999px;text-decoration:none;min-height:var(--tap);display:inline-flex;align-items:center;gap:8px}
-.chip em{font-style:normal;color:var(--muted)}
-   .rip{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.rip li{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border-radius:var(--r-md);padding:10px 14px}
-.rip span{color:var(--muted)}
-   .lvls{display:grid;gap:10px}
-.lv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
-.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--accent)}
+/* Progressi. Tutte le regole sono sotto .prog e con prefisso pr-, per non toccare le altre aree. Solo variabili di tokens.css. */
+.prog{display:flex;flex-direction:column;gap:12px}
+.prog h2{margin:var(--sp-3) 0 0;font-size:var(--fs-xl);font-weight:800}
+.prog .lead{margin-bottom:var(--sp-2)}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.pr-card b{font-family:var(--font-display);font-size:34px;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.pr-card span{color:var(--muted);font-size:var(--fs-s)}
+.pr-spark{width:100%;height:40px;margin-top:6px}
+.pr-bars{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.pr-bar{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 48px;gap:12px;align-items:center;font-size:var(--fs-m)}
+.pr-bar i{display:block;height:10px;border-radius:99px;background:var(--surface-2);position:relative;overflow:hidden}
+.pr-bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--accent);border-radius:99px}
+.pr-bar em{font-style:normal;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pr-chip{background:var(--accent-soft);color:var(--fg);padding:0 16px;border-radius:999px;text-decoration:none;min-height:var(--tap);display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.pr-chip em{font-style:normal;color:var(--muted)}
+.pr-rip{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pr-rip li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:var(--tap);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:0 16px}
+.pr-rip span{color:var(--muted);font-size:var(--fs-s)}
+.pr-lvls{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.pr-lv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:6px 0}
+.pr-lv b{font-weight:600;grid-row:1;grid-column:1}
+.pr-lv>span{grid-row:1;grid-column:2;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
+.pr-meter{grid-row:2;grid-column:1/-1;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.pr-meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+@media (max-width:520px){.pr-bar{grid-template-columns:1fr 48px}.pr-bar i{grid-column:1/-1;grid-row:2}.pr-bar em{grid-row:1;grid-column:2}}
