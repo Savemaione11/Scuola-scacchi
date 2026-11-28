@@ -2315,5 +2315,122 @@
   ],
   "descrizione": "Il metodo della scala: una Torre chiude una traversa, laltra dà scacco, poi si scambiano i ruoli.",
   "spiegazione": "Il matto con due Torri è il più semplice dei matti di base: le Torri lavorano da sole e il Re può restare dov'è. Una Torre chiude una traversa e il Re avversario non può attraversarla; l'altra dà scacco sulla traversa successiva e lo ricaccia indietro. Poi si scambiano i ruoli: quella che dava scacco chiude, quella che chiudeva avanza e dà il nuovo scacco. Traversa dopo traversa, come una scala, il Re arriva al bordo. Il matto arriva quando il Re è sul bordo, una Torre dà scacco sull'ultima traversa e l'altra controlla quella accanto.\n\nBasta una regola per le Torri sotto attacco: se il Re avversario si avvicina a una Torre, la si sposta all'altro capo della stessa traversa, lontano da lui. Così continua a chiudere ed è fuori portata. Non serve difenderla con l'altra Torre, complicherebbe tutto. Le Torri devono restare lontane dal Re. Con questo metodo il matto arriva in meno di quindici mosse da qualsiasi posizione.\n\nL'unico pericolo è lo stallo: quando il Re è sul bordo, ogni mossa che non dà scacco deve lasciargli almeno una casa libera. Prima di muovere ci si chiede: la mia mossa dà scacco? Se no, il Re ha ancora una casa? Errori tipici: dare scacchi a caso senza prima chiudere una traversa, avvicinare le Torri al Re, difendere la Torre attaccata invece di spostarla."
+ },
+ {
+  "id": "scacco-doppio",
+  "titolo": "Lo scacco doppio",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "scacco-scoperta"
+  ],
+  "temi": [
+   "discoveredAttack"
+  ],
+  "descrizione": "Due pezzi danno scacco insieme: il Re non può che muoversi.",
+  "spiegazione": "Nello scacco doppio due pezzi danno scacco nello stesso momento. Non si può catturare né interporre contro entrambi con una sola mossa, quindi il Re deve muoversi, qualunque sia la forza degli altri pezzi. Nasce quasi sempre da uno scacco di scoperta: il pezzo che si sposta dà scacco da solo e libera la linea di un altro pezzo che dà scacco a sua volta.\n\nPer questo è così pericoloso. Chi lo subisce non ha scelta: perde la possibilità di difendere ciò che stava difendendo, e spesso il Re finisce su una casa dove arriva il matto. Per trovarlo si cerca un pezzo dietro al quale ne sta un altro puntato sul Re, e una mossa del pezzo davanti che dia scacco a sua volta."
+ },
+ {
+  "id": "sovraccarico",
+  "titolo": "Il sovraccarico",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "attacco-al-difensore"
+  ],
+  "temi": [
+   "deflection",
+   "capturingDefender"
+  ],
+  "descrizione": "Un difensore con due compiti non può svolgerli entrambi: se ne attacca uno, l'altro cade.",
+  "spiegazione": "Un pezzo è sovraccarico quando deve difendere due cose insieme e non può farlo con una mossa sola. Un pezzo che difende un pedone e controlla anche una casa di matto, una Torre che protegge due pezzi, una Donna che copre la prima traversa e un Alfiere: se si colpisce uno dei due compiti, l'altro resta scoperto.\n\nPer trovare un sovraccarico si guarda ogni pezzo avversario e ci si chiede: che cosa difende? Se la risposta è più di una cosa, si cerca il modo di costringerlo a muoversi, di solito con una cattura o uno scacco che il difensore non può ignorare. È parente della deviazione: la differenza è che qui il pezzo non viene mandato via, ma messo davanti a due richieste contemporanee."
+ },
+ {
+  "id": "autoblocco",
+  "titolo": "L'autoblocco",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "matto-in-due"
+  ],
+  "temi": [
+   "mateIn2"
+  ],
+  "descrizione": "Un pezzo dell'avversario chiude la fuga al suo stesso Re: si sfrutta con un matto.",
+  "spiegazione": "Si parla di autoblocco quando un pezzo del Re avversario occupa una casa di fuga del suo stesso Re. Con il Re già stretto dai propri pezzi, un matto che sembrerebbe impossibile diventa possibile. Spesso si provoca l'autoblocco con un sacrificio: si offre un pezzo che l'avversario deve catturare, e il pezzo che cattura finisce su una casa che chiude il Re.\n\nPer riconoscerlo si guarda dove può scappare il Re e quali di quelle case sono occupate da suoi pezzi: ogni pezzo vicino al Re è un aiuto in più per chi attacca. Il matto del corridoio e il matto soffocato sono i casi più noti."
+ },
+ {
+  "id": "demolizione-arrocco",
+  "titolo": "Demolire la copertura dell'arrocco",
+  "livello": 4,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "attacco-re-base",
+   "sovraccarico"
+  ],
+  "temi": [
+   "sacrifice",
+   "exposedKing"
+  ],
+  "descrizione": "Un sacrificio distrugge i pedoni davanti al Re e apre la strada ai pezzi.",
+  "spiegazione": "I pedoni davanti al Re arroccato sono il suo scudo. Un sacrificio che li distrugge, di solito un pezzo dato per due o tre pedoni o per aprire una colonna, lascia il Re scoperto e i pezzi attaccanti possono entrare. Il classico è il sacrificio dell'Alfiere in h7 contro il Re arroccato corto, ma lo stesso principio vale con una Torre in g7 o un Cavallo in f7.\n\nPrima di sacrificare ci si assicura di avere tre cose: abbastanza pezzi vicino al Re avversario, una continuazione concreta dopo la cattura e la possibilità di impedire al Re di fuggire. Se manca una delle tre, il sacrificio resta un regalo."
+ },
+ {
+  "id": "mossa-intermedia",
+  "titolo": "La mossa intermedia",
+  "livello": 4,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "combinazioni-due-mosse"
+  ],
+  "temi": [
+   "crushing"
+  ],
+  "descrizione": "Prima di fare la mossa attesa se ne gioca un'altra, più forte, che cambia il conto.",
+  "spiegazione": "La mossa intermedia, detta anche zwischenzug, è una mossa inattesa che si gioca prima della risposta che l'avversario aspetta. Di solito è uno scacco o una minaccia più forte che costringe l'avversario a rispondere, e solo dopo si fa la ripresa o la cattura che si doveva fare.\n\nSi trova quando, in una sequenza di catture, si è tentati di riprendere subito. Prima di farlo si chiede: c'è uno scacco, una cattura o una minaccia che posso inserire prima? Spesso la ripresa resta valida anche dopo, e nel frattempo si è guadagnato qualcosa, per esempio un pezzo che non può più muoversi o un tempo."
+ },
+ {
+  "id": "sfondamento-pedoni",
+  "titolo": "Promozione e sfondamento di pedoni",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "pedone-passato"
+  ],
+  "temi": [
+   "promotion",
+   "advancedPawn"
+  ],
+  "descrizione": "Un'avanzata di pedone crea una minaccia decisiva: promuovere o aprire una breccia.",
+  "spiegazione": "Uno sfondamento di pedoni è un'avanzata, di solito con un sacrificio, che apre la strada a un pedone verso la promozione. Con tre pedoni contro tre, per esempio, si sacrifica un pedone per creare un passato che nessuno riesce a fermare. La promozione stessa è una minaccia così forte che i pezzi avversari devono occuparsene a ogni mossa.\n\nPer trovarlo si contano le mosse necessarie al pedone e quelle del Re avversario per fermarlo, si vede se un sacrificio apre un varco e si controlla che la Donna promossa non sia subito catturata. In molte combinazioni si promuove con scacco, e questo decide."
+ },
+ {
+  "id": "risorse-di-patta",
+  "titolo": "Le risorse di patta",
+  "livello": 4,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "patta",
+   "scacco-matto"
+  ],
+  "temi": [
+   "equality"
+  ],
+  "descrizione": "Quando si sta peggio, una combinazione può forzare lo scacco perpetuo o lo stallo.",
+  "spiegazione": "Una posizione peggiore non è una posizione persa. Se si cerca bene, spesso c'è una risorsa che forza la patta: lo scacco perpetuo, quando la Donna dà scacchi da cui il Re non può uscire; lo stallo, quando si sacrifica tutto per lasciare l'avversario senza mosse legali; la fortezza, in cui l'avversario non riesce a entrare.\n\nBisogna pensarci prima di rassegnarsi: quando si è sotto di materiale, si guarda sempre se il Re avversario è esposto, se la propria Donna può dare scacchi continui e se esiste una casa dove un pezzo può restare al sicuro. E quando si è in vantaggio, si controlla che l'avversario non abbia queste risorse."
+ },
+ {
+  "id": "apertura-di-linea",
+  "titolo": "L'apertura di linee",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "sgombero"
+  ],
+  "temi": [
+   "clearance"
+  ],
+  "descrizione": "Si toglie un ostacolo perché un pezzo a lungo raggio possa agire lungo una colonna o una diagonale.",
+  "spiegazione": "L'apertura di linea toglie di mezzo un ostacolo, un pedone o un pezzo proprio, perché un pezzo a lungo raggio possa agire sulla linea che si libera. Si differenzia dallo sgombero di una casa, in cui ciò che conta è la casa lasciata libera per un altro pezzo: qui conta la linea.\n\nSi riconosce quando una Torre, un Alfiere o una Donna sono puntati su un bersaglio ma c'è un ostacolo in mezzo. La domanda è come toglierlo guadagnando tempo, con uno scacco, una cattura o una minaccia più forte, così l'avversario non può reagire."
  }
 ]
