@@ -121,17 +121,17 @@ function progressi(){
     <div class="pr-card"><b>${Math.round(p.gen.r)}</b><span>punteggio generale${p.gen.n?` · ${p.gen.n} esercizi`:""}</span>${spark()}</div>
     <div class="pr-card"><b>${fatte.length}/${disp.length}</b><span>unità della Scuola completate</span></div>
    </div>
-   <div class="pf-box pf-azz"><div><h2>Ricominciare da zero</h2><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div>
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
-     :`<p class="muted">Ancora nessun tema valutato. <a href="#allenamento">Allenati</a></p>`}
+     :`<div class="vuoto"><span class="ve" aria-hidden="true">📊</span><p>Qui vedrai quanto sei forte in ogni tema, dalla tattica ai finali. Bastano pochi puzzle.</p><a class="btn pri" href="#allenamento/puzzle">Fai i primi puzzle</a></div>`}
    ${deboli.length?`<h2>Da rinforzare</h2><div class="pr-chips">${deboli.map(d=>`<a class="pr-chip" href="#allenamento">${esc(d.nome)} <em>${d.r}</em></a>`).join("")}</div>`:""}
    <h2>Prossimi ripassi</h2>
    ${scad.length?`<ul class="pr-rip">${scad.map(([id,s])=>`<li><a href="#scuola/${id}">${esc(nome(id))}</a><span>${giorni(s)}</span></li>`).join("")}</ul>`
      :`<p class="muted">Nessun ripasso in programma.</p>`}
    <h2>Percorso della Scuola</h2>
    <div class="pr-lvls">${CAPITOLI.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
-     return `<div class="pr-lv"><b>${l.n}. ${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>`;
+     return `<div class="pr-lv"><b>${l.n}. ${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>
+   <div class="pf-box pf-azz"><div><h2>Ricominciare da zero</h2><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div>`;
 }
 
 /* ---------------- Salva e trasferisci ---------------- */
