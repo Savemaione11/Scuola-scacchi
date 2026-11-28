@@ -13,6 +13,7 @@ import {TEMI,debolezze} from "../allenamento/profilo.js";
 import {leggiProfilo,leggiCarte} from "../allenamento/archivio.js";
 import {TUTTE,LEVELS} from "../scuola/curriculum.js";
 import {disponibile} from "../scuola/lessons/index.js";
+import {apriAzzera} from "../allenamento/azzera.js";
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const giorni=ms=>{const d=Math.ceil((ms-Date.now())/864e5);return d<=0?"da ripassare ora":d===1?"domani":`tra ${d} giorni`};
@@ -84,6 +85,7 @@ function disegna(scheda){
   legaTesta(scheda);
   if(scheda==="salva")legaSalva();
   if(scheda==="impostazioni")legaImpostazioni();
+  const az=el.querySelector("#pfAzz");if(az)az.onclick=()=>apriAzzera();
 }
 
 function legaTesta(scheda){
@@ -119,6 +121,7 @@ function progressi(){
     <div class="pr-card"><b>${Math.round(p.gen.r)}</b><span>punteggio generale${p.gen.n?` · ${p.gen.n} esercizi`:""}</span>${spark()}</div>
     <div class="pr-card"><b>${fatte.length}/${disp.length}</b><span>unità della Scuola completate</span></div>
    </div>
+   <div class="pf-box pf-azz"><div><h2>Ricominciare da zero</h2><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div>
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
      :`<p class="muted">Ancora nessun tema valutato. <a href="#allenamento">Allenati</a></p>`}

@@ -198,7 +198,9 @@ async function riepilogo(main) {
   const tile = c => `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="e" aria-hidden="true">${c.emoji}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
       <span class="st">${statoSezione(p, c)}</span>
-      ${c.temi ? `<span class="al-chips">${temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => `<i>${esc(TEMI[t])}</i>`).join('')}</span>` : ''}</a>`;
+      <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
+        : c.id === 'puzzle' ? ['Su misura', 'Puzzle del giorno', 'Test d’ingresso', 'Per argomento']
+        : [`Puzzle: ${conta.puzzle}`, `Finali: ${conta.finali}`, `Aperture: ${conta.aperture}`, `Lezioni: ${conta.unita}`]).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
   const fase = id => tile(categoria(id));
   const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n >= 3);
   const forti = deb.slice().sort((a, b) => b.r - a.r).slice(0, 3), deboli = deb.filter(x => x.dist > 40).slice(0, 3);
@@ -227,9 +229,7 @@ async function riepilogo(main) {
     ${deb.length ? `<div class="al-card"><h2>Punti forti e da rinforzare</h2><div class="al-fd">
       <div><h3>Forti</h3>${forti.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('')}</div>
       <div><h3>Da rinforzare</h3>${deboli.length ? deboli.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('') : '<p class="al-note">Nessun tema sotto il tuo livello: ottimo.</p>'}</div></div></div>` : ''}
-    <div class="al-piede"><button type="button" class="btn" data-azzera>Azzera statistiche o livello</button></div>
   </section>`;
-  main.querySelector('[data-azzera]').onclick = () => apriAzzera();
   puzzleDelGiorno().then(g => {
     const a = main.querySelector('[data-giorno]');
     if (!a || !vivo(a)) return;
@@ -258,10 +258,10 @@ async function paginaSezione(main, cat) {
   if (cat.id === 'calcolo') {
     const s = cieca.datiCieca();
     extra = `<h2 class="al-h2">Scacchiera a mente</h2><div class="al-temi">
-      <a class="al-tema grande" href="#allenamento/cieca/mosse"><span class="e" aria-hidden="true">🙈</span><b>Seguire le mosse</b>
+      <a class="al-tema grande" href="#allenamento/cieca/mosse"><span class="al-prev pronta" aria-hidden="true">${mini('r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', 'w')}<span>Guarda bene… poi la scacchiera sparisce</span></span><span class="e" aria-hidden="true">🙈</span><b>Seguire le mosse</b>
         <span class="d">Guardi una posizione di una partita vera, poi la scacchiera sparisce e ti leggo alcune mosse. Alla fine: dov’è finito un pezzo?</span>
         <span class="st"><span>${s.prove ? `${s.n} mosse alla volta · record ${s.migliore || s.n}` : 'Da scoprire'}</span><small>${s.prove ? `${s.giuste} giuste su ${s.prove}` : 'Si parte da 3 mosse'}</small></span></a>
-      <a class="al-tema grande" href="#allenamento/cieca/colori"><span class="e" aria-hidden="true">⬛</span><b>Colore delle case</b>
+      <a class="al-tema grande" href="#allenamento/cieca/colori"><span class="al-prev pronta al-prev-casa" aria-hidden="true">${mini('8/8/8/8/8/8/8/8 w - - 0 1', 'w')}<span>e4 è chiara o scura?</span></span><span class="e" aria-hidden="true">⬛</span><b>Colore delle case</b>
         <span class="d">Dieci domande veloci: di che colore è e4? E h7? È la base per vedere le diagonali senza scacchiera.</span>
         <span class="st"><span>${s.colori ? `Record: ${s.colori} su 10` : 'Da scoprire'}</span><small>Riscaldamento</small></span></a></div>
       <details class="info"><summary>Come allenare il calcolo</summary><div>
@@ -316,10 +316,8 @@ async function paginaPuzzle(main) {
       <p>Il <b>test d’ingresso</b> serve a trovare il tuo livello di partenza, non è un voto. Poi ogni puzzle sposta un poco il tuo punteggio, tema per tema.</p>
       <p>I <b>puzzle su misura</b> scelgono il tema in cui hai più bisogno e una difficoltà con cui riesci circa tre volte su quattro: abbastanza difficili da insegnarti qualcosa.</p>
       <p>Ogni puzzle sbagliato torna nel <b>ripasso</b> dopo pochi giorni, poi sempre più di rado, finché non lo sai.</p></div></details>
-    <div class="al-piede"><button type="button" class="btn" data-azzera>Azzera statistiche o livello</button></div>
   </section>`;
   collegaSfida(main);
-  main.querySelector('[data-azzera]').onclick = () => apriAzzera();
   puzzleDelGiorno().then(g => {
     const a = main.querySelector('[data-giorno]');
     if (!a || !vivo(a)) return;
@@ -350,47 +348,6 @@ function paginaRipasso(main) {
       <p>Quello che si impara si dimentica in fretta, se non lo si rivede. Il ripasso lo riporta davanti <b>proprio quando stai per dimenticarlo</b>: la prima volta dopo pochi giorni, poi dopo settimane, poi dopo mesi.</p>
       <p>Bastano pochi minuti al giorno. Se sbagli, l’esercizio torna presto; se lo sai bene, si allontana.</p></div></details>
   </section>`;
-}
-
-/* ---------- reset ---------- */
-const CIECA0 = { n: 3, migliore: 0, giuste: 0, prove: 0, colori: 0 };
-function apriAzzera() {
-  const d = document.createElement('dialog');
-  d.className = 'al-dlg';
-  const voce = (n, t, s, on) => `<label class="al-chk"><input type="checkbox" name="${n}"${on ? ' checked' : ''}><span><b>${t}</b><small>${s}</small></span></label>`;
-  d.innerHTML = `<form method="dialog">
-    <h2>Che cosa vuoi azzerare?</h2>
-    ${voce('livello', 'Il tuo livello', 'Riparti da Principiante e puoi rifare il test d’ingresso.', true)}
-    ${voce('temi', 'Le statistiche per tema', 'I punti forti e deboli ripartono da zero.', true)}
-    ${voce('visti', 'I puzzle già visti', 'Possono tornare a capitare.', false)}
-    ${voce('ripassi', 'I ripassi dei puzzle', 'Gli errori in programma non tornano più.', false)}
-    ${voce('finali', 'I finali teorici', 'Tutti tornano «da fare».', false)}
-    ${voce('cieca', 'Il calcolo alla cieca', 'Si riparte da 3 mosse.', false)}
-    ${voce('aperture', 'Il ripasso delle aperture', 'Le linee restano nei preferiti, ma la memoria riparte da zero.', false)}
-    <p class="al-note">Le lezioni della Scuola non si toccano.</p>
-    <div class="al-actions"><button class="btn" value="no">Annulla</button><button class="btn al-danger" value="si">Azzera</button></div>
-  </form>`;
-  document.body.append(d);
-  d.addEventListener('click', e => { if (e.target === d) d.close('no'); });
-  d.addEventListener('close', () => {
-    const f = new FormData(d.querySelector('form'));
-    const sel = new Set(f.keys());
-    d.remove();
-    if (d.returnValue !== 'si' || !sel.size) return;
-    salvaCopia();
-    const p = leggiProfilo();
-    if (sel.has('livello')) { p.gen = { r: 1000, n: 0 }; p.storia = []; archivio.set('ingresso', null); }
-    if (sel.has('temi')) p.temi = {};
-    salvaProfilo(p);
-    if (sel.has('visti')) salvaVisti([]);
-    if (sel.has('ripassi')) { const cs = leggiCarte(); for (const k of Object.keys(cs)) if (k.startsWith('p:')) delete cs[k]; salvaCarte(cs); }
-    if (sel.has('finali')) archivio.set('finali', {});
-    if (sel.has('cieca')) archivio.set('cieca', CIECA0);
-    if (sel.has('aperture')) store.set('aperture.carte', {});
-    avviso('Fatto: l’allenamento è stato azzerato.', 'Annulla', () => { if (annullaCaricamento()) location.reload(); }, 10000);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
-  d.showModal();
 }
 
 /* ---------- test d'ingresso ---------- */
