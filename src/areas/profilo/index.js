@@ -11,7 +11,7 @@ import * as O from "../../core/offline.js";
 import * as S from "../../core/sinc.js";
 import {TEMI,debolezze} from "../allenamento/profilo.js";
 import {leggiProfilo,leggiCarte} from "../allenamento/archivio.js";
-import {TUTTE,LEVELS} from "../scuola/curriculum.js";
+import {TUTTE,CAPITOLI} from "../scuola/curriculum.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {apriAzzera} from "../allenamento/azzera.js";
 
@@ -129,9 +129,9 @@ function progressi(){
    <h2>Prossimi ripassi</h2>
    ${scad.length?`<ul class="pr-rip">${scad.map(([id,s])=>`<li><a href="#scuola/${id}">${esc(nome(id))}</a><span>${giorni(s)}</span></li>`).join("")}</ul>`
      :`<p class="muted">Nessun ripasso in programma.</p>`}
-   <h2>Percorso per livelli</h2>
-   <div class="pr-lvls">${LEVELS.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
-     return `<div class="pr-lv"><b>${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>`;
+   <h2>Percorso della Scuola</h2>
+   <div class="pr-lvls">${CAPITOLI.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
+     return `<div class="pr-lv"><b>${l.n}. ${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>`;
 }
 
 /* ---------------- Salva e trasferisci ---------------- */
