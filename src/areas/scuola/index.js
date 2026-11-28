@@ -138,7 +138,6 @@ function renderMap(app){
   let h=`<p style="margin:0 0 14px"><a class="back" href="#scuola">&larr; Oggi</a></p><section class="hero"><div><div class="eyebrow">Il tuo percorso</div><h1>Dalla prima mossa al gioco da maestro</h1>
    <p class="lead">Sette livelli, ognuno fatto di unità brevi: teoria, esercizi guidati, partite storiche e verifica. Ciò che sbagli torna in ripasso al momento giusto.</p></div>
    <div class="stat"><div><b>${done}/${LEVELS.reduce((a,l)=>a+l.u.length,0)}</b><span>unità completate</span></div><div><b>${due}</b><span>ripassi di oggi</span></div></div></section>
-   <div class="tracks" aria-label="Filoni">${TRACKS.map((t,i)=>`<span class="chip${i===0?' on':''}">${t}</span>`).join('')}</div>
    <div class="levels">`;
   let prossimaVista=false,inPreparazione=false;
   LEVELS.forEach(l=>{

@@ -285,3 +285,49 @@ a.on .ni{transform:scale(1.08)}
 
 /* scacchiere piccole: cornice più sottile */
 .miniboard,.ap-mini .boardbox{box-shadow:0 0 0 3px #5e3b22,0 0 0 4px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.35)}
+
+/* ---- Menu a comparsa e scelte a tendina (src/core/menu.js) ---- */
+.mnu{position:relative;display:inline-block}
+.mnu-b{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--tap);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r-md);padding:0 14px;font-weight:600;font-size:var(--fs-m)}
+.mnu-b:hover{background:var(--surface-2)}
+.mnu.open .mnu-b{border-color:var(--accent)}
+.mnu-c{width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);opacity:.7;flex:none}
+.mnu.open .mnu-c{transform:rotate(225deg)}
+.mnu.sel{display:block}
+.mnu.sel .mnu-b{width:100%}
+.mnu-l{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:100%;width:max-content;max-width:min(340px,calc(100vw - 32px));max-height:min(60vh,420px);overflow:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.mnu.open .mnu-l{display:block}
+.mnu.sel .mnu-l{width:100%;max-width:none}
+.mnu-l>button,.mnu-l>a{display:flex;width:100%;min-height:var(--tap);align-items:center;gap:8px;text-align:left;border:0;background:none;color:var(--fg);border-radius:var(--r-sm);padding:8px 12px;font-size:var(--fs-m);font-weight:600;text-decoration:none}
+.mnu-l>button:hover,.mnu-l>a:hover{background:var(--surface)}
+.mnu-l>button:disabled{opacity:.45}
+.mnu-o{flex-direction:column;align-items:flex-start!important;gap:2px!important}
+.mnu-o small{color:var(--muted);font-weight:400;font-size:var(--fs-s);line-height:1.35}
+.mnu-o.on{background:var(--accent-soft)!important}
+.mnu-g{padding:8px 12px 4px;color:var(--muted);font-size:var(--fs-s);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mnu.dx .mnu-l{left:auto;right:0}
+/* Spiegazione a scomparsa «Come funziona» */
+details.info{margin:var(--sp-3) 0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+details.info>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 14px;font-weight:600;color:var(--fg)}
+details.info>summary::-webkit-details-marker{display:none}
+details.info>summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:var(--fs-s)}
+details.info>summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details.info[open]>summary::after{transform:rotate(225deg)}
+details.info>div{padding:0 14px 14px;color:var(--muted);line-height:1.55}
+details.info>div p{margin:0 0 8px}
+details.info>div p:last-child{margin:0}
+
+/* Lezione su telefono: barra dei passi + menu «Passi» al posto dei dieci pulsanti */
+.stp-mini{display:none}
+@media (max-width:900px){
+  .lesson .steps{display:none}
+  .stp-mini{display:block;margin:0 0 var(--sp-3)}
+  .stp-bar{display:flex;gap:4px;margin-bottom:var(--sp-2)}
+  .stp-bar i{flex:1;height:6px;border-radius:3px;background:var(--surface-2)}
+  .stp-bar i.ok{background:var(--ok)}
+  .stp-bar i.on{background:var(--accent)}
+  .stp-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+  .stp-t{color:var(--muted);font-size:var(--fs-s)}
+  .stp-t b{color:var(--fg)}
+  .stp-row .mnu-l>button.on{background:var(--accent-soft);color:var(--accent)}
+}

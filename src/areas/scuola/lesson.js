@@ -8,6 +8,7 @@ import {store} from "../../core/store.js";
 import {it} from "../../core/notation.js";
 import {img3d} from "../../core/icons.js";
 import {registraUnita} from "../allenamento/api.js";
+import {menu as tendina} from '../../core/menu.js';
 const $=s=>document.querySelector(s);
 const INIZIO='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 let app=null;
@@ -23,14 +24,18 @@ export function startLesson(el,unit,ctx={}){
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
   app.innerHTML=`<div class="lhead"><a class="back" href="#scuola/mappa">&larr; Percorso</a><div><div class="eyebrow">Livello ${U.livello}${X.livelloNome?' · '+X.livelloNome:''}</div><h1>${U.titolo}</h1></div></div>
    <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span><button class="btn" id="snd" aria-pressed="${Sound.on}" style="padding:4px 10px;font-size:13px">${Sound.on?'Suoni attivi':'Suoni spenti'}</button></div></div>
-   <div class="sidecol"><div class="steps" id="steps"></div><div class="panel" id="panel"></div></div></div>`;
+   <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
   $('#snd').onclick=e=>{Sound.on=!Sound.on;store.set('scuola.suoni',Sound.on);e.target.textContent=Sound.on?'Suoni attivi':'Suoni spenti';e.target.setAttribute('aria-pressed',Sound.on);if(Sound.on)Sound.play('move')};
   showStep(0);
 }
 function stepNav(){
   $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="${i===L.i?'on':(L.results[i]!==undefined?'ok':'')}" data-i="${i}" aria-label="Passo ${i+1}: ${s.title}">${i+1}. ${s.kind}</button>`).join('');
-  $('#steps').querySelectorAll('button').forEach(b=>b.onclick=()=>showStep(+b.dataset.i));
+  /* telefono: una barra di avanzamento e un menu a comparsa con tutti i passi */
+  const voci=STEPS.map((s,i)=>`<button type="button" class="${i===L.i?'on':''}" data-i="${i}">${i+1}. ${s.kind}${L.results[i]!==undefined?' ✓':''}</button>`).join('');
+  $('#stpm').innerHTML=`<div class="stp-bar" aria-hidden="true">${STEPS.map((s,i)=>`<i class="${i===L.i?'on':(L.results[i]!==undefined||i<L.i?'ok':'')}"></i>`).join('')}</div>
+    <div class="stp-row"><span class="stp-t">Passo ${L.i+1} di ${STEPS.length} · <b>${STEPS[L.i].kind}</b></span>${tendina('Passi',voci,'dx')}</div>`;
+  app.querySelectorAll('#steps button,#stpm .mnu-l button').forEach(b=>b.onclick=()=>showStep(+b.dataset.i));
 }
 function resetBoard(fen,orient){const b=L.board;b.orient=orient||'w';b.arrows=[];b.hl=[];b.interactive=false;b.onMove=null;b.onClick=null;b.setFen(fen)}
 function nextBtn(label){return `<button class="btn pri" id="next">${label||'Avanti'} &rarr;</button>`}

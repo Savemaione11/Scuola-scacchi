@@ -1,5 +1,6 @@
 /* Area «Allenamento»: test d'ingresso, puzzle adattivi per tema, ripasso dilazionato (FSRS), profilo delle debolezze. */
 import './allenamento.css';
+import { menu } from '../../core/menu.js';
 import { giocaPuzzle } from './sessione.js';
 import { ripassa, votoPuzzle } from './fsrs.js';
 import { registra, debolezze, TEMI } from './profilo.js';
@@ -43,9 +44,13 @@ async function casa(el) {
       <div class="stat"><div><b>${fatto || p.gen.n ? generale : '–'}</b><span>il tuo livello</span></div><div><b>${scaduti}</b><span>ripassi di oggi</span></div></div></div>
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app: appena ci sono, qui si accendono tutti i pulsanti.</div>'}
     <div class="al-actions">
-      <a class="btn pri" href="#allenamento/allenati">Allenati adesso</a>
-      <a class="btn${fatto ? '' : ' pri'}" href="#allenamento/ingresso">${fatto ? 'Rifai il test d’ingresso' : 'Fai il test d’ingresso (12 puzzle)'}</a>
-      <a class="btn" href="#allenamento/ripasso">Ripasso${scaduti ? ` (${scaduti})` : ''}</a></div>
+      ${fatto ? '<a class="btn pri" href="#allenamento/allenati">Allenati adesso</a>' : '<a class="btn pri" href="#allenamento/ingresso">Comincia dal test (12 puzzle)</a>'}
+      ${scaduti ? `<a class="btn" href="#allenamento/ripasso">Ripasso (${scaduti})</a>` : ''}
+      ${menu('Altro', `${fatto ? '<a href="#allenamento/ingresso">Rifai il test d’ingresso</a>' : '<a href="#allenamento/allenati">Allenati adesso</a>'}${scaduti ? '' : '<a href="#allenamento/ripasso">Ripasso</a>'}`, 'dx')}</div>
+    <details class="info"><summary>Come funziona</summary><div>
+      <p>Il <b>test d’ingresso</b> sono 12 puzzle che si adattano a come rispondi: serve a trovare il tuo livello di partenza, non è un voto.</p>
+      <p>Poi <b>Allenati adesso</b> ti propone puzzle del tema in cui hai più bisogno, sempre alla tua misura.</p>
+      <p>Gli errori tornano nel <b>ripasso</b> al momento giusto: ogni puzzle sbagliato ricompare dopo pochi giorni, poi dopo sempre di più, finché non lo sai.</p></div></details>
     <div class="al-card"><h3>I tuoi temi</h3>${deb.length ? barre(deb.slice().sort((a, b) => b.n - a.n).slice(0, 12)) :
       '<p class="al-note">Ancora nessun dato. Dopo il test d’ingresso e qualche puzzle qui vedi, tema per tema, dove sei forte e dove no.</p>'}</div>
     ${deb.filter(x => x.dist > 80 && x.fiducia > .3).length ? `<div class="al-card"><h3>Da rinforzare</h3><p class="al-note">Questi temi sono sotto il tuo livello generale. Un click e ti propongo solo quelli.</p>
