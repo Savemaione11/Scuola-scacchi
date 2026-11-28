@@ -4,7 +4,7 @@ import { store } from '../../core/store.js';
 
 const CHIAVE = 'gioca.tablebase';
 const URL_TB = 'https://tablebase.lichess.ovh/standard';
-let cache = null, ultima = 0;
+let cache = null, ultima = 0, pausa = 0;
 
 function carica() { if (!cache) cache = store.get(CHIAVE, {}); return cache; }
 function salva() {
@@ -21,11 +21,14 @@ export async function interroga(fen) {
   const chiave = fen.split(' ').slice(0, 4).join(' ');
   const c = carica();
   if (c[chiave] !== undefined) return c[chiave];
+  if (Date.now() < pausa) return null;   // dopo un errore di rete si riprova solo fra un po'
   try {
     const attesa = 150 - (Date.now() - ultima); if (attesa > 0) await new Promise((r) => setTimeout(r, attesa));
     ultima = Date.now();
-    const r = await fetch(`${URL_TB}?fen=${encodeURIComponent(fen)}`);
-    if (!r.ok) return null;
+    const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tm = ac && setTimeout(() => ac.abort(), 5000);
+    const r = await fetch(`${URL_TB}?fen=${encodeURIComponent(fen)}`, ac ? { signal: ac.signal } : undefined).finally(() => tm && clearTimeout(tm));
+    if (!r.ok) { if (r.status >= 500 || r.status === 403 || r.status === 429) pausa = Date.now() + 30000; return null; }
     const j = await r.json();
     const out = {
       cat: j.category, dtm: j.dtm ?? null, dtz: j.dtz ?? null,
@@ -33,7 +36,7 @@ export async function interroga(fen) {
     };
     c[chiave] = out; salva();
     return out;
-  } catch { return null; }
+  } catch { pausa = Date.now() + 30000; return null; }
 }
 
 // Categoria vista da chi muove -> probabilità di vittoria equivalente
