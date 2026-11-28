@@ -27,3 +27,10 @@ export function leggiRichiesta() {
  * Oppure: await sp.perche(fen, uci) -> { paragrafi: [testo…], lezione }.
  */
 export { creaSpiegatore } from './perche.js';
+
+/**
+ * Tablebase dei finali (API pubblica di Lichess, con cache locale) e motore Stockfish nel browser,
+ * per le aree che allenano i finali. interrogaTablebase(fen) -> { cat, dtm, dtz, mosse:[{uci,san,cat}] } oppure null.
+ */
+export { interroga as interrogaTablebase, inverti as invertiTb, PAROLA_TB } from './tablebase.js';
+export { Motore } from './engine.js';

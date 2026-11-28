@@ -16,3 +16,41 @@
 .al-big{font-family:var(--font-display);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:640px){.al-bar{grid-template-columns:110px 1fr 44px}}
 .al-wrap a.btn{text-decoration:none}
+
+/* ---------- Finali teorici e calcolo alla cieca ---------- */
+.fn-porte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fn-porta{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--accent);color:var(--fg);text-decoration:none}
+.fn-porta b{font-size:var(--fs-l);font-family:var(--font-display)}
+.fn-porta span{color:var(--muted);line-height:1.5}
+.fn-porta i{margin-top:auto;font-style:normal;font-weight:700;font-size:var(--fs-s);color:var(--accent)}
+.fn-porta:hover{background:var(--accent-soft)}
+.fn-gr{display:grid;gap:12px}
+.fn-gr h2{font-size:var(--fs-xl)}
+.fn-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fn-card{display:flex;gap:14px;align-items:center;padding:14px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.fn-card:hover{border-color:var(--accent)}
+.fn-card.ripasso{border-color:var(--warn)}
+.fn-card.fatto .fn-tx em{color:var(--ok)}
+.fn-mini{flex:none;width:88px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px #5e3b22}
+.fn-mini i{background:center/contain no-repeat}
+.fn-mini i.l{background-color:var(--sq-light)}.fn-mini i.d{background-color:var(--sq-dark)}
+.fn-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fn-tx small{color:var(--muted);font-size:var(--fs-s)}
+.fn-tx b{font-family:var(--font-display);font-size:var(--fs-l);line-height:1.25}
+.fn-tx span{color:var(--muted);font-size:var(--fs-s)}
+.fn-tx em{font-style:normal;font-weight:700;font-size:var(--fs-s);color:var(--warn)}
+.fn-stato{color:var(--muted)}
+.fn-gioco .panel .actions{align-items:center}
+.fn-letto{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:var(--fs-xl);font-variant-numeric:tabular-nums;margin:8px 0 4px;min-height:2.2em}
+.fn-letto .ult{background:var(--accent);color:var(--accent-fg);border-radius:var(--r-sm);padding:0 10px}
+.fn-pzs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.fn-pz{aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2) center/78% no-repeat;min-height:var(--tap)}
+.fn-pz:hover{border-color:var(--accent)}
+.fn-diff{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.fn-diff .mnu{min-width:200px}
+.fn-col{max-width:560px}
+.fn-casa{font-family:var(--font-display);font-size:64px;font-weight:700;text-align:center;margin:12px 0;font-variant-numeric:tabular-nums}
+.fn-due .btn{flex:1;min-height:56px}
+@media (max-width:640px){.fn-porte{grid-template-columns:1fr}.fn-list{grid-template-columns:1fr}.fn-mini{width:72px}}
+/* su telefono, mentre si leggono le mosse la scacchiera vuota non serve e spinge il testo fuori schermo */
+@media (max-width:900px){.fn-gioco[data-fase="leggi"] .boardbox,.fn-gioco[data-fase="leggi"] .underboard{display:none}}
