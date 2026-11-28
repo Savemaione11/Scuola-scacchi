@@ -1,0 +1,23 @@
+/* Token di colore e di carattere: l'identità visiva si cambia solo qui. */
+/* Layout: app shell con barra di navigazione; la lezione affianca scacchiera e pannello didattico, impilati su telefono */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface-2:#eef1ec; --fg:#1d2420; --muted:#5f6b64; --line:#dde3dc;
+  --accent:#2f6b4f; --accent-fg:#ffffff; --accent-soft:#e1efe7;
+  --ok:#2e7d4f; --ok-soft:#e3f3e8; --bad:#b4442f; --bad-soft:#fae8e3; --warn:#a86b12;
+  --sq-light:#e9e4d4; --sq-dark:#8fa58f; --sq-sel:#e7c95a; --sq-last:rgba(231,201,90,.45); --sq-hl:rgba(47,107,79,.35);
+  --arrow:#c0562f;
+  --font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121614; --surface:#1a201d; --surface-2:#222a26; --fg:#e6ebe7; --muted:#9aa69f; --line:#2c3531;
+  --accent:#6fbf94; --accent-fg:#0d1a13; --accent-soft:#1f3329;
+  --ok:#6fcf97; --ok-soft:#173326; --bad:#ef8a72; --bad-soft:#3a1f19; --warn:#e3a94a;
+  --sq-light:#c9c3b0; --sq-dark:#6d846f; --sq-sel:#d8b94a; --sq-last:rgba(216,185,74,.45); --sq-hl:rgba(111,191,148,.4);
+  --arrow:#e0784d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121614; --surface:#1a201d; --surface-2:#222a26; --fg:#e6ebe7; --muted:#9aa69f; --line:#2c3531;
+  --accent:#6fbf94; --accent-fg:#0d1a13; --accent-soft:#1f3329;
+  --ok:#6fcf97; --ok-soft:#173326; --bad:#ef8a72; --bad-soft:#3a1f19; --warn:#e3a94a;
+  --sq-light:#c9c3b0; --sq-dark:#6d846f; --sq-sel:#d8b94a; --sq-last:rgba(216,185,74,.45); --sq-hl:rgba(111,191,148,.4);
+  --arrow:#e0784d; color-scheme:dark}

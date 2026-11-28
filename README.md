@@ -5,12 +5,11 @@ Uso personale. Gratis, senza abbonamenti né chiavi API.
 
 ## Stato
 Prototipo: percorso a livelli e una lezione completa («L'inchiodatura»).
-Nessuna fase di build: il sito è statico (`index.html`).
+Sito statico costruito con Vite: vedi `ARCHITECTURE.md` per cartelle e convenzioni.
 
 ## Pubblicazione
 Il sito si pubblica con GitHub Pages a ogni modifica su `main`.
-Attenzione: su un repository privato Pages richiede un piano GitHub a pagamento.
-Con il piano gratuito il repository deve essere pubblico, oppure si usa un altro hosting statico gratuito (per esempio Cloudflare Pages).
+Il repository è pubblico: Pages gratuito funziona. In Settings → Pages la sorgente deve essere «GitHub Actions».
 
 ## Suoni
 I suoni delle mosse sono sintetizzati nel browser. Il prototipo privato usava i campioni «standard» di Lichess, esclusi da questo repository perché non hanno una licenza libera. Per usare suoni registrati basta inserire due mp3 liberi (in base64) in `Sound.data`.
