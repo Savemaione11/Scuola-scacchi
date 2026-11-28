@@ -140,15 +140,17 @@ function renderMap(app){
    <div class="stat"><div><b>${done}/${LEVELS.reduce((a,l)=>a+l.u.length,0)}</b><span>unità completate</span></div><div><b>${due}</b><span>ripassi di oggi</span></div></div></section>
    <div class="tracks" aria-label="Filoni">${TRACKS.map((t,i)=>`<span class="chip${i===0?' on':''}">${t}</span>`).join('')}</div>
    <div class="levels">`;
+  let prossimaVista=false,inPreparazione=false;
   LEVELS.forEach(l=>{
     h+=`<div class="level${l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))?' cur':''}"><div><div class="lv">Livello ${l.n}</div><h3>${l.t}</h3><p>${l.d}</p></div><div class="units">`;
     l.u.forEach(([name,id])=>{
       const d=progress.done.includes(id);
-      if(disponibile(id))h+=`<a class="unit ${d?'done':'live'}" href="#scuola/${id}"><span class="dot"></span>${name}<small>${d?'ripeti':'disponibile'}</small></a>`;
-      else h+=`<span class="unit soon" title="In preparazione"><span class="dot"></span>${name}</span>`;
+ /* solo la prossima da fare è piena di colore; le altre sono sobrie, così la mappa si legge */
+      if(disponibile(id)){const nx=!d&&!prossimaVista;if(nx)prossimaVista=true;h+=`<a class="unit ${d?'done':nx?'live next':'live'}" href="#scuola/${id}"><span class="dot"></span>${name}<small>${d?'ripeti':nx?'prossima':''}</small></a>`}
+      else{inPreparazione=true;h+=`<span class="unit soon" title="In preparazione"><span class="dot"></span>${name}</span>`}
     });
     h+='</div></div>';
   });
-  h+=`</div><p class="src" style="margin-top:18px">Le unità grigie sono in preparazione.</p>`;
+  h+=`</div>${inPreparazione?'<p class="src" style="margin-top:18px">Le unità grigie sono in preparazione.</p>':''}`;
   app.innerHTML=h;
 }

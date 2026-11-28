@@ -30,8 +30,11 @@ a{color:var(--accent)}
 .unit{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-sm);padding:0 12px;font-size:var(--fs-s);color:var(--fg);text-align:left;text-decoration:none}
 .unit .dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
 .unit.done .dot{background:var(--ok)}
-.unit.live{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
-.unit.live .dot{background:var(--accent-fg)}
+.unit.live{border-color:var(--line)}
+.unit.live .dot{background:var(--accent)}
+.unit.live small:empty{display:none}
+.unit.next{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+.unit.next .dot{background:var(--accent-fg)}
 .unit.soon{color:var(--muted);cursor:default}
 .unit small{font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
 /* Lezione */
@@ -232,8 +235,8 @@ a.on .ni{transform:scale(1.08)}
 .atile .i3d{width:52px;height:52px}
 .done{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
 .done p{margin:0}
-.unit:hover:not(.soon):not(.live){border-color:var(--accent)}
-.unit.live:hover{filter:brightness(1.07)}
+.unit:hover:not(.soon):not(.next){border-color:var(--accent)}
+.unit.next:hover{filter:brightness(1.07)}
 .level.cur{box-shadow:0 0 0 1px var(--accent) inset}
 
 @media (max-width:900px){
