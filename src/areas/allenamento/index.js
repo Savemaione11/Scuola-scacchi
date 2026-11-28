@@ -19,7 +19,12 @@ import { store } from '../../core/store.js';
 import { nomeLivello, pips } from '../../core/livelli.js';
 import { salvaCopia, annullaCaricamento } from '../../core/backup.js';
 import { avviso } from '../../core/avviso.js';
+import { collegaFen } from '../../core/anteprima.js';
 
+const FEN_INIZIO = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const FEN_ITALIANA = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
+const FEN_MATTO = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1';
+const FEN_FINALE = '8/8/8/4k3/8/4K3/4P3/8 w - - 0 1';
 const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatta a te' }, { v: 250, nome: 'Più difficile' }];
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
@@ -88,8 +93,9 @@ function pagina(main, sub) {
     ferma = () => aperture.unmount();
     const h = main.querySelector('h1');
     if (h) h.insertAdjacentHTML('afterbegin', '<span class="h1i al-e" aria-hidden="true">📖</span>');
-    if (!b) main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/tema/opening"><span class="e" aria-hidden="true">🧩</span>
+    if (!b) main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/tema/opening" data-fen="${FEN_ITALIANA}" data-txt="Esempio: punisci l’errore d’apertura"><span class="e" aria-hidden="true">🧩</span>
       <span><b>Puzzle d’apertura</b><small>${esc(SPIEGA.opening)}</small></span><i class="vai">›</i></a>`);
+    collegaFen(main);
     return;
   }
   if (a === 'finali' && b) { ferma = giocaFinale(main, b); return; }
@@ -214,7 +220,7 @@ async function riepilogo(main) {
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
     <div class="al-oggi">
       <div class="al-card al-piano"><h2>Il piano di oggi <small>15 minuti</small></h2>
-        <ol>${piano.map((x, i) => `<li><a href="${x.href}"><span class="e" aria-hidden="true">${EMO[x.tipo] || '🧩'}</span><span><b>${esc(x.titolo)}</b><small>${esc(x.nota)} · ${x.min} min</small></span>${i === 0 ? '<i class="btn pri">Comincia</i>' : '<i class="vai">›</i>'}</a></li>`).join('')}</ol></div>
+        <ol>${piano.map((x, i) => `<li><a href="${x.href}" data-fen="${FEN_MATTO}" data-txt="${x.tipo === 'ingresso' ? 'Un esempio: trova il matto' : x.tipo === 'ripasso' ? 'Esempio di puzzle da ripassare' : 'Un esempio di puzzle'}"><span class="e" aria-hidden="true">${EMO[x.tipo] || '🧩'}</span><span><b>${esc(x.titolo)}</b><small>${esc(x.nota)} · ${x.min} min</small></span>${i === 0 ? '<i class="btn pri">Comincia</i>' : '<i class="vai">›</i>'}</a></li>`).join('')}</ol></div>
       <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
     <h2 class="al-h2">Le sezioni</h2>
@@ -230,6 +236,7 @@ async function riepilogo(main) {
       <div><h3>Forti</h3>${forti.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('')}</div>
       <div><h3>Da rinforzare</h3>${deboli.length ? deboli.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('') : '<p class="al-note">Nessun tema sotto il tuo livello: ottimo.</p>'}</div></div></div>` : ''}
   </section>`;
+  collegaFen(main);
   puzzleDelGiorno().then(g => {
     const a = main.querySelector('[data-giorno]');
     if (!a || !vivo(a)) return;
@@ -334,20 +341,21 @@ async function paginaPuzzle(main) {
 /* ---------- Ripasso: tutto quello che torna oggi, da ogni sezione ---------- */
 function paginaRipasso(main) {
   const c = contaRipassi(), cat = categoria('ripasso');
-  const riga = (emoji, nome, n, href, testo) => `<a class="al-rip${n ? '' : ' zero'}" href="${href}"><span class="e" aria-hidden="true">${emoji}</span>
+  const riga = (emoji, nome, n, href, testo, fen, did) => `<a class="al-rip${n ? '' : ' zero'}" href="${href}" data-fen="${fen}" data-txt="${did}"><span class="e" aria-hidden="true">${emoji}</span>
     <span><b>${nome}</b><small>${n ? testo : 'Niente in scadenza'}</small></span><span class="n">${n}</span><i class="vai">›</i></a>`;
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${c.tot}</b><span>da ripassare oggi</span></div></div></div>
     <div class="al-rips">
-      ${riga('🧩', 'Puzzle sbagliati', c.puzzle, '#allenamento/ripasso/puzzle', 'Li rigiochi uno dopo l’altro')}
-      ${riga('🏁', 'Finali teorici', c.finali, '#allenamento/finali', 'Tornano i finali fatti qualche giorno fa')}
-      ${riga('📖', 'Aperture nei preferiti', c.aperture, '#aperture/ripasso', 'Rigiochi le tue linee mossa per mossa')}
-      ${riga('🎓', 'Lezioni della Scuola', c.unita, '#scuola', 'Le unità da ripassare sono segnate nella mappa')}
+      ${riga('🧩', 'Puzzle sbagliati', c.puzzle, '#allenamento/ripasso/puzzle', 'Li rigiochi uno dopo l’altro', FEN_MATTO, 'Esempio di puzzle')}
+      ${riga('🏁', 'Finali teorici', c.finali, '#allenamento/finali', 'Tornano i finali fatti qualche giorno fa', FEN_FINALE, 'Esempio: finale di pedone')}
+      ${riga('📖', 'Aperture nei preferiti', c.aperture, '#aperture/ripasso', 'Rigiochi le tue linee mossa per mossa', FEN_ITALIANA, 'Esempio: Partita Italiana')}
+      ${riga('🎓', 'Lezioni della Scuola', c.unita, '#scuola', 'Le unità da ripassare sono segnate nella mappa', FEN_INIZIO, 'Si riparte dalle basi')}
     </div>
     <details class="info"><summary>Perché ripassare</summary><div>
       <p>Quello che si impara si dimentica in fretta, se non lo si rivede. Il ripasso lo riporta davanti <b>proprio quando stai per dimenticarlo</b>: la prima volta dopo pochi giorni, poi dopo settimane, poi dopo mesi.</p>
       <p>Bastano pochi minuti al giorno. Se sbagli, l’esercizio torna presto; se lo sai bene, si allontana.</p></div></details>
   </section>`;
+  collegaFen(main);
 }
 
 /* ---------- test d'ingresso ---------- */
