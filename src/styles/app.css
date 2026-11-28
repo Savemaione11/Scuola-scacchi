@@ -229,8 +229,9 @@ a.on .ni{transform:scale(1.08)}
 }
 @media (max-width:520px){
   .stat{width:100%}
-  .bottomnav a span{font-size:10px}
+  .bottomnav a span{font-size:10.5px;letter-spacing:-.01em}
 }
+@media (max-width:360px){.bottomnav a span{font-size:10px}}
 
 /* ---------- PC: nessuna pagina deve sforare di poco ----------
    Le schermate con scacchiera (lezione, puzzle, partita) si dimensionano sull'altezza della finestra:
@@ -426,3 +427,8 @@ a.lz:hover{border-color:var(--accent)}
 .vuoto>.ve{font-size:34px;line-height:1}
 .vuoto p{margin:0;max-width:44ch}
 .vuoto .btn{text-decoration:none;margin-top:4px}
+/* senza rete: spia fissa (sotto il menu su PC, sopra la barra in basso su telefono) */
+.senza-rete .sidenav::after{content:"● Senza rete: funziona lo stesso";display:block;margin:14px 12px 0;padding:6px 12px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font:600 13px/1.4 var(--font-body)}
+@media (max-width:900px){
+  .senza-rete .bottomnav::before{content:"Senza rete";position:absolute;top:-26px;left:50%;transform:translateX(-50%);padding:2px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--bad);font:600 12px/1.5 var(--font-body);pointer-events:none}
+}

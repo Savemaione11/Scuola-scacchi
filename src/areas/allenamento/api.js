@@ -42,7 +42,7 @@ export function proponi(minuti) {
   const unitaDovute = Object.entries(carte).filter(([k, c]) => k.startsWith('u:') && c.scad <= Date.now()).length;
   if (puzzleDovuti && resto >= 3) {
     const min = Math.max(3, Math.min(Math.round(resto * 0.3), Math.ceil(puzzleDovuti * 0.75)));
-    blocchi.push({ tipo: 'ripasso', min, titolo: 'Ripasso', nota: `${puzzleDovuti} ${puzzleDovuti === 1 ? 'posizione torna' : 'posizioni tornano'} oggi${unitaDovute ? `, più ${unitaDovute} ${unitaDovute === 1 ? 'unità' : 'unità'} da rivedere` : ''}`, href: '#allenamento/ripasso' });
+    blocchi.push({ tipo: 'ripasso', min, titolo: 'Ripasso', nota: `${puzzleDovuti} ${puzzleDovuti === 1 ? 'posizione torna' : 'posizioni tornano'} oggi${unitaDovute ? `, più ${unitaDovute} ${unitaDovute === 1 ? 'lezione' : 'lezioni'} da rivedere` : ''}`, href: '#allenamento/ripasso' });
     resto -= min;
   }
   if (resto >= 3) {

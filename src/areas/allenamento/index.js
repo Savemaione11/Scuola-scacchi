@@ -330,7 +330,7 @@ function paginaRipasso(main) {
       ${riga('🧩', 'Puzzle sbagliati', c.puzzle, '#allenamento/ripasso/puzzle', 'Li rigiochi uno dopo l’altro', FEN_MATTO, 'Esempio di puzzle')}
       ${riga('🏁', 'Finali teorici', c.finali, '#allenamento/finali', 'Tornano i finali fatti qualche giorno fa', FEN_FINALE, 'Esempio: finale di pedone')}
       ${riga('📖', 'Aperture nei preferiti', c.aperture, '#aperture/ripasso', 'Rigiochi le tue linee mossa per mossa', FEN_ITALIANA, 'Esempio: Partita Italiana')}
-      ${riga('🎓', 'Lezioni della Scuola', c.unita, '#scuola', 'Le unità da ripassare sono segnate nella mappa', FEN_INIZIO, 'Si riparte dalle basi')}
+      ${riga('🎓', 'Lezioni della Scuola', c.unita, '#scuola', 'Le lezioni da ripassare sono segnate nel percorso', FEN_INIZIO, 'Si riparte dalle basi')}
     </div>
     <details class="info"><summary>Perché ripassare</summary><div>
       <p>Quello che si impara si dimentica in fretta, se non lo si rivede. Il ripasso lo riporta davanti <b>proprio quando stai per dimenticarlo</b>: la prima volta dopo pochi giorni, poi dopo settimane, poi dopo mesi.</p>

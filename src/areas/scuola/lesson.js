@@ -161,7 +161,7 @@ function summary(P,head){
   idx.forEach(([s,i])=>{if(L.results[i]===false&&s.skill&&!weak.includes(s.skill))weak.push(s.skill)});
   if(ver)ver.items.forEach((q,x)=>{if(v[x]===false&&q.skill&&!weak.includes(q.skill))weak.push(q.skill)});
   const tema=(U.temi||[])[0];
-  P.innerHTML=head+`<div class="done">${img3d('trofeo','i3d md')}<p>Hai completato l'unità «${U.titolo}».</p></div>
+  P.innerHTML=head+`<div class="done">${img3d('trofeo','i3d md')}<p>Hai completato la lezione «${U.titolo}».</p></div>
    <div class="summary"><div><b>${mastery}%</b><span>padronanza stimata</span></div><div><b>${pOk}/${practice.length}</b><span>esercizi al primo colpo</span></div><div><b>${vOk}/${ver?ver.items.length:0}</b><span>verifica</span></div></div>
    <div class="callout"><b>Prossimo ripasso tra ${days} ${days===1?'giorno':'giorni'}.</b> ${weak.length?'Da rinforzare: '+weak.join('; ')+'. Il ripasso partirà da qui.':'Nessun punto debole emerso: il ripasso sarà breve.'}</div>
    <div class="actions">${X.prossima?`<a class="btn pri" href="#scuola/${X.prossima.id}" style="text-decoration:none">Lezione ${X.prossima.num}: ${X.prossima.titolo}</a>`:`<a class="btn pri" href="#scuola" style="text-decoration:none">Torna alla Scuola</a>`}

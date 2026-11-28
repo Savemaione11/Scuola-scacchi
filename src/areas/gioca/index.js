@@ -407,7 +407,7 @@ async function muoveAvversario(G, t) {
     // se Maia o il motore non partono, si gioca una mossa legale a caso per non bloccare la partita
     const l = G.board.game.moves({ verbose: true }); const m = l[Math.floor(Math.random() * l.length)];
     uci = m.from + m.to + (m.promotion || "");
-    G.nota = "Il motore non si è avviato: l'avversario ha giocato una mossa a caso.";
+    G.nota = navigator.onLine ? "Il motore non si è avviato: l'avversario ha giocato una mossa a caso." : "Senza Internet questo avversario non è ancora sul dispositivo: ha giocato una mossa a caso. Scegli un avversario Stockfish, oppure scarica tutto da Profilo › Impostazioni quando torni in linea.";
   }
   const resto = 650 - (Date.now() - inizio); if (resto > 0) await new Promise((r) => setTimeout(r, resto));
   if (!vivi(t)) return;
