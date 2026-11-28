@@ -421,3 +421,8 @@ a.lz:hover{border-color:var(--accent)}
 .side-next .sn-k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
 .side-next b{font-family:var(--font-display);font-size:16px;line-height:1.25}
 .side-next .sn-n{font-size:13px;color:var(--muted)}
+/* Stato vuoto: un'icona, una frase che dice cosa succederà, un solo invito ad agire */
+.vuoto{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:22px 18px;border:1px dashed color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 4%,transparent);color:var(--muted)}
+.vuoto>.ve{font-size:34px;line-height:1}
+.vuoto p{margin:0;max-width:44ch}
+.vuoto .btn{text-decoration:none;margin-top:4px}

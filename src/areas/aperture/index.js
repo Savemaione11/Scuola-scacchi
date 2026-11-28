@@ -293,7 +293,7 @@ function vistaRepertorio(box,cat){
 /* ---------- Ripasso mossa per mossa ---------- */
 function vistaRipasso(box,cat,tutto){
   const rep=R.leggi();
-  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto">Non hai ancora preferiti. Aggiungi qualche linea da <a href="#aperture">Scopri</a> o costruiscili in <a href="#aperture/preferiti">Preferiti</a>, poi torna qui.</div>`;return}
+  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto vuoto"><span class="ve" aria-hidden="true">⭐</span><p>Non hai ancora preferiti. Aggiungi qualche linea da <a href="#aperture">Scopri</a> o costruiscili in <a href="#aperture/preferiti">Preferiti</a>, poi torna qui.</p></div>`;return}
   let carte=store.get(KC,{});
   const ora=Date.now();
   const dovuteDi=l=>R.mosseUtente(l).filter(x=>S.scaduta(carte[l.colore+"|"+x.epd],ora)).length;

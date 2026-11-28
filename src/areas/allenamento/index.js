@@ -299,7 +299,7 @@ async function paginaPuzzle(main) {
     </div>
     <h2 class="al-h2">Puzzle per argomento</h2>
     <div class="al-chipbar">${CATEGORIE.map(c => `<a href="#allenamento/${c.id}" style="--c:${c.colore}"><span aria-hidden="true">${c.emoji}</span>${esc(c.nome)}</a>`).join('')}</div>
-    <div class="al-card"><h2>I tuoi temi</h2>${barre || '<p class="al-note">Ancora nessun dato: compariranno dopo i primi puzzle.</p>'}</div>
+    <div class="al-card"><h2>I tuoi temi</h2>${barre || '<div class="vuoto"><span class="ve" aria-hidden="true">🎯</span><p>I tuoi temi compariranno dopo i primi puzzle, dal più debole al più forte.</p><a class="btn pri" href="#allenamento/puzzle">Inizia con i puzzle</a></div>'}</div>
     <details class="info"><summary>Come funziona</summary><div>
       <p>Il <b>test d’ingresso</b> serve a trovare il tuo livello di partenza, non è un voto. Poi ogni puzzle sposta un poco il tuo punteggio, tema per tema.</p>
       <p>I <b>puzzle su misura</b> scelgono il tema in cui hai più bisogno e una difficoltà con cui riesci circa tre volte su quattro: abbastanza difficili da insegnarti qualcosa.</p>
