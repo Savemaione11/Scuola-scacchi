@@ -37,20 +37,31 @@ function htmlTesto(B){
     else if(b.t==="ul")out.push(`<ul class="bk-ul">${b.x.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
       out.push(`<aside class="bk-box ${b.t}"><b>${b.t==="warn"?"⚠️":"📌"} ${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
-    else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn pri" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
+    else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn pri" data-k="1" aria-label="Mossa successiva">→</button><button class="btn" data-pp aria-label="Pausa">❚❚</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
   });
   return out.join("");
 }
-/* Un diagramma nel testo: si sfogliano le mosse, ognuna con il suo commento. */
+/* Un diagramma nel testo: parte dall'inizio e avanza da solo (3 secondi a mossa, in loop) finché è visibile;
+   le frecce lo fermano per sfogliarlo, il tasto ▶ lo riavvia. Restituisce la funzione che lo ferma. */
 function diagramma(fig,d){
-  const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn");
-  /* dall'inizio della partita si parte dall'ultima mossa (si vede la posizione di cui si parla), altrimenti dal problema */
-  let i=d.fen.startsWith("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w")?s.pos.length-1:0;
+  const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
+  let i=0,t=null,visibile=false,auto=n>1;
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato);
     if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
-      fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=s.pos.length-1}};
-  fig.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;i=Math.max(0,Math.min(s.pos.length-1,i+ +b.dataset.k));draw()});
+      fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
+      const pp=fig.querySelector("[data-pp]");pp.textContent=auto?"❚❚":"▶";pp.setAttribute("aria-label",auto?"Pausa":"Riproduci")}};
+  const ferma=()=>{clearTimeout(t);t=null};
+  const passo=()=>{ferma();if(!auto||!visibile)return;
+    t=setTimeout(()=>{i=i+1<n?i+1:0;draw();passo()},i===n-1?4500:3000)};
+  fig.addEventListener("click",e=>{
+    const pp=e.target.closest("[data-pp]");
+    if(pp){auto=!auto;if(auto&&i>=n-1)i=0;draw();passo();return}
+    const b=e.target.closest("[data-k]");if(!b)return;
+    auto=false;ferma();i=Math.max(0,Math.min(n-1,i+ +b.dataset.k));draw()});
   draw();
+  const io="IntersectionObserver" in window?new IntersectionObserver(v=>{visibile=v[0].isIntersecting;if(visibile)passo();else ferma()},{threshold:.4}):null;
+  if(io)io.observe(fig);else{visibile=true;passo()}
+  return ()=>{ferma();io&&io.disconnect()};
 }
 
 export async function paginaArgomento(el,a,D){
@@ -79,14 +90,14 @@ export async function paginaArgomento(el,a,D){
        ${tema?`<a class="bk-act" href="#allenamento/tema/${encodeURIComponent(tema)}"><i aria-hidden="true">🧩</i><b>Allenati sul tema</b><small>Puzzle: ${esc(NOMI_TEMA[tema]||tema)}</small></a>`:""}
       </div></div>`:""}
    </div></section>`;
-  const $=q=>el.querySelector(q);
-  el.querySelectorAll(".bk-fig").forEach(f=>diagramma(f,dia[+f.dataset.d]));
+  const $=q=>el.querySelector(q),pul=[];
+  el.querySelectorAll(".bk-fig").forEach(f=>pul.push(diagramma(f,dia[+f.dataset.d])));
   el.querySelector(".bk-toc")?.addEventListener("click",e=>{const x=e.target.closest("[data-to]");if(!x)return;e.preventDefault();el.querySelector("#"+x.dataset.to)?.scrollIntoView({behavior:"smooth",block:"start"})});
   $("#studiato").onclick=e=>{const on=alterna("studiati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"✓ Studiato":"○ Segna come studiato";if(on)avviso("Segnato come studiato")};
   $("#salva").onclick=e=>{const on=alterna("salvati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"🔖 Salvato":"🔖 Salva per dopo"};
 
   /* ---------- Il laboratorio: esempi sulla scacchiera ---------- */
-  const lab=$("#lab"),pul=[];
+  const lab=$("#lab");
   const P=pv.pos?.length?await caricaPosizioni():{};
   if(!el.isConnected)return ()=>{};
   const esempi=[
