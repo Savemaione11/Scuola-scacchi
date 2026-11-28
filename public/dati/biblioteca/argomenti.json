@@ -96,7 +96,8 @@
   "temi": [
    "hangingPiece"
   ],
-  "descrizione": "Il controllo più utile in assoluto: prima di muovere, chiedersi quali pezzi sono attaccati e quali non hanno difensori."
+  "descrizione": "Il controllo più utile in assoluto: prima di muovere, chiedersi quali pezzi sono attaccati e quali non hanno difensori.",
+  "spiegazione": "Per decidere se catturare non basta guardare cosa si prende alla prima mossa: bisogna seguire la sequenza fino in fondo, compresa la ripresa dell'avversario, e fare il conto di quello che si prende meno quello che si perde. Una Torre che prende un Cavallo difeso da un pedone dà 5 per 3: non conviene. Una Donna attaccata da un Alfiere conviene catturarla anche se difesa, perché si dà un Alfiere e si prende una Donna. Se un pezzo di poco valore ne attacca uno di valore maggiore, difenderlo non basta: va spostato. Quando una casa è attaccata e difesa più volte, si inizia a catturare con il pezzo meno prezioso e ci si ferma quando la ripresa non conviene. E se l'avversario minaccia il matto, il conto del materiale non conta più: prima si ferma la minaccia."
  },
  {
   "id": "matto-donna-re",
@@ -2284,5 +2285,35 @@
   ],
   "descrizione": "Le case della scacchiera non valgono tutte uguale: centro, colonne, traverse e diagonali hanno forza diversa.",
   "spiegazione": "Le case non sono tutte uguali. Quelle centrali sono le più forti, perché da lì un pezzo raggiunge ogni punto della scacchiera e aiuta in fretta dove serve; sul bordo, invece, un pezzo ha meno case e meno amici vicino. Più ci si allontana dal centro, più la forza della casa diminuisce.\n\nAnche le linee hanno un valore. Le colonne e le traverse che passano per il centro sono le più potenti, le lunghe diagonali sono le migliori tra le diagonali, e le diagonali in genere pesano meno di colonne e traverse. Un pezzo che controlla solo case di un colore agisce su metà scacchiera, e per questo coppie di pezzi complementari valgono di più. Le linee a un passo dal bordo sono le più deboli, mentre il bordo stesso serve bene alla difesa: lo si può attaccare da un lato solo.\n\nLa metà campo conta: oltrepassata la linea di mezzo, a partire dalla quinta traversa, il gioco diventa più attivo e minaccioso, ma i pezzi avanzati hanno bisogno di appoggio. Restare nelle prime due o tre traverse vuol dire occupare case deboli, perché i pezzi sono limitati e perdono collegamento. La regola pratica: occupare le case forti e impedire all'avversario di farlo."
+ },
+ {
+  "id": "controllo-prima-di-muovere",
+  "titolo": "Guarda prima di muovere",
+  "livello": 1,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "pezzi-in-presa",
+   "scacco-matto"
+  ],
+  "temi": [
+   "hangingPiece"
+  ],
+  "descrizione": "Un controllo di quattro domande, a ogni mossa, che evita di perdere pezzi e di non vedere i matti.",
+  "spiegazione": "Quasi tutte le partite tra principianti si decidono per una cosa semplice: un pezzo lasciato senza difesa, uno scacco non visto, una cattura meno buona di come sembrava. Si risolve con un'abitudine: guardare prima di muovere.\n\nOgni mossa dell'avversario cambia qualcosa: il pezzo che arriva attacca nuove case, ma lascia anche libera la casa da cui parte, e questo può aprire una linea a un altro pezzo. La prima domanda, prima ancora del proprio piano, è quindi: che cosa è cambiato con la sua ultima mossa?\n\nIl controllo completo è fatto di quattro domande. Il mio Re: sono sotto scacco, posso subire un matto o uno scacco pericoloso? La loro minaccia: se potessi passare, che cosa giocherebbe l'avversario? Si parte sempre da scacchi e minacce di matto. I miei pezzi: qualcuno è attaccato e non abbastanza difeso? Attenzione alle difese a lunga distanza di Alfieri e Torri. La mia mossa: la casa d'arrivo è sicura, e che cosa smette di difendere il pezzo che sposto?\n\nSpesso un pezzo che sembra regalato non lo è: se la Donna che prende è l'unica a difendere una casa di matto, la cattura costa la partita. Prima di vincere materiale si controlla sempre che non ci sia una minaccia di matto. Non ogni posizione nasconde un pericolo: se il controllo non trova nulla, si gioca con calma il proprio piano, senza inventare minacce che non ci sono. Errori tipici: guardare solo il pezzo che si è appena mosso, dimenticare gli attacchi a lunga distanza, credere che un pezzo difeso non si possa perdere, cercare il proprio attacco mentre il Re è minacciato."
+ },
+ {
+  "id": "matto-due-torri",
+  "titolo": "Matto con due Torri",
+  "livello": 1,
+  "filone": "Finali",
+  "prerequisiti": [
+   "scacco-matto",
+   "patta"
+  ],
+  "temi": [
+   "mateIn2"
+  ],
+  "descrizione": "Il metodo della scala: una Torre chiude una traversa, laltra dà scacco, poi si scambiano i ruoli.",
+  "spiegazione": "Il matto con due Torri è il più semplice dei matti di base: le Torri lavorano da sole e il Re può restare dov'è. Una Torre chiude una traversa e il Re avversario non può attraversarla; l'altra dà scacco sulla traversa successiva e lo ricaccia indietro. Poi si scambiano i ruoli: quella che dava scacco chiude, quella che chiudeva avanza e dà il nuovo scacco. Traversa dopo traversa, come una scala, il Re arriva al bordo. Il matto arriva quando il Re è sul bordo, una Torre dà scacco sull'ultima traversa e l'altra controlla quella accanto.\n\nBasta una regola per le Torri sotto attacco: se il Re avversario si avvicina a una Torre, la si sposta all'altro capo della stessa traversa, lontano da lui. Così continua a chiudere ed è fuori portata. Non serve difenderla con l'altra Torre, complicherebbe tutto. Le Torri devono restare lontane dal Re. Con questo metodo il matto arriva in meno di quindici mosse da qualsiasi posizione.\n\nL'unico pericolo è lo stallo: quando il Re è sul bordo, ogni mossa che non dà scacco deve lasciargli almeno una casa libera. Prima di muovere ci si chiede: la mia mossa dà scacco? Se no, il Re ha ancora una casa? Errori tipici: dare scacchi a caso senza prima chiudere una traversa, avvicinare le Torri al Re, difendere la Torre attaccata invece di spostarla."
  }
 ]
