@@ -1,0 +1,53 @@
+[
+ {
+  "id": "reti-tartakower-1910",
+  "titolo": "Il matto con Alfiere di Réti",
+  "bianco": "Richard Réti",
+  "nero": "Savielly Tartakower",
+  "luogo": "Vienna",
+  "anno": 1910,
+  "livello": 3,
+  "temi": [
+   "Sacrificio di Donna",
+   "Matto",
+   "Sviluppo"
+  ],
+  "intro": "Una miniatura famosa in cui il Bianco, pur avendo un solo pezzo sviluppato in più, sacrifica la Donna per aprire la colonna d e dare matto con l'Alfiere.",
+  "mosse": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4 Qd8+ Kxd8 Bg5+ Kc7 Bd8#",
+  "note": {
+   "9": "Il Bianco prende il tempo per portare la Donna su d3 e sviluppare in fretta: ha già pezzi pronti sulla colonna d.",
+   "15": "L'arrocco lungo mette la Torre in d1 e prepara la combinazione. Il Nero, preso il pedone, ha pensato a un'offerta di materiale, non al sacrificio che segue.",
+   "17": "Il colpo: la Donna va in d8 con scacco e il Re nero è costretto a catturare.",
+   "19": "Scacco doppio con l'Alfiere e la Torre in d1: il Re può solo spostarsi.",
+   "21": "Matto con l'Alfiere. Tre pezzi hanno dato il colpo finale: la Donna era soltanto un'esca."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Legalità e matto finale verificati con chess.js. Presentazione e commenti scritti per il progetto."
+ },
+ {
+  "id": "lasker-thomas-1912",
+  "titolo": "Il Re che attraversa la scacchiera",
+  "bianco": "Edward Lasker",
+  "nero": "George Thomas",
+  "luogo": "Londra",
+  "anno": 1912,
+  "livello": 4,
+  "temi": [
+   "Sacrificio di Donna",
+   "Attacco al Re",
+   "Matto"
+  ],
+  "intro": "Dopo il sacrificio della Donna in h7 il Re nero è costretto a un lungo viaggio fino alla prima traversa. Un esempio classico di attacco in cui il Re avversario viene guidato scacco dopo scacco.",
+  "mosse": "d4 e6 Nf3 f5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 fxe4 Nxe4 b6 Ne5 O-O Bd3 Bb7 Qh5 Qe7 Qxh7+ Kxh7 Nxf6+ Kh6 Neg4+ Kg5 h4+ Kf4 g3+ Kf3 Be2+ Kg2 Rh2+ Kg1 Kd2#",
+  "note": {
+   "11": "Dopo aver scambiato il suo Alfiere in f6, il Bianco apre il centro con e4.",
+   "19": "Il Bianco ha tutti i pezzi puntati sul lato di Re: la Donna, due Cavalli e l'Alfiere in d3.",
+   "21": "Il sacrificio di Donna: il Re nero è costretto a catturare e finisce in h7.",
+   "23": "Il Cavallo in f6 dà scacco e il Re deve spostarsi: la difesa nera è ormai senza pezzi vicino al Re.",
+   "27": "Ogni scacco spinge il Re nero un passo più in là, verso i pezzi bianchi.",
+   "30": "Il Re nero arriva in f3, in mezzo ai pezzi dell'avversario.",
+   "33": "Una Torre dà scacco e lo costringe in g1: la sua casa di fuga è l'unica.",
+   "35": "Il Re bianco si sposta e scopre l'altra Torre sulla prima traversa: è matto, mentre la Torre in h2 copre le case di fuga."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Legalità e matto finale verificati con chess.js. Presentazione e commenti scritti per il progetto."
+ }
+]

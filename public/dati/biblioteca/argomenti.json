@@ -1,0 +1,980 @@
+[
+ {
+  "id": "scacchiera",
+  "titolo": "La scacchiera",
+  "livello": 0,
+  "filone": "Tutti",
+  "prerequisiti": [],
+  "temi": [],
+  "descrizione": "Come è fatta la scacchiera: colonne, traverse, diagonali e case chiare e scure. Si impara a trovare ogni casa dal suo nome.",
+  "unita": "La scacchiera"
+ },
+ {
+  "id": "movimento-pezzi",
+  "titolo": "Come si muovono i pezzi",
+  "livello": 0,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "scacchiera"
+  ],
+  "temi": [],
+  "descrizione": "Il percorso e la presa di Re, Donna, Torre, Alfiere, Cavallo e pedone, uno per uno, con esempi da provare sulla scacchiera.",
+  "unita": "Come si muovono i pezzi"
+ },
+ {
+  "id": "scacco-matto",
+  "titolo": "Scacco e scaccomatto",
+  "livello": 0,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "movimento-pezzi"
+  ],
+  "temi": [
+   "mateIn1"
+  ],
+  "descrizione": "Che cosa significa essere sotto scacco, come si para e quando la partita finisce perché il Re non ha scampo.",
+  "unita": "Scacco e scaccomatto"
+ },
+ {
+  "id": "mosse-speciali",
+  "titolo": "Arrocco, en passant, promozione",
+  "livello": 0,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "movimento-pezzi"
+  ],
+  "temi": [
+   "promotion"
+  ],
+  "descrizione": "Le tre mosse che sembrano eccezioni: quando sono permesse, quando no e perché.",
+  "unita": "Arrocco, en passant, promozione"
+ },
+ {
+  "id": "patta",
+  "titolo": "Stallo e altre patte",
+  "livello": 0,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "scacco-matto"
+  ],
+  "temi": [],
+  "descrizione": "Le partite che non finiscono con un vincitore: stallo, ripetizione di posizione, regola delle cinquanta mosse e materiale insufficiente."
+ },
+ {
+  "id": "notazione",
+  "titolo": "Leggere e scrivere le mosse",
+  "livello": 0,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "movimento-pezzi"
+  ],
+  "temi": [],
+  "descrizione": "La notazione algebrica con le lettere italiane dei pezzi (R, D, T, A, C): come leggere una partita e come annotare la propria."
+ },
+ {
+  "id": "valore-pezzi",
+  "titolo": "Valore dei pezzi",
+  "livello": 1,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "movimento-pezzi"
+  ],
+  "temi": [
+   "advantage"
+  ],
+  "descrizione": "Quanto vale ogni pezzo in pedoni e come usare questi numeri per decidere se uno scambio conviene.",
+  "unita": "Valore dei pezzi"
+ },
+ {
+  "id": "pezzi-in-presa",
+  "titolo": "Pezzi indifesi e pezzi in presa",
+  "livello": 1,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "valore-pezzi"
+  ],
+  "temi": [
+   "hangingPiece"
+  ],
+  "descrizione": "Il controllo più utile in assoluto: prima di muovere, chiedersi quali pezzi sono attaccati e quali non hanno difensori."
+ },
+ {
+  "id": "matto-donna-re",
+  "titolo": "Matto con Donna e Re",
+  "livello": 1,
+  "filone": "Finali",
+  "prerequisiti": [
+   "scacco-matto"
+  ],
+  "temi": [
+   "mateIn1",
+   "endgame"
+  ],
+  "descrizione": "Come portare il Re avversario sul bordo e dargli matto con la Donna senza mai fare stallo.",
+  "unita": "Matto con Donna e Re"
+ },
+ {
+  "id": "matto-torre-re",
+  "titolo": "Matto con Torre e Re",
+  "livello": 1,
+  "filone": "Finali",
+  "prerequisiti": [
+   "matto-donna-re"
+  ],
+  "temi": [
+   "mateIn1",
+   "endgame"
+  ],
+  "descrizione": "Il metodo della scatola che si restringe per dare matto con una sola Torre e il Re.",
+  "unita": "Matto con Torre e Re"
+ },
+ {
+  "id": "sviluppo-centro",
+  "titolo": "Sviluppo e centro",
+  "livello": 1,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "movimento-pezzi"
+  ],
+  "temi": [
+   "opening"
+  ],
+  "descrizione": "I tre principi di ogni apertura: occupare il centro, portare fuori i pezzi leggeri e mettere il Re al sicuro.",
+  "unita": "Sviluppo e centro"
+ },
+ {
+  "id": "arrocco-sicurezza",
+  "titolo": "Il Re al sicuro",
+  "livello": 1,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "mosse-speciali",
+   "sviluppo-centro"
+  ],
+  "temi": [
+   "opening"
+  ],
+  "descrizione": "Perché si arrocca presto, quando conviene rimandare e quali errori rendono il Re un bersaglio."
+ },
+ {
+  "id": "matti-miniatura",
+  "titolo": "Matti in poche mosse",
+  "livello": 1,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "scacco-matto"
+  ],
+  "temi": [
+   "mateIn1"
+  ],
+  "descrizione": "Il matto del barbiere e le altre trappole brevi: come funzionano e come non farle capitare a sé stessi."
+ },
+ {
+  "id": "matto-in-uno",
+  "titolo": "Trovare il matto in una mossa",
+  "livello": 1,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "scacco-matto"
+  ],
+  "temi": [
+   "mateIn1"
+  ],
+  "descrizione": "Allenarsi a vedere subito se esiste una mossa che dà matto, controllando tutti gli scacchi possibili."
+ },
+ {
+  "id": "doppio-attacco",
+  "titolo": "Il doppio attacco",
+  "livello": 2,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "pezzi-in-presa",
+   "valore-pezzi"
+  ],
+  "temi": [
+   "fork"
+  ],
+  "descrizione": "Una mossa che minaccia due bersagli insieme: la forchetta del Cavallo e le altre forme del doppio attacco.",
+  "unita": "Il doppio attacco"
+ },
+ {
+  "id": "inchiodatura",
+  "titolo": "L'inchiodatura",
+  "livello": 2,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "movimento-pezzi",
+   "pezzi-in-presa"
+  ],
+  "temi": [
+   "pin"
+  ],
+  "descrizione": "Un pezzo che non può muoversi perché dietro c'è un bersaglio più prezioso. Si riconosce, si sfrutta e ci si difende.",
+  "unita": "L'inchiodatura"
+ },
+ {
+  "id": "infilata",
+  "titolo": "L'infilata",
+  "livello": 2,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "inchiodatura"
+  ],
+  "temi": [
+   "skewer"
+  ],
+  "descrizione": "Come l'inchiodatura ma al contrario: il pezzo di valore sta davanti, deve spostarsi e lascia in presa quello che c'è dietro.",
+  "unita": "L'infilata"
+ },
+ {
+  "id": "scacco-scoperta",
+  "titolo": "Scacco di scoperta",
+  "livello": 2,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "inchiodatura"
+  ],
+  "temi": [
+   "discoveredAttack"
+  ],
+  "descrizione": "Muovere un pezzo per liberare la linea di un altro, che attacca in contemporanea. È uno dei colpi più difficili da parare.",
+  "unita": "Scacco di scoperta"
+ },
+ {
+  "id": "attacco-al-difensore",
+  "titolo": "Eliminare il difensore",
+  "livello": 2,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "pezzi-in-presa"
+  ],
+  "temi": [
+   "capturingDefender"
+  ],
+  "descrizione": "Per prendere un pezzo ben protetto si cattura prima chi lo protegge."
+ },
+ {
+  "id": "pezzo-intrappolato",
+  "titolo": "Il pezzo intrappolato",
+  "livello": 2,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "pezzi-in-presa"
+  ],
+  "temi": [
+   "trappedPiece"
+  ],
+  "descrizione": "Un pezzo con tutte le vie d'uscita bloccate o controllate: come si cattura e come si evita che accada ai propri."
+ },
+ {
+  "id": "matto-del-corridoio",
+  "titolo": "Il matto del corridoio",
+  "livello": 2,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "matto-in-uno"
+  ],
+  "temi": [
+   "backRankMate"
+  ],
+  "descrizione": "Il Re bloccato dai propri pedoni sull'ultima traversa e la Torre che arriva a dare matto. Si impara a vederlo e a prevenirlo."
+ },
+ {
+  "id": "matto-in-due",
+  "titolo": "Matto in due mosse",
+  "livello": 2,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "matto-in-uno"
+  ],
+  "temi": [
+   "mateIn2"
+  ],
+  "descrizione": "La prima vera combinazione: trovare la mossa che costringe il Re a una sola risposta e poi dà matto."
+ },
+ {
+  "id": "quadrato-opposizione",
+  "titolo": "Regola del quadrato e opposizione",
+  "livello": 2,
+  "filone": "Finali",
+  "prerequisiti": [
+   "mosse-speciali"
+  ],
+  "temi": [
+   "pawnEndgame"
+  ],
+  "descrizione": "I due strumenti di base dei finali di pedoni: capire se il Re raggiunge il pedone in corsa e chi ha l'opposizione.",
+  "unita": "Regola del quadrato"
+ },
+ {
+  "id": "pedone-passato",
+  "titolo": "Il pedone passato",
+  "livello": 2,
+  "filone": "Finali",
+  "prerequisiti": [
+   "quadrato-opposizione"
+  ],
+  "temi": [
+   "advancedPawn",
+   "promotion"
+  ],
+  "descrizione": "Un pedone senza avversari davanti: perché è una risorsa e come sostenerlo fino alla promozione."
+ },
+ {
+  "id": "aperture-prime",
+  "titolo": "Le prime aperture",
+  "livello": 2,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "sviluppo-centro",
+   "arrocco-sicurezza"
+  ],
+  "temi": [
+   "opening"
+  ],
+  "descrizione": "Una scelta semplice di aperture per cominciare (Italiana, Spagnola, Londra) e le idee che le legano."
+ },
+ {
+  "id": "combinazioni-due-mosse",
+  "titolo": "Combinazioni a due mosse",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "doppio-attacco",
+   "scacco-scoperta",
+   "matto-in-due"
+  ],
+  "temi": [
+   "sacrifice"
+  ],
+  "descrizione": "Unire un sacrificio e un motivo tattico per ottenere più di quanto si è dato.",
+  "unita": "Combinazioni a due mosse"
+ },
+ {
+  "id": "attrazione",
+  "titolo": "L'attrazione",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "combinazioni-due-mosse"
+  ],
+  "temi": [
+   "attraction"
+  ],
+  "descrizione": "Sacrificare un pezzo per costringere il Re o la Donna avversaria su una casa in cui si può colpirli."
+ },
+ {
+  "id": "deviazione",
+  "titolo": "La deviazione",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "combinazioni-due-mosse"
+  ],
+  "temi": [
+   "deflection"
+  ],
+  "descrizione": "Allontanare un difensore dal compito che svolge, così che l'obiettivo resti scoperto."
+ },
+ {
+  "id": "sgombero",
+  "titolo": "Lo sgombero",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "combinazioni-due-mosse"
+  ],
+  "temi": [
+   "clearance"
+  ],
+  "descrizione": "Liberare una casa o una linea sacrificando un proprio pezzo che la ostruisce."
+ },
+ {
+  "id": "interferenza",
+  "titolo": "L'interferenza",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "inchiodatura",
+   "combinazioni-due-mosse"
+  ],
+  "temi": [
+   "interference"
+  ],
+  "descrizione": "Mettere un pezzo sulla linea di collegamento di due difensori in modo che non si aiutino più."
+ },
+ {
+  "id": "raggi-x",
+  "titolo": "Il raggio X",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "infilata"
+  ],
+  "temi": [
+   "xRayAttack"
+  ],
+  "descrizione": "Un pezzo che esercita il proprio effetto attraverso un altro pezzo, quando le linee si aprono."
+ },
+ {
+  "id": "matto-soffocato",
+  "titolo": "Il matto soffocato",
+  "livello": 3,
+  "filone": "Tattica",
+  "prerequisiti": [
+   "doppio-attacco"
+  ],
+  "temi": [
+   "smotheredMate"
+  ],
+  "descrizione": "Il matto del Cavallo contro un Re circondato dai propri pezzi: lo schema classico e come ci si arriva."
+ },
+ {
+  "id": "attacco-re-base",
+  "titolo": "Attaccare il Re arroccato",
+  "livello": 3,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "arrocco-sicurezza",
+   "combinazioni-due-mosse"
+  ],
+  "temi": [
+   "exposedKing",
+   "attackingF2F7"
+  ],
+  "descrizione": "I segnali che dicono che è il momento di attaccare: pezzi in più vicino al Re, linee aperte, difensori mancanti."
+ },
+ {
+  "id": "lucena",
+  "titolo": "La posizione di Lucena",
+  "livello": 3,
+  "filone": "Finali",
+  "prerequisiti": [
+   "pedone-passato"
+  ],
+  "temi": [
+   "rookEndgame"
+  ],
+  "descrizione": "Il finale di Torre in cui un pedone sull'ultima traversa vince, con il metodo del ponte.",
+  "unita": "Posizione di Lucena"
+ },
+ {
+  "id": "philidor",
+  "titolo": "La posizione di Philidor",
+  "livello": 3,
+  "filone": "Finali",
+  "prerequisiti": [
+   "lucena"
+  ],
+  "temi": [
+   "rookEndgame"
+  ],
+  "descrizione": "Il metodo per pattare con la Torre contro Torre e pedone quando il Re difensore è davanti al pedone.",
+  "unita": "Posizione di Philidor"
+ },
+ {
+  "id": "finali-cavallo-alfiere",
+  "titolo": "Finali di Cavallo e di Alfiere",
+  "livello": 3,
+  "filone": "Finali",
+  "prerequisiti": [
+   "pedone-passato"
+  ],
+  "temi": [
+   "bishopEndgame",
+   "knightEndgame"
+  ],
+  "descrizione": "Come si gioca quando restano pezzi leggeri e pedoni: l'attività del Re e i pedoni su case dello stesso colore."
+ },
+ {
+  "id": "strutture-pedonali-intro",
+  "titolo": "Strutture pedonali: introduzione",
+  "livello": 3,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "pedone-passato"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Pedoni isolati, doppiati e arretrati: perché sono punti deboli e perché a volte conviene accettarli.",
+  "unita": "Strutture pedonali: introduzione"
+ },
+ {
+  "id": "medio-gioco-piano",
+  "titolo": "Fare un piano nel medio gioco",
+  "livello": 3,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "sviluppo-centro",
+   "valore-pezzi"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Come passare da un'apertura giocata a memoria a un piano: valutare, scegliere un obiettivo, muovere con uno scopo."
+ },
+ {
+  "id": "repertorio-base",
+  "titolo": "Il primo repertorio",
+  "livello": 3,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "aperture-prime"
+  ],
+  "temi": [
+   "opening"
+  ],
+  "descrizione": "Una linea semplice per il Bianco e per ogni risposta del Nero, imparata con le idee e non con le sequenze a memoria."
+ },
+ {
+  "id": "trappole-apertura",
+  "titolo": "Gambetti e trappole d'apertura",
+  "livello": 3,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "aperture-prime",
+   "inchiodatura"
+  ],
+  "temi": [
+   "opening",
+   "sacrifice"
+  ],
+  "descrizione": "Le trappole più famose, tra cui il matto di Légal, e come riconoscerle quando capitano contro di noi."
+ },
+ {
+  "id": "partite-romantiche",
+  "titolo": "Le partite romantiche",
+  "livello": 3,
+  "filone": "Partite magistrali",
+  "prerequisiti": [
+   "trappole-apertura",
+   "attacco-re-base"
+  ],
+  "temi": [
+   "sacrifice"
+  ],
+  "descrizione": "Anderssen, Morphy e i loro contemporanei: attacchi spettacolari che mostrano lo sviluppo rapido e il sacrificio per iniziativa."
+ },
+ {
+  "id": "tempo-ed-errori",
+  "titolo": "Gestire il tempo e gli errori",
+  "livello": 3,
+  "filone": "Psicologia",
+  "prerequisiti": [
+   "pezzi-in-presa"
+  ],
+  "temi": [],
+  "descrizione": "Controllare prima di muovere, non perdere la testa dopo una svista e usare il tempo sulle mosse critiche."
+ },
+ {
+  "id": "case-deboli",
+  "titolo": "Case deboli e avamposti",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Case che l'avversario non può più controllare coi pedoni, dove un pezzo si installa in modo stabile.",
+  "unita": "Case deboli e avamposti"
+ },
+ {
+  "id": "colonne-aperte",
+  "titolo": "Colonne aperte",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "lucena",
+   "medio-gioco-piano"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Come occuparle con le Torri, raddoppiarle e penetrare alla settima traversa.",
+  "unita": "Colonne aperte"
+ },
+ {
+  "id": "alfiere-buono-cattivo",
+  "titolo": "Alfiere buono e cattivo",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un Alfiere vale quanto i pedoni sul suo colore gli permettono. Come migliorarlo o scambiarlo.",
+  "unita": "Alfiere buono e cattivo"
+ },
+ {
+  "id": "coppia-alfieri",
+  "titolo": "La coppia degli Alfieri",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "alfiere-buono-cattivo"
+  ],
+  "temi": [
+   "advantage"
+  ],
+  "descrizione": "Quando i due Alfieri valgono più di Alfiere e Cavallo, e come sfruttarli nelle posizioni aperte."
+ },
+ {
+  "id": "tecnica-calcolo",
+  "titolo": "Tecnica del calcolo",
+  "livello": 4,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "combinazioni-due-mosse"
+  ],
+  "temi": [
+   "mateIn3"
+  ],
+  "descrizione": "Mosse candidate, linee forzate, controllo delle risposte dell'avversario: un metodo per calcolare senza perdersi.",
+  "unita": "Tecnica del calcolo"
+ },
+ {
+  "id": "matto-in-tre",
+  "titolo": "Matto in tre mosse",
+  "livello": 4,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "matto-in-due",
+   "tecnica-calcolo"
+  ],
+  "temi": [
+   "mateIn3"
+  ],
+  "descrizione": "Combinazioni con sacrifici che portano al matto in tre: si allena la visione di sequenze forzate."
+ },
+ {
+  "id": "attacco-con-sacrificio",
+  "titolo": "Attacco al Re con sacrificio",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "attacco-re-base",
+   "tecnica-calcolo"
+  ],
+  "temi": [
+   "exposedKing",
+   "sacrifice"
+  ],
+  "descrizione": "Quando il sacrificio è giustificato dall'attacco: contare gli attaccanti, i difensori e le vie di fuga."
+ },
+ {
+  "id": "finali-donna",
+  "titolo": "Finali di Donna",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "lucena"
+  ],
+  "temi": [
+   "queenEndgame"
+  ],
+  "descrizione": "Scacco perpetuo, pedone passato e Re esposto: come si pareggia e come si converte un vantaggio."
+ },
+ {
+  "id": "finali-torre-pratici",
+  "titolo": "Finali di Torre pratici",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "philidor"
+  ],
+  "temi": [
+   "rookEndgame"
+  ],
+  "descrizione": "Attività della Torre, taglio del Re e pedone passato lontano: le regole di buon senso dei finali più frequenti."
+ },
+ {
+  "id": "valutare",
+  "titolo": "Valutare una posizione",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valore-pezzi",
+   "medio-gioco-piano"
+  ],
+  "temi": [
+   "advantage",
+   "equality",
+   "crushing"
+  ],
+  "descrizione": "Un elenco di fattori (materiale, sicurezza del Re, struttura, attività) per capire chi sta meglio e di quanto."
+ },
+ {
+  "id": "difesa-attiva",
+  "titolo": "Difendersi bene",
+  "livello": 4,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "tecnica-calcolo"
+  ],
+  "temi": [
+   "defensiveMove",
+   "quietMove"
+  ],
+  "descrizione": "Difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema."
+ },
+ {
+  "id": "partite-classiche",
+  "titolo": "Le partite classiche",
+  "livello": 4,
+  "filone": "Partite magistrali",
+  "prerequisiti": [
+   "partite-romantiche",
+   "valutare"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Steinitz, Lasker e la nascita dei principi posizionali: accumulare piccoli vantaggi prima di attaccare."
+ },
+ {
+  "id": "pedone-isolato",
+  "titolo": "Il pedone isolato",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "case-deboli",
+   "strutture-pedonali-intro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Forza e debolezza del pedone di donna isolato: quando giocare per l'attacco e quando puntare al finale.",
+  "unita": "Il pedone isolato"
+ },
+ {
+  "id": "carlsbad",
+  "titolo": "La struttura Carlsbad",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "colonne-aperte",
+   "case-deboli"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "L'attacco di minoranza e le idee centrali dalla struttura più frequente delle partite di Donna.",
+  "unita": "Struttura Carlsbad"
+ },
+ {
+  "id": "profilassi",
+  "titolo": "La profilassi",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "difesa-attiva"
+  ],
+  "temi": [
+   "quietMove"
+  ],
+  "descrizione": "Impedire il piano dell'avversario prima che diventi pericoloso: la mossa che sembra non fare niente.",
+  "unita": "Profilassi"
+ },
+ {
+  "id": "finali-torre-teorici",
+  "titolo": "Finali di Torre teorici",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-torre-pratici"
+  ],
+  "temi": [
+   "rookEndgame"
+  ],
+  "descrizione": "Posizioni di Vancura e di Tarrasch, la terza traversa e le principali eccezioni da sapere a memoria.",
+  "unita": "Finali di Torre teorici"
+ },
+ {
+  "id": "finali-pedoni-avanzati",
+  "titolo": "Finali di pedoni avanzati",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "quadrato-opposizione",
+   "tecnica-calcolo"
+  ],
+  "temi": [
+   "pawnEndgame"
+  ],
+  "descrizione": "Opposizione a distanza, triangolazione, case chiave e la regola dello zugzwang nei finali di soli pedoni."
+ },
+ {
+  "id": "zugzwang",
+  "titolo": "Lo zugzwang",
+  "livello": 5,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "finali-pedoni-avanzati"
+  ],
+  "temi": [
+   "zugzwang"
+  ],
+  "descrizione": "Posizioni in cui chi muove peggiora la propria situazione: come si crea e come si evita."
+ },
+ {
+  "id": "scambio-qualita",
+  "titolo": "Il sacrificio di qualità",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "profilassi"
+  ],
+  "temi": [
+   "sacrifice"
+  ],
+  "descrizione": "Dare la Torre per un pezzo leggero in cambio di pedoni, case e iniziativa: quando è giustificato."
+ },
+ {
+  "id": "dinamica-statica",
+  "titolo": "Gioco dinamico e gioco statico",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "carlsbad"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Due modi di giocare: sfruttare un vantaggio durevole oppure creare squilibri e giocare con iniziativa."
+ },
+ {
+  "id": "conversione-vantaggio",
+  "titolo": "Convertire un vantaggio",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "finali-torre-pratici"
+  ],
+  "temi": [
+   "advantage",
+   "crushing"
+  ],
+  "descrizione": "Come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta."
+ },
+ {
+  "id": "partite-moderne",
+  "titolo": "Le partite moderne",
+  "livello": 5,
+  "filone": "Partite magistrali",
+  "prerequisiti": [
+   "partite-classiche",
+   "profilassi"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Capablanca, Alekhine e la scuola ipermoderna: tecnica pura, attacchi preparati e controllo del centro a distanza."
+ },
+ {
+  "id": "calcolo-profondo",
+  "titolo": "Calcolo alla Dvoretsky",
+  "livello": 6,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "tecnica-calcolo",
+   "zugzwang"
+  ],
+  "temi": [
+   "veryLong",
+   "long"
+  ],
+  "descrizione": "Calcolo profondo, varianti ramificate, errori tipici e la disciplina di non fermarsi alla prima mossa buona.",
+  "unita": "Calcolo alla Dvoretsky"
+ },
+ {
+  "id": "studi-artistici",
+  "titolo": "Studi artistici",
+  "livello": 6,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-pedoni-avanzati",
+   "calcolo-profondo"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Composizioni in cui il Bianco vince o patta con soluzioni sorprendenti: allenamento alla fantasia tattica.",
+  "unita": "Studi artistici"
+ },
+ {
+  "id": "preparazione-aperture",
+  "titolo": "Preparare le aperture",
+  "livello": 6,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "repertorio-base",
+   "dinamica-statica"
+  ],
+  "temi": [
+   "opening"
+  ],
+  "descrizione": "Costruire e tenere aggiornato un repertorio, trovare novità e arrivare alla partita con un piano."
+ },
+ {
+  "id": "analisi-partite",
+  "titolo": "Analizzare le proprie partite",
+  "livello": 6,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "valutare",
+   "tempo-ed-errori"
+  ],
+  "temi": [],
+  "descrizione": "Un metodo per rivedere le partite: prima da soli, poi con il motore, annotando i temi che tornano.",
+  "unita": "Analisi delle proprie partite"
+ },
+ {
+  "id": "finali-tablebase",
+  "titolo": "Finali teorici e tablebase",
+  "livello": 6,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-torre-teorici",
+   "studi-artistici"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Posizioni risolte con il gioco perfetto: come leggerle e quali regole se ne ricavano."
+ },
+ {
+  "id": "partite-contemporanee",
+  "titolo": "Le partite contemporanee",
+  "livello": 6,
+  "filone": "Partite magistrali",
+  "prerequisiti": [
+   "partite-moderne",
+   "analisi-partite"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Il gioco dei grandi maestri di oggi, con l'aiuto dei motori: novità, strutture mobili e preparazione profonda."
+ },
+ {
+  "id": "psicologia-torneo",
+  "titolo": "Giocare un torneo",
+  "livello": 6,
+  "filone": "Psicologia",
+  "prerequisiti": [
+   "tempo-ed-errori",
+   "analisi-partite"
+  ],
+  "temi": [],
+  "descrizione": "Preparazione, gestione dell'orologio, rimonte e scelta del rischio durante un torneo."
+ }
+]
