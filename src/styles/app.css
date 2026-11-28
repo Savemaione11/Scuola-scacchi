@@ -181,7 +181,6 @@ a.back,.back{display:inline-flex;align-items:center;color:var(--fg);text-decorat
 .sidecol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .sidecol .steps{margin:0}
 @media (min-width:1000px){
-  .lesson>div:first-child{position:sticky;top:24px}
   .steps{flex-direction:column;gap:2px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
   .steps button{text-align:left;padding:10px 12px;font-size:15px;border-radius:10px;background:none}
   .steps button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
@@ -252,4 +251,34 @@ a.on .ni{transform:scale(1.08)}
 @media (max-width:520px){
   .stat{width:100%}
   .bottomnav a span{font-size:11px}
+}
+
+/* ---------- PC: nessuna pagina deve sforare di poco ----------
+   Le schermate con scacchiera (lezione, puzzle, partita) si dimensionano sull'altezza della finestra:
+   la scacchiera si adatta e, se il testo è lungo, scorre solo la colonna di destra.
+   --lt (distanza dall'alto della scacchiera) la misura main.js. */
+@media (min-width:901px){
+  .lesson{--bd:min(640px,max(340px,calc(100dvh - var(--lt,150px) - 24px - 64px)));grid-template-columns:var(--bd) minmax(0,1fr);gap:32px;align-items:start}
+  .lesson .boardbox{width:var(--bd);max-width:var(--bd)}
+  .lesson .underboard{max-width:var(--bd)}
+  .lesson>:last-child{max-height:calc(var(--bd) + 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:0 6px 28px 0;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent)}
+  .lesson .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px}
+  .lesson .steps button{padding:0 12px;min-height:38px;font-size:var(--fs-s)}
+  .lesson .panel{padding:20px 22px}
+  .lesson .panel p{font-size:var(--fs-m)}
+  .lesson .panel h2{margin:10px 0 8px}
+  .content:has(.lesson){padding-top:24px;padding-bottom:24px}
+  .lhead{margin-bottom:12px}
+  .lesson .actions{margin-top:12px}
+  /* Oggi: tutto in vista su uno schermo comune */
+  .dash{gap:22px}.dcol{gap:22px}
+  .lvgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+  .lvcard{padding:12px 14px}
+  .content:has(.dash){padding-top:28px;padding-bottom:28px}
+  /* Gioca: nuova partita a sinistra, partite e importazione a destra */
+  .gioca:has(#nuova){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .gioca:has(#nuova)>.eyebrow,.gioca:has(#nuova)>h1,.gioca:has(#nuova)>.lead{grid-column:1/-1;margin-bottom:0}
+  .gioca:has(#nuova) .grid2:not(#importa .grid2){display:contents}
+  .gioca:has(#nuova) .panel{margin:0!important}
+  .gioca:has(#nuova) #nuova{grid-row:span 2}
 }

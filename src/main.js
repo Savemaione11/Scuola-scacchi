@@ -42,6 +42,21 @@ function iconaTitolo(key){
   setTimeout(()=>{if(osserva){osserva.disconnect();osserva=null}},4000);
 }
 
+/* Misura quanto in basso comincia la scacchiera, così le schermate con scacchiera stanno nell'altezza della finestra. */
+let misuraInCorso=false;
+function misuraLezione(){
+  if(misuraInCorso)return;
+  misuraInCorso=true;
+  requestAnimationFrame(()=>{
+    misuraInCorso=false;
+    const l=app.querySelector(".lesson");
+    if(l)app.style.setProperty("--lt",Math.round(l.getBoundingClientRect().top+window.scrollY)+"px");
+    else app.style.removeProperty("--lt");
+  });
+}
+new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true});
+window.addEventListener("resize",misuraLezione);
+
 function route(){
   const [name,...rest]=(location.hash||"#scuola").slice(1).split("/");
   const key=AREAS[name]?name:"scuola";
