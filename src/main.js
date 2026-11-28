@@ -40,7 +40,7 @@ function iconaTitolo(key){
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
-    if(!h1.closest(".ahead,.lhead,.pf-head")&&!h1.querySelector(".h1i"))h1.insertAdjacentHTML("afterbegin",`<img class="h1i" src="${ICONE_3D[key]}" alt="" width="48" height="48">`);
+    if(!h1.matches(".ap-mtit")&&!h1.closest(".ahead,.lhead,.pf-head")&&!h1.querySelector(".h1i"))h1.insertAdjacentHTML("afterbegin",`<img class="h1i" src="${ICONE_3D[key]}" alt="" width="48" height="48">`);
     return true;
   };
   if(metti())return;
