@@ -6,3 +6,5 @@
 
 Il campo `fonte` serve solo ai dati interni e non va mostrato nell'interfaccia.
 Non contiene testi, diagrammi o scansioni di libri.
+
+Le posizioni `tat-NNN` e `fin-NNN` sono posizioni (fatti) con soluzione calcolata e controllata con Stockfish (profondità 16) e chess.js; le spiegazioni sono scritte per il progetto. Per i matti la soluzione è completa; per le altre sono le prime quattro semimosse della linea migliore.
