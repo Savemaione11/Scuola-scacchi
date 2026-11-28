@@ -12,7 +12,8 @@ import {giocaPosizione} from "../gioca/api.js";
 import {trovaPartita} from "./partite.js";
 import {trovaSezione} from "./sezioni.js";
 import {caricaPosizioni,studiato,salvato,alterna,visto} from "./dati.js";
-import {anima} from "./mini.js";
+import {anima,svgPosizione} from "./mini.js";
+import {blocchi,leggiDiagramma} from "./testo.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const unitaDi=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita||x.nome===a.titolo);return u&&disponibile(u.id)?u:null};
@@ -24,13 +25,37 @@ const NOMI_TEMA={mateIn1:"Matto in una",mateIn2:"Matto in due",mateIn3:"Matto in
 
 /* Il testo: paragrafi, con le case (e4, Cf3, …) che si accendono sulla scacchiera. */
 const conCase=t=>esc(t).replace(/(^|[^\wÀ-ÿ])([RDTAC]?x?)([a-h][1-8])(?![\w])/g,(m,pre,pz,sq)=>`${pre}<button type="button" class="bk-sq" data-sq="${sq}">${pz}${sq}</button>`);
-const paragrafi=t=>String(t||"").split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+/* Il testo si scrive a blocchi (vedi testo.js): paragrafi, titoli «## », riquadri «> » e «!> », elenchi «- »
+   e diagrammi «@ FEN | mosse {commento} | didascalia». */
+const titoloId=(t,i)=>"s"+i+"-"+t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+function htmlTesto(B){
+  let primo=true,nd=0;const out=[];
+  B.forEach((b,i)=>{
+    if(b.t==="h")out.push(`<h2 class="bk-sh" id="${titoloId(b.x,i)}">${esc(b.x)}</h2>`);
+    else if(b.t==="p"){out.push(`<p${primo?' class="first"':""}>${conCase(b.x)}</p>`);primo=false}
+    else if(b.t==="ul")out.push(`<ul class="bk-ul">${b.x.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul>`);
+    else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
+      out.push(`<aside class="bk-box ${b.t}"><b>${b.t==="warn"?"⚠️":"📌"} ${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase(m?m[2]:b.x)}</p></aside>`)}
+    else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn pri" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
+  });
+  return out.join("");
+}
+/* Un diagramma nel testo: si sfogliano le mosse, ognuna con il suo commento. */
+function diagramma(fig,d){
+  const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn");let i=0;
+  const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato);
+    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
+      fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=s.pos.length-1}};
+  fig.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;i=Math.max(0,Math.min(s.pos.length-1,i+ +b.dataset.k));draw()});
+  draw();
+}
 
 export async function paginaArgomento(el,a,D){
   visto(a.id);try{sessionStorage.setItem("biblioteca.da",a.id)}catch(e){}
   const s=trovaSezione(a.sez),pv=D.anteprime.arg[a.id]||{},u=unitaDi(a);
   const tema=a.temi.find(t=>!["middlegame","opening"].includes(t));
-  const testo=paragrafi(a.spiegazione);
+  const B=blocchi(a.spiegazione),dia=B.filter(b=>b.t==="dia").map(b=>b.x);
+  const titoli=B.map((b,i)=>b.t==="h"?[titoloId(b.x,i),b.x]:null).filter(Boolean);
 
   el.innerHTML=`<section class="bib bk-topic" style="--sc:var(--c-${s.c})">
    <nav class="bk-crumb"><a href="#biblioteca">Biblioteca</a><span aria-hidden="true">›</span><a href="#biblioteca/s/${s.id}">${s.emoji} ${esc(s.nome)}</a></nav>
@@ -41,15 +66,19 @@ export async function paginaArgomento(el,a,D){
        <button class="bk-tog" id="salva" aria-pressed="${salvato(a.id)}">${salvato(a.id)?"🔖 Salvato":"🔖 Salva per dopo"}</button></div>
       <p class="bk-lead">${esc(a.descrizione)}</p></div></header>
     <div class="bk-read">
-      ${testo.length?testo.map((p,i)=>`<p${i===0?' class="first"':""}>${conCase(p)}</p>`).join(""):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
+      ${titoli.length>=3?`<nav class="bk-toc" aria-label="In questa voce"><b>In questa voce</b>${titoli.map(([id,t])=>`<a href="#biblioteca/a/${a.id}" data-to="${id}">${esc(t)}</a>`).join("")}</nav>`:""}
+      ${B.length?htmlTesto(B):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esempi sulla scacchiera"></aside>
-    ${u||tema?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
+    ${u||tema||a.apertura?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
+       ${a.apertura?`<a class="bk-act" href="#aperture/scheda/${encodeURIComponent(a.apertura)}"><i aria-hidden="true">📖</i><b>Apri la scheda</b><small>Linee, varianti e preferiti nell'Allenamento</small></a>`:""}
        ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">🎓</i><b>Fai la lezione</b><small>Dieci passi guidati nella Scuola</small></a>`:""}
        ${tema?`<a class="bk-act" href="#allenamento/tema/${encodeURIComponent(tema)}"><i aria-hidden="true">🧩</i><b>Allenati sul tema</b><small>Puzzle: ${esc(NOMI_TEMA[tema]||tema)}</small></a>`:""}
       </div></div>`:""}
    </div></section>`;
   const $=q=>el.querySelector(q);
+  el.querySelectorAll(".bk-fig").forEach(f=>diagramma(f,dia[+f.dataset.d]));
+  el.querySelector(".bk-toc")?.addEventListener("click",e=>{const x=e.target.closest("[data-to]");if(!x)return;e.preventDefault();el.querySelector("#"+x.dataset.to)?.scrollIntoView({behavior:"smooth",block:"start"})});
   $("#studiato").onclick=e=>{const on=alterna("studiati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"✓ Studiato":"○ Segna come studiato";if(on)avviso("Segnato come studiato")};
   $("#salva").onclick=e=>{const on=alterna("salvati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"🔖 Salvato":"🔖 Salva per dopo"};
 
