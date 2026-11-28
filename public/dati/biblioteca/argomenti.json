@@ -2677,5 +2677,117 @@
   ],
   "descrizione": "Nei finali di pedoni bloccati, a ogni casa di un Re corrisponde una casa dell'altro: chi non trova la risposta cede.",
   "spiegazione": "Nei finali con pedoni bloccati l'opposizione non basta: il Re che entra nel campo avversario deve poter penetrare, e l'altro Re deve poter rispondere. Per capire chi vince si ragiona per case corrispondenti. A ogni casa su cui può andare il Re attaccante si associa una sola casa su cui il Re difensore deve rispondere, e questo accoppiamento si costruisce partendo dalla fine: dalle case in cui, se il Re attaccante vi arriva, il difensore perde un pedone o cede il passaggio.\n\nSe, quando tocca al difensore, la sua casa non è quella giusta, l'avversario entra e vince; se il difensore trova sempre la casa corrispondente, la posizione è pari. Con questo metodo si spiega perché a volte è decisiva una triangolazione: serve a cambiare quale Re debba muovere sulle case corrispondenti."
+ },
+ {
+  "id": "storia-origini",
+  "titolo": "Le origini: dall'India alla Persia",
+  "livello": 1,
+  "filone": "Storia",
+  "prerequisiti": [
+   "movimento-pezzi"
+  ],
+  "temi": [],
+  "descrizione": "Come nasce il gioco: il chaturanga indiano, lo shatranj persiano e arabo, e come cambiano i pezzi.",
+  "spiegazione": "Gli scacchi nascono in India, prima del 600 d.C., con il nome di chaturanga, «le quattro parti dell'esercito»: fanteria, cavalleria, elefanti e carri, più il re e il suo consigliere. I pezzi corrispondono a quelli di oggi: il carro è la torre, l'elefante è l'alfiere, il consigliere è la donna. Dall'India il gioco passa in Persia, dove si chiama chatrang, e dopo la conquista araba diventa lo shatranj, giocato in tutto il mondo islamico. Era un gioco più lento del nostro: il consigliere (la futura donna) si spostava di una sola casa in diagonale, l'elefante saltava di due case in diagonale, e non esisteva né l'arrocco né la mossa doppia del pedone. Le partite si potevano vincere anche lasciando l'avversario con il solo re, e i pedoni arrivati in fondo diventavano consiglieri. Le parole di oggi conservano questa storia: «scacco» viene dal persiano shah, il re, e «matto» dall'arabo mat, che significa «è sconfitto». Perfino il nome «alfiere» in italiano viene da al-fil, l'elefante. Gli arabi scrissero i primi trattati e raccolsero problemi di matto con soluzioni da imparare a memoria. Ricordare queste origini aiuta a capire perché il gioco moderno sia nato come una versione accelerata di quello antico."
+ },
+ {
+  "id": "storia-medioevo",
+  "titolo": "Gli scacchi nel Medioevo europeo",
+  "livello": 1,
+  "filone": "Storia",
+  "prerequisiti": [
+   "storia-origini"
+  ],
+  "temi": [],
+  "descrizione": "L'arrivo in Europa, il gioco medievale, i problemi e le allegorie.",
+  "spiegazione": "Il gioco arriva in Europa attraverso la Spagna musulmana, la Sicilia e i commerci con l'Oriente, e nel corso dell'XI secolo si diffonde presso nobili e clero. Per secoli si gioca con le regole dello shatranj, con piccole varianti da paese a paese: non c'è una federazione né un regolamento comune, e chi viaggia deve chiedere prima come si muove ogni pezzo e come si arrocca. Nel Medioevo gli scacchi diventano specchio della società: nei libri di morale ogni pezzo rappresenta un ordine sociale (il re, i nobili, i contadini che sono i pedoni) e la partita è una lezione su doveri e cadute. I giocatori più bravi sono apprezzati per i problemi, posizioni con matto forzato da risolvere o da vincere a soldi, e se ne conservano molte raccolte manoscritte. Il gioco è lento: il controllo dei pezzi arriva poco per volta, la fase di sviluppo dura a lungo, e per questo le partite si decidono più sul materiale che sull'attacco al re. La vera rivoluzione arriva solo alla fine del Quattrocento."
+ },
+ {
+  "id": "storia-nuovi-scacchi",
+  "titolo": "La nascita degli scacchi moderni",
+  "livello": 1,
+  "filone": "Storia",
+  "prerequisiti": [
+   "storia-medioevo"
+  ],
+  "temi": [],
+  "descrizione": "Intorno al 1475-1500 donna e alfiere cambiano mossa e il gioco diventa veloce.",
+  "spiegazione": "Verso la fine del Quattrocento, tra Italia, Spagna e Francia, il gioco cambia in due soli punti: la donna può muoversi come una torre o come un alfiere, per quante case vuole, e l'alfiere può percorrere l'intera diagonale. Tutto il resto resta uguale. Il cambiamento, all'inizio chiamato «scacchi della donna» o «alla rabbiosa», è enorme: la donna diventa il pezzo più forte, un pedone che arriva in fondo promuove a una donna devastante, e già nelle prime mosse si possono dare matti rapidi. Non si può più aspettare tranquilli di sviluppare i pezzi: bisogna guardare le mosse dell'avversario dall'inizio, e così nasce l'analisi delle aperture. In pochi decenni il nuovo gioco sostituisce il vecchio, che nel 1510 è ormai scomparso dalle grandi città. Poco a poco si definiscono anche l'arrocco, prima con regole diverse in ogni regione, e la presa al varco del pedone. Le prime stampe del gioco nuovo, nei primi anni del Cinquecento, sono i trattati di Lucena, e di Damiano, che mostrano le prime aperture e i primi finali studiati."
+ },
+ {
+  "id": "storia-scuole-italiana-spagnola",
+  "titolo": "Lopez, Greco e le scuole del Cinque-Seicento",
+  "livello": 2,
+  "filone": "Storia",
+  "prerequisiti": [
+   "storia-nuovi-scacchi"
+  ],
+  "temi": [],
+  "descrizione": "Dallo spagnolo Ruy Lopez agli italiani Polerio, Salvio e Greco: i primi grandi maestri.",
+  "spiegazione": "Nel 1560 il prete spagnolo Ruy Lopez di Segura viene a Roma e gioca contro i migliori romani, tra cui il giovane Leonardo da Cutro, detto il Puttino. Pubblica un trattato che analizza le aperture e dice ai lettori che il Gambetto di Damiano, allora molto usato, è una cattiva idea. Poi tocca agli italiani rispondere: Leonardo e Paolo Boi, siciliano, battono i migliori giocatori della Spagna alla corte di Filippo II, e i loro metodi sono tramandati da Giulio Cesare Polerio e da Gioacchino Greco, il Calabrese, che nel Seicento gioca nelle corti di Francia e Inghilterra. Greco lascia manoscritti con partite brevi e spettacolari, ricche di sacrifici e di matti improvvisi, tradotti in tutta l'Europa. È una scuola brillante ma ingenua: l'attacco veloce vince finché l'avversario non sa difendersi, e la nozione di posizione quasi non esiste. In quest'epoca si fissa anche l'arrocco come lo conosciamo, e il pedone prende una forma di presa «al varco» che si stabilisce progressivamente."
+ },
+ {
+  "id": "storia-philidor-modenesi",
+  "titolo": "Philidor e la scuola italiana del Settecento",
+  "livello": 2,
+  "filone": "Storia",
+  "prerequisiti": [
+   "storia-scuole-italiana-spagnola"
+  ],
+  "temi": [],
+  "descrizione": "François-André Philidor, «i pedoni sono l'anima degli scacchi», e i maestri di Modena.",
+  "spiegazione": "Nel Settecento il francese François-André Philidor, musicista di professione, cambia il modo di pensare il gioco. Nel suo libro del 1749 sostiene che i pedoni sono «l'anima degli scacchi»: usati con ordine, formano una catena che protegge i pezzi e prepara gli attacchi, e non vanno sprecati nei sacrifici del vecchio stile. Philidor giocava a occhi chiusi più partite insieme e analizzò con cura i finali, come i finali di torre in cui ancora oggi si usa la «posizione di Philidor», e una difesa d'apertura che porta il suo nome. Contemporaneamente, a Modena, Ercole del Rio, Giambattista Lolli e Domenico Ponziani sviluppano uno stile fondato sull'attacco ordinato al centro e sui gambetti, e lasciano trattati che influenzeranno tutta l'Ottocento. La partita comincia a essere vista come una lotta tra idee posizionali e idee tattiche. Nello stesso secolo si diffondono i caffè scacchistici di Parigi e Londra, dove si incontrano giocatori d'ogni ceto e si scommettono somme sulle partite: i primi luoghi dove il gioco diventa una professione."
+ },
+ {
+  "id": "storia-ottocento",
+  "titolo": "Dall'Ottocento romantico a Steinitz",
+  "livello": 3,
+  "filone": "Storia",
+  "prerequisiti": [
+   "storia-philidor-modenesi",
+   "partite-romantiche"
+  ],
+  "temi": [],
+  "descrizione": "Il torneo del 1851, Anderssen, Morphy, Staunton, Steinitz e la nascita della scuola moderna.",
+  "spiegazione": "Nel primo Ottocento i giocatori più forti sono il francese La Bourdonnais e l'irlandese McDonnell, che si sfidano a Londra in una serie di partite famose. In Inghilterra Howard Staunton organizza il primo torneo internazionale della storia, a Londra nel 1851, e lo vince il tedesco Adolf Anderssen, maestro di attacco e di sacrifici romantici, autore della celebre «Partita Immortale». Nel 1858 il giovane americano Paul Morphy, a ventun anni, batte in Europa i migliori giocatori, mostra una cosa nuova: sviluppo rapido, controllo del centro e attacco quando l'avversario resta indietro. Dopo il suo ritiro il bohémien Wilhelm Steinitz comincia a spiegare in modo sistematico che la posizione si vince accumulando vantaggi piccoli, uno alla volta, e che l'attacco al re funziona solo se l'avversario ha già debolezze. Nel 1886 batte Zukertort in una sfida ufficiale che viene considerata il primo campionato del mondo. Da qui in poi gli scacchi diventano una scienza con regole: tornei con orologio, riviste, circoli e teoria. Chi conosce questo cammino capisce perché i temi strategici di questa Biblioteca nascono in gran parte proprio da Steinitz e dai suoi successori."
+ },
+ {
+  "id": "storia-automa-turco",
+  "titolo": "L'Automa e le curiosità storiche",
+  "livello": 1,
+  "filone": "Storia",
+  "prerequisiti": [
+   "storia-origini"
+  ],
+  "temi": [],
+  "descrizione": "Il falso automa scacchista del 1770 e altre curiosità: scacchi viventi, poesie e problemi.",
+  "spiegazione": "Nel 1770 il barone von Kempelen presentò alla corte di Vienna una figura vestita da turco, seduta davanti a una scacchiera, che sembrava giocare da sola. L'Automa batté nobili e generali e girò per l'Europa e l'America, e perfino Napoleone giocò contro di lui. In realtà dentro il mobile si nascondeva un giocatore umano di buon livello, che vedeva la scacchiera grazie a magneti e guidava il braccio con leve: lo scandalo fu scoperto solo nel secolo seguente. Altre curiosità: nel Medioevo si organizzavano partite a figure viventi, con persone al posto dei pezzi, e nei salotti dell'Ottocento si pubblicavano poesie e canzoni sugli scacchi. Esistono anche varianti storiche come gli scacchi a quattro giocatori o il gioco con regole locali del Cinquecento, tutte dimenticate perché la versione moderna è più equilibrata. Queste storie ricordano che il gioco è anche cultura, e non solo calcolo."
+ },
+ {
+  "id": "notazione-descrittiva",
+  "titolo": "La vecchia notazione descrittiva",
+  "livello": 1,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "notazione"
+  ],
+  "temi": [],
+  "descrizione": "Come leggere i libri antichi: le mosse scritte con «P-R4», «Kt-KB3» e nomi di colonne.",
+  "spiegazione": "Fino a pochi decenni fa tutti i libri in inglese e in spagnolo usavano la notazione descrittiva, che nomina le caselle dal punto di vista di chi muove. Le colonne prendono il nome dal pezzo che sta lì all'inizio: «Donna», «Re», «Alfiere di Re», «Cavallo di Donna» e così via, e le traverse si contano da 1 a 8 a partire dal proprio lato. «P-K4» significa «pedone in quarta traversa della colonna del Re», cioè e4 per il Bianco ma e5 per il Nero. Lo stesso movimento si scrive in modo diverso per i due colori, ed è per questo che oggi si usa quasi solo la notazione algebrica, uguale per tutti. Qualche segno ricorrente: «x» è presa, «ch» è scacco, «e.p.» è presa al varco, «O-O» l'arrocco corto. Se leggi un libro antico, riportati alla scacchiera: gioca le mosse e segui la posizione, così non ti confondi."
+ },
+ {
+  "id": "problemistica",
+  "titolo": "Il problema di scacchi",
+  "livello": 2,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "matto-in-due",
+   "scacco-matto"
+  ],
+  "temi": [
+   "mate"
+  ],
+  "descrizione": "Cos'è un problema di composizione, come si risolve e cosa lo rende bello.",
+  "spiegazione": "Un problema di scacchi è una posizione composta apposta, di solito con la scritta «il Bianco muove e dà matto in due (o tre) mosse». Non è un pezzo di partita: nessuno ha mai giocato quelle mosse, e tutto ciò che c'è sulla scacchiera serve alla soluzione. Il compositore cerca la mossa chiave, spesso quieta e controintuitiva, che prepara un matto diverso per ogni risposta del Nero. Per risolvere conviene fare così: guarda i pezzi del Nero, cerca le sue difese, chiediti quali case libere permettono i matti; poi prova le mosse forzanti, come scacchi e catture, e tieni da parte quelle che sembrano troppo ovvie. In un buon problema la mossa chiave non cattura, non dà scacco e spesso toglie al Nero una possibilità. La bellezza sta nell'economia, cioè nella presenza di soli pezzi necessari, e nella sorpresa. Risolvere problemi allena il calcolo, la visione delle case e la ricerca di mosse quiete, che nelle partite vere ti aiuta a trovare i sacrifici."
  }
 ]

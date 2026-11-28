@@ -446,7 +446,7 @@ async function giornoUI(el) {
     fine: r => {
       const pr = leggiProfilo();
       if (!g.fatto) { registra(pr, { temi: g.pz.temi.filter(t => TEMI[t]), rating: g.pz.r, esito: r.giusto ? 1 : r.aiuti ? 0.5 : 0 }); salvaProfilo(pr); }
-      archivio.set('giorno', { data: g.data, ok: !!r.giusto });
+      store.set('scuola.puzzleGiorno', { giorno: g.data, ok: !!r.giusto });
       r.prossimo('<a class="btn pri" href="#allenamento/allenati">Altri puzzle &rarr;</a><span class="al-note"> Domani ne arriva un altro.</span>');
     },
   });

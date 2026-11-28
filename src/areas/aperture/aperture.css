@@ -85,8 +85,11 @@
 .ap-spiega{margin-top:10px;max-width:520px}
 #lnome{cursor:pointer}
 @media (max-width:860px){.ap-pro{grid-template-columns:1fr}}
-.ap-mtit{display:none}
-@media (max-width:860px){h1.ap-mtit{display:block;font-size:24px;margin:14px 0 2px}p.ap-mtit{display:block}}
+/* barra in alto della scheda: «Indietro» a sinistra, titolo al centro */
+.ap-barra{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.ap-barra .back{justify-self:start}
+.ap-mtit{text-align:center;font-size:var(--fs-xl);margin:0;max-width:60vw}
+@media (max-width:860px){.ap-barra{grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2)}.ap-barra span{display:none}.ap-mtit{font-size:var(--fs-l);max-width:none;text-align:center}}
 
 /* Scopri: scelta del colore, due sezioni separate */
 .ap-seg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
@@ -151,3 +154,10 @@ a.ap-var{text-decoration:none}
 @media (min-width:901px){.ap-scheda{--bd:min(600px,max(300px,calc(100dvh - var(--lt,150px) - 24px - 64px - 56px)))}
   .ap-scheda .ap-riga2{max-width:var(--bd)}}
 @media (max-width:860px){.ap-top{position:static}}
+
+/* Stella dei preferiti: vuota, poi piena */
+.ap-stella{flex:none;width:var(--tap);height:var(--tap);display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);color:var(--muted);cursor:pointer}
+.ap-stella svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.ap-stella:hover{color:var(--fg)}
+.ap-stella.on{color:#f2b93b;border-color:#f2b93b}
+.ap-stella.on svg{fill:currentColor}

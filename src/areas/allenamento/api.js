@@ -57,24 +57,19 @@ export function proponi(minuti) {
   return blocchi;
 }
 
-/* Puzzle del giorno: uguale per tutto il giorno, scelto vicino al livello del giocatore.
-   Restituisce { pz, tema, nome, data, fatto } oppure null se i puzzle non ci sono. */
-import { caricaIndice, caricaTema } from './puzzle.js';
-import { TEMI_TEST } from './ingresso.js';
-export const oggi = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+/* Puzzle del giorno: lo stesso della Home (una posizione verificata della Biblioteca, uguale per tutto il giorno),
+   con lo stesso segno di «fatto» (chiave scuola.puzzleGiorno). Restituisce { pz, nome, data, fatto, href } o null. */
+import { store } from '../../core/store.js';
+export const oggi = () => new Date().toISOString().slice(0, 10);
+const hashGiorno = () => { let h = 0; for (const c of oggi()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+let posGiorno = null;
 export async function puzzleDelGiorno() {
-  const data = oggi(), h = hash(data);
-  const indice = await caricaIndice();
-  const temi = TEMI_TEST.filter(t => indice[t]);
-  if (!temi.length) return null;
-  const tema = temi[h % temi.length];
-  const elenco = await caricaTema(tema);
-  if (!elenco.length) return null;
-  const r = leggiProfilo().gen.r;
-  let vicini = elenco.filter(p => p.r >= r - 200 && p.r <= r + 120);
-  if (vicini.length < 5) vicini = elenco;
-  const pz = vicini[(h >>> 8) % vicini.length];
-  const g = archivio.get('giorno', null);
-  return { pz, tema, nome: TEMI[tema] || tema, data, fatto: g && g.data === data ? g : null, href: '#allenamento/giorno' };
+  if (!posGiorno) posGiorno = fetch((import.meta.env?.BASE_URL || '/') + 'dati/biblioteca/posizioni.json').then(r => r.ok ? r.json() : []).catch(() => []);
+  const lista = (await posGiorno).filter(p => p.soluzione && p.soluzione.split(' ').length === 1);
+  if (!lista.length) { posGiorno = null; return null; }
+  const x = lista[hashGiorno() % lista.length];
+  const pz = { id: 'pos-' + x.id, fen: x.fen, mosse: x.soluzione.split(' '), r: [600, 900, 1100, 1350, 1650, 1950, 2250][x.livello] ?? 1350, temi: [x.tema],
+    subito: true, titolo: x.titolo, spiegazione: x.spiegazione, giuste: x.mosse_giuste };
+  const f = store.get('scuola.puzzleGiorno', null);
+  return { pz, nome: x.titolo || 'Trova la mossa', data: oggi(), fatto: f && f.giorno === oggi() ? f : null, href: '#allenamento/giorno' };
 }
