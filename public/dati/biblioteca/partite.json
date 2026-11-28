@@ -143,7 +143,9 @@
   "argomento": "pedone-isolato",
   "intro": "Una partita che mostra bene il tema «Il pedone isolato»: un pedone senza pedoni amici sulle colonne vicine: dà spazio e iniziativa, ma non può essere difeso da altri pedoni.",
   "mosse": "c4 e6 Nf3 d5 d4 Nf6 Bg5 Be7 Nc3 O-O e3 Nbd7 Bd3 c5 O-O cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 Qd3 Nbd5 Ne5 Bc6 Rad1 Nb4 Qh3 Bd5 Nxd5 Nbxd5 f4 Rc8 f5 exf5 Rxf5 Qd6 Nxf7 Rxf7 Bxf6 Bxf6 Rxd5 Qc6 Rd6 Qe8 Rd7",
-  "note": {},
+  "note": {
+   "38": "Un'imprecisione: dopo 19...Qd6 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era Rc7, con la continuazione Qh4 Qd6 Re1: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -160,7 +162,11 @@
   "argomento": "pedoni-sospesi",
   "intro": "Una partita che mostra bene il tema «I pedoni sospesi»: due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano.",
   "mosse": "d4 d5 Nf3 Nf6 c4 e6 Nc3 Be7 Bg5 O-O e3 Nbd7 Rc1 b6 cxd5 exd5 Qa4 Bb7 Ba6 Bxa6 Qxa6 c5 Bxf6 Nxf6 dxc5 bxc5 O-O Qb6 Qe2 c4 Rfd1 Rfd8 Nd4 Bb4 b3 Rac8 bxc4 dxc4 Rc2 Bxc3 Rxc3 Nd5 Rc2 c3 Rdc1 Rc5 Nb3 Rc6 Nd4 Rc7 Nb5 Rc5 Nxc3 Nxc3 Rxc3 Rxc3 Rxc3 Qb2 Qxb2 Rd1#",
-  "note": {},
+  "note": {
+   "53": "Un'imprecisione: dopo 27.Nxc3 passa in vantaggio il Nero (circa 3,7 pedoni). Meglio era Nd4, con la continuazione g6 a3 Rb8: il Bianco avrebbe tenuto la posizione migliore.",
+   "59": "Un errore pesante: dopo 30.Qxb2 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Qf1, con la continuazione Qxc3 h3 g6: il Bianco avrebbe tenuto la posizione migliore.",
+   "60": "Matto: il Nero chiude la partita, perché il Re avversario non ha case libere e non può evitare lo scacco."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -177,7 +183,9 @@
   "argomento": "pedoni-sospesi",
   "intro": "Una partita che mostra bene il tema «I pedoni sospesi»: due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5 O-O c5 dxc5 Bxc3 bxc3 bxc5 Rb1 Qe7 Qb3 Bc6 Qa3 Rc8 Nd4 Rc7 Nb3 Nd7 Rfd1 Nb6 Bf3 Bb7 Na5 Rd8 Nxb7 Rxb7 h3 Rbd7 Rb5 Rc7 Qb3 Rcd7 a4 d4 exd4 cxd4 a5 Nc8 cxd4 Rxd4 Rxd4 Rxd4",
-  "note": {},
+  "note": {
+   "58": "Un'imprecisione: dopo 29...Rxd4 passa in vantaggio il Bianco (circa 3,2 pedoni). Meglio era Nd6, con la continuazione Rc5 Qf6 Bc6: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -194,7 +202,11 @@
   "argomento": "pedoni-doppiati",
   "intro": "Una partita che mostra bene il tema «I pedoni doppiati»: due pedoni dello stesso colore sulla stessa colonna: né buoni né cattivi in sé, dipende da cosa si ottiene in cambio.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O Re8 Re1 a6 Ba4 b5 Bb3 d6 Bg5 Be6 Nbd2 h6 Bh4 Bxb3 axb3 Nb8 h3 Nbd7 Nh2 Qe7 Ndf1 Bb6 Ne3 Qe6 b4 a5 bxa5 Bxa5 Nhg4 Bb6 Bxf6 Nxf6 Nxf6+ Qxf6 Qg4 Bxe3 fxe3 Qe7 Rf1 c5 Kh2 c4 d4 Rxa1 Rxa1 Qb7 Rd1 Qc6 Qf5 exd4 Rxd4 Rxe4 Qf3 Qc7 Kh1 Qe7 Qg4 Kh7 Qf4 g6 Kh2 Kg7 Qf3 Re6 Qg3",
-  "note": {},
+  "note": {
+   "68": "Un errore pesante: dopo 34...Kh7 passa in vantaggio il Bianco (circa 4,6 pedoni). Meglio era Rxg4, con la continuazione Rxg4 Qxe3 Rd4: il Nero avrebbe tenuto la posizione migliore.",
+   "70": "Un errore pesante: dopo 35...g6 passa in vantaggio il Bianco (circa 4,8 pedoni). Meglio era Rxf4, con la continuazione Rxf4 Qxe3 Rf3: il Nero avrebbe tenuto la posizione migliore.",
+   "71": "Un errore pesante: dopo 36.Kh2 passa in vantaggio il Nero (circa 5,9 pedoni). Meglio era Qxe4, con la continuazione Qxe4 Rxe4 d5: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -228,7 +240,9 @@
   "argomento": "pedone-passato-protetto",
   "intro": "Una partita che mostra bene il tema «Il pedone passato protetto»: un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
-  "note": {},
+  "note": {
+   "80": "Un'imprecisione: dopo 40...Qe1+ passa in vantaggio il Bianco (circa 9,8 pedoni). Meglio era Qxe7, con la continuazione Qxe7 a5 Qe8+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -245,7 +259,9 @@
   "argomento": "pedone-passato-protetto",
   "intro": "Una partita che mostra bene il tema «Il pedone passato protetto»: un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5 b4 c6 O-O a5 b5 c5 Re1 Re8 Rc1 Nd7 g3 Nf8 Na4 c4 Bf1 Qd6 Bg2 Rad8 h4 Ne6 Nc3 g6 Nd2 Ba8 h5 g5 Nf1 Be7 g4 Qd7 Ng3 Ng7 a4 Bb4 Bh3 Bb7 Qc2 Bd6 Nf5 Nxf5 gxf5 Bb4 Kg2 Qd6 f3 Re7 Re2 Rde8 Rce1 Qf6 Bg4 Bd6 Qd1 Bb4 Qc2 Rd8 Rd1 Bc8 e4 Bxc3 e5 Rxe5 dxe5 Bxe5 Rde1 Bc7 Re8+ Kg7 Rxd8 Bxd8 Rd1 Bb7 f4 d4+ Bf3 d3",
-  "note": {},
+  "note": {
+   "91": "Un'imprecisione: dopo 46.Rd1 passa in vantaggio il Nero (circa 3,5 pedoni). Meglio era Qd2, con la continuazione Bxf5 Qxd5 Bd3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -262,7 +278,10 @@
   "argomento": "maggioranze-pedonali",
   "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni»: avere più pedoni dell'avversario su un'ala serve a creare un pedone passato: si avanza prima il candidato.",
   "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2 Rb8 Be2 Bg5 O-O Be6 Qd3 Qd7 Qg3 f6 Rfd1 a5 Na3 Na7 h3 Kh8 Bg4 Rfc8 Bxe6 Qxe6 Qd3 Rc5 Nc2 g6 b4 axb4 Ncxb4 Rb7 a4 bxa4 Rxa4 f5 Ra6 Nc8 Ra8 Kg7 Qe2 fxe4 Qxe4 Qf5 Qe2 Rf7 c4 Bh4 Rf1 Ne7 Ra6 Qd7 Qe4 Nxd5 Nxd5 Be7 Rfa1 Bf8 Qe2 Rc6 R6a3 Rc5 Rf3 Rxf3 Qxf3 Qf7 Qg4 h5 Qe4 Rc8 Ra3 Qf5 Ra7+ Kh6 Qe3+ g5 Qe2 Rb8 g4 hxg4 hxg4 Qb1+ Kg2 Rb7 Rxb7 Qxb7 Qf3 Qc8 Qf6+ Kh7 Qf7+ Kh8 Nf6 Qxg4+ Nxg4",
-  "note": {},
+  "note": {
+   "102": "Un'imprecisione: dopo 51...Rb7 passa in vantaggio il Bianco (circa 4,4 pedoni). Meglio era e4, con la continuazione Ra3 Kg6 Rh3: il Nero avrebbe tenuto la posizione migliore.",
+   "106": "Un'imprecisione: dopo 53...Qc8 passa in vantaggio il Bianco (circa 5,0 pedoni). Meglio era Kg7, con la continuazione Qf6+ Kg8 Qg6+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -296,7 +315,9 @@
   "argomento": "catene-di-pedoni",
   "intro": "Una partita che mostra bene il tema «Le catene di pedoni»: una diagonale di pedoni che si difendono: si attacca dalla parte verso cui punta e si colpisce la base.",
   "mosse": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 Bd7 dxc5 Bxc5 O-O f6 b4 Be7 Bf4 fxe5 Nxe5 Nxe5 Bxe5 Nf6 Nd2 O-O Nf3 Bd6 Qe2 Rac8 Bd4 Qc7 Ne5 Be8 Rae1 Bxe5 Bxe5 Qc6 Bd4 Bd7 Qc2 Rf7 Re3 b6 Rg3 Kh8 Bxh7 e5 Bg6 Re7 Re1 Qd6 Be3 d4 Bg5 Rxc3 Rxc3 dxc3 Qxc3 Kg8 a3 Kf8 Bh4 Be8 Bf5 Qd4 Qxd4 exd4 Rxe7 Kxe7 Bd3",
-  "note": {},
+  "note": {
+   "36": "Un'imprecisione: dopo 18...Bxe5 passa in vantaggio il Bianco (circa 2,0 pedoni). Meglio era Ne4, con la continuazione f4 Nxc3 Qg4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -330,7 +351,10 @@
   "argomento": "strutture-simmetriche",
   "intro": "Una partita che mostra bene il tema «Le strutture simmetriche»: senza debolezze nei pedoni decidono i pezzi: si migliora la posizione e poi si rompe la simmetria al momento giusto.",
   "mosse": "Nf3 d5 d4 Nf6 c4 dxc4 e3 e6 Bxc4 a6 O-O c5 dxc5 Qxd1 Rxd1 Bxc5 Be2 Nbd7 Nbd2 b6 Nc4 Bb7 b3 Bd5 Bb2 Ke7 Nce5 Nxe5 Nxe5 Bb7 Nd3 Bd6 f3 Rhc8 e4 Bc7 Rac1 g6 Ne5 b5 a4 Bxe5 Bxe5 bxa4 bxa4 Bc6 Bd6+ Ke8 Rd4 Nd7 Rdc4 Bb7 Rc7 Kd8 a5 Rab8 Bd1 Ba8 Ba4 Rb2 Rd1 Rb7 Rxb7 Bxb7 Be7+ Kxe7 Rxd7+",
-  "note": {},
+  "note": {
+   "58": "Un'imprecisione: dopo 29...Ba8 passa in vantaggio il Bianco (circa 6,0 pedoni). Meglio era Ra8, con la continuazione Kf2 g5 Ba4: il Nero avrebbe tenuto la posizione migliore.",
+   "60": "Un errore pesante: dopo 30...Rb2 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Rxc7, con la continuazione Bxc7+ Ke7 Bxb8: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -364,7 +388,9 @@
   "argomento": "case-deboli",
   "intro": "Una partita che mostra bene il tema «Gli avamposti»: una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd6 Nc3 Ne7 O-O O-O f4 Re8 Nb3 f6 f5 b6 Bf4 Bb7 Bxd6 cxd6 Nd4 Rad8 Ne6 Rd7 Rad1 Nc8 Rf2 b5 Rfd2 Rde7 b4 Kf7 a3 Ba8 Kf2 Ra7 g4 h6 Rd3 a5 h4 axb4 axb4 Rae7 Kf3 Rg8 Kf4 g6 Rg3 g5+ Kf3 Nb6 hxg5 hxg5 Rh3 Rd7 Kg3 Ke8 Rdh1 Bb7 e5 dxe5 Ne4 Nd5 N6c5 Bc8 Nxd7 Bxd7 Rh7 Rf8 Ra1 Kd8 Ra8+ Bc8 Nc5 Ne7 Ne6+ Kd7",
-  "note": {},
+  "note": {
+   "60": "Un'imprecisione: dopo 30...Nb6 passa in vantaggio il Bianco (circa 3,6 pedoni). Meglio era Rh8, con la continuazione Rh3 Rxe6 fxe6+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -381,7 +407,11 @@
   "argomento": "case-deboli",
   "intro": "Una partita che mostra bene il tema «Gli avamposti»: una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
   "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3 d5 cxd5 exd5 exd5 Nb4 Be2 Bc5 O-O O-O Bf3 Bf5 Bg5 Re8 Qd2 b5 Rad1 Nd3 Nab1 h6 Bh4 b4 Na4 Bd6 Bg3 Rc8 b3 g5 Bxd6 Qxd6 g3 Nd7 Bg2 Qf6 a3 a5 axb4 axb4 Qa2 Bg6 d6 g4 Qd2 Kg7 f3 Qxd6 fxg4 Qd4+ Kh1 Nf6 Rf4 Ne4 Qxd3 Nf2+ Rxf2 Bxd3 Rfd2 Qe3 Rxd3 Rc1 Nb2 Qf2 Nd2 Rxd1+ Nxd1 Re1+ Nf1 Rxf1+ Bxf1 Qxf1#",
-  "note": {},
+  "note": {
+   "59": "Un'imprecisione: dopo 30.f3 passa in vantaggio il Nero (circa 4,2 pedoni). Meglio era h3, con la continuazione h5 h4 Qxd6: il Bianco avrebbe tenuto la posizione migliore.",
+   "75": "Un'imprecisione: dopo 38.Nb2 passa in vantaggio il Nero (circa 5,8 pedoni). Meglio era Rf1, con la continuazione Qxd3 Rxc1 Qxb3: il Bianco avrebbe tenuto la posizione migliore.",
+   "84": "Matto: il Nero chiude la partita, perché il Re avversario non ha case libere e non può evitare lo scacco."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -415,7 +445,9 @@
   "argomento": "complessi-di-colore",
   "intro": "Una partita che mostra bene il tema «I complessi di colore»: un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più.",
   "mosse": "d4 e6 c4 f5 g3 Nf6 Bg2 d5 Nf3 c6 Bf4 Be7 Qc2 O-O Nbd2 Nbd7 h4 Ne4 Rb1 h6 Rc1 a5 h5 Bf6 e3 a4 Nh4 Nb6 Bxe4 fxe4 Ng6 Re8 f3 exf3 c5 Nd7 Nxf3 b6 cxb6 Nxb6 O-O Ba6 Rf2 Bb5 Nfe5 Nc4 Ng4 Bg5 N6e5 Nxe5 Nxe5 Qf6 Kh2 Rac8 Bxg5 Qxg5 Qg6 Qxg6 hxg6 Re7 Rcc2 Rf8 g4 Rf6 Kg3 Rc7 Rf4 Kf8 Kh4 Ke7 g5 hxg5+ Kxg5 Rc8 Rh2 Rxf4 exf4 c5 dxc5 d4 Rh7 Rg8 Nf7 d3 Nh6 d2 Nxg8+ Kd7 Rh1 Be2 Nf6+ Kc6 Ne8 e5 fxe5 d1=Q Rxd1 Bxd1 Nxg7 Kd5",
-  "note": {},
+  "note": {
+   "71": "Un'imprecisione: dopo 36.g5 passa in vantaggio il Nero (circa 1,3 pedoni). Meglio era Rxf6, con la continuazione Kxf6 Rf2+ Ke7: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -432,7 +464,10 @@
   "argomento": "dominio-casa-centrale",
   "intro": "Una partita che mostra bene il tema «Dominare una casa centrale»: un pezzo installato al centro dove nessun pedone lo scaccia limita tutto l'esercito avversario.",
   "mosse": "e4 e6 d4 d5 Nc3 Bb4 exd5 exd5 Bd3 Ne7 Ne2 O-O O-O Bg4 f3 Bh5 Nf4 Bg6 Nce2 Bd6 Qe1 c5 dxc5 Bxc5+ Kh1 Nbc6 Bd2 Re8 Nxg6 hxg6 f4 Nf5 c3 d4 c4 Qb6 Rf3 Bb4 a3 Bxd2 Qxd2 a5 Ng1 Re3 Qf2 Rae8 Rd1 Qb3 Rd2 Nd6 c5 Nc4 Bxc4 Qxc4 Rc2 Qd5 Rc1 Qe4 f5 Rxf3 Nxf3 Qxf5 b4 axb4 axb4 Nxb4 Qxd4 Nd3 Rc2 Rc8 Rc3 Nxc5 h4 b6 Ng5 Rf8 Rf3 Qd7 Qc4 Ne6 Rd3 Qc8 Qb5 Qc1+ Kh2 Qf4+ g3 Qf2+ Kh1 Qf1+ Kh2 Nc5 Rb3 Qf2+ Kh3 Nxb3",
-  "note": {},
+  "note": {
+   "59": "Un'imprecisione: dopo 30.f5 passa in vantaggio il Nero (circa 4,0 pedoni). Meglio era Rxe3, con la continuazione dxe3 Qf3 Qd4: il Bianco avrebbe tenuto la posizione migliore.",
+   "83": "Un'imprecisione: dopo 42.Qb5 passa in vantaggio il Nero (circa 4,0 pedoni). Meglio era Qxc8, con la continuazione Rxc8 Nxe6 fxe6: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -483,7 +518,12 @@
   "argomento": "blocco-pedone-passato",
   "intro": "Una partita che mostra bene il tema «Il blocco del pedone passato»: un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove.",
   "mosse": "e4 e5 Nf3 d6 d4 Nf6 Nc3 exd4 Nxd4 Be7 Be2 O-O O-O Nc6 Nxc6 bxc6 b3 d5 e5 Ne8 f4 f5 Be3 g6 Na4 Ng7 Qd2 Qd7 Qa5 Ne6 Rad1 Rd8 Nc5 Bxc5 Bxc5 Bb7 Rf3 Kf7 Rh3 Kg7 Rf1 Re8 Rhf3 Rad8 Rd1 a6 b4 Kh8 Qa3 Rg8 Qc3 Rg7 Kh1 Rdg8 Be3 c5 Rg3 d4 Qa3 g5 Bc4 gxf4 Bxe6 Bxg2+ Kg1 Qxe6 Bxf4 Bb7 bxc5 Qd5 c6 Bxc6 Kf2 Rxg3 Bxg3 Qg2+ Ke1 Bf3 Qxa6 Qg1+ Qf1 Qe3+ Qe2 Qxe2#",
-  "note": {},
+  "note": {
+   "57": "Un'imprecisione: dopo 29.Rg3 passa in vantaggio il Nero (circa 1,7 pedoni). Meglio era bxc5, con la continuazione Bc6 Rf2 Rd8: il Bianco avrebbe tenuto la posizione migliore.",
+   "62": "Un'imprecisione: dopo 31...gxf4 passa in vantaggio il Bianco (circa 3,3 pedoni). Meglio era Qc6, con la continuazione Bxe6 gxf4 Rg1: il Nero avrebbe tenuto la posizione migliore.",
+   "79": "Un errore pesante: dopo 40.Qxa6 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Qxf3, con la continuazione Qxf3 Rd3 Qe4+: il Bianco avrebbe tenuto la posizione migliore.",
+   "84": "Matto: il Nero chiude la partita, perché il Re avversario non ha case libere e non può evitare lo scacco."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -500,7 +540,9 @@
   "argomento": "blocco-pedone-passato",
   "intro": "Una partita che mostra bene il tema «Il blocco del pedone passato»: un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove.",
   "mosse": "e4 Nc6 d4 d5 e5 f6 f4 Bf5 Ne2 e6 Ng3 fxe5 fxe5 Qd7 Nxf5 exf5 Bb5 a6 Be2 g6 O-O Bh6 Bxh6 Nxh6 Qd2 Qg7 Nc3 Ne7 Bf3 Rd8 Ne2 g5 c4 O-O Qb4 c6 g3 f4 gxf4 g4 Bg2 Nhf5 Qb3 dxc4 Qxc4+ Kh8 Qc3 h5 Rad1 h4 Rd3 Nd5 Qd2 Rg8 Bxd5 cxd5 Kh1 g3 hxg3 hxg3 Kg2 Nh4+ Kg1 Rdf8 Nxg3 Qxg3+ Rxg3 Rxg3+ Kh2 Rg7 Qd3 Rfg8 Rf3 Nxf3+",
-  "note": {},
+  "note": {
+   "73": "Un errore pesante: dopo 37.Rf3 passa in vantaggio il Nero (circa 3,8 pedoni). Meglio era Qh3, con la continuazione Rh7 f5 Ng2: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -517,7 +559,10 @@
   "argomento": "eliminare-il-difensore-strategia",
   "intro": "Una partita che mostra bene il tema «Eliminare il difensore: la versione strategica»: ogni difesa poggia su pochi pezzi precisi: si scambiano, si allontanano o si deviano per lasciare scoperto l'obiettivo.",
   "mosse": "d4 d5 Nf3 Nf6 c4 e6 Nc3 Nbd7 Bg5 Be7 e3 O-O Bd3 c6 O-O a6 a4 dxc4 Bxc4 c5 dxc5 Bxc5 Qe2 h6 Bh4 Be7 Rfd1 Nh5 Bxe7 Qxe7 Rd2 Nb6 Rad1 Qc5 Ba2 Nf6 e4 e5 Qe3 Qxe3 fxe3 Bg4 a5 Nc8 Rc1 Bxf3 gxf3 Ne7 Nd5 Nc6 Nxf6+ gxf6 Rd7 Rab8 Kf2 Nxa5 Rcc7 Rbc8 Rxf7 Rxc7 Rxc7+ Kh8 Bd5 b5 b3 Rd8 Kg3 f5 Kh4 fxe4 fxe4 Rd6 Kh5 Rf6 h3 Rd6 h4 Rb6 Kg4 Rf6 Ra7 Rb6 Re7 Rd6 Rc7 Rf6 Ra7 Rb6 Rc7 Rf6 Kh5 Rd6 Bf7 Rf6 Bg6 Nxb3 Kxh6 Rf8 Rh7+ Kg8 Rg7+ Kh8 Bf7 Rxf7 Rxf7 Kg8 Kg6 Nd2 Rd7",
-  "note": {},
+  "note": {
+   "50": "Un'imprecisione: dopo 25...Nc6 passa in vantaggio il Bianco (circa 2,2 pedoni). Meglio era Nfxd5, con la continuazione Bxd5 Rab8 b4: il Nero avrebbe tenuto la posizione migliore.",
+   "98": "Un'imprecisione: dopo 49...Rf8 passa in vantaggio il Bianco (circa 5,3 pedoni). Meglio era Kg8, con la continuazione Kg5 Rf1 Bf5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -534,7 +579,11 @@
   "argomento": "sovraprotezione",
   "intro": "Una partita che mostra bene il tema «La sovraprotezione»: difendere un punto forte con più pezzi del necessario: i pezzi, senza volerlo, finiscono ben piazzati.",
   "mosse": "e4 e6 d4 d5 e5 c5 Nf3 cxd4 Qxd4 Nc6 Qf4 Qc7 Bb5 Ne7 O-O Ng6 Qg3 Bd7 Re1 O-O-O Bxc6 bxc6 Bg5 Re8 c4 f6 Bf4 Bb4 Nc3 Rhf8 cxd5 fxe5 dxc6 Bxc6 Bxe5 Nxe5 Nxe5 Bc5 Re2 Bb7 Nb5 Qb6 Rc1 Qxb5 Rec2 Kb8 Rxc5 Rc8 Nd3+",
-  "note": {},
+  "note": {
+   "32": "Un'imprecisione: dopo 16...fxe5 passa in vantaggio il Bianco (circa 2,4 pedoni). Meglio era exd5, con la continuazione Bd2 Qb8 a3: il Nero avrebbe tenuto la posizione migliore.",
+   "39": "Un'imprecisione: dopo 20.Re2 passa in vantaggio il Nero (circa 2,0 pedoni). Meglio era Nd1, con la continuazione Rd8 Nxc6 Qxg3: il Bianco avrebbe tenuto la posizione migliore.",
+   "48": "Un errore pesante: dopo 24...Rc8 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Qe2, con la continuazione R5c2 Qe4 Nf7+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -551,7 +600,11 @@
   "argomento": "sovraprotezione",
   "intro": "Una partita che mostra bene il tema «La sovraprotezione»: difendere un punto forte con più pezzi del necessario: i pezzi, senza volerlo, finiscono ben piazzati.",
   "mosse": "e4 e6 d4 d5 e5 c5 Qg4 cxd4 Nf3 Nc6 Bd3 Nge7 O-O Ng6 Re1 Qc7 Qg3 Bc5 h4 Kf8 h5 Nge7 h6 g6 a3 a5 Bg5 Ng8 Nbd2 f6 Nb3 b6 exf6 Qxg3 fxg3 Bd6 Bb5 Na7 Nfxd4 Kf7 c4 e5 cxd5 exd4 Be8+ Kf8 f7 Bf5 Nxd4 Bc5 Rad1 Nb5 fxg8=Q+ Rxg8 Bxb5 Kf7 d6",
-  "note": {},
+  "note": {
+   "20": "Un'imprecisione: dopo 10...Kf8 passa in vantaggio il Bianco (circa 2,2 pedoni). Meglio era f6, con la continuazione Bxg6+ hxg6 Nbd2: il Nero avrebbe tenuto la posizione migliore.",
+   "32": "Un'imprecisione: dopo 16...b6 passa in vantaggio il Bianco (circa 3,2 pedoni). Meglio era fxg5, con la continuazione Nxc5 Nxh6 b4: il Nero avrebbe tenuto la posizione migliore.",
+   "52": "Un'imprecisione: dopo 26...Nb5 passa in vantaggio il Bianco (circa 8,6 pedoni). Meglio era Nc8, con la continuazione fxg8=R+ Rxg8 Kh2: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -568,7 +621,10 @@
   "argomento": "pezzo-dominato",
   "intro": "Una partita che mostra bene il tema «Imprigionare o dominare un pezzo»: un pezzo vale quanto le case che ha a disposizione: togliergliele lo rende inutile.",
   "mosse": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 O-O O-O d5 Ne5 c6 cxd5 cxd5 Bf4 a6 Rc1 b5 Qb3 Nc6 Nxc6 Bxc6 h3 Qd7 Kh2 Nh5 Bd2 f5 Qd1 b4 Nb1 Bb5 Rg1 Bd6 e4 fxe4 Qxh5 Rxf2 Qg5 Raf8 Kh1 R8f5 Qe3 Bd3 Rce1 h6 Bc1 Bxb1",
-  "note": {},
+  "note": {
+   "39": "Un'imprecisione: dopo 20.e4 passa in vantaggio il Nero (circa 3,2 pedoni). Meglio era Bf3, con la continuazione Nf6 a3 a5: il Bianco avrebbe tenuto la posizione migliore.",
+   "43": "Un'imprecisione: dopo 22.Qg5 passa in vantaggio il Nero (circa 4,2 pedoni). Meglio era a3, con la continuazione a5 Kh1 Bd3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -602,7 +658,10 @@
   "argomento": "coppia-alfieri",
   "intro": "Una partita che mostra bene il tema «La coppia degli Alfieri»: due Alfieri agiscono su case di entrambi i colori e cambiano ala in una mossa: servono linee aperte e bersagli.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 g6 d4 exd4 Nxd4 Bg7 Be3 Nf6 Nc3 O-O O-O Ne7 Qd2 d5 exd5 Nexd5 Nxd5 Qxd5 Be2 Ng4 Bxg4 Bxg4 Nb3 Qxd2 Nxd2 Rad8 c3 Rfe8 Nb3 b6 h3 Be6 Rfd1 c5 Bg5 f6 Bf4 Kf7 f3 g5 Rxd8 Rxd8 Be3 h6 Re1 f5 f4 Bf6 g3 a5 Nc1 a4 a3 Bc4 Kf2 gxf4 Bxf4 Bg5 Bxg5 hxg5 Ne2 Kf6 h4 gxh4 gxh4 Re8",
-  "note": {},
+  "note": {
+   "65": "Un'imprecisione: dopo 33.Ne2 passa in vantaggio il Nero (circa 3,7 pedoni). Meglio era Ke3, con la continuazione Rh8 Rh1 Re8+: il Bianco avrebbe tenuto la posizione migliore.",
+   "70": "Un'imprecisione: dopo 35...Re8 passa in vantaggio il Bianco (circa 0,2 pedoni). Meglio era Rd2, con la continuazione Ke3 Rxb2 Nf4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -619,7 +678,10 @@
   "argomento": "coppia-alfieri",
   "intro": "Una partita che mostra bene il tema «La coppia degli Alfieri»: due Alfieri agiscono su case di entrambi i colori e cambiano ala in una mossa: servono linee aperte e bersagli.",
   "mosse": "d4 Nf6 Nf3 e6 c4 Bb4+ Nbd2 b6 a3 Bxd2+ Bxd2 Bb7 e3 O-O Bd3 d6 O-O Nbd7 b4 c5 Bc3 Qe7 Nd2 Rfc8 Rc1 a6 Qe2 d5 dxc5 bxc5 Rfd1 cxb4 axb4 dxc4 Nxc4 Nd5 Bd2 Rab8 Qe1 Ba8 Na5 Rxc1 Rxc1 Qd6 Bf1 Nc7 Nc4 Qe7 e4 Nb5 f3 Rc8 Be3 h6 Qd2 Kh7 Rd1 Rc7 Qb2 e5 Qd2 Qe6 Nd6 Nd4 Bxd4 Qxd6 Be3 Qxd2 Rxd2 Bb7 Rd6 Nb8 Ba7 Nc6 Bb6 Re7 Bc4 f6 Be6 Nxb4 Bc5 a5 Bf5+ g6 Rxf6 Rg7 Be6 Nd3 Bd6 Nf4 Bc4 g5 Bf8 Rc7 Rxh6#",
-  "note": {},
+  "note": {
+   "94": "Un errore pesante: dopo 47...Rc7 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Rg6, con la continuazione Rf7+ Kh8 Rxb7: il Nero avrebbe tenuto la posizione migliore.",
+   "95": "Matto: il Bianco chiude la partita, perché il Re avversario non ha case libere e non può evitare lo scacco."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -636,7 +698,9 @@
   "argomento": "alfiere-buono-cattivo",
   "intro": "Una partita che mostra bene il tema «Alfiere buono e alfiere cattivo»: un Alfiere è cattivo quando i suoi pedoni centrali stanno sulle case del suo colore e lo bloccano.",
   "mosse": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 Qd2 O-O f4 c5 Nf3 Nc6 g3 a6 Bg2 b5 O-O cxd4 Nxd4 Nxd4 Qxd4 Qc5 Qxc5 Nxc5 Ne2 Bd7 Nd4 Rac8 Kf2 Rc7 Ke3 Re8 Rf2 Nb7 Bf1 Na5 b3 h6 Bd3 Nc6 Nxc6 Bxc6 Kd4 Bd7 g4 Bc8 h4 g6 Rh1 Kg7 h5 Rh8 Rfh2 Bd7 g5 hxg5 fxg5 Rxh5 Rxh5 gxh5 Rxh5 Kf8 Rh8+ Ke7 g6 fxg6 Bxg6 b4 Rh7+ Kd8 Bd3 Rc3 Rh8+ Ke7 a3",
-  "note": {},
+  "note": {
+   "77": "Un'imprecisione: dopo 39.Bd3 passa in vantaggio il Nero (circa 0,6 pedoni). Meglio era Rh8+, con la continuazione Ke7 Bd3 Be8: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -670,7 +734,10 @@
   "argomento": "cavallo-contro-alfiere-cattivo",
   "intro": "Una partita che mostra bene il tema «Cavallo buono contro Alfiere cattivo»: se i pedoni avversari sono fissi sul colore dell'Alfiere, il Cavallo ha case sicure e bersagli che l'Alfiere non attacca.",
   "mosse": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Ne4 Bxe7 Qxe7 Bd3 Nxc3 bxc3 c5 Nf3 Nc6 O-O c4 Be2 Bd7 Qd2 b5 Ne1 a5 a3 O-O f4 b4 axb4 axb4 Rxa8 Rxa8 cxb4 Qxb4 c3 Qb3 Bd1 Ra2 Qc1 Qb6 Rf2 Qa7 Rxa2 Qxa2 Nc2 h6 Qa1 Qxa1 Nxa1 Na7 Kf2 Bc6 Ke3 Nb5 Kd2 Kf8 Nc2 Ke7 Ne3 f5 Bf3 Kd7 g4 fxg4 Bxg4 g6 Bd1 Ke7 Ng4 h5 Ne3 Kf7 Ng2 Kg7 Nh4 Be8 Nf3 Kf7 Kc2 Bd7 Kb2 Na7 Ka3 Nc6 Ba4 Ke7 Nh4 Kf7 Bxc6 Bxc6 Kb4 Be8 Nf3 Ke7 Ng5 Bc6 Ka3 Bd7 Kb2 Ba4 Kc1 Bb3 Nf3 Ba4 Nh4 Kf7 Ng2 Bd7 h4 Be8 Kb2 Ba4 Ne3 Ke7 Ka3 Bc6 Kb4 Kd7 Ka5 Kc7 Nc2 Kb7 Nb4 Bd7 Na6 Be8 Nc5+ Kc6 Nxe6 Bd7 Ng5 Bf5 Kb4 Bg4 Ka3 Kd7 Nf7 Be6 Nd6 Kc6 Kb2 Bg4 Kc2 Kd7 Kd2 Ke6 Ke3 Bh3 f5+ gxf5 Kf4 Bg4 Kg5 Bh3 Ne8 Kf7 Nf6 f4 Kxf4 Be6 Kg5",
-  "note": {},
+  "note": {
+   "128": "Un'imprecisione: dopo 64...Be8 passa in vantaggio il Bianco (circa 3,3 pedoni). Meglio era Bc8, con la continuazione Nb4 Bd7 Nc2: il Nero avrebbe tenuto la posizione migliore.",
+   "152": "Un'imprecisione: dopo 76...gxf5 passa in vantaggio il Bianco (circa 4,7 pedoni). Meglio era Bxf5, con la continuazione Kf4 Bc2 Nb7: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -687,7 +754,10 @@
   "argomento": "cavallo-contro-alfiere-cattivo",
   "intro": "Una partita che mostra bene il tema «Cavallo buono contro Alfiere cattivo»: se i pedoni avversari sono fissi sul colore dell'Alfiere, il Cavallo ha case sicure e bersagli che l'Alfiere non attacca.",
   "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 Qc7 Qe1 Nxd4 Bxd4 e5 Be3 Be6 f5 Bc4 Bxc4 Qxc4 Bg5 Rfe8 Bxf6 Bxf6 Nd5 Bd8 c3 b5 b3 Qc5+ Kh1 Rc8 Rf3 Kh8 f6 g5 Qh4 Rg8",
-  "note": {},
+  "note": {
+   "45": "Un errore pesante: dopo 23.Qh4 passa in vantaggio il Nero (circa 5,6 pedoni). Meglio era Qg3, con la continuazione Rg8 Qg4 Rg6: il Bianco avrebbe tenuto la posizione migliore.",
+   "46": "Un errore pesante: dopo 23...Rg8 passa in vantaggio il Bianco (circa 6,3 pedoni). Meglio era gxh4, con la continuazione h3 Rg8 Raf1: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -704,7 +774,9 @@
   "argomento": "alfieri-colore-opposto-mediogioco",
   "intro": "Una partita che mostra bene il tema «Alfieri di colore opposto nel mediogioco»: nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 b6 O-O Bb7 a3 Bxc3 bxc3 dxc4 Bxc4 c5 Bd3 Nbd7 Re1 Ne4 Bb2 Rc8 c4 Ndf6 Ne5 Rc7 a4 Nd6 a5 Nd7 axb6 axb6 Qh5 g6 Qh6 Nxe5 dxe5 Ne4 Bxe4 Bxe4 Red1 Rd7 Rd6 Bb7 Rad1 Rxd6 exd6 f6 d7 Bc6 h4 Bxd7 h5 gxh5 e4 e5 f4 exf4 Rd6 Qe8 Bxf6 Rf7 Rd5",
-  "note": {},
+  "note": {
+   "66": "Un'imprecisione: dopo 33...Rf7 passa in vantaggio il Bianco (circa 4,1 pedoni). Meglio era Qg6, con la continuazione Qxg6+ hxg6 Be7: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -755,7 +827,9 @@
   "argomento": "alfiere-contro-cavallo",
   "intro": "Una partita che mostra bene il tema «L'Alfiere superiore al Cavallo»: in posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro.",
   "mosse": "c4 Nf6 Nc3 e6 Nf3 d5 d4 dxc4 e4 Bb4 Bg5 c5 Bxf6 Qxf6 Bxc4 cxd4 Qxd4 Nc6 Qxf6 gxf6 Rc1 Bd7 O-O Rc8 a3 Bd6 Ne2 Ne5 Nxe5 Bxe5 Bb5 Rxc1 Bxd7+ Kxd7 Rxc1 Rc8 Rxc8 Kxc8 b3 Kc7 Kf1 b5 Ke1 Bb2 a4 bxa4 bxa4 Kc6 Kd2 Kc5 Nc3 Kb4 Nb5 a5 Nd6 Kxa4 Kc2 Be5 Nxf7 Bxh2 Nd8 e5 Nc6 Bg1 f3 Bc5 Nb8 Kb5 g4 Be7 g5 fxg5 Nd7 Bd6 Nf6 Kc4",
-  "note": {},
+  "note": {
+   "71": "Un'imprecisione: dopo 36.g5 passa in vantaggio il Nero (circa 5,2 pedoni). Meglio era Kb2, con la continuazione h6 Kb3 a4+: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -772,7 +846,11 @@
   "argomento": "cavallo-su-avamposto",
   "intro": "Una partita che mostra bene il tema «Il Cavallo su un avamposto»: un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile.",
   "mosse": "d4 d5 c4 dxc4 Nf3 a6 a4 Nf6 e3 Bg4 Bxc4 e6 Nc3 Nc6 Be2 Bb4 O-O O-O Nd2 Bxe2 Nxe2 e5 Nf3 Re8 Bd2 Bd6 Ng3 e4 Ne1 Bxg3 hxg3 Ne7 b4 Qd7 Nc2 Ned5 Na3 b5 axb5 axb5 Qe2 c6 Nc2 Qf5 Rfc1 h6 Ra5 Rac8 Na1 Ng4 Kf1 Re6 Rxb5 Rf6 Rbc5 Nxf2 Ke1 Nd3+ Kd1 Qf1+ Be1 Rf2",
-  "note": {},
+  "note": {
+   "38": "Un'imprecisione: dopo 19...b5 passa in vantaggio il Bianco (circa 1,4 pedoni). Meglio era Qf5, con la continuazione Nc4 Ng4 Ne5: il Nero avrebbe tenuto la posizione migliore.",
+   "60": "Un'imprecisione: dopo 30...Qf1+ passa in vantaggio il Bianco (circa 6,0 pedoni). Meglio era Qe6, con la continuazione Nb3 Rf2 Qh5: il Nero avrebbe tenuto la posizione migliore.",
+   "61": "Un errore pesante: dopo 31.Be1 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Qxf1, con la continuazione Rxf1+ Ke2 Rf2+: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -789,7 +867,9 @@
   "argomento": "cavallo-su-avamposto",
   "intro": "Una partita che mostra bene il tema «Il Cavallo su un avamposto»: un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile.",
   "mosse": "d4 e6 c4 d5 Nc3 Nf6 Bg5 Be7 Nf3 O-O e3 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 f5 O-O Nd7 a3 Rf6 Ne5 Nxe5 dxe5 Rh6 g3 Bd7 f3 Ng5 f4 Nh3+ Kh1 g5 cxd5 exd5 Qc2 gxf4 exf4 Qf7 Ne2 Kh8 Nd4 Rf8 Rce1 Be6 Qc5 Rg8 Nxe6 Rxe6 Qxa7 Qh5 Qe3 Rh6 Qe2 Qe8 e6 Rxg3 Qe5+ Kg8 Bxf5 Rg7 Bxh3 Rxh3 Rg1",
-  "note": {},
+  "note": {
+   "40": "Un'imprecisione: dopo 20...Qf7 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era d4, con la continuazione Ne2 c5 Bxf5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -806,7 +886,9 @@
   "argomento": "manovre-del-cavallo",
   "intro": "Una partita che mostra bene il tema «Le manovre del Cavallo»: il Cavallo è lento: si pianifica il percorso partendo dalla casa d'arrivo e andando a ritroso.",
   "mosse": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 c3 c5 Bd3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7 Nc3 a6 Bg5 O-O Bh4 Bd7 Re1 Kh8 Rc1 Bf4 Bg3 Nh5 Bxf4 Qxf4 Bb1 Rf6 Na4 Raf8 Nc5 Bc8 Nd3 Qh6 Nde5 Nxe5 Nxe5 Qg5 f3 g6 Rc7 Qh4 Qd2 Rf4 Rec1 Rxd4 Qh6",
-  "note": {},
+  "note": {
+   "56": "Un errore pesante: dopo 28...Rxd4 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Kg8, con la continuazione Rxc8 Rxc8 Rxc8+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -823,7 +905,10 @@
   "argomento": "scambi-pezzi-leggeri",
   "intro": "Una partita che mostra bene il tema «Scambiare i pezzi leggeri»: uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore.",
   "mosse": "e4 Nf6 e5 Nd5 c4 Nb6 d4 d6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6 Nf3 Bb4 Bd3 Bg4 Be2 Bxf3 gxf3 Qh4+ Bf2 Qf4 Rg1 O-O-O Rg4 Qxh2 Rh4 Qg2 Bf1 Qg5 Qc2 h5 Rd1 Qh6 a3 Be7 Rh3 Bg5 Qe4 f6 exf6 Qxf6 Be2 Qf5 Qxf5 exf5 Bd3 g6 Ne2 h4 f4 Bf6 b4 Kb8 d5 Ne7 Kf1 Nbc8 b5 c6 bxc6 bxc6 Rb1+ Ka8 Nd4 Bxd4 Bxd4 Rh7 Be5 Nd6 c5 Nb7 d6 Nd5 Rc1 Rf8 Ba6 Nf6 Bxf6 Rxf6 Re3 Rf8 Rce1 Rhh8 d7 Kb8 Re8+ Kc7 Bxb7",
-  "note": {},
+  "note": {
+   "48": "Un'imprecisione: dopo 24...Qf5 passa in vantaggio il Bianco (circa 0,3 pedoni). Meglio era Kb8, con la continuazione b4 Bf4 a4: il Nero avrebbe tenuto la posizione migliore.",
+   "76": "Un'imprecisione: dopo 38...Nb7 passa in vantaggio il Bianco (circa 2,2 pedoni). Meglio era Ne4, con la continuazione Bxe4 fxe4 Rhb3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -840,7 +925,9 @@
   "argomento": "scambi-pezzi-leggeri",
   "intro": "Una partita che mostra bene il tema «Scambiare i pezzi leggeri»: uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore.",
   "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nc6 Nxc6 bxc6 O-O d5 c4 Nf6 cxd5 cxd5 exd5 exd5 Nc3 Be7 Qa4+ Qd7 Re1 Qxa4 Nxa4 Be6 Be3 O-O Bc5 Rfe8 Bxe7 Rxe7 b4 Kf8 Nc5 Bc8 f3 Rea7 Re5 Bd7 Nxd7+ Rxd7 Rc1 Rd6 Rc7 Nd7 Re2 g6 Kf2 h5 f4 h4 Kf3 f5 Ke3 d4+ Kd2 Nb6 Ree7 Nd5 Rf7+ Ke8 Rb7 Nxb4 Bc4",
-  "note": {},
+  "note": {
+   "66": "Un errore pesante: dopo 33...Nxb4 passa in vantaggio il Bianco (circa 6,4 pedoni). Meglio era Rb8, con la continuazione Rxb8+ Kxf7 Bc4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -857,7 +944,12 @@
   "argomento": "pezzo-cattivo-avversario",
   "intro": "Una partita che mostra bene il tema «Il pezzo cattivo dell'avversario: non scambiarlo»: un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta.",
   "mosse": "Nf3 d5 d4 c6 e3 Bf5 Bd3 e6 O-O Nd7 c4 Ngf6 Qc2 Bxd3 Qxd3 Ne4 Nfd2 Ndf6 Nc3 Nxd2 Bxd2 Be7 e4 dxe4 Nxe4 O-O Bc3 Qc7 Rad1 Rad8 Rd2 Qf4 Nxf6+ Bxf6 Rfd1 Rd7 Qg3 Qf5 f4 Rfd8 Qe3 h5 b4 b5 Qf3 bxc4 Qxc6 Qxf4 Qxc4 e5 Qe2 exd4 Rd3 dxc3 Rxd7 Rxd7 Rxd7 Bd4+ Kh1 Qc1+ Qf1 Qxf1#",
-  "note": {},
+  "note": {
+   "45": "Un'imprecisione: dopo 23.Qf3 passa in vantaggio il Nero (circa 2,3 pedoni). Meglio era c5, con la continuazione Rd5 Qf3 h4: il Bianco avrebbe tenuto la posizione migliore.",
+   "57": "Un'imprecisione: dopo 29.Rxd7 passa in vantaggio il Nero (circa 4,6 pedoni). Meglio era Qe8+, con la continuazione Kh7 Qxd7 Qe4: il Bianco avrebbe tenuto la posizione migliore.",
+   "59": "Un errore pesante: dopo 30.Kh1 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Rxd4, con la continuazione Qxd4+ Kf1 Qxb4: il Bianco avrebbe tenuto la posizione migliore.",
+   "62": "Matto: il Nero chiude la partita, perché il Re avversario non ha case libere e non può evitare lo scacco."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -891,7 +983,9 @@
   "argomento": "due-pezzi-leggeri-contro-torre",
   "intro": "Una partita che mostra bene il tema «Due pezzi leggeri contro una Torre»: nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 exd4 Re1 d5 Nxd4 Bd6 Nxc6 Bxh2+ Kh1 Qh4 Rxe4+ dxe4 Qd8+ Qxd8 Nxd8+ Kxd8 Kxh2 Be6 Be3 f5 Nc3 Ke7 g4 g6 Kg3 h5 gxf5 h4+ Kh2 gxf5 Ne2 b5 Bb3 Bxb3 axb3 Rhg8 Rd1 Rad8 Rxd8 Kxd8 Nd4 Kd7 Nxf5 a5 Nxh4 a4 bxa4 bxa4 Ng2 Rb8 Bd4 Rb4 Bg7 Rc4 Ne3 Rc6 c4 Rg6 Bc3 Kd6 Bd4 Kd7 Nd5 Rc6 c5 Rg6 Be3 c6 Nc3 Ke6 Nxa4 Rg8 b4 Ke5 Nb6 Rg7 Nc4+ Kd5 Nd6 Rg8 b5 cxb5 Nxb5 Rg6 Nc3+ Ke5 Ne2 Ra6 Nd4 Kd5 c6 Ra7 Kg3 Rg7+ Kf4 Rf7+ Kg5 Rg7+ Kf6 Rh7 Kg6 Rc7 Bf4 Rc8 Be3 Rc7 Kf5 Rf7+ Kg4 Rg7+ Kh3 Rh7+ Kg2 Rg7+ Kf1 Ra7 Ke2 Ra2+ Kd1 Kc4 c7 Ra8 Nf5 Kd3 Nd6 Rh8 Kc1",
-  "note": {},
+  "note": {
+   "136": "Un'imprecisione: dopo 68...Rh8 passa in vantaggio il Bianco (circa 6,1 pedoni). Meglio era Ra1+, con la continuazione Bc1 e3 fxe3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -908,7 +1002,9 @@
   "argomento": "due-pezzi-leggeri-contro-torre",
   "intro": "Una partita che mostra bene il tema «Due pezzi leggeri contro una Torre»: nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Ng5 Rf8 Nf3 Re8 Nbd2 Bf8 Ng5 Re7 d5 Na5 Bc2 c6 b4 Nc4 Nxc4 bxc4 dxc6 Bxc6 a4 Bb7 Nf3 h6 Qe2 Qc7 Nd2 Rc8 Ba3 d5 b5 d4 cxd4 exd4 Nxc4 axb5 axb5 Qxc4 Qxc4 Rxc4 Bd3 Rc3 Bxe7 Bxe7 Ra7 Rxd3 Rxb7 Bc5 Rb1 Rc3 b6 Bd6 g3 d3 Kg2 g5 Ra7 Kg7 Ra4 Be5 Ra5 Bb8 b7 d2 Rd1 Rb3 Ra4 Rb2 Rd4 Rxb7 R1xd2 h5 Ra4 Rb5 Rdd4 Bc7 Rab4 Re5 Rdc4 Bd6 Ra4 Rb5 Rc2 Be5 Rac4 Rb7 Rc5 Re7 Ra5 Nxe4 Re2 Bf6 f3 Nc5 Rxe7 Bxe7 Ra7 Bd6 Ra8 h4 gxh4 gxh4 Kf2 Ne6 Ra1 Bg3+ Ke3 Nf4",
-  "note": {},
+  "note": {
+   "55": "Un'imprecisione: dopo 28.axb5 passa in vantaggio il Nero (circa 0,4 pedoni). Meglio era Nd6, con la continuazione Qxc2 Nxc8 Qxc8: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -959,7 +1055,10 @@
   "argomento": "colonne-semiaperte",
   "intro": "Una partita che mostra bene il tema «Le colonne semiaperte»: una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri.",
   "mosse": "d4 Nf6 c4 e6 Nc3 d5 Bg5 Nbd7 cxd5 exd5 e3 Be7 Bd3 O-O Qc2 c5 Nf3 c4 Bf5 Re8 O-O g6 Bh3 Nf8 Bxc8 Rxc8 Bxf6 Bxf6 b3 Qa5 b4 Qd8 Qa4 a6 b5 Re6 Rab1 Rb8 Rb2 Be7 bxa6 Rxa6 Qc2 Ne6 Rfb1 Ra7 a4 Nc7 Ne5 Qe8 f4 f6 Ng4 Qd7 h3 Kg7 Nf2 Ba3 Ra2 Bd6 Nfd1 f5 Nb5 Ra5 Nxc7 Bxc7 Nc3 Qd6 Qf2 b6 Qf3 Rd8 Rab2 Qe7 Rb4 Rd7 Kh1 Bd8 g4 fxg4 hxg4 Qd6 Kg1 Bc7 Kf2 Rf7 g5 Bd8 Ke2 Bxg5 Rxb6 Qa3 Kd2 Be7 Rb7 Rxa4 Qxd5 Ra5 Qxc4 Rh5 Kd3 Qa8 Qe6 Qa3 Rd7 Rhf5 Rb3 Qa1 Rxe7 Qf1+ Kd2",
-  "note": {},
+  "note": {
+   "90": "Un'imprecisione: dopo 45...Bxg5 passa in vantaggio il Bianco (circa 1,8 pedoni). Meglio era Qd7, con la continuazione Rb5 Rxb5 Rxb5: il Nero avrebbe tenuto la posizione migliore.",
+   "106": "Un'imprecisione: dopo 53...Rhf5 passa in vantaggio il Bianco (circa 6,3 pedoni). Meglio era Rh2, con la continuazione Rbb7 Kf8 Rdc7: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -993,7 +1092,10 @@
   "argomento": "settima-traversa",
   "intro": "Una partita che mostra bene il tema «Il controllo della settima traversa»: una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava.",
   "mosse": "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nc3 Qb6 Nge2 c5 dxc5 Bxc5 O-O Ne7 Na4 Qc6 Nxc5 Qxc5 Be3 Qc7 f4 Nf5 c3 Nc6 Rad1 g6 g4 Nxe3 Qxe3 h5 g5 O-O Nd4 Qb6 Rf2 Rfc8 a3 Rc7 Rd3 Na5 Re2 Re8 Kg2 Nc6 Red2 Rec8 Re2 Ne7 Red2 Rc4 Qh3 Kg7 Rf2 a5 Re2 Nf5 Nxf5+ gxf5 Qf3 Kg6 Red2 Re4 Rd4 Rc4 Qf2 Qb5 Kg3 Rcxd4 cxd4 Qc4 Kg2 b5 Kg1 b4 axb4 axb4 Kg2 Qc1 Kg3 Qh1 Rd3 Re1 Rf3 Rd1 b3 Rc1 Re3 Rf1 Qxf1 Qxf1",
-  "note": {},
+  "note": {
+   "91": "Un'imprecisione: dopo 46.Re3 passa in vantaggio il Nero (circa 5,5 pedoni). Meglio era Kh4, con la continuazione Qd1 h3 Rc3: il Bianco avrebbe tenuto la posizione migliore.",
+   "93": "Un'imprecisione: dopo 47.Qxf1 passa in vantaggio il Nero (circa 7,8 pedoni). Meglio era Qg2, con la continuazione Qxg2+ Kxg2 Rxf4: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1010,7 +1112,11 @@
   "argomento": "settima-traversa",
   "intro": "Una partita che mostra bene il tema «Il controllo della settima traversa»: una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava.",
   "mosse": "d4 Nf6 c4 e6 Nc3 d5 Bg5 Be7 Nf3 O-O e3 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 f5 O-O Nd7 Qc2 Qf6 b4 g5 cxd5 exd5 b5 g4 Nd2 Nb6 bxc6 bxc6 Ne2 Qh4 Bxe4 fxe4 Qxc6 Bd7 Qd6 Bb5 Qe6+ Kh8 Qe5+ Rf6 g3 Qh6 Nc3 Re8 Nxb5 Rxe5 dxe5 Re6 Rc7 Qh5 Nd4 Rh6 Rfc1 Qxe5 Rxa7 Qb8 Rcc7 Nc8 Rab7 Qa8 N2b3 Nd6 Ra7 Qf8 Ne2 Nc4 Nbd4 Ne5 Nf4 Nf3+ Nxf3 gxf3 Rf7 Qb8 Rab7 Qc8 Rfc7 Qg8 Nxd5 Rd6 Nc3 Rd8 h4 Qe6 Kh2 h5 Re7 Qg4 Nxe4 Qg6 Ng5 Ra8 e4 Rc8 Re6 Rc1 Rb8+ Qg8 Rxg8+ Kxg8",
-  "note": {},
+  "note": {
+   "44": "Un errore pesante: dopo 22...Rf6 passa in vantaggio il Bianco (circa 5,1 pedoni). Meglio era Qf6, con la continuazione Qxf6+ Rxf6 Rfe1: il Nero avrebbe tenuto la posizione migliore.",
+   "47": "Un errore pesante: dopo 24.Nc3 passa in vantaggio il Nero (circa 0,7 pedoni). Meglio era Nxe4, con la continuazione Rf8 Nxf6 Nc4: il Bianco avrebbe tenuto la posizione migliore.",
+   "100": "Un errore pesante: dopo 50...Rc1 passa in vantaggio il Bianco (circa 9,6 pedoni). Meglio era Qxe6, con la continuazione Nxe6 Rc2 g4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1027,7 +1133,11 @@
   "argomento": "torri-raddoppiate-batterie",
   "intro": "Una partita che mostra bene il tema «Torri raddoppiate e batterie»: pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L'ordine decide chi si scambia per primo.",
   "mosse": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 Bd2 Ne7 Nb5 Bxd2+ Qxd2 O-O c3 b6 f4 Ba6 Nf3 Qd7 a4 Nbc6 b4 cxb4 cxb4 Bb7 Nd6 f5 a5 Nc8 Nxb7 Qxb7 a6 Qf7 Bb5 N8e7 O-O h6 Rfc1 Rfc8 Rc2 Qe8 Rac1 Rab8 Qe3 Rc7 Rc3 Qd7 R1c2 Kf8 Qc1 Rbc8 Ba4 b5 Bxb5 Ke8 Ba4 Kd8 h4 h5 Kh2 g6 g3",
-  "note": {},
+  "note": {
+   "60": "Un'imprecisione: dopo 30...h5 passa in vantaggio il Bianco (circa 6,6 pedoni). Meglio era Nxd4, con la continuazione Nxd4 Rxc3 Rxc3: il Nero avrebbe tenuto la posizione migliore.",
+   "62": "Un'imprecisione: dopo 31...g6 passa in vantaggio il Bianco (circa 7,1 pedoni). Meglio era Nxd4, con la continuazione Nxd4 Rxc3 Rxc3: il Nero avrebbe tenuto la posizione migliore.",
+   "63": "Un'imprecisione: dopo 32.g3 passa in vantaggio il Nero (circa 5,0 pedoni). Meglio era Ng5, con la continuazione Ke8 Rc5 Rb8: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1044,7 +1154,11 @@
   "argomento": "torri-raddoppiate-batterie",
   "intro": "Una partita che mostra bene il tema «Torri raddoppiate e batterie»: pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L'ordine decide chi si scambia per primo.",
   "mosse": "d4 Nf6 Nf3 e6 Bf4 b6 h3 Bb7 Nbd2 Bd6 Bxd6 cxd6 e3 O-O Be2 d5 O-O Nc6 c3 Ne4 Nxe4 dxe4 Nd2 f5 f4 g5 Nc4 d5 Ne5 Nxe5 dxe5 Kh8 a4 Rg8 Qd2 gxf4 Rxf4 Qg5 Bf1 Qg3 Kh1 Qg7 Qd4 Ba6 Rf2 Qg3 Rc2 Bxf1 Rxf1 Rac8 b3 Rc7 Re2 Rcg7 Rf4 Rc7 Rc2 Rcg7 Re2 Rg6 Qb4 Rh6 h4 Qg7 c4 Rg6 Qd2 Rg3 Qe1 Rxg2",
-  "note": {},
+  "note": {
+   "57": "Un'imprecisione: dopo 29.Rc2 passa in vantaggio il Nero (circa 4,0 pedoni). Meglio era Rf1, con la continuazione Rc5 Rc2 h6: il Bianco avrebbe tenuto la posizione migliore.",
+   "58": "Un'imprecisione: dopo 29...Rcg7 passa in vantaggio il Bianco (circa 0,8 pedoni). Meglio era Qe1+, con la continuazione Kh2 Rcg7 Ra2: il Nero avrebbe tenuto la posizione migliore.",
+   "69": "Un errore pesante: dopo 35.Qe1 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era cxd5, con la continuazione Rh3+ Kg1 Qg3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1061,7 +1175,11 @@
   "argomento": "lunghe-diagonali",
   "intro": "Una partita che mostra bene il tema «Il controllo delle lunghe diagonali»: un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea.",
   "mosse": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 g3 Bb7 Bg2 O-O O-O Bxd2 Qxd2 d6 b3 Nbd7 Bb2 Rb8 Rad1 Ne4 Qe3 f5 d5 exd5 cxd5 Ndf6 Nh4 Qd7 Bh3 g6 f3 Nc5 Qg5 Qg7 b4 Ncd7 e4 Nxe4 Qc1 Nef6 Bxf5 gxf5 Nxf5 Ba6 Rfe1",
-  "note": {},
+  "note": {
+   "38": "Un'imprecisione: dopo 19...Ncd7 passa in vantaggio il Bianco (circa 3,6 pedoni). Meglio era Na4, con la continuazione Ba1 a5 bxa5: il Nero avrebbe tenuto la posizione migliore.",
+   "44": "Un'imprecisione: dopo 22...gxf5 passa in vantaggio il Bianco (circa 6,5 pedoni). Meglio era Kh8, con la continuazione Be6 a5 Qxc7: il Nero avrebbe tenuto la posizione migliore.",
+   "46": "Un'imprecisione: dopo 23...Ba6 passa in vantaggio il Bianco (circa 7,9 pedoni). Meglio era Ng4, con la continuazione Nxg7 Nde5 Ne6: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1078,7 +1196,9 @@
   "argomento": "lunghe-diagonali",
   "intro": "Una partita che mostra bene il tema «Il controllo delle lunghe diagonali»: un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea.",
   "mosse": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ Nbd7 Qxc4 a6 Qc2 c5 Nf3 b5 a4 Bb7 O-O Rc8 axb5 axb5 Qb3 Qb6 Na3 Ba6 Nc4 bxc4 Qxb6 Nxb6 Rxa6 Nbd5 Bd2 Ne4 Ba5 c3 Ne5 Nd2 Rd1 c2 Rc1 Nb3 Rxc2 Nxd4 Rd2 Nb3 Bxd5 Nxd2 Bb7 Nb3 Bxc8 Nxa5 Bd7+",
-  "note": {},
+  "note": {
+   "48": "Un'imprecisione: dopo 24...Nxd2 passa in vantaggio il Bianco (circa 5,7 pedoni). Meglio era exd5, con la continuazione Rxd5 Nxa5 Rxa5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1095,7 +1215,11 @@
   "argomento": "torre-attiva-contro-passiva",
   "intro": "Una partita che mostra bene il tema «Torre attiva contro Torre passiva»: una Torre è attiva se attacca qualcosa, passiva se può solo difendere: la differenza decide molti finali.",
   "mosse": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 Bxc3 bxc3 d6 Bg5 Qe7 Bxc6 bxc6 Qc1 h6 Bxf6 Qxf6 Qe3 c5 Rfb1 Bd7 d4 cxd4 cxd4 exd4 Nxd4 Rfe8 Re1 Rab8 Nb3 Rb4 f3 Ra4 c3 Re5 Re2 Be6 Rd1 Rxa2 Nd4 Rea5 Rxa2 Rxa2 Ra1 Qg6 g4 Qf6 Re1 c5 Nxe6 Qxe6 Re2 Ra3 Kg2 Qc4 Rc2 Ra1 Rc1 Ra2+ Kg3 Qb3 Qg1 Qb2 e5 dxe5 Rb1 Qxc3 Rc1 Qd2 Rxc5 Qf4+ Kh3 Qxf3+ Qg3 Qxg3+ Kxg3 Ra3+ Kg2 f6 Rc7 Kh7 h4 Ra2+ Kg3 Ra4 g5 hxg5 hxg5 Kg6 gxf6 gxf6",
-  "note": {},
+  "note": {
+   "49": "Un errore pesante: dopo 25.Ra1 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era h3, con la continuazione a5 Nxe6 Qxe6: il Bianco avrebbe tenuto la posizione migliore.",
+   "51": "Un errore pesante: dopo 26.g4 passa in vantaggio il Nero (circa 6,2 pedoni). Meglio era Rxa2, con la continuazione Bxa2 Nc6 Qf6: il Bianco avrebbe tenuto la posizione migliore.",
+   "52": "Un errore pesante: dopo 26...Qf6 passa in vantaggio il Bianco (circa 2,0 pedoni). Meglio era Rxa1+, con la continuazione Kg2 Qf6 Kg3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1112,7 +1236,10 @@
   "argomento": "donna-al-centro",
   "intro": "Una partita che mostra bene il tema «Centralizzare la Donna»: la Donna rende al centro, ma solo se nessun pezzo leggero può cacciarla con guadagno di tempo.",
   "mosse": "Nf3 Nf6 c4 g6 b4 Bg7 Bb2 O-O g3 b6 Bg2 Bb7 O-O d6 d3 Nbd7 Nbd2 e5 Qc2 Re8 Rfd1 a5 a3 h6 Nf1 c5 b5 Nf8 e3 Qc7 d4 Be4 Qc3 exd4 exd4 N6d7 Qd2 cxd4 Bxd4 Qxc4 Bxg7 Kxg7 Qb2+ Kg8 Rxd6 Qc5 Rad1 Ra7 Ne3 Qh5 Nd4 Bxg2 Kxg2 Qe5 Nc4 Qc5 Nc6 Rc7 Ne3 Ne5 R1d5",
-  "note": {},
+  "note": {
+   "50": "Un'imprecisione: dopo 25...Qh5 passa in vantaggio il Bianco (circa 3,4 pedoni). Meglio era h5, con la continuazione h4 Re6 R6d4: il Nero avrebbe tenuto la posizione migliore.",
+   "51": "Un errore pesante: dopo 26.Nd4 passa in vantaggio il Nero (circa 2,3 pedoni). Meglio era R1d5, con la continuazione Bxd5 g4 Rxe3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1163,7 +1290,10 @@
   "argomento": "donna-contro-torre-pezzo",
   "intro": "Una partita che mostra bene il tema «Donna contro Torre e pezzo leggero»: contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 Ne7 d4 Bb6 Bd3 d5 Nbd2 dxe4 Nxe4 Nxe4 Bxe4 exd4 Qc2 h6 a4 c6 Rd1 Nd5 Nxd4 Re8 a5 Bxa5 Nf3 b5 Nd4 Bc7 Nxc6 Qd6 g3 Bb7 Bf4 Qxc6 Bxd5 Re1+ Kh2 Qxd5 Rxd5 Rxa1 Rd1 Rxd1 Qxd1 Rd8 Qe2 Bb6 Be3 Bxe3 Qxe3 Rd1 g4 Bc6 Qc5 Bd7 Qxa7 Rd2 Kg3 Rd3+ Kf4 Kh7 Qb7 Rd2 Ke3 Rd6 f4 g6 Qb8 Rd5 Ke4 Be6 Qb7 Rc5 Kd4 Rc4+ Ke5 b4 cxb4 Rc2 Kf6 Rxb2 Qb8 Rf2 f5 gxf5 Qg3 Rf1 g5",
-  "note": {},
+  "note": {
+   "93": "Un'imprecisione: dopo 47.f5 passa in vantaggio il Nero (circa 3,2 pedoni). Meglio era b5, con la continuazione Bc4 b6 Rb2: il Bianco avrebbe tenuto la posizione migliore.",
+   "96": "Un'imprecisione: dopo 48...Rf1 passa in vantaggio il Bianco (circa 9,7 pedoni). Meglio era f4, con la continuazione Qxf2 Bd5 Qc2+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1197,7 +1327,11 @@
   "argomento": "donna-contro-due-torri",
   "intro": "Una partita che mostra bene il tema «Donna contro due Torri»: due Torri valgono un po' più della Donna, ma decidono coordinazione e pedoni.",
   "mosse": "d4 d5 c4 c6 Nc3 Nf6 e3 e6 Nf3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 O-O a6 e4 c5 d5 Qc7 dxe6 fxe6 Bc2 c4 Qe2 Bd6 Nd4 Nc5 f4 e5 Ndxb5 axb5 Nxb5 Qb6 Nxd6+ Qxd6 fxe5 Qxe5 Rf5 Qe7 Qxc4 Rc8 Qb5+ Ncd7 Qxb7 Rxc2 Bg5 Qd6 Qa8+ Kf7 Qxh8 Qd4+ Kh1 Qxe4 Rf3 Rxg2 Kxg2 Ne5 Qxg7+ Kxg7 Bxf6+ Kg6 Bxe5 Qxe5 Rg1 h5 b3 Qe2+ Rf2 Qe4+ Kf1+ Kh6 Rg3 Qb1+ Kg2 Qe4+ Rgf3 Qg6+ Kf1 Qb1+ Kg2 Qg6+ Kh1 Qb1+ Rf1 Qxa2 Rf6+ Kg7 Rf7+ Kh8 Rf8+ Kg7 R8f7+ Kg8 R7f3 Kg7 h3 Qc2 R1f2 Qe4 Kg2 Qb4 Re2 Qd4 Re7+ Kg6 Re6+ Kg7 Rg3+ Kf7 Rge3 Qd5+ Kg3 Qg5+ Kf2 Qh4+ Ke2 Qd4 R6e4 Qa1 Kd3 Kf6 Re6+ Kf5 b4 Qc1 Kd4 Qc8 b5 Qd8+ Kc5 Qc7+ Kb4 Qf4+ Kb3 Qc7 b6 Qd7 R3e5+ Kf4 Re4+ Kg3 Re3+ Kh2 Kc4 h4 Kc5 Qc8+ Kd5 Qd8+ Ke4 Qd7 Kf5 Kg2 Kg5 Qg7+ Kxh4 Kf2 R3e5 Qh8+ Kg4 Qg7+ Kf5 Qh7+ Kf6 Qh4+ Kf7 Qh7+ Ke8 Qb7 h4 Qb8+ Kf7 Qb7+ Kg6 Qb8 h5 Qg8+ Kf5 Qh7+ Kf6 Kf3 Re3+ Kf2 Re2+ Kf3 R2e3+ Kf2 Kg5 Qg8+ Kh4 Qd8+ Kh3 Qd1 Re2+ Kf3 Kh2 Qd8 R6e3+ Kf4 b7 Qb6 Re4+ Kf3 R2e3+ Kf2 Re7 Qd6+ Kh3 Qb8 R3e5 Kg1 Rg7+",
-  "note": {},
+  "note": {
+   "196": "Un errore pesante: dopo 98...Qd1 passa in vantaggio il Bianco (circa 8,0 pedoni). Meglio era Qg5, con la continuazione Re2+ Kf3 R6e3+: il Nero avrebbe tenuto la posizione migliore.",
+   "199": "Un errore pesante: dopo 100.Kh2 passa in vantaggio il Nero (circa 1,5 pedoni). Meglio era Re1, con la continuazione Qxe1 Rxe1 Kf4: il Bianco avrebbe tenuto la posizione migliore.",
+   "212": "Un errore pesante: dopo 106...Qb8 passa in vantaggio il Bianco (circa 8,9 pedoni). Meglio era Kg1, con la continuazione Re2 Qd3+ Kg4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1214,7 +1348,10 @@
   "argomento": "centro-classico",
   "intro": "Una partita che mostra bene il tema «Il centro classico di pedoni»: la coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata.",
   "mosse": "d4 Nf6 c4 g6 f3 d5 cxd5 Nxd5 e4 Nb6 Nc3 Bg7 Be3 O-O f4 Nc6 d5 Nb8 Nf3 c6 Qb3 cxd5 Nxd5 Nxd5 exd5 Nd7 Be2 Qa5+ Bd2 Qb6 Bc3 Bxc3+ bxc3 Qe3 c4 Qxf4 O-O Qc7 Kh1 Nf6 Qe3 Bg4 Qh6 Bxf3 Rxf3 b5 cxb5 Qe5 Re1 Nxd5 Rh3 Qg7 Qd2 e6 Rd3 Rab8 a4 Nb6 Qb4 Rbc8 a5 Nd5 Qb3 Rc5 Bf3 Rb8 Bxd5 Rcxb5 Qa2 exd5 Rxd5 Qc3 Rf1 Rb2 Qa4 Rb1 Rdd1 Rxd1 Rxd1 a6 h3 Rb5 Ra1 Kg7 Qa2 Qb2 Qa4 Rg5 Ra2 Qc3 Ra1 h5 Qa2 Rf5 Kh2 g5 Qa4 Rf4 Qa2 g4 hxg4 Qe5 g3 Re4 Qb1 Re2+ Kh3 hxg4+ Kh4 Rh2+ Kxg4",
-  "note": {},
+  "note": {
+   "101": "Un'imprecisione: dopo 51.hxg4 passa in vantaggio il Nero (circa 5,3 pedoni). Meglio era Rd1, con la continuazione g3+ Kg1 Rf5: il Bianco avrebbe tenuto la posizione migliore.",
+   "109": "Un'imprecisione: dopo 55.Kh4 passa in vantaggio il Nero (circa 9,8 pedoni). Meglio era Kxg4, con la continuazione Re4+ Qxe4 Qxe4+: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1299,7 +1436,9 @@
   "argomento": "centro-chiuso",
   "intro": "Una partita che mostra bene il tema «Il centro chiuso»: con le catene bloccate il gioco passa alle ali: ognuno attacca dove puntano i suoi pedoni, ma il centro può riaprirsi.",
   "mosse": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nge2 Nf8 O-O c6 Rab1 Bd6 Kh1 Ng6 f3 Be7 Rbe1 Nd7 Bxe7 Rxe7 Ng3 Nf6 Qf2 Be6 Nf5 Bxf5 Bxf5 Qb6 e4 dxe4 fxe4 Rd8 e5 Nd5 Ne4 Nf8 Nd6 Qc7 Be4 Ne6 Qh4 g6 Bxd5 cxd5 Rc1 Qd7 Rc3 Rf8 Nf5 Rfe8 Nh6+ Kf8 Qf6 Ng7 Rcf3 Rc8 Nxf7 Re6 Qg5 Nf5 Nh6 Qg7 g4",
-  "note": {},
+  "note": {
+   "68": "Un'imprecisione: dopo 34...Re6 passa in vantaggio il Bianco (circa 7,9 pedoni). Meglio era Rxf7, con la continuazione Qxf7+ Qxf7 Rxf7+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1316,7 +1455,10 @@
   "argomento": "centro-mobile",
   "intro": "Una partita che mostra bene il tema «Il centro mobile»: un centro che può continuare ad avanzare senza essere bloccato: la forza sta nella minaccia, e il tempismo conta.",
   "mosse": "Nf3 d5 b3 Nf6 Bb2 c5 e3 e6 Ne5 Nbd7 Bb5 a6 Bxd7+ Nxd7 Nxd7 Bxd7 O-O f6 c4 dxc4 bxc4 Bd6 Qh5+ g6 Qh6 Bf8 Qh3 Be7 Nc3 O-O a4 Bd6 f4 Qe7 e4 Bc6 g4 f5 gxf5 exf5 e5 Bc7 Nd5 Bxd5 cxd5 Qd7 e6",
-  "note": {},
+  "note": {
+   "38": "Un'imprecisione: dopo 19...f5 passa in vantaggio il Bianco (circa 1,2 pedoni). Meglio era g5, con la continuazione f5 Rad8 d3: il Nero avrebbe tenuto la posizione migliore.",
+   "46": "Un'imprecisione: dopo 23...Qd7 passa in vantaggio il Bianco (circa 4,7 pedoni). Meglio era Ba5, con la continuazione Qb3 c4 Qxc4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1333,7 +1475,9 @@
   "argomento": "tensione-centrale",
   "intro": "Una partita che mostra bene il tema «La tensione centrale»: pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Bb6 d4 Qe7 O-O Nf6 Re1 d6 a4 a6 h3 O-O Bg5 h6 Be3 Qd8 Bd3 Re8 Nbd2 Ba7 Qc2 exd4 Nxd4 Ne5 Bf1 d5 Rad1 c5 N4b3 Qc7 Bf4 Nf3+ Nxf3 Qxf4 exd5 Bf5 Bd3 Bxh3 gxh3 Qxf3 Rxe8+ Rxe8 Bf1 Re5 c4 Rg5+ Kh2 Ng4+ hxg4 Rxg4",
-  "note": {},
+  "note": {
+   "47": "Un'imprecisione: dopo 24.Rxe8+ passa in vantaggio il Nero (circa 4,3 pedoni). Meglio era Bf1, con la continuazione Rxe1 Rxe1 c4: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1350,7 +1494,9 @@
   "argomento": "tensione-centrale",
   "intro": "Una partita che mostra bene il tema «La tensione centrale»: pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 Nf6 Nbd2 Be7 O-O O-O Re1 Be8 Bb3 Nd7 Nf1 Bf6 Ne3 Ne7 Ng4 Ng6 g3 Be7 h4 Nf6 Ng5 h6 Nxf6+ Bxf6 Qh5 Nh8 dxe5 dxe5 Be3 Qe7 Bd5 c6 Bb3 Bd7 Rad1 Rad8 Rd2 Bc8 Red1 Rxd2 Rxd2 Qc7 Bc5 Rd8 Rxd8+ Bxd8 Nxf7 Nxf7 Bb6 Qd7 Bxd8 Kh7 Bxf7 Qxd8 Qg6+",
-  "note": {},
+  "note": {
+   "65": "Un'imprecisione: dopo 33.Qg6+ passa in vantaggio il Nero (circa 3,1 pedoni). Meglio era Bg6+, con la continuazione Kg8 Qxe5 Qd1+: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1367,7 +1513,10 @@
   "argomento": "rotture-centrali",
   "intro": "Una partita che mostra bene il tema «Le rotture centrali»: un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata.",
   "mosse": "Nf3 d5 d4 Nf6 c4 e6 Nc3 c5 cxd5 Nxd5 e4 Nxc3 bxc3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Bc4 Nd7 O-O b6 Rad1 Bb7 Rfe1 Rc8 Bb3 Nf6 Qf4 Qc7 Qh4 Rfd8 Re3 b5 Rde1 a5 a4 b4 d5 exd5 e5 Nd7 Ng5 Nf8 Nxh7 Nxh7 Rh3 Qc1 Qxh7+ Kf8 Re3 d4 Qh8+ Ke7 Qxg7 Rf8 Qf6+ Ke8 e6",
-  "note": {},
+  "note": {
+   "37": "Un'imprecisione: dopo 19.Rde1 passa in vantaggio il Nero (circa 0,8 pedoni). Meglio era Ng5, con la continuazione h6 Nxe6 fxe6: il Bianco avrebbe tenuto la posizione migliore.",
+   "58": "Un errore pesante: dopo 29...Rf8 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Rc4, con la continuazione Qf6+ Kd7 Qxf7+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1384,7 +1533,9 @@
   "argomento": "rotture-centrali",
   "intro": "Una partita che mostra bene il tema «Le rotture centrali»: un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata.",
   "mosse": "d4 Nf6 c4 g6 g3 d5 cxd5 Nxd5 Bg2 Bg7 Nf3 O-O O-O Nb6 Nc3 Nc6 d5 Nb8 Nd4 e6 e4 exd5 exd5 N8d7 Bf4 Ne5 h3 Nbc4 b3 Nd6 Re1 Re8 Rc1 a6 Na4 Nb5 Ne6 Bxe6 dxe6 Rxe6 Nc5 Qxd1 Rexd1 Rd6 Nxb7 Rxd1+ Rxd1 Rb8 a4 Nc3 Rd2 Re8 Nc5 a5 Rc2 Nd1 Bd2 Bf8 Ne4 Rb8 Bxa5 Rxb3 Bxc7 Nd3 Bf1 N1b2 a5 f5 Nd2 Ra3 Nc4 Nxc4 Rxc4 Ra1 Bb6 Ne5 Rc3 Bb4 Rc8+ Kf7 Kg2",
-  "note": {},
+  "note": {
+   "52": "Un'imprecisione: dopo 26...Re8 passa in vantaggio il Bianco (circa 3,7 pedoni). Meglio era Bf6, con la continuazione h4 Kg7 Rc2: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1401,7 +1552,9 @@
   "argomento": "rotture-laterali",
   "intro": "Una partita che mostra bene il tema «Le rotture sull'ala»: l'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso.",
   "mosse": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 d4 exd4 exd4 O-O O-O Nf5 d5 Ne5 b3 a5 Bb2 Nd7 a3 Nc5 b4 Nd7 Qb3 Nd4 Nxd4 Bxd4 Rad1 Bg7 Rfe1 axb4 axb4 Nf6 h3 h5 c5 Bf5 Nb5 Bd7 c6 bxc6 dxc6 Bc8 Nxd6 Be6 Rxe6 fxe6 Nf5 Qe8 Nxg7 Kxg7 Rd7+ Rf7 Be5 Kg8 Rxc7 Rxc7 Bxc7 Ra1+ Kh2 Ra7 Be5 Rf7 c7 Nd7 Qc2 Rf8 c8=Q",
-  "note": {},
+  "note": {
+   "72": "Un'imprecisione: dopo 36...Rf8 passa in vantaggio il Bianco (circa 7,9 pedoni). Meglio era Nxe5, con la continuazione c8=Q Qxc8 Qxc8+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1418,7 +1571,11 @@
   "argomento": "rotture-laterali",
   "intro": "Una partita che mostra bene il tema «Le rotture sull'ala»: l'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso.",
   "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 f4 Qc7 Bd3 e6 O-O Be7 Nf3 Nbd7 Qe1 Nc5 e5 Nfd7 Qg3 g6 Be3 b5 Bd4 Nxd3 cxd3 d5 Rac1 Qb7 f5 gxf5 Qg7 Rf8 Ng5 Bxg5 Qxg5 Qb8 Ne2 Bb7 Nf4 Qd8 Qh5 Ke7 Qxh7 Ke8 Nh5 Qg5 Rc7 Rb8 Ng7+ Ke7",
-  "note": {},
+  "note": {
+   "30": "Un'imprecisione: dopo 15...d5 passa in vantaggio il Bianco (circa 3,1 pedoni). Meglio era dxe5, con la continuazione fxe5 Bb7 Rac1: il Nero avrebbe tenuto la posizione migliore.",
+   "52": "Un errore pesante: dopo 26...Rb8 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Kd8, con la continuazione Rxb7 Rc8 Rxd7+: il Nero avrebbe tenuto la posizione migliore.",
+   "54": "Un'imprecisione: dopo 27...Ke7 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Qxg7, con la continuazione Qxg7 Ra8 Rxb7: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1435,7 +1592,9 @@
   "argomento": "attacco-base-catena",
   "intro": "Una partita che mostra bene il tema «Attaccare la base della catena»: se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge.",
   "mosse": "c4 Nf6 Nc3 e6 d4 Bb4 e3 O-O Bd3 d6 Ne2 e5 O-O Nc6 d5 Nb8 a3 Bxc3 Nxc3 a5 e4 Ne8 Be3 f6 Qd2 Rf7 b4 Nd7 c5 b6 cxb6 Nxb6 bxa5 Rxa5 Nb5 Ra8 Qc2 Na4 Rfb1 g6 Na7 c5 Nxc8 Qxc8 Bb5 Rfa7 Bc6 f5 f3 f4 Bf2 g5 Rb3 g4 fxg4 Qxg4 Bxa8 Rxa8 Rab1",
-  "note": {},
+  "note": {
+   "38": "Un'imprecisione: dopo 19...Na4 passa in vantaggio il Bianco (circa 3,0 pedoni). Meglio era f5, con la continuazione f3 fxe4 fxe4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1452,7 +1611,9 @@
   "argomento": "attacco-base-catena",
   "intro": "Una partita che mostra bene il tema «Attaccare la base della catena»: se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge.",
   "mosse": "c4 e6 d4 Bb4+ Nc3 c5 d5 d6 e4 Nf6 Bd3 Nbd7 Ne2 e5 O-O Bxc3 Nxc3 O-O g3 Ne8 Kh1 f6 f4 Rf7 Qe2 Nf8 Bd2 Qe7 Rae1 Rb8 a3 b6 Rf2 Rb7 Nd1 Qd8 Ne3 Rbe7 f5 Rb7 h4 Bd7 g4 h6 Rh2 Nh7 Rg1 Kf8 Ng2 Qb8 b4 Ke7 Ne1 Kd8 Nf3 Kc8 g5 fxg5 hxg5 Nxg5 Nxg5 hxg5 Rh8 Kc7 Bxg5 Nf6 Rxb8 Rxb8 Rg2",
-  "note": {},
+  "note": {
+   "44": "Un'imprecisione: dopo 22...h6 passa in vantaggio il Bianco (circa 4,0 pedoni). Meglio era g5, con la continuazione Rh2 h6 Kg2: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1469,7 +1630,11 @@
   "argomento": "centro-a-distanza",
   "intro": "Una partita che mostra bene il tema «Controllare il centro a distanza»: si sorvegliano le case centrali con pezzi e pedoni d'ala invece di occuparle subito: i pedoni avversari diventano bersagli.",
   "mosse": "Nf3 d5 b3 Nf6 Bb2 c5 e3 Nc6 Bb5 Bd7 O-O e6 d3 Be7 Nbd2 O-O Bxc6 Bxc6 Ne5 Nd7 Ndf3 Rc8 Qe2 Nxe5 Nxe5 Be8 Qg4 f5 Qe2 Bf6 c4 Qe7 f4 Bf7 h3 Rfd8 Kh2 Rc7 Rf2 Be8 Rg1 dxc4 bxc4 Bxe5 Bxe5 b5 e4 fxe4 dxe4 b4",
-  "note": {},
+  "note": {
+   "46": "Un'imprecisione: dopo 23...b5 passa in vantaggio il Bianco (circa 4,0 pedoni). Meglio era Rcd7, con la continuazione d4 Bg6 a4: il Nero avrebbe tenuto la posizione migliore.",
+   "47": "Un'imprecisione: dopo 24.e4 passa in vantaggio il Nero (circa 0,7 pedoni). Meglio era Bxc7, con la continuazione Qxc7 e4 fxe4: il Bianco avrebbe tenuto la posizione migliore.",
+   "48": "Un errore pesante: dopo 24...fxe4 passa in vantaggio il Bianco (circa 4,3 pedoni). Meglio era Rcd7, con la continuazione cxb5 Rxd3 a4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1486,7 +1651,10 @@
   "argomento": "centro-a-distanza",
   "intro": "Una partita che mostra bene il tema «Controllare il centro a distanza»: si sorvegliano le case centrali con pezzi e pedoni d'ala invece di occuparle subito: i pedoni avversari diventano bersagli.",
   "mosse": "Nf3 d5 g3 Nf6 Bg2 g6 c4 d4 d3 Bg7 b4 O-O Nbd2 c5 Nb3 cxb4 Bb2 Nc6 Nbxd4 Nxd4 Bxd4 b6 a3 Bb7 Bb2 bxa3 Rxa3 Qc7 Qa1 Ne8 Bxg7 Nxg7 O-O Ne6 Rb1 Bc6 d4 Be4 Rd1 a5 d5 Nc5 Nd4 Bxg2 Kxg2 Rfd8 Nc6 Rd6 Re3 Re8 Qe5 f6 Qb2 e5 Qb5 Kf7 Rb1 Nd7 f3 Rc8 Rd3 e4 fxe4 Ne5 Qxb6 Nxc6 c5 Rd7 dxc6 Rxd3 Qxc7+ Rxc7 exd3 Rxc6 Rb7+ Ke8 d4 Ra6 Rb6 Ra8 Rxf6 a4 Rf2 a3 Ra2 Kd7 d5 g5 Kf3 Ra4 Ke3 h5 h4 gxh4 gxh4 Ke7 Kf4 Kd7 Kf5",
-  "note": {},
+  "note": {
+   "64": "Un'imprecisione: dopo 32...Ne5 passa in vantaggio il Bianco (circa 3,4 pedoni). Meglio era Re8, con la continuazione Re3 Ne5 c5: il Nero avrebbe tenuto la posizione migliore.",
+   "75": "Un'imprecisione: dopo 38.Rb7+ passa in vantaggio il Nero (circa 1,6 pedoni). Meglio era d4, con la continuazione Re6 Rb7+ Ke8: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1520,7 +1688,11 @@
   "argomento": "profilassi",
   "intro": "Una partita che mostra bene il tema «Profilassi e limitazione del controgioco»: prima di continuare il proprio piano ci si chiede cosa farebbe l'avversario a parti invertite.",
   "mosse": "Nf3 Nf6 d4 d5 c4 e6 Nc3 Be7 e3 O-O a3 a6 c5 c6 b4 Nbd7 Bb2 Qc7 Qc2 e5 O-O-O e4 Nh4 Nb8 g3 Ne8 Ng2 f5 h4 Bd8 a4 b6 b5 Nf6 Nf4 axb5 axb5 Qf7 Be2 Bc7 cxb6 Bxf4 gxf4 Bd7 Kd2 cxb5 Ra1 Nc6 Bxb5 Na5 Be2 Rfb8 Na4 Bxa4 Rxa4 Rxb6 Bc3 Rab8",
-  "note": {},
+  "note": {
+   "44": "Un'imprecisione: dopo 22...Bd7 passa in vantaggio il Bianco (circa 2,2 pedoni). Meglio era Bb7, con la continuazione Kd2 Nbd7 Qb3: il Nero avrebbe tenuto la posizione migliore.",
+   "49": "Un'imprecisione: dopo 25.Bxb5 passa in vantaggio il Nero (circa 0,1 pedoni). Meglio era Nxb5, con la continuazione Nb4 Qb3 Bxb5: il Bianco avrebbe tenuto la posizione migliore.",
+   "58": "Un'imprecisione: dopo 29...Rab8 passa in vantaggio il Bianco (circa 3,0 pedoni). Meglio era Nc4+, con la continuazione Bxc4 Rxa4 Qxa4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1537,7 +1709,11 @@
   "argomento": "profilassi",
   "intro": "Una partita che mostra bene il tema «Profilassi e limitazione del controgioco»: prima di continuare il proprio piano ci si chiede cosa farebbe l'avversario a parti invertite.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 d6 f3 O-O e4 e5 Bd3 Nc6 Ne2 Nd7 O-O b6 Be3 Ba6 Ng3 Na5 Qe2 Qe8 f4 f6 Rf3 Kh8 Raf1 Qf7 fxe5 dxe5 d5 Nb7 Nf5 Nd6 Rh3 g6 Nh6 Qg7 g4 g5 Rh5 Nc5 Bxc5 bxc5 Rf3 Qe7 Rfh3 Bc8 Qf2 Ne8 Rf3 Ng7 Rhh3 Bd7 Rhg3 Be8 h4 gxh4 Rg2 h3 Rxh3 Bg6 Rf3 Rab8 Qh4 Rb3 Rgf2 Rxc3 g5 Ne8 gxf6 Qd8 Ng4 Rxd3 Rxd3 Bxe4 Re3 Nd6 Nxe5 Bf5 Rxf5 Nxf5 Ng6+ Kg8 Re7 Rf7 Rxf7 Kxf7 Ne5+ Kf8 Qxh7",
-  "note": {},
+  "note": {
+   "44": "Un'imprecisione: dopo 22...g5 passa in vantaggio il Bianco (circa 1,6 pedoni). Meglio era Nc5, con la continuazione Bxc5 bxc5 Qf2: il Nero avrebbe tenuto la posizione migliore.",
+   "70": "Un'imprecisione: dopo 35...Rb3 passa in vantaggio il Bianco (circa 2,3 pedoni). Meglio era Ne8, con la continuazione g5 fxg5 Rxf8+: il Nero avrebbe tenuto la posizione migliore.",
+   "74": "Un'imprecisione: dopo 37...Ne8 passa in vantaggio il Bianco (circa 3,1 pedoni). Meglio era Nh5, con la continuazione gxf6 Qd6 Ng4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1571,7 +1747,9 @@
   "argomento": "fissare-le-debolezze",
   "intro": "Una partita che mostra bene il tema «Fissare le debolezze»: un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nh4 exd4 cxd4 Nb6 Nf3 d5 e5 Ne4 Nbd2 Nxd2 Bxd2 Bf5 Bc2 Bxc2 Qxc2 Rc8 b3 Nd7 e6 fxe6 Rxe6 c5 Ba5 Qxa5 Rxe7 Qd8 Ng5",
-  "note": {},
+  "note": {
+   "46": "Un'imprecisione: dopo 23...Qd8 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era cxd4, con la continuazione Qe2 Nf6 Qe6+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1588,7 +1766,9 @@
   "argomento": "fissare-le-debolezze",
   "intro": "Una partita che mostra bene il tema «Fissare le debolezze»: un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca.",
   "mosse": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 e6 Be3 Nd4 Nce2 d6 c3 Nc6 d4 cxd4 Nxd4 Nxd4 Bxd4 e5 Be3 Ne7 Ne2 O-O O-O Be6 Qd2 Qc7 Rfc1 f5 c4 fxe4 Nc3 Nf5 Nxe4 Nxe3 Qxe3 h6 Rd1 Rfd8 Rac1 Rac8 b3 b6 Nc3 Qe7 Bd5 Kh7 Bxe6 Qxe6 Rd3 Rc7 Rcd1 Rf7 Ne4 Bf8 Rd5 Qg4 R1d3 Be7 Nxd6 Bxd6 Rxd6 Rdf8 Qxe5 Rxf2 Rd7+ R8f7 Rxf7+ Rxf7 Rd8 Rg7 Qe8 g5 Qh8+ Kg6 Rd6+ Kf7 Qxh6 Qf5 Rd1 Qc5+ Kg2 Qe7 Rf1+ Kg8 Qf6 Qe8 Qf5 g4 Rf2 Qe7 Qd3 Rg5 Re2 Qf8 Qe4 Rg7 Qd5+ Qf7 Re6 Qc7",
-  "note": {},
+  "note": {
+   "104": "Un errore pesante: dopo 52...Qc7 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Kh8, con la continuazione Qd8+ Kh7 Qd3+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1639,7 +1819,10 @@
   "argomento": "semplificazione-favorevole",
   "intro": "Una partita che mostra bene il tema «La semplificazione favorevole»: si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali.",
   "mosse": "Nf3 d5 c4 e6 b3 Nf6 Bb2 Be7 e3 O-O Nc3 c5 cxd5 Nxd5 Nxd5 exd5 d4 cxd4 Qxd4 Bf6 Qd2 Nc6 Be2 Be6 O-O Bxb2 Qxb2 Qa5 Rfd1 Rad8 Rd2 Rd7 Rad1 Rfd8 h3 h6 Ne5 Nxe5 Qxe5 Qc5 Bf3 b6 Qb2 Rc8 Qe5 Rcd8 Rd4 a5 g4 Qc6 g5 hxg5 Qxg5 f6 Qg6 Bf7 Qg3 f5 Qg5 Qe6 Kh1 Qe5 Rg1 Rf8 Qh6 Rb8 Rh4 Kf8 Qh8+ Bg8 Rf4 Rbb7 Rg5 Rf7 Qh5 Qa1+ Kg2 g6 Qxg6 Bh7 Qd6+ Rfe7 Qd8+",
-  "note": {},
+  "note": {
+   "78": "Un'imprecisione: dopo 39...g6 passa in vantaggio il Bianco (circa 6,8 pedoni). Meglio era Rf6, con la continuazione Rgxf5 Rbf7 Bxd5: il Nero avrebbe tenuto la posizione migliore.",
+   "82": "Un'imprecisione: dopo 41...Rfe7 passa in vantaggio il Bianco (circa 9,8 pedoni). Meglio era Rbe7, con la continuazione Rd4 Qxa2 Rxd5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1673,7 +1856,9 @@
   "argomento": "cambiare-piano",
   "intro": "Una partita che mostra bene il tema «Passare da un piano all'altro»: un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 cxd5 exd5 Ne2 Nc6 O-O Ne7 f3 Ng6 Bc2 c6 Kh1 Be6 a3 Bd6 h3 Nh5 e4 dxe4 fxe4 Ng3+ Nxg3 Bxg3 Be3 Bc7 e5 Bb6 Qd2 Qd7 Rf3 Rad8 Rd1 Qc8 Qf2 Rd7 Rg3 Bd8 Bg5 Bxg5 Rxg5 Qd8 Qe3 Qe7 Ne4 b6 Rf1 Rfd8 Nd6 Rxd6 exd6 Rxd6 Rg3 Qd7 Rd1 Ne7 Qe5 g6 Be4 Bf5 Re3 h5 b4 Bxe4 Rxe4 Nd5 Qe8+ Kg7 Rc1 Qxe8 Rxe8 Nf4 Rc8 Ne2 R8xc6 Rxd4 R1c2 Rd1+ Kh2 Nd4 Rc1 Rd2 Rc7 a5 bxa5 bxa5 Ra7 h4 Kh1 Ne2 Rb1 Rd5 Kh2 Rf5 Rab7 Rf4 R7b5 Nc3 R1b3 Nxb5 Rxb5 Ra4 Rb3 g5 Kg1 Kg6 Kf2 f6 Ke3 Rc4 Kd3 Rf4 Ke3 Rc4 Kd3 Rc5 a4 Rf5 Kc4 Rf2 g3 hxg3 Rxg3 Rb2",
-  "note": {},
+  "note": {
+   "105": "Un errore pesante: dopo 53.R7b5 passa in vantaggio il Nero (circa 2,6 pedoni). Meglio era Ra7, con la continuazione Rf5 Rb3 g5: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1690,7 +1875,9 @@
   "argomento": "quali-pezzi-scambiare",
   "intro": "Una partita che mostra bene il tema «Quali pezzi scambiare»: prima di scambiare si confronta la funzione dei pezzi, non solo il valore.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O d4 exd4 cxd4 Bg4 Be3 Na5 Bc2 Nc4 Bc1 c5 b3 Na5 Bb2 Nc6 d5 Nb4 Nbd2 Nxc2 Qxc2 Re8 Qd3 h6 Nf1 Nd7 h3 Bh5 N3d2 Bf6 Bxf6 Qxf6 a4 c4 bxc4 Nc5 Qe3 bxa4 f4 Qe7 g4 Bg6 f5 Bh7 Ng3 Qe5 Kg2 Rab8 Rab1 f6 Nf3 Rb2+ Rxb2 Qxb2+ Re2 Qb3 Nd4 Qxe3 Rxe3 Rb8 Rc3 Kf7 Kf3 Rb2 Nge2 Bg8 Ne6 Nb3 c5 dxc5 Nxc5 Nd2+ Kf2 Ke7 Ke1 Nb1 Rd3 a3 d6+ Kd8 Nd4 Rb6 Nde6+ Bxe6 fxe6",
-  "note": {},
+  "note": {
+   "92": "Un'imprecisione: dopo 46...a3 passa in vantaggio il Bianco (circa 3,7 pedoni). Meglio era Kd6, con la continuazione Nxa4 Rb4 Rd4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1707,7 +1894,11 @@
   "argomento": "gioco-su-due-ali",
   "intro": "Una partita che mostra bene il tema «Gioco su entrambe le ali e cambio d'ala»: si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati.",
   "mosse": "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Qe2 c6 Bg5 h6 Bh4 Nh5 Bg3 Nxg3 hxg3 b5 Bd3 a6 a4 Bb7 Rad1 Qc7 axb5 axb5 g4 Rfe8 d5 b4 dxc6 Bxc6 Nb1 Nc5 Nbd2 Qc8 Bc4 g6 g3 Kg7 Nh2 Bg5 f3 Qc7 Rfe1 Rh8 Ndf1 h5 gxh5 Rxh5 Bd5 Rah8 Bxc6 Qxc6 Qc4 Qb6 Kg2 Ne6 Re2 Nd4 Ree1 Qb7 Rxd4 exd4 Ng4 Qb6 f4 Be7 Rd1 f5 Nf2 fxe4 Qxd4+ Qxd4 Rxd4 d5 g4 Bc5 Rd1 Rh4 Rxd5 Bxf2 Kxf2 Rxg4 Ke3 Rc8 Kxe4 Rc4+ Kd3 Rcxf4 Ne3 Rg3 Re5 Kf6 Re8 Kf7 Re5 Rf6 c4 b3 Kd4 Re6 Rxe6 Kxe6 Nd5 g5",
-  "note": {},
+  "note": {
+   "63": "Un'imprecisione: dopo 32.Re2 passa in vantaggio il Nero (circa 4,6 pedoni). Meglio era Ng4, con la continuazione Bf4 Re3 Rh1: il Bianco avrebbe tenuto la posizione migliore.",
+   "64": "Un'imprecisione: dopo 32...Nd4 passa in vantaggio il Bianco (circa 2,0 pedoni). Meglio era Bf4, con la continuazione Ng4 Bxg3 Qxe6: il Nero avrebbe tenuto la posizione migliore.",
+   "77": "Un'imprecisione: dopo 39.Qxd4+ passa in vantaggio il Nero (circa 3,1 pedoni). Meglio era Rxd4, con la continuazione Bf6 Rxe4 b3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1724,7 +1915,9 @@
   "argomento": "gioco-su-due-ali",
   "intro": "Una partita che mostra bene il tema «Gioco su entrambe le ali e cambio d'ala»: si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati.",
   "mosse": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 Bd7 Bxc6 Bxc6 Qd3 exd4 Nxd4 g6 Nxc6 bxc6 Qa6 Qd7 Qb7 Rc8 Qxa7 Bg7 O-O O-O Qa6 Rfe8 Qd3 Qe6 f3 Nd7 Bd2 Ne5 Qe2 Nc4 Rab1 Ra8 a4 Nxd2 Qxd2 Qc4 Rfd1 Reb8 Qe3 Rb4 Qg5 Bd4+ Kh1 Rab8 Rxd4 Qxd4 Rd1 Qc4 h4 Rxb2 Qd2 Qc5 Re1 Qh5 Ra1 Qxh4+ Kg1 Qh5 a5 Ra8 a6 Qc5+ Kh1 Qc4 a7 Qc5 e5 Qxe5 Ra4 Qh5+ Kg1 Qc5+ Kh2 d5 Rh4 Rxa7 Nd1",
-  "note": {},
+  "note": {
+   "47": "Un'imprecisione: dopo 24.Qg5 passa in vantaggio il Nero (circa 3,5 pedoni). Meglio era Qd3, con la continuazione Qc5+ Kf1 Rab8: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1741,7 +1934,11 @@
   "argomento": "attacco-arrocchi-opposti",
   "intro": "Una partita che mostra bene il tema «L'attacco con arrocchi opposti»: con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi.",
   "mosse": "d4 Nf6 c4 c6 Nc3 d5 Nf3 e6 e3 Nbd7 Qc2 Bd6 Bd2 O-O O-O-O c5 cxd5 exd5 Kb1 a6 Bc1 c4 g4 Nb6 h3 Re8 Bg2 Bb4 Ne5 Bxc3 Qxc3 Ne4 Qc2 Nd6 Bd2 a5 Be1 f6 Nf3 Bd7 Rc1 Ba4 Qe2 Bb5 Bc3 Na4 g5 Bd7 gxf6 Bf5+ Ka1 Bd3 Qd1 Nxc3 bxc3 gxf6 Nh4 Be4 Bxe4 Nxe4 Rc2 Kh8 Ng2 Rg8 Nf4 Qd7 f3 Ng5 Rb2 b5 Re1 Rae8 h4 Ne6 Nxe6 Rxe6 e4 Rge8 Rbe2 b4 Qd2 Qe7 e5 bxc3 Qxc3 Qb4 Qb2 fxe5 Qxb4 axb4 Rxe5 Rxe5 Rxe5 Rxe5 dxe5 d4 e6 Kg7 f4 Kf6 f5 d3 Kb1 h5",
-  "note": {},
+  "note": {
+   "58": "Un'imprecisione: dopo 29...Be4 passa in vantaggio il Bianco (circa 3,8 pedoni). Meglio era Nf5, con la continuazione Qg4+ Ng7 Rhg1: il Nero avrebbe tenuto la posizione migliore.",
+   "61": "Un errore pesante: dopo 31.Rc2 passa in vantaggio il Nero (circa 0,2 pedoni). Meglio era Qh5, con la continuazione Kh8 Ng6+ Kg7: il Bianco avrebbe tenuto la posizione migliore.",
+   "104": "Un'imprecisione: dopo 52...h5 passa in vantaggio il Bianco (circa 6,0 pedoni). Meglio era b3, con la continuazione axb3 cxb3 e7: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1758,7 +1955,11 @@
   "argomento": "attacco-arrocchi-opposti",
   "intro": "Una partita che mostra bene il tema «L'attacco con arrocchi opposti»: con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi.",
   "mosse": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 Nh5 Qd2 f5 O-O-O f4 Bf2 Bf6 Nge2 Bh4 Bg1 g5 c5 g4 Kb1 gxf3 gxf3 Na6 c6 Nf6 cxb7 Bxb7 Ng3 Bc8 Nge2 Nc5 Bxc5 dxc5 Nc1 Qe7 Nb3 Bd7 Qg2+ Kh8 Qg1 Ne8 Qxc5 Nd6 Rc1 Be8 Bh3 a5 Nxa5 Bf2 Qxf2 Rxa5 Rhg1 Bg6 Bf1 Rb8 Rc2 Nf7 h4 Nd6 Bd3 Rb4 Rgc1 Rd4 Bf1 Qd8 Ne2 Rda4 Nc3 Rd4 b3 Qb8 h5 Bxh5 Qh4",
-  "note": {},
+  "note": {
+   "32": "Un'imprecisione: dopo 16...Nf6 passa in vantaggio il Bianco (circa 3,7 pedoni). Meglio era Kh8, con la continuazione cxb7 Bxb7 Nc1: il Nero avrebbe tenuto la posizione migliore.",
+   "73": "Un'imprecisione: dopo 37.Ne2 passa in vantaggio il Nero (circa 1,4 pedoni). Meglio era Qh2, con la continuazione Bf7 b3 c5: il Bianco avrebbe tenuto la posizione migliore.",
+   "74": "Un'imprecisione: dopo 37...Rda4 passa in vantaggio il Bianco (circa 3,9 pedoni). Meglio era Rxe4, con la continuazione fxe4 Nxe4 Qe1: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1775,7 +1976,9 @@
   "argomento": "tempesta-di-pedoni",
   "intro": "Una partita che mostra bene il tema «La tempesta di pedoni»: più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio.",
   "mosse": "Nf3 Nf6 g3 d5 Bg2 e6 O-O Be7 d3 c5 Nbd2 Nc6 e4 b6 Re1 Bb7 e5 Nd7 h4 Qc7 Qe2 h6 h5 b5 Nf1 b4 c4 bxc3 bxc3 c4 d4 Qa5 Qc2 Nb6 Bd2 Qa4 Ne3 Qxc2 Nxc2 Kd7 Rab1 Rab8 Bh3 Kc7 Kf1 Bc8 Ng1 Bd7 Ne2 Na4 Ne3 a6 f4 g6 hxg6 fxg6 Kg1 h5 Kg2 Rb5 Rxb5 axb5 Rb1 Rb8 Nc2 Ra8 Nc1 Nd8 Nb4 Nf7 Nxd5+ exd5 e6 Nd6 exd7 Ne4 Be1 Naxc3 Rb2 Ba3 Rc2 Bxc1 Bxc3 Nxc3 Rxc1 Rxa2+ Kf3 Ra3 Kg2 Ne2 Re1 Ra2 Kf1 Nxg3+ Kg1 Ne2+ Kf1 Nxf4 Re8 Ra1+",
-  "note": {},
+  "note": {
+   "71": "Un'imprecisione: dopo 36.Nxd5+ passa in vantaggio il Nero (circa 3,1 pedoni). Meglio era Ne2, con la continuazione Nb6 Rb2 Bxb4: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1809,7 +2012,9 @@
   "argomento": "pedone-h-ariete",
   "intro": "Una partita che mostra bene il tema «Il pedone h come ariete»: contro l'arrocco corto il pedone h avanza fino al contatto e, scambiato, apre la colonna per la Torre.",
   "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4 h5 Nxh5 g4 Nf6 Nde2 Qa5 Bh6 Bxh6 Qxh6 Rfc8 Rd3 R4c5 g5 Rxg5 Rd5 Rxd5 Nxd5 Re8 Nef4 Bc6 e5 Bxd5 exf6 exf6 Qxh7+ Kf8 Qh8+ Ke7 Nxd5+ Qxd5 Re1+",
-  "note": {},
+  "note": {
+   "46": "Un'imprecisione: dopo 23...Bc6 passa in vantaggio il Bianco (circa 5,2 pedoni). Meglio era Be6, con la continuazione Nxe6 fxe6 Nxf6+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1826,7 +2031,10 @@
   "argomento": "re-al-centro",
   "intro": "Una partita che mostra bene il tema «Attaccare il Re al centro»: un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi.",
   "mosse": "d4 d5 Nf3 Nf6 c4 c6 cxd5 cxd5 Nc3 Nc6 Bf4 Qa5 e3 Ne4 Qb3 e6 Bd3 Bb4 Rc1 Nxc3 bxc3 Ba3 Rb1 b6 e4 dxe4 Bb5 Bd7 Nd2 a6 Bxc6 Bxc6 Nc4 Qf5 Bd6 e3 Nxe3 Qxb1+ Qxb1 Bxd6 Qxb6 Kd7 Qb3 Rab8 Qc2 Rb5 O-O Rh5 h3 Rb8 c4 g6 Ng4 Rf5 Ne5+ Bxe5 dxe5 Rxe5 Qd2+",
-  "note": {},
+  "note": {
+   "30": "Un'imprecisione: dopo 15...a6 passa in vantaggio il Bianco (circa 2,3 pedoni). Meglio era O-O, con la continuazione O-O a6 Nc4: il Nero avrebbe tenuto la posizione migliore.",
+   "36": "Un'imprecisione: dopo 18...e3 passa in vantaggio il Bianco (circa 4,5 pedoni). Meglio era b5, con la continuazione Ne3 Bxd6 Nxf5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1860,7 +2068,10 @@
   "argomento": "case-di-un-colore",
   "intro": "Una partita che mostra bene il tema «Attaccare le case di un colore»: senza l'Alfiere di un colore, le case di quel colore vicino al Re restano a pedoni e pezzi: si fissa la debolezza, poi si aprono linee.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
-  "note": {},
+  "note": {
+   "57": "Un'imprecisione: dopo 29.Qe5 passa in vantaggio il Nero (circa 1,4 pedoni). Meglio era Qc7+, con la continuazione Kh6 Qd6 Kg7: il Bianco avrebbe tenuto la posizione migliore.",
+   "58": "Un'imprecisione: dopo 29...Qe7 passa in vantaggio il Bianco (circa 4,0 pedoni). Meglio era Na5, con la continuazione Bc1 Qe7 Bg5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1877,7 +2088,9 @@
   "argomento": "scambio-qualita",
   "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di qualità»: una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
   "mosse": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 e3 Nbd7 cxd5 exd5 Be2 Bd6 b4 O-O O-O a6 Qb3 Qe7 Rb1 Ne4 a4 Ndf6 b5 Nxc3 Qxc3 Ne4 Qc2 Rfc8 Bb2 c6 bxc6 Bxc6 Qb3 Qd7 Ra1 b5 a5 Bb7 Ne5 Qd8 Rfd1 Qh4 g3 Qe7 f3 Ng5 h4 Ne6 f4 f6 Nf3 Nd8 Kf2 Nf7 Nd2 Rc4 Qd3 Re8 Bf3 Bb4 Ba3 Bxa3 Rxa3 Nd6 Re1 f5 Raa1 Ne4+ Bxe4 fxe4 Qb1 Qd7 Ra2 Rec8 Nxc4 dxc4 d5 Bxd5 Rd1 c3 Rc2 Qh3 Rg1 Qg4 Kg2 Qf3+ Kh2 Qxe3 f5 Qc5 Rf1 b4 f6 b3 Rcf2 c2 Qc1 e3 f7+ Kf8 Rf5 b2 Qxb2 c1=Q Qxg7+ Kxg7 Rg5+",
-  "note": {},
+  "note": {
+   "109": "Un errore pesante: dopo 55.Qxg7+ passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Rxc1, con la continuazione Qxc1 Qb4+ Qc5: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1928,7 +2141,11 @@
   "argomento": "sacrificio-di-pedone",
   "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di pedone»: un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all'avversario per neutralizzare la compensazione.",
   "mosse": "d4 Nf6 Nf3 e6 c4 c5 d5 b5 Bg5 h6 Bxf6 Qxf6 Qc2 exd5 cxd5 d6 e4 a6 a4 b4 Nbd2 Bg4 e5 dxe5 Ne4 Qf4 Nfd2 Bf5 Bd3 Bxe4 Nxe4 Nd7 g3 Qg4 h3 Qh5 d6 Qg6 Rd1 b3 Qe2 f5 g4 c4 Bb1 fxg4 Qxc4 Qf7 Qc6 Rd8 hxg4 g6 Nc5 Rg8 Be4 Bg7 Nxa6 Qf4 Nc7+ Kf7 Qc4+ Kf6 Nd5+",
-  "note": {},
+  "note": {
+   "55": "Un'imprecisione: dopo 28.Be4 passa in vantaggio il Nero (circa 5,1 pedoni). Meglio era Nxa6, con la continuazione Qf6 Nc5 Qf7: il Bianco avrebbe tenuto la posizione migliore.",
+   "56": "Un errore pesante: dopo 28...Bg7 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Qc4, con la continuazione Nxd7 Qxc6 Bxc6: il Nero avrebbe tenuto la posizione migliore.",
+   "58": "Un errore pesante: dopo 29...Qf4 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Kf8, con la continuazione Bd5 Qe8 Nc7: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1945,7 +2162,11 @@
   "argomento": "difesa-attiva",
   "intro": "Una partita che mostra bene il tema «La difesa attiva»: rispondere a ogni minaccia con una mossa che, oltre a pararla, minaccia a sua volta o elimina un attaccante.",
   "mosse": "d4 d5 c4 dxc4 Nf3 Nf6 e3 Bg4 Bxc4 e6 h3 Bh5 Nc3 a6 g4 Bg6 Ne5 Nbd7 Nxg6 hxg6 Bf1 c6 Bg2 Qc7 O-O Be7 f4 Nb6 g5 Nfd7 Qg4 O-O-O Rb1 Kb8 b4 Nd5 Na4 f5 Qg3 Nxb4 Bd2 Nd5 Rfc1 Ka7 Qe1 Ba3 Rc2 Qd6 Rb3 Qe7 Qe2 Rb8 Qd3 Bd6 Nb2 Rhc8 Nc4 Bc7 a4 b5 axb5 cxb5 Ra2 Kb7 Bb4 Qe8 Bd6 Ra8 Qb1 Kc6 Rba3 bxc4 Rxa6+ Rxa6 Rxa6+ Bb6 Bc5 Qd8 Qa1 Nxc5",
-  "note": {},
+  "note": {
+   "64": "Un'imprecisione: dopo 32...Kb7 passa in vantaggio il Bianco (circa 3,1 pedoni). Meglio era Bd6, con la continuazione Nxd6 Qxd6 Rxb5: il Nero avrebbe tenuto la posizione migliore.",
+   "65": "Un'imprecisione: dopo 33.Bb4 passa in vantaggio il Nero (circa 1,6 pedoni). Meglio era Qb1, con la continuazione Rd8 Rxa6 Kxa6: il Bianco avrebbe tenuto la posizione migliore.",
+   "71": "Un'imprecisione: dopo 36.Rba3 passa in vantaggio il Nero (circa 1,2 pedoni). Meglio era Bxc7, con la continuazione Kxc7 Nb2 Kd8: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1962,7 +2183,11 @@
   "argomento": "fortezze-difensive",
   "intro": "Una partita che mostra bene il tema «Le fortezze difensive»: una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d'entrata coperte, pezzi che si muovono senza perdere il compito.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d6 h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Bd7 Nf1 Rfc8 Re2 Nh5 dxe5 dxe5 Nxe5 Bxh3 Nxf7 Be6 Ng5 Bc4 Bd3 Rd8 Rc2 Nf4 Bxf4 Qxf4 Nh3 Qe5 Bxc4+ Nxc4 Qe2 Rd4 f3 Rad8 Rac1 Bc5 Kh1 Bb4 b3 Nd2 Ne3 Ba3 Rd1 Bb4 a3 Ba5 b4 Bc7 f4 Nxe4 Kh2 Rxd1 Nxd1 Qe7 Rxc7 Qxc7 Qxe4 Qc4 Qe7 Qc8 Ndf2 h6 Qa7 Qe6 Qb7 Qd5 Qb6 Rd6 Qe3 Re6 Qc3 Qc4 Qf3 Qc6 Qd3 Rd6 Qb3+ Qd5 Qb1 Re6 Ng4 Re2 Nxh6+ gxh6 Qg6+ Kf8 Qxh6+ Ke8 Qg6+ Kd8 Qg3 Re8 Qf2 Rg8 Qb2 Qd6 Qc3 Kd7 Qf3 Kc7 Qe4 Rg7 Qf5 Re7 Ng5 Re3 Ne4 Qe7 Nf6 Kb8 g3 Rxa3 Kh3 Ra1 Nd5 Rh1+ Kg2 Qh7 Qxh7 Rxh7 Kf3 Kb7 g4 Kc6 Ke4 Rh8 Ne3 Re8+ Kd4 Rd8+ Ke4 a5 bxa5 b4 a6 Kc5 a7 b3 Nd1 Ra8 g5 Rxa7 g6 Rd7 Nb2 Rd2 Kf3 Rd8 Ke4 Rd2 Kf3 Rd8 Ke4 Kd6 Kd4 Rc8 g7 Ke6 g8=Q+ Rxg8 Kc4 Rg3 Na4 Kf5 Kb4 Kxf4 Nb2 Ke4 Na4 Kd4 Nb2 Rf3 Na4 Re3 Nb2 Ke4 Na4 Kf3 Ka3 Ke4 Kb4 Kd4 Nb2 Rh3 Na4 Kd3 Kxb3 Kd4+",
-  "note": {},
+  "note": {
+   "60": "Un'imprecisione: dopo 30...Ba3 passa in vantaggio il Bianco (circa 1,7 pedoni). Meglio era Nxe4, con la continuazione fxe4: il Nero avrebbe tenuto la posizione migliore.",
+   "73": "Un'imprecisione: dopo 37.Rxc7 passa in vantaggio il Nero (circa 2,0 pedoni). Meglio era Ndf2, con la continuazione Bxf4+ Nxf4 Qh4+: il Bianco avrebbe tenuto la posizione migliore.",
+   "84": "Un'imprecisione: dopo 42...Qd5 passa in vantaggio il Bianco (circa 3,3 pedoni). Meglio era Rd4, con la continuazione Qa8+ Kh7 Qf3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -1979,7 +2204,9 @@
   "argomento": "dalla-difesa-al-contrattacco",
   "intro": "Una partita che mostra bene il tema «Dalla difesa al contrattacco»: ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire.",
   "mosse": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 dxc5 Nc6 a3 Bxc5 Qg4 g6 Nf3 a6 Bd3 b5 b4 Ba7 h4 h5 Qg3 Qe7 f5 Bb8 fxg6 Ndxe5 gxf7+ Qxf7 Ng5 Qf6 Rf1 Ng4 Rxf6 Bxg3+ Kd1",
-  "note": {},
+  "note": {
+   "35": "Un'imprecisione: dopo 18.Rf1 passa in vantaggio il Nero (circa 3,6 pedoni). Meglio era Bd2, con la continuazione Nc4 Qf3 Qxf3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2030,7 +2257,11 @@
   "argomento": "passato-lontano",
   "intro": "Una partita che mostra bene il tema «Creare un passato lontano»: un pedone passato lontano dai pedoni centrali costringe il Re avversario a seguirlo, lasciando via libera al proprio.",
   "mosse": "d4 Nf6 Nf3 d6 c3 Nbd7 Bf4 c6 Qc2 Qc7 e4 e5 Bg3 Be7 Bd3 O-O Nbd2 Re8 O-O Nh5 Nc4 Bf6 Ne3 Nf8 dxe5 dxe5 Bh4 Qe7 Bxf6 Qxf6 Ne1 Nf4 g3 Nh3+ Kh1 h5 N3g2 g5 f3 Ng6 Ne3 h4 g4 Nhf4 Rf2 Nxd3 Nxd3 Be6 Rd1 Red8 b3 Nf4 Ng2 Nxd3 Rxd3 Rxd3 Qxd3 Rd8 Qe2 h3 Ne3 a5 Rf1 a4 c4 Rd4 Nc2 Rd7 Ne3 Qd8 Rd1 Rxd1+ Nxd1 Qd4 Nf2 b5 cxb5 axb3 axb3 Bxb3 Nxh3 Bd1 Qf1 cxb5 Kg2 b4 Qb5 b3 Nf2 Kg7",
-  "note": {},
+  "note": {
+   "43": "Un'imprecisione: dopo 22.g4 passa in vantaggio il Nero (circa 2,1 pedoni). Meglio era Rd1, con la continuazione Rd8 Bc4 b5: il Bianco avrebbe tenuto la posizione migliore.",
+   "53": "Un'imprecisione: dopo 27.Ng2 passa in vantaggio il Nero (circa 2,6 pedoni). Meglio era Nf5, con la continuazione Rxd3 Rxd3 Nxd3: il Bianco avrebbe tenuto la posizione migliore.",
+   "88": "Un'imprecisione: dopo 44...b3 passa in vantaggio il Bianco (circa 0,6 pedoni). Meglio era Qc3, con la continuazione Qe8+ Kg7 Ng1: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2047,7 +2278,9 @@
   "argomento": "passato-lontano",
   "intro": "Una partita che mostra bene il tema «Creare un passato lontano»: un pedone passato lontano dai pedoni centrali costringe il Re avversario a seguirlo, lasciando via libera al proprio.",
   "mosse": "d4 d5 c4 dxc4 Nf3 Nf6 Qa4+ Qd7 Qxc4 Qc6 Na3 Qxc4 Nxc4 e6 a3 c5 Bf4 Nc6 dxc5 Bxc5 b4 Be7 b5 Nb8 Nd6+ Bxd6 Bxd6 Ne4 Bc7 Nd7 Nd4 Nb6 f3 Nd5 Ba5 Nef6 Nc2 Bd7 e4 Rc8 Kd2 Nb6 Ne3 O-O a4 Rfd8 Bd3 e5 Rhc1 Be6 Rxc8 Rxc8 Bb4 Ne8 a5 Nd7 Nd5 Bxd5 exd5 Nc5 Bf5 Rd8 Kc3 b6 axb6 axb6 Bxc5 bxc5 b6 Nd6 Bd7 Rxd7 Ra8+ Ne8 b7",
-  "note": {},
+  "note": {
+   "72": "Un errore pesante: dopo 36...Rxd7 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era e4, con la continuazione Bc6 exf3 gxf3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2064,7 +2297,10 @@
   "argomento": "maggioranze-nel-finale",
   "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni nel finale»: ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d4 exd4 O-O Be7 e5 Ne4 Nxd4 O-O Nf5 d5 Bxc6 bxc6 Nxe7+ Qxe7 Re1 Qh4 Be3 f6 f3 fxe5 fxe4 d4 g3 Qf6 Bxd4 exd4 Rf1 Qxf1+ Qxf1 Rxf1+ Kxf1 Rb8 b3 Rb5 c4 Rh5 Kg1 c5 Nd2 Kf7 Rf1+ Ke7 a3 Rh6 h4 Ra6 Ra1 Bg4 Kf2 Ke6 a4 Ke5 Kg2 Rf6 Re1 d3 Rf1 Kd4 Rxf6 gxf6 Kf2 c6 a5 a6 Nb1 Kxe4 Ke1 Be2 Nd2+ Ke3 Nb1 f5 Nd2 h5 Nb1 Kf3 Nc3 Kxg3 Na4 f4 Nxc5 f3 Ne4+ Kf4 Nd6 c5 b4 cxb4 c5 b3 Nc4 Kg3",
-  "note": {},
+  "note": {
+   "75": "Un'imprecisione: dopo 38.Nd2+ passa in vantaggio il Nero (circa 3,3 pedoni). Meglio era Kd2, con la continuazione Kf3 Nc3 f5: il Bianco avrebbe tenuto la posizione migliore.",
+   "89": "Un'imprecisione: dopo 45.Ne4+ passa in vantaggio il Nero (circa 7,6 pedoni). Meglio era Kd2, con la continuazione f2 Ne4+ Kg2: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2081,7 +2317,11 @@
   "argomento": "maggioranze-nel-finale",
   "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni nel finale»: ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli.",
   "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6 Bf3 a5 Nd5 Bxd5 exd5 Nb8 c4 Na6 Bd2 b6 Bc3 Nc5 Nxc5 bxc5 Qe1 Nd7 Bd1 a4 Bc2 f5 Rd1 g6 Qe2 Bf6 f3 e4 Bxf6 Qxf6 fxe4 f4 Rf2 Ne5 Rdf1 Qh4 Bd1 Rf7 Qc2 g5 Qc3 Raf8 h3 h5 Be2 g4 Rxf4 Rxf4 Rxf4 Rxf4 g3 Nf3+ Kf2 Qxh3 gxf4 g3+ Kxf3 g2+ Kf2 Qh2 Qg3+ Qxg3+ Kxg3 g1=Q+",
-  "note": {},
+  "note": {
+   "61": "Un'imprecisione: dopo 31.Be2 passa in vantaggio il Nero (circa 3,7 pedoni). Meglio era Bxa4, con la continuazione g4 Bd1 Kh7: il Bianco avrebbe tenuto la posizione migliore.",
+   "63": "Un'imprecisione: dopo 32.Rxf4 passa in vantaggio il Nero (circa 6,7 pedoni). Meglio era a3, con la continuazione Qg5 Kh1 Rg7: il Bianco avrebbe tenuto la posizione migliore.",
+   "70": "Un'imprecisione: dopo 35...Qxh3 passa in vantaggio il Bianco (circa 4,3 pedoni). Meglio era Nd4+, con la continuazione Ke1 Qxh3 gxf4: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2115,7 +2355,11 @@
   "argomento": "alfieri-colore-opposto-finale",
   "intro": "Una partita che mostra bene il tema «Alfieri di colore opposto nel finale»: senza altri pezzi favoriscono la difesa; con le Torri in scacchiera chi ha l'iniziativa attacca dove l'Alfiere nemico non arriva.",
   "mosse": "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O Rc1 c5 dxc5 Be6 Nf3 Nc6 Ng5 Bg4 f3 e5 Bg3 d4 fxg4 dxc3 Qxd8 Rfxd8 Rxc3 h6 Nf3 Ne4 Rc1 Nxc5 Be2 e4 Nd4 Nxd4 exd4 Bxd4 b3 Be3 Rd1 Rxd1+ Bxd1 Rd8 Be2 a5 h4 Ne6 Rh3 Bc1 Be5 Nf4 Bxf4 Bxf4 c5 Rd2 Rc3 Rxa2 Kf2 Rb2 h5 gxh5 gxh5 Kg7 g4 Bg5 Kf1 Rb1+ Kg2 Bd2 Rc4 e3 c6 bxc6 Rxc6 Rxb3 Ra6 Rb8 Kf3 Rd8 Ke4 Re8+ Kf4 Re6 Ra8 Rf6+ Ke4 Rf2 Kd3 Kf6 Rh8 Kg7 Ra8 Rf4 Rb8 Rf6 Ke4 Rc6 Ra8 Kf6 Ra7 Re6+ Kf4 Bb4 Kf3 Re5 Kf4 Bd6 Kf3 Be7 Kf4 Bd6 Kf3 Kg7 Bc4 Be7 Be2 Bd8 Bc4 Be7 Be2 Kf6 Kf4 Bb4 Bc4 Re6 Kf3 Rc6 Rxf7+ Ke5 Bb5 Rc3 Rh7 Bf8 Rh8 Bg7 Re8+ Kd4 Re6 Rb3 Be2 Be5 Re8 Rb8 Kg2 Rb2 Kf1 Bf6 Rc8 Ra2 Rc6 Bg5 Rc8 Ke4 Rf8 a4",
-  "note": {},
+  "note": {
+   "143": "Un'imprecisione: dopo 72.Re8 passa in vantaggio il Nero (circa 2,1 pedoni). Meglio era Rc6, con la continuazione Rb4 Rc8 a4: il Bianco avrebbe tenuto la posizione migliore.",
+   "145": "Un errore pesante: dopo 73.Kg2 passa in vantaggio il Nero (circa 7,5 pedoni). Meglio era Rxb8, con la continuazione Bxb8 Bb5 Bd6: il Bianco avrebbe tenuto la posizione migliore.",
+   "146": "Un errore pesante: dopo 73...Rb2 passa in vantaggio il Bianco (circa 1,5 pedoni). Meglio era Rxe8, con la continuazione g5 hxg5 h6: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2132,7 +2376,9 @@
   "argomento": "finali-torre-pratici",
   "intro": "Una partita che mostra bene il tema «L'attività della Torre nel finale»: nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
   "mosse": "d4 d5 Nf3 Nf6 c4 c6 Nc3 Qb6 Qc2 Bg4 Bg5 Nbd7 e3 Ne4 Bf4 e6 Bd3 Qa5 O-O Nxc3 bxc3 Bxf3 gxf3 dxc4 Bxc4 Nb6 Qb3 Rd8 Be2 Bd6 Bg3 Bxg3 hxg3 O-O f4 c5 Bf3 Rd7 a4 Nd5 Rfc1 g6 Qb5 Qxb5 axb5 cxd4 cxd4 b6 Rc4 f5 Rc6 Kf7 Bxd5 exd5 Rac1 Rfd8 Kf1 Ke7 Ke2 Rd6 R6c3 R6d7 Kd3 Ra8 Rc6 Rd6 Ke2 Rxc6 Rxc6 Kd7 f3 Re8 Kd3 Re7 g4 Re6 Rc1 Re7 Rh1 Ke6 Rc1 Kd7 Re1 Rf7 Ra1 Kd6 Rc1 Kd7 Rc6 Rf8 Ke2 Rf7 Kf2 Rf8 Kg3 Re8 Rc3 Re7 Kh4 h6 Kg3 h5 Kh4 Rh7 Kg5 fxg4 fxg4 hxg4 Kxg4 Rh1 Kg5 Rb1 Ra3 Rxb5 Rxa7+ Kd6 Kxg6 Rb3 f5 Rxe3 f6 Rg3+ Kh7 Rf3 f7 Rf4 Kg7 Rg4+ Kf6 Rf4+ Kg5 Rf1 Kg6 Rg1+ Kf6 Rf1+ Kg7 Rg1+ Kf8 Rd1 Ke8 Re1+ Kd8 Rf1 Rd7+ Kc6 Ke8 Rf4 Re7 Kb5 Rc7",
-  "note": {},
+  "note": {
+   "148": "Un'imprecisione: dopo 74...Rf4 passa in vantaggio il Bianco (circa 4,9 pedoni). Meglio era b5, con la continuazione Rd8 b4 f8=R: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2149,7 +2395,11 @@
   "argomento": "finali-torre-pratici",
   "intro": "Una partita che mostra bene il tema «L'attività della Torre nel finale»: nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
   "mosse": "e4 Nc6 Nf3 e6 d4 d5 exd5 exd5 Bg5 Be7 Bxe7 Qxe7+ Qe2 Bf5 c3 Be4 Nbd2 O-O-O O-O-O Nh6 Ne5 Nxe5 dxe5 Bg6 Nf3 Rhe8 Qe3 Kb8 Qf4 Be4 Re1 Qc5 Nd2 Bg6 Nb3 Qb6 Qd4 f6 f4 fxe5 fxe5 Be4 Nd2 c5 Qe3 Rxe5 Qg3 Qc7 Bd3 Rde8 Bxe4 dxe4 Nc4 R5e6 Qxc7+ Kxc7 Ne3 Nf7 Kc2 Nd6 c4 Kc6 Rhf1 Rh6 h3 Rg6 Re2 a6 Rf4 b5 b3 Rg5 g4 Rge5 Kc3 a5 Ref2 a4 bxa4 bxc4 Rf8 R5e7 Rxe8 Rxe8 Nxc4 Nxc4 Kxc4 Ra8 Rf7 Rxa4+ Kb3 Rb4+ Kc3 Rb7 Rxg7 Ra7 Kc4 Ra4+ Kb3 Rd4",
-  "note": {},
+  "note": {
+   "96": "Un errore pesante: dopo 48...Ra7 passa in vantaggio il Bianco (circa 6,5 pedoni). Meglio era Rxg7, con la continuazione Kd2 e3+ Ke2: il Nero avrebbe tenuto la posizione migliore.",
+   "97": "Un errore pesante: dopo 49.Kc4 passa in vantaggio il Nero (circa 7,3 pedoni). Meglio era Rxa7, con la continuazione h5 gxh5 c4: il Bianco avrebbe tenuto la posizione migliore.",
+   "98": "Un errore pesante: dopo 49...Ra4+ passa in vantaggio il Bianco (circa 0,3 pedoni). Meglio era Rxg7, con la continuazione a4 e3 Kd3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2183,7 +2433,10 @@
   "argomento": "dominio-e-zugzwang",
   "intro": "Una partita che mostra bene il tema «Dominio e zugzwang»: un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi.",
   "mosse": "c4 c5 Nf3 Nf6 d4 cxd4 Nxd4 b6 Nc3 Bb7 Bg5 Ne4 Nxe4 Bxe4 f3 Bb7 e4 f6 Be3 Nc6 Nb5 Qb8 Qd2 g6 O-O-O d6 Bh6 a6 Nc3 Bxh6 Qxh6 Qa7 Nd5 Kf7 c5 bxc5 Nxe7 Nxe7 Rxd6 Bd5 Rxa6 Qb7 Rxa8 Qxa8 exd5 Qxa2 Qf4 c4 d6 Qa1+ Kc2 Qxb2+",
-  "note": {},
+  "note": {
+   "41": "Un'imprecisione: dopo 21.Rxa6 passa in vantaggio il Nero (circa 0,3 pedoni). Meglio era Rxd5, con la continuazione Nxd5 Bc4 Ke8: il Bianco avrebbe tenuto la posizione migliore.",
+   "52": "Un errore pesante: dopo 26...Qxb2+ passa in vantaggio il Bianco (circa 6,0 pedoni). Meglio era Nd5, con la continuazione Bxc4 Qxh1 Bxd5+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2217,7 +2470,11 @@
   "argomento": "conversione-vantaggio",
   "intro": "Una partita che mostra bene il tema «Accumulare e convertire i piccoli vantaggi»: una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
   "mosse": "c4 Nf6 Nc3 e6 d4 Bb4 Qc2 O-O Nf3 c5 dxc5 Na6 Bd2 Nxc5 e3 b6 Be2 Bb7 O-O d6 Rfd1 a6 b3 e5 a3 Bxc3 Bxc3 Qe7 Ne1 Rac8 Rac1 Nfe4 b4 Nxc3 Qxc3 Ne6 Qd3 Rfd8 Bf3 Bxf3 Nxf3 g6 Nd2 Nc7 Ne4 Ne8 Qd5 Kg7 h3 Nf6 Nxf6 Kxf6 Qe4 Kg7 Rd5 Qc7 f4 Re8 fxe5 dxe5 c5 Re6 Qd3 bxc5 Rd7 Qc6 Rb1 Qc7 Rf1 Rf8 Kh1 Qc6 Rb1 Qc7 e4 Rb8 Rf1 Rb7 Qc3 Rb5 a4 Rb8 Rc1 Rc8 Rb1 Kg8 Rbd1",
-  "note": {},
+  "note": {
+   "80": "Un errore pesante: dopo 40...Rb5 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Qxd7, con la continuazione Qxc5 Rd6 Qxe5+: il Nero avrebbe tenuto la posizione migliore.",
+   "82": "Un errore pesante: dopo 41...Rb8 passa in vantaggio il Bianco (circa 9,5 pedoni). Meglio era Qxd7, con la continuazione axb5 Qxb5 Rxf7+: il Nero avrebbe tenuto la posizione migliore.",
+   "86": "Un errore pesante: dopo 43...Kg8 passa in vantaggio il Bianco (circa 5,9 pedoni). Meglio era Qxd7, con la continuazione bxc5 Qxa4 Qf3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2234,7 +2491,11 @@
   "argomento": "carlsbad",
   "intro": "Una partita che mostra bene il tema «La struttura Carlsbad»: il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
   "mosse": "d4 e6 c4 d5 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nf3 Re8 O-O Nf8 Bxf6 Bxf6 b4 Bg4 Nd2 Rc8 Bf5 Bxf5 Qxf5 g6 Qd3 Qd6 Rfb1 Bg7 a4 Nd7 Ra2 Re6 Rc2 Rce8 Nb3 Nf6 h3 b6 Nc1 Bh6 N1e2 Nh5 b5 Qd7 bxc6 Rxc6 Qb5 Rec8 Rbc1 R8c7 g4 a6 Qxa6 Nf6 Nxd5 Nxd5 Rxc6 Rxc6 Qa8+",
-  "note": {},
+  "note": {
+   "54": "Un'imprecisione: dopo 27...Rec8 passa in vantaggio il Bianco (circa 3,1 pedoni). Meglio era Qe6, con la continuazione Rcb2 Nf6 a5: il Nero avrebbe tenuto la posizione migliore.",
+   "55": "Un'imprecisione: dopo 28.Rbc1 passa in vantaggio il Nero (circa 0,1 pedoni). Meglio era Nxd5, con la continuazione Bf8 Rxc6 Rxc6: il Bianco avrebbe tenuto la posizione migliore.",
+   "60": "Un'imprecisione: dopo 30...Nf6 passa in vantaggio il Bianco (circa 4,6 pedoni). Meglio era Kg7, con la continuazione Qd3 Nf6 Nb5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2251,7 +2512,9 @@
   "argomento": "carlsbad",
   "intro": "Una partita che mostra bene il tema «La struttura Carlsbad»: il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
   "mosse": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 c6 e3 Be7 Qc2 Bg4 Nge2 Bxe2 Bxe2 Nbd7 O-O O-O Bd3 Re8 f3 Nf8 Bh4 a6 Rad1 Ng6 Bf2 Bd6 e4 dxe4 fxe4 Ng4 e5 Bc7 Bc4 Re7 Kh1 Nxf2+ Qxf2 Qd7 Ne4 Rf8 Qf3 Qe8 Qh5 Kh8 Rd3 h6 Rdf3 Nxe5 dxe5 Rxe5 Rxf7 Rxf7 Qxf7",
-  "note": {},
+  "note": {
+   "51": "Un'imprecisione: dopo 26.Rdf3 passa in vantaggio il Nero (circa 3,0 pedoni). Meglio era Nf6, con la continuazione Rxe5 Nxe8 Rxh5: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2268,7 +2531,9 @@
   "argomento": "morsa-maroczy",
   "intro": "Una partita che mostra bene il tema «La morsa Maróczy»: i pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione.",
   "mosse": "d4 Nf6 Nf3 g6 g3 c5 Bg2 cxd4 Nxd4 Bg7 c4 Nc6 Nc3 Nxd4 Qxd4 O-O O-O d6 Qd3 Bf5 e4 Be6 b3 a6 Bb2 Nd7 Qd2 Nc5 f4 Rc8 f5 Bd7 f6 exf6 Nd5 f5 exf5 Bxf5 Bxg7 Kxg7 Qd4+ f6 g4 Be6 Nxf6 Rxf6 g5 Bf5 Rad1 b5 cxb5 axb5 gxf6+ Qxf6 Qxf6+ Kxf6 Rxd6+ Ne6 Rb6 Rc5 Re1",
-  "note": {},
+  "note": {
+   "41": "Un'imprecisione: dopo 21.Qd4+ passa in vantaggio il Nero (circa 1,3 pedoni). Meglio era g4, con la continuazione Bd3 Rfe1 f6: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2302,7 +2567,9 @@
   "argomento": "struttura-riccio",
   "intro": "Una partita che mostra bene il tema «La struttura a Riccio»: il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5.",
   "mosse": "Nf3 Nf6 c4 c5 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Qxd4 O-O Rd1 Nc6 Qf4 Qb8 e4 d6 b3 Ne5 Qe3 Ned7 Qe2 a6 Nd4 Qc7 Bd2 Rfe8 Rac1 Rac8 Be3 Qb8 f3 d5 cxd5 exd5 exd5 Ba3 Rc2 Rxc3 Rxc3 Nxd5 Rcd3 Nc5 f4 Nxd3 Rxd3 Bc5 Bxd5 Bxd5 Nf5 Be4 Bxc5 Bxd3 Qxd3 bxc5 Qc3 f6 Qc4+ Kh8 Qf7 Rg8 h4 Qe8 Qd5 Qe1+ Kg2 Qe2+ Kh3 h5 Nd6 Qg4+ Kg2 Rf8 Kf2 Kh7 Qxc5 Rd8 Qc2+ g6 Qc4 Qd7 Ne4 Qe7 Qc3 Kg7 Kf3 Re8 Qd3 Qb7",
-  "note": {},
+  "note": {
+   "41": "Un'imprecisione: dopo 21.exd5 passa in vantaggio il Nero (circa 1,9 pedoni). Meglio era Bf4, con la continuazione Qa8 e5 Ba3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2319,7 +2586,9 @@
   "argomento": "struttura-riccio",
   "intro": "Una partita che mostra bene il tema «La struttura a Riccio»: il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5.",
   "mosse": "c4 Nf6 Nc3 c5 g3 e6 Nf3 b6 Bg2 Bb7 O-O Be7 Re1 O-O e4 d6 d4 cxd4 Nxd4 Qc7 b3 a6 Bb2 Nbd7 f4 Rfe8 f5 e5 Nc2 b5 Ne3 b4 Ncd5 Nxd5 Nxd5 Bxd5 cxd5 Bg5 h4 Bh6 Bf1 Rec8 Bc4 a5 Kg2 a4 Re2 Ra5 Qe1 Qb6 Kf3 Rac5 Bc1 Bxc1 Rxc1 axb3 axb3 Ra5 g4 Rca8 g5 Nc5 h5 Ra3 Re3 Ra2 Qg3 Rb2 f6 Raa2 Be2 Rc2 g6 fxg6 hxg6 h6 f7+ Kf8 Rxc2 Rxc2 Qg4 Qd8 Kg3 Rc3 Rxc3 bxc3 Bd1 Nd3 Qf3 Qg5+ Qg4 Qxg4+ Kxg4 Nf2+",
-  "note": {},
+  "note": {
+   "89": "Un'imprecisione: dopo 45.Qf3 passa in vantaggio il Nero (circa 3,0 pedoni). Meglio era Kh2, con la continuazione Nb4 Qf5 c2: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2370,7 +2639,11 @@
   "argomento": "centro-indiana-di-re",
   "intro": "Una partita che mostra bene il tema «Il centro nell'Indiana di Re»: non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5.",
   "mosse": "d4 Nf6 Nf3 g6 c4 Bg7 Nc3 O-O e4 d6 Be2 e5 Be3 exd4 Nxd4 Re8 f3 c6 Bf2 d5 exd5 cxd5 O-O Nc6 c5 Nh5 g3 Bh3 Re1 Qg5 Ndb5 Rad8 Nd6 Bd4 Qc1 Be3 Bxe3 Rxe3 Kf2 d4 Nd1 Rxe2+ Rxe2 Qd5 Ne4 Ne5 Qg5 Re8 Rd2 Qc4 Ndc3 h6 Qh4 dxc3 Rd8 cxb2 Rxe8+ Kg7 Rd1 Qc2+ Rd2 b1=Q Qxh3 Qcc1",
-  "note": {},
+  "note": {
+   "45": "Un'imprecisione: dopo 23.Ne4 passa in vantaggio il Nero (circa 2,3 pedoni). Meglio era Qd2, con la continuazione Ne5 Rxe5 Qxe5: il Bianco avrebbe tenuto la posizione migliore.",
+   "49": "Un'imprecisione: dopo 25.Rd2 passa in vantaggio il Nero (circa 6,2 pedoni). Meglio era Qh6, con la continuazione Re6 Ne3 dxe3+: il Bianco avrebbe tenuto la posizione migliore.",
+   "50": "Un'imprecisione: dopo 25...Qc4 passa in vantaggio il Bianco (circa 2,9 pedoni). Meglio era Ng4+, con la continuazione Qxg4 Bxg4 Ndc3: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2387,7 +2660,9 @@
   "argomento": "centro-indiana-di-re",
   "intro": "Una partita che mostra bene il tema «Il centro nell'Indiana di Re»: non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5.",
   "mosse": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Na6 Re1 Qe8 Bf1 c6 Rb1 Bg4 d5 c5 Be2 Kh8 a3 Bd7 b4 b6 Bg5 Ng8 Nb5 f6 Bh4 Qe7 Nd2 Nh6 Nf1 Rfc8 Ne3 Nc7 bxc5 Nxb5 cxb5 Rxc5 f3 Rac8 Bd3 Qf8 Bf2 f5 a4 R5c7 h3 Bf6 Qd2 Bg5 a5 fxe4 fxe4 Nf7 axb6 axb6 Qe2 Rb7 Nc4 Qd8 Rf1 Kg7 Kh1 Be8 Qb2 Nh6 Bxb6 Qe7 Qf2 Rcb8 Rb3 Ng8 Be2 Nf6 Bf3 Rxb6 Nxb6 Qc7 h4 Bh6 Na4 Rxb5 Be2 Rxb3 Qxf6+ Kg8 Nc5 Rg3 Ne6 Qf7 Qxf7+ Bxf7 Rb1 Be8 Bf3 Kf7 Rb7+ Kf6 Rxh7 Bf4 Nxf4 exf4 e5+ dxe5 d6 e4 Bxe4 Re3 Bd5 Kf5 Kh2 Re5 Bf3 Kf6 d7",
-  "note": {},
+  "note": {
+   "95": "Un'imprecisione: dopo 48.Ne6 passa in vantaggio il Nero (circa 2,0 pedoni). Meglio era h5, con la continuazione Bf4 Ne6 Qf7: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2421,7 +2696,11 @@
   "argomento": "strutture-benoni",
   "intro": "Una partita che mostra bene il tema «Le strutture Benoni»: con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d'ala come ...f5 o ...b5.",
   "mosse": "d4 Nf6 c4 c5 d5 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Ng4 Ne1 Nh6 Nd3 Nd7 f4 f5 fxe5 Nxe5 Nxe5 Bxe5 Bf4 Bd4+ Kh1 g5 Bd2 f4 Rb1 Be5 Qc1 Ng4 Bxg4 Bxg4 Qc2 Qe8 Nb5 Be2 Rf2 f3 Bc3 Bxc3 Nxc3 fxg2+ Kxg2 Rxf2+ Kxf2 Bxc4 Kg2 Qh5 Qf2 Rf8 Qg3 Rf4 h3 h6 Re1 Qf7 b3 Bf1+ Kg1 Rf3 Qxd6 Bxh3 Qxh6 Rf1+ Kh2 Qf4+ Kxh3 g4+",
-  "note": {},
+  "note": {
+   "47": "Un'imprecisione: dopo 24.Nxc3 passa in vantaggio il Nero (circa 2,9 pedoni). Meglio era Nxd6, con la continuazione Qh5 bxc3 fxg2+: il Bianco avrebbe tenuto la posizione migliore.",
+   "65": "Un'imprecisione: dopo 33.Kg1 passa in vantaggio il Nero (circa 5,1 pedoni). Meglio era Kh1, con la continuazione Rf3 Qxd6 Bxh3: il Bianco avrebbe tenuto la posizione migliore.",
+   "69": "Un errore pesante: dopo 35.Qxh6 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Re2, con la continuazione Rxc3 Rd2 Rf3: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2472,7 +2751,10 @@
   "argomento": "struttura-boleslavsky",
   "intro": "Una partita che mostra bene il tema «La struttura Boleslavsky»: il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato.",
   "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Qc7 a4 b6 Qd2 Be6 Rfd1 Rc8 Qe1 Qb7 Rd2 Nbd7 f3 d5 exd5 Nxd5 Nxd5 Bxd5 Rad1 Nf6 Nc1 e4 Qf2 Bc5 Bxc5 bxc5 Qe3 Re8 f4 c4 b3 Rac8 h3 Be6 Kh2 Qc7 Rd6 a5 bxc4 Bxc4 Nb3 Bxe2 Qxe2 e3 R6d4 Ne4 Qf3 Ng5 Qg4 Ne6 Re4 h5 Qf3 Ng5 Rxe8+ Rxe8 Qg3 Qxc2 Rd5 e2 Rxg5 e1=Q Rxg7+ Kh8 Qg5 Qxg2+ Qxg2 Re2",
-  "note": {},
+  "note": {
+   "57": "Un'imprecisione: dopo 29.Nb3 passa in vantaggio il Nero (circa 2,6 pedoni). Meglio era R6d4, con la continuazione Bxe2 Nxe2 Qb6: il Bianco avrebbe tenuto la posizione migliore.",
+   "76": "Un'imprecisione: dopo 38...e2 passa in vantaggio il Bianco (circa 0,5 pedoni). Meglio era h4, con la continuazione Qxg5 Qxb3 Re5: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2489,7 +2771,10 @@
   "argomento": "centro-spagnola-chiusa",
   "intro": "Una partita che mostra bene il tema «Il centro della Spagnola chiusa»: con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5 Nd7 Ra3 f5 Rae3 Nf6 Nh2 Kh8 b3 bxa4 bxa4 c4 Bb2 fxe4 Nxe4 Nfxd5 Rg3 Re6 Ng4 Qe8 Nxh6 c3 Nf5 cxb2 Qg4 Bc8 Qh4+ Rh6 Nxh6 gxh6 Kh2 Qe5 Ng5 Qf6 Re8 Bf5 Qxh6+ Qxh6 Nf7+ Kh7 Bxf5+ Qg6 Bxg6+ Kg7 Rxa8 Be7 Rb8 a5 Be4+ Kxf7 Bxd5+",
-  "note": {},
+  "note": {
+   "49": "Un'imprecisione: dopo 25.Ng4 passa in vantaggio il Nero (circa 0,3 pedoni). Meglio era Nf3, con la continuazione Nf4 Nd4 Re5: il Bianco avrebbe tenuto la posizione migliore.",
+   "56": "Un'imprecisione: dopo 28...Bc8 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era Rg6, con la continuazione Qh4+ Kg8 Nf6+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2506,7 +2791,9 @@
   "argomento": "centro-spagnola-chiusa",
   "intro": "Una partita che mostra bene il tema «Il centro della Spagnola chiusa»: con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3 Rd8 Bd2 Qb8 d5 Na7 Na5 Bd7 Bd3 Rc8 b4 Bd8 Nb3 Bb6 Nh4 g6 Qf3 Bd8 Bg5 Ne8 Bxd8 Rxd8 Qe3 Nc8 Nf5 Qb6 Qg5 f6 Qg3 Kh8 Nh6 Kg7 Qh4 Ne7 Re3 Ng8 Nxg8 Kxg8 Rg3 Kg7 Kh2 Rdc8 f4 exf4 Qxf4 Qd8 Nd4 Qe7 Nf5+ Bxf5 exf5 Qe5 Qf1 h5 Re1 h4 Rxe5 hxg3+ Kxg3 dxe5 Qe2 g5 Kh2 Rc3 h4 gxh4 Qg4+ Kf8 Be4 Rd8 Qxh4 Kg8 Qg4+ Kf8 Qh5 Ke7 Qh7+ Kf8 Bf3 Rxf3 gxf3 Rxd5 Kg3 Ng7 Qh8+ Kf7 Qc8 Rd2 f4 exf4+ Kg4 Rd4 Qb7+ Kg8 Qxa6 Rxb4 Qxf6 f3+ Kxf3 Rb1 Qd8+ Kf7 Qd5+ Kf8 Qd6+ Kg8 f6 Nf5 Qd3 Re1 Qxf5 Rf1+ Kg4 Rxf5 Kxf5 Kf7 a3",
-  "note": {},
+  "note": {
+   "118": "Un'imprecisione: dopo 59...Rd4 passa in vantaggio il Bianco (circa 3,5 pedoni). Meglio era Rg2+, con la continuazione Kf3 Rg3+ Kf2: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2523,7 +2810,11 @@
   "argomento": "vantaggio-di-spazio",
   "intro": "Una partita che mostra bene il tema «Il vantaggio di spazio»: lo spazio vale ciò che permette ai pezzi: più case, strade da un'ala all'altra, meno spazio per l'avversario.",
   "mosse": "e4 e6 Qe2 c5 g3 Nc6 Nf3 Be7 Bg2 d5 d3 Nf6 O-O O-O Nc3 a6 Bg5 h6 Bf4 b5 Rfe1 d4 Nd1 Nd7 Kh1 Re8 Rg1 e5 Bd2 Nf8 Ne1 Ne6 f4 Bb7 f5 Ng5 Nf2 Rc8 Qh5 Nh7 Nf3 c4 Bf1 cxd3 cxd3 Ng5 Bxg5 Bxg5 Ng4 Kf8 Be2 Bf6 h4 Qd6 Nfh2 Ne7 Raf1 Ng8 Bd1 Rc7 Bb3 Rec8 Nf2 Bd8 Qe2 a5 Nf3 a4 Bd1 Bc6 g4 f6 Nh3 Be8 Qh2 Bf7 a3 Bb3 Nf2 Bxd1 Nxd1 Rc2 Qg3 b4 axb4 Qa6 Nf2 Rxb2 g5 hxg5 hxg5 Rcc2 Ng4 Qd6 gxf6 Bxf6 Qh3 a3 Nxf6 Qxf6 Rg6 a2 Rxf6+ gxf6 Rd1 Rb1 Qf1 Rcb2 Nd2 Rxd1 Qxd1 Rxd2 Qc1 Rxd3 Kg2 Rc3 Qa1 Rc2+ Kf3 d3 Qd1 Rb2 Qa4 d2",
-  "note": {},
+  "note": {
+   "57": "Un'imprecisione: dopo 29.Raf1 passa in vantaggio il Nero (circa 0,1 pedoni). Meglio era Nxf6, con la continuazione Qxf6 Raf1 Ng8: il Bianco avrebbe tenuto la posizione migliore.",
+   "94": "Un'imprecisione: dopo 47...Qd6 passa in vantaggio il Bianco (circa 2,0 pedoni). Meglio era a3, con la continuazione gxf6 Bxf6 Nfxe5: il Nero avrebbe tenuto la posizione migliore.",
+   "97": "Un'imprecisione: dopo 49.Qh3 passa in vantaggio il Nero (circa 0,2 pedoni). Meglio era Ra1, con la continuazione Qa6 Rxa4 Qxa4: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2557,7 +2848,10 @@
   "argomento": "iniziativa",
   "intro": "Una partita che mostra bene il tema «L'iniziativa»: costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O d3 d6 c3 Na5 Bc2 c5 Nbd2 Qc7 Nf1 Nc6 Ne3 Re8 d4 exd4 cxd4 Bf8 b3 Nb4 Bb1 Nxe4 Bb2 Bb7 d5 c4 bxc4 bxc4 Bxe4 Rxe4 Ng5 Re7 Qh5 h6 Nf5 Rxe1+ Rxe1 hxg5 Re3 Bc8 Bxg7 Bxg7 Re8+ Bf8 Rxf8+ Kxf8 Qh8#",
-  "note": {},
+  "note": {
+   "48": "Un'imprecisione: dopo 24...Rxe1+ passa in vantaggio il Bianco (circa 0,3 pedoni). Meglio era Rae8, con la continuazione Rxe7 Rxe7 Bf6: il Nero avrebbe tenuto la posizione migliore.",
+   "59": "Matto: il Bianco chiude la partita, perché il Re avversario non ha case libere e non può evitare lo scacco."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2574,7 +2868,9 @@
   "argomento": "iniziativa",
   "intro": "Una partita che mostra bene il tema «L'iniziativa»: costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione.",
   "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e6 Nc3 Qc7 Be3 a6 Bd3 b5 O-O Bb7 Qe2 Nf6 Kh1 Be7 f4 d6 a4 b4 Na2 d5 e5 Ne4 c3 bxc3 Nxc3 Nb4 Rac1 Nxd3 Qxd3 Qb8 f5 Qxe5 fxe6 fxe6 Ncb5 Nc5 Qe2 Rc8 Na7 Rc7 b4 Nxa4 Nac6 Qe4 Rf4 Qg6 Rg4 Qf7 Rxg7 Qxg7 Nxe6 Qb2 Nxc7+ Kd7 Qxb2 Nxb2 Ne5+ Kd6 Nf7+ Kd7 Ne5+ Kd6 Bf4 Rf8 Nc4+ Kd7 Nb6+ Kd8 Ne6+",
-  "note": {},
+  "note": {
+   "70": "Un'imprecisione: dopo 35...Rf8 passa in vantaggio il Bianco (circa 4,3 pedoni). Meglio era d4, con la continuazione Nc4+ Kd7 Nb6+: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2591,7 +2887,9 @@
   "argomento": "dinamica-statica",
   "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
   "mosse": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
-  "note": {},
+  "note": {
+   "47": "Un'imprecisione: dopo 24.Qxd2 passa in vantaggio il Nero (circa 8,6 pedoni). Meglio era Bxb7, con la continuazione Rxe2 Bg2 Rxb2: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2608,7 +2906,11 @@
   "argomento": "dinamica-statica",
   "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
   "mosse": "c4 Nf6 d4 e6 Nc3 Bb4 e3 O-O Bd3 c5 a3 Bxc3+ bxc3 Nc6 e4 cxd4 cxd4 Nxd4 e5 Qa5+ Kf1 Ne8 Bd2 Qd8 Bb4 d6 Bxh7+ Kxh7 Qxd4 a5 Bc3 f6 Qh4+ Kg8 Rd1 Qc7 Rd3 dxe5 Rh3 b6 Nf3 Ba6 Nd2 Rc8 Qh7+ Kf7 g4 Bxc4+ Ke1 Qd6 g5 Qxa3 Qc2 Bd5 Rg1 Qa1+ Nb1 Qa2 g6+ Ke7 Qc1 Nd6 Rh7 Nf5 Rg3 b5 Rd3 b4 Rd2 Qc4 Rc2 Qe4+",
-  "note": {},
+  "note": {
+   "61": "Un'imprecisione: dopo 31.Qc1 passa in vantaggio il Nero (circa 6,6 pedoni). Meglio era Qxa2, con la continuazione Bxa2 Bb2 Nd6: il Bianco avrebbe tenuto la posizione migliore.",
+   "69": "Un'imprecisione: dopo 35.Rd2 passa in vantaggio il Nero (circa 8,6 pedoni). Meglio era Rxg7+, con la continuazione Nxg7 Na3 Qxa3: il Bianco avrebbe tenuto la posizione migliore.",
+   "71": "Un'imprecisione: dopo 36.Rc2 passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Bxb4+, con la continuazione Qxb4 Qa3 Rc4: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2642,7 +2944,9 @@
   "argomento": "attivita-coordinazione-pezzi",
   "intro": "Una partita che mostra bene il tema «Attività e coordinazione dei pezzi»: pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 c5 Nf3 b6 O-O Bb7 Bd2 cxd4 exd4 d5 cxd5 Bxc3 bxc3 exd5 Bg5 Qd6 Bxf6 Qxf6 Ne5 Qd6 Qh5 g6 Qh6 Ba6 Bxa6 Nxa6 Rae1 Rac8 Re3 Rc7 Rfe1 f6 Ng4 Qd8 Re8 Rxe8 Rxe8+ Qxe8 Nxf6+ Kf7 Nxe8 Kxe8 h4 Rf7 h5 gxh5 Qe6+",
-  "note": {},
+  "note": {
+   "42": "Un'imprecisione: dopo 21...Qd8 passa in vantaggio il Bianco (circa 5,5 pedoni). Meglio era Rcf7, con la continuazione Qh4 Kg7 Nh6: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2659,7 +2963,9 @@
   "argomento": "sicurezza-del-re",
   "intro": "Una partita che mostra bene il tema «La sicurezza del Re»: dipende dalle minacce che l'avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga.",
   "mosse": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5 Bb5 Qa5 Qb3 Bxf3 gxf3 Nxc3 bxc3 e6 d5 exd5 O-O O-O-O Bxc6 bxc6 Rb1 Qc7 Qa4 Rd7 Bd2 Bc5 c4 Kd8 Ba5 Bb6 Bxb6 axb6 Qa8+ Qc8 Qa3 Qb8 cxd5 cxd5 Rb4 Qd6 Re1 Rc7 Qb3 Re8 Rd1 Re5 Rxb6 Rc6 Rxc6 Rg5+ Kh1 Qxc6 Re1 Qf6 Qb8+ Kd7 f4 Rg6 Qe8+ Kc7 Rc1+ Kb6 Rb1+ Kc5 Qb5+",
-  "note": {},
+  "note": {
+   "66": "Un'imprecisione: dopo 33...Rg6 passa in vantaggio il Bianco (circa 5,3 pedoni). Meglio era Rh5, con la continuazione Qe8+ Kd6 Rc1: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2693,7 +2999,11 @@
   "argomento": "debolezze-permanenti-temporanee",
   "intro": "Una partita che mostra bene il tema «Debolezze permanenti e temporanee»: le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 Nc6 Nf3 d5 e3 O-O a3 Bxc3+ Qxc3 Bd7 b3 a5 Bd3 a4 Nd2 Re8 O-O e5 dxe5 Nxe5 Bb2 axb3 Nxb3 Ne4 Qc2 Nxc4 Bxc4 dxc4 Qxc4 Qg5 f4 Qg6 Rfd1 Nd6 Qd3 Bf5 Qc3 Be4 Rd2 Bc6 Qd3 Nf5 Be5 f6 Bxc7 Rxe3 Qc4+ Kh8 Bb6 Ree8 Qf1 h5 Nd4 Nxd4 Bxd4 Re4 Re1 Rxe1 Qxe1 Rxa3 Kh1 Ra8 Re2 Kh7 h3 Re8 Qf2 Qxg2+ Qxg2 Rxe2",
-  "note": {},
+  "note": {
+   "69": "Un'imprecisione: dopo 35.Re2 passa in vantaggio il Nero (circa 4,3 pedoni). Meglio era h3, con la continuazione Ra3 Kh2 Qf5: il Bianco avrebbe tenuto la posizione migliore.",
+   "72": "Un'imprecisione: dopo 36...Re8 passa in vantaggio il Bianco (circa 2,5 pedoni). Meglio era Qd3, con la continuazione Qf2 Qxh3+ Kg1: il Nero avrebbe tenuto la posizione migliore.",
+   "73": "Un errore pesante: dopo 37.Qf2 passa in vantaggio il Nero (circa 7,8 pedoni). Meglio era Qd2, con la continuazione Rd8 Kh2 h4: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2710,7 +3020,10 @@
   "argomento": "aprire-o-chiudere",
   "intro": "Una partita che mostra bene il tema «Aprire o chiudere la posizione»: si decide quali pezzi potranno agire dopo: aprire favorisce chi ha i pezzi pronti, chiudere dà tempo per riorganizzarsi.",
   "mosse": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nge2 d6 d3 Nf6 O-O O-O h3 a6 Be3 Bd7 Qd2 Re8 Nd1 Rc8 c3 Qa5 g4 Red8 f4 Be8 g5 Nd7 f5 b5 Nf4 b4 f6 Bf8 Nf2 bxc3 bxc3 e6 h4 Rb8 h5 Rb6 hxg6 hxg6 Nd1 Nde5 Qf2 Ng4 Qh4 Nce5 d4 Nxe3 Nxe3 Qxc3 dxe5 Qxe3+ Kh1 dxe5 Rf3 exf4 Rxe3 fxe3 Qe1 Rb2 Qxe3 Rdd2 Bf3 c4 a3 Bd6 Qa7 c3",
-  "note": {},
+  "note": {
+   "35": "Un'imprecisione: dopo 18.f6 passa in vantaggio il Nero (circa 0,7 pedoni). Meglio era h4, con la continuazione bxc3 bxc3 Nb6: il Bianco avrebbe tenuto la posizione migliore.",
+   "53": "Un'imprecisione: dopo 27.d4 passa in vantaggio il Nero (circa 0,1 pedoni). Meglio era Bd2, con la continuazione Rdb8 Bh3 Rb2: il Bianco avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
  {
@@ -2727,7 +3040,10 @@
   "argomento": "conversione-vantaggio",
   "intro": "Una partita che mostra bene il tema «Trasformare i vantaggi»: lo spazio diventa una colonna aperta, la colonna un'invasione, l'invasione materiale o attacco: saper quando trasformare vale quanto ottenere il vantaggio.",
   "mosse": "d4 d5 c4 c6 Nf3 e6 Bg5 Be7 Bxe7 Qxe7 Nbd2 f5 e3 Nd7 Bd3 Nh6 O-O O-O Qc2 g6 Rab1 Nf6 Ne5 Nf7 f4 Bd7 Ndf3 Rfd8 b4 Be8 Rfc1 a6 Qf2 Nxe5 Nxe5 Nd7 Nf3 Rdc8 c5 Nf6 a4 Ng4 Qe1 Nh6 h3 Nf7 g4 Bd7 Rc2 Kh8 Rg2 Rg8 g5 Qd8 h4 Kg7 h5 Rh8 Rh2 Qc7 Qc3 Qd8 Kf2 Qc7 Rbh1 Rag8 Qa1 Rb8 Qa3 Rbg8 b5 axb5 h6+ Kf8 axb5 Ke7 b6 Qb8 Ra1 Rc8 Qb4 Rhd8 Ra7 Kf8 Rh1 Be8 Rha1 Kg8 R1a4 Kf8 Qa3 Kg8 Kg3 Bd7 Kh4 Kh8 Qa1 Kg8 Kg3 Kf8 Kg2 Be8 Nd2 Bd7 Nb3 Re8 Na5 Nd8 Ba6 bxa6 Rxd7 Re7 Rxd8+ Rxd8 Nxc6",
-  "note": {},
+  "note": {
+   "62": "Un'imprecisione: dopo 31...Qd8 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era gxh5, con la continuazione Rg2 Rag8 Qe1: il Nero avrebbe tenuto la posizione migliore.",
+   "112": "Un'imprecisione: dopo 56...Re7 passa in vantaggio il Bianco (circa 8,4 pedoni). Meglio era e5, con la continuazione dxe5 Re7 Rxe7: il Nero avrebbe tenuto la posizione migliore."
+  },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  }
 ]
