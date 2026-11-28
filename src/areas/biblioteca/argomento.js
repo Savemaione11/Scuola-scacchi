@@ -14,7 +14,6 @@ import {trovaSezione} from "./sezioni.js";
 import {caricaPosizioni,studiato,salvato,alterna,visto} from "./dati.js";
 import {anima,svgPosizione} from "./mini.js";
 import {blocchi,leggiDiagramma} from "./testo.js";
-import {lettureArgomento} from "./fonti.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const unitaDi=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita||x.nome===a.titolo);return u&&disponibile(u.id)?u:null};
@@ -83,7 +82,6 @@ export async function paginaArgomento(el,a,D){
     <div class="bk-read">
       ${titoli.length>=3?`<nav class="bk-toc" aria-label="In questa voce"><b>In questa voce</b>${titoli.map(([id,t])=>`<a href="#biblioteca/a/${a.id}" data-to="${id}">${esc(t)}</a>`).join("")}</nav>`:""}
       ${B.length?htmlTesto(B):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
-      ${lettureArgomento(D,a,s)}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esempi sulla scacchiera"></aside>
     ${u||tema||a.apertura?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">

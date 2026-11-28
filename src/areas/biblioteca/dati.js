@@ -9,11 +9,9 @@ let base=null,posizioni=null;
 /* Argomenti della Biblioteca (con .sez), anteprime e partite.
    Gli argomenti sulle epoche delle partite restano fuori dalla Biblioteca (D.A) ma si trovano in D.per: li usa l'area Partite. */
 export function carica(){
-  if(!base)base=Promise.all([json("argomenti.json"),json("anteprime.json").catch(()=>({arg:{},par:{}})),caricaDati(),json("fonti.json").catch(()=>null)]).then(([A,anteprime,,catalogo])=>{
+  if(!base)base=Promise.all([json("argomenti.json"),json("anteprime.json").catch(()=>({arg:{},par:{}})),caricaDati()]).then(([A,anteprime])=>{
     const per={};A.forEach(a=>{a.sez=sezioneDi(a);per[a.id]=a});
-    const {fonti=[],percorsi={},letture={}}=catalogo||{};
-    const fontiPerId=Object.fromEntries(fonti.map(f=>[f.id,f]));
-    return {A:A.filter(a=>a.sez!==FUORI),per,anteprime,partite:PARTITE,fonti,fontiPerId,percorsi,letture};
+    return {A:A.filter(a=>a.sez!==FUORI),per,anteprime,partite:PARTITE};
   }).catch(e=>{base=null;throw e});
   return base;
 }
