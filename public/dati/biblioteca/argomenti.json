@@ -47,7 +47,8 @@
    "promotion"
   ],
   "descrizione": "Le tre mosse che sembrano eccezioni: quando sono permesse, quando no e perché.",
-  "unita": "Arrocco, en passant, promozione"
+  "unita": "Arrocco, en passant, promozione",
+  "spiegazione": "Tre mosse sembrano eccezioni alle regole del movimento. L'arrocco sposta insieme Re e Torre ed è permesso solo se né il Re né quella Torre si sono mai mossi, se tra loro non ci sono pezzi, se il Re non è sotto scacco e non attraversa né finisce su una casa attaccata. La presa al varco permette a un pedone di catturare un pedone avversario appena avanzato di due case, come se si fosse fermato su una sola, ma solo subito dopo quella mossa. La promozione trasforma un pedone arrivato all'ultima traversa in Donna, Torre, Alfiere o Cavallo, a scelta, e quasi sempre si sceglie la Donna; il Cavallo conviene solo quando dà matto o scacco decisivo che la Donna non darebbe."
  },
  {
   "id": "patta",
@@ -58,7 +59,8 @@
    "scacco-matto"
   ],
   "temi": [],
-  "descrizione": "Le partite che non finiscono con un vincitore: stallo, ripetizione di posizione, regola delle cinquanta mosse e materiale insufficiente."
+  "descrizione": "Le partite che non finiscono con un vincitore: stallo, ripetizione di posizione, regola delle cinquanta mosse e materiale insufficiente.",
+  "spiegazione": "Una partita finisce patta in quattro modi. Per stallo: chi deve muovere non ha mosse legali e il suo Re non è sotto scacco. Per ripetizione: la stessa posizione, con lo stesso giocatore a muovere, compare per la terza volta. Per la regola delle cinquanta mosse: in cinquanta mosse di ciascun giocatore nessun pezzo è stato catturato e nessun pedone è stato mosso. Per materiale insufficiente: nessuno dei due può più dare matto, come con Re contro Re o Re e un solo pezzo leggero contro Re. Si può anche concordare la patta, ma prima di offrirla conviene chiedersi se la posizione non offra di più.\n\nIl consiglio pratico: quando si è in vantaggio, controllare sempre che l'ultima mossa dell'avversario non lasci lo stallo; quando si è in svantaggio, cercare proprio lo stallo e lo scacco perpetuo."
  },
  {
   "id": "notazione",
@@ -83,7 +85,8 @@
    "advantage"
   ],
   "descrizione": "Quanto vale ogni pezzo in pedoni e come usare questi numeri per decidere se uno scambio conviene.",
-  "unita": "Valore dei pezzi"
+  "unita": "Valore dei pezzi",
+  "spiegazione": "I valori non sono fissi. Un pedone vale di più quanto più è avanzato nel finale, perché minaccia di promuovere: sulla sesta o settima traversa può valere quasi un pezzo. Nel mediogioco, un pedone troppo avanzato può invece diventare una debolezza. Nel finale i pedoni di colonna a e h sono spesso più preziosi di quelli centrali, perché è più difficile fermarli. L'Alfiere vale di più nelle posizioni aperte, il Cavallo in quelle chiuse. E due pezzi leggeri valgono spesso più di una Torre, se lavorano bene insieme."
  },
  {
   "id": "pezzi-in-presa",
@@ -97,7 +100,7 @@
    "hangingPiece"
   ],
   "descrizione": "Il controllo più utile in assoluto: prima di muovere, chiedersi quali pezzi sono attaccati e quali non hanno difensori.",
-  "spiegazione": "Per decidere se catturare non basta guardare cosa si prende alla prima mossa: bisogna seguire la sequenza fino in fondo, compresa la ripresa dell'avversario, e fare il conto di quello che si prende meno quello che si perde. Una Torre che prende un Cavallo difeso da un pedone dà 5 per 3: non conviene. Una Donna attaccata da un Alfiere conviene catturarla anche se difesa, perché si dà un Alfiere e si prende una Donna. Se un pezzo di poco valore ne attacca uno di valore maggiore, difenderlo non basta: va spostato. Quando una casa è attaccata e difesa più volte, si inizia a catturare con il pezzo meno prezioso e ci si ferma quando la ripresa non conviene. E se l'avversario minaccia il matto, il conto del materiale non conta più: prima si ferma la minaccia."
+  "spiegazione": "Per decidere se catturare non basta guardare cosa si prende alla prima mossa: bisogna seguire la sequenza fino in fondo, compresa la ripresa dell'avversario, e fare il conto di quello che si prende meno quello che si perde. Una Torre che prende un Cavallo difeso da un pedone dà 5 per 3: non conviene. Una Donna attaccata da un Alfiere conviene catturarla anche se difesa, perché si dà un Alfiere e si prende una Donna. Se un pezzo di poco valore ne attacca uno di valore maggiore, difenderlo non basta: va spostato. Quando una casa è attaccata e difesa più volte, si inizia a catturare con il pezzo meno prezioso e ci si ferma quando la ripresa non conviene. E se l'avversario minaccia il matto, il conto del materiale non conta più: prima si ferma la minaccia.\n\nDue regole pratiche per difendere. Un pezzo attaccato va difeso con tanti pezzi quanti sono gli attaccanti, ma di preferenza con pezzi di valore minore: difendere un Cavallo con la Donna è poco utile, perché basta attaccarlo con un pedone. E se un pezzo è perso comunque, conviene non perdere altro tempo a salvarlo e usare la mossa per migliorare la posizione o guadagnare qualcosa altrove. Quando si è sotto scacco, a parità di scelta si interpone un pezzo che non serva ad altro, o meglio si sposta il Re."
  },
  {
   "id": "matto-donna-re",
@@ -112,7 +115,8 @@
    "endgame"
   ],
   "descrizione": "Come portare il Re avversario sul bordo e dargli matto con la Donna senza mai fare stallo.",
-  "unita": "Matto con Donna e Re"
+  "unita": "Matto con Donna e Re",
+  "spiegazione": "Con Re e Donna contro Re si porta il Re avversario sul bordo restringendo le case a sua disposizione con la Donna a distanza di un salto di Cavallo, poi si avvicina il proprio Re. Il pericolo è lo stallo: prima di ogni mossa si controlla che l'avversario abbia almeno una mossa legale. Il matto arriva con la Donna accanto al Re avversario, protetta dal proprio Re."
  },
  {
   "id": "matto-torre-re",
@@ -127,7 +131,8 @@
    "endgame"
   ],
   "descrizione": "Il metodo della scatola che si restringe per dare matto con una sola Torre e il Re.",
-  "unita": "Matto con Torre e Re"
+  "unita": "Matto con Torre e Re",
+  "spiegazione": "Con Re e Torre contro Re si costringe il Re avversario sul bordo con la tecnica della scatola che si restringe: la Torre taglia una linea e il Re la segue. Quando il Re avversario è sul bordo e il proprio Re è in opposizione, la Torre dà matto sull'ultima linea. Ogni mossa si controlla per evitare lo stallo e per non lasciare la Torre in presa."
  },
  {
   "id": "sviluppo-centro",
@@ -141,7 +146,8 @@
    "opening"
   ],
   "descrizione": "I tre principi di ogni apertura: occupare il centro, portare fuori i pezzi leggeri e mettere il Re al sicuro.",
-  "unita": "Sviluppo e centro"
+  "unita": "Sviluppo e centro",
+  "spiegazione": "In apertura si fa tre cose: si occupa il centro con i pedoni (e4, d4), si portano fuori Cavalli e Alfieri verso case attive e si mette il Re al sicuro arroccando. Si muove ogni pezzo una volta sola finché possibile, si evitano mosse inutili di pedoni di fianco e non si porta fuori la Donna troppo presto, perché verrebbe attaccata con tempo guadagnato dall'avversario.\n\nSulla struttura dei pedoni in apertura valgono alcune abitudini. I pedoni di torre di solito restano fermi: spingerli per impedire che un pezzo avversario si fermi in b4 o g4 è un errore frequente, perché indebolisce la fila dei pedoni e lascia una casa, in b3 o g3, che nessun pedone può più difendere. Il pedone di colonna f non si muove prima dell'arrocco, perché il Re resterebbe esposto sulla diagonale. Il pedone c, a c3, è una pedina chiave: protegge b4 e d4 e permette di riprendere sulla casa d4 con un pezzo invece che con un pedone. Quando uno scambio al centro è inevitabile, spesso conviene catturare per primi. E dopo l'arrocco il gruppo di pedoni f, g e h davanti al Re va lasciato intatto finché dura il mediogioco."
  },
  {
   "id": "arrocco-sicurezza",
@@ -155,7 +161,8 @@
   "temi": [
    "opening"
   ],
-  "descrizione": "Perché si arrocca presto, quando conviene rimandare e quali errori rendono il Re un bersaglio."
+  "descrizione": "Perché si arrocca presto, quando conviene rimandare e quali errori rendono il Re un bersaglio.",
+  "spiegazione": "L'arrocco porta il Re al riparo e mette la Torre in gioco. Si fa presto, di solito entro le prime dieci mosse, quando i pezzi leggeri sono usciti. Si rimanda se l'avversario ha già puntato forte sul lato del Re o se si prepara un attacco dall'altro lato. Dopo l'arrocco i pedoni davanti al Re si muovono il meno possibile. Errori tipici: arroccare dove ci sono già pezzi avversari che minacciano, e spostare il pedone davanti al Re senza motivo."
  },
  {
   "id": "matti-miniatura",
@@ -196,7 +203,8 @@
    "fork"
   ],
   "descrizione": "Una mossa che minaccia due bersagli insieme: la forchetta del Cavallo e le altre forme del doppio attacco.",
-  "unita": "Il doppio attacco"
+  "unita": "Il doppio attacco",
+  "spiegazione": "Un doppio attacco minaccia due bersagli con una sola mossa: l'avversario ne può salvare uno solo. La forma più nota è la forchetta del Cavallo, che colpisce insieme Re e Donna o due pezzi non protetti, ma lo fanno anche la Donna, la Torre, l'Alfiere e perfino il pedone. Il pezzo che attacca deve essere al sicuro, o almeno costare all'avversario più di quanto guadagna.\n\nPer vederlo si guardano le case da cui un nostro pezzo colpirebbe due cose insieme e si controlla se si può arrivarci con uno scacco o con una minaccia che non lasci tempo di reagire. In difesa, prima di muovere ci si chiede se il pezzo che sposto lascia una forchetta possibile."
  },
  {
   "id": "inchiodatura",
@@ -211,7 +219,8 @@
    "pin"
   ],
   "descrizione": "Un pezzo che non può muoversi perché dietro c'è un bersaglio più prezioso. Si riconosce, si sfrutta e ci si difende.",
-  "unita": "L'inchiodatura"
+  "unita": "L'inchiodatura",
+  "spiegazione": "Un pezzo è inchiodato quando non può muoversi perché, dietro di lui sulla stessa linea, c'è un bersaglio di più valore. Se il bersaglio è il Re, l'inchiodatura è assoluta e la mossa è illegale; se è un altro pezzo, il pezzo può muovere ma perde materiale. L'Alfiere, la Torre e la Donna sono i pezzi che inchiodano.\n\nChi inchioda vuole aumentare la pressione: attacca di nuovo il pezzo inchiodato con un pedone o un altro pezzo, perché non può scappare né essere difeso da altri. Chi subisce l'inchiodatura può romperla interponendo un pezzo, scacciando il pezzo che inchioda, o mettendo il Re fuori dalla linea."
  },
  {
   "id": "infilata",
@@ -225,7 +234,8 @@
    "skewer"
   ],
   "descrizione": "Come l'inchiodatura ma al contrario: il pezzo di valore sta davanti, deve spostarsi e lascia in presa quello che c'è dietro.",
-  "unita": "L'infilata"
+  "unita": "L'infilata",
+  "spiegazione": "Nell'infilata un pezzo di valore sta davanti e uno meno prezioso dietro, sulla stessa linea. Se si attacca quello davanti, deve spostarsi e lascia in presa quello dietro. È l'inchiodatura al contrario: lì il pezzo debole sta davanti, qui sta dietro. Il caso più noto è l'infilata di Re e Donna con la Torre o con l'Alfiere.\n\nSi cerca guardando le linee lunghe, in particolare dopo uno scacco, e si evita mettendo Re e Donna su linee diverse."
  },
  {
   "id": "scacco-scoperta",
@@ -239,7 +249,8 @@
    "discoveredAttack"
   ],
   "descrizione": "Muovere un pezzo per liberare la linea di un altro, che attacca in contemporanea. È uno dei colpi più difficili da parare.",
-  "unita": "Scacco di scoperta"
+  "unita": "Scacco di scoperta",
+  "spiegazione": "Si muove un pezzo che libera la linea di un altro pezzo a lunga gittata, che minaccia qualcosa. Il pezzo che si muove può a sua volta minacciare, e così nasce un doppio colpo che l'avversario non riesce a parare. Se il bersaglio è il Re si parla di scacco di scoperta, e il pezzo che si muove può muovere o catturare liberamente, perché l'avversario deve prima rispondere allo scacco. Un caso estremo è lo scacco doppio, trattato a parte.\n\nPer prepararlo si dispone un Alfiere o una Torre con un proprio pezzo davanti al Re avversario, poi si cerca la mossa con cui quel pezzo si muove catturando o minacciando."
  },
  {
   "id": "attacco-al-difensore",
@@ -252,7 +263,8 @@
   "temi": [
    "capturingDefender"
   ],
-  "descrizione": "Per prendere un pezzo ben protetto si cattura prima chi lo protegge."
+  "descrizione": "Per prendere un pezzo ben protetto si cattura prima chi lo protegge.",
+  "spiegazione": "Per prendere un pezzo ben protetto si cattura o si scaccia prima chi lo protegge. Si individua il difensore, si guarda se può essere attaccato o scambiato, e ci si assicura che non sia lui a proteggere altro. Spesso un'unica mossa colpisce il difensore mentre crea anche un'altra minaccia, e l'avversario non riesce a rimediare a tutte."
  },
  {
   "id": "pezzo-intrappolato",
@@ -265,7 +277,8 @@
   "temi": [
    "trappedPiece"
   ],
-  "descrizione": "Un pezzo con tutte le vie d'uscita bloccate o controllate: come si cattura e come si evita che accada ai propri."
+  "descrizione": "Un pezzo con tutte le vie d'uscita bloccate o controllate: come si cattura e come si evita che accada ai propri.",
+  "spiegazione": "Un pezzo è intrappolato quando tutte le sue vie di fuga sono bloccate o controllate: può essere catturato anche se vale molto. I casi più comuni sono l'Alfiere che prende un pedone sul bordo e resta chiuso dai pedoni avversari, o la Donna che va a prendere un pedone lontano. Per intrappolare si chiude l'ultima via d'uscita con un pedone o un pezzo, evitando di dare tempo di riscattarlo con scacchi o scambi. Per non cadere nella trappola, prima di mandare un pezzo in territorio nemico si controlla che abbia sempre una via di ritorno."
  },
  {
   "id": "matto-del-corridoio",
@@ -278,7 +291,8 @@
   "temi": [
    "backRankMate"
   ],
-  "descrizione": "Il Re bloccato dai propri pedoni sull'ultima traversa e la Torre che arriva a dare matto. Si impara a vederlo e a prevenirlo."
+  "descrizione": "Il Re bloccato dai propri pedoni sull'ultima traversa e la Torre che arriva a dare matto. Si impara a vederlo e a prevenirlo.",
+  "spiegazione": "Il Re arroccato, con i pedoni f, g e h ancora sulla seconda traversa, non ha case libere davanti a sé. Una Torre o una Donna che arriva sull'ultima traversa gli dà matto. Prevenire è semplice: si dà aria al Re muovendo un pedone (di solito h3 o h6) o si tiene una Torre a difesa dell'ultima traversa. Per attaccare, si cerca di eliminare o deviare chi difende l'ultima traversa."
  },
  {
   "id": "matto-in-due",
@@ -305,7 +319,8 @@
    "pawnEndgame"
   ],
   "descrizione": "I due strumenti di base dei finali di pedoni: capire se il Re raggiunge il pedone in corsa e chi ha l'opposizione.",
-  "unita": "Regola del quadrato"
+  "unita": "Regola del quadrato",
+  "spiegazione": "Per sapere se un Re ferma un pedone in corsa si disegna il quadrato: il lato è la distanza in case dal pedone alla traversa di promozione, e il quadrato parte dal pedone e va verso la promozione. Se il Re difensore sta dentro il quadrato (o può entrarci), prende il pedone; se tocca a lui muovere, basta un passo per entrare, ma se il pedone è ancora sulla casa di partenza conta anche il doppio passo.\n\nSi ha l'opposizione quando i due Re si fronteggiano con una sola casa in mezzo e l'avversario è quello che deve muovere. Può essere diretta (sulla stessa colonna o traversa) o diagonale. Chi ha l'opposizione può girare attorno all'altro Re e conquistare le case davanti ai pedoni; chi non ce l'ha deve cedere terreno. Se si abbandona l'opposizione, l'avversario può riprenderla subito. Esiste anche l'opposizione a distanza, quando tra i Re c'è un numero dispari di case (tre, cinque): chi non deve muovere la possiede, e può avvicinarsi per ultimo senza cederla. La regola pratica è che l'opposizione si conquista solo con il proprio tratto di mossa: o si prende al momento giusto, o non si prende più."
  },
  {
   "id": "pedone-passato",
@@ -319,7 +334,8 @@
    "advancedPawn",
    "promotion"
   ],
-  "descrizione": "Un pedone senza avversari davanti: perché è una risorsa e come sostenerlo fino alla promozione."
+  "descrizione": "Un pedone senza avversari davanti: perché è una risorsa e come sostenerlo fino alla promozione.",
+  "spiegazione": "Un pedone è passato se davanti a sé, sulla sua colonna e su quelle vicine, non ci sono pedoni avversari. Può essere fermato solo da un pezzo, per questo è una risorsa a lungo termine: obbliga l'avversario a tenere sempre un pezzo di guardia. Il modo migliore per portarlo avanti è metterci davanti il Re, perché da lì il Re lo sostiene e conquista le case di promozione; un pezzo dietro il pedone, invece, lo spinge senza intralciarlo.\n\nContro un solo pedone avversario, due pedoni uniti vincono quasi sempre, a meno che quello isolato sia un pedone di torre o che i due siano in diagonale con il primo bloccato. Il Re avversario, dal canto suo, deve restare vicino al pedone passato senza cedere l'opposizione, perché ogni tempo conta."
  },
  {
   "id": "aperture-prime",
@@ -362,7 +378,8 @@
   "temi": [
    "attraction"
   ],
-  "descrizione": "Sacrificare un pezzo per costringere il Re o la Donna avversaria su una casa in cui si può colpirli."
+  "descrizione": "Sacrificare un pezzo per costringere il Re o la Donna avversaria su una casa in cui si può colpirli.",
+  "spiegazione": "Si sacrifica un pezzo per costringere il Re, o la Donna, a catturare e a finire su una casa dove un colpo successivo, come uno scacco o una forchetta, lo colpisce. L'attrazione si prepara in tre passi: si sceglie la casa del colpo finale, si guarda quale pezzo può costringere il bersaglio ad andarci, e si calcola che la risposta dell'avversario sia davvero forzata."
  },
  {
   "id": "deviazione",
@@ -375,7 +392,8 @@
   "temi": [
    "deflection"
   ],
-  "descrizione": "Allontanare un difensore dal compito che svolge, così che l'obiettivo resti scoperto."
+  "descrizione": "Allontanare un difensore dal compito che svolge, così che l'obiettivo resti scoperto.",
+  "spiegazione": "Si allontana un difensore dal suo compito, spesso con un sacrificio o con un attacco al difensore, così che l'obiettivo resti scoperto. È uno dei motivi tattici più frequenti: il difensore guarda una casa chiave, o protegge un pezzo, e viene costretto a muoversi. Per vederlo si elenca per ogni bersaglio chi lo difende e si chiede se qualcuno di loro può essere attirato altrove."
  },
  {
   "id": "sgombero",
@@ -388,7 +406,8 @@
   "temi": [
    "clearance"
   ],
-  "descrizione": "Liberare una casa o una linea sacrificando un proprio pezzo che la ostruisce."
+  "descrizione": "Liberare una casa o una linea sacrificando un proprio pezzo che la ostruisce.",
+  "spiegazione": "Si libera una casa o una linea sacrificando un proprio pezzo che la ostruisce, così che un altro pezzo possa usarla per dare scacco, mettere in presa o promuovere. Si usa spesso per far passare la Donna o la Torre, o per lasciare libera la casa dove deve finire il Cavallo che dà matto."
  },
  {
   "id": "interferenza",
@@ -402,7 +421,8 @@
   "temi": [
    "interference"
   ],
-  "descrizione": "Mettere un pezzo sulla linea di collegamento di due difensori in modo che non si aiutino più."
+  "descrizione": "Mettere un pezzo sulla linea di collegamento di due difensori in modo che non si aiutino più.",
+  "spiegazione": "Si inserisce un pezzo sulla linea che collega due difensori, o un difensore e il suo bersaglio, perché non si aiutino più. Il pezzo inserito può anche essere sacrificato: vale la pena se la rete di difesa crolla. Si vede cercando due pezzi avversari che si proteggono lungo una riga, una colonna o una diagonale."
  },
  {
   "id": "raggi-x",
@@ -415,7 +435,8 @@
   "temi": [
    "xRayAttack"
   ],
-  "descrizione": "Un pezzo che esercita il proprio effetto attraverso un altro pezzo, quando le linee si aprono."
+  "descrizione": "Un pezzo che esercita il proprio effetto attraverso un altro pezzo, quando le linee si aprono.",
+  "spiegazione": "Un pezzo a lunga gittata, Torre, Alfiere o Donna, agisce attraverso un altro pezzo sulla stessa linea. Se il pezzo in mezzo si sposta o viene scambiato, la forza si libera. Può servire per difendere una casa che sembra scoperta, o per minacciare un bersaglio oltre un pezzo avversario. Si sfrutta spesso quando la prima casa è presa con un cambio e la seconda minaccia riappare."
  },
  {
   "id": "matto-soffocato",
@@ -428,7 +449,8 @@
   "temi": [
    "smotheredMate"
   ],
-  "descrizione": "Il matto del Cavallo contro un Re circondato dai propri pezzi: lo schema classico e come ci si arriva."
+  "descrizione": "Il matto del Cavallo contro un Re circondato dai propri pezzi: lo schema classico e come ci si arriva.",
+  "spiegazione": "Il Re circondato dai propri pezzi non può muoversi e un Cavallo gli dà matto. Lo schema classico è con il Re nell'angolo e la Donna che si sacrifica sulla casa vicina, costringendo la Torre a prenderla: poi il Cavallo dà matto. Si prepara portando il Cavallo su una casa da cui possa dare scacco in una mossa, e cercando scacchi forzati che spingano le Torri e il Re ad auto-bloccarsi. In difesa conviene sempre lasciare una casa libera al Re."
  },
  {
   "id": "attacco-re-base",
@@ -457,7 +479,8 @@
    "rookEndgame"
   ],
   "descrizione": "Il finale di Torre in cui un pedone sull'ultima traversa vince, con il metodo del ponte.",
-  "unita": "Posizione di Lucena"
+  "unita": "Posizione di Lucena",
+  "spiegazione": "La posizione di Lucena è la vittoria standard con Torre e pedone su Torre: il pedone è sulla settima traversa, il Re attaccante davanti al pedone sull'ultima traversa, ma il Re avversario è tagliato fuori di almeno una colonna. Il metodo si chiama «ponte»: la Torre attaccante si porta sulla quarta traversa e usa questa linea come riparo dagli scacchi, mentre il Re esce di lato e si ripara dietro la Torre."
  },
  {
   "id": "philidor",
@@ -471,7 +494,8 @@
    "rookEndgame"
   ],
   "descrizione": "Il metodo per pattare con la Torre contro Torre e pedone quando il Re difensore è davanti al pedone.",
-  "unita": "Posizione di Philidor"
+  "unita": "Posizione di Philidor",
+  "spiegazione": "La posizione di Philidor è la difesa standard con Torre contro Torre e pedone quando il Re difensore è davanti al pedone. La Torre difensore si mette sulla sesta traversa, la terza dal punto di vista del difensore, per impedire al Re attaccante di avanzare. Quando il pedone raggiunge la sesta, la Torre torna indietro e dà scacchi da dietro al Re, che non ha più rifugio."
  },
  {
   "id": "finali-cavallo-alfiere",
@@ -485,7 +509,8 @@
    "bishopEndgame",
    "knightEndgame"
   ],
-  "descrizione": "Come si gioca quando restano pezzi leggeri e pedoni: l'attività del Re e i pedoni su case dello stesso colore."
+  "descrizione": "Come si gioca quando restano pezzi leggeri e pedoni: l'attività del Re e i pedoni su case dello stesso colore.",
+  "spiegazione": "Con pezzi leggeri e pedoni il Re è un pezzo d'attacco: va al centro, protegge i propri pedoni e attacca quelli dell'avversario. L'Alfiere è forte quando i pedoni sono su entrambe le ali e quando può attaccare da lontano; il Cavallo si trova meglio in posizioni chiuse e quando i pedoni sono su un'ala sola. Contro l'Alfiere, i pedoni vanno tenuti sulle case di colore opposto a lui, in modo che non vengano attaccati. Il Cavallo a ogni mossa cambia colore di casa e non può quindi perdere un tempo, mentre l'Alfiere sì: questo conta nei finali tesi.\n\nCon un solo pezzo leggero per parte e pedoni sullo stesso lato conviene tenerli uniti e piazzare il pezzo in modo che protegga il passato."
  },
  {
   "id": "strutture-pedonali-intro",
@@ -499,7 +524,8 @@
    "middlegame"
   ],
   "descrizione": "Pedoni isolati, doppiati e arretrati: perché sono punti deboli e perché a volte conviene accettarli.",
-  "unita": "Strutture pedonali: introduzione"
+  "unita": "Strutture pedonali: introduzione",
+  "spiegazione": "I pedoni non tornano indietro: ogni loro mossa cambia la struttura per sempre, quindi vanno mossi con scopo. Alcune regole pratiche. Due pedoni affiancati controllano quattro case, due chiare e due scure; in diagonale ne controllano meno e di un solo colore. Una coppia di pedoni al centro, su d4 ed e4, toglie spazio ai pezzi avversari. Più un pedone avanza, più è facile da attaccare: oltre la quarta traversa serve una buona catena che lo sostenga.\n\nMuovendo un pedone si lasciano buchi: case davanti ai pedoni vicini che nessun pedone può più difendere. Un pezzo avversario installato in un buco è difficile da cacciare, soprattutto se la colonna è aperta. Per questo si tengono fermi il più possibile i pedoni davanti al Re arroccato e quelli che proteggono case importanti, e si evitano le spinte di colonna a e h senza motivo. Nel finale, avere ancora pedoni sulla casa di partenza permette di scegliere se spingerli di uno o di due passi, e quel tempo può decidere la partita.\n\nQuando si cattura con un pedone e si può scegliere, di solito conviene prendere verso il centro. Un pedone raddoppiato isolato, specie sulla colonna a o h, è quasi sempre un difetto; un raddoppio che apre una colonna per la Torre può invece essere un buon affare."
  },
  {
   "id": "medio-gioco-piano",
@@ -566,7 +592,8 @@
    "pezzi-in-presa"
   ],
   "temi": [],
-  "descrizione": "Controllare prima di muovere, non perdere la testa dopo una svista e usare il tempo sulle mosse critiche."
+  "descrizione": "Controllare prima di muovere, non perdere la testa dopo una svista e usare il tempo sulle mosse critiche.",
+  "spiegazione": "La maggior parte delle partite tra giocatori non esperti si decide per una svista, non per un piano. Prima di ogni mossa si controllano tre cose: cosa minaccia l'avversario, cosa lascia in presa la mia mossa, cosa succede se risponde con la mossa più forte. Dopo una svista la regola è non perdere la testa: spesso la posizione ha ancora risorse e un giocatore che reagisce con calma riprende la partita.\n\nIl tempo, in torneo, è una risorsa da amministrare. Nelle posizioni chiare e con una linea evidente non conviene pensare più del necessario: il tempo risparmiato serve per quando succede qualcosa di imprevisto. Chi usa tutto il tempo nelle prime mosse arriva alla fine della partita in affanno. Una concentrazione continua e senza pause, inoltre, stanca: meglio ogni tanto guardare la posizione con occhi nuovi, e non perdere energia a immaginare tutte le mosse possibili dell'avversario."
  },
  {
   "id": "case-deboli",
@@ -596,7 +623,8 @@
    "middlegame"
   ],
   "descrizione": "Come occuparle con le Torri, raddoppiarle e penetrare alla settima traversa.",
-  "unita": "Colonne aperte"
+  "unita": "Colonne aperte",
+  "spiegazione": "Una colonna aperta non ha pedoni, e la Torre vi si muove senza ostacoli. Si occupa con una Torre, si raddoppia con l'altra e si penetra nella casa più vantaggiosa, di solito la settima traversa. Quando la colonna è contesa, chi la controlla meglio può scambiare le Torri e arrivare con l'altra. Se ne guarda sempre la casa finale e si evita di aprire colonne dove l'avversario è più forte."
  },
  {
   "id": "alfiere-buono-cattivo",
@@ -639,7 +667,8 @@
    "mateIn3"
   ],
   "descrizione": "Mosse candidate, linee forzate, controllo delle risposte dell'avversario: un metodo per calcolare senza perdersi.",
-  "unita": "Tecnica del calcolo"
+  "unita": "Tecnica del calcolo",
+  "spiegazione": "Per calcolare senza perdersi si parte dalle mosse candidate: scacchi, catture e minacce, in quest'ordine. Per ognuna si guarda la risposta più forte dell'avversario, e non quella che speriamo. Si calcola una linea fino a una posizione tranquilla, la si valuta, e si passa alla successiva senza ricominciare da capo. Se due linee portano a posizioni simili si sceglie quella più semplice. Una regola preziosa: dopo aver trovato una buona mossa si cerca ancora se ne esiste una migliore.\n\nIl calcolo ha la forma di un albero: da ogni posizione partono le mosse candidate, da ognuna le risposte, e così via. Non serve percorrerlo tutto: si taglia un ramo appena si trova una risposta che lo smentisce, e si tengono per prime le mosse forzanti, perché lasciano all'avversario poche scelte. Conta anche l'ordine delle mosse: una stessa idea può funzionare in un ordine e fallire in un altro, a causa di una mossa intermedia, uno scacco prima della cattura o una risposta che sposta la minaccia."
  },
  {
   "id": "matto-in-tre",
@@ -681,7 +710,8 @@
   "temi": [
    "queenEndgame"
   ],
-  "descrizione": "Scacco perpetuo, pedone passato e Re esposto: come si pareggia e come si converte un vantaggio."
+  "descrizione": "Scacco perpetuo, pedone passato e Re esposto: come si pareggia e come si converte un vantaggio.",
+  "spiegazione": "Nei finali di Donne il Re scoperto è il punto debole: le Donne danno scacchi da molte direzioni e il difensore cerca lo scacco perpetuo. Chi è in vantaggio cerca di portare il proprio Re in una casa dove gli scacchi si fermano, di solito dietro i propri pedoni, e prima di spingere il passato lo sostiene con la Donna. Un pedone passato in settima viene spesso fermato da scacchi, ma può vincere se il Re può ripararsi.\n\nIn difesa conviene attivare la Donna e dare scacco ai pedoni avversari più deboli, per forzare la ripetizione. Contro un pedone di torre o di alfiere in settima il pareggio è più facile da ottenere: vedi i finali di Donna contro pedone."
  },
  {
   "id": "finali-torre-pratici",
@@ -728,7 +758,7 @@
    "quietMove"
   ],
   "descrizione": "Difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema.",
-  "spiegazione": "Difendersi attivamente significa rispondere a ogni minaccia con una mossa che, oltre a pararla, crea una minaccia propria o elimina un pezzo attaccante. Un attacco ha bisogno di più pezzi, e il difensore vince se riesce a ridurne il numero: scambiando un attaccante, vincendo il pedone che guida l'assalto o attaccando i pezzi che lo sostengono. Il difensore passivo, che accumula pezzi accanto al proprio Re, dà all'avversario tutto il tempo per portare altre forze.\n\nPrima di scegliere ci si chiede quale pezzo avversario è indispensabile all'attacco e come attaccarlo o scambiarlo. Anche il Re può partecipare: se le linee d'attacco convergono sul suo rifugio, a volte è più sicuro qualche casa più in là, protetto dai suoi pezzi."
+  "spiegazione": "Difendersi attivamente significa rispondere a ogni minaccia con una mossa che, oltre a pararla, crea una minaccia propria o elimina un pezzo attaccante. Un attacco ha bisogno di più pezzi, e il difensore vince se riesce a ridurne il numero: scambiando un attaccante, vincendo il pedone che guida l'assalto o attaccando i pezzi che lo sostengono. Il difensore passivo, che accumula pezzi accanto al proprio Re, dà all'avversario tutto il tempo per portare altre forze.\n\nPrima di scegliere ci si chiede quale pezzo avversario è indispensabile all'attacco e come attaccarlo o scambiarlo. Anche il Re può partecipare: se le linee d'attacco convergono sul suo rifugio, a volte è più sicuro qualche casa più in là, protetto dai suoi pezzi.\n\nIn ogni attacco c'è di solito un pezzo vitale, quello da cui dipende tutta la pressione: spesso la Donna, a volte un Alfiere o un Cavallo. Se si riesce a scambiarlo, scacciarlo o chiuderlo fuori, l'attacco si spegne. Conviene anche preparare per tempo la concentrazione delle proprie forze nel punto minacciato, evitando di disperderle: un attacco colpisce quasi sempre quando il difensore ha pezzi divisi o la Donna lontana. Ogni tanto si gioca anche dal punto di vista dell'avversario, chiedendosi che cosa farebbe lui al nostro posto."
  },
  {
   "id": "partite-classiche",
@@ -805,7 +835,8 @@
    "rookEndgame"
   ],
   "descrizione": "Posizioni di Vancura e di Tarrasch, la terza traversa e le principali eccezioni da sapere a memoria.",
-  "unita": "Finali di Torre teorici"
+  "unita": "Finali di Torre teorici",
+  "spiegazione": "Nei finali di Torre alcune posizioni sono da conoscere a memoria. La regola di Tarrasch dice che la Torre va messa dietro il pedone passato, proprio o dell'avversario. Nella posizione di Vancura, la Torre difensore attacca da lato contro un pedone di torre e trova scacchi finché il Re non può ripararsi. La terza traversa tiene lontano il Re avversario e nel Philidor la Torre sta sulla sesta. Imparare le posizioni chiave permette di distinguere subito se un finale è vinto o patto."
  },
  {
   "id": "finali-pedoni-avanzati",
@@ -819,7 +850,8 @@
   "temi": [
    "pawnEndgame"
   ],
-  "descrizione": "Opposizione a distanza, triangolazione, case chiave e la regola dello zugzwang nei finali di soli pedoni."
+  "descrizione": "Opposizione a distanza, triangolazione, case chiave e la regola dello zugzwang nei finali di soli pedoni.",
+  "spiegazione": "I finali di soli pedoni si decidono per tempi. Si calcola quanti tempi servono a ciascuno per portare un pedone a promozione e si guarda chi ha l'opposizione. Esiste anche il tempo di riserva: un pedone ancora sulla casa di partenza può muovere di uno o due passi, e questa libertà permette di perdere una mossa quando serve per dare all'avversario lo zugzwang.\n\nLe case chiave sono quelle che, se occupate dal Re, garantiscono la promozione al pedone che le precede. Per un pedone fino alla quarta traversa sono le tre case due traverse più avanti, per uno sulla quinta anche quelle subito davanti. Il Re difensore vuole occuparle prima; l'attaccante vuole scacciarlo con l'opposizione. Quando la partita sembra bloccata, si ricorre alla triangolazione: il Re compie un giro di tre mosse per tornare sulla stessa casa lasciando la mossa all'avversario. Un caso a parte è il pedone di torre: se il Re difensore raggiunge la casa d'angolo davanti a esso, la posizione è patta."
  },
  {
   "id": "zugzwang",
@@ -832,7 +864,8 @@
   "temi": [
    "zugzwang"
   ],
-  "descrizione": "Posizioni in cui chi muove peggiora la propria situazione: come si crea e come si evita."
+  "descrizione": "Posizioni in cui chi muove peggiora la propria situazione: come si crea e come si evita.",
+  "spiegazione": "Si parla di zugzwang quando chi deve muovere peggiora la propria posizione, perché ogni mossa possibile è dannosa. Nei finali di pedoni è frequente, perché i Re non possono passare e il tempo si conta. Per crearlo si riduce lo spazio dell'avversario, si toglie ai suoi pezzi ogni mossa sicura e si tiene una mossa d'attesa in riserva. Per evitarlo si conserva sempre una mossa utile da giocare: un pedone ancora libero di avanzare, un pezzo che può muoversi senza danno.\n\nIl caso opposto, la posizione di reciproco zugzwang, è il cuore di molti finali: chi muove perde, e dunque tutto sta nel far giungere la mossa all'avversario con la giusta parità di tempi."
  },
  {
   "id": "scambio-qualita",
@@ -883,7 +916,7 @@
    "crushing"
   ],
   "descrizione": "Come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta.",
-  "spiegazione": "Una casa migliore, un pedone debole nel campo avversario, un pezzo più attivo: nessuno di questi vantaggi basta da solo a vincere. La tecnica consiste nel concatenarli. La pressione su un pedone debole costringe a difenderlo, la difesa cede una colonna o una casa, e da lì entrano la Torre o il Re; alla fine compare un pedone in più o un passato.\n\nPrima di ogni scambio ci si chiede quali vantaggi si mantengono e quali si perdono. Scambiare i pezzi favorisce chi gioca contro un pedone debole, perché restano meno difensori, ma non si scambia il pezzo che sfrutta meglio la debolezza. E mentre si accumulano vantaggi si controlla il controgioco avversario.\n\nUn vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi.\n\nQuando si è in vantaggio si sceglie in base all'elemento che si ha. Con un vantaggio di tempo (più pezzi sviluppati) bisogna agire subito, con minacce dirette che non lasciano all'avversario il tempo di sistemarsi: una mossa senza una minaccia vera spreca il vantaggio. Con un vantaggio materiale, di norma si semplifica con scambi generali, controllando però che il finale che ne esce sia favorevole, perché ad esempio un pedone in più ma doppiato può non bastare. Con un vantaggio di spazio si preparano rotture o si invade. In ogni caso conviene tenere presenti tutti e tre gli elementi: chi usa solo quello in cui è avanti può perdere gli altri."
+  "spiegazione": "Una casa migliore, un pedone debole nel campo avversario, un pezzo più attivo: nessuno di questi vantaggi basta da solo a vincere. La tecnica consiste nel concatenarli. La pressione su un pedone debole costringe a difenderlo, la difesa cede una colonna o una casa, e da lì entrano la Torre o il Re; alla fine compare un pedone in più o un passato.\n\nPrima di ogni scambio ci si chiede quali vantaggi si mantengono e quali si perdono. Scambiare i pezzi favorisce chi gioca contro un pedone debole, perché restano meno difensori, ma non si scambia il pezzo che sfrutta meglio la debolezza. E mentre si accumulano vantaggi si controlla il controgioco avversario.\n\nUn vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi.\n\nQuando si è in vantaggio si sceglie in base all'elemento che si ha. Con un vantaggio di tempo (più pezzi sviluppati) bisogna agire subito, con minacce dirette che non lasciano all'avversario il tempo di sistemarsi: una mossa senza una minaccia vera spreca il vantaggio. Con un vantaggio materiale, di norma si semplifica con scambi generali, controllando però che il finale che ne esce sia favorevole, perché ad esempio un pedone in più ma doppiato può non bastare. Con un vantaggio di spazio si preparano rotture o si invade. In ogni caso conviene tenere presenti tutti e tre gli elementi: chi usa solo quello in cui è avanti può perdere gli altri.\n\nDopo aver guadagnato un pedone o un pezzo, c'è sempre una reazione: nel frattempo l'avversario ha giocato altrove e ha preparato un'iniziativa. Prima di prendere un secondo pedone, o di continuare l'attacco, conviene riorganizzare la posizione in modo da mantenere il vantaggio e proteggere il Re. Chi insegue il materiale a ogni costo spesso restituisce tutto, e di più. Quando si può vincere in modo semplice, si sceglie la via più semplice; quando si è inferiori e non si può vincere, si cerca la patta il prima possibile."
  },
  {
   "id": "partite-moderne",
@@ -995,7 +1028,8 @@
    "analisi-partite"
   ],
   "temi": [],
-  "descrizione": "Preparazione, gestione dell'orologio, rimonte e scelta del rischio durante un torneo."
+  "descrizione": "Preparazione, gestione dell'orologio, rimonte e scelta del rischio durante un torneo.",
+  "spiegazione": "Una partita lunga si vince anche con la gestione di sé. Si prepara un piccolo repertorio che si capisce bene invece di molte varianti imparate a memoria: comprenderne tre è meglio che ricordarne trenta, e conviene scegliere aperture adatte al proprio carattere. Durante la partita si dà a ogni fase il tempo giusto: più nel mediogioco critico, meno nelle mosse ovvie. Si accetta di perdere un po' di tempo nelle posizioni tese, ma si evita di arrivare alle ultime mosse con pochi minuti. Dopo ogni partita si rivede ciò che è successo, vinta o persa, perché lì sta la crescita più grande.\n\nLa regolarità conta più dell'intensità: un'ora al giorno per sei giorni vale più di sei ore in un giorno solo. Allenare la tattica è utile anche per chi non gioca d'attacco, perché allena la precisione. Giocare spesso contro avversari un po' più forti, a parità di materiale, insegna più che giocare con vantaggio dato."
  },
  {
   "id": "pedoni-sospesi",
@@ -2126,7 +2160,7 @@
    "middlegame"
   ],
   "descrizione": "Più pezzi pronti a partecipare, prima dell'avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo.",
-  "spiegazione": "Un vantaggio di sviluppo significa avere più pezzi in grado di partecipare, prima dell'avversario. Il suo valore dipende dalle linee aperte e dalla sicurezza dei Re: tre pezzi sviluppati dietro un centro bloccato non sono lo stesso di tre attaccanti davanti a un Re non arroccato. È un vantaggio temporaneo: se l'avversario completa lo sviluppo, scompare.\n\nPer questo va usato presto, aprendo il centro o creando minacce che guadagnano tempo e gli impediscono di finire lo sviluppo. A volte conviene dare materiale, ma solo se i pezzi rimasti possono agire subito. Può anche trasformarsi in qualcosa di duraturo: spazio, un pedone in più o un finale superiore."
+  "spiegazione": "Un vantaggio di sviluppo significa avere più pezzi in grado di partecipare, prima dell'avversario. Il suo valore dipende dalle linee aperte e dalla sicurezza dei Re: tre pezzi sviluppati dietro un centro bloccato non sono lo stesso di tre attaccanti davanti a un Re non arroccato. È un vantaggio temporaneo: se l'avversario completa lo sviluppo, scompare.\n\nPer questo va usato presto, aprendo il centro o creando minacce che guadagnano tempo e gli impediscono di finire lo sviluppo. A volte conviene dare materiale, ma solo se i pezzi rimasti possono agire subito. Può anche trasformarsi in qualcosa di duraturo: spazio, un pedone in più o un finale superiore.\n\nUn modo pratico di misurarlo è contare i tempi: ogni mossa che porta un pezzo in una casa utile vale un tempo, mentre muovere due volte lo stesso pezzo o ritirarlo ne fa perdere. Tre tempi guadagnati valgono più o meno un pedone. Chi è in vantaggio di tempi finisce lo sviluppo e collega le Torri prima dell'avversario, e di solito attacca per primo."
  },
  {
   "id": "iniziativa",
@@ -2169,7 +2203,7 @@
    "exposedKing"
   ],
   "descrizione": "Dipende dalle minacce che l'avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga.",
-  "spiegazione": "La sicurezza del Re dipende dalle minacce che l'avversario può creare, non solo dalla casa in cui sta. Un Re arroccato può essere in pericolo se davanti a lui si aprono colonne e mancano difensori; un Re al centro, o perfino avanzato, può sopravvivere se le linee che portano a lui sono controllate e i pezzi nemici non riescono a coordinarsi.\n\nPer valutarla si contano gli scacchi disponibili, le rotture possibili, le case di fuga e i pezzi che possono unirsi all'attacco. Conta anche il controgioco: un difensore che minaccia il Re avversario costringe l'attaccante a pensare al proprio."
+  "spiegazione": "La sicurezza del Re dipende dalle minacce che l'avversario può creare, non solo dalla casa in cui sta. Un Re arroccato può essere in pericolo se davanti a lui si aprono colonne e mancano difensori; un Re al centro, o perfino avanzato, può sopravvivere se le linee che portano a lui sono controllate e i pezzi nemici non riescono a coordinarsi.\n\nPer valutarla si contano gli scacchi disponibili, le rotture possibili, le case di fuga e i pezzi che possono unirsi all'attacco. Conta anche il controgioco: un difensore che minaccia il Re avversario costringe l'attaccante a pensare al proprio.\n\nAlcune abitudini pratiche: i pedoni davanti al Re arroccato (colonne f, g, h) vanno mossi il più tardi possibile, e conviene tenere un pezzo leggero pronto a coprire la casa f3 o f6 (o f1 e f8). Se l'avversario ha la maggioranza di pedoni sull'ala di Donna, a volte conviene rinviare l'arrocco o rinunciarvi, perché nel finale il Re vicino a quella maggioranza è un ottimo difensore. L'arrocco lungo si sceglie di rado e quasi sempre quando la colonna d si apre a nostro favore o quando vogliamo attaccare con i pedoni l'altra ala."
  },
  {
   "id": "debolezze-permanenti-temporanee",
@@ -2198,7 +2232,7 @@
    "middlegame"
   ],
   "descrizione": "Spazio contro attività, struttura contro coppia degli Alfieri, materiale contro iniziativa: si sceglie quali sfruttare e quanto presto.",
-  "spiegazione": "Uno squilibrio è una differenza significativa tra le due posizioni: spazio contro attività, struttura migliore contro coppia degli Alfieri, materiale contro iniziativa, passati contro un pezzo. Quasi ogni posizione interessante ne ha più d'uno insieme. Valutare non vuol dire fare un elenco, ma decidere quali si possono sfruttare e con che rapidità.\n\nIl piano giusto è quello che accresce il valore dei propri squilibri e riduce quello degli avversari. Un vantaggio in un settore può convivere con uno svantaggio in un altro: decide quale dei due si fa sentire per primo."
+  "spiegazione": "Uno squilibrio è una differenza significativa tra le due posizioni: spazio contro attività, struttura migliore contro coppia degli Alfieri, materiale contro iniziativa, passati contro un pezzo. Quasi ogni posizione interessante ne ha più d'uno insieme. Valutare non vuol dire fare un elenco, ma decidere quali si possono sfruttare e con che rapidità.\n\nIl piano giusto è quello che accresce il valore dei propri squilibri e riduce quello degli avversari. Un vantaggio in un settore può convivere con uno svantaggio in un altro: decide quale dei due si fa sentire per primo.\n\nLe posizioni uguali sono le più difficili: non hanno un obiettivo chiaro, ogni piccola imprecisione diventa un problema e il piano va costruito da zero. L'uguaglianza può nascere dal fatto che un vantaggio in un elemento è bilanciato da uno svantaggio in un altro. Si gioca allora una partita di manovra: si migliora il pezzo peggiore, si cercano differenze anche piccole tra le due posizioni e le si fa pesare, mentre l'avversario cerca di fare lo stesso. Nessuno dei due può ripetere all'infinito le stesse mosse: chi deve evitare la ripetizione per primo, e perché, spesso decide la partita."
  },
  {
   "id": "aprire-o-chiudere",
@@ -2268,7 +2302,7 @@
    "middlegame"
   ],
   "descrizione": "Tre cose decidono se, dove e come attaccare: il rapporto di forze, la natura del terreno, il tempo prima dei rinforzi.",
-  "spiegazione": "Prima di lanciare un attacco si guardano tre cose. Il rapporto tra le forze che attaccano e quelle che difendono nel settore. La natura del terreno: quali pezzi avversari sono esposti e quali protetti, dove si può avanzare con sicurezza e dove bisogna passare in fretta. Il tempo: se i rinforzi dell'avversario possono arrivare, l'attacco deve essere rapido; se no, si può procedere passo per passo e risparmiare forze.\n\nSe nessuna delle tre condizioni è favorevole, l'attacco non va lanciato: conviene migliorare la posizione e aspettare."
+  "spiegazione": "Prima di lanciare un attacco si guardano tre cose. Il rapporto tra le forze che attaccano e quelle che difendono nel settore. La natura del terreno: quali pezzi avversari sono esposti e quali protetti, dove si può avanzare con sicurezza e dove bisogna passare in fretta. Il tempo: se i rinforzi dell'avversario possono arrivare, l'attacco deve essere rapido; se no, si può procedere passo per passo e risparmiare forze.\n\nSe nessuna delle tre condizioni è favorevole, l'attacco non va lanciato: conviene migliorare la posizione e aspettare.\n\nUn criterio generale, che si deve a Steinitz: chi ha accumulato un vantaggio ha il dovere di attaccare, altrimenti il vantaggio svanisce; chi sta peggio, invece, deve difendersi con precisione e cercare scambi che riducano la pressione. Il giocatore in vantaggio che non attacca regala all'avversario il tempo di riorganizzarsi."
  },
  {
   "id": "valore-delle-case",
@@ -2313,7 +2347,7 @@
   "temi": [
    "mateIn2"
   ],
-  "descrizione": "Il metodo della scala: una Torre chiude una traversa, laltra dà scacco, poi si scambiano i ruoli.",
+  "descrizione": "Il metodo della scala: una Torre chiude una traversa, l'altra dà scacco, poi si scambiano i ruoli.",
   "spiegazione": "Il matto con due Torri è il più semplice dei matti di base: le Torri lavorano da sole e il Re può restare dov'è. Una Torre chiude una traversa e il Re avversario non può attraversarla; l'altra dà scacco sulla traversa successiva e lo ricaccia indietro. Poi si scambiano i ruoli: quella che dava scacco chiude, quella che chiudeva avanza e dà il nuovo scacco. Traversa dopo traversa, come una scala, il Re arriva al bordo. Il matto arriva quando il Re è sul bordo, una Torre dà scacco sull'ultima traversa e l'altra controlla quella accanto.\n\nBasta una regola per le Torri sotto attacco: se il Re avversario si avvicina a una Torre, la si sposta all'altro capo della stessa traversa, lontano da lui. Così continua a chiudere ed è fuori portata. Non serve difenderla con l'altra Torre, complicherebbe tutto. Le Torri devono restare lontane dal Re. Con questo metodo il matto arriva in meno di quindici mosse da qualsiasi posizione.\n\nL'unico pericolo è lo stallo: quando il Re è sul bordo, ogni mossa che non dà scacco deve lasciargli almeno una casa libera. Prima di muovere ci si chiede: la mia mossa dà scacco? Se no, il Re ha ancora una casa? Errori tipici: dare scacchi a caso senza prima chiudere una traversa, avvicinare le Torri al Re, difendere la Torre attaccata invece di spostarla."
  },
  {
@@ -2432,5 +2466,216 @@
   ],
   "descrizione": "Si toglie un ostacolo perché un pezzo a lungo raggio possa agire lungo una colonna o una diagonale.",
   "spiegazione": "L'apertura di linea toglie di mezzo un ostacolo, un pedone o un pezzo proprio, perché un pezzo a lungo raggio possa agire sulla linea che si libera. Si differenzia dallo sgombero di una casa, in cui ciò che conta è la casa lasciata libera per un altro pezzo: qui conta la linea.\n\nSi riconosce quando una Torre, un Alfiere o una Donna sono puntati su un bersaglio ma c'è un ostacolo in mezzo. La domanda è come toglierlo guadagnando tempo, con uno scacco, una cattura o una minaccia più forte, così l'avversario non può reagire."
+ },
+ {
+  "id": "pedone-di-torre",
+  "titolo": "Il pedone di Torre: l'eccezione",
+  "livello": 3,
+  "filone": "Finali",
+  "prerequisiti": [
+   "quadrato-opposizione"
+  ],
+  "temi": [
+   "pawnEndgame"
+  ],
+  "descrizione": "Con un pedone sulla colonna a o h il Re difensore può pattare rifugiandosi nell'angolo.",
+  "spiegazione": "Con Re e pedone contro Re, di solito chi ha il pedone vince se il suo Re è davanti al pedone. Il pedone di Torre, sulla colonna a o h, è l'eccezione: il Re difensore può raggiungere l'angolo di promozione e lì è al sicuro, perché il pedone non può girargli intorno e ogni tentativo di cacciarlo porta allo stallo. Per questo con un pedone di Torre la regola dell'opposizione non basta a vincere.\n\nSi vince solo se il Re attaccante riesce a occupare la casa davanti al pedone o a impedire al difensore di arrivare nell'angolo. Con un pedone di Torre e un pedone di Cavallo sulla stessa ala il finale può essere vinto o pattato a seconda di chi raggiunge prima le case chiave. La prima cosa da controllare è quindi sempre la colonna del pedone."
+ },
+ {
+  "id": "alfiere-sbagliato",
+  "titolo": "L'Alfiere sbagliato",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "pedone-di-torre",
+   "finali-cavallo-alfiere"
+  ],
+  "temi": [
+   "bishopEndgame"
+  ],
+  "descrizione": "Con un pedone di Torre e un Alfiere che non controlla la casa di promozione il finale è patta.",
+  "spiegazione": "Si chiama Alfiere sbagliato quello che non controlla la casa d'angolo in cui il pedone di Torre promuove. In quel caso il Re difensore si mette nell'angolo e il finale è patta, anche con un pezzo in più: il pedone non può promuovere sulla casa dell'altro colore e il Re non può essere cacciato senza fare stallo.\n\nSe l'Alfiere controlla la casa di promozione, invece, il finale di norma si vince, a meno che il Re difensore non sia già nell'angolo con il pedone ancora lontano. Prima di entrare in un finale con Alfiere e pedone di Torre, quindi, si controlla di che colore è l'angolo di promozione e di che colore è l'Alfiere. Con due o più pedoni il risultato cambia, perché si possono creare minacce su altre case."
+ },
+ {
+  "id": "donna-contro-pedone-settima",
+  "titolo": "Donna contro pedone in settima",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-donna",
+   "matto-donna-re"
+  ],
+  "temi": [
+   "queenEndgame"
+  ],
+  "descrizione": "La Donna vince contro un pedone in settima, ma contro i pedoni di Torre e di Alfiere servono precauzioni.",
+  "spiegazione": "Una Donna contro un pedone sulla penultima traversa vince di solito, ma il metodo cambia secondo il pedone. Contro un pedone centrale o di Cavallo basta una serie di scacchi che costringe il Re difensore a bloccare il suo stesso pedone, e intanto il Re attaccante si avvicina fino a poter dare matto o catturare.\n\nContro un pedone di Torre o di Alfiere il Re difensore ha un'arma in più: lo stallo. Se il Re attaccante è lontano, il difensore sacrifica il pedone nell'angolo e la Donna non riesce a evitare lo stallo, quindi il finale è patta. Se invece il Re attaccante è vicino, si vince anche contro questi pedoni. La domanda da farsi è sempre: dove sono i due Re e su quale colonna sta il pedone?"
+ },
+ {
+  "id": "reti-doppia-minaccia",
+  "titolo": "La doppia minaccia di Réti",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-pedoni-avanzati"
+  ],
+  "temi": [
+   "pawnEndgame",
+   "advancedPawn"
+  ],
+  "descrizione": "Con una mossa di Re si minaccia insieme di prendere il pedone avversario e di sostenere il proprio.",
+  "spiegazione": "Nella celebre posizione di Réti il Re del Bianco è lontano dal pedone nero, che sembra in grado di promuovere, e dal proprio pedone. Eppure con una mossa in diagonale il Re minaccia due cose insieme: raggiungere il pedone nero e unirsi al proprio. L'avversario non può fermarle entrambe e il finale è patta, o vinto se si inverte la situazione.\n\nL'idea generale è che il Re può muoversi lungo una diagonale tenendosi a distanza giusta da due obiettivi contemporaneamente: il quadrato del pedone nemico e l'avvicinamento al proprio pedone. È una delle risorse per cui nei finali di pedoni non si abbandona una posizione apparentemente persa senza prima contare le mosse."
+ },
+ {
+  "id": "matto-alfiere-cavallo",
+  "titolo": "Matto con Alfiere e Cavallo",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "matto-torre-re",
+   "finali-cavallo-alfiere"
+  ],
+  "temi": [
+   "bishopEndgame",
+   "knightEndgame"
+  ],
+  "descrizione": "Il matto più difficile dei finali di base: il Re va spinto nell'angolo del colore dell'Alfiere.",
+  "spiegazione": "Il matto con Alfiere, Cavallo e Re contro Re è il più difficile dei finali di base e si può dare solo in un angolo del colore dell'Alfiere. Il Re avversario va spinto sul bordo e poi condotto, con una manovra a W del Cavallo, verso l'angolo giusto: se è nell'angolo sbagliato, bisogna spingerlo fuori e portarlo nell'altro. Bastano circa trenta mosse, quindi si ha tempo prima della regola delle cinquanta mosse, ma bisogna conoscere il metodo.\n\nLe regole di fondo sono tre: i tre pezzi lavorano insieme, il Re va tenuto vicino al Re avversario e a ogni passo si controlla di non lasciare un pezzo sotto presa né di fare stallo. Un esercizio utile è imparare prima la posizione del matto e andare a ritroso."
+ },
+ {
+  "id": "donna-contro-torre",
+  "titolo": "Donna contro Torre",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-donna",
+   "matto-torre-re"
+  ],
+  "temi": [
+   "queenEndgame",
+   "rookEndgame"
+  ],
+  "descrizione": "La Donna vince contro la Torre con tecnica: forchette e scacchi per catturarla, senza permettere la fortezza.",
+  "spiegazione": "In genere la Donna vince contro una Torre, ma serve tecnica, perché la partita può durare decine di mosse. L'idea è usare gli scacchi per costringere il Re avversario a una casa da cui la Donna forchetta Re e Torre e vince il pezzo. Si prende di mira la Torre con scacchi e doppie minacce, e si cerca di portare il proprio Re vicino per impedire gli scacchi di disturbo.\n\nChi difende cerca di tenere il Re vicino alla Torre, in modo che la Donna non possa dare una forchetta, e di costruire una posizione in cui lo stallo o la fortezza salva la partita. La regola pratica per chi attacca: non cercare subito il matto, ma sempre la forchetta; e non lasciare mai la Donna dove una Torre sostenuta può darle scacco con tempo."
+ },
+ {
+  "id": "pezzi-tagliati-fuori",
+  "titolo": "Tagliare fuori i pezzi dal campo di battaglia",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "gioco-su-due-ali",
+   "punti-deboli-e-forti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Si attacca su un'ala dove i pezzi avversari non arrivano in tempo: pedoni e linee li escludono dall'azione.",
+  "spiegazione": "Un esercito vale quanto i pezzi che possono arrivare sul campo di battaglia. Tagliare fuori i pezzi dell'avversario significa impedire che raggiungano il settore dell'attacco, con i pedoni che chiudono le strade, con un Alfiere o una Torre che occupano una linea chiave, o con una struttura che li lascia bloccati dietro i loro stessi pedoni. Chi attacca a quel punto gioca con più pezzi del difensore, anche se il materiale è pari.\n\nPer trovare l'occasione si guarda dove i pezzi avversari sono più lontani dal proprio Re, o dove hanno meno case per arrivare. Prima di lanciare l'attacco si controlla che la linea di taglio regga e che l'avversario non possa riaprirla con una rottura di pedone."
+ },
+ {
+  "id": "torre-contro-pedoni",
+  "titolo": "Torre contro pedoni",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-torre-pratici",
+   "pedone-passato"
+  ],
+  "temi": [
+   "rookEndgame"
+  ],
+  "descrizione": "Quando una Torre basta a fermare uno, due o più pedoni passati e quando i pedoni la battono.",
+  "spiegazione": "Una Torre vale circa cinque pedoni, ma nei finali non si conta così: conta quanto sono avanzati i pedoni e dove stanno i Re. Contro un solo pedone la Torre di solito vince facilmente, a meno che il pedone sia in settima con il suo Re vicino. Contro due pedoni passati connessi e avanzati la Torre può avere problemi, perché i pedoni si proteggono e minacciano di promuovere insieme.\n\nChi ha la Torre cerca di fermare i pedoni da dietro o di lato e di portare il Re vicino prima che si uniscano. Chi ha i pedoni cerca di avanzare insieme, con il Re davanti a loro. Con tre pedoni connessi su sesta e settima traversa è raro che la Torre li fermi.\n\nUna regola precisa da ricordare: due pedoni passati su colonne vicine che hanno raggiunto entrambi la sesta traversa vincono contro la Torre, anche se tocca a lei muovere, purché il Re avversario sia lontano almeno tre case dal pedone più vicino e la Torre non possa catturarne subito uno. Con tre pedoni vicini sulla quinta traversa succede lo stesso, se il Re è lontano almeno quattro case. Se la Torre attacca un pedone laterale, lo si lascia perdere e si spingono gli altri due; se attacca quello centrale, bisogna spingere subito proprio quello. Quando i pedoni corrono da soli, la Torre li accompagna da dietro per non ostruirli; quando li deve fermare, li attacca da dietro o prende di mira il più avanzato."
+ },
+ {
+  "id": "torre-alfiere-contro-torre",
+  "titolo": "Torre e Alfiere contro Torre",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-torre-pratici",
+   "finali-cavallo-alfiere"
+  ],
+  "temi": [
+   "rookEndgame",
+   "bishopEndgame"
+  ],
+  "descrizione": "È quasi sempre patta, ma chi difende deve conoscere la posizione giusta per il Re e la Torre.",
+  "spiegazione": "Il finale Torre e Alfiere contro Torre è quasi sempre patta, ma richiede una difesa precisa. Il difensore porta il Re nell'angolo del colore opposto a quello dell'Alfiere avversario, e la sua Torre resta sulla traversa o colonna di fianco, pronta a dare scacchi e a cogliere un'eventuale forchetta. Se il Re difensore è al centro, o la Torre lontana, l'attaccante ha più possibilità.\n\nChi attacca cerca di spingere il Re avversario nell'angolo dell'Alfiere e di dare matto con l'aiuto della Torre; chi difende evita di lasciare la Torre sotto la forchetta dell'Alfiere. Con uno o più pedoni il risultato cambia, ma ricordare questa posizione evita di perdere finali che si possono tenere."
+ },
+ {
+  "id": "matto-due-alfieri",
+  "titolo": "Matto con due Alfieri",
+  "livello": 3,
+  "filone": "Finali",
+  "prerequisiti": [
+   "matto-torre-re",
+   "patta"
+  ],
+  "temi": [
+   "bishopEndgame"
+  ],
+  "descrizione": "Due Alfieri su diagonali adiacenti tagliano il Re avversario: matto in pochi passi.",
+  "spiegazione": "Con un solo pezzo leggero non si può dare matto al Re solo, e due Cavalli non possono forzarlo: il matto con due Alfieri è invece semplice. I due Alfieri si mettono su diagonali vicine e formano un muro che taglia fuori il Re avversario, mentre il Re attaccante si avvicina. A ogni passo lo spazio del Re avversario si riduce, finché viene spinto sul bordo e poi in un angolo, dove uno dei due Alfieri dà il matto con l'altro che controlla la casa di fuga.\n\nRegole pratiche: gli Alfieri stanno vicini e protetti dal proprio Re, ogni mossa deve ridurre le case libere e si controlla sempre di non fare stallo. Il matto si dà in pochi passi una volta posizionati: la parte difficile è guidare il Re sul bordo senza lasciargli un varco."
+ },
+ {
+  "id": "compensazione",
+  "titolo": "La compensazione",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "iniziativa"
+  ],
+  "temi": [
+   "sacrifice",
+   "advantage"
+  ],
+  "descrizione": "Avere meno materiale ma qualcosa di concreto in cambio: iniziativa, Re scoperto, passato.",
+  "spiegazione": "Si parla di compensazione quando un giocatore ha meno materiale ma vantaggi di posizione che lo ripagano. Può essere l'iniziativa, un Re avversario scoperto da cui l'attacco non si può respingere se non restituendo il materiale, un passato lontano o una maggioranza di pedoni che compensa un pezzo. La compensazione va giudicata con la domanda: quanto tempo serve all'avversario per neutralizzarla?\n\nChi ha meno materiale deve agire presto, evitare gli scambi, che aumenterebbero il peso del materiale in più, e tenere i pezzi attivi. Chi ha materiale in più, invece, cerca di restituirlo al momento giusto per semplificare, o di eliminare l'iniziativa avversaria con scambi mirati."
+ },
+ {
+  "id": "regole-di-torneo",
+  "titolo": "Le regole di torneo",
+  "livello": 1,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "patta",
+   "mosse-speciali"
+  ],
+  "temi": [],
+  "descrizione": "Pezzo toccato, mossa completata, orologio e comportamento durante la partita: le regole che servono quando si gioca sul serio.",
+  "spiegazione": "Quando si gioca sul serio valgono regole in più. Chi tocca un proprio pezzo deve muoverlo, se può; chi tocca un pezzo dell'avversario deve catturarlo, se può. Se si vuole solo sistemare un pezzo sulla sua casa, si dice «aggiusto» (o «j’adoube») prima di toccarlo. La mossa è completata quando il pezzo si ferma su una casa e si toglie la mano; da lì non si può più cambiare idea, e per questo il pensiero deve arrivare prima del gesto.\n\nIl Re si muove per primo nell'arrocco. Lo scacco non va necessariamente annunciato, ma conviene farlo per cortesia. Se si muove fuori turno, la mossa va ritirata. Se manca un pezzo o la scacchiera è messa male all'inizio, la partita si annulla. L'orologio si ferma per l'avversario quando si completa la mossa e si preme il pulsante con la stessa mano che ha mosso. Chi finisce il tempo perde, a meno che l'avversario non abbia comunque modo di dare matto. Infine si mantiene silenzio: non si dà consiglio a nessuno finché la partita è in corso."
+ },
+ {
+  "id": "difendere-posizione-peggiore",
+  "titolo": "Difendere una posizione peggiore",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "difesa-attiva"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Capire se il vantaggio avversario basta a vincere, togliergli il controllo sulle tue mosse e scegliere tra difesa passiva, contrattacco e gioco di manovra.",
+  "spiegazione": "Quando la posizione è peggiore, la prima domanda è se il vantaggio dell'avversario basta da solo a vincere. Se non basta, lo scopo è semplice: non peggiorare la propria posizione e lasciare che sia l'avversario a dimostrare di poter vincere. Se invece basta, servono piani più complessi.\n\nIl difensore deve prima capire il piano avversario e prevedere le sue minacce: chi si limita a parare una minaccia alla volta, ritirandosi, finisce schiacciato. Il primo obiettivo è togliere all'avversario il controllo sulle proprie mosse, perché una posizione in cui ogni mossa è forzata è una posizione critica. Il modo dipende da dove sta il vantaggio. Se è di spazio, e l'avversario stringe lentamente senza minacce dirette, conviene un diversivo sull'ala opposta, che impedisca di paralizzare i pezzi. Se è di sviluppo, e le minacce dirette ostacolano l'uscita dei pezzi, bisogna parare in modo da non lasciar crescere l'attacco e continuare con minacce proprie.\n\nSpesso la perdita di un pedone o della qualità è inevitabile. Allora si decide che finale si può difendere e si cede materiale nel modo e nel momento che porta a quel finale. Le tre strade sono la difesa passiva, tenuta viva da qualche iniziativa, il contrattacco, frequente quando si è in inferiorità di materiale, e il gioco di manovra, quando le differenze sono piccole."
+ },
+ {
+  "id": "case-corrispondenti",
+  "titolo": "Case corrispondenti",
+  "livello": 6,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-pedoni-avanzati",
+   "zugzwang"
+  ],
+  "temi": [
+   "pawnEndgame"
+  ],
+  "descrizione": "Nei finali di pedoni bloccati, a ogni casa di un Re corrisponde una casa dell'altro: chi non trova la risposta cede.",
+  "spiegazione": "Nei finali con pedoni bloccati l'opposizione non basta: il Re che entra nel campo avversario deve poter penetrare, e l'altro Re deve poter rispondere. Per capire chi vince si ragiona per case corrispondenti. A ogni casa su cui può andare il Re attaccante si associa una sola casa su cui il Re difensore deve rispondere, e questo accoppiamento si costruisce partendo dalla fine: dalle case in cui, se il Re attaccante vi arriva, il difensore perde un pedone o cede il passaggio.\n\nSe, quando tocca al difensore, la sua casa non è quella giusta, l'avversario entra e vince; se il difensore trova sempre la casa corrispondente, la posizione è pari. Con questo metodo si spiega perché a volte è decisiva una triangolazione: serve a cambiare quale Re debba muovere sulle case corrispondenti."
  }
 ]

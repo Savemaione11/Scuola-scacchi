@@ -1,3 +1,6 @@
+/* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
+import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+import "@fontsource-variable/fraunces/opsz.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as scuola from "./areas/scuola/index.js";
@@ -8,6 +11,9 @@ import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import {img3d,ICONE_3D} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
+import {avviaOffline} from "./core/offline.js";
+import {avviso} from "./core/avviso.js";
+import {avviaSinc} from "./core/sinc.js";
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 const AREAS={scuola,allenamento,aperture,gioca,biblioteca,profilo};
@@ -21,7 +27,7 @@ const NAV=[
   {id:"aperture",label:"Aperture",short:"Aperture"},
   {id:"gioca",label:"Gioca e analizza",short:"Gioca"},
   {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
-  {id:"profilo",label:"Progressi",short:"Progressi"}
+  {id:"profilo",label:"Profilo",short:"Profilo"}
 ];
 const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${img3d(n.id,"ni")}<span>${short?n.short:n.label}</span></a>`;
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
@@ -34,7 +40,7 @@ function iconaTitolo(key){
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
-    if(!h1.closest(".ahead,.lhead")&&!h1.querySelector(".h1i"))h1.insertAdjacentHTML("afterbegin",`<img class="h1i" src="${ICONE_3D[key]}" alt="" width="48" height="48">`);
+    if(!h1.closest(".ahead,.lhead,.pf-head")&&!h1.querySelector(".h1i"))h1.insertAdjacentHTML("afterbegin",`<img class="h1i" src="${ICONE_3D[key]}" alt="" width="48" height="48">`);
     return true;
   };
   if(metti())return;
@@ -76,5 +82,8 @@ function route(){
   window.scrollTo(0,0);
 }
 initMenu();
+avviaOffline(avviso);
+/* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
+avviaSinc((chiavi,motivo)=>{avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
 window.addEventListener("hashchange",route);
 route();

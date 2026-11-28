@@ -64,8 +64,7 @@ const colDi=s=>CON_IL_NERO.has(s.id)?"b":"w";
 function vistaScopri(box,cat,sc){
   const KS="aperture.scopri.colore";
   let col=store.get(KS,"w")==="b"?"b":"w";
-  box.innerHTML=`<p class="lead">Scegli con quale colore vuoi giocare: le aperture sono divise in due sezioni. Ogni scheda spiega l'idea, i piani di entrambi i colori, le varianti principali e le trappole da conoscere.</p>
-    <div class="ap-seg" role="tablist" aria-label="Colore">
+  box.innerHTML=`<div class="ap-seg" role="tablist" aria-label="Colore">
       <button type="button" role="tab" data-c="w"><span class="ap-pz w" aria-hidden="true"></span>Con il Bianco<small></small></button>
       <button type="button" role="tab" data-c="b"><span class="ap-pz b" aria-hidden="true"></span>Con il Nero<small></small></button>
     </div>

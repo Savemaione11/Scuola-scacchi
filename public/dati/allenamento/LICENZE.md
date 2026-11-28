@@ -13,3 +13,6 @@ Il sottoinsieme è stato estratto il 28/11/2026 dall'export del 1/11/2026 con
 Formato: un file `<tema>.json` per tema, con righe `[id, fen, mosse, rating, temi]`
 (id = PuzzleId Lichess, mosse in notazione UCI, la prima è la mossa dell'avversario),
 più `indice.json` con il numero di puzzle per tema.
+
+## Finali teorici e calcolo alla cieca
+Le posizioni dei finali (`src/areas/allenamento/finali-dati.js`) sono posizioni classiche di dominio comune; i testi sono scritti per questo progetto. Gli esiti sono stati controllati con Stockfish; durante il gioco i risultati esatti vengono dalla tablebase Syzygy servita dall'API pubblica di Lichess (tablebase.lichess.ovh), con cache locale nel browser. Il calcolo alla cieca usa le partite storiche della Biblioteca.

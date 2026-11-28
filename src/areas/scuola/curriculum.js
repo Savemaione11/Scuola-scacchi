@@ -1,3 +1,4 @@
+import {EXTRA} from './extra.js';
 /* Curriculum: livelli e unità. «u» = [nome, id]. Un'unità è disponibile se esiste lessons/<id>.js. */
 export const LEVELS=[
  {n:0,t:'Principiante',d:'Scacchiera, movimento dei pezzi, scacco, matto e patta.',u:[['La scacchiera','scacchiera'],['Come si muovono i pezzi','movimento'],['Scacco e scaccomatto','scacco-matto'],['Arrocco, en passant, promozione','mosse-speciali']]},
@@ -8,5 +9,6 @@ export const LEVELS=[
  {n:5,t:'Avanzato',d:'Circa 1800–2100. Profilassi, strutture tipiche, dinamica.',u:[['Il pedone isolato','pedone-isolato'],['Struttura Carlsbad','carlsbad'],['Profilassi','profilassi'],['Finali di Torre teorici','finali-torre']]},
  {n:6,t:'Esperto',d:'Oltre 2100. Calcolo profondo, studi, preparazione, autoanalisi.',u:[['Calcolo alla Dvoretsky','dvoretsky'],['Studi artistici','studi'],['Analisi delle proprie partite','autoanalisi']]}
 ];
+for(const l of LEVELS)for(const u of (EXTRA[l.n]||[]))if(!l.u.some(x=>x[1]===u[1]))l.u.push(u);
 export const TRACKS=['Tutti','Tattica','Strategia','Finali','Aperture','Calcolo','Partite magistrali','Psicologia'];
 export const TUTTE=LEVELS.flatMap(l=>l.u.map(([nome,id])=>({id,nome,livello:l.n,livelloNome:l.t})));

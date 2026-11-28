@@ -17,15 +17,20 @@ import { menu as tendina, scelta } from "../../core/menu.js";
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const LIVELLI = [1100, 1300, 1500, 1700, 1900];
+// Livelli con gli stessi nomi del percorso della Scuola. «Debole» = Stockfish a bassa profondità con errori umani.
 const AVVERSARI = [
-  { id: "maia-1100", nome: "Maia 1100", d: "Gioca come una persona alle prime armi: attacca, ma lascia pezzi in presa." },
-  { id: "maia-1300", nome: "Maia 1300", d: "Giocatore di circolo: conosce i principi, cade nelle trappole." },
-  { id: "maia-1500", nome: "Maia 1500", d: "Intermedio: tattica discreta, qualche svista nei finali." },
-  { id: "maia-1700", nome: "Maia 1700", d: "Giocatore solido: pochi regali." },
-  { id: "maia-1900", nome: "Maia 1900", d: "Forte giocatore di club: sbaglia di rado." },
-  { id: "sf-2200", nome: "Stockfish 2200", d: "Il motore con forza limitata: a volte gioca mosse che nessuna persona farebbe." },
-  { id: "sf-2800", nome: "Stockfish 2800", d: "Livello da grande maestro." },
-  { id: "sf-max", nome: "Stockfish al massimo", d: "Non perdona nulla." },
+  { id: "deb-400", elo: 400, nome: "Il primo giorno", gruppo: "Principiante", d: "Muove quasi a caso: lascia pezzi in presa e non vede i matti. Per chi ha appena imparato le regole.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
+  { id: "deb-600", elo: 600, nome: "Sa muovere i pezzi", gruppo: "Principiante", d: "Prende i pezzi che trova in presa, ma si dimentica di difendere i suoi.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
+  { id: "deb-800", elo: 800, nome: "Apprendista", gruppo: "Apprendista", d: "Vede le minacce di una mossa, non di due. Cade nelle forchette.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
+  { id: "deb-1000", elo: 1000, nome: "Allievo", gruppo: "Allievo", d: "Gioca decentemente, ma ogni tanto regala un pezzo.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
+  { id: "maia-1100", elo: 1100, nome: "Maia", gruppo: "Giocatore di circolo", d: "Gioca come una persona da circa 1100: attacca, ma lascia pezzi in presa." },
+  { id: "maia-1300", elo: 1300, nome: "Maia", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nelle trappole." },
+  { id: "maia-1500", elo: 1500, nome: "Maia", gruppo: "Intermedio", d: "Tattica discreta, qualche svista nei finali." },
+  { id: "maia-1700", elo: 1700, nome: "Maia", gruppo: "Intermedio", d: "Giocatore solido: pochi regali." },
+  { id: "maia-1900", elo: 1900, nome: "Maia", gruppo: "Avanzato", d: "Forte giocatore di club: sbaglia di rado." },
+  { id: "sf-2200", elo: 2200, nome: "Stockfish", gruppo: "Esperto", d: "Il motore con forza limitata: a volte gioca mosse che nessuna persona farebbe." },
+  { id: "sf-2800", elo: 2800, nome: "Stockfish", gruppo: "Esperto", d: "Livello da grande maestro." },
+  { id: "sf-max", elo: 3300, nome: "Stockfish al massimo", gruppo: "Esperto", d: "Non perdona nulla." },
 ];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -59,14 +64,12 @@ const pc = (x) => Math.round(x * 100);
 /* ---------- menu ---------- */
 function menu(rich = null) {
   token++;
-  const sc = { colore: "w", opp: rich?.livello ? "maia-" + rich.livello : "maia-" + livelloUtente(), fen: rich?.fen || null };
+  const sc = { colore: "w", opp: rich?.livello ? "maia-" + rich.livello : store.get("gioca.avversario", "deb-800"), fen: rich?.fen || null };
   if (rich?.colore) sc.colore = rich.colore;
   const salvate = partite();
   const deboli = puntiDeboli();
   el.innerHTML = `<div class="gioca">
-    <p class="eyebrow">Partite e revisione</p>
     <h1>Gioca e analizza</h1>
-    <p class="lead">Scegli un avversario, gioca, poi rivedi la partita: ti mostro gli errori e ti spiego perché un'altra mossa era meglio.</p>
     <details class="info"><summary>Come funziona</summary><div>
       <p><b>Maia</b> è un avversario che imita le persone: sceglie le mosse che farebbe un giocatore di quel livello, errori compresi. <b>Stockfish</b> è il motore: più forte di qualsiasi persona.</p>
       <p>Dopo la partita Stockfish rivede ogni mossa e segnala le svarioni. Su ogni errore puoi chiedere «perché questa mossa è meglio?».</p>
@@ -78,7 +81,7 @@ function menu(rich = null) {
         <div class="etich">Il tuo colore</div>
         <div class="riga" id="col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
         <div class="etich">Avversario</div>
-        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: a.nome, d: a.d, gruppo: a.id.startsWith("maia") ? "Maia · gioca come una persona" : "Stockfish · il motore" })), sc.opp)}
+        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: `${a.nome} · ~${a.elo}`, d: a.d, gruppo: a.gruppo })), sc.opp)}
         <p class="nota" id="oppd"></p>
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
@@ -87,7 +90,7 @@ function menu(rich = null) {
         ${salvate.length ? `<div class="lista">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`}
       </div>
     </div>
-    ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><p class="nota">Dalle ultime partite riviste: ogni tema rimanda alla lezione che lo spiega.</p><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
+    ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
     <details class="panel" id="importa">
       <summary>Importa le tue partite <small>da Lichess, Chess.com o PGN</small></summary>
       <div class="grid2" style="margin-top:0">
@@ -178,8 +181,10 @@ function layoutPartita(titolo) {
 async function nuovaPartita(sc) {
   const t = ++token;
   const colore = sc.colore === "r" ? (Math.random() < 0.5 ? "w" : "b") : sc.colore;
-  const opp = AVVERSARI.find((a) => a.id === sc.opp);
+  const base = AVVERSARI.find((a) => a.id === sc.opp);
+  const opp = { ...base, nome: /^(Maia|Stockfish)$/.test(base.nome) ? `${base.nome} ${base.elo}` : base.nome };
   const liv = opp.id.startsWith("maia-") ? +opp.id.slice(5) : null;
+  store.set("gioca.avversario", opp.id);
   if (liv) store.set("gioca.livello", liv);
   const inizio = sc.fen || START;
   layoutPartita(`Partita contro ${esc(opp.nome)}`);
@@ -266,6 +271,8 @@ async function muoveAvversario(G, t) {
       const cron = G.fens.slice(0, -1).reverse().slice(0, 7);
       const pr = probabilita(net, new Chess(fen), G.inizio === START ? cron : null);
       uci = scegli(pr, G.fens.length);
+    } else if (G.opp.debole) {
+      uci = await getMotore().mossaDebole(fen, { ...G.opp.debole, legali: G.board.game.moves({ verbose: true }).map((m) => m.from + m.to + (m.promotion || "")) });
     } else {
       const elo = G.opp.id === "sf-2200" ? 2200 : G.opp.id === "sf-2800" ? 2800 : null;
       uci = await getMotore().mossaAvversario(fen, { elo, movetime: elo ? 400 : 700 });

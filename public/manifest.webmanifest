@@ -1,0 +1,18 @@
+{
+  "name": "Scuola di scacchi",
+  "short_name": "Scacchi",
+  "description": "Lezioni, esercizi, aperture e partite. Gratis, funziona anche senza Internet.",
+  "lang": "it",
+  "start_url": "./#scuola",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17120e",
+  "theme_color": "#17120e",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
