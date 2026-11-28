@@ -357,3 +357,10 @@ body{background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--a
 h1,h2,h3{letter-spacing:.005em;font-optical-sizing:auto}
 .content h1{font-weight:700}
 .card,.panel,.level,.pr-card,.bcard,.lvcard{box-shadow:0 1px 0 rgba(255,235,200,.04) inset,0 6px 18px rgba(0,0,0,.22)}
+
+/* Avviso breve in basso (core/avviso.js) */
+.avviso{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:60;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 32px));width:max-content;background:var(--surface-2);color:var(--fg);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:var(--fs-m);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.avviso.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.avviso .btn{min-height:38px;white-space:nowrap}
+.avviso-x{background:none;border:0;color:var(--muted);font-size:22px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;border-radius:var(--r-sm)}
+@media (min-width:900px){.avviso{bottom:24px}}
