@@ -40,7 +40,7 @@ export function mount(root,ctx){
   el=root;
   const [vista0,arg]=(ctx.sub||"").split("/");
   const vista=vista0==="repertorio"?"preferiti":vista0;
-  el.innerHTML=`<section><h1>Aperture</h1>
+  el.innerHTML=`<section><div class="eyebrow">Allenati</div><h1>Aperture</h1>
     <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v===""&&vista==="scheda")||(v==="preferiti"&&vista==="ripasso")?"on":""}">${t}</a>`).join("")}</nav>
     ${AIUTO[vista||""]?`<details class="ap-aiuto"><summary>Come funziona</summary><p>${AIUTO[vista||""]}</p></details>`:""}
     <div id="ap"><p class="lead">Carico le aperture…</p></div></section>`;
@@ -110,7 +110,7 @@ function vistaScheda(box,cat,sc,id){
   const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
   box.innerHTML=`<a class="back" href="#aperture">&larr; ${esc(nomeCat)}</a>
    <h1 class="ap-mtit">${esc(s.t)}</h1>${s.slogan?`<p class="ap-slogan grande ap-mtit">${esc(s.slogan)}</p>`:""}<div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
-     <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
+     <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
      <label class="ap-sel"><span>Vedi la linea</span><select class="ap-select" id="lsel"><option value="">Linea principale</option>
        ${s.varianti.length?`<optgroup label="Varianti">${s.varianti.map((v,i)=>`<option value="v${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}
        ${s.trappole.length?`<optgroup label="Trappole">${s.trappole.map((v,i)=>`<option value="t${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}</select></label>
@@ -144,22 +144,29 @@ function vistaScheda(box,cat,sc,id){
     if(linea===princ&&s.spiega)sp.innerHTML=ply?`<b>${Math.ceil(ply/2)}${ply%2?".":"..."} ${it(linea[ply-1])}</b> ${esc(s.spiega[ply-1])}`:`<b>Mossa per mossa.</b> Premi la freccia &rarr; per vedere come nasce la ${esc(s.t)}: ogni mossa ha la sua spiegazione.`;
     else sp.innerHTML=desc?`<b>${esc(titolo)}.</b> ${esc(desc)} <span class="ap-cm">${testoMosse(linea.slice(0,ply))}</span>`:`<span class="ap-cm">${testoMosse(linea.slice(0,ply))}</span>`;
   }
+  /* Riproduzione automatica: una mossa ogni 3 secondi, dalla posizione iniziale. */
+  let tim=null;const pp=box.querySelector("#pp");
+  const ferma=()=>{if(tim){clearInterval(tim);tim=null}pp.hidden=true};
+  const avvia=()=>{ferma();if(ply>=linea.length)ply=0;draw();pp.hidden=false;pp.innerHTML="&#10074;&#10074;";pp.setAttribute("aria-label","Pausa");
+    tim=setInterval(()=>{if(ply>=linea.length){ferma();return}ply++;draw();if(ply>=linea.length)ferma()},3000);timers.push(tim)};
+  pp.onclick=()=>{if(tim){clearInterval(tim);tim=null;pp.innerHTML="&#9654;";pp.setAttribute("aria-label","Riprendi")}else{if(ply>=linea.length)ply=0;draw();pp.innerHTML="&#10074;&#10074;";pp.setAttribute("aria-label","Pausa");
+    tim=setInterval(()=>{if(ply>=linea.length){ferma();return}ply++;draw();if(ply>=linea.length)ferma()},3000);timers.push(tim)}};
   const scegli=g=>{
-    if(!g){linea=princ;ply=s.spiega?0:princ.length;titolo="Linea principale";desc=""}
-    else{const v=trova(g);linea=v.m.split(" ");ply=linea.length;titolo=v.t;desc=v.d}
-    box.querySelector("#lsel").value=g||"";draw();
+    ferma();
+    if(!g){linea=princ;ply=s.spiega?0:princ.length;titolo="Linea principale";desc="";box.querySelector("#lsel").value="";draw()}
+    else{const v=trova(g);linea=v.m.split(" ");ply=0;titolo=v.t;desc=v.d;box.querySelector("#lsel").value=g;avvia()}
   };
   box.querySelector("#lsel").onchange=e=>scegli(e.target.value);
   box.querySelectorAll(".ap-vedi").forEach(b=>b.onclick=()=>{scegli(b.dataset.g);box.querySelector("#bd").scrollIntoView({behavior:"smooth",block:"center"})});
-  box.querySelector("#pb").onclick=()=>{ply=Math.max(0,ply-1);draw()};
-  box.querySelector("#pf").onclick=()=>{ply=Math.min(linea.length,ply+1);draw()};
-  keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"){ply=Math.max(0,ply-1);draw()}if(e.key==="ArrowRight"){ply=Math.min(linea.length,ply+1);draw()}};
+  box.querySelector("#pb").onclick=()=>{ferma();ply=Math.max(0,ply-1);draw()};
+  box.querySelector("#pf").onclick=()=>{ferma();ply=Math.min(linea.length,ply+1);draw()};
+  keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"){ferma();ply=Math.max(0,ply-1);draw()}if(e.key==="ArrowRight"){ferma();ply=Math.min(linea.length,ply+1);draw()}};
   window.addEventListener("keydown",keyH);
   const add=col=>{const rep=R.leggi();const mm=ply?linea.slice(0,ply):linea;
     const r=R.aggiungi(rep,{colore:col,mosse:mm,nome:s.t+(titolo!=="Linea principale"?": "+titolo:"")});
     esito(box.querySelector("#fb"),r,rep,col,mm,s.t)};
   menu(box.querySelector("#mn"),()=>[
-    {t:"Torna all'inizio",f:()=>{ply=0;draw()}},{t:"Vai alla fine",f:()=>{ply=linea.length;draw()}},
+    {t:"Riproduci la linea",f:avvia},{t:"Torna all'inizio",f:()=>{ferma();ply=0;draw()}},{t:"Vai alla fine",f:()=>{ferma();ply=linea.length;draw()}},
     {t:"Capovolgi la scacchiera",f:()=>{board.orient=board.orient==="w"?"b":"w";draw()}},{sep:true},
     {t:"Esplora da questa posizione",href:"#aperture/esplora/"+linea.slice(0,ply).join(",")}]);
   menu(box.querySelector("#rp"),[{t:"Nei preferiti del Bianco",f:()=>add("w")},{t:"Nei preferiti del Nero",f:()=>add("b")}]);

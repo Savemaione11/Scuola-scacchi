@@ -135,3 +135,4 @@
 .ap-next small{max-width:none}
 .ap-tags i.ap-appr{background:var(--accent-soft);color:var(--accent)}
 a.ap-var{text-decoration:none}
+.ap-nav .btn[hidden]{display:none}
