@@ -3,6 +3,7 @@ import {store} from "../../core/store.js";
 import {Board} from "../../core/board.js";
 import {LEVELS,TRACKS} from "./curriculum.js";
 import {startLesson} from "./lesson.js";
+import {proponi} from "../allenamento/api.js";
 
 export function mount(el,ctx){
   if(ctx.sub==='inchiodatura'){startLesson(el);return}
@@ -81,7 +82,7 @@ function renderHome(app){
     const m=store.get('scuola.minuti',30);
     app.querySelectorAll('.tchip').forEach(c=>{const on=+c.dataset.m===m;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
     if(![10,20,30,45,60].includes(m))inp.value=m;else inp.value='';
-    const blocchi=componiSessione(m,{due,lezioneFinita:finita,passo});
+    const blocchi=componiSessione(m,{lezioneFinita:finita,passo});
     totEl.textContent=`${blocchi.reduce((a,x)=>a+x.min,0)} min in tutto`;
     pianoEl.innerHTML=blocchi.map(x=>`<a href="${x.href}"><span class="ic">${ico(x.icon)}</span><span class="tx"><b>${x.titolo}</b><span>${x.nota}</span></span><span class="muted">${x.min} min</span></a>`).join('');
   };
@@ -91,23 +92,28 @@ function renderHome(app){
 }
 
 /* Compone la sessione in base ai minuti disponibili.
-   Ordine: ripasso (ciò che sta per essere dimenticato) → lezione → puzzle → partita (solo con tempo abbondante).
-   I puzzle e la partita arrivano dalle aree Allenamento e Gioca: finché non ci sono, i blocchi sono segnaposto. */
-export function componiSessione(minuti,{due=0,lezioneFinita=false,passo=0}={}){
+   La Scuola aggiunge la lezione e, con tempo abbondante, la partita; il resto (test d'ingresso, ripasso FSRS,
+   puzzle sui temi deboli) lo sceglie l'area Allenamento con proponi(minuti). La partita arriva dall'area Gioca. */
+export function componiSessione(minuti,{lezioneFinita=false,passo=0}={}){
   const arr=n=>Math.max(1,Math.round(n));
-  let resto=minuti;const out=[];
-  if(due>0&&resto>=5){const m=Math.min(arr(due*0.5),arr(minuti*0.3));resto-=m;
-    out.push({icon:'ripasso',min:m,titolo:'Ripasso',nota:`${due} ${due===1?'posizione':'posizioni'} da rivedere`,href:'#allenamento'})}
+  const lezione=lezioneFinita||minuti<8?0:Math.min(20,Math.max(6,arr(minuti*0.4)));
   const partita=minuti>=40?15:0;
-  const avanza=resto-partita;
-  if(!lezioneFinita&&avanza>=6){const m=Math.min(20,Math.max(6,arr(avanza*0.55)));resto-=m;
-    out.push({icon:'lezione',min:m,titolo:passo>0?"Riprendi: L'inchiodatura":"Lezione: L'inchiodatura",nota:m>=14?'Spiegazione, esempi ed esercizi':'Qualche passo, poi continui domani',href:'#scuola/inchiodatura'})}
-  const puzzle=resto-partita;
-  if(puzzle>=4){resto-=puzzle;out.push({icon:'puzzle',min:puzzle,titolo:'Puzzle sul tema «inchiodatura»',nota:"In arrivo con l'area Allenamento",href:'#allenamento'})}
-  if(partita&&resto>=10){out.push({icon:'partita',min:resto,titolo:'Partita di allenamento',nota:'In arrivo: contro Maia, poi analisi guidata',href:'#gioca'});resto=0}
-  if(resto>0&&out.length)out[out.length-1].min+=resto;
-  if(!out.length)out.push({icon:'puzzle',min:minuti,titolo:'Qualche puzzle',nota:"In arrivo con l'area Allenamento",href:'#allenamento'});
-  return out;
+  const resto=minuti-lezione-partita;
+  let allena=[];
+  try{allena=resto>=5?proponi(resto):[]}catch(e){allena=[]}
+  const ICONA={ingresso:'puzzle',ripasso:'ripasso',puzzle:'puzzle'};
+  const out=allena.map(x=>({icon:ICONA[x.tipo]||'puzzle',min:x.min,titolo:x.titolo,nota:x.nota,href:x.href,tipo:x.tipo}));
+  const ripassi=out.filter(x=>x.tipo==='ingresso'||x.tipo==='ripasso');
+  const puzzle=out.filter(x=>!(x.tipo==='ingresso'||x.tipo==='ripasso'));
+  const blocchi=[...ripassi];
+  if(lezione)blocchi.push({icon:'lezione',min:lezione,titolo:passo>0&&!lezioneFinita?"Riprendi: L'inchiodatura":"Lezione: L'inchiodatura",nota:lezione>=14?'Spiegazione, esempi ed esercizi':'Qualche passo, poi continui domani',href:'#scuola/inchiodatura'});
+  blocchi.push(...puzzle);
+  if(partita)blocchi.push({icon:'partita',min:partita,titolo:'Partita di allenamento',nota:'Contro Maia, poi analisi guidata',href:'#gioca'});
+  if(!blocchi.length)blocchi.push({icon:'puzzle',min:minuti,titolo:'Puzzle su misura',nota:'Scelti sui temi che hai provato meno',href:'#allenamento/allenati'});
+  /* i minuti arrotondati dei blocchi devono sommare al tempo indicato: l'ultimo blocco assorbe la differenza */
+  const diff=minuti-blocchi.reduce((a,x)=>a+x.min,0);
+  if(diff!==0){const u=blocchi[blocchi.length-1];u.min=Math.max(1,u.min+diff)}
+  return blocchi;
 }
 
 function renderMap(app){
