@@ -308,7 +308,8 @@
    "pawnEndgame"
   ],
   "descrizione": "I due strumenti di base dei finali di pedoni: capire se il Re raggiunge il pedone in corsa e chi ha l'opposizione.",
-  "unita": "Regola del quadrato"
+  "unita": "Regola del quadrato",
+  "spiegazione": "Per sapere se un Re ferma un pedone in corsa si disegna il quadrato: il lato è la distanza in case dal pedone alla traversa di promozione, e il quadrato parte dal pedone e va verso la promozione. Se il Re difensore sta dentro il quadrato (o può entrarci), prende il pedone; se tocca a lui muovere, basta un passo per entrare, ma se il pedone è ancora sulla casa di partenza conta anche il doppio passo.\n\nSi ha l'opposizione quando i due Re si fronteggiano con una sola casa in mezzo e l'avversario è quello che deve muovere. Può essere diretta (sulla stessa colonna o traversa) o diagonale. Chi ha l'opposizione può girare attorno all'altro Re e conquistare le case davanti ai pedoni; chi non ce l'ha deve cedere terreno. Se si abbandona l'opposizione, l'avversario può riprenderla subito. Esiste anche l'opposizione a distanza, quando tra i Re c'è un numero dispari di case (tre, cinque): chi non deve muovere la possiede, e può avvicinarsi per ultimo senza cederla. La regola pratica è che l'opposizione si conquista solo con il proprio tratto di mossa: o si prende al momento giusto, o non si prende più."
  },
  {
   "id": "pedone-passato",
@@ -322,7 +323,8 @@
    "advancedPawn",
    "promotion"
   ],
-  "descrizione": "Un pedone senza avversari davanti: perché è una risorsa e come sostenerlo fino alla promozione."
+  "descrizione": "Un pedone senza avversari davanti: perché è una risorsa e come sostenerlo fino alla promozione.",
+  "spiegazione": "Un pedone è passato se davanti a sé, sulla sua colonna e su quelle vicine, non ci sono pedoni avversari. Può essere fermato solo da un pezzo, per questo è una risorsa a lungo termine: obbliga l'avversario a tenere sempre un pezzo di guardia. Il modo migliore per portarlo avanti è metterci davanti il Re, perché da lì il Re lo sostiene e conquista le case di promozione; un pezzo dietro il pedone, invece, lo spinge senza intralciarlo.\n\nContro un solo pedone avversario, due pedoni uniti vincono quasi sempre, a meno che quello isolato sia un pedone di torre o che i due siano in diagonale con il primo bloccato. Il Re avversario, dal canto suo, deve restare vicino al pedone passato senza cedere l'opposizione, perché ogni tempo conta."
  },
  {
   "id": "aperture-prime",
@@ -488,7 +490,8 @@
    "bishopEndgame",
    "knightEndgame"
   ],
-  "descrizione": "Come si gioca quando restano pezzi leggeri e pedoni: l'attività del Re e i pedoni su case dello stesso colore."
+  "descrizione": "Come si gioca quando restano pezzi leggeri e pedoni: l'attività del Re e i pedoni su case dello stesso colore.",
+  "spiegazione": "Con pezzi leggeri e pedoni il Re è un pezzo d'attacco: va al centro, protegge i propri pedoni e attacca quelli dell'avversario. L'Alfiere è forte quando i pedoni sono su entrambe le ali e quando può attaccare da lontano; il Cavallo si trova meglio in posizioni chiuse e quando i pedoni sono su un'ala sola. Contro l'Alfiere, i pedoni vanno tenuti sulle case di colore opposto a lui, in modo che non vengano attaccati. Un Cavallo isolato non può perdere un tempo, mentre l'Alfiere sì: questo conta nei finali tesi.\n\nCon un solo pezzo leggero per parte e pedoni sullo stesso lato conviene tenerli uniti e piazzare il pezzo in modo che protegga il passato. Se il vantaggio è un solo pedone e l'altro lato non ha pedoni, la vittoria è difficile e il Re attivo diventa decisivo."
  },
  {
   "id": "strutture-pedonali-intro",
@@ -686,7 +689,8 @@
   "temi": [
    "queenEndgame"
   ],
-  "descrizione": "Scacco perpetuo, pedone passato e Re esposto: come si pareggia e come si converte un vantaggio."
+  "descrizione": "Scacco perpetuo, pedone passato e Re esposto: come si pareggia e come si converte un vantaggio.",
+  "spiegazione": "Nei finali di Donne il Re scoperto è il punto debole: le Donne danno scacchi da molte direzioni e il difensore cerca lo scacco perpetuo. Chi è in vantaggio cerca di portare il proprio Re in una casa dove gli scacchi si fermano, di solito dietro i propri pedoni, e prima di spingere il passato lo sostiene con la Donna. Un pedone passato in settima viene spesso fermato da scacchi, ma può vincere se il Re può ripararsi.\n\nIn difesa conviene attivare la Donna e dare scacco ai pedoni avversari più deboli, per forzare la ripetizione. Contro un pedone di torre o di alfiere in settima il pareggio è più facile da ottenere: vedi i finali di Donna contro pedone."
  },
  {
   "id": "finali-torre-pratici",
@@ -824,7 +828,8 @@
   "temi": [
    "pawnEndgame"
   ],
-  "descrizione": "Opposizione a distanza, triangolazione, case chiave e la regola dello zugzwang nei finali di soli pedoni."
+  "descrizione": "Opposizione a distanza, triangolazione, case chiave e la regola dello zugzwang nei finali di soli pedoni.",
+  "spiegazione": "I finali di soli pedoni si decidono per tempi. Si calcola quanti tempi servono a ciascuno per portare un pedone a promozione e si guarda chi ha l'opposizione. Esiste anche il tempo di riserva: un pedone ancora sulla casa di partenza può muovere di uno o due passi, e questa libertà permette di perdere una mossa quando serve per dare all'avversario lo zugzwang.\n\nLe case chiave sono quelle che, se occupate dal Re, garantiscono la promozione al pedone che le precede. Per un pedone fino alla quarta traversa sono le tre case due traverse più avanti, per uno sulla quinta anche quelle subito davanti. Il Re difensore vuole occuparle prima; l'attaccante vuole scacciarlo con l'opposizione. Quando la partita sembra bloccata, si ricorre alla triangolazione: il Re compie un giro di tre mosse per tornare sulla stessa casa lasciando la mossa all'avversario. Un caso a parte è il pedone di torre: se il Re difensore raggiunge la casa d'angolo davanti a esso, la posizione è patta."
  },
  {
   "id": "zugzwang",
@@ -837,7 +842,8 @@
   "temi": [
    "zugzwang"
   ],
-  "descrizione": "Posizioni in cui chi muove peggiora la propria situazione: come si crea e come si evita."
+  "descrizione": "Posizioni in cui chi muove peggiora la propria situazione: come si crea e come si evita.",
+  "spiegazione": "Si parla di zugzwang quando chi deve muovere peggiora la propria posizione, perché ogni mossa possibile è dannosa. Nei finali di pedoni è frequente, perché i Re non possono passare e il tempo si conta. Per crearlo si riduce lo spazio dell'avversario, si toglie ai suoi pezzi ogni mossa sicura e si tiene una mossa d'attesa in riserva. Per evitarlo si conserva sempre una mossa utile da giocare: un pedone ancora libero di avanzare, un pezzo che può muoversi senza danno.\n\nIl caso opposto, la posizione di reciproco zugzwang, è il cuore di molti finali: chi muove perde, e dunque tutto sta nel far giungere la mossa all'avversario con la giusta parità di tempi."
  },
  {
   "id": "scambio-qualita",
