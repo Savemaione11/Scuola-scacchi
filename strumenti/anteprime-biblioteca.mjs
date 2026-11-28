@@ -64,6 +64,7 @@ const MATERIALE={"matto-donna-re":"Q/","matto-torre-re":"R/","matto-due-torri":"
 
 /* Diagrammi scritti a mano per gli argomenti di base (posizione e, se c'è, la sequenza dell'anteprima). */
 const MANUALI={
+  "storia-scuole-italiana-spagnola":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","f3g5","d7d5","e4d5","f6d5","g5f7"]},
   "scacchiera":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:[]},
   "movimento-pezzi":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["g1f3","b8c6","e2e4","e7e5","f1b5"]},
   "notazione":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4"]},
@@ -81,6 +82,8 @@ const MANUALI={
 };
 /* argomenti la cui scheda usa il disegno della sezione invece della scacchiera (la posizione iniziale si ripeterebbe) */
 const ARTE=new Set(["scacchiera","movimento-pezzi","notazione","regole-di-torneo","valore-delle-case"]);
+/* Puzzle Lichess (CC0) scelti per argomenti senza un tema Lichess nei file di Allenamento. */
+const LICHESS_EXTRA=fs.existsSync(D+"esempi-lichess.json")?JSON.parse(fs.readFileSync(D+"esempi-lichess.json","utf8")):{};
 const RATING=[700,900,1100,1350,1650,1950,2250];
 const lichess=(tema,liv)=>{const f="public/dati/allenamento/puzzle/"+tema+".json";if(!fs.existsSync(f))return [];
   const r=JSON.parse(fs.readFileSync(f,"utf8")).map(([id,fen,mosse,rating])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r:rating}});
@@ -125,7 +128,8 @@ for(const a of A){
   if(pos.length)e.pos=pos.map(x=>x.id);
   if(par.length)e.par=par.map(p=>p.id);
   /* anteprima: la prima posizione (con la soluzione) oppure il momento chiave della prima partita */
-  if(!pos.length&&!MANUALI[a.id]){const t=temi.find(t=>fs.existsSync("public/dati/allenamento/puzzle/"+t+".json"));if(t){e.lic=lichess(t,a.livello).map(x=>({...x,t}))}}
+  if(LICHESS_EXTRA[a.id]){e.lic=LICHESS_EXTRA[a.id].map(([id,fen,mosse,r])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r,t:"intermezzo"}})}
+  else if(!pos.length&&!MANUALI[a.id]){const t=temi.find(t=>fs.existsSync("public/dati/allenamento/puzzle/"+t+".json"));if(t){e.lic=lichess(t,a.livello).map(x=>({...x,t}))}}
   if(MANUALI[a.id])e.p={...MANUALI[a.id],k:MANUALI[a.id].m.length,o:"w",...(ARTE.has(a.id)?{art:1}:{})};
   else if(pos.length){const x=pos[0];e.p={f:x.fen,m:String(x.soluzione||"").split(/[ ,]+/).filter(Boolean).slice(0,6),k:0}}
   else if(e.lic?.length){const x=e.lic[0];e.p={f:x.f,m:x.m.slice(0,6),k:0}}
