@@ -87,3 +87,14 @@
 @media (max-width:860px){.ap-pro{grid-template-columns:1fr}}
 .ap-mtit{display:none}
 @media (max-width:860px){h1.ap-mtit{display:block;font-size:24px;margin:14px 0 2px}p.ap-mtit{display:block}}
+
+/* Scopri: scelta del colore, due sezioni separate */
+.ap-seg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.ap-seg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;min-height:68px;padding:10px 16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:800;font-size:var(--fs-l);cursor:pointer}
+.ap-seg button small{grid-column:2;font-size:var(--fs-s);font-weight:500;color:var(--muted)}
+.ap-seg button .ap-pz{grid-row:1/3;width:40px;height:40px;border-radius:50%;border:2px solid var(--line)}
+.ap-seg .ap-pz.w{background:#f4efe4}.ap-seg .ap-pz.b{background:#24211d}
+.ap-seg button:hover{border-color:var(--accent)}
+.ap-seg button.on{border-color:var(--accent);background:var(--accent-soft)}
+.ap-seg button.on small{color:var(--fg)}
+@media (max-width:520px){.ap-seg button{grid-template-columns:1fr;grid-template-rows:auto;min-height:60px}.ap-seg button .ap-pz{display:none}.ap-seg button small{grid-column:1}}

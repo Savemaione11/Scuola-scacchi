@@ -47,25 +47,41 @@ export function mount(root,ctx){
 }
 export function unmount(){timers.forEach(clearTimeout);timers=[];if(keyH)window.removeEventListener("keydown",keyH);keyH=null;el=null}
 
-/* ---------- Scopri: galleria per tipologia ---------- */
+/* ---------- Scopri: due sezioni separate, «Con il Bianco» e «Con il Nero» ---------- */
+/* Aperture che si giocano con il Nero (difese e sistemi da Nero); tutte le altre sono con il Bianco. */
+const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko"]);
+const colDi=s=>CON_IL_NERO.has(s.id)?"b":"w";
 function vistaScopri(box,cat,sc){
-  const rep=R.leggi();
-  const nel=new Set(rep.linee.map(l=>l.mosse.join(" ")));
-  box.innerHTML=`<p class="lead">Le aperture più importanti, divise per tipologia. Ogni scheda spiega l'idea, i piani di entrambi i colori, le varianti principali e le trappole da conoscere.</p>
-    <div class="ap-filtri" id="flt">${[["","Tutte"],...Object.entries(sc.categorie)].map(([k,t])=>`<button class="chip${k?"":" on"}" data-k="${k}">${t}</button>`).join("")}</div>
-    ${Object.entries(sc.categorie).map(([k,t])=>{
-      const l=sc.schede.filter(s=>s.cat===k);if(!l.length)return "";
-      return `<section class="ap-cat" data-k="${k}"><h2>${t}</h2><p class="ap-catd">${DESCR[k]||""}</p><div class="ap-griglia">${l.map(s=>`
-        <a class="ap-card" href="#aperture/scheda/${s.id}">
-          <div class="ap-mini" data-m="${esc(s.m)}"></div>
-          <div class="ap-cbody"><b>${esc(s.t)}</b>${s.slogan?`<span class="ap-slogan">${esc(s.slogan)}</span>`:""}<span class="ap-cm">${testoMosse(s.m.split(" "))}</span>
-          <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}
+  const KS="aperture.scopri.colore";
+  let col=store.get(KS,"w")==="b"?"b":"w";
+  box.innerHTML=`<p class="lead">Scegli con quale colore vuoi giocare: le aperture sono divise in due sezioni. Ogni scheda spiega l'idea, i piani di entrambi i colori, le varianti principali e le trappole da conoscere.</p>
+    <div class="ap-seg" role="tablist" aria-label="Colore">
+      <button type="button" role="tab" data-c="w"><span class="ap-pz w" aria-hidden="true"></span>Con il Bianco<small></small></button>
+      <button type="button" role="tab" data-c="b"><span class="ap-pz b" aria-hidden="true"></span>Con il Nero<small></small></button>
+    </div>
+    <div id="scc"></div>
     <p class="ap-nota">Non trovi la tua? In <a href="#aperture/esplora">Esplora</a> ci sono tutte le ${cat.voci.length.toLocaleString("it")} varianti del catalogo, con il nome italiano.</p>`;
-  box.querySelectorAll(".ap-mini").forEach(m=>{const b=new Board(m,{fen:replay(m.dataset.m.split(" ")).g.fen()});b.last=replay(m.dataset.m.split(" ")).last;b.render()});
-  box.querySelector("#flt").onclick=e=>{const k=e.target.dataset?.k;if(k===undefined)return;
-    box.querySelectorAll("#flt .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));
-    box.querySelectorAll(".ap-cat").forEach(s=>s.hidden=!!k&&s.dataset.k!==k)};
-  void nel;
+  box.querySelectorAll(".ap-seg button").forEach(b=>{b.querySelector("small").textContent=sc.schede.filter(x=>colDi(x)===b.dataset.c).length+" aperture"});
+  const disegna=()=>{
+    box.querySelectorAll(".ap-seg button").forEach(b=>{const on=b.dataset.c===col;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+    const mie=sc.schede.filter(x=>colDi(x)===col);
+    const cats=Object.entries(sc.categorie).filter(([k])=>mie.some(x=>x.cat===k));
+    const dest=box.querySelector("#scc");
+    dest.innerHTML=`<div class="ap-filtri" id="flt">${[["","Tutte"],...cats].map(([k,t])=>`<button class="chip${k?"":" on"}" data-k="${k}">${t}</button>`).join("")}</div>
+    ${cats.map(([k,t])=>{
+      const l=mie.filter(x=>x.cat===k);
+      return `<section class="ap-cat" data-k="${k}"><h2>${t}</h2><p class="ap-catd">${DESCR[k]||""}</p><div class="ap-griglia">${l.map(x=>`
+        <a class="ap-card" href="#aperture/scheda/${x.id}">
+          <div class="ap-mini" data-m="${esc(x.m)}"></div>
+          <div class="ap-cbody"><b>${esc(x.t)}</b>${x.slogan?`<span class="ap-slogan">${esc(x.slogan)}</span>`:""}<span class="ap-cm">${testoMosse(x.m.split(" "))}</span>
+          <span class="ap-tags">${x.stile.map(y=>`<i>${esc(y)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(x.diff)}${"○".repeat(3-x.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}`;
+    dest.querySelectorAll(".ap-mini").forEach(m=>{const r=replay(m.dataset.m.split(" "));const b=new Board(m,{fen:r.g.fen(),orient:col});b.last=r.last;b.render()});
+    dest.querySelector("#flt").onclick=e=>{const k=e.target.dataset?.k;if(k===undefined)return;
+      dest.querySelectorAll("#flt .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));
+      dest.querySelectorAll(".ap-cat").forEach(x=>x.hidden=!!k&&x.dataset.k!==k)};
+  };
+  box.querySelector(".ap-seg").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b||b.dataset.c===col)return;col=b.dataset.c;store.set(KS,col);disegna()};
+  disegna();
 }
 const DESCR={
   aperte:"1.e4 e5: entrambi occupano il centro con il pedone di Re. Partite aperte, sviluppo rapido e tattica.",

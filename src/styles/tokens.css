@@ -4,7 +4,7 @@
   --bg:#111318; --surface:#1b1f26; --surface-2:#232833; --fg:#eceef2; --muted:#a2a9b5; --line:#2a303a;
   --accent:#f5a65b; --accent-fg:#14110b; --accent-soft:rgba(245,166,91,.16);
   --ok:#6fcf97; --ok-soft:rgba(111,207,151,.14); --bad:#ff8a75; --bad-soft:rgba(255,138,117,.14); --warn:#f5a65b;
-  --sq-light:#d8dce3; --sq-dark:#7d889a; --sq-sel:#f5c451; --sq-last:rgba(245,196,81,.42); --sq-hl:rgba(245,166,91,.6);
+  --sq-light:#eed7ae; --sq-dark:#a26d45; --sq-sel:#f5c451; --sq-last:rgba(245,196,81,.42); --sq-hl:rgba(245,166,91,.6);
   --arrow:#ff6b8a;
   /* Scala unica di raggi, spazi e testi: usarla sempre, senza valori sparsi. */
   --radius:18px; --r-md:12px; --r-sm:10px;

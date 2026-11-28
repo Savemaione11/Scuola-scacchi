@@ -1,0 +1,4 @@
+Set di pezzi «cburnett» di Colin M.L. Burnett (https://en.wikipedia.org/wiki/User:Cburnett),
+usato da Lichess (https://github.com/lichess-org/lila/tree/master/public/piece/cburnett).
+Licenza: GNU GPL versione 2 o successiva (https://www.gnu.org/licenses/gpl-2.0.txt),
+compatibile con la GPL-3.0 di questo progetto.
