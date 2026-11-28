@@ -75,6 +75,24 @@ export class Motore {
     });
   }
 
+  // Avversario debole: Stockfish a bassa profondità valuta molte mosse, poi se ne sceglie una a caso
+  // con più probabilità per le migliori (temperatura T, in centipawn) e ogni tanto una svista vera.
+  mossaDebole(fen, { profondita = 1, rosa = 10, T = 300, svista = 0.1, legali = null } = {}) {
+    return this.#serie(async () => {
+      if (legali && legali.length > 1 && Math.random() < svista) return legali[Math.floor(Math.random() * legali.length)];
+      const n = Math.max(1, Math.min(rosa, legali ? legali.length : rosa));
+      await this.imposta({ elo: null, multipv: n });
+      const r = await this.#cerca(fen, { depth: profondita });
+      const v = r.linee.filter((l) => l.mosse?.length).map((l) => ({ uci: l.mosse[0], cp: l.matto != null ? (l.matto > 0 ? 10000 - l.matto : -10000 - l.matto) : l.cp }));
+      if (!v.length) return r.migliore;
+      const best = Math.max(...v.map((x) => x.cp));
+      const pesi = v.map((x) => Math.exp((x.cp - best) / T));
+      let q = Math.random() * pesi.reduce((a, b) => a + b, 0);
+      for (let i = 0; i < v.length; i++) { q -= pesi[i]; if (q <= 0) return v[i].uci; }
+      return v[0].uci;
+    });
+  }
+
   #cerca(fen, { depth, movetime, mosse, onInfo }) {
     return new Promise((ok) => {
       const linee = new Map();
