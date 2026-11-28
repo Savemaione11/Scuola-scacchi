@@ -131,27 +131,45 @@ export function componiSessione(minuti,{lezioneFinita=false,passo=0,unita={id:'i
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+' minuti'}));
 
-function renderMap(app){
+async function renderMap(app){
   const progress=store.get("scuola.progress",{done:[],reviews:{}});
   const done=progress.done.length, due=Object.values(progress.reviews).filter(r=>r<=Date.now()).length;
-  let h=`<p style="margin:0 0 14px"><a class="back" href="#scuola">&larr; Oggi</a></p><section class="hero"><div><div class="eyebrow">Il tuo percorso</div><h1>Dalla prima mossa al gioco da maestro</h1>
+  /* filone di ogni unità, dalla mappa degli argomenti (se non arriva, la mappa funziona lo stesso, senza raggruppare) */
+  const FIL={};try{(await (await fetch(import.meta.env.BASE_URL+'dati/biblioteca/argomenti.json')).json()).forEach(a=>{FIL[a.id]=a.filone==='Tutti'?'Generale':a.filone})}catch(e){}
+  if(!app.isConnected)return;
+  const ORD=['Generale',...TRACKS.slice(1)];
+  const filoni=ORD.filter(f=>Object.values(FIL).includes(f));
+  const prossimoId=(LEVELS.flatMap(l=>l.u).find(([,id])=>disponibile(id)&&!progress.done.includes(id))||[])[1];
+  const telefono=matchMedia('(max-width:900px)').matches;
+  const curN=(LEVELS.find(l=>l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))||{}).n;
+  const unita=([name,id])=>{
+    const d=progress.done.includes(id);
+    /* solo la prossima da fare è piena di colore; le altre sono sobrie, così la mappa si legge */
+    if(disponibile(id)){const nx=id===prossimoId;return `<a class="unit ${d?'done':nx?'live next':'live'}" href="#scuola/${id}"><span class="dot"></span>${name}<small>${d?'ripeti':nx?'prossima':''}</small></a>`}
+    return `<span class="unit soon" title="In preparazione"><span class="dot"></span>${name}</span>`;
+  };
+  const disegna=(fl)=>{
+    let h='',soon=false;
+    LEVELS.forEach(l=>{
+      const us=l.u.filter(([,id])=>fl==='t'||(FIL[id]||'Generale')===fl);
+      if(!us.length)return;
+      us.forEach(([,id])=>{if(!disponibile(id))soon=true});
+      let corpo;
+      if(fl==='t'&&filoni.length&&l.u.length>10){
+        corpo=ORD.map(f=>{const g=us.filter(([,id])=>(FIL[id]||'Generale')===f);if(!g.length)return '';const ap=g.length<=12||g.some(([,id])=>id===prossimoId);return `<details class="fil"${ap?' open':''}><summary><h4>${f}<small>${g.filter(([,id])=>progress.done.includes(id)).length}/${g.length}</small></h4></summary><div class="units">${g.map(unita).join('')}</div></details>`}).join('');
+      }else corpo=`<div class="units">${us.map(unita).join('')}</div>`;
+      const cur=l.n===curN;
+      h+=`<details class="level${cur?' cur':''}"${cur||!telefono||fl!=='t'?' open':''}><summary><span class="lvt"><span class="lv">${pips(l.n)}</span><h3>${l.t}</h3><p>${l.d}</p></span><small>${unitaFatte(l,progress)}/${l.u.length}</small></summary>${corpo}</details>`;
+    });
+    app.querySelector('#livelli').innerHTML=h||'<p class="muted">Nessuna unità con questo filtro.</p>';
+    app.querySelector('#soon').hidden=!soon;
+  };
+  app.innerHTML=`<p style="margin:0 0 14px"><a class="back" href="#scuola">&larr; Oggi</a></p><section class="hero"><div><div class="eyebrow">Il tuo percorso</div><h1>Dalla prima mossa al gioco da maestro</h1>
    <p class="lead">Sette livelli, dalle regole al gioco da maestro. Tocca un livello per aprirlo.</p></div>
    <div class="stat"><div><b>${done}/${LEVELS.reduce((a,l)=>a+l.u.length,0)}</b><span>unità completate</span></div><div><b>${due}</b><span>ripassi di oggi</span></div></div></section>
    <details class="info"><summary>Come funziona il percorso</summary><div><p>Sette livelli, dal primo movimento dei pezzi al gioco da maestro. Ogni livello è fatto di <b>unità</b> brevi: teoria, esercizi guidati, una partita storica e una verifica.</p><p>L'unità colorata è la <b>prossima</b> da fare; quelle con il pallino verde sono già completate e puoi ripeterle. Quelle grigie sono in preparazione.</p><p>Quello che sbagli torna nel <b>ripasso</b> al momento giusto.</p></div></details>
-   <div class="levels">`;
-  const telefono=matchMedia('(max-width:900px)').matches;
-  let prossimaVista=false,inPreparazione=false;
-  LEVELS.forEach(l=>{
-    const cur=l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)));
-    h+=`<details class="level${l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))?' cur':''}"${cur||!telefono?' open':''}><summary><span class="lvt"><span class="lv">${pips(l.n)}</span><h3>${l.t}</h3><p>${l.d}</p></span><small>${unitaFatte(l,progress)}/${l.u.length}</small></summary><div class="units">`;
-    l.u.forEach(([name,id])=>{
-      const d=progress.done.includes(id);
- /* solo la prossima da fare è piena di colore; le altre sono sobrie, così la mappa si legge */
-      if(disponibile(id)){const nx=!d&&!prossimaVista;if(nx)prossimaVista=true;h+=`<a class="unit ${d?'done':nx?'live next':'live'}" href="#scuola/${id}"><span class="dot"></span>${name}<small>${d?'ripeti':nx?'prossima':''}</small></a>`}
-      else{inPreparazione=true;h+=`<span class="unit soon" title="In preparazione"><span class="dot"></span>${name}</span>`}
-    });
-    h+='</div></details>';
-  });
-  h+=`</div>${inPreparazione?'<p class="src" style="margin-top:18px">Le unità grigie sono in preparazione.</p>':''}`;
-  app.innerHTML=h;
+   ${filoni.length?`<div class="bfilt mapfil">${scelta("fl",[{v:"t",nome:"Tutti i filoni"},...filoni.map(f=>({v:f,nome:f}))],"t")}</div>`:''}
+   <div class="levels" id="livelli"></div><p class="src" id="soon" style="margin-top:18px" hidden>Le unità grigie sono in preparazione.</p>`;
+  disegna('t');
+  const m=app.querySelector('#fl');if(m)m.addEventListener('change',()=>disegna(m.dataset.v));
 }
