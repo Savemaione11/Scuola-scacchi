@@ -6,6 +6,7 @@ import {disponibile,carica} from "./lessons/index.js";
 import {startLesson} from "./lesson.js";
 import {img3d} from "../../core/icons.js";
 import {proponi} from "../allenamento/api.js";
+import {scelta} from "../../core/menu.js";
 
 export function mount(el,ctx){
   const info=TUTTE.find(x=>x.id===ctx.sub);
@@ -82,10 +83,7 @@ function renderHome(app){
     <div class="dcol">
      <section>
       <div class="rowh"><h2>Quanto tempo hai?</h2><span class="muted" id="tot"></span></div>
-      <div class="tempo" role="group" aria-label="Minuti a disposizione">
-       ${[10,20,30,45,60].map(m=>`<button type="button" class="tchip" data-m="${m}">${m} min</button>`).join('')}
-       <label class="tlib">Altro <input id="tmin" type="number" min="5" max="180" step="5" inputmode="numeric" aria-label="Minuti"> min</label>
-      </div>
+      <div class="tempo">${scelta("tmenu",vociTempo(store.get('scuola.minuti',30)),String(store.get('scuola.minuti',30)))}</div>
       <div class="card plan" id="piano"></div>
       <p class="muted" style="margin:10px 0 0;font-size:14px">La sessione si compone da sola in base al tempo, a ciò che devi ripassare e a dove sei arrivato.</p>
      </section>
@@ -93,17 +91,14 @@ function renderHome(app){
    </div></div>`;
   const mb=new Board(app.querySelector('#mini'),{fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'});
   if(corrente)carica(corrente.id).then(u=>{const c=u.copertina||{};if(c.fen)mb.setFen(c.fen);mb.arrows=c.arrows||[];mb.hl=c.hl||[];mb.render()});
-  const pianoEl=app.querySelector('#piano'),totEl=app.querySelector('#tot'),inp=app.querySelector('#tmin');
+  const pianoEl=app.querySelector('#piano'),totEl=app.querySelector('#tot');
   const mostra=()=>{
     const m=store.get('scuola.minuti',30);
-    app.querySelectorAll('.tchip').forEach(c=>{const on=+c.dataset.m===m;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
-    if(![10,20,30,45,60].includes(m))inp.value=m;else inp.value='';
     const blocchi=componiSessione(m,{lezioneFinita:finita,passo,unita:corrente});
     totEl.textContent=`${blocchi.reduce((a,x)=>a+x.min,0)} min in tutto`;
     pianoEl.innerHTML=blocchi.map(x=>`<a href="${x.href}"><span class="ic">${ico(x.icon)}</span><span class="tx"><b>${x.titolo}</b><span>${x.nota}</span></span><span class="muted">${x.min} min</span></a>`).join('');
   };
-  app.querySelectorAll('.tchip').forEach(c=>c.onclick=()=>{store.set('scuola.minuti',+c.dataset.m);mostra()});
-  inp.onchange=()=>{const v=Math.max(5,Math.min(180,Math.round(+inp.value||0)));if(v){store.set('scuola.minuti',v)}mostra()};
+  app.querySelector('#tmenu').addEventListener('change',e=>{store.set('scuola.minuti',+e.currentTarget.dataset.v);mostra()});
   mostra();
 }
 
@@ -132,23 +127,29 @@ export function componiSessione(minuti,{lezioneFinita=false,passo=0,unita={id:'i
   return blocchi;
 }
 
+const MINUTI=[10,15,20,30,45,60,90,120];
+const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+' minuti'}));
+
 function renderMap(app){
   const progress=store.get("scuola.progress",{done:[],reviews:{}});
   const done=progress.done.length, due=Object.values(progress.reviews).filter(r=>r<=Date.now()).length;
   let h=`<p style="margin:0 0 14px"><a class="back" href="#scuola">&larr; Oggi</a></p><section class="hero"><div><div class="eyebrow">Il tuo percorso</div><h1>Dalla prima mossa al gioco da maestro</h1>
-   <p class="lead">Sette livelli, ognuno fatto di unità brevi: teoria, esercizi guidati, partite storiche e verifica. Ciò che sbagli torna in ripasso al momento giusto.</p></div>
+   <p class="lead">Sette livelli, dalle regole al gioco da maestro. Tocca un livello per aprirlo.</p></div>
    <div class="stat"><div><b>${done}/${LEVELS.reduce((a,l)=>a+l.u.length,0)}</b><span>unità completate</span></div><div><b>${due}</b><span>ripassi di oggi</span></div></div></section>
+   <details class="info"><summary>Come funziona il percorso</summary><div><p>Sette livelli, dal primo movimento dei pezzi al gioco da maestro. Ogni livello è fatto di <b>unità</b> brevi: teoria, esercizi guidati, una partita storica e una verifica.</p><p>L'unità colorata è la <b>prossima</b> da fare; quelle con il pallino verde sono già completate e puoi ripeterle. Quelle grigie sono in preparazione.</p><p>Quello che sbagli torna nel <b>ripasso</b> al momento giusto.</p></div></details>
    <div class="levels">`;
+  const telefono=matchMedia('(max-width:900px)').matches;
   let prossimaVista=false,inPreparazione=false;
   LEVELS.forEach(l=>{
-    h+=`<div class="level${l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))?' cur':''}"><div><div class="lv">Livello ${l.n}</div><h3>${l.t}</h3><p>${l.d}</p></div><div class="units">`;
+    const cur=l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)));
+    h+=`<details class="level${l.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id))&&!LEVELS.slice(0,l.n).some(m=>m.u.some(([,id])=>disponibile(id)&&!progress.done.includes(id)))?' cur':''}"${cur||!telefono?' open':''}><summary><span class="lvt"><span class="lv">Livello ${l.n}</span><h3>${l.t}</h3><p>${l.d}</p></span><small>${unitaFatte(l,progress)}/${l.u.length}</small></summary><div class="units">`;
     l.u.forEach(([name,id])=>{
       const d=progress.done.includes(id);
  /* solo la prossima da fare è piena di colore; le altre sono sobrie, così la mappa si legge */
       if(disponibile(id)){const nx=!d&&!prossimaVista;if(nx)prossimaVista=true;h+=`<a class="unit ${d?'done':nx?'live next':'live'}" href="#scuola/${id}"><span class="dot"></span>${name}<small>${d?'ripeti':nx?'prossima':''}</small></a>`}
       else{inPreparazione=true;h+=`<span class="unit soon" title="In preparazione"><span class="dot"></span>${name}</span>`}
     });
-    h+='</div></div>';
+    h+='</div></details>';
   });
   h+=`</div>${inPreparazione?'<p class="src" style="margin-top:18px">Le unità grigie sono in preparazione.</p>':''}`;
   app.innerHTML=h;
