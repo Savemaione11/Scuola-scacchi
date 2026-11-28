@@ -64,10 +64,14 @@ const MATERIALE={"matto-donna-re":"Q/","matto-torre-re":"R/","matto-due-torri":"
 
 /* Diagrammi scritti a mano per gli argomenti di base (posizione e, se c'è, la sequenza dell'anteprima). */
 const MANUALI={
-  "storia-scuole-italiana-spagnola":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","f3g5","d7d5","e4d5","f6d5","g5f7"]},
+  "storia-medioevo":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["g1f3","g8f6","b1c3","b8c6","f3e5","c6e5"]},
+  "storia-automa-turco":{f:"k7/8/8/8/8/8/8/K1N5 w - - 0 1",m:["c1a2","a8b8","a2b4","b8c8","b4a6","c8d8","a6b8","d8e8","b8c6","e8f8","c6d8","f8g8","d8e6","g8h8","e6f8","h8g7","f8h7","g7g8","h7g5"]},
+  "movimento-pezzi":{f:"4k3/8/8/8/3N4/8/8/4K3 w - - 0 1",m:["d4e6","e8e7","e6c5","e7d6","c5e4","d6e6"]},
+  "notazione":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1b5","a7a6"]},
+  "valore-delle-case":{f:"N3k3/8/8/8/4N3/8/8/4K3 w - - 0 1",m:[]},
+  "regole-di-torneo":{f:"r3k2r/pppq1ppp/8/8/8/8/PPPQ1PPP/R3K2R w KQkq - 0 1",m:["e1g1","e8c8"]},
   "scacchiera":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:[]},
-  "movimento-pezzi":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["g1f3","b8c6","e2e4","e7e5","f1b5"]},
-  "notazione":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4"]},
+  "storia-scuole-italiana-spagnola":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","f3g5","d7d5","e4d5","f6d5","g5f7"]},
   "valore-pezzi":{f:"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",m:["f3e5","c6e5","d2d4","e5c6"]},
   "patta":{f:"7k/8/5QK1/8/8/8/8/8 w - - 0 1",m:["f6f7"]},
   "matto-donna-re":{f:"6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1",m:["d1d8"]},
@@ -77,11 +81,9 @@ const MANUALI={
   "matto-alfiere-cavallo":{f:"7k/4N3/6K1/8/8/8/1B6/8 w - - 0 1",m:["b2e5"]},
   "sviluppo-centro":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5","d2d3","g8f6"]},
   "arrocco-sicurezza":{f:"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",m:["e1g1","e8g8"]},
-  "valore-delle-case":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","d7d5","e4d5","d8d5","b1c3"]},
-  "regole-di-torneo":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["d2d4","g8f6","c2c4","e7e6"]}
 };
 /* argomenti la cui scheda usa il disegno della sezione invece della scacchiera (la posizione iniziale si ripeterebbe) */
-const ARTE=new Set(["scacchiera","movimento-pezzi","notazione","regole-di-torneo","valore-delle-case"]);
+const ARTE=new Set([]);
 /* Puzzle Lichess (CC0) scelti per argomenti senza un tema Lichess nei file di Allenamento. */
 const LICHESS_EXTRA=fs.existsSync(D+"esempi-lichess.json")?JSON.parse(fs.readFileSync(D+"esempi-lichess.json","utf8")):{};
 const RATING=[700,900,1100,1350,1650,1950,2250];
