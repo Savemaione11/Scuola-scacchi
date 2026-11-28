@@ -3045,5 +3045,1445 @@
    "112": "Un'imprecisione: dopo 56...Te7 passa in vantaggio il Bianco (circa 8,4 pedoni). Meglio era e5, con la continuazione dxe5 Te7 Txe7: il Nero avrebbe tenuto la posizione migliore."
   },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+ },
+ {
+  "id": "greco-l1",
+  "titolo": "Greco, linea 1",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxa1 Bxf7+ Kf8 Bg5 Ne7 Ne5 Bxd4 Bg6 d5 Qf3+ Bf5 Bxf5 Bxe5 Be6+ Bf6 Bxf6 gxf6 Qxf6+ Ke8 Qf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l2",
+  "titolo": "Greco, linea 2",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxd4 Bxf7+ Kf8 Bg5 Bf6 Rae1 Ne7 Bh5 Ng6 Ne5 Nxe5 Rxe5 g6 Bh6+ Bg7 Rf5+ gxf5 Qf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l3",
+  "titolo": "Greco, linea 3",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Nxe4 Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ d5 Ne5+ Kg8 Qxb4 Qf6 O-O c5 Qb5 b6 Qe8+ Qf8 Qc6 Ba6 Qxd5+ Qf7 Qxf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l4",
+  "titolo": "Greco, linea 4",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb6 e5 Ng8 d5 Nce7 d6 Nc6 Qd5 Nh6 Bxh6 Rf8 Bxg7 Nb4 Qd2 Rg8 Bf6",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l5",
+  "titolo": "Greco, linea 5",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 Bb6 dxe5 Nxe4 Qd5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l6",
+  "titolo": "Greco, linea 6",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 Ng5 O-O d3 h6 h4 hxg5 hxg5 Nh7 Qh5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l7",
+  "titolo": "Greco, linea 7",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kd7 Bxg5 Qg7 Be6+ Kxe6 Qe8+ Nge7 d5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l8",
+  "titolo": "Greco, linea 8",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kd7 Bxg5 Qf8 Bf7 Nce7 dxe5 h6 Bh4 Rh7 e6+ Kc6 Be8+ Qxe8 Qxe8+",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l9",
+  "titolo": "Greco, linea 9",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kd8 Bxg5 Nf6 Qh6 Rf8 f4 exd4 e5 dxc3+ Kh1 cxb2 exf6 bxa1=Q fxe7+ Nxe7 Qxf8+ Kd7 Bb5+ Nc6 Qe7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l10",
+  "titolo": "Greco, linea 10",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kf8 Bxg5 Qe8 Qf3+ Kg7 Bxg8 Rxg8 Qf6#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l11",
+  "titolo": "Greco, linea 11",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O Bxc3 bxc3 Nxe4 Re1 d5 Rxe4+ dxe4 Ng5 O-O Qh5 h6 Nxf7 Qf6 Nxh6+ Kh8 Nf7+ Kg8 Qh8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l12",
+  "titolo": "Greco, linea 12",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Re1 O-O c3 Qe7 d4 exd4 e5 Ng4 cxd4 Nxd4 Nxd4 Qh4 Nf3 Qxf2+ Kh1 Qg1+ Nxg1 Nf2#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l13",
+  "titolo": "Greco, linea 13",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Re1 O-O c3 Re8 d4 exd4 e5 Ng4 Bg5 Nxf2 Bxd8 Nxd1 Rxd1 dxc3+ Kf1 cxb2 Nbd2 bxa1=Q Rxa1 Nxd8",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l14",
+  "titolo": "Greco, linea 14",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Re1 O-O c3 Re8 d4 exd4 e5 Ng4 Bg5 Nxf2 Qb3 dxc3 Bxd8 cxb2 Nc3 Nd1+ Kf1 bxa1=Q Rxd1 Qxd1+ Nxd1 Nxd8",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l15",
+  "titolo": "Greco, linea 15",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6 d4 f6 f4 Nd7 Nc3 dxe5 Nd5 Qd6 dxe5 fxe5 fxe5 Qc6 Bb5 Qc5 Be3 Qxb5 Nxc7+ Kd8 Nxb5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l16",
+  "titolo": "Greco, linea 16",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bh5 c3 Nf6 d3 Be7 Be3 O-O g4 Bg6 Nh4 c6 Nxg6 hxg6 h4 b5 Bb3 a5 a4 b4 h5 gxh5 g5 Ng4 Rxh5 Nxe3 Rh8+ Kxh8 Qh5+ Kg8 g6 Re8 Qh7+ Kf8 Qh8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l17",
+  "titolo": "Greco, linea 17",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 Nxe4 Bxf7+ Kd7 Qxb7 Ng5 Bd5 Na6 Qc6+ Ke7 Qxa8",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l18",
+  "titolo": "Greco, linea 18",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bxf3 Qxf3 Qf6 Qb3 b6 Nc3 c6 Nd5 Qd8 Nxb6 Qxb6 Bxf7+ Kd7 Bxg8 d5 exd5 Qxb3 dxc6+ Nxc6 Bxb3",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l19",
+  "titolo": "Greco, linea 19",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 d6 h3 Nf6 c3 Nxe4 Qa4+ c6 Qxe4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l20",
+  "titolo": "Greco, linea 20",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 O-O c6 Re1 Bd7 d4 Kd6 Rxe5 Ng6 Nxd5 Nxe5 dxe5+ Kc5 Qa3+ Kxc4 Qd3+ Kc5 b4#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l21",
+  "titolo": "Greco, linea 21",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Qf6 Bc4 Qg6 O-O Qxe4 Bxf7+ Kxf7 Ng5+ Ke8 Nxe4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l22",
+  "titolo": "Greco, linea 22",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Qf6 Bc4 Qg6 O-O Qxe4 Bxf7+ Ke7 Re1 Qf4 Rxe5+ Kxf7 d4 Qf6 Ng5+ Kg6 Qd3+ Kh6 Nf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l23",
+  "titolo": "Greco, linea 23",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 Qf6 Bc4 Qg6 O-O Qxe4 Bxf7+ Ke7 Re1 Qf4 Rxe5+ Kd8 Re8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l24",
+  "titolo": "Greco, linea 24",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ Kg6 Qf5+ Kh6 d4+ g5 h4 Kg7 Qf7+ Kh6 hxg5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l25",
+  "titolo": "Greco, linea 25",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e6 d4 Nf6 Bd3 Nc6 Nf3 Be7 h4 O-O e5 Nd5 Bxh7+ Kxh7 Ng5+ Bxg5 hxg5+ Kg8 Qh5 f5 g6 Re8 Qh8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l26",
+  "titolo": "Greco, linea 26",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Bb4+ Nc3 Bxc3+ bxc3 Nc6 Bd3 Nge7 f4 Nf5 Nf3 O-O g4 Nh4 O-O Nxf3+ Qxf3 Bd7 Qh3 g6 f5 exf5 gxf5 gxf5 Rxf5 Bxf5 Bxf5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l27",
+  "titolo": "Greco, linea 27",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be3 c4 b3 b5 a4 a6 axb5 axb5 Rxa8 Qxa8 bxc4 dxc4 Be2 Nge7 O-O Nd5 Bd2 Be7 Ng5 Bxg5 Bxg5 O-O Bf3 Na5 Bxd5 Qxd5 f4 Bc6 Qd2 Nb3 Qc2 Nxd4 cxd4 Qxd4+ Kh1 Be4 Qc3 Qc5 Nd2 Bd3 Rc1 Rc8 Nb3 cxb3 Qxc5 Rxc5 Rxc5 h6 Rc3 b2 Rb3 b1=Q+ Rxb1 Bxb1 Be7 Kh7 g4 Be4+ Kg1 Bf3 h3 h5 g5 Kg6 Kf2 Bd5 Ke3 h4 Kf2 Kf5 Ke3 Bg2 Bf8 g6 Bb4 Bxh3 Be1 Kg4 Bd2 Bg2 Kf2 h3 Bc1 Bd5 Kg1 Kg3 Be3 h2+ Kf1 h1=Q+",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l28",
+  "titolo": "Greco, linea 28",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 b6 d4 Bb7 Bd3 Nc6 Be3 g6 f4 Bg7 Nf3 Nf6 c4 O-O Nc3",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l29",
+  "titolo": "Greco, linea 29",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 b6 d4 Bb7 Bd3 f5 exf5 Bxg2 Qh5+ g6 fxg6 Nf6 gxh7+ Nxh5 Bg6#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l30",
+  "titolo": "Greco, linea 30",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 b6 d4 Bb7 Bd3 g6 f4 Bg7 Be3 Nc6 Nf3 Nf6 c4 O-O Nc3 e6 e5 Ne8 g4 d5 cxd5 exd5 h4 a6 h5 b5 hxg6 hxg6 Qe2 b4 Qh2 bxc3 Qh7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l31",
+  "titolo": "Greco, linea 31",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 c5 b4 cxb4 d4 e6 a3 bxa3 c4 Bb4+ Bd2 Bxd2+ Qxd2 d5 e5 dxc4 Bxc4 Nc6 Ne2 Nge7 Rxa3 O-O O-O Nf5 Rd3 a6 f4 b5 Bb3 a5 g4 Nh6 h3 a4 Bc2 b4 f5 exf5 g5 b3 Bd1 Qa5 Qf4 Qb5 Rg3 Bd7 gxh6 g6 Qg5 f6 exf6 Rf7 Nf4 Nxd4 Nxg6 Ne6 Ne7+ Kh8 Qg7+ Nxg7 fxg7+ Rxg7 hxg7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l32",
+  "titolo": "Greco, linea 32",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 c5 b4 cxb4 d4 e6 a3 bxa3 Bxa3 Bxa3 Rxa3 Nc6 c4 Nf6 e5 Ng8 f4 Nh6 Nf3 O-O d5 exd5 cxd5 Ne7 d6 Ng6 Qd2 Qb6 Nc3 Nf5 Nd5 Qb1+ Kf2 b6 Rg1 Qe4 Nc7 Rb8 Bd3",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l33",
+  "titolo": "Greco, linea 33",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 c5 f4 Nc6 Nf3 d6 Bc4 Nh6 O-O Bg4 c3 e6 h3 Bxf3 Qxf3 Qd7 d3 O-O-O f5 Ne5 Qe2 Nxc4 Bxh6 Na5 b4 Nc6 Bd2 exf5 exf5 f6 b5 Ne7 Qe6 Qxe6 fxe6 Ng6 d4 d5 Be3 c4 Bc1 Re8 Re1 Bd6 a4 Nf8 Nd2 Nxe6 Nf3 g5 Nh2 h5 a5 Rhg8 a6 b6 Nf1 f5 Ne3 Nc7 Rf1 f4 Nd1 Ne6 Ra2 g4 Nf2 f3 hxg4 hxg4 Nh1",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l34",
+  "titolo": "Greco, linea 34",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 c5 f4 e6 Nf3 Nc6 c3 d5 e5 Be7 d4 c4 Be2 Bh4+ g3 Be7 Be3 Bd7 Nbd2 Nh6 b3 b5 a4 a6 axb5 axb5 b4 O-O O-O Nf5 Bf2 Rxa1 Qxa1 Nxb4 cxb4 Bxb4 Qb1 Qa5 Qc2 Bc3 h3",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l35",
+  "titolo": "Greco, linea 35",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "f4 e5 fxe5 Qh4+ g3 Qe4 Nf3 Nc6 Nc3 Qf5 e4 Qe6 d4 Qe7 Bg5 Qb4 a3 Qxb2 Na4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l36",
+  "titolo": "Greco, linea 36",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Qh5 Qe7 Nc3 c6 Nf3 Nf6 Qxe5 Bxf2+ Kxf2 Ng4+ Kf1 Nxe5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l37",
+  "titolo": "Greco, linea 37",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Nf6 Nc3 c6 Qf3 b5 Bb3 b4 Na4 d5 d3 h6 Ne2 d4 Ng3 Bg4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l38",
+  "titolo": "Greco, linea 38",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Nf6 f4 Nxe4 Nf3 exf4 O-O Bc5+ d4 Bb6 Re1 f5 Nc3 Qe7 Bd5 c6 Bxe4 Qf6 Bxf5+ Kd8 Ne4 Qh6 g3 Na6 Nd6 Qxd6 Ne5 Qf6 Qh5 g6 Bxg6 hxg6 Qxh8+ Qxh8 Nf7+ Kc7 Bxf4+ d6 Bxd6+ Kd7 Re7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l39",
+  "titolo": "Greco, linea 39",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Qe2 d6 c3 Nc6 f4 exf4 Nf3 g5 h4 g4 Ng5 Nh6 d4 Bb6 Bxf4 Qe7 Rf1 f6 Nd2 fxg5 Bxg5 Qg7 Qe3 Ng8 Bf7+ Kd7 Qf4 Nge7 Qxg4+ Kd8 Bxe7+ Nxe7 Qxg7",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l40",
+  "titolo": "Greco, linea 40",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 Bxg1 Rxg1 exf4 d4 Qh4+ g3 fxg3 Rxg3 Nf6 Nc3 Nh5 Bxf7+ Kxf7 Bg5 Nxg3 Qf3+ Kg6 Bxh4 Nh5 Qf5+ Kh6 Qg5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l41",
+  "titolo": "Greco, linea 41",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 exf4 Nf3 g5 h4 f6 hxg5 fxg5 Nc3 c6 d4 g4 Nh4 Bxd4 Nf5 Bxc3+ bxc3 Qf6 Bxf4 Qxc3+ Kf2 b5 Bb3 a5 Nd6+ Kd8 Qxg4 Ne7 Nf7+ Ke8 Qh5 Qd4+ Kf3 Qc3+ Ke2 Rf8 Nd6+ Kd8 Qe8+ Rxe8 Nf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l42",
+  "titolo": "Greco, linea 42",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 exf4 Nf3 g5 d4 Bb4+ c3 Ba5 h4 f6 hxg5 fxg5 g3 g4 Ne5 f3 Qe3 Nf6 Ng6 Qg7 Nxh8 Qxh8 e5 Ng8 Qg5 Ne7 Qh5+ Kd8 Qxh7 Qxh7 Rxh7 d6 e6 d5 Rh8+ Ng8 Bg5+ Ke8 Rxg8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l43",
+  "titolo": "Greco, linea 43",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 exf4 Nf3 Nf6 d4 Bb4+ c3 Ba5 e5 Nh5 O-O O-O Ne1 Qh4 Nd3 g5 Nd2 c6 Ne4 Kh8 Nd6 Na6 Nf5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l44",
+  "titolo": "Greco, linea 44",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 Bg7 d4 d6 Nc3 c6 h4 h6 hxg5 hxg5 Rxh8 Bxh8 Ne5 dxe5 Qh5 Qf6 dxe5 Qg7 e6 Nf6 exf7+ Kf8 Bxf4 Nxh5 Bd6#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l45",
+  "titolo": "Greco, linea 45",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 Bg7 h4 g4 Ng5 Nh6 d4 d6 Bxf4 Qe7 O-O f6 c3 fxg5 Bxg5 Qd7 Qd2 Ng8 Bf7+ Kf8 Be6+ Ke8 Bxd7+",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l46",
+  "titolo": "Greco, linea 46",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Qh4+ Kf1 Nh6 d4 d6 Nd3 f3 g3 Qh3+ Kf2 Qg2+ Ke3 Ng8 Nf4 Bh6 Bf1 Qxh1 Bb5+ c6 Bxc6+ bxc6 Qxh1",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l47",
+  "titolo": "Greco, linea 47",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Qh4+ Kf1 Nf6 Bxf7+ Kd8 d4 Nxe4 Qe2 Ng3+ hxg3 Qxh1+ Kf2 fxg3+ Kxg3 Qxc1 Nc6+ Nxc6 Qe8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l48",
+  "titolo": "Greco, linea 48",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Nh6 Nxg4 Qh4+ Nf2 d5 Bxd5 Bg4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l49",
+  "titolo": "Greco, linea 49",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Nh6 Nxg4 Nxg4 Qxg4 d5 Qxf4 dxc4 Qe5+ Be6 Qxh8 Qh4+ Kf1 Qf4+ Kg1 Qxe4 h3 Bd5 Qg8 f5 Qg3 f4 Qf3 Qe1+ Qf1 Bc5+ Kh2 Qg3#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l50",
+  "titolo": "Greco, linea 50",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 h5 Bc4 Nh6 d4 Be7 Bxf4 Bxh4+ g3 Bg5 Rxh5 Bxf4 gxf4 d6 Nxg4 Bxg4 Qxg4 Nxg4 Rxh8+ Ke7 Rxd8 Kxd8 Bxf7 Nc6 c3 Ke7 Bb3 Ne3 Kf2 Ng4+ Kf3",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l51",
+  "titolo": "Greco, linea 51",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 h6 Bc4 g5 h4 f6 Nxg5 fxg5 Qh5+ Ke7 Qf7+ Kd6 Qd5+ Ke7 Qe5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l52",
+  "titolo": "Greco, linea 52",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 Ne7 h4 h5 Bc4 Ng6 Ng5 Ne5 Bb3 f6 Nh3 Ng6 d4 Nxh4 Nxf4 g5 Rxh4 gxh4 Ng6 Rh7 Bg8 Rg7 Qxh5 Rxg8 Ne5+ Ke7 Qf7+ Kd6 Nc4+ Kc6 Qd5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l53",
+  "titolo": "Greco, linea 53",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 Ne7 h4 h5 Bc4 Ng6 Ng5 Ne5 Bb3 f6 Nh3 g5 hxg5 fxg5 d4 Nf7 g3 fxg3 Bxf7+ Kxf7 Nxg5+ Ke8 Rxh5 Rxh5 Qxh5+ Ke7 Qf7+ Kd6 Qd5+ Ke7 Qe5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l54",
+  "titolo": "Greco, linea 54",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 Ne7 h4 h5 Bc4 Ng6 Ng5 Ne5 Bb3 f6 Nh3 g5 hxg5 fxg5 d4 Ng6 g3 fxg3 Nxg5 g2 Bf7+ Ke7 Rg1 Nh4 Bxh5 Bg7 Qg4 Bxd4 Qxh4 Rxh5 Qxh5 Bxg1 Qf7+ Kd6 Qd5+ Ke7 Qe5+ Kf8 Qh8+ Ke7 Qg7+ Kd6 Nf7+",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l55",
+  "titolo": "Greco, linea 55",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 f6 Nxg5 fxg5 Qh5+ Ke7 Qxg5+ Ke8 Qh5+ Ke7 Qe5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l56",
+  "titolo": "Greco, linea 56",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Bxf7+ Kxf7 Ne5+ Ke6 Qxg4+ Kxe5 Qf5+ Kd6 d4 Bg7 Bxf4+ Ke7 Bg5+ Bf6 e5 Bxg5 Qxg5+ Ke8 Qh5+ Ke7 O-O Qe8 Qg5+ Ke6 Rf6+ Nxf6 Qxf6+ Kd5 Nc3+ Kxd4 Qf4+ Kc5 b4+ Kc6 Qc4+ Kb6 Na4#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l57",
+  "titolo": "Greco, linea 57",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qg4 Bxf7+ Kxf7 Ne5+ Kf8 Nxg4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l58",
+  "titolo": "Greco, linea 58",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qh6 g3 Qh3+ Kf2 fxg3+ hxg3 Qg4 Bxf7+ Kf8 Rh4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l59",
+  "titolo": "Greco, linea 59",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qe7 Bxf4 Qxe4 Bxf7+ Kf8 Bg3 Nh6 Nc3 Qe7 Bb3 c6 Qd3 d5 Re1 Qf7 Bd6+ Kg8 Re7 Qf6 Nxd5 Qxd6 Nf6+ Kf8 Re8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l60",
+  "titolo": "Greco, linea 60",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qe7 Bxf4 Qxe4 Bxf7+ Kf8 Bg3 Nh6 Nc3 Qe7 Bb3 c6 Qd3 d5 Re1 Qf6 Bh4 Qg6 Be7+ Kg8 Qxg6 hxg6 Nxd5 cxd5 Bxd5+ Kh7 Ng5#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l61",
+  "titolo": "Greco, linea 61",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qh6 g3 Qh3+ Kf2 fxg3+ hxg3 Bxf3 Bxf7+ Kd8 Qxf3 Qd7 Rxh7 Rxh7 Bxg8 Rh2+ Kg1 Rxc2 Qxf8+ Qe8 Bg5+ Kd7 Be6+ Qxe6 Qd8+ Kc6 d5+ Qxd5 exd5+ Kxd5 Nc3+ Ke5 Qe8+ Kd4 Qe4+ Kc5 Be3#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l62",
+  "titolo": "Greco, linea 62",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qf6 e5 Qh6 g3 Qh3+ Kf2 fxg3+ hxg3 Bxf3 Qxf3 Qd7 Qxb7 Qc6 Bb5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l63",
+  "titolo": "Greco, linea 63",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qh6 g3 g5 h4 f6 e5 dxe5 dxe5 fxe5 Qd5 Bxf3 Qxf3 c6 hxg5 Qxg5 gxf4 exf4 Bxf4 Qf6 Nc3 Bh6 Re1+ Kf8 Bxh6+ Nxh6 Qxf6+ Nf7 Qxf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l64",
+  "titolo": "Greco, linea 64",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qh6 g3 g5 h4 f6 e5 dxe5 dxe5 fxe5 Qd5 Bxf3 Qxf3 c6 hxg5 Qxg5 gxf4 exf4 Bxf4 Qf6 Nc3 Bd6 Re1+ Kd8 Rd1",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l65",
+  "titolo": "Greco, linea 65",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Be7 d4 Bh4+ Kf1 g5 g3 fxg3 hxg3 Bxg3 Qh5 Qf6+ Nf3 d6 Bxg5 Qg6 Qxg6 fxg6 Bxg8 Rxg8 Kg2",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l66",
+  "titolo": "Greco, linea 66",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 exf4 Bc4 Ne7 Qf3 Ng6 d4 Qh4+ g3 fxg3 Bxf7+ Kd8 hxg3 Qf6 Qxf6+ gxf6 Bxg6",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l67",
+  "titolo": "Greco, linea 67",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 Nf6 Nc3 exf4 d4 Bb4 Bd3 Qe7 Qe2 Nc6 e5 Nxd4 exf6 Nxe2 fxe7 Nxc3 a3 Ba5 Bd2",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l68",
+  "titolo": "Greco, linea 68",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 d5 exd5 Qxd5 Nc3 Qe6 Nf3 exf4+ Kf2 Bc5+ d4 Bd6 Bb5+ Kf8 Re1 Qf5 Re8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l69",
+  "titolo": "Greco, linea 69",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 Bc5 Nf3 d6 c3 Qe7 d4 exd4 cxd4 Qxe4+ Kf2 Bb4 a3 Ba5 b4 Bb6 Bb5+ Kf8 Re1 Qf5 Re8#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l70",
+  "titolo": "Greco, linea 70",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 f5 Nxe5 Qe7 Qh5+ g6 Nxg6 Qxe4+ Kd1 Nf6 Qh3 hxg6 Qxh8 Ng4 Qh4 Ne3+ dxe3 Qxh4",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l71",
+  "titolo": "Greco, linea 71",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 f5 Nxe5 Qe7 Qh5+ g6 Nxg6 Qxe4+ Kd1 Nf6 Qh3 hxg6 Qxh8 Ng4 d3 Nxf2+ Kd2 Qg4 Be2 Qf4+ Kc3 Qb4#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l72",
+  "titolo": "Greco, linea 72",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Nf3 f5 exf5 e4 Ne5 Nf6 g4 d6 Nc4 h6 Bg2 d5 Ne3 d4 Nc4 b5 Nca3 a6 d3 Bb7 dxe4 Nxe4 Nd2 Bb4 c3 dxc3 Nxe4 cxb2+ Bd2 Bxd2+ Nxd2 Bxg2 Rg1 bxa1=Q Qxa1 O-O Rxg2 Qe7+ Kf1 Qxa3",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l73",
+  "titolo": "Greco, linea 73",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 f5 Bxg8 Rxg8 Qh5+ g6 Qxh7 Rg7 Qh8 Qg5 Qh3 fxe4 Nc3 Qf5 Qe3 Rf7 Nh3 d5 Nxd5 Nc6 c3 Be6 c4 Nd4 Qc3 Qg4 O-O Ne2+",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l74",
+  "titolo": "Greco, linea 74",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 f4 f5 exf5 Qh4+ g3 Qe7 Qh5+ Kd8 fxe5 Qxe5+ Be2 Nf6 Qf3 d5 g4 h5 h3 hxg4 hxg4 Rxh1 Qxh1 Qg3+ Kd1 Nxg4 Qxd5+ Bd7 Nf3 Nf2+ Ke1 Nd3+ Kd1 Qe1+ Nxe1 Nf2#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l75",
+  "titolo": "Greco, linea 75",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l76",
+  "titolo": "Greco, linea 76",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "d4 d5 c4 dxc4 e4 b5 a4 c6 axb5 cxb5 b3 a5 bxc4 b4 d5 e6 Nd2 exd5 exd5 Bc5 Nb3 Bb6 c5 Qe7+ Qe2 Qxe2+ Bxe2 Bd8 Bb5+ Kf8 c6 Bb6 Be3 Bxe3 fxe3 Nf6 d6 g6 d7 Bxd7 cxd7 Nbxd7 Bxd7 Nxd7 Rxa5",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-l77",
+  "titolo": "Greco, linea 77",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "d4 d5 c4 c5 dxc5 Qa5+ Qd2 Qxd2+ Nxd2 dxc4 Nxc4 e6 Nd6+ Bxd6 cxd6 Nf6 f3 O-O e4 e5 b3 Rd8 Ba3 Ne8 Rd1 Be6 Bc4 Bd7 g3 b5 Bd5 Bc6 Bc5 Bxd5 Rxd5 Nd7 b4 a5 a3 axb4 axb4 Ra1+ Kf2 Rc1 Kg2 Nxc5 bxc5 b4 Ne2 Rc2 Kf2 b3 Rb1 b2 Ke1 f6 Kd1 Rc4 Rxb2 Kf7 Rb7+ Ke6 Re7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-p1",
+  "titolo": "Greco, partita 1",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 d4 Bb6 dxe5 Nxe4 Qd5 Nxf2 Qxf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-p2",
+  "titolo": "Greco, partita 2",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 Ng5 O-O d3 h6 h4 hxg5 hxg5 Nh7 Qh5 Re8 Qxf7+ Kh8 g6 Rf8 Rxh7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+ },
+ {
+  "id": "greco-p3",
+  "titolo": "Greco, partita 3",
+  "bianco": "Bianco",
+  "nero": "Nero",
+  "luogo": "Scuola italiana",
+  "anno": 1625,
+  "livello": 3,
+  "temi": [
+   "Attacco",
+   "Sviluppo"
+  ],
+  "argomento": "storia-scuole-italiana-spagnola",
+  "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
+  "mosse": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxa1 Bxf7+ Kf8 Bg5 Ne7 Ne5 Bxd4 Bg6 d5 Qf3+ Bf5 Bxf5 Bxe5 Be6+ Bf6 Bxf6 gxf6 Qxf6+ Ke8 Qf7#",
+  "note": {},
+  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
  }
 ]
