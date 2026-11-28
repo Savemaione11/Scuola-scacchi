@@ -1,0 +1,3706 @@
+{
+  "fonti": [
+    {
+      "id": "f001",
+      "titolo": "The Book of Chess",
+      "autore": "Hyacinth R. Agnel",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture",
+        "storia"
+      ],
+      "nota": "Manuale ottocentesco che passa dalle mosse alle aperture attraverso partite e problemi. Utile per confrontare l’ordine didattico storico con quello moderno.",
+      "pagine": 546,
+      "argomentiCorrelati": [
+        "movimento-pezzi",
+        "aperture-prime"
+      ]
+    },
+    {
+      "id": "f002",
+      "titolo": "American Chess-Nuts",
+      "autore": "",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo",
+        "storia"
+      ],
+      "nota": "Grande raccolta americana di problemi. I gruppi per numero di mosse aiutano a separare l’esercizio di soluzione dallo studio della composizione.",
+      "pagine": 649,
+      "argomentiCorrelati": [
+        "problemistica",
+        "matto-in-tre"
+      ]
+    },
+    {
+      "id": "f003",
+      "titolo": "Traitte du jeu royal des echecs",
+      "autore": "Asperling de Rarogne",
+      "lingua": "fr",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "aperture"
+      ],
+      "nota": "Trattato francese antico da leggere come documento sul lessico, sui precetti e sull'insegnamento del gioco nella sua epoca.",
+      "pagine": 111,
+      "argomentiCorrelati": [
+        "storia-nuovi-scacchi"
+      ]
+    },
+    {
+      "id": "f004",
+      "titolo": "Chess History and Reminiscences",
+      "autore": "Henry Edward Bird",
+      "lingua": "en",
+      "tipo": "storia",
+      "sezioni": [
+        "storia",
+        "mente"
+      ],
+      "nota": "Ricordi dei circoli e delle competizioni ottocentesche. Le pagine sulle origini riflettono lo stato della ricerca dell’autore.",
+      "pagine": 170,
+      "argomentiCorrelati": [
+        "storia-ottocento"
+      ]
+    },
+    {
+      "id": "f005",
+      "titolo": "Chess Openings",
+      "autore": "Henry Edward Bird",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture",
+        "storia"
+      ],
+      "nota": "Analisi tabulari e partite d’epoca. Serve a osservare come cambiavano i nomi e la considerazione delle aperture.",
+      "pagine": 220,
+      "argomentiCorrelati": [
+        "preparazione-aperture"
+      ]
+    },
+    {
+      "id": "f006",
+      "titolo": "CSC · Lezione 01 · Il Pedone e le coordinate",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti"
+      ],
+      "nota": "Usa le coordinate per spiegare l’avanzata e la cattura del pedone.",
+      "pagine": 8
+    },
+    {
+      "id": "f007",
+      "titolo": "CSC · Lezione 02 · Gioco di Pedoni e previsione",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "calcolo"
+      ],
+      "nota": "Prima della spinta individua la risposta avversaria in una posizione con soli pedoni.",
+      "pagine": 7
+    },
+    {
+      "id": "f008",
+      "titolo": "CSC · Lezione 03 · La Torre",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "pezzi"
+      ],
+      "nota": "Distingui colonna e traversa, poi cerca gli ostacoli sulle due linee.",
+      "pagine": 9
+    },
+    {
+      "id": "f009",
+      "titolo": "CSC · Lezione 04 · L’Alfiere",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "pezzi"
+      ],
+      "nota": "Controlla quali diagonali può seguire l’Alfiere e quali case non potrà raggiungere.",
+      "pagine": 7
+    },
+    {
+      "id": "f010",
+      "titolo": "CSC · Lezione 05 · La Donna",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "pezzi"
+      ],
+      "nota": "Dai un nome al tipo di linea prima di muovere la Donna.",
+      "pagine": 6
+    },
+    {
+      "id": "f011",
+      "titolo": "CSC · Lezione 06 · Il Cavallo",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "pezzi"
+      ],
+      "nota": "Riconosci le case di arrivo anche se ci sono pezzi tra partenza e arrivo.",
+      "pagine": 7
+    },
+    {
+      "id": "f012",
+      "titolo": "CSC · Lezione 07 · Il Re",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti"
+      ],
+      "nota": "Per ogni destinazione verifica che la casa non sia attaccata.",
+      "pagine": 6
+    },
+    {
+      "id": "f013",
+      "titolo": "CSC · Lezione 08 · Scacco e scacco matto",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "matti"
+      ],
+      "nota": "Individua se il Re può spostarsi, se la minaccia può essere catturata o se si può interporre un pezzo.",
+      "pagine": 9
+    },
+    {
+      "id": "f014",
+      "titolo": "CSC · Lezione 09 · Stallo e altre patte",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti"
+      ],
+      "nota": "Verifica prima lo scacco e poi l’assenza di mosse legali.",
+      "pagine": 5
+    },
+    {
+      "id": "f015",
+      "titolo": "CSC · Lezione 10 · Arrocco",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti"
+      ],
+      "nota": "Controlla storia dei pezzi, case libere e case attraversate dal Re.",
+      "pagine": 6
+    },
+    {
+      "id": "f016",
+      "titolo": "CSC · Lezione 11 · Notazione e pezzo toccato",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "mente"
+      ],
+      "nota": "Rigioca una linea breve e scrivila sul formulario. Per la regola da torneo consulta il regolamento FIDE.",
+      "pagine": 8
+    },
+    {
+      "id": "f017",
+      "titolo": "CSC · Lezione 12 · Valore dei pezzi",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti"
+      ],
+      "nota": "Conta il materiale prima e dopo una sequenza di due catture.",
+      "pagine": 5
+    },
+    {
+      "id": "f018",
+      "titolo": "CSC · Lezione 13 · Cominciare la partita",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "aperture"
+      ],
+      "nota": "Per ogni mossa indica quale pezzo entra in gioco o quale casa centrale viene controllata.",
+      "pagine": 7
+    },
+    {
+      "id": "f019",
+      "titolo": "CSC · Lezione 14 · Matto dell’ultima traversa",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "matti"
+      ],
+      "nota": "Prima di dare scacco individua come il Re potrebbe lasciare la traversa.",
+      "pagine": 6
+    },
+    {
+      "id": "f020",
+      "titolo": "CSC · Lezione 15 · Matti semplici di Donna",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "matti"
+      ],
+      "nota": "Cerca chi difende la Donna e chi toglie l’ultima casa di fuga.",
+      "pagine": 5
+    },
+    {
+      "id": "f021",
+      "titolo": "CSC · Lezione 16 · Matto con due Torri",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "finali",
+        "matti"
+      ],
+      "nota": "Distingui la Torre che dà scacco da quella che limita il Re.",
+      "pagine": 6
+    },
+    {
+      "id": "f022",
+      "titolo": "CSC · Lezione 17 · Attacco, difesa e matto del barbiere",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica",
+        "attacco"
+      ],
+      "nota": "Prima di attaccare f7, prova a trovare come il difensore può coprire il bersaglio guadagnando sviluppo.",
+      "pagine": 7
+    },
+    {
+      "id": "f023",
+      "titolo": "CSC · Lezione 18 · Doppio attacco di Donna",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Individua i due bersagli e chiediti se il pezzo minacciato può difendere l’altro.",
+      "pagine": 6
+    },
+    {
+      "id": "f024",
+      "titolo": "CSC · Lezione 19 · Forchetta di Cavallo",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Cerca la casa che permette la forchetta e controlla prima se il Cavallo vi si può catturare.",
+      "pagine": 6
+    },
+    {
+      "id": "f025",
+      "titolo": "CSC · Lezione 20 · Infilata",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Segui la linea oltre il pezzo che deve spostarsi.",
+      "pagine": 6
+    },
+    {
+      "id": "f026",
+      "titolo": "CSC · Lezione 21 · Inchiodatura",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Distingui un pezzo impossibilitato a muoversi da uno il cui movimento ha un costo materiale.",
+      "pagine": 6
+    },
+    {
+      "id": "f027",
+      "titolo": "CSC · Lezione 22 · Come sfruttare un’inchiodatura",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Cerca un attaccante aggiuntivo o un bersaglio che il pezzo inchiodato non difende più.",
+      "pagine": 7
+    },
+    {
+      "id": "f028",
+      "titolo": "CSC · Lezione 23 · Scoperta e scacco di scoperta",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Individua la linea liberata e il nuovo bersaglio del pezzo che si sposta.",
+      "pagine": 6
+    },
+    {
+      "id": "f029",
+      "titolo": "CSC · Lezione 24 · Rimozione e attrazione del difensore",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Stabilisci che cosa viene a mancare quando il difensore si sposta o viene catturato.",
+      "pagine": 7
+    },
+    {
+      "id": "f030",
+      "titolo": "CSC · Lezione 25 · Scrivere un’intera sequenza",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "mente"
+      ],
+      "nota": "Trascrivi la cattura e lo scacco e poi rigioca la sequenza dal formulario.",
+      "pagine": 7
+    },
+    {
+      "id": "f031",
+      "titolo": "CSC · Lezione 26 · Matto con Re e Donna",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "finali"
+      ],
+      "nota": "Riduci la zona del Re avversario e controlla lo stallo prima dell’ultima mossa.",
+      "pagine": 7
+    },
+    {
+      "id": "f032",
+      "titolo": "CSC · Lezione 27 · En passant e pedoni passati",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "fondamenti",
+        "finali"
+      ],
+      "nota": "Distingui la cattura legale al momento dalla prospettiva di promuovere.",
+      "pagine": 7
+    },
+    {
+      "id": "f033",
+      "titolo": "CSC · Lezione 28 · Aperture di 1.e4 e5",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "aperture"
+      ],
+      "nota": "Confronta lo sviluppo dei Cavalli con quello dell’Alfiere in c4.",
+      "pagine": 7
+    },
+    {
+      "id": "f034",
+      "titolo": "CSC · Lezione 29 · Matto in due e mosse forzanti",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Controlla tutte le risposte alla prima mossa.",
+      "pagine": 7
+    },
+    {
+      "id": "f035",
+      "titolo": "CSC · Lezione 30 · Matto con Re e Torre",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "lezione",
+      "sezioni": [
+        "finali"
+      ],
+      "nota": "Individua il compito dei due pezzi prima di cercare lo scacco conclusivo.",
+      "pagine": 7
+    },
+    {
+      "id": "f036",
+      "titolo": "CSC - Sample Worksheets",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "fondamenti",
+        "tattica"
+      ],
+      "nota": "Esempi di schede per consolidare le regole con un compito breve e controllabile.",
+      "pagine": 2,
+      "argomentiCorrelati": [
+        "scacchiera",
+        "doppio-attacco"
+      ]
+    },
+    {
+      "id": "f037",
+      "titolo": "CSC - Workbook 1",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "fondamenti",
+        "matti"
+      ],
+      "nota": "Quaderno per i primi esercizi sulla scacchiera, sulle mosse e sui compiti elementari.",
+      "pagine": 60,
+      "argomentiCorrelati": [
+        "movimento-pezzi",
+        "scacco-matto"
+      ]
+    },
+    {
+      "id": "f038",
+      "titolo": "CSC - Workbook 2",
+      "autore": "Chess in Schools and Communities",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Secondo quaderno del corso, per riprendere gli schemi dopo le spiegazioni delle lezioni.",
+      "pagine": 30,
+      "argomentiCorrelati": [
+        "doppio-attacco",
+        "matto-in-due"
+      ]
+    },
+    {
+      "id": "f039",
+      "titolo": "Chess Fundamentals",
+      "autore": "José Raúl Capablanca",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "finali",
+        "pezzi",
+        "piani",
+        "aperture"
+      ],
+      "nota": "Dai finali elementari al piano di mediogioco e alle aperture. Buona lettura per collegare attività dei pezzi e semplicità della conversione.",
+      "pagine": 270
+    },
+    {
+      "id": "f040",
+      "titolo": "Chess Problems",
+      "autore": "George E. Carpenter",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Raccolta di tre mosse, parte II, seconda edizione. Da usare per cercare la chiave e distinguere le difese.",
+      "pagine": 90
+    },
+    {
+      "id": "f041",
+      "titolo": "Il gioco de gli scacchi",
+      "autore": "Pietro Carrera",
+      "lingua": "it",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "aperture"
+      ],
+      "nota": "Trattato del 1617 in otto libri. Le linee a vantaggio richiedono di ricostruire pezzi presenti, tratto iniziale e notazione.",
+      "pagine": 656
+    },
+    {
+      "id": "f042",
+      "titolo": "De Witts American Chess Manual",
+      "autore": "Henry Chadwick",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture",
+        "storia"
+      ],
+      "nota": "Manuale americano che introduce i pezzi, i risultati e il valore relativo prima delle aperture. Le regole hanno valore storico.",
+      "pagine": 96,
+      "argomentiCorrelati": [
+        "valore-pezzi",
+        "notazione-descrittiva"
+      ]
+    },
+    {
+      "id": "f043",
+      "titolo": "The Game of Chess",
+      "autore": "Henry Chadwick",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "storia"
+      ],
+      "nota": "Introduzione per principianti con diagrammi, termini e partite scelte. Utile come confronto con i corsi elementari moderni.",
+      "pagine": 62,
+      "argomentiCorrelati": [
+        "movimento-pezzi",
+        "scacco-matto"
+      ]
+    },
+    {
+      "id": "f044",
+      "titolo": "Il giuoco degli scacchi (1824)",
+      "autore": "Traduzione attribuita a Colombo, con appendice di Francesco Cancellieri",
+      "lingua": "it",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia"
+      ],
+      "nota": "Trattatello e bibliografia ragionata in uno stesso volume. Permette di distinguere il testo didattico dalla storia delle edizioni.",
+      "pagine": 191
+    },
+    {
+      "id": "f045",
+      "titolo": "Synopsis of Chess Openings",
+      "autore": "William Cook",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture",
+        "storia"
+      ],
+      "nota": "Repertorio a tabelle. Utile per seguire una diramazione e capire come venivano ordinate le famiglie di aperture.",
+      "pagine": 300,
+      "argomentiCorrelati": [
+        "preparazione-aperture"
+      ]
+    },
+    {
+      "id": "f046",
+      "titolo": "An Introduction to Chess 1 – Newcomers",
+      "autore": "Andrew Martin / EJCOA",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "matti"
+      ],
+      "nota": "Introduzione visuale alla scacchiera e alle regole. I quiz sulle coordinate permettono un controllo immediato.",
+      "pagine": 42
+    },
+    {
+      "id": "f047",
+      "titolo": "An Introduction to Chess 2 – Improvers",
+      "autore": "Andrew Martin / EJCOA",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "tattica",
+        "attacco",
+        "aperture"
+      ],
+      "nota": "Tattica di base, difesa per cattura, fuga o interposizione e principi d’apertura. I quiz consentono di ripassare i singoli meccanismi.",
+      "pagine": 44
+    },
+    {
+      "id": "f048",
+      "titolo": "Guida didattica alla collana",
+      "autore": "Educachess",
+      "lingua": "en",
+      "tipo": "didattica",
+      "sezioni": [
+        "fondamenti",
+        "calcolo"
+      ],
+      "nota": "Guida alla collana Chess for Everybody, con indicazioni sulla progressione dei livelli e sull’uso dei materiali didattici.",
+      "pagine": 20,
+      "argomentiCorrelati": [
+        "controllo-prima-di-muovere",
+        "scacchiera"
+      ]
+    },
+    {
+      "id": "f049",
+      "titolo": "Chess Sparks",
+      "autore": "John Ellis",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "tattica",
+        "matti",
+        "storia"
+      ],
+      "nota": "Raccolta di partite brevi e finali brillanti. Cercare il motivo conclusivo e poi la mossa che lo ha reso possibile.",
+      "pagine": 200,
+      "argomentiCorrelati": [
+        "matti-miniatura",
+        "combinazioni-due-mosse"
+      ]
+    },
+    {
+      "id": "f050",
+      "titolo": "Finishing Off",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "didattica",
+      "sezioni": [
+        "piani",
+        "attacco",
+        "mente"
+      ],
+      "nota": "Dispensa sulla gestione del vantaggio e del controgioco. Le massime sugli scambi vanno provate sul finale concreto.",
+      "pagine": 1
+    },
+    {
+      "id": "f051",
+      "titolo": "Introduction to the Endgame – Endgame Challenge",
+      "autore": "Icelandic Chess Federation, copia Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "finali",
+        "calcolo"
+      ],
+      "nota": "Schede di finali a difficoltà crescente, dal bronzo ai livelli successivi. Il risultato indicato permette di cercare vittoria o patta in modo mirato.",
+      "pagine": 4,
+      "argomentiCorrelati": [
+        "quadrato-opposizione",
+        "finali-torre-pratici"
+      ]
+    },
+    {
+      "id": "f052",
+      "titolo": "Junior Repertoire",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture"
+      ],
+      "nota": "Quattro sistemi introduttivi per costruire un repertorio. Utile come modello di scelta di poche linee da capire e ripassare.",
+      "pagine": 50
+    },
+    {
+      "id": "f053",
+      "titolo": "Mixed Puzzles 1",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Primo livello di Hit, Miss or Trap. La presenza di mosse candidate insufficienti allena la verifica della risposta avversaria.",
+      "pagine": 2
+    },
+    {
+      "id": "f054",
+      "titolo": "Mixed Puzzles 1 - Answers",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Soluzioni del primo livello. Confrontare la propria giustificazione con la difesa concreta, specialmente se la tattica apparente fallisce.",
+      "pagine": 1
+    },
+    {
+      "id": "f055",
+      "titolo": "Mixed Puzzles 2",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Secondo livello di Hit, Miss or Trap. Richiede più varianti prima di concludere se una tattica funziona.",
+      "pagine": 4
+    },
+    {
+      "id": "f056",
+      "titolo": "Mixed Puzzles 2 - Answers",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Soluzioni del secondo livello. Utile per classificare l’errore come svista, risposta omessa o valutazione finale.",
+      "pagine": 1
+    },
+    {
+      "id": "f057",
+      "titolo": "Strategy Exercises",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "pezzi",
+        "piani"
+      ],
+      "nota": "Esercizi per individuare il compito di ciascun pezzo prima di scegliere un piano.",
+      "pagine": 1
+    },
+    {
+      "id": "f058",
+      "titolo": "Tactics - Exercises 1",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica"
+      ],
+      "nota": "Esercizi sui motivi di base. Nella copia raccolta i caratteri dei diagrammi richiedono lettura visiva.",
+      "pagine": 1,
+      "argomentiCorrelati": [
+        "doppio-attacco",
+        "inchiodatura"
+      ]
+    },
+    {
+      "id": "f059",
+      "titolo": "Tactics - Exercises 2",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Seconda scheda di test tattico. Da svolgere senza conoscere in anticipo il motivo richiesto.",
+      "pagine": 1,
+      "argomentiCorrelati": [
+        "combinazioni-due-mosse",
+        "tecnica-calcolo"
+      ]
+    },
+    {
+      "id": "f060",
+      "titolo": "Ten Steps to Learn Chess Tactics",
+      "autore": "Exeter Chess Club",
+      "lingua": "en",
+      "tipo": "didattica",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Percorso a tappe dalle sviste e dalle prese semplici al riconoscimento di combinazioni.",
+      "pagine": 84
+    },
+    {
+      "id": "f061",
+      "titolo": "The Book of the First American Chess Congress",
+      "autore": "Daniel Willard Fiske",
+      "lingua": "en",
+      "tipo": "tornei",
+      "sezioni": [
+        "storia",
+        "mente"
+      ],
+      "nota": "Atti del primo congresso americano, con resoconti organizzativi e partite. Le due parti si leggono come un’unica opera.",
+      "pagine": 578
+    },
+    {
+      "id": "f062",
+      "titolo": "Chess Openings Ancient and Modern",
+      "autore": "Edward Freeborough e Charles Ranken",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture",
+        "storia"
+      ],
+      "nota": "Confronto storico fra sistemi di apertura. Il modo in cui le linee sono raggruppate è un aiuto alla lettura delle trasposizioni.",
+      "pagine": 302,
+      "argomentiCorrelati": [
+        "preparazione-aperture",
+        "aperture-prime"
+      ]
+    },
+    {
+      "id": "f063",
+      "titolo": "Libro della maniera di giuocar a scacchi",
+      "autore": "Orazio Gianutio",
+      "lingua": "it",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "calcolo"
+      ],
+      "nota": "Trattato antico con partiti. Per ricostruire un esempio conviene controllare assieme posizione, lessico e regole della variante storica.",
+      "pagine": 128
+    },
+    {
+      "id": "f064",
+      "titolo": "The Chess Players Manual",
+      "autore": "George H. D. Gossip",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "aperture",
+        "finali",
+        "storia"
+      ],
+      "nota": "Manuale esteso con analisi e materiale di consultazione. Usare l’indice per confrontare una singola famiglia con altri manuali d’epoca.",
+      "pagine": 1030,
+      "argomentiCorrelati": [
+        "aperture-prime",
+        "finali-pedoni-avanzati"
+      ]
+    },
+    {
+      "id": "f065",
+      "titolo": "Grand International Centennial Chess Congress, Philadelphia",
+      "autore": "",
+      "lingua": "en",
+      "tipo": "tornei",
+      "sezioni": [
+        "storia",
+        "mente"
+      ],
+      "nota": "Raccolta documentaria del congresso di Filadelfia. Consente di leggere le partite accanto agli atti e al contesto organizzativo.",
+      "pagine": 208,
+      "argomentiCorrelati": [
+        "storia-ottocento"
+      ]
+    },
+    {
+      "id": "f066",
+      "titolo": "Chess Made Easy",
+      "autore": "Gioachino Greco",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "storia",
+        "aperture",
+        "tattica"
+      ],
+      "nota": "Versione inglese con linee esemplificative attribuite a Greco. Leggere le miniature come insegnamento, con prudenza sulle attribuzioni.",
+      "pagine": 324
+    },
+    {
+      "id": "f067",
+      "titolo": "Manuale per principianti",
+      "autore": "Francesco Zaccagni / Gubbio Scacchi",
+      "lingua": "it",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "tattica"
+      ],
+      "nota": "Manuale in italiano che organizza scacchiera, regole ed elementi di gioco in una sequenza per principianti.",
+      "pagine": 42,
+      "argomentiCorrelati": [
+        "scacchiera",
+        "movimento-pezzi"
+      ]
+    },
+    {
+      "id": "f068",
+      "titolo": "The Hastings Chess Tournament 1895",
+      "autore": "Horace F. Cheshire, curatore",
+      "lingua": "en",
+      "tipo": "tornei",
+      "sezioni": [
+        "storia",
+        "calcolo"
+      ],
+      "nota": "Libro del torneo di Hastings 1895 con partite e note. Fermarsi nelle posizioni annotate e confrontare le proprie candidate.",
+      "pagine": 440
+    },
+    {
+      "id": "f069",
+      "titolo": "A Collection of Two Hundred Chess Problems",
+      "autore": "Frank Healey",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Raccolta di duecento problemi. La lettura visiva dei diagrammi è più affidabile dell’OCR per pezzi e case.",
+      "pagine": 292
+    },
+    {
+      "id": "f070",
+      "titolo": "The International Chess Congress, St Petersburg 1909",
+      "autore": "Emanuel Lasker",
+      "lingua": "en",
+      "tipo": "tornei",
+      "sezioni": [
+        "storia",
+        "piani",
+        "calcolo"
+      ],
+      "nota": "Torneo di San Pietroburgo 1909 con partite commentate. Le note consentono di studiare il passaggio da valutazione a scelta.",
+      "pagine": 216
+    },
+    {
+      "id": "f071",
+      "titolo": "The Rice Gambit Supplement",
+      "autore": "H. Keidanz, curatore",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture",
+        "storia"
+      ],
+      "nota": "Supplemento del 1909 sulla storia e l’analisi del gambetto Rice. Caso di studio sulla revisione di una variante.",
+      "pagine": 22,
+      "argomentiCorrelati": [
+        "ap-gambetto_re",
+        "preparazione-aperture"
+      ]
+    },
+    {
+      "id": "f072",
+      "titolo": "The Chess Euclid",
+      "autore": "Josef Kling",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "calcolo",
+        "matti"
+      ],
+      "nota": "Raccolta di composizioni da leggere per il meccanismo del matto e per il rapporto tra diagramma e soluzione.",
+      "pagine": 170,
+      "argomentiCorrelati": [
+        "problemistica",
+        "matto-in-tre"
+      ]
+    },
+    {
+      "id": "f073",
+      "titolo": "Chess Studies or Endings of Games",
+      "autore": "Josef Kling e Bernhard Horwitz",
+      "lingua": "en",
+      "tipo": "finali",
+      "sezioni": [
+        "finali",
+        "calcolo",
+        "storia"
+      ],
+      "nota": "Studi organizzati per materiale. Cercare l’obiettivo e verificare il seguito in algebraica prima di passare allo studio successivo.",
+      "pagine": 265
+    },
+    {
+      "id": "f074",
+      "titolo": "Nouveau traite du jeu des echecs",
+      "autore": "Louis-Charles Mahé de La Bourdonnais",
+      "lingua": "fr",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "aperture",
+        "finali"
+      ],
+      "nota": "Trattato francese da confrontare con i manuali di Philidor e gli autori successivi, tenendo distinta l’epoca delle analisi.",
+      "pagine": 341,
+      "argomentiCorrelati": [
+        "storia-philidor-modenesi",
+        "storia-ottocento"
+      ]
+    },
+    {
+      "id": "f075",
+      "titolo": "Common Sense in Chess",
+      "autore": "Emanuel Lasker",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "aperture",
+        "attacco",
+        "piani"
+      ],
+      "nota": "Lezioni sullo sviluppo, sull’iniziativa e sulla decisione pratica. Cercare in quale posizione un principio generale ha un’eccezione.",
+      "pagine": 148,
+      "argomentiCorrelati": [
+        "sviluppo-centro",
+        "iniziativa"
+      ]
+    },
+    {
+      "id": "f076",
+      "titolo": "Workbook for Students - Vol 1",
+      "autore": "LearningChess",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "fondamenti",
+        "tattica"
+      ],
+      "nota": "Quaderno per studenti principianti, con spiegazioni e situazioni da risolvere. Consultare il capitolo sulla singola regola da consolidare.",
+      "pagine": 75,
+      "argomentiCorrelati": [
+        "mosse-speciali",
+        "scacco-matto"
+      ]
+    },
+    {
+      "id": "f077",
+      "titolo": "Chess Lyrics",
+      "autore": "Arthur F. Mackenzie",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo",
+        "storia"
+      ],
+      "nota": "Problemi accompagnati in parte da discussione della composizione. Utile per vedere come si giudicavano economia e qualità delle chiavi.",
+      "pagine": 588
+    },
+    {
+      "id": "f078",
+      "titolo": "Chess Step by Step",
+      "autore": "Frank J. Marshall e J. C. H. Macbeth",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture",
+        "matti"
+      ],
+      "nota": "Manuale progressivo da terminologia e notazione a matti e aperture. Il quadro delle regole appartiene alla sua edizione.",
+      "pagine": 334
+    },
+    {
+      "id": "f079",
+      "titolo": "The Art of Chess",
+      "autore": "James Mason",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "finali",
+        "piani",
+        "attacco",
+        "calcolo"
+      ],
+      "nota": "Tratta prima il finale, poi il mediogioco e l’apertura. Utile leggere in parallelo il finale di arrivo e la decisione che lo ha prodotto.",
+      "pagine": 518
+    },
+    {
+      "id": "f080",
+      "titolo": "The Principles of Chess in Theory and Practice",
+      "autore": "James Mason",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "piani",
+        "calcolo",
+        "finali"
+      ],
+      "nota": "Raccolta di princìpi ed esempi per passare da un criterio generale a una verifica sulla scacchiera.",
+      "pagine": 304,
+      "argomentiCorrelati": [
+        "medio-gioco-piano",
+        "finali-pedoni-avanzati"
+      ]
+    },
+    {
+      "id": "f081",
+      "titolo": "100 Chess Problems",
+      "autore": "William Meredith",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Cento problemi. Riconoscere quali pezzi tolgono le case di fuga prima di calcolare la chiave.",
+      "pagine": 222,
+      "argomentiCorrelati": [
+        "problemistica",
+        "matto-in-due"
+      ]
+    },
+    {
+      "id": "f082",
+      "titolo": "Chess Gems",
+      "autore": "John Augustus Miles",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "storia",
+        "calcolo"
+      ],
+      "nota": "Collezione storica di composizioni. Permette di confrontare lo stesso tema in lavori di autori diversi.",
+      "pagine": 460,
+      "argomentiCorrelati": [
+        "problemistica",
+        "matto-in-tre"
+      ]
+    },
+    {
+      "id": "f083",
+      "titolo": "Memorable Chess Games",
+      "autore": "William Moffatt",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "tattica",
+        "storia",
+        "calcolo"
+      ],
+      "nota": "Partite brevi, brillanti e miniature con domande e risposte. Sospendere la lettura prima delle note per esercitarsi.",
+      "pagine": 202,
+      "argomentiCorrelati": [
+        "matti-miniatura",
+        "analisi-partite"
+      ]
+    },
+    {
+      "id": "f084",
+      "titolo": "Morphy’s Games of Chess",
+      "autore": "Paul Morphy, a cura di Johann Löwenthal",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "storia",
+        "attacco",
+        "aperture"
+      ],
+      "nota": "Raccolta di partite con incontri distinti nell’indice. Seguire sviluppo, centro e linee aperte prima della combinazione.",
+      "pagine": 552
+    },
+    {
+      "id": "f085",
+      "titolo": "The Chess Players Pocket Book",
+      "autore": "James Mortimer, curatore",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture",
+        "storia"
+      ],
+      "nota": "Manualetto d’apertura tascabile. Utile per confrontare quali linee erano ritenute essenziali a fine Ottocento.",
+      "pagine": 82,
+      "argomentiCorrelati": [
+        "repertorio-base"
+      ]
+    },
+    {
+      "id": "f086",
+      "titolo": "A History of Chess",
+      "autore": "H. J. R. Murray",
+      "lingua": "en",
+      "tipo": "storia",
+      "sezioni": [
+        "storia",
+        "calcolo"
+      ],
+      "nota": "Opera in due parti su scacchi in Asia e in Europa. Distingue testi, regole e problemi delle diverse tradizioni.",
+      "pagine": 946
+    },
+    {
+      "id": "f087",
+      "titolo": "Chess Teaching Manual",
+      "autore": "Kevin O’Donnell",
+      "lingua": "en",
+      "tipo": "didattica",
+      "sezioni": [
+        "fondamenti",
+        "mente"
+      ],
+      "nota": "Manuale per insegnanti con lezioni e avvio di un circolo scolastico. Utile per progettare un percorso a passi brevi.",
+      "pagine": 303,
+      "argomentiCorrelati": [
+        "movimento-pezzi",
+        "psicologia-torneo"
+      ]
+    },
+    {
+      "id": "f088",
+      "titolo": "A Handbook of Chess",
+      "autore": "George Frederick Pardon",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture",
+        "storia"
+      ],
+      "nota": "Manuale storico da leggere per le spiegazioni elementari e il linguaggio dell’epoca. La copia è prevalentemente a immagini.",
+      "pagine": 110,
+      "argomentiCorrelati": [
+        "movimento-pezzi",
+        "notazione-descrittiva"
+      ]
+    },
+    {
+      "id": "f089",
+      "titolo": "One Hundred Chess Problems",
+      "autore": "A. Cyril Pearson",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Problemi con diagrammi e differenti condizioni. Prima di analizzare, distinguere il matto diretto dagli esercizi retrospettivi.",
+      "pagine": 150
+    },
+    {
+      "id": "f090",
+      "titolo": "Analyse du jeu des echecs",
+      "autore": "François-André Danican Philidor",
+      "lingua": "fr",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "pedoni",
+        "aperture"
+      ],
+      "nota": "Analisi storiche di gioco e pedoni. Nella scansione si deve verificare la pagina prima di attribuire o completare una variante.",
+      "pagine": 250
+    },
+    {
+      "id": "f091",
+      "titolo": "Il giuoco incomparabile degli scacchi",
+      "autore": "Domenico Lorenzo Ponziani",
+      "lingua": "it",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "aperture"
+      ],
+      "nota": "Trattato della scuola modenese con analisi documentarie. Le mosse vanno tradotte dalla notazione della fonte prima di rigiocarle.",
+      "pagine": 298
+    },
+    {
+      "id": "f092",
+      "titolo": "Riga Match and Correspondence Games",
+      "autore": "",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "storia",
+        "aperture",
+        "calcolo"
+      ],
+      "nota": "Partite per corrispondenza ordinate anche per apertura. Utili per seguire una linea critica senza dare per scontata la prima variante di repertorio.",
+      "pagine": 112,
+      "argomentiCorrelati": [
+        "analisi-partite",
+        "ap-spagnola"
+      ]
+    },
+    {
+      "id": "f093",
+      "titolo": "Libro de la invención liberal y arte del juego del axedrez",
+      "autore": "Ruy López de Segura",
+      "lingua": "es",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "aperture"
+      ],
+      "nota": "Testimonianza del Cinquecento sulla spiegazione del gioco e delle aperture. L’autore, la linea nel testo e il nome moderno si citano separatamente.",
+      "pagine": 326
+    },
+    {
+      "id": "f094",
+      "titolo": "100 Strategic Themes - 01 - Pawn Structures",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "pedoni"
+      ],
+      "nota": "Isolato, sospesi, doppiati, arretrati, passati e maggioranze. Usare la struttura per formulare un piano per entrambi i colori.",
+      "pagine": 56
+    },
+    {
+      "id": "f095",
+      "titolo": "100 Strategic Themes - 02 - Weak Squares and Colour Complexes",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "case",
+        "pedoni",
+        "pezzi",
+        "attacco",
+        "piani"
+      ],
+      "nota": "Case deboli, avamposti e complessi di colore, con casi in cui la debolezza cambia in seguito a uno scambio.",
+      "pagine": 55
+    },
+    {
+      "id": "f096",
+      "titolo": "100 Strategic Themes - 03 - Minor Pieces",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "pezzi",
+        "case"
+      ],
+      "nota": "Coppia degli Alfieri, Cavallo contro Alfiere, manovre e scambi. Chiedersi che cosa può fare il pezzo in quella struttura.",
+      "pagine": 58
+    },
+    {
+      "id": "f097",
+      "titolo": "100 Strategic Themes - 04 - Files, Diagonals and Major Pieces",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "pezzi"
+      ],
+      "nota": "Colonne, diagonali e coordinazione dei pezzi pesanti. Dopo aver trovato una linea aperta, individuare la casa d’ingresso.",
+      "pagine": 55
+    },
+    {
+      "id": "f098",
+      "titolo": "100 Strategic Themes - 05 - The Centre and Pawn Breaks",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "centro"
+      ],
+      "nota": "Tipi di centro e rotture. Confrontare le prese e i pezzi che potrebbero sfruttare le linee dopo la rottura.",
+      "pagine": 57
+    },
+    {
+      "id": "f099",
+      "titolo": "100 Strategic Themes - 06 - Strategic Plans",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "piani",
+        "centro",
+        "pezzi"
+      ],
+      "nota": "Profilassi, minoranza, due debolezze e cambi di piano. Individuare la mossa preparatoria prima della manovra visibile.",
+      "pagine": 55
+    },
+    {
+      "id": "f100",
+      "titolo": "100 Strategic Themes - 07 - Strategic Attack and Defence",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "attacco",
+        "piani",
+        "case",
+        "pezzi"
+      ],
+      "nota": "Attacchi sugli arrocchi e difese attive, fortezze, sacrifici posizionali. Ricostruire la minaccia e la risposta che guadagna tempo.",
+      "pagine": 56
+    },
+    {
+      "id": "f101",
+      "titolo": "100 Strategic Themes - 08 - Strategy and the Transition to the Endgame",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "finali",
+        "piani"
+      ],
+      "nota": "Attività del Re, passati lontani, maggioranze e conversione. Valutare il materiale che rimane dopo ogni cambio.",
+      "pagine": 56
+    },
+    {
+      "id": "f102",
+      "titolo": "100 Strategic Themes - 09 - Model Structures",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "pedoni"
+      ],
+      "nota": "Dieci strutture modello, fra cui Carlsbad, Maróczy e Riccio. Riconoscere la posizione dei pedoni prima del nome dell’apertura.",
+      "pagine": 55
+    },
+    {
+      "id": "f103",
+      "titolo": "100 Strategic Themes - 10 - Evaluating the Position",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "piani",
+        "centro",
+        "pezzi",
+        "attacco"
+      ],
+      "nota": "Spazio, sviluppo, tempo, sicurezza e squilibri. Utile formulare un giudizio per ciascun fattore prima della valutazione complessiva.",
+      "pagine": 55
+    },
+    {
+      "id": "f104",
+      "titolo": "365 Basic Checkmates",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "matti"
+      ],
+      "nota": "Esercizi dedicati alla rete di matto. Coprire le soluzioni e contare prima le risposte legali del Re.",
+      "pagine": 80
+    },
+    {
+      "id": "f105",
+      "titolo": "365 Basic Tactics",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo",
+        "attacco",
+        "matti"
+      ],
+      "nota": "Esercizi per motivo, poi problemi misti. L’indice permette di passare dal riconoscimento guidato alla scelta autonoma.",
+      "pagine": 76
+    },
+    {
+      "id": "f106",
+      "titolo": "365 Brilliant Moves",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Raccolta di mosse brillanti. Provare a scrivere due candidate e la difesa più forte prima della soluzione.",
+      "pagine": 87,
+      "argomentiCorrelati": [
+        "tecnica-calcolo",
+        "calcolo-profondo"
+      ]
+    },
+    {
+      "id": "f107",
+      "titolo": "64 Basic Endgames",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "finali",
+      "sezioni": [
+        "finali"
+      ],
+      "nota": "Sessantaquattro posizioni di finale per tema. Da consultare insieme a una copia della posizione con il tratto invertito, dove legale.",
+      "pagine": 39
+    },
+    {
+      "id": "f108",
+      "titolo": "Beginners Chess Manual for Adults",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "matti",
+        "aperture",
+        "calcolo",
+        "finali"
+      ],
+      "nota": "Manuale per adulti con unità progressive, soluzioni e glossario. Per passare dalla regola alla prima partita completa.",
+      "pagine": 170
+    },
+    {
+      "id": "f109",
+      "titolo": "Carlsen 64 Combinations",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "esercizi",
+      "sezioni": [
+        "tattica",
+        "calcolo"
+      ],
+      "nota": "Combinazioni tratte da partite di Carlsen. Verificare il contesto prima della mossa brillante, soprattutto la risposta avversaria.",
+      "pagine": 43,
+      "argomentiCorrelati": [
+        "combinazioni-due-mosse",
+        "tecnica-calcolo"
+      ]
+    },
+    {
+      "id": "f110",
+      "titolo": "Simple Scandinavian",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture",
+        "centro"
+      ],
+      "nota": "Repertorio sulla Scandinava con strutture e partite. Confrontare i casi con arrocco corto e lungo.",
+      "pagine": 45
+    },
+    {
+      "id": "f111",
+      "titolo": "Sindarovs Kings Indian",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "repertorio",
+      "sezioni": [
+        "aperture",
+        "pedoni"
+      ],
+      "nota": "Indiana di Re con esempi di Sindarov e trasposizioni a Benoni e Maróczy. Leggere la posizione dopo la scelta di struttura.",
+      "pagine": 88
+    },
+    {
+      "id": "f112",
+      "titolo": "Tales Between the Squares",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "storia",
+      "sezioni": [
+        "storia"
+      ],
+      "nota": "Racconti e aneddoti con domande di lettura. Utile affiancare una fonte documentaria quando si vuole controllare un episodio.",
+      "pagine": 207
+    },
+    {
+      "id": "f113",
+      "titolo": "The Secret of the Tower of Hercules - Chess for Kids",
+      "autore": "Jose Sande",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "matti"
+      ],
+      "nota": "Manuale per bambini in forma di avventura. Le missioni attraversano pezzi, mosse speciali e matti elementari.",
+      "pagine": 118,
+      "argomentiCorrelati": [
+        "mosse-speciali",
+        "matto-in-uno"
+      ]
+    },
+    {
+      "id": "f114",
+      "titolo": "Schach für Anfänger",
+      "autore": "",
+      "lingua": "de",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti"
+      ],
+      "nota": "Introduzione in tedesco alle regole per principianti. Accesso alternativo per chi preferisce lo studio in tedesco.",
+      "pagine": 15,
+      "argomentiCorrelati": [
+        "scacchiera",
+        "movimento-pezzi"
+      ]
+    },
+    {
+      "id": "f115",
+      "titolo": "Grundlagen – Schach-Lernen.com",
+      "autore": "Schach-Lernen.com",
+      "lingua": "de",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti"
+      ],
+      "nota": "Guida in tedesco alle basi del gioco. La copia dichiara una licenza CC BY-NC 3.0 Germania.",
+      "pagine": 15,
+      "argomentiCorrelati": [
+        "scacchiera",
+        "scacco-matto"
+      ]
+    },
+    {
+      "id": "f116",
+      "titolo": "Stamma on the Game of Chess",
+      "autore": "Philipp Stamma, edizione di William Lewis",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "calcolo",
+        "matti",
+        "storia",
+        "aperture"
+      ],
+      "nota": "Aperture e cento situazioni critiche. Ha valore anche per confrontare la composizione storica e il lessico dell’edizione.",
+      "pagine": 362,
+      "argomentiCorrelati": [
+        "problemistica",
+        "storia-philidor-modenesi"
+      ]
+    },
+    {
+      "id": "f117",
+      "titolo": "Chess Praxis",
+      "autore": "Howard Staunton",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "storia",
+        "aperture",
+        "calcolo"
+      ],
+      "nota": "Continuazione pratica del manuale di Staunton, con partite e analisi. La copia raccolta si consulta soprattutto attraverso le immagini.",
+      "pagine": 636,
+      "argomentiCorrelati": [
+        "notazione-descrittiva",
+        "analisi-partite"
+      ]
+    },
+    {
+      "id": "f118",
+      "titolo": "The Chess Players Companion",
+      "autore": "Howard Staunton",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "storia",
+        "aperture",
+        "calcolo"
+      ],
+      "nota": "Partite contro diversi avversari, compreso il confronto con Saint-Amant, e altre sezioni di consultazione. Gli spezzoni sono riferiti alla medesima opera.",
+      "pagine": 526,
+      "argomentiCorrelati": [
+        "storia-ottocento",
+        "analisi-partite"
+      ]
+    },
+    {
+      "id": "f119",
+      "titolo": "The Chess Players Handbook",
+      "autore": "Howard Staunton",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture",
+        "finali",
+        "storia"
+      ],
+      "nota": "Grande manuale storico di regole, aperture e finali. Le varianti aiutano a ricostruire la teoria del periodo.",
+      "pagine": 514,
+      "argomentiCorrelati": [
+        "notazione-descrittiva",
+        "aperture-prime"
+      ]
+    },
+    {
+      "id": "f120",
+      "titolo": "The Chess Players Text Book",
+      "autore": "Howard Staunton",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture",
+        "storia"
+      ],
+      "nota": "Manuale conciso di gioco e aperture. Utile per comprendere come venivano selezionati i contenuti per il lettore dell’epoca.",
+      "pagine": 154,
+      "argomentiCorrelati": [
+        "movimento-pezzi",
+        "aperture-prime"
+      ]
+    },
+    {
+      "id": "f121",
+      "titolo": "The Modern Chess Instructor",
+      "autore": "Wilhelm Steinitz",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "piani",
+        "attacco",
+        "aperture",
+        "storia"
+      ],
+      "nota": "Manuale per il passaggio dall’apertura al giudizio sulla posizione, da confrontare con le partite del suo periodo.",
+      "pagine": 254,
+      "argomentiCorrelati": [
+        "valutare",
+        "storia-ottocento"
+      ]
+    },
+    {
+      "id": "f122",
+      "titolo": "Vol 1",
+      "autore": "",
+      "lingua": "en",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "aperture"
+      ],
+      "nota": "Primo volume di Studies of Chess, con apparato critico sulla difesa e sulle idee di Philidor. Fonte sulla ricezione inglese.",
+      "pagine": 422,
+      "argomentiCorrelati": [
+        "storia-philidor-modenesi"
+      ]
+    },
+    {
+      "id": "f123",
+      "titolo": "Vol 2",
+      "autore": "",
+      "lingua": "en",
+      "tipo": "trattato",
+      "sezioni": [
+        "storia",
+        "aperture",
+        "finali"
+      ],
+      "nota": "Secondo volume di Studies of Chess, con linee d’apertura e posizioni. Leggere il gambetto di Donna secondo la notazione dell’edizione.",
+      "pagine": 390
+    },
+    {
+      "id": "f124",
+      "titolo": "Official Rules of Chess – 7ª edizione, revisione 2026",
+      "autore": "US Chess",
+      "lingua": "en",
+      "tipo": "regole",
+      "sezioni": [
+        "mente"
+      ],
+      "nota": "Regolamento statunitense della raccolta. Utile per confronto fra federazioni, con le regole FIDE come riferimento separato.",
+      "pagine": 147
+    },
+    {
+      "id": "f125",
+      "titolo": "The Art of Chess Play",
+      "autore": "George Walker",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "finali",
+        "aperture",
+        "storia"
+      ],
+      "nota": "Manuale storico con sezioni su Re e pedoni e su finali a materiale misto. Verificare le generalizzazioni sulla singola posizione.",
+      "pagine": 438,
+      "argomentiCorrelati": [
+        "quadrato-opposizione",
+        "finali-pedoni-avanzati"
+      ]
+    },
+    {
+      "id": "f126",
+      "titolo": "Knights and Bishops",
+      "autore": "Alain C. White",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Composizioni incentrate su Cavalli e Alfieri. Per studiare come i pezzi minori cooperano in una rete di matto.",
+      "pagine": 138,
+      "argomentiCorrelati": [
+        "problemistica",
+        "matto-in-tre"
+      ]
+    },
+    {
+      "id": "f127",
+      "titolo": "Chess",
+      "autore": "Wikibooks, contributori",
+      "lingua": "en",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture",
+        "finali"
+      ],
+      "nota": "Manuale collaborativo in inglese, dal gioco e dalla notazione alla consultazione per fasi.",
+      "pagine": 84,
+      "argomentiCorrelati": [
+        "notazione",
+        "aperture-prime"
+      ]
+    },
+    {
+      "id": "f128",
+      "titolo": "Apprendre à jouer aux échecs",
+      "autore": "Wikilivres, contributori",
+      "lingua": "fr",
+      "tipo": "manuale",
+      "sezioni": [
+        "fondamenti",
+        "aperture"
+      ],
+      "nota": "Guida collaborativa in francese. Alternativa per apprendere regole e vocabolario scacchistico francese.",
+      "pagine": 18,
+      "argomentiCorrelati": [
+        "movimento-pezzi",
+        "mosse-speciali"
+      ]
+    },
+    {
+      "id": "f129",
+      "titolo": "Problems in Chess",
+      "autore": "John Wilkinson",
+      "lingua": "en",
+      "tipo": "problemi",
+      "sezioni": [
+        "matti",
+        "calcolo"
+      ],
+      "nota": "Raccolta del 1876 utile per matti in più mosse. Tornare alla chiave e controllare le difese che il diagramma permette.",
+      "pagine": 160
+    },
+    {
+      "id": "f130",
+      "titolo": "Chess Generalship",
+      "autore": "Franklin K. Young",
+      "lingua": "en",
+      "tipo": "trattato",
+      "sezioni": [
+        "piani",
+        "attacco",
+        "storia"
+      ],
+      "nota": "Trattato storico che usa analogie militari per descrivere spazio, mobilità e coordinazione. Leggere gli esempi separatamente dalle analogie.",
+      "pagine": 240,
+      "argomentiCorrelati": [
+        "vantaggio-di-spazio",
+        "attivita-coordinazione-pezzi"
+      ]
+    },
+    {
+      "id": "f131",
+      "titolo": "The Major Tactics of Chess",
+      "autore": "Franklin K. Young",
+      "lingua": "en",
+      "tipo": "trattato",
+      "sezioni": [
+        "attacco",
+        "piani",
+        "storia"
+      ],
+      "nota": "Sviluppo e disposizione delle forze secondo la terminologia storica del trattato. Utile per il confronto con Lasker e Steinitz.",
+      "pagine": 490,
+      "argomentiCorrelati": [
+        "vantaggio-di-sviluppo",
+        "attivita-coordinazione-pezzi"
+      ]
+    },
+    {
+      "id": "f132",
+      "titolo": "The Minor Tactics of Chess",
+      "autore": "Franklin K. Young ed Edwin C. Howell",
+      "lingua": "en",
+      "tipo": "trattato",
+      "sezioni": [
+        "pezzi",
+        "piani",
+        "storia"
+      ],
+      "nota": "Disposizione e coordinazione dei pezzi nel lessico dell’epoca. Il titolo è storico e copre anche ciò che oggi si tratta come strategia.",
+      "pagine": 234,
+      "argomentiCorrelati": [
+        "attivita-coordinazione-pezzi",
+        "migliorare-pezzo-peggiore"
+      ]
+    },
+    {
+      "id": "f133",
+      "titolo": "The Middle Game in Chess",
+      "autore": "Eugène Znosko-Borovsky",
+      "lingua": "en",
+      "tipo": "strategia",
+      "sezioni": [
+        "piani",
+        "centro",
+        "attacco",
+        "pezzi"
+      ],
+      "nota": "Elementi della valutazione e manovre su centro e ali. Utile riformulare ogni piano come una sequenza di compiti per i pezzi.",
+      "pagine": 248
+    },
+    {
+      "id": "fide-regole",
+      "titolo": "Laws of Chess",
+      "autore": "FIDE",
+      "lingua": "en",
+      "tipo": "regole",
+      "sezioni": [
+        "fondamenti",
+        "mente"
+      ],
+      "nota": "Riferimento per le regole di gioco e di gara FIDE, con appendici per rapid e blitz."
+    },
+    {
+      "id": "lichess-intermezzo",
+      "titolo": "zumpy005 – HenarBomar, 21 febbraio 2026",
+      "autore": "Lichess",
+      "lingua": "en",
+      "tipo": "partite",
+      "sezioni": [
+        "calcolo",
+        "tattica"
+      ],
+      "nota": "La mossa 39…Rg5+ cambia l’ordine delle mosse e forza il matto. Disponibile anche come problema Lichess 04pwH."
+    }
+  ],
+  "percorsi": {
+    "fondamenti": {
+      "titolo": "Dalla scacchiera alla prima partita",
+      "guida": "Impara a leggere le coordinate, controlla il Re dopo ogni mossa e prova a distinguere matto e stallo. Chiudi rigiocando una sequenza breve e scrivendola in algebrica.",
+      "argomenti": [
+        "scacchiera",
+        "movimento-pezzi",
+        "scacco-matto",
+        "patta",
+        "notazione"
+      ],
+      "fonti": [
+        "f067",
+        "f046",
+        "f108",
+        "f013",
+        "f014"
+      ]
+    },
+    "aperture": {
+      "titolo": "Lo sviluppo porta a una struttura",
+      "guida": "Scegli un’apertura per colore. Alla prima posizione senza una mossa obbligata, indica il pezzo da sviluppare e la futura rottura di pedone.",
+      "argomenti": [
+        "sviluppo-centro",
+        "repertorio-base",
+        "ap-italiana",
+        "ap-gambetto_donna",
+        "ap-indiana_re"
+      ],
+      "fonti": [
+        "f018",
+        "f052",
+        "f110",
+        "f111",
+        "f062"
+      ]
+    },
+    "tattica": {
+      "titolo": "Dal motivo alla risposta più forte",
+      "guida": "Riconosci il motivo, prova una difesa immediata e rifai poi l’esercizio senza conoscere l’etichetta. Segna se la minaccia ha funzionato per scacco, per cattura o per guadagno di tempo.",
+      "argomenti": [
+        "doppio-attacco",
+        "inchiodatura",
+        "attacco-al-difensore",
+        "mossa-intermedia"
+      ],
+      "fonti": [
+        "f024",
+        "f026",
+        "f105",
+        "f053",
+        "f054"
+      ]
+    },
+    "matti": {
+      "titolo": "Dalla rete di matto alla chiave",
+      "guida": "Prima delle varianti, segna mentalmente le case di fuga. Nei problemi in due e tre mosse cerca una difesa diversa da quella del diagramma e prova a confutarla.",
+      "argomenti": [
+        "matto-in-uno",
+        "matto-del-corridoio",
+        "matto-in-due",
+        "matto-in-tre"
+      ],
+      "fonti": [
+        "f019",
+        "f034",
+        "f104",
+        "f089",
+        "f129",
+        "f069"
+      ]
+    },
+    "calcolo": {
+      "titolo": "Dalle candidate alla verifica",
+      "guida": "Scrivi due candidate e la risposta più forte contro ciascuna. Valuta le posizioni di arrivo e usa il motore dopo aver fissato la tua conclusione.",
+      "argomenti": [
+        "controllo-prima-di-muovere",
+        "tecnica-calcolo",
+        "calcolo-profondo",
+        "analisi-partite",
+        "problemistica"
+      ],
+      "fonti": [
+        "f053",
+        "f054",
+        "f060",
+        "f106",
+        "f079"
+      ]
+    },
+    "pedoni": {
+      "titolo": "Dalla forma al piano",
+      "guida": "Individua una casa di blocco o una leva di pedone. Poi formula un piano per chi ha la debolezza e uno per chi la attacca.",
+      "argomenti": [
+        "strutture-pedonali-intro",
+        "pedone-isolato",
+        "pedoni-sospesi",
+        "carlsbad",
+        "catena-francese"
+      ],
+      "fonti": [
+        "f094",
+        "f102",
+        "f090"
+      ]
+    },
+    "case": {
+      "titolo": "Dalla debolezza all’occupazione",
+      "guida": "Scegli una casa, individua il pezzo che può raggiungerla e verifica se il difensore può scacciarlo o cambiarlo.",
+      "argomenti": [
+        "case-deboli",
+        "cavallo-su-avamposto",
+        "complessi-di-colore",
+        "dominio-casa-centrale"
+      ],
+      "fonti": [
+        "f095",
+        "f096",
+        "f100"
+      ]
+    },
+    "pezzi": {
+      "titolo": "Dal pezzo peggiore alla coordinazione",
+      "guida": "Dai un compito a ogni pezzo. Se una Torre trova una colonna, cerca anche una casa d’ingresso. Se un Cavallo ha un avamposto, verifica chi può cambiarlo.",
+      "argomenti": [
+        "migliorare-pezzo-peggiore",
+        "coppia-alfieri",
+        "colonne-aperte-penetrazione",
+        "attivita-coordinazione-pezzi"
+      ],
+      "fonti": [
+        "f057",
+        "f096",
+        "f097",
+        "f103"
+      ]
+    },
+    "centro": {
+      "titolo": "Dalla tensione alla rottura",
+      "guida": "Prima della spinta, immagina chi riprende dopo il cambio e individua la linea che si apre. Confronta la stessa rottura con i Re arroccati e con un Re ancora al centro.",
+      "argomenti": [
+        "centro-classico",
+        "centro-chiuso",
+        "tensione-centrale",
+        "rotture-centrali",
+        "contrattacco-centrale"
+      ],
+      "fonti": [
+        "f098",
+        "f099",
+        "f133"
+      ]
+    },
+    "piani": {
+      "titolo": "Dalla valutazione alla conversione",
+      "guida": "Scegli un bersaglio e una misura per capire se stai facendo progressi. Quando consideri un cambio, valuta il compito dei pezzi che restano.",
+      "argomenti": [
+        "valutare",
+        "profilassi",
+        "due-debolezze",
+        "semplificazione-favorevole",
+        "conversione-vantaggio"
+      ],
+      "fonti": [
+        "f039",
+        "f079",
+        "f099",
+        "f103",
+        "f133"
+      ]
+    },
+    "attacco": {
+      "titolo": "Dalla minaccia al controgioco",
+      "guida": "Conta i tempi prima che l’attacco arrivi al Re. Prova tre risposte per il difensore, impedire l’apertura, cambiare un attaccante o creare una minaccia propria.",
+      "argomenti": [
+        "sicurezza-del-re",
+        "attacco-arrocchi-opposti",
+        "difesa-attiva",
+        "dalla-difesa-al-contrattacco"
+      ],
+      "fonti": [
+        "f047",
+        "f075",
+        "f084",
+        "f100"
+      ]
+    },
+    "finali": {
+      "titolo": "Dalla tecnica elementare agli studi",
+      "guida": "Costruisci i matti elementari, poi prova quadrato, opposizione e finali di Torre. Nei diagrammi di studio identifica prima l’obiettivo di chi muove.",
+      "argomenti": [
+        "matto-torre-re",
+        "quadrato-opposizione",
+        "lucena",
+        "philidor",
+        "studi-artistici"
+      ],
+      "fonti": [
+        "f035",
+        "f039",
+        "f073",
+        "f079",
+        "f107"
+      ]
+    },
+    "storia": {
+      "titolo": "Dai documenti alle partite",
+      "guida": "Leggi un testo per epoca. Quando rigioci una linea, controlla se proviene da una partita, da un esempio di un trattato o da una ricostruzione successiva.",
+      "argomenti": [
+        "storia-origini",
+        "storia-medioevo",
+        "storia-nuovi-scacchi",
+        "storia-scuole-italiana-spagnola",
+        "storia-philidor-modenesi",
+        "storia-ottocento"
+      ],
+      "fonti": [
+        "f086",
+        "f093",
+        "f041",
+        "f090",
+        "f061",
+        "f068"
+      ]
+    },
+    "mente": {
+      "titolo": "Prima, durante e dopo il torneo",
+      "guida": "Controlla la cadenza e le regole, scegli un’abitudine da osservare in partita e annota dopo il turno una sola decisione da rivedere.",
+      "argomenti": [
+        "regole-di-torneo",
+        "tempo-ed-errori",
+        "psicologia-torneo"
+      ],
+      "fonti": [
+        "fide-regole",
+        "f124",
+        "f050",
+        "f087"
+      ]
+    }
+  },
+  "letture": {
+    "scacchiera": [
+      {
+        "fonte": "f046",
+        "riferimento": "pp. 5–7",
+        "nota": "Prova a nominare una casa prima di controllarne il colore."
+      },
+      {
+        "fonte": "f108",
+        "riferimento": "unità 1, p. 1",
+        "nota": "Leggi l’orientamento della scacchiera e poi ritrova le coordinate senza guardare il bordo."
+      },
+      {
+        "fonte": "f006",
+        "riferimento": "lezione 1"
+      }
+    ],
+    "movimento-pezzi": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 2–6, da p. 9",
+        "nota": "Confronta il movimento dei pezzi con le rispettive catture."
+      },
+      {
+        "fonte": "f006",
+        "riferimento": "lezione 1"
+      },
+      {
+        "fonte": "f007",
+        "riferimento": "lezione 2"
+      },
+      {
+        "fonte": "f008",
+        "riferimento": "lezione 3"
+      },
+      {
+        "fonte": "f009",
+        "riferimento": "lezione 4"
+      },
+      {
+        "fonte": "f010",
+        "riferimento": "lezione 5"
+      },
+      {
+        "fonte": "f011",
+        "riferimento": "lezione 6"
+      },
+      {
+        "fonte": "f012",
+        "riferimento": "lezione 7"
+      }
+    ],
+    "mosse-speciali": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 8, p. 49"
+      },
+      {
+        "fonte": "fide-regole",
+        "riferimento": "artt. 3.7 e 3.8",
+        "nota": "Le regole complete di en passant, promozione e arrocco."
+      },
+      {
+        "fonte": "f015",
+        "riferimento": "lezione 10"
+      },
+      {
+        "fonte": "f032",
+        "riferimento": "lezione 27"
+      }
+    ],
+    "scacco-matto": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 7, p. 42"
+      },
+      {
+        "fonte": "f013",
+        "riferimento": "lezione 8"
+      }
+    ],
+    "patta": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 7, p. 42"
+      },
+      {
+        "fonte": "fide-regole",
+        "riferimento": "artt. 5.2 e 9",
+        "nota": "Stallo, posizione morta, ripetizioni e regola delle mosse senza catture o avanzate di pedone."
+      },
+      {
+        "fonte": "f014",
+        "riferimento": "lezione 9"
+      }
+    ],
+    "notazione": [
+      {
+        "fonte": "fide-regole",
+        "riferimento": "appendice C",
+        "nota": "Notazione algebrica per registrare la partita."
+      },
+      {
+        "fonte": "f016",
+        "riferimento": "lezione 11"
+      },
+      {
+        "fonte": "f030",
+        "riferimento": "lezione 25"
+      }
+    ],
+    "notazione-descrittiva": [
+      {
+        "fonte": "f078",
+        "riferimento": "cap. III, p. 27",
+        "nota": "Confronta questa esposizione storica con l’algebrica usata nelle schede."
+      }
+    ],
+    "sviluppo-centro": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 12, p. 77"
+      },
+      {
+        "fonte": "f047",
+        "riferimento": "p. 21",
+        "nota": "Valuta la rapidità dello sviluppo nelle partite spiegate."
+      },
+      {
+        "fonte": "f018",
+        "riferimento": "lezione 13"
+      }
+    ],
+    "repertorio-base": [
+      {
+        "fonte": "f052",
+        "riferimento": "indice e introduzione, pp. 3–4",
+        "nota": "Confronta quali ruoli assegna il repertorio al Bianco e al Nero."
+      }
+    ],
+    "ap-gambetto_donna": [
+      {
+        "fonte": "f123",
+        "riferimento": "gambetto di Donna, p. 37 della copia a stampa",
+        "nota": "Confronto storico con una posizione espressa in notazione descrittiva."
+      }
+    ],
+    "ap-scandinava": [
+      {
+        "fonte": "f110",
+        "riferimento": "cap. 0, p. 4; capp. 2 e 5, pp. 13 e 29",
+        "nota": "Confronta le strutture e i due arrocchi del Bianco."
+      },
+      {
+        "fonte": "f052",
+        "riferimento": "p. 27"
+      }
+    ],
+    "ap-indiana_re": [
+      {
+        "fonte": "f111",
+        "riferimento": "capp. 1–3, da p. 4",
+        "nota": "Confronta le risposte a h3 e alla Classica."
+      }
+    ],
+    "ap-indiana_re_classica": [
+      {
+        "fonte": "f111",
+        "riferimento": "cap. 2, p. 14"
+      }
+    ],
+    "ap-benoni": [
+      {
+        "fonte": "f111",
+        "riferimento": "cap. 4, p. 28",
+        "nota": "Controlla la posizione che produce la trasposizione."
+      }
+    ],
+    "morsa-maroczy": [
+      {
+        "fonte": "f111",
+        "riferimento": "cap. 5, p. 66",
+        "nota": "Una via alla struttura attraverso le trasposizioni."
+      },
+      {
+        "fonte": "f102",
+        "riferimento": "tema 82, p. 8"
+      }
+    ],
+    "doppio-attacco": [
+      {
+        "fonte": "f047",
+        "riferimento": "p. 6",
+        "nota": "Confronta gli schemi e passa al quiz senza etichette."
+      },
+      {
+        "fonte": "f023",
+        "riferimento": "lezione 18"
+      },
+      {
+        "fonte": "f024",
+        "riferimento": "lezione 19"
+      },
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 1–30, da p. 6"
+      }
+    ],
+    "matto-in-uno": [
+      {
+        "fonte": "f104",
+        "riferimento": "raccolta di esercizi",
+        "nota": "Cerca prima tutte le case di fuga."
+      },
+      {
+        "fonte": "f020",
+        "riferimento": "lezione 15"
+      }
+    ],
+    "matto-in-tre": [
+      {
+        "fonte": "f089",
+        "riferimento": "problema 23, p. 37 del PDF",
+        "nota": "Cerca la chiave priva di scacco."
+      },
+      {
+        "fonte": "f129",
+        "riferimento": "problema 6, p. 16 del PDF",
+        "nota": "Confronta la chiave di Cavallo con quella del problema di Pearson."
+      },
+      {
+        "fonte": "f040",
+        "riferimento": "parte II, Three-movers",
+        "nota": "Per scegliere altri problemi dopo i due esempi della scheda."
+      }
+    ],
+    "problemistica": [
+      {
+        "fonte": "f069",
+        "riferimento": "raccolta di problemi",
+        "nota": "Dalla chiave al confronto fra le difese."
+      },
+      {
+        "fonte": "f077",
+        "riferimento": "introduzione e commenti alle composizioni",
+        "nota": "Per il modo storico di descrivere l’economia e l’originalità del problema."
+      }
+    ],
+    "tecnica-calcolo": [
+      {
+        "fonte": "f053",
+        "riferimento": "Hit, Miss or Trap?, livello 1",
+        "nota": "Alcune mosse candidate sembrano funzionare. Cerca la risposta che distingue la tattica vera da quella apparente."
+      },
+      {
+        "fonte": "f054",
+        "riferimento": "soluzioni, livello 1",
+        "nota": "Controlla se la tua linea ha considerato la difesa più forte."
+      },
+      {
+        "fonte": "lichess-intermezzo",
+        "riferimento": "mossa 39 del Nero"
+      }
+    ],
+    "calcolo-profondo": [
+      {
+        "fonte": "f055",
+        "riferimento": "Hit, Miss or Trap?, livello 2"
+      },
+      {
+        "fonte": "f056",
+        "riferimento": "soluzioni, livello 2"
+      }
+    ],
+    "controllo-prima-di-muovere": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 10, p. 65"
+      },
+      {
+        "fonte": "f060",
+        "riferimento": "capp. 1–2, pp. 8–10",
+        "nota": "Parti dalle occasioni in cui si perde o si guadagna un pezzo subito."
+      },
+      {
+        "fonte": "f007",
+        "riferimento": "lezione 2"
+      }
+    ],
+    "analisi-partite": [
+      {
+        "fonte": "f068",
+        "riferimento": "partite commentate del torneo",
+        "nota": "Scegli una posizione con una nota e prova ad analizzarla prima di leggere."
+      }
+    ],
+    "strutture-pedonali-intro": [
+      {
+        "fonte": "f094",
+        "riferimento": "temi 1–10, da p. 3"
+      },
+      {
+        "fonte": "f102",
+        "riferimento": "temi 81–90, da p. 3"
+      }
+    ],
+    "attivita-coordinazione-pezzi": [
+      {
+        "fonte": "f057",
+        "riferimento": "prima pagina",
+        "nota": "Assegna un compito a ogni pezzo prima di scegliere la mossa."
+      },
+      {
+        "fonte": "f103",
+        "riferimento": "tema 95, p. 23"
+      }
+    ],
+    "medio-gioco-piano": [
+      {
+        "fonte": "f079",
+        "riferimento": "parte II, da p. 167",
+        "nota": "Per confrontare le manovre e i finali in cui possono sfociare."
+      },
+      {
+        "fonte": "f133",
+        "riferimento": "parte I, cap. I, e parte III",
+        "nota": "Passa dagli elementi della posizione alle manovre sulla scacchiera."
+      }
+    ],
+    "valutare": [
+      {
+        "fonte": "f103",
+        "riferimento": "temi 91–100, da p. 3"
+      },
+      {
+        "fonte": "f133",
+        "riferimento": "parte I, cap. I",
+        "nota": "Spazio, tempo e forze come punti di partenza del giudizio."
+      }
+    ],
+    "conversione-vantaggio": [
+      {
+        "fonte": "f050",
+        "riferimento": "prima pagina",
+        "nota": "Metti alla prova il consiglio sugli scambi immaginando il finale concreto."
+      },
+      {
+        "fonte": "f101",
+        "riferimento": "tema 79, p. 44"
+      },
+      {
+        "fonte": "f101",
+        "riferimento": "tema 80, p. 49"
+      },
+      {
+        "fonte": "f103",
+        "riferimento": "tema 100, p. 48"
+      }
+    ],
+    "difesa-attiva": [
+      {
+        "fonte": "f047",
+        "riferimento": "pp. 15–19",
+        "nota": "Confronta cattura, allontanamento, interposizione e difese attive."
+      },
+      {
+        "fonte": "f100",
+        "riferimento": "tema 68, p. 39"
+      }
+    ],
+    "attacco-re-base": [
+      {
+        "fonte": "f084",
+        "riferimento": "raccolta di partite, voce Morphy",
+        "nota": "Ricostruisci in che momento sviluppo e linee aperte hanno creato la minaccia."
+      },
+      {
+        "fonte": "f022",
+        "riferimento": "lezione 17"
+      }
+    ],
+    "matto-due-torri": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 15, p. 102"
+      },
+      {
+        "fonte": "f021",
+        "riferimento": "lezione 16"
+      }
+    ],
+    "matto-donna-re": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 16, p. 112"
+      },
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 1, da p. 3"
+      },
+      {
+        "fonte": "f031",
+        "riferimento": "lezione 26"
+      }
+    ],
+    "matto-torre-re": [
+      {
+        "fonte": "f108",
+        "riferimento": "unità 17, p. 121"
+      },
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 1, da p. 3"
+      },
+      {
+        "fonte": "f035",
+        "riferimento": "lezione 30"
+      }
+    ],
+    "quadrato-opposizione": [
+      {
+        "fonte": "f079",
+        "riferimento": "parte I, pp. 1–3",
+        "nota": "Prova l’opposizione cambiando il giocatore al tratto."
+      },
+      {
+        "fonte": "f107",
+        "riferimento": "§§ 1–8, pp. 4–7"
+      },
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 13, p. 43"
+      }
+    ],
+    "pedone-di-torre": [
+      {
+        "fonte": "f107",
+        "riferimento": "§ 8, p. 7"
+      }
+    ],
+    "reti-doppia-minaccia": [
+      {
+        "fonte": "f107",
+        "riferimento": "§ 15, p. 11"
+      }
+    ],
+    "lucena": [
+      {
+        "fonte": "f107",
+        "riferimento": "§§ 38–39, pp. 22–23"
+      }
+    ],
+    "philidor": [
+      {
+        "fonte": "f107",
+        "riferimento": "§§ 40–41, pp. 23–24"
+      }
+    ],
+    "finali-torre-pratici": [
+      {
+        "fonte": "f107",
+        "riferimento": "parte IV, da p. 21"
+      },
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 28, p. 122"
+      },
+      {
+        "fonte": "f101",
+        "riferimento": "tema 77, p. 34"
+      }
+    ],
+    "finali-pedoni-avanzati": [
+      {
+        "fonte": "f079",
+        "riferimento": "parte I, pp. 3–31"
+      }
+    ],
+    "studi-artistici": [
+      {
+        "fonte": "f073",
+        "riferimento": "cap. I, studi 1 e 2",
+        "nota": "Confronta il compito di vincere e quello di pattare."
+      }
+    ],
+    "torre-cavallo-contro-torre": [
+      {
+        "fonte": "f079",
+        "riferimento": "parte I, pp. 117–123",
+        "nota": "Per la tecnica di Torre e pezzo minore contro Torre."
+      }
+    ],
+    "donna-contro-torre-e-pedone": [
+      {
+        "fonte": "f079",
+        "riferimento": "parte I, da p. 140"
+      },
+      {
+        "fonte": "f073",
+        "riferimento": "cap. XIII, studio 3, diagramma 160",
+        "nota": "Confronta il pedone avanzato dello studio con il caso da patta."
+      }
+    ],
+    "donna-contro-pedone-settima": [
+      {
+        "fonte": "f079",
+        "riferimento": "parte I, pp. 124–133",
+        "nota": "Controlla come cambiano le difese per colonna e distanza dei Re."
+      }
+    ],
+    "storia-origini": [
+      {
+        "fonte": "f086",
+        "riferimento": "parte I, capp. I–II",
+        "nota": "Separare tradizione, datazione dei testi e ricostruzione storica."
+      }
+    ],
+    "storia-medioevo": [
+      {
+        "fonte": "f086",
+        "riferimento": "parte II, capp. VI–VII",
+        "nota": "Guarda come vengono descritti i problemi e la tradizione del Bonus Socius."
+      }
+    ],
+    "storia-nuovi-scacchi": [
+      {
+        "fonte": "f086",
+        "riferimento": "parte II, cap. XI, da p. 776"
+      }
+    ],
+    "storia-scuole-italiana-spagnola": [
+      {
+        "fonte": "f093",
+        "riferimento": "frontespizio e analisi di apertura",
+        "nota": "Fonte del 1561 da affiancare alle mosse nella scheda."
+      },
+      {
+        "fonte": "f063",
+        "riferimento": "frontespizio e partiti",
+        "nota": "Un esempio di trattato italiano con esercizi da risolvere."
+      },
+      {
+        "fonte": "f066",
+        "riferimento": "Directions for Beginners, p. 7 del PDF",
+        "nota": "Da leggere accanto alle linee attribuite a Greco."
+      },
+      {
+        "fonte": "f086",
+        "riferimento": "parte II, cap. XII, da p. 811"
+      }
+    ],
+    "storia-carrera-vantaggio": [
+      {
+        "fonte": "f041",
+        "riferimento": "p. 324 a stampa; p. 332 della scansione unitaria"
+      }
+    ],
+    "storia-philidor-modenesi": [
+      {
+        "fonte": "f090",
+        "riferimento": "partita 2, p. 27 a stampa; p. 62 del PDF",
+        "nota": "Nel pacchetto la trascrizione documentata si ferma alla settima mossa."
+      },
+      {
+        "fonte": "f091",
+        "riferimento": "trattato di Ponziani",
+        "nota": "Per la tradizione modenese e il lessico delle mosse."
+      },
+      {
+        "fonte": "f044",
+        "riferimento": "trattatello e bibliografia",
+        "nota": "Confronta analisi e storia delle edizioni."
+      }
+    ],
+    "storia-ottocento": [
+      {
+        "fonte": "f061",
+        "riferimento": "indice, p. 19 del PDF, capp. II–IV",
+        "nota": "Per la nascita e lo svolgimento del primo congresso americano."
+      },
+      {
+        "fonte": "f068",
+        "riferimento": "volume del torneo di Hastings 1895"
+      },
+      {
+        "fonte": "f070",
+        "riferimento": "volume del congresso di San Pietroburgo 1909",
+        "nota": "Confronto con il formato e le partite dei tornei successivi."
+      }
+    ],
+    "storia-automa-turco": [
+      {
+        "fonte": "f112",
+        "riferimento": "racconto sulla macchina del gioco",
+        "nota": "Leggi l’aneddoto come divulgazione e distinguilo dalla documentazione storica."
+      }
+    ],
+    "regole-di-torneo": [
+      {
+        "fonte": "fide-regole",
+        "riferimento": "artt. 4, 6, 7, 8 e 9; appendici A–B",
+        "nota": "Tocco, orologio, irregolarità, formulario, patta e differenze tra cadenze."
+      },
+      {
+        "fonte": "f124",
+        "riferimento": "regole di gioco e procedure dell’edizione statunitense",
+        "nota": "Utile per confronto tra federazioni."
+      },
+      {
+        "fonte": "f016",
+        "riferimento": "lezione 11"
+      }
+    ],
+    "tempo-ed-errori": [
+      {
+        "fonte": "fide-regole",
+        "riferimento": "art. 6",
+        "nota": "Per distinguere il funzionamento regolamentare dell’orologio dalla decisione pratica su quanto pensare."
+      }
+    ],
+    "psicologia-torneo": [
+      {
+        "fonte": "f050",
+        "riferimento": "prima pagina",
+        "nota": "Rivedi come hai reagito nelle posizioni in vantaggio o in difficoltà."
+      }
+    ],
+    "matto-in-due": [
+      {
+        "fonte": "f089",
+        "riferimento": "problema 1, p. 15 del PDF",
+        "nota": "Ripeti il problema con una difesa diversa e cerca come cambia il matto."
+      },
+      {
+        "fonte": "f034",
+        "riferimento": "lezione 29"
+      }
+    ],
+    "preparazione-aperture": [
+      {
+        "fonte": "f052",
+        "riferimento": "Gambetto scozzese, da p. 8",
+        "nota": "Usa la lettura per confrontare il recupero del pedone e lo sviluppo."
+      }
+    ],
+    "ap-italiana": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 10"
+      },
+      {
+        "fonte": "f033",
+        "riferimento": "lezione 28"
+      }
+    ],
+    "ap-evans": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 14"
+      }
+    ],
+    "ap-petrov": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 16"
+      }
+    ],
+    "ap-philidor": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 20"
+      }
+    ],
+    "ap-siciliana": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 22"
+      }
+    ],
+    "ap-caro_kann": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 24"
+      }
+    ],
+    "ap-alekhine": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 26"
+      }
+    ],
+    "ap-pirc": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 28"
+      }
+    ],
+    "ap-francese": [
+      {
+        "fonte": "f052",
+        "riferimento": "p. 30"
+      }
+    ],
+    "ap-spagnola": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 32 da p. 146; parte II, partite 5 e 7",
+        "nota": "Per vedere come i piani continuano dopo lo sviluppo iniziale."
+      }
+    ],
+    "ap-scozzese": [
+      {
+        "fonte": "f052",
+        "riferimento": "Gambetto scozzese, da p. 8",
+        "nota": "Per confrontare una diramazione con ripresa ritardata del pedone."
+      }
+    ],
+    "valore-pezzi": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 5, p. 24"
+      },
+      {
+        "fonte": "f017",
+        "riferimento": "lezione 12"
+      }
+    ],
+    "centro-classico": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 7, p. 28"
+      },
+      {
+        "fonte": "f098",
+        "riferimento": "tema 41, p. 3"
+      }
+    ],
+    "pedone-passato": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 11, p. 40"
+      },
+      {
+        "fonte": "f032",
+        "riferimento": "lezione 27"
+      }
+    ],
+    "matto-alfiere-cavallo": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 15, p. 59"
+      }
+    ],
+    "donna-contro-torre": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 16, p. 62"
+      }
+    ],
+    "iniziativa": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, §§ 20 e 23, pp. 77 e 89"
+      },
+      {
+        "fonte": "f103",
+        "riferimento": "tema 93, p. 13"
+      }
+    ],
+    "pezzi-tagliati-fuori": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 24, p. 94"
+      }
+    ],
+    "pedone-arretrato": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 32, p. 146"
+      },
+      {
+        "fonte": "f094",
+        "riferimento": "tema 4, p. 19"
+      }
+    ],
+    "buco-in-d5": [
+      {
+        "fonte": "f039",
+        "riferimento": "parte I, § 33, p. 150",
+        "nota": "Per confrontare il tema del buco con le case deboli in altre strutture."
+      },
+      {
+        "fonte": "f095",
+        "riferimento": "tema 15, p. 23"
+      }
+    ],
+    "qualita-in-piu": [
+      {
+        "fonte": "f079",
+        "riferimento": "parte I, pp. 70–123"
+      },
+      {
+        "fonte": "f097",
+        "riferimento": "tema 38, p. 38"
+      }
+    ],
+    "mossa-intermedia": [
+      {
+        "fonte": "lichess-intermezzo",
+        "riferimento": "39…Rg5+",
+        "nota": "Rigioca il matto e prova la presa immediata per confronto."
+      },
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 271–294, da p. 51"
+      }
+    ],
+    "matto-del-corridoio": [
+      {
+        "fonte": "f019",
+        "riferimento": "lezione 14"
+      }
+    ],
+    "infilata": [
+      {
+        "fonte": "f025",
+        "riferimento": "lezione 20"
+      },
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 55–78, da p. 15"
+      }
+    ],
+    "inchiodatura": [
+      {
+        "fonte": "f026",
+        "riferimento": "lezione 21"
+      },
+      {
+        "fonte": "f027",
+        "riferimento": "lezione 22"
+      },
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 31–54, da p. 11"
+      }
+    ],
+    "scacco-scoperta": [
+      {
+        "fonte": "f028",
+        "riferimento": "lezione 23"
+      },
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 79–102, da p. 19"
+      }
+    ],
+    "attacco-al-difensore": [
+      {
+        "fonte": "f029",
+        "riferimento": "lezione 24"
+      },
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 115–138, da p. 25"
+      }
+    ],
+    "attrazione": [
+      {
+        "fonte": "f029",
+        "riferimento": "lezione 24"
+      },
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 163–186, da p. 33"
+      }
+    ],
+    "aperture-prime": [
+      {
+        "fonte": "f033",
+        "riferimento": "lezione 28"
+      }
+    ],
+    "ap-quattro_cavalli": [
+      {
+        "fonte": "f033",
+        "riferimento": "lezione 28"
+      }
+    ],
+    "pedone-isolato": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 1, p. 3"
+      }
+    ],
+    "pedoni-sospesi": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 2, p. 9"
+      }
+    ],
+    "pedoni-doppiati": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 3, p. 14"
+      }
+    ],
+    "pedone-passato-protetto": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 5, p. 24"
+      }
+    ],
+    "maggioranze-pedonali": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 6, p. 29"
+      }
+    ],
+    "catene-di-pedoni": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 7, p. 34"
+      }
+    ],
+    "isole-di-pedoni": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 8, p. 39"
+      }
+    ],
+    "strutture-simmetriche": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 9, p. 44"
+      }
+    ],
+    "cuneo-di-pedone": [
+      {
+        "fonte": "f094",
+        "riferimento": "tema 10, p. 49"
+      }
+    ],
+    "case-deboli": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 11, p. 3"
+      }
+    ],
+    "cavallo-su-avamposto": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 12, p. 8"
+      },
+      {
+        "fonte": "f096",
+        "riferimento": "tema 26, p. 31"
+      }
+    ],
+    "complessi-di-colore": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 13, p. 13"
+      }
+    ],
+    "dominio-casa-centrale": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 14, p. 18"
+      }
+    ],
+    "blocco-pedone-passato": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 16, p. 28"
+      }
+    ],
+    "eliminare-il-difensore-strategia": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 17, p. 33"
+      }
+    ],
+    "sovraprotezione": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 18, p. 38"
+      }
+    ],
+    "pezzo-dominato": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 19, p. 43"
+      }
+    ],
+    "debolezze-re-arroccato": [
+      {
+        "fonte": "f095",
+        "riferimento": "tema 20, p. 48"
+      }
+    ],
+    "coppia-alfieri": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 21, p. 3"
+      }
+    ],
+    "alfiere-buono-cattivo": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 22, p. 9"
+      }
+    ],
+    "cavallo-contro-alfiere-cattivo": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 23, p. 15"
+      }
+    ],
+    "alfieri-colore-opposto-mediogioco": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 24, p. 21"
+      }
+    ],
+    "alfiere-contro-cavallo": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 25, p. 26"
+      }
+    ],
+    "manovre-del-cavallo": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 27, p. 36"
+      }
+    ],
+    "scambi-pezzi-leggeri": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 28, p. 41"
+      }
+    ],
+    "pezzo-cattivo-avversario": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 29, p. 46"
+      }
+    ],
+    "due-pezzi-leggeri-contro-torre": [
+      {
+        "fonte": "f096",
+        "riferimento": "tema 30, p. 51"
+      }
+    ],
+    "colonne-aperte-penetrazione": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 31, p. 3"
+      }
+    ],
+    "colonne-semiaperte": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 32, p. 8"
+      }
+    ],
+    "settima-traversa": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 33, p. 13"
+      }
+    ],
+    "torri-raddoppiate-batterie": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 34, p. 18"
+      }
+    ],
+    "lunghe-diagonali": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 35, p. 23"
+      }
+    ],
+    "torre-attiva-contro-passiva": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 36, p. 28"
+      }
+    ],
+    "donna-al-centro": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 37, p. 33"
+      }
+    ],
+    "donna-contro-torre-pezzo": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 39, p. 43"
+      }
+    ],
+    "donna-contro-due-torri": [
+      {
+        "fonte": "f097",
+        "riferimento": "tema 40, p. 48"
+      }
+    ],
+    "centro-ridotto": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 42, p. 8"
+      }
+    ],
+    "centro-chiuso": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 43, p. 13"
+      }
+    ],
+    "centro-mobile": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 44, p. 18"
+      }
+    ],
+    "tensione-centrale": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 45, p. 23"
+      }
+    ],
+    "rotture-centrali": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 46, p. 28"
+      }
+    ],
+    "rotture-laterali": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 47, p. 33"
+      }
+    ],
+    "attacco-base-catena": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 48, p. 38"
+      }
+    ],
+    "centro-a-distanza": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 49, p. 43"
+      }
+    ],
+    "contrattacco-centrale": [
+      {
+        "fonte": "f098",
+        "riferimento": "tema 50, p. 50"
+      }
+    ],
+    "profilassi": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 51, p. 3"
+      }
+    ],
+    "attacco-di-minoranza": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 52, p. 8"
+      }
+    ],
+    "due-debolezze": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 53, p. 13"
+      }
+    ],
+    "migliorare-pezzo-peggiore": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 54, p. 18"
+      }
+    ],
+    "fissare-le-debolezze": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 55, p. 23"
+      }
+    ],
+    "provocare-debolezze": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 56, p. 28"
+      }
+    ],
+    "semplificazione-favorevole": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 57, p. 33"
+      }
+    ],
+    "cambiare-piano": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 58, p. 38"
+      }
+    ],
+    "quali-pezzi-scambiare": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 59, p. 43"
+      }
+    ],
+    "gioco-su-due-ali": [
+      {
+        "fonte": "f099",
+        "riferimento": "tema 60, p. 48"
+      }
+    ],
+    "attacco-arrocchi-opposti": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 61, p. 3"
+      }
+    ],
+    "tempesta-di-pedoni": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 62, p. 9"
+      }
+    ],
+    "pedone-h-ariete": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 63, p. 14"
+      }
+    ],
+    "re-al-centro": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 64, p. 19"
+      }
+    ],
+    "case-di-un-colore": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 65, p. 24"
+      }
+    ],
+    "scambio-qualita": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 66, p. 29"
+      }
+    ],
+    "sacrificio-di-pedone": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 67, p. 34"
+      }
+    ],
+    "fortezze-difensive": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 69, p. 44"
+      }
+    ],
+    "dalla-difesa-al-contrattacco": [
+      {
+        "fonte": "f100",
+        "riferimento": "tema 70, p. 49"
+      }
+    ],
+    "re-attivo-centralizzato": [
+      {
+        "fonte": "f101",
+        "riferimento": "tema 71, p. 3"
+      }
+    ],
+    "passato-lontano": [
+      {
+        "fonte": "f101",
+        "riferimento": "tema 72, p. 8"
+      }
+    ],
+    "maggioranze-nel-finale": [
+      {
+        "fonte": "f101",
+        "riferimento": "tema 73, p. 13"
+      }
+    ],
+    "alfiere-buono-finali": [
+      {
+        "fonte": "f101",
+        "riferimento": "tema 74, p. 18"
+      }
+    ],
+    "cavallo-contro-alfiere-finale": [
+      {
+        "fonte": "f101",
+        "riferimento": "tema 75, p. 24"
+      }
+    ],
+    "alfieri-colore-opposto-finale": [
+      {
+        "fonte": "f101",
+        "riferimento": "tema 76, p. 29"
+      }
+    ],
+    "dominio-e-zugzwang": [
+      {
+        "fonte": "f101",
+        "riferimento": "tema 78, p. 39"
+      }
+    ],
+    "carlsbad": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 81, p. 3"
+      }
+    ],
+    "struttura-riccio": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 83, p. 13"
+      }
+    ],
+    "struttura-stonewall": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 84, p. 18"
+      }
+    ],
+    "catena-francese": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 85, p. 23"
+      }
+    ],
+    "centro-indiana-di-re": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 86, p. 28"
+      }
+    ],
+    "strutture-benoni": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 87, p. 33"
+      }
+    ],
+    "struttura-scheveningen": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 88, p. 38"
+      }
+    ],
+    "struttura-boleslavsky": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 89, p. 43"
+      }
+    ],
+    "centro-spagnola-chiusa": [
+      {
+        "fonte": "f102",
+        "riferimento": "tema 90, p. 48"
+      }
+    ],
+    "vantaggio-di-spazio": [
+      {
+        "fonte": "f103",
+        "riferimento": "tema 91, p. 3"
+      }
+    ],
+    "vantaggio-di-sviluppo": [
+      {
+        "fonte": "f103",
+        "riferimento": "tema 92, p. 8"
+      }
+    ],
+    "dinamica-statica": [
+      {
+        "fonte": "f103",
+        "riferimento": "tema 94, p. 18"
+      }
+    ],
+    "sicurezza-del-re": [
+      {
+        "fonte": "f103",
+        "riferimento": "tema 96, p. 28"
+      }
+    ],
+    "debolezze-permanenti-temporanee": [
+      {
+        "fonte": "f103",
+        "riferimento": "tema 97, p. 33"
+      }
+    ],
+    "squilibri-posizionali": [
+      {
+        "fonte": "f103",
+        "riferimento": "tema 98, p. 38"
+      }
+    ],
+    "aprire-o-chiudere": [
+      {
+        "fonte": "f103",
+        "riferimento": "tema 99, p. 43"
+      }
+    ],
+    "scacco-doppio": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 103–114, da p. 23"
+      }
+    ],
+    "deviazione": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 139–162, da p. 29"
+      }
+    ],
+    "sovraccarico": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 187–204, da p. 37"
+      }
+    ],
+    "interferenza": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 205–216, da p. 40"
+      }
+    ],
+    "sgombero": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 217–228, da p. 42"
+      }
+    ],
+    "apertura-di-linea": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 229–240, da p. 44"
+      }
+    ],
+    "demolizione-arrocco": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 241–258, da p. 46"
+      }
+    ],
+    "autoblocco": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 259–270, da p. 49"
+      }
+    ],
+    "pezzo-intrappolato": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 295–312, da p. 55"
+      }
+    ],
+    "sfondamento-pedoni": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 313–330, da p. 58"
+      }
+    ],
+    "risorse-di-patta": [
+      {
+        "fonte": "f105",
+        "riferimento": "esercizi 331–342, da p. 61"
+      }
+    ]
+  }
+}

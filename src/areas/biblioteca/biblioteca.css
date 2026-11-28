@@ -239,3 +239,26 @@
 .bk-lab[hidden]{display:none}
 /* In riproduzione si vede solo la pausa; frecce e «avanti» compaiono quando il diagramma è fermo */
 .bk-fig.auto [data-k]{display:none}
+
+/* Percorsi di lettura e catalogo */
+.bk-catalogo-link{display:flex;align-items:center;gap:10px;padding:14px 16px;margin-bottom:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;color:var(--fg);flex-wrap:wrap}
+.bk-catalogo-link:hover{border-color:var(--accent)}
+.bk-catalogo-link small{color:var(--muted);margin-inline-start:auto}
+.bk-percorso{padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow-wrap:anywhere}
+.bk-read .bk-percorso{margin-top:24px}
+.bk-percorso h2{margin:0 0 8px;font-size:var(--fs-l)}
+.bk-percorso h3{margin:12px 0 4px;font-size:var(--fs-m)}
+.bk-percorso p{margin:0 0 10px}
+.bk-percorso ol,.bk-percorso ul{margin:8px 0 12px;padding-inline-start:24px}
+.bk-percorso li{margin-block:5px}
+.bk-percorso .bk-rimandi,.bk-fonti{padding:0;list-style:none}
+.bk-rimandi li+li{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}
+.bk-fonti{display:grid;gap:10px;margin:0;overflow-wrap:anywhere}
+.bk-fonti li{padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.bk-fonti a{font-weight:700}
+.bk-fonti p,.bk-rimandi p{margin:5px 0 0}
+.bk-fonti small,.bk-rimandi small{display:block;color:var(--muted)}
+.bk-filtra,.bk-filtra-opzioni{display:grid;gap:10px}
+.bk-filtra-opzioni{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.bk-filtra-opzioni label{display:grid;gap:4px;color:var(--muted);font-size:var(--fs-s);min-width:0}
+.bk-filtra-opzioni select{width:100%;min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}

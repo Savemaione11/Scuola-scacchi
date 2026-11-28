@@ -2,6 +2,8 @@
    #biblioteca            panoramica: ricerca e sezioni
    #biblioteca/s/<sez>    una sezione
    #biblioteca/a/<id>     pagina di un argomento
+   #biblioteca/fonti      catalogo delle fonti
+   #biblioteca/fonte/<id> scheda bibliografica
    #biblioteca/salvati    argomenti salvati, visti e studiati
    Le partite dei maestri sono nell'area Partite (#partite). */
 import {nomeLivello,pips} from "../../core/livelli.js";
@@ -9,6 +11,7 @@ import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
+import {percorso,vistaCatalogo,vistaFonte} from "./fonti.js";
 import "./biblioteca.css";
 
 let pulizia=[];
@@ -27,6 +30,8 @@ export async function mount(el,ctx){
   if(pagina==="a"&&D.per[id]&&trovaSezione(D.per[id].sez))return pulisci(await paginaArgomento(el,D.per[id],D));
   if(pagina==="s"&&trovaSezione(id))return sezione(el,D,trovaSezione(id));
   if(pagina==="salvati")return miei(el,D);
+  if(pagina==="fonti")return vistaCatalogo(guscio(el,D,"fonti",""),D,id);
+  if(pagina==="fonte"&&D.fontiPerId[id])return vistaFonte(guscio(el,D,"fonti",""),D,D.fontiPerId[id]);
   panoramica(el,D);
 }
 export function unmount(){pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
@@ -42,10 +47,11 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
   const side=`<nav class="bk-side" aria-label="Sezioni della biblioteca">
      ${voce("#biblioteca","🏠","Panoramica",null,attivo==="home")}
      ${voce("#biblioteca/salvati","🔖","I miei argomenti",salvati().length||null,attivo==="salvati")}
+     ${D.fonti.length?voce("#biblioteca/fonti","📚","Catalogo delle fonti",null,attivo==="fonti"):""}
      <p class="bk-sg">Argomenti</p>
      ${SEZIONI.map(s=>voce("#biblioteca/s/"+s.id,s.emoji,s.nome,conta(D,s),attivo===s.id,s.c)).join("")}
    </nav>`;
-  const strip=striscia?`<nav class="bk-strip" aria-label="Sezioni">${[["#biblioteca","🏠","Panoramica","home"],...SEZIONI.map(s=>["#biblioteca/s/"+s.id,s.emoji,s.nome,s.id,s.c])]
+  const strip=striscia?`<nav class="bk-strip" aria-label="Sezioni">${[["#biblioteca","🏠","Panoramica","home"],...(D.fonti.length?[["#biblioteca/fonti","📚","Catalogo delle fonti","fonti"]]:[]),...SEZIONI.map(s=>["#biblioteca/s/"+s.id,s.emoji,s.nome,s.id,s.c])]
      .map(([h,e,n,id,c])=>`<a href="${h}" class="${attivo===id?"on":""}" style="--sc:var(--c-${c||"oliva"})">${e} ${esc(n)}</a>`).join("")}</nav>`:"";
   el.innerHTML=`<section class="bib bk">${side}<div class="bk-main">${strip}${corpo}</div><div class="bk-pop" aria-hidden="true"></div></section>`;
   const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
@@ -62,6 +68,7 @@ function panoramica(el,D){
    </header>
    <div id="ris"></div>
    <div id="scaffali">
+    ${D.fonti.length?`<a class="bk-catalogo-link" href="#biblioteca/fonti"><span aria-hidden="true">📚</span><b>Catalogo delle fonti</b><small>${D.fonti.length} opere e risorse</small><span aria-hidden="true">→</span></a>`:""}
     ${rec.length?`<div class="bk-shelf"><div class="bk-sh"><span><i aria-hidden="true">⏯️</i><h2>Riprendi da qui</h2></span></div>
       <div class="bk-row">${rec.map(a=>scheda(a,D)).join("")}</div></div>`:""}
     <div class="bk-tiles big" aria-label="Sezioni">${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return `<a href="#biblioteca/s/${s.id}" style="--sc:var(--c-${s.c})"><i aria-hidden="true">${s.emoji}</i><b>${esc(s.nome)}</b><span>${esc(s.d)}</span><small>${f?`${f} di ${n} studiati`:`${n} argomenti`}</small></a>`}).join("")}</div>
@@ -84,6 +91,7 @@ function sezione(el,D,s){
   const main=guscio(el,D,s.id,`
    <header class="ahead bk-sec" style="--sc:var(--c-${s.c})"><i class="bk-big" aria-hidden="true">${s.emoji}</i><div><h1>${esc(s.nome)}</h1><p>${esc(s.d)}</p>
     <div class="bk-meter"><span><b>${n}</b> di ${v.length} studiati</span><i style="--p:${Math.round(n/v.length*100)}%"></i></div></div></header>
+   ${percorso(D,s)}
    ${liv.length>1?`<div class="bk-bar"><div class="bk-chips" id="lv"><button data-l="t" class="on">Tutti</button>${liv.map(l=>`<button data-l="${l}">${nomeLivello(l)}</button>`).join("")}</div></div>`:""}
    <div id="vista"></div>`);
   main.style.setProperty("--sc",`var(--c-${s.c})`);
