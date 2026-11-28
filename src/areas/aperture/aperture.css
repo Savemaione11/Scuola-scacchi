@@ -133,3 +133,5 @@
 .ap-nav .btn{min-width:var(--tap);padding:0 12px}
 .ap-next{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
 .ap-next small{max-width:none}
+.ap-tags i.ap-appr{background:var(--accent-soft);color:var(--accent)}
+a.ap-var{text-decoration:none}

@@ -58,7 +58,7 @@ export function unmount(){timers.forEach(clearTimeout);timers=[];if(keyH)window.
 
 /* ---------- Scopri: due sezioni separate, «Con il Bianco» e «Con il Nero» ---------- */
 /* Aperture che si giocano con il Nero (difese e sistemi da Nero); tutte le altre sono con il Bianco. */
-const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko"]);
+const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko","najdorf","drago","marshall","berlinese","winawer","indiana_re_classica"]);
 const colDi=s=>CON_IL_NERO.has(s.id)?"b":"w";
 function vistaScopri(box,cat,sc){
   const KS="aperture.scopri.colore";
@@ -83,7 +83,7 @@ function vistaScopri(box,cat,sc){
         <a class="ap-card" href="#aperture/scheda/${x.id}">
           <div class="ap-mini" data-m="${esc(x.m)}"></div>
           <div class="ap-cbody"><b>${esc(x.t)}</b>${x.slogan?`<span class="ap-slogan">${esc(x.slogan)}</span>`:""}<span class="ap-cm">${testoMosse(x.m.split(" "))}</span>
-          <span class="ap-tags">${x.stile.map(y=>`<i>${esc(y)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(x.diff)}${"○".repeat(3-x.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}`;
+          <span class="ap-tags">${x.approfondisce?`<i class="ap-appr">Approfondimento</i>`:""}${x.stile.map(y=>`<i>${esc(y)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(x.diff)}${"○".repeat(3-x.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}`;
     dest.querySelectorAll(".ap-mini").forEach(m=>{const r=replay(m.dataset.m.split(" "));const b=new Board(m,{fen:r.g.fen(),orient:col});b.last=r.last;b.render()});
     dest.querySelector("#flt").onchange=e=>{const k=e.target.value;
       dest.querySelectorAll(".ap-cat").forEach(x=>x.hidden=!!k&&x.dataset.k!==k)};
@@ -129,6 +129,8 @@ function vistaScheda(box,cat,sc,id){
      <details class="ap-det"><summary>Struttura tipica</summary><p>${esc(s.strutture)}</p></details>
      <details class="ap-det"><summary>Varianti principali (${s.varianti.length})</summary><div class="ap-righe">${righe(s.varianti,"")}</div></details>
      ${s.trappole.length?`<details class="ap-det"><summary>Trappole e attenzioni (${s.trappole.length})</summary><div class="ap-righe">${righe(s.trappole,"trap")}</div></details>`:""}
+     ${(()=>{const fig=sc.schede.filter(x=>x.approfondisce===s.id);return fig.length?`<details class="ap-det"><summary>Approfondimenti (${fig.length})</summary><div class="ap-righe">${fig.map(x=>`<a class="ap-var" href="#aperture/scheda/${x.id}"><b>${esc(x.t)}</b><span>${esc(x.slogan||"")}</span></a>`).join("")}</div></details>`:""})()}
+     ${s.approfondisce?`<p class="ap-nota"><a href="#aperture/scheda/${s.approfondisce}">&larr; Torna alla scheda generale: ${esc((sc.schede.find(x=>x.id===s.approfondisce)||{}).t||"")}</a></p>`:""}
      ${s.celebri?`<p class="ap-nota">${esc(s.celebri)}</p>`:""}
      <div class="actions"><span class="ap-host"><button class="btn pri" id="rp">Aggiungi al repertorio &#9662;</button></span></div>
      <div id="fb"></div>

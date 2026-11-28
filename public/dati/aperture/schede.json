@@ -1758,6 +1758,429 @@
    ],
    "celebri": "Fischer la giocò per anni con risultati notevoli.",
    "trappole": []
+  },
+  {
+   "id": "najdorf",
+   "approfondisce": "siciliana",
+   "cat": "semiaperte",
+   "t": "Siciliana Najdorf",
+   "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
+   "stile": [
+    "tagliente",
+    "teorica"
+   ],
+   "diff": 3,
+   "slogan": "La mossa a6 che ha fatto la storia.",
+   "per": "Chi gioca il Nero, ama la teoria e vuole vincere contro 1.e4.",
+   "idea": "Dopo ...a6 il Nero toglie la casa b5 ai pezzi bianchi e prepara l'espansione ...b5 o la spinta centrale ...e5. È la variante più ambiziosa della Siciliana: il Nero non si accontenta di pareggiare.",
+   "perche": "Si sceglie la Najdorf perché offre al Nero il massimo di possibilità di vittoria contro 1.e4, con un piano flessibile: ...e5 per una struttura solida o ...e6 e ...b5 per l'attacco.",
+   "forza": [
+    "Grandi chance di vincere con il Nero.",
+    "Molto flessibile: ...e5, ...e6 e ...b5 sono tutte possibili.",
+    "Ha una teoria vastissima, quindi ricompensa lo studio."
+   ],
+   "deboli": [
+    "La teoria è enorme e cambia ogni anno.",
+    "Il Nero resta indietro di sviluppo: un errore si paga subito.",
+    "Contro gli attacchi più aggressivi (Ag5, f4, Ac4) servono linee precise."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero controlla d4 con il pedone laterale: è la Siciliana.",
+    "Il Cavallo sviluppa e aumenta il controllo del centro.",
+    "Il Nero prepara un pedone in d6 per proteggere e5.",
+    "Il Bianco apre il centro.",
+    "Il Nero scambia: ha ceduto un pedone laterale per uno centrale.",
+    "Il Bianco riprende e centralizza il Cavallo.",
+    "Il Cavallo attacca e4 e sviluppa.",
+    "Il Bianco difende e4 sviluppando.",
+    "La mossa che dà il nome alla variante: toglie b5 al Bianco e prepara ...b5 o ...e5."
+   ],
+   "bianco": [
+    "Attacco Inglese: Ae3, f3, Dd2 e poi arrocco lungo con attacco sul lato di Re.",
+    "Ag5 per inchiodare il Cavallo f6 e seguire con f4 o Dd3.",
+    "Ac4 e Ab3 per puntare a f7 e preparare Cf5."
+   ],
+   "nero": [
+    "Preparare ...e5 per una struttura solida con il Cavallo in d5.",
+    "Giocare ...e6 e ...b5 per l'attacco sul lato di Donna.",
+    "Non perdere tempo: sviluppare e arroccare presto."
+   ],
+   "strutture": "Pedoni neri in d6 ed e5 (o e6) contro pedoni bianchi in e4 e d4 scambiato: il Nero ha una maggioranza sul lato di Donna.",
+   "varianti": [
+    {
+     "t": "Attacco Inglese",
+     "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5",
+     "d": "Il Bianco punta su f3 e Dd2 con arrocco lungo."
+    },
+    {
+     "t": "Variante Ag5",
+     "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4",
+     "d": "Il Bianco inchioda il Cavallo e spinge f4."
+    },
+    {
+     "t": "Attacco Fischer-Sozin",
+     "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4",
+     "d": "L'Alfiere va in c4 contro f7."
+    }
+   ],
+   "trappole": [
+    {
+     "t": "Il pedone avvelenato",
+     "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Qd2 Qxb2",
+     "d": "La Donna nera cattura b2, ma resta fuori gioco: il Bianco ha una forte iniziativa."
+    }
+   ],
+   "celebri": "Porta il nome di Miguel Najdorf; la usarono Fischer e Kasparov."
+  },
+  {
+   "id": "drago",
+   "approfondisce": "siciliana",
+   "cat": "semiaperte",
+   "t": "Siciliana del Drago",
+   "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6",
+   "stile": [
+    "tagliente",
+    "arrocchi opposti"
+   ],
+   "diff": 3,
+   "slogan": "L'Alfiere in g7 come una bocca di drago.",
+   "per": "Chi ama le partite di attacco con arrocchi opposti.",
+   "idea": "Il Nero fianchetta l'Alfiere in g7: la sua lunga diagonale preme su d4 e sul lato di Donna bianco. Il Bianco arrocca lungo e attacca il Re nero con h4-h5; il Nero risponde con ...Tc8 e attacca sulla colonna c.",
+   "perche": "Il Drago si sceglie per partite dirette, dove ciascuno attacca il Re dell'altro. Chi ama il calcolo e la tattica si diverte molto, ma deve conoscere bene la teoria.",
+   "forza": [
+    "L'Alfiere in g7 è potentissimo se il centro si apre.",
+    "Attacco rapido sulla colonna c.",
+    "Partite spettacolari e dense di tattica."
+   ],
+   "deboli": [
+    "Contro l'Attacco Jugoslavo (Ae3, f3, Dd2, O-O-O) il Bianco ha un attacco rapido e molto studiato.",
+    "Una sola imprecisione può costare la partita.",
+    "Teoria lunghissima da memorizzare."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero controlla d4 con un pedone laterale.",
+    "Il Bianco sviluppa il Cavallo.",
+    "Il Nero prepara ...Cf6 senza chiudere la diagonale.",
+    "Il Bianco apre il centro.",
+    "Il Nero scambia il pedone c.",
+    "Il Bianco riprende con il Cavallo.",
+    "Il Nero attacca e4.",
+    "Il Bianco difende e4.",
+    "Il Nero prepara il fianchetto in g7: ecco il Drago.",
+    "Il Bianco sviluppa l'Alfiere: inizia l'Attacco Jugoslavo.",
+    "L'Alfiere va sulla lunga diagonale.",
+    "Il Bianco rinforza e4 e prepara l'arrocco lungo.",
+    "Il Nero arrocca: il Re è al sicuro per ora.",
+    "La Donna prepara l'arrocco lungo e l'attacco con h4-h5.",
+    "Il Nero sviluppa il Cavallo e prepara ...Cxd4 e ...Tc8."
+   ],
+   "bianco": [
+    "Arrocco lungo e poi h4-h5 per aprire la colonna h.",
+    "Scambiare il Cavallo d4 per togliere l'appoggio al Nero.",
+    "Sacrificare sulla colonna h se il Nero non si difende."
+   ],
+   "nero": [
+    "Cambiare il Cavallo in d4 e piazzare la Torre in c8.",
+    "Attaccare il Re bianco con ...b5 e ...a5 se possibile.",
+    "Tenere sempre un occhio sul sacrificio in h6."
+   ],
+   "strutture": "Pedoni neri in d6, e7, g6 con Alfiere in g7: il lato di Re del Nero è un po' più debole, ma le colonne c e g aperte lo compensano.",
+   "varianti": [
+    {
+     "t": "Attacco Jugoslavo",
+     "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O",
+     "d": "Il Bianco arrocca lungo e lancia h4."
+    },
+    {
+     "t": "Variante Classica",
+     "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O",
+     "d": "Il Bianco gioca più tranquillo."
+    }
+   ],
+   "trappole": [
+    {
+     "t": "Il sacrificio sulla colonna h",
+     "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5",
+     "d": "Se il Nero lascia la colonna h senza difese, il Bianco può sacrificare con Axh6 e lanciare un attacco decisivo."
+    }
+   ],
+   "celebri": "Fu molto popolare nella seconda metà del Novecento."
+  },
+  {
+   "id": "marshall",
+   "approfondisce": "spagnola",
+   "cat": "aperte",
+   "t": "Spagnola: Attacco Marshall",
+   "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6",
+   "stile": [
+    "gambetto",
+    "teorica"
+   ],
+   "diff": 3,
+   "slogan": "Un pedone sacrificato per l'attacco.",
+   "per": "Chi gioca il Nero e vuole un'arma contro la Spagnola principale.",
+   "idea": "Dopo l'arrocco il Nero sacrifica un pedone con ...d5. In cambio ottiene uno sviluppo rapido e un attacco sul Re bianco. È famosa perché il Nero ha molte partite vinte, ma serve conoscere la teoria a memoria.",
+   "perche": "Si sceglie l'Attacco Marshall per evitare le posizioni passive della Spagnola Chiusa: il Nero gioca attivamente fin da subito, con un compenso concreto per il pedone.",
+   "forza": [
+    "Attacco rapido e pericoloso sul lato di Re.",
+    "Il Nero non rimane passivo.",
+    "Spesso il Bianco non vuole entrare in questa teoria."
+   ],
+   "deboli": [
+    "Un pedone in meno: se l'attacco si ferma il Nero soffre.",
+    "Il Bianco può evitarlo giocando Anti-Marshall (h3, d4).",
+    "Teoria lunghissima da imparare."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende e5.",
+    "L'Alfiere inchioda il difensore di e5: è la Spagnola.",
+    "Il Nero chiede all'Alfiere cosa vuole fare.",
+    "L'Alfiere si ritira mantenendo la pressione.",
+    "Il Nero attacca e4.",
+    "Il Bianco arrocca.",
+    "Il Nero sviluppa l'Alfiere per difendere e5 indirettamente.",
+    "La Torre protegge e4 e prepara la spinta d4.",
+    "Il Nero guadagna spazio e attacca l'Alfiere.",
+    "L'Alfiere resta sulla diagonale verso f7.",
+    "Il Nero arrocca.",
+    "Il Bianco prepara d4.",
+    "Il sacrificio: ...d5 apre il centro.",
+    "Il Bianco prende il pedone.",
+    "Il Nero riprende con il Cavallo.",
+    "Il Bianco prende e5.",
+    "Il Nero cambia.",
+    "La Torre prende e5.",
+    "Il Nero ha un pedone in meno ma pezzi attivi sul lato di Re."
+   ],
+   "bianco": [
+    "Accettare il pedone e consolidare con Te1 e d3.",
+    "Evitare il Marshall con Anti-Marshall: h3 prima di d4.",
+    "Cercare un finale in cui il pedone in più pesa."
+   ],
+   "nero": [
+    "Attaccare con ...Ad6 e ...Dh4 contro il Re.",
+    "Sviluppare i pezzi velocemente: Cd5-f4, Ae6, Dd7.",
+    "Non far chiudere la posizione al Bianco."
+   ],
+   "strutture": "Centro aperto e un pedone di scarto: il Nero compensa con tempi di sviluppo e attacco sul lato di Re.",
+   "varianti": [
+    {
+     "t": "Linea principale",
+     "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d3",
+     "d": "Il Bianco consolida con d3."
+    },
+    {
+     "t": "Anti-Marshall",
+     "m": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3",
+     "d": "Il Bianco evita il Marshall con h3."
+    }
+   ],
+   "celebri": "Frank Marshall la preparò per anni e la giocò contro Capablanca nel 1918.",
+   "trappole": []
+  },
+  {
+   "id": "berlinese",
+   "approfondisce": "spagnola",
+   "cat": "aperte",
+   "t": "Spagnola: Muro di Berlino",
+   "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8",
+   "stile": [
+    "solida",
+    "finale"
+   ],
+   "diff": 2,
+   "slogan": "Un finale quasi impossibile da sfondare.",
+   "per": "Chi gioca il Nero e cerca solidità e un finale sicuro.",
+   "idea": "Il Nero lascia prendere e5 e scambia presto le Donne. Dopo ...Rxd8 il Re non è esposto: sta bene al centro e la struttura è compatta. Il Bianco ha una maggioranza di pedoni sul lato di Re, ma il Nero ha la coppia degli Alfieri.",
+   "perche": "Si sceglie la Berlinese per ottenere un finale quasi senza rischi: il Nero deve conoscere pochi piani, ma sempre gli stessi. È la difesa preferita da chi non vuole perdere.",
+   "forza": [
+    "Solidissima: quasi nessun rischio per il Nero.",
+    "Poca teoria rispetto alle altre difese di Spagnola.",
+    "Finale con la coppia degli Alfieri."
+   ],
+   "deboli": [
+    "Il Nero ha una struttura peggiore (pedoni doppiati in c).",
+    "Il Bianco ha una maggioranza di pedoni sul lato di Re.",
+    "Poche chance di vincere per il Nero."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende e5.",
+    "L'Alfiere inchioda il difensore di e5.",
+    "Invece di ...a6, il Nero attacca e4: è la Berlinese.",
+    "Il Bianco arrocca.",
+    "Il Nero prende e4.",
+    "Il Bianco apre il centro.",
+    "Il Cavallo si ritira in d6, minacciando l'Alfiere.",
+    "Il Bianco cambia l'Alfiere per il Cavallo.",
+    "Il Nero riprende con il pedone d.",
+    "Il Bianco prende e5.",
+    "Il Cavallo va in f5 e attacca d4.",
+    "Il Bianco scambia le Donne con scacco.",
+    "Il Nero riprende con il Re: nasce il muro di Berlino."
+   ],
+   "bianco": [
+    "Sfruttare la maggioranza di pedoni sul lato di Re.",
+    "Tenere pezzi attivi e cercare di spingere h3, g4.",
+    "Spostare il Re al centro."
+   ],
+   "nero": [
+    "Usare la coppia degli Alfieri.",
+    "Portare il Re in e8 e lasciare che i pezzi lavorino.",
+    "Cercare di rompere con ...c5 o ...Ae6."
+   ],
+   "strutture": "Finale con pedoni doppiati in c per il Nero, ma Alfieri attivi e un Re al centro ben protetto.",
+   "varianti": [
+    {
+     "t": "Linea principale",
+     "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 h3",
+     "d": "Il Bianco gioca h3 per controllare g4."
+    },
+    {
+     "t": "Anti-Berlinese",
+     "m": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3",
+     "d": "Il Bianco evita il muro e gioca con calma."
+    }
+   ],
+   "celebri": "Kramnik la usò per battere Kasparov nel match mondiale del 2000.",
+   "trappole": []
+  },
+  {
+   "id": "winawer",
+   "approfondisce": "francese",
+   "cat": "semiaperte",
+   "t": "Francese Winawer",
+   "m": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7",
+   "stile": [
+    "tagliente",
+    "strutture asimmetriche"
+   ],
+   "diff": 3,
+   "slogan": "Inchioda il Cavallo, dai la coppia degli Alfieri.",
+   "per": "Chi gioca il Nero e vuole partite complesse e squilibrate.",
+   "idea": "Il Nero inchioda il Cavallo c3 e dopo a3 cambia l'Alfiere per il Cavallo, rovinando la struttura dei pedoni del Bianco. In cambio il Bianco ha la coppia degli Alfieri e spazio sul lato di Re.",
+   "perche": "Si sceglie la Winawer per evitare le Francesi tranquille: il Nero accetta una posizione difficile per ottenere vere chance di vincere.",
+   "forza": [
+    "Il Nero ha un bersaglio concreto: i pedoni doppiati del Bianco.",
+    "Il contro-gioco sul lato di Donna è rapido.",
+    "Posizioni sbilanciate e ricche."
+   ],
+   "deboli": [
+    "Il Re nero resta meno protetto sul lato di Re.",
+    "Il Bianco ha la coppia degli Alfieri e un forte attacco.",
+    "Teoria molto lunga e acuta."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero prepara ...d5.",
+    "Il Bianco occupa anche d4.",
+    "Il Nero sfida il centro bianco.",
+    "Il Cavallo protegge e4.",
+    "L'Alfiere inchioda il Cavallo c3: è la Winawer.",
+    "Il Bianco avanza e prende spazio.",
+    "Il Nero attacca la base della catena in d4.",
+    "Il Bianco chiede all'Alfiere cosa fa.",
+    "Il Nero cambia l'Alfiere per il Cavallo.",
+    "Il Bianco riprende e ha pedoni doppiati.",
+    "Il Nero sviluppa il Cavallo e protegge d5."
+   ],
+   "bianco": [
+    "Attaccare sul lato di Re con Dg4, h4 e Ah6.",
+    "Mantenere i due Alfieri aperti.",
+    "Usare i pedoni centrali per soffocare il Nero."
+   ],
+   "nero": [
+    "Attaccare i pedoni doppiati con ...Dc7 e ...Cbc6.",
+    "Giocare ...cxd4 per aprire la colonna c.",
+    "Preparare ...Dxc3 al momento giusto."
+   ],
+   "strutture": "Il Bianco ha pedoni doppiati sulla colonna c ma tanto spazio e due Alfieri; il Nero ha un centro solido ma deve difendersi sul lato di Re.",
+   "varianti": [
+    {
+     "t": "Linea principale",
+     "m": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4",
+     "d": "Il Bianco attacca subito il pedone g7."
+    },
+    {
+     "t": "Con ...Dc7",
+     "m": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Qc7 Qg4",
+     "d": "Il Nero risponde ...Dc7 e chiede il cambio."
+    }
+   ],
+   "celebri": "Porta il nome di Szymon Winawer, che la giocò alla fine dell'Ottocento.",
+   "trappole": []
+  },
+  {
+   "id": "indiana_re_classica",
+   "approfondisce": "indiana_re",
+   "cat": "indiane",
+   "t": "Indiana di Re: Variante Classica",
+   "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5",
+   "stile": [
+    "dinamica",
+    "di attacco"
+   ],
+   "diff": 3,
+   "slogan": "Il centro bianco, l'attacco nero.",
+   "per": "Chi gioca il Nero e vuole attaccare il Re bianco con i pedoni.",
+   "idea": "Il Bianco costruisce un centro con e4 e d4; il Nero lo attacca con ...e5 e dopo d5 chiude il centro e lancia ...f5 sul lato di Re. È una corsa tra l'attacco nero sul lato di Re e quello bianco sul lato di Donna.",
+   "perche": "L'Indiana di Re Classica si sceglie per giocare per vincere come Nero in una struttura che si conosce bene. Il piano è chiaro: ...Cd7, ...f5, ...g5 e attacco sul lato di Re.",
+   "forza": [
+    "Piani semplici e ben definiti.",
+    "Attacco veloce sul lato di Re.",
+    "L'Alfiere in g7 diventa fortissimo se si apre il centro."
+   ],
+   "deboli": [
+    "Il Bianco ha molto spazio e un attacco sul lato di Donna.",
+    "Se l'attacco nero non parte in tempo, il Nero è in difficoltà.",
+    "Il Nero deve conoscere bene la teoria delle linee principali (Mar del Plata, Sämisch, Quattro Pedoni)."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero prepara il fianchetto.",
+    "Il Bianco sviluppa il Cavallo.",
+    "L'Alfiere va sulla lunga diagonale.",
+    "Il Bianco costruisce il grande centro.",
+    "Il Nero prepara ...e5 e controlla e5.",
+    "Il Bianco sviluppa.",
+    "Il Nero arrocca.",
+    "L'Alfiere prepara l'arrocco corto.",
+    "Il Nero sfida il centro: è l'Indiana di Re Classica."
+   ],
+   "bianco": [
+    "Spingere d5 per chiudere il centro e attaccare con c5 sul lato di Donna.",
+    "Arrocco corto e spinta c5 dopo ...Cd7.",
+    "Mettere un Cavallo in e1 o d2 per aiutare."
+   ],
+   "nero": [
+    "Dopo d5, giocare ...Ce8 e ...f5 per attaccare sul lato di Re.",
+    "Lanciare ...g5 e ...Cf6-h5.",
+    "Non perdere il controllo di e5."
+   ],
+   "strutture": "Struttura chiusa con pedoni bianchi in d5 ed e4 contro pedoni neri in d6 ed e5: il Bianco attacca sul lato di Donna, il Nero sul lato di Re.",
+   "varianti": [
+    {
+     "t": "Mar del Plata",
+     "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
+     "d": "Il Nero attacca sul lato di Re con ...Cd7 e ...f5."
+    },
+    {
+     "t": "Sämisch",
+     "m": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3",
+     "d": "Il Bianco sostiene e4 con f3 e prepara Ae3."
+    }
+   ],
+   "celebri": "La giocarono Fischer, Bronstein e Kasparov.",
+   "trappole": []
   }
  ]
 }
