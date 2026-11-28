@@ -47,7 +47,8 @@
    "promotion"
   ],
   "descrizione": "Le tre mosse che sembrano eccezioni: quando sono permesse, quando no e perché.",
-  "unita": "Arrocco, en passant, promozione"
+  "unita": "Arrocco, en passant, promozione",
+  "spiegazione": "Tre mosse sembrano eccezioni alle regole del movimento. L'arrocco sposta insieme Re e Torre ed è permesso solo se né il Re né quella Torre si sono mai mossi, se tra loro non ci sono pezzi, se il Re non è sotto scacco e non attraversa né finisce su una casa attaccata. La presa al varco permette a un pedone di catturare un pedone avversario appena avanzato di due case, come se si fosse fermato su una sola, ma solo subito dopo quella mossa. La promozione trasforma un pedone arrivato all'ultima traversa in Donna, Torre, Alfiere o Cavallo, a scelta, e quasi sempre si sceglie la Donna; il Cavallo conviene solo quando dà matto o scacco decisivo che la Donna non darebbe."
  },
  {
   "id": "patta",
@@ -58,7 +59,8 @@
    "scacco-matto"
   ],
   "temi": [],
-  "descrizione": "Le partite che non finiscono con un vincitore: stallo, ripetizione di posizione, regola delle cinquanta mosse e materiale insufficiente."
+  "descrizione": "Le partite che non finiscono con un vincitore: stallo, ripetizione di posizione, regola delle cinquanta mosse e materiale insufficiente.",
+  "spiegazione": "Una partita finisce patta in quattro modi. Per stallo: chi deve muovere non ha mosse legali e il suo Re non è sotto scacco. Per ripetizione: la stessa posizione, con lo stesso giocatore a muovere, compare per la terza volta. Per la regola delle cinquanta mosse: in cinquanta mosse di ciascun giocatore nessun pezzo è stato catturato e nessun pedone è stato mosso. Per materiale insufficiente: nessuno dei due può più dare matto, come con Re contro Re o Re e un solo pezzo leggero contro Re. Si può anche concordare la patta, ma prima di offrirla conviene chiedersi se la posizione non offra di più.\n\nIl consiglio pratico: quando si è in vantaggio, controllare sempre che l'ultima mossa dell'avversario non lasci lo stallo; quando si è in svantaggio, cercare proprio lo stallo e lo scacco perpetuo."
  },
  {
   "id": "notazione",
@@ -568,7 +570,8 @@
    "pezzi-in-presa"
   ],
   "temi": [],
-  "descrizione": "Controllare prima di muovere, non perdere la testa dopo una svista e usare il tempo sulle mosse critiche."
+  "descrizione": "Controllare prima di muovere, non perdere la testa dopo una svista e usare il tempo sulle mosse critiche.",
+  "spiegazione": "La maggior parte delle partite tra giocatori non esperti si decide per una svista, non per un piano. Prima di ogni mossa si controllano tre cose: cosa minaccia l'avversario, cosa lascia in presa la mia mossa, cosa succede se risponde con la mossa più forte. Dopo una svista la regola è non perdere la testa: spesso la posizione ha ancora risorse e un giocatore che reagisce con calma riprende la partita.\n\nIl tempo, in torneo, è una risorsa da amministrare. Nelle posizioni chiare e con una linea evidente non conviene pensare più del necessario: il tempo risparmiato serve per quando succede qualcosa di imprevisto. Chi usa tutto il tempo nelle prime mosse arriva alla fine della partita in affanno. Una concentrazione continua e senza pause, inoltre, stanca: meglio ogni tanto guardare la posizione con occhi nuovi, e non perdere energia a immaginare tutte le mosse possibili dell'avversario."
  },
  {
   "id": "case-deboli",
@@ -730,7 +733,7 @@
    "quietMove"
   ],
   "descrizione": "Difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema.",
-  "spiegazione": "Difendersi attivamente significa rispondere a ogni minaccia con una mossa che, oltre a pararla, crea una minaccia propria o elimina un pezzo attaccante. Un attacco ha bisogno di più pezzi, e il difensore vince se riesce a ridurne il numero: scambiando un attaccante, vincendo il pedone che guida l'assalto o attaccando i pezzi che lo sostengono. Il difensore passivo, che accumula pezzi accanto al proprio Re, dà all'avversario tutto il tempo per portare altre forze.\n\nPrima di scegliere ci si chiede quale pezzo avversario è indispensabile all'attacco e come attaccarlo o scambiarlo. Anche il Re può partecipare: se le linee d'attacco convergono sul suo rifugio, a volte è più sicuro qualche casa più in là, protetto dai suoi pezzi."
+  "spiegazione": "Difendersi attivamente significa rispondere a ogni minaccia con una mossa che, oltre a pararla, crea una minaccia propria o elimina un pezzo attaccante. Un attacco ha bisogno di più pezzi, e il difensore vince se riesce a ridurne il numero: scambiando un attaccante, vincendo il pedone che guida l'assalto o attaccando i pezzi che lo sostengono. Il difensore passivo, che accumula pezzi accanto al proprio Re, dà all'avversario tutto il tempo per portare altre forze.\n\nPrima di scegliere ci si chiede quale pezzo avversario è indispensabile all'attacco e come attaccarlo o scambiarlo. Anche il Re può partecipare: se le linee d'attacco convergono sul suo rifugio, a volte è più sicuro qualche casa più in là, protetto dai suoi pezzi.\n\nIn ogni attacco c'è di solito un pezzo vitale, quello da cui dipende tutta la pressione: spesso la Donna, a volte un Alfiere o un Cavallo. Se si riesce a scambiarlo, scacciarlo o chiuderlo fuori, l'attacco si spegne. Conviene anche preparare per tempo la concentrazione delle proprie forze nel punto minacciato, evitando di disperderle: un attacco colpisce quasi sempre quando il difensore ha pezzi divisi o la Donna lontana. Ogni tanto si gioca anche dal punto di vista dell'avversario, chiedendosi che cosa farebbe lui al nostro posto."
  },
  {
   "id": "partite-classiche",
@@ -885,7 +888,7 @@
    "crushing"
   ],
   "descrizione": "Come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta.",
-  "spiegazione": "Una casa migliore, un pedone debole nel campo avversario, un pezzo più attivo: nessuno di questi vantaggi basta da solo a vincere. La tecnica consiste nel concatenarli. La pressione su un pedone debole costringe a difenderlo, la difesa cede una colonna o una casa, e da lì entrano la Torre o il Re; alla fine compare un pedone in più o un passato.\n\nPrima di ogni scambio ci si chiede quali vantaggi si mantengono e quali si perdono. Scambiare i pezzi favorisce chi gioca contro un pedone debole, perché restano meno difensori, ma non si scambia il pezzo che sfrutta meglio la debolezza. E mentre si accumulano vantaggi si controlla il controgioco avversario.\n\nUn vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi.\n\nQuando si è in vantaggio si sceglie in base all'elemento che si ha. Con un vantaggio di tempo (più pezzi sviluppati) bisogna agire subito, con minacce dirette che non lasciano all'avversario il tempo di sistemarsi: una mossa senza una minaccia vera spreca il vantaggio. Con un vantaggio materiale, di norma si semplifica con scambi generali, controllando però che il finale che ne esce sia favorevole, perché ad esempio un pedone in più ma doppiato può non bastare. Con un vantaggio di spazio si preparano rotture o si invade. In ogni caso conviene tenere presenti tutti e tre gli elementi: chi usa solo quello in cui è avanti può perdere gli altri."
+  "spiegazione": "Una casa migliore, un pedone debole nel campo avversario, un pezzo più attivo: nessuno di questi vantaggi basta da solo a vincere. La tecnica consiste nel concatenarli. La pressione su un pedone debole costringe a difenderlo, la difesa cede una colonna o una casa, e da lì entrano la Torre o il Re; alla fine compare un pedone in più o un passato.\n\nPrima di ogni scambio ci si chiede quali vantaggi si mantengono e quali si perdono. Scambiare i pezzi favorisce chi gioca contro un pedone debole, perché restano meno difensori, ma non si scambia il pezzo che sfrutta meglio la debolezza. E mentre si accumulano vantaggi si controlla il controgioco avversario.\n\nUn vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi.\n\nQuando si è in vantaggio si sceglie in base all'elemento che si ha. Con un vantaggio di tempo (più pezzi sviluppati) bisogna agire subito, con minacce dirette che non lasciano all'avversario il tempo di sistemarsi: una mossa senza una minaccia vera spreca il vantaggio. Con un vantaggio materiale, di norma si semplifica con scambi generali, controllando però che il finale che ne esce sia favorevole, perché ad esempio un pedone in più ma doppiato può non bastare. Con un vantaggio di spazio si preparano rotture o si invade. In ogni caso conviene tenere presenti tutti e tre gli elementi: chi usa solo quello in cui è avanti può perdere gli altri.\n\nDopo aver guadagnato un pedone o un pezzo, c'è sempre una reazione: nel frattempo l'avversario ha giocato altrove e ha preparato un'iniziativa. Prima di prendere un secondo pedone, o di continuare l'attacco, conviene riorganizzare la posizione in modo da mantenere il vantaggio e proteggere il Re. Chi insegue il materiale a ogni costo spesso restituisce tutto, e di più. Quando si può vincere in modo semplice, si sceglie la via più semplice; quando si è inferiori e non si può vincere, si cerca la patta il prima possibile."
  },
  {
   "id": "partite-moderne",
@@ -997,7 +1000,8 @@
    "analisi-partite"
   ],
   "temi": [],
-  "descrizione": "Preparazione, gestione dell'orologio, rimonte e scelta del rischio durante un torneo."
+  "descrizione": "Preparazione, gestione dell'orologio, rimonte e scelta del rischio durante un torneo.",
+  "spiegazione": "Una partita lunga si vince anche con la gestione di sé. Si prepara un piccolo repertorio che si capisce bene invece di molte varianti imparate a memoria: comprenderne tre è meglio che ricordarne trenta, e conviene scegliere aperture adatte al proprio carattere. Durante la partita si dà a ogni fase il tempo giusto: più nel mediogioco critico, meno nelle mosse ovvie. Si accetta di perdere un po' di tempo nelle posizioni tese, ma si evita di arrivare alle ultime mosse con pochi minuti. Dopo ogni partita si rivede ciò che è successo, vinta o persa, perché lì sta la crescita più grande.\n\nLa regolarità conta più dell'intensità: un'ora al giorno per sei giorni vale più di sei ore in un giorno solo. Allenare la tattica è utile anche per chi non gioca d'attacco, perché allena la precisione. Giocare spesso contro avversari un po' più forti, a parità di materiale, insegna più che giocare con vantaggio dato."
  },
  {
   "id": "pedoni-sospesi",
@@ -2602,5 +2606,18 @@
   ],
   "descrizione": "Avere meno materiale ma qualcosa di concreto in cambio: iniziativa, Re scoperto, passato.",
   "spiegazione": "Si parla di compensazione quando un giocatore ha meno materiale ma vantaggi di posizione che lo ripagano. Può essere l'iniziativa, un Re avversario scoperto da cui l'attacco non si può respingere se non restituendo il materiale, un passato lontano o una maggioranza di pedoni che compensa un pezzo. La compensazione va giudicata con la domanda: quanto tempo serve all'avversario per neutralizzarla?\n\nChi ha meno materiale deve agire presto, evitare gli scambi, che aumenterebbero il peso del materiale in più, e tenere i pezzi attivi. Chi ha materiale in più, invece, cerca di restituirlo al momento giusto per semplificare, o di eliminare l'iniziativa avversaria con scambi mirati."
+ },
+ {
+  "id": "regole-di-torneo",
+  "titolo": "Le regole di torneo",
+  "livello": 1,
+  "filone": "Tutti",
+  "prerequisiti": [
+   "patta",
+   "mosse-speciali"
+  ],
+  "temi": [],
+  "descrizione": "Pezzo toccato, mossa completata, orologio e comportamento durante la partita: le regole che servono quando si gioca sul serio.",
+  "spiegazione": "Quando si gioca sul serio valgono regole in più. Chi tocca un proprio pezzo deve muoverlo, se può; chi tocca un pezzo dell'avversario deve catturarlo, se può. Se si vuole solo sistemare un pezzo sulla sua casa, si dice «aggiusto» (o «j’adoube») prima di toccarlo. La mossa è completata quando il pezzo si ferma su una casa e si toglie la mano; da lì non si può più cambiare idea, e per questo il pensiero deve arrivare prima del gesto.\n\nIl Re si muove per primo nell'arrocco. Lo scacco non va necessariamente annunciato, ma conviene farlo per cortesia. Se si muove fuori turno, la mossa va ritirata. Se manca un pezzo o la scacchiera è messa male all'inizio, la partita si annulla. L'orologio si ferma per l'avversario quando si completa la mossa e si preme il pulsante con la stessa mano che ha mosso. Chi finisce il tempo perde, a meno che l'avversario non abbia comunque modo di dare matto. Infine si mantiene silenzio: non si dà consiglio a nessuno finché la partita è in corso."
  }
 ]
