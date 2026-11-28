@@ -2313,7 +2313,7 @@
   "temi": [
    "mateIn2"
   ],
-  "descrizione": "Il metodo della scala: una Torre chiude una traversa, laltra dà scacco, poi si scambiano i ruoli.",
+  "descrizione": "Il metodo della scala: una Torre chiude una traversa, l'altra dà scacco, poi si scambiano i ruoli.",
   "spiegazione": "Il matto con due Torri è il più semplice dei matti di base: le Torri lavorano da sole e il Re può restare dov'è. Una Torre chiude una traversa e il Re avversario non può attraversarla; l'altra dà scacco sulla traversa successiva e lo ricaccia indietro. Poi si scambiano i ruoli: quella che dava scacco chiude, quella che chiudeva avanza e dà il nuovo scacco. Traversa dopo traversa, come una scala, il Re arriva al bordo. Il matto arriva quando il Re è sul bordo, una Torre dà scacco sull'ultima traversa e l'altra controlla quella accanto.\n\nBasta una regola per le Torri sotto attacco: se il Re avversario si avvicina a una Torre, la si sposta all'altro capo della stessa traversa, lontano da lui. Così continua a chiudere ed è fuori portata. Non serve difenderla con l'altra Torre, complicherebbe tutto. Le Torri devono restare lontane dal Re. Con questo metodo il matto arriva in meno di quindici mosse da qualsiasi posizione.\n\nL'unico pericolo è lo stallo: quando il Re è sul bordo, ogni mossa che non dà scacco deve lasciargli almeno una casa libera. Prima di muovere ci si chiede: la mia mossa dà scacco? Se no, il Re ha ancora una casa? Errori tipici: dare scacchi a caso senza prima chiudere una traversa, avvicinare le Torri al Re, difendere la Torre attaccata invece di spostarla."
  },
  {
@@ -2432,5 +2432,64 @@
   ],
   "descrizione": "Si toglie un ostacolo perché un pezzo a lungo raggio possa agire lungo una colonna o una diagonale.",
   "spiegazione": "L'apertura di linea toglie di mezzo un ostacolo, un pedone o un pezzo proprio, perché un pezzo a lungo raggio possa agire sulla linea che si libera. Si differenzia dallo sgombero di una casa, in cui ciò che conta è la casa lasciata libera per un altro pezzo: qui conta la linea.\n\nSi riconosce quando una Torre, un Alfiere o una Donna sono puntati su un bersaglio ma c'è un ostacolo in mezzo. La domanda è come toglierlo guadagnando tempo, con uno scacco, una cattura o una minaccia più forte, così l'avversario non può reagire."
+ },
+ {
+  "id": "pedone-di-torre",
+  "titolo": "Il pedone di Torre: l'eccezione",
+  "livello": 3,
+  "filone": "Finali",
+  "prerequisiti": [
+   "quadrato-opposizione"
+  ],
+  "temi": [
+   "pawnEndgame"
+  ],
+  "descrizione": "Con un pedone sulla colonna a o h il Re difensore può pattare rifugiandosi nell'angolo.",
+  "spiegazione": "Con Re e pedone contro Re, di solito chi ha il pedone vince se il suo Re è davanti al pedone. Il pedone di Torre, sulla colonna a o h, è l'eccezione: il Re difensore può raggiungere l'angolo di promozione e lì è al sicuro, perché il pedone non può girargli intorno e ogni tentativo di cacciarlo porta allo stallo. Per questo con un pedone di Torre la regola dell'opposizione non basta a vincere.\n\nSi vince solo se il Re attaccante riesce a occupare la casa davanti al pedone o a impedire al difensore di arrivare nell'angolo. Con un pedone di Torre e un pedone di Cavallo sulla stessa ala il finale può essere vinto o pattato a seconda di chi raggiunge prima le case chiave. La prima cosa da controllare è quindi sempre la colonna del pedone."
+ },
+ {
+  "id": "alfiere-sbagliato",
+  "titolo": "L'Alfiere sbagliato",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "pedone-di-torre",
+   "finali-cavallo-alfiere"
+  ],
+  "temi": [
+   "bishopEndgame"
+  ],
+  "descrizione": "Con un pedone di Torre e un Alfiere che non controlla la casa di promozione il finale è patta.",
+  "spiegazione": "Si chiama Alfiere sbagliato quello che non controlla la casa d'angolo in cui il pedone di Torre promuove. In quel caso il Re difensore si mette nell'angolo e il finale è patta, anche con un pezzo in più: il pedone non può promuovere sulla casa dell'altro colore e il Re non può essere cacciato senza fare stallo.\n\nSe l'Alfiere controlla la casa di promozione, invece, il finale di norma si vince, a meno che il Re difensore non sia già nell'angolo con il pedone ancora lontano. Prima di entrare in un finale con Alfiere e pedone di Torre, quindi, si controlla di che colore è l'angolo di promozione e di che colore è l'Alfiere. Con due o più pedoni il risultato cambia, perché si possono creare minacce su altre case."
+ },
+ {
+  "id": "donna-contro-pedone-settima",
+  "titolo": "Donna contro pedone in settima",
+  "livello": 4,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-donna",
+   "matto-donna-re"
+  ],
+  "temi": [
+   "queenEndgame"
+  ],
+  "descrizione": "La Donna vince contro un pedone in settima, ma contro i pedoni di Torre e di Alfiere servono precauzioni.",
+  "spiegazione": "Una Donna contro un pedone sulla penultima traversa vince di solito, ma il metodo cambia secondo il pedone. Contro un pedone centrale o di Cavallo basta una serie di scacchi che costringe il Re difensore a bloccare il suo stesso pedone, e intanto il Re attaccante si avvicina fino a poter dare matto o catturare.\n\nContro un pedone di Torre o di Alfiere il Re difensore ha un'arma in più: lo stallo. Se il Re attaccante è lontano, il difensore sacrifica il pedone nell'angolo e la Donna non riesce a evitare lo stallo, quindi il finale è patta. Se invece il Re attaccante è vicino, si vince anche contro questi pedoni. La domanda da farsi è sempre: dove sono i due Re e su quale colonna sta il pedone?"
+ },
+ {
+  "id": "reti-doppia-minaccia",
+  "titolo": "La doppia minaccia di Réti",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-pedoni-avanzati"
+  ],
+  "temi": [
+   "pawnEndgame",
+   "advancedPawn"
+  ],
+  "descrizione": "Con una mossa di Re si minaccia insieme di prendere il pedone avversario e di sostenere il proprio.",
+  "spiegazione": "Nella celebre posizione di Réti il Re del Bianco è lontano dal pedone nero, che sembra in grado di promuovere, e dal proprio pedone. Eppure con una mossa in diagonale il Re minaccia due cose insieme: raggiungere il pedone nero e unirsi al proprio. L'avversario non può fermarle entrambe e il finale è patta, o vinto se si inverte la situazione.\n\nL'idea generale è che il Re può muoversi lungo una diagonale tenendosi a distanza giusta da due obiettivi contemporaneamente: il quadrato del pedone nemico e l'avvicinamento al proprio pedone. È una delle risorse per cui nei finali di pedoni non si abbandona una posizione apparentemente persa senza prima contare le mosse."
  }
 ]
