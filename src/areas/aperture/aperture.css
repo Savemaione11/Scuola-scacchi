@@ -136,3 +136,18 @@
 .ap-tags i.ap-appr{background:var(--accent-soft);color:var(--accent)}
 a.ap-var{text-decoration:none}
 .ap-nav .btn[hidden]{display:none}
+/* Scheda: scacchiera + comando a sinistra, spiegazione a schede a destra */
+.ap-riga2{display:flex;gap:8px;align-items:center;margin-top:10px;max-width:520px}
+.ap-riga2 .ap-select{flex:1;min-width:0;min-height:var(--tap)}
+.ap-riga2 .btn{white-space:nowrap}
+.ap-top{position:sticky;top:0;z-index:2;background:var(--surface);padding-bottom:8px}
+.ap-top .ap-spiega{margin:0 0 8px;max-width:none;min-height:3.6em}
+.ap-top #fb:empty{display:none}
+.ap-tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.ap-tabs2 button{flex:none;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:var(--fs-s);font-weight:500;min-height:var(--tap);cursor:pointer;white-space:nowrap}
+.ap-tabs2 button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.ap-tp{padding-top:10px}
+.ap-tp[hidden]{display:none}
+@media (min-width:901px){.ap-scheda{--bd:min(600px,max(300px,calc(100dvh - var(--lt,150px) - 24px - 64px - 56px)))}
+  .ap-scheda .ap-riga2{max-width:var(--bd)}}
+@media (max-width:860px){.ap-top{position:static}}

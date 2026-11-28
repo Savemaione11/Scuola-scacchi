@@ -106,35 +106,39 @@ function vistaScheda(box,cat,sc,id){
   if(!s){box.innerHTML=`<p class="lead">Scheda non trovata. <a href="#aperture">Torna alle aperture</a>.</p>`;return}
   const princ=s.m.split(" ");
   const nomeCat=sc.categorie[s.cat];
+  const fig=sc.schede.filter(x=>x.approfondisce===s.id);
   const lista=v=>`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
   box.innerHTML=`<a class="back" href="#aperture">&larr; ${esc(nomeCat)}</a>
    <h1 class="ap-mtit">${esc(s.t)}</h1>${s.slogan?`<p class="ap-slogan grande ap-mtit">${esc(s.slogan)}</p>`:""}<div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
      <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
-     <label class="ap-sel"><span>Vedi la linea</span><select class="ap-select" id="lsel"><option value="">Linea principale</option>
+     <div class="ap-riga2"><select class="ap-select" id="lsel" aria-label="Vedi la linea"><option value="">Linea principale</option>
        ${s.varianti.length?`<optgroup label="Varianti">${s.varianti.map((v,i)=>`<option value="v${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}
-       ${s.trappole.length?`<optgroup label="Trappole">${s.trappole.map((v,i)=>`<option value="t${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}</select></label>
-     <div class="comment ap-spiega" id="sp"></div></div>
+       ${s.trappole.length?`<optgroup label="Trappole">${s.trappole.map((v,i)=>`<option value="t${i}">${esc(v.t)}</option>`).join("")}</optgroup>`:""}</select>
+       <span class="ap-host"><button class="btn pri" id="rp">Ai preferiti &#9662;</button></span></div></div>
    <div class="panel ap-idea">
-     <span class="kind">${esc(nomeCat)}</span><h2>${esc(s.t)}</h2>
-     ${s.slogan?`<p class="ap-slogan grande">${esc(s.slogan)}</p>`:""}
-     <p class="ap-cm">${testoMosse(princ)}</p>
-     <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff">Difficoltà ${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span>
-     <h3 class="ap-h">In breve</h3><p>${esc(s.idea)}</p>
-     ${s.perche?`<h3 class="ap-h">Perché sceglierla</h3><p>${esc(s.perche)}</p>`:""}
-     ${s.forza?`<div class="ap-pro"><div class="pro"><h3>Punti di forza</h3>${lista(s.forza)}</div><div class="contro"><h3>Punti deboli</h3>${lista(s.deboli)}</div></div>`:""}
-     <div class="callout"><b>Per chi è.</b> ${esc(s.per)}</div>
-     <details class="ap-det" open><summary>I piani del Bianco e del Nero</summary>
-       <div class="ap-due"><div><h3>Con il Bianco</h3>${lista(s.bianco)}</div><div><h3>Con il Nero</h3>${lista(s.nero)}</div></div></details>
-     <details class="ap-det"><summary>Struttura tipica</summary><p>${esc(s.strutture)}</p></details>
-     <details class="ap-det"><summary>Varianti principali (${s.varianti.length})</summary><div class="ap-righe">${righe(s.varianti,"")}</div></details>
-     ${s.trappole.length?`<details class="ap-det"><summary>Trappole e attenzioni (${s.trappole.length})</summary><div class="ap-righe">${righe(s.trappole,"trap")}</div></details>`:""}
-     ${(()=>{const fig=sc.schede.filter(x=>x.approfondisce===s.id);return fig.length?`<details class="ap-det"><summary>Approfondimenti (${fig.length})</summary><div class="ap-righe">${fig.map(x=>`<a class="ap-var" href="#aperture/scheda/${x.id}"><b>${esc(x.t)}</b><span>${esc(x.slogan||"")}</span></a>`).join("")}</div></details>`:""})()}
-     ${s.approfondisce?`<p class="ap-nota"><a href="#aperture/scheda/${s.approfondisce}">&larr; Torna alla scheda generale: ${esc((sc.schede.find(x=>x.id===s.approfondisce)||{}).t||"")}</a></p>`:""}
-     ${s.celebri?`<p class="ap-nota">${esc(s.celebri)}</p>`:""}
-     <div class="actions"><span class="ap-host"><button class="btn pri" id="rp">Aggiungi ai preferiti &#9662;</button></span></div>
-     <div id="fb"></div>
+     <div class="ap-top"><div class="comment ap-spiega" id="sp"></div><div id="fb"></div>
+       <div class="ap-tabs2" role="tablist">${[["pan","Panoramica"],["piani","Piani"],["str","Struttura"],["var","Varianti ("+s.varianti.length+")"],...(s.trappole.length?[["trap","Trappole ("+s.trappole.length+")"]]:[]),...(fig.length?[["app","Approfondimenti ("+fig.length+")"]]:[])].map(([k,t],i)=>`<button type="button" role="tab" data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("")}</div></div>
+     <section class="ap-tp" data-p="pan">
+       <span class="kind">${esc(nomeCat)}</span><h2>${esc(s.t)}</h2>
+       ${s.slogan?`<p class="ap-slogan grande">${esc(s.slogan)}</p>`:""}
+       <p class="ap-cm">${testoMosse(princ)}</p>
+       <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff">Difficoltà ${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span>
+       <h3 class="ap-h">In breve</h3><p>${esc(s.idea)}</p>
+       ${s.perche?`<h3 class="ap-h">Perché sceglierla</h3><p>${esc(s.perche)}</p>`:""}
+       ${s.forza?`<div class="ap-pro"><div class="pro"><h3>Punti di forza</h3>${lista(s.forza)}</div><div class="contro"><h3>Punti deboli</h3>${lista(s.deboli)}</div></div>`:""}
+       <div class="callout"><b>Per chi è.</b> ${esc(s.per)}</div>
+       ${s.celebri?`<p class="ap-nota">${esc(s.celebri)}</p>`:""}
+       ${s.approfondisce?`<p class="ap-nota"><a href="#aperture/scheda/${s.approfondisce}">&larr; Torna alla scheda generale: ${esc((sc.schede.find(x=>x.id===s.approfondisce)||{}).t||"")}</a></p>`:""}
+     </section>
+     <section class="ap-tp" data-p="piani" hidden><div class="ap-due"><div><h3>Con il Bianco</h3>${lista(s.bianco)}</div><div><h3>Con il Nero</h3>${lista(s.nero)}</div></div></section>
+     <section class="ap-tp" data-p="str" hidden><h3 class="ap-h">Struttura tipica</h3><p>${esc(s.strutture)}</p></section>
+     <section class="ap-tp" data-p="var" hidden><div class="ap-righe">${righe(s.varianti,"")}</div></section>
+     ${s.trappole.length?`<section class="ap-tp" data-p="trap" hidden><div class="ap-righe">${righe(s.trappole,"trap")}</div></section>`:""}
+     ${fig.length?`<section class="ap-tp" data-p="app" hidden><div class="ap-righe">${fig.map(x=>`<a class="ap-var" href="#aperture/scheda/${x.id}"><b>${esc(x.t)}</b><span>${esc(x.slogan||"")}</span></a>`).join("")}</div></section>`:""}
    </div></div>`;
+  const apri=k=>{box.querySelectorAll(".ap-tabs2 button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));box.querySelectorAll(".ap-tp").forEach(x=>x.hidden=x.dataset.p!==k)};
+  box.querySelectorAll(".ap-tabs2 button").forEach(b=>b.onclick=()=>apri(b.dataset.t));
   const board=new Board(box.querySelector("#bd"),{});
   let linea=princ,ply=s.spiega?0:princ.length,titolo="Linea principale",desc="";
   const trova=g=>g[0]==="v"?s.varianti[+g.slice(1)]:s.trappole[+g.slice(1)];
