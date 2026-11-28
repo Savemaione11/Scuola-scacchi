@@ -83,7 +83,8 @@
    "advantage"
   ],
   "descrizione": "Quanto vale ogni pezzo in pedoni e come usare questi numeri per decidere se uno scambio conviene.",
-  "unita": "Valore dei pezzi"
+  "unita": "Valore dei pezzi",
+  "spiegazione": "I valori non sono fissi. Un pedone vale di più quanto più è avanzato nel finale, perché minaccia di promuovere: sulla sesta o settima traversa può valere quasi un pezzo. Nel mediogioco, un pedone troppo avanzato può invece diventare una debolezza. Nel finale i pedoni di colonna a e h sono spesso più preziosi di quelli centrali, perché è più difficile fermarli. L'Alfiere vale di più nelle posizioni aperte, il Cavallo in quelle chiuse. E due pezzi leggeri valgono spesso più di una Torre, se lavorano bene insieme."
  },
  {
   "id": "pezzi-in-presa",
@@ -2126,7 +2127,7 @@
    "middlegame"
   ],
   "descrizione": "Più pezzi pronti a partecipare, prima dell'avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo.",
-  "spiegazione": "Un vantaggio di sviluppo significa avere più pezzi in grado di partecipare, prima dell'avversario. Il suo valore dipende dalle linee aperte e dalla sicurezza dei Re: tre pezzi sviluppati dietro un centro bloccato non sono lo stesso di tre attaccanti davanti a un Re non arroccato. È un vantaggio temporaneo: se l'avversario completa lo sviluppo, scompare.\n\nPer questo va usato presto, aprendo il centro o creando minacce che guadagnano tempo e gli impediscono di finire lo sviluppo. A volte conviene dare materiale, ma solo se i pezzi rimasti possono agire subito. Può anche trasformarsi in qualcosa di duraturo: spazio, un pedone in più o un finale superiore."
+  "spiegazione": "Un vantaggio di sviluppo significa avere più pezzi in grado di partecipare, prima dell'avversario. Il suo valore dipende dalle linee aperte e dalla sicurezza dei Re: tre pezzi sviluppati dietro un centro bloccato non sono lo stesso di tre attaccanti davanti a un Re non arroccato. È un vantaggio temporaneo: se l'avversario completa lo sviluppo, scompare.\n\nPer questo va usato presto, aprendo il centro o creando minacce che guadagnano tempo e gli impediscono di finire lo sviluppo. A volte conviene dare materiale, ma solo se i pezzi rimasti possono agire subito. Può anche trasformarsi in qualcosa di duraturo: spazio, un pedone in più o un finale superiore.\n\nUn modo pratico di misurarlo è contare i tempi: ogni mossa che porta un pezzo in una casa utile vale un tempo, mentre muovere due volte lo stesso pezzo o ritirarlo ne fa perdere. Tre tempi guadagnati valgono più o meno un pedone. Chi è in vantaggio di tempi finisce lo sviluppo e collega le Torri prima dell'avversario, e di solito attacca per primo."
  },
  {
   "id": "iniziativa",
@@ -2569,5 +2570,36 @@
   ],
   "descrizione": "È quasi sempre patta, ma chi difende deve conoscere la posizione giusta per il Re e la Torre.",
   "spiegazione": "Il finale Torre e Alfiere contro Torre è quasi sempre patta, ma richiede una difesa precisa. Il difensore porta il Re nell'angolo del colore opposto a quello dell'Alfiere avversario, e la sua Torre resta sulla traversa o colonna di fianco, pronta a dare scacchi e a cogliere un'eventuale forchetta. Se il Re difensore è al centro, o la Torre lontana, l'attaccante ha più possibilità.\n\nChi attacca cerca di spingere il Re avversario nell'angolo dell'Alfiere e di dare matto con l'aiuto della Torre; chi difende evita di lasciare la Torre sotto la forchetta dell'Alfiere. Con uno o più pedoni il risultato cambia, ma ricordare questa posizione evita di perdere finali che si possono tenere."
+ },
+ {
+  "id": "matto-due-alfieri",
+  "titolo": "Matto con due Alfieri",
+  "livello": 3,
+  "filone": "Finali",
+  "prerequisiti": [
+   "matto-torre-re",
+   "patta"
+  ],
+  "temi": [
+   "bishopEndgame"
+  ],
+  "descrizione": "Due Alfieri su diagonali adiacenti tagliano il Re avversario: matto in pochi passi.",
+  "spiegazione": "Con un solo pezzo leggero non si può dare matto al Re solo, e due Cavalli non possono forzarlo: il matto con due Alfieri è invece semplice. I due Alfieri si mettono su diagonali vicine e formano un muro che taglia fuori il Re avversario, mentre il Re attaccante si avvicina. A ogni passo lo spazio del Re avversario si riduce, finché viene spinto sul bordo e poi in un angolo, dove uno dei due Alfieri dà il matto con l'altro che controlla la casa di fuga.\n\nRegole pratiche: gli Alfieri stanno vicini e protetti dal proprio Re, ogni mossa deve ridurre le case libere e si controlla sempre di non fare stallo. Il matto si dà in pochi passi una volta posizionati: la parte difficile è guidare il Re sul bordo senza lasciargli un varco."
+ },
+ {
+  "id": "compensazione",
+  "titolo": "La compensazione",
+  "livello": 5,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "valutare",
+   "iniziativa"
+  ],
+  "temi": [
+   "sacrifice",
+   "advantage"
+  ],
+  "descrizione": "Avere meno materiale ma qualcosa di concreto in cambio: iniziativa, Re scoperto, passato.",
+  "spiegazione": "Si parla di compensazione quando un giocatore ha meno materiale ma vantaggi di posizione che lo ripagano. Può essere l'iniziativa, un Re avversario scoperto da cui l'attacco non si può respingere se non restituendo il materiale, un passato lontano o una maggioranza di pedoni che compensa un pezzo. La compensazione va giudicata con la domanda: quanto tempo serve all'avversario per neutralizzarla?\n\nChi ha meno materiale deve agire presto, evitare gli scambi, che aumenterebbero il peso del materiale in più, e tenere i pezzi attivi. Chi ha materiale in più, invece, cerca di restituirlo al momento giusto per semplificare, o di eliminare l'iniziativa avversaria con scambi mirati."
  }
 ]
