@@ -2268,7 +2268,7 @@
    "middlegame"
   ],
   "descrizione": "Tre cose decidono se, dove e come attaccare: il rapporto di forze, la natura del terreno, il tempo prima dei rinforzi.",
-  "spiegazione": "Prima di lanciare un attacco si guardano tre cose. Il rapporto tra le forze che attaccano e quelle che difendono nel settore. La natura del terreno: quali pezzi avversari sono esposti e quali protetti, dove si può avanzare con sicurezza e dove bisogna passare in fretta. Il tempo: se i rinforzi dell'avversario possono arrivare, l'attacco deve essere rapido; se no, si può procedere passo per passo e risparmiare forze.\n\nSe nessuna delle tre condizioni è favorevole, l'attacco non va lanciato: conviene migliorare la posizione e aspettare."
+  "spiegazione": "Prima di lanciare un attacco si guardano tre cose. Il rapporto tra le forze che attaccano e quelle che difendono nel settore. La natura del terreno: quali pezzi avversari sono esposti e quali protetti, dove si può avanzare con sicurezza e dove bisogna passare in fretta. Il tempo: se i rinforzi dell'avversario possono arrivare, l'attacco deve essere rapido; se no, si può procedere passo per passo e risparmiare forze.\n\nSe nessuna delle tre condizioni è favorevole, l'attacco non va lanciato: conviene migliorare la posizione e aspettare.\n\nUn criterio generale, che si deve a Steinitz: chi ha accumulato un vantaggio ha il dovere di attaccare, altrimenti il vantaggio svanisce; chi sta peggio, invece, deve difendersi con precisione e cercare scambi che riducano la pressione. Il giocatore in vantaggio che non attacca regala all'avversario il tempo di riorganizzarsi."
  },
  {
   "id": "valore-delle-case",
@@ -2538,5 +2538,36 @@
   ],
   "descrizione": "Si attacca su un'ala dove i pezzi avversari non arrivano in tempo: pedoni e linee li escludono dall'azione.",
   "spiegazione": "Un esercito vale quanto i pezzi che possono arrivare sul campo di battaglia. Tagliare fuori i pezzi dell'avversario significa impedire che raggiungano il settore dell'attacco, con i pedoni che chiudono le strade, con un Alfiere o una Torre che occupano una linea chiave, o con una struttura che li lascia bloccati dietro i loro stessi pedoni. Chi attacca a quel punto gioca con più pezzi del difensore, anche se il materiale è pari.\n\nPer trovare l'occasione si guarda dove i pezzi avversari sono più lontani dal proprio Re, o dove hanno meno case per arrivare. Prima di lanciare l'attacco si controlla che la linea di taglio regga e che l'avversario non possa riaprirla con una rottura di pedone."
+ },
+ {
+  "id": "torre-contro-pedoni",
+  "titolo": "Torre contro pedoni",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-torre-pratici",
+   "pedone-passato"
+  ],
+  "temi": [
+   "rookEndgame"
+  ],
+  "descrizione": "Quando una Torre basta a fermare uno, due o più pedoni passati e quando i pedoni la battono.",
+  "spiegazione": "Una Torre vale circa cinque pedoni, ma nei finali non si conta così: conta quanto sono avanzati i pedoni e dove stanno i Re. Contro un solo pedone la Torre di solito vince facilmente, a meno che il pedone sia in settima con il suo Re vicino. Contro due pedoni passati connessi e avanzati la Torre può avere problemi, perché i pedoni si proteggono e minacciano di promuovere insieme.\n\nChi ha la Torre cerca di fermare i pedoni da dietro o di lato e di portare il Re vicino prima che si uniscano. Chi ha i pedoni cerca di avanzare insieme, con il Re davanti a loro. Con tre pedoni connessi su sesta e settima traversa è raro che la Torre li fermi."
+ },
+ {
+  "id": "torre-alfiere-contro-torre",
+  "titolo": "Torre e Alfiere contro Torre",
+  "livello": 5,
+  "filone": "Finali",
+  "prerequisiti": [
+   "finali-torre-pratici",
+   "finali-cavallo-alfiere"
+  ],
+  "temi": [
+   "rookEndgame",
+   "bishopEndgame"
+  ],
+  "descrizione": "È quasi sempre patta, ma chi difende deve conoscere la posizione giusta per il Re e la Torre.",
+  "spiegazione": "Il finale Torre e Alfiere contro Torre è quasi sempre patta, ma richiede una difesa precisa. Il difensore porta il Re nell'angolo del colore opposto a quello dell'Alfiere avversario, e la sua Torre resta sulla traversa o colonna di fianco, pronta a dare scacchi e a cogliere un'eventuale forchetta. Se il Re difensore è al centro, o la Torre lontana, l'attaccante ha più possibilità.\n\nChi attacca cerca di spingere il Re avversario nell'angolo dell'Alfiere e di dare matto con l'aiuto della Torre; chi difende evita di lasciare la Torre sotto la forchetta dell'Alfiere. Con uno o più pedoni il risultato cambia, ma ricordare questa posizione evita di perdere finali che si possono tenere."
  }
 ]
