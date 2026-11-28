@@ -1,0 +1,296 @@
+[
+ {
+  "m": "e4",
+  "t": "1.e4: il pedone di re",
+  "idea": "Il Bianco occupa subito il centro e apre le diagonali di Alfiere e Donna. Le partite sono di solito aperte e tattiche: chi sviluppa meglio e arrocca prima ha il vantaggio.",
+  "piani": [
+   "Sviluppare i cavalli prima degli alfieri.",
+   "Arroccare entro le prime dieci mosse.",
+   "Contendere il centro con d4 o con una spinta in f4."
+  ],
+  "insidie": [
+   "Muovere la Donna troppo presto: il Nero la attacca guadagnando tempi."
+  ]
+ },
+ {
+  "m": "d4",
+  "t": "1.d4: il pedone di donna",
+  "idea": "Il pedone d4 è protetto dalla Donna, quindi il Bianco può sviluppare con calma. Le partite sono spesso più posizionali, con lotta per le case deboli e per la struttura dei pedoni.",
+  "piani": [
+   "Preparare c4 per mettere pressione al centro nero.",
+   "Sviluppare l'Alfiere di casa chiara prima di chiudere la catena con e3.",
+   "Conoscere le strutture tipiche: ne nascono piani, non solo mosse."
+  ],
+  "insidie": [
+   "Chiudere l'Alfiere c1 dietro la catena di pedoni senza averlo sviluppato."
+  ]
+ },
+ {
+  "m": "e4 e5",
+  "t": "Partite aperte: 1.e4 e5",
+  "idea": "Entrambi i giocatori occupano il centro con un pedone. Dopo 2.Cf3 il Bianco attacca e5 e costringe il Nero a decidere come difenderlo.",
+  "piani": [
+   "Bianco: sviluppo rapido e minaccia di centro con d4.",
+   "Nero: difendere e5 con ...Cc6 e sviluppare con serenità."
+  ],
+  "insidie": [
+   "Il Matto del Barbiere: la Donna e l'Alfiere che puntano f7 prima che il Nero si sia sviluppato."
+  ]
+ },
+ {
+  "m": "e4 e5 Nf3 Nc6 Bb5",
+  "t": "Partita Spagnola (Ruy Lopez)",
+  "idea": "L'Alfiere attacca il Cavallo che difende e5. Non minaccia di vincere subito e5, ma crea una pressione continua sul centro nero che dura tutta la partita. È l'apertura più studiata del gioco classico.",
+  "piani": [
+   "Bianco: arrocco, poi c3 e d4 per costruire un grande centro.",
+   "Nero: ...a6 e ...Ae7, arrocco e ...d6: struttura solida.",
+   "Il Nero può cambiare l'Alfiere sul Cavallo, ma cede la coppia degli alfieri: va fatto solo con un piano preciso."
+  ],
+  "insidie": [
+   "Prendere subito e5 con Cxe5 senza avere preparato: dopo ...Cxe5 d4 il Bianco recupera il pezzo con vantaggio.",
+   "Dimenticare lo scacco sulla colonna e dopo l'arrocco."
+  ]
+ },
+ {
+  "m": "e4 e5 Nf3 Nc6 Bb5 Nf6",
+  "t": "Difesa Berlinese",
+  "idea": "Il Nero sviluppa il Cavallo e lascia che il Bianco prenda e5. Dopo gli scambi si arriva a un finale quasi privo di Donne in cui il Nero ha una struttura molto solida. Diventata famosa per la sua difficoltà da battere.",
+  "piani": [
+   "Nero: dopo lo scambio delle Donne, sfruttare la coppia degli alfieri e la struttura compatta.",
+   "Bianco: sfruttare la maggioranza di pedoni sul lato di Re."
+  ],
+  "insidie": [
+   "Il finale sembra noioso ma è ricco di dettagli: il Re va portato al centro per tempo."
+  ]
+ },
+ {
+  "m": "e4 e5 Nf3 Nc6 Bc4",
+  "t": "Partita Italiana",
+  "idea": "L'Alfiere in c4 punta sul punto debole f7. Il Bianco si sviluppa in modo naturale e prepara c3 e d4 per prendere il centro. È una delle aperture migliori per cominciare: i piani sono chiari.",
+  "piani": [
+   "Bianco: c3, poi d4 per occupare il centro; oppure il piano lento con d3 e Cbd2.",
+   "Nero: ...Ac5 e ...Cf6, arrocco, ...d6 e ...Ce7 / ...Ca5 contro l'Alfiere."
+  ],
+  "insidie": [
+   "Per il Bianco: attaccare f7 troppo presto senza pezzi di appoggio.",
+   "Per il Nero: dopo ...Cf6, la Donna bianca in e2 e Cg5 minacciano f7: occhio al doppio attacco."
+  ]
+ },
+ {
+  "m": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5",
+  "t": "Attacco dei Due Cavalli e Fegatello",
+  "idea": "Il Bianco attacca subito f7 con Cavallo e Alfiere. Dopo ...d5 exd5 il Nero deve scegliere se rispondere con ...Ca5 (solido) o ...Cxd5, che è una trappola famosa piena di sacrifici (il Fegatello).",
+  "piani": [
+   "Nero: rispondere con ...d5 e dopo exd5 giocare ...Ca5 per scacciare l'Alfiere.",
+   "Bianco: non fermarsi su f7 senza calcolare le conseguenze."
+  ],
+  "insidie": [
+   "...Cxd5 in questa posizione apre la via ai sacrifici bianchi su f7: il Nero sta peggio se non conosce la teoria."
+  ]
+ },
+ {
+  "m": "e4 e5 Nf3 Nc6 d4",
+  "t": "Partita Scozzese",
+  "idea": "Il Bianco apre il centro subito. Dopo ...exd4 Cxd4 i pezzi bianchi sono attivi e l'Alfiere di re ha una bella diagonale. Le posizioni sono dinamiche e il Nero deve neutralizzare l'iniziativa.",
+  "piani": [
+   "Bianco: sviluppo veloce, spesso Ac4 e Cb5 contro f7.",
+   "Nero: ...Ac5 oppure ...Cf6 e seguire con un gioco attivo sui pezzi."
+  ],
+  "insidie": [
+   "Dopo ...exd4 Cxd4 il Nero non deve prendere in d4 con il Cavallo senza motivo: ...Cxd4 Dxd4 dà al Bianco la Donna centrale e un buon sviluppo."
+  ]
+ },
+ {
+  "m": "e4 e5 Nf3 Nf6",
+  "t": "Difesa Russa (Petrov)",
+  "idea": "Invece di difendere e5, il Nero contrattacca il pedone e4. Dopo Cxe5 d6 il Nero ricaccia il Cavallo e sceglie un gioco simmetrico e sicuro. Molto stabile, meno ricca di tattiche.",
+  "piani": [
+   "Nero: ricatturare con il Cavallo dopo ...d6 e Cf3, poi sviluppo ordinato.",
+   "Bianco: sfruttare un leggero vantaggio di sviluppo con d4 e Ad3."
+  ],
+  "insidie": [
+   "Prendere subito e4 con ...Cxe4 al posto di ...d6: dopo Cxe5 il Bianco vince un pedone e il Nero ha già perso tempo."
+  ]
+ },
+ {
+  "m": "e4 e5 f4",
+  "t": "Gambetto di Re",
+  "idea": "Il Bianco offre un pedone per aprire la colonna f e il centro. È il gambetto romantico per eccellenza: partite taglienti, con il Re bianco un po' scoperto.",
+  "piani": [
+   "Bianco: se il Nero accetta, ottenere un vantaggio di sviluppo e il centro con d4.",
+   "Nero: accettare con ...exf4 e dare indietro il pedone al momento giusto, oppure rifiutare con ...Ac5."
+  ],
+  "insidie": [
+   "Il Nero che accetta può essere punito con Cf3 e h4 se difende male il pedone g5."
+  ]
+ },
+ {
+  "m": "e4 c5",
+  "t": "Difesa Siciliana",
+  "idea": "Il Nero non copia il Bianco: cambia un pedone laterale (c) con uno centrale (d) per ottenere una maggioranza sul lato di Donna. Il gioco diventa asimmetrico e il Nero vince spesso. È la risposta più giocata a 1.e4.",
+  "piani": [
+   "Nero: dopo ...cxd4 sviluppare i pezzi velocemente e preparare ...d5 o ...b5.",
+   "Bianco: attaccare sul lato di Re mentre il Nero attacca sul lato di Donna.",
+   "Entrambi: arrocchi opposti producono partite di attacchi reciproci."
+  ],
+  "insidie": [
+   "Giocare mosse da \"piano\" senza guardare le tattiche: la Siciliana è un'apertura dove ogni mossa lenta viene punita."
+  ]
+ },
+ {
+  "m": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",
+  "t": "Siciliana Najdorf",
+  "idea": "Con ...a6 il Nero prepara ...e5 o ...b5 e toglie la casa b5 al Cavallo e all'Alfiere bianchi. È la variante più ambiziosa: il Nero vuole vincere, non solo pareggiare.",
+  "piani": [
+   "Bianco: Ag5, Ae3 oppure Ac4 secondo il tipo di attacco scelto.",
+   "Nero: ...e5 per occupare il centro e fissare la casa d5, o ...e6 con ...b5."
+  ],
+  "insidie": [
+   "Prendere un pedone con la Donna: la teoria è profondissima e le linee sono acute."
+  ]
+ },
+ {
+  "m": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6",
+  "t": "Siciliana del Drago accelerato",
+  "idea": "L'Alfiere fianchettato in g7 prende la lunga diagonale e preme sulla casa d4 e sul lato di Donna bianco. Il Nero rinuncia a ...d6 per controllare subito il centro.",
+  "piani": [
+   "Bianco: Ae3 e Cc3, prepara il Maroczy con c4 per impedire ...d5.",
+   "Nero: ...Ag7, ...Cf6 e arrocco; poi ...d6 con attacco sulla colonna c."
+  ],
+  "insidie": [
+   "Dimenticare il Maroczy: se il Bianco mette pedoni in c4 ed e4, il Nero ha poco spazio e deve preparare ...d5 con molta cura."
+  ]
+ },
+ {
+  "m": "e4 e6",
+  "t": "Difesa Francese",
+  "idea": "Il Nero prepara ...d5 per sfidare il centro bianco con una catena solida. Il prezzo è l'Alfiere di casa chiara (c8), chiuso dietro il pedone e6. Ne nascono partite posizionali con catene di pedoni contrapposte.",
+  "piani": [
+   "Bianco: spingere in e5 per guadagnare spazio e attaccare sul lato di Re.",
+   "Nero: demolire la base della catena bianca con ...c5 e ...f6."
+  ],
+  "insidie": [
+   "Lasciare l'Alfiere c8 chiuso per tutta la partita: bisogna trovargli un posto (a6 dopo l'avanzamento ...b6)."
+  ]
+ },
+ {
+  "m": "e4 c6",
+  "t": "Difesa Caro-Kann",
+  "idea": "Come la Francese, il Nero prepara ...d5, ma senza chiudere l'Alfiere di casa chiara: può uscire in f5 o g4 prima di giocare ...e6. Molto solida e adatta a chi vuole poca teoria.",
+  "piani": [
+   "Nero: ...d5, poi sviluppare l'Alfiere c8 prima di chiudere con ...e6.",
+   "Bianco: avanzamento con e5 per guadagnare spazio, o gioco classico con Cc3."
+  ],
+  "insidie": [
+   "Dimenticare di sviluppare l'Alfiere esterno: se lo si chiude con ...e6 troppo presto si torna a una Francese più passiva."
+  ]
+ },
+ {
+  "m": "e4 d5",
+  "t": "Difesa Scandinava",
+  "idea": "Il Nero attacca subito il pedone e4 con il pedone d5. Dopo exd5 Dxd5 la Donna è presto sviluppata ma anche bersaglio: perde tempi quando il Cavallo bianco la attacca.",
+  "piani": [
+   "Nero: Dxd5 e poi ...Da5 per tenere la Donna al sicuro; sviluppo con ...Cf6, ...c6, ...Af5.",
+   "Bianco: sviluppare con tempo, attaccando la Donna con Cc3."
+  ],
+  "insidie": [
+   "Lasciare la Donna senza casa sicura: tre scacchi in fila possono fermarla in mezzo alla scacchiera."
+  ]
+ },
+ {
+  "m": "d4 d5 c4",
+  "t": "Gambetto di Donna",
+  "idea": "Il Bianco offre un pedone laterale per sottrarre al Nero il controllo del centro. Se il Nero lo prende, il Bianco lo riconquista e ottiene un centro più grande: non è un vero gambetto.",
+  "piani": [
+   "Bianco: riprendere il pedone con e3 e Axc4, oppure giocare Cc3 con pressione sul centro.",
+   "Nero: rifiutando con ...e6 si ottiene una struttura solida ma una posizione un po' stretta."
+  ],
+  "insidie": [
+   "Il Nero che accetta non deve cercare di difendere il pedone a tutti i costi: restituirlo al momento giusto è la regola."
+  ]
+ },
+ {
+  "m": "d4 d5 c4 e6",
+  "t": "Gambetto di Donna rifiutato",
+  "idea": "Il Nero difende il centro con ...e6 invece di prendere. Posizione molto solida, ma l'Alfiere di casa chiara resta bloccato. Il piano è liberarlo con ...c5 o ...dxc4 al momento giusto.",
+  "piani": [
+   "Bianco: Cc3, Ag5, e3: il piano di sviluppo classico con la minoranza di pedoni sul lato di Donna.",
+   "Nero: ...Cf6, ...Ae7, ...O-O e poi ...c5 oppure ...b6 con fianchetto."
+  ],
+  "insidie": [
+   "Lasciare l'Alfiere c8 inattivo per tutta la partita."
+  ]
+ },
+ {
+  "m": "d4 d5 c4 c6",
+  "t": "Difesa Slava",
+  "idea": "Il Nero difende d5 senza chiudere l'Alfiere di casa chiara. L'Alfiere esce in f5 o g4 prima di ...e6. Solida come la Caro-Kann ma con più possibilità di contrattacco.",
+  "piani": [
+   "Nero: sviluppare l'Alfiere c8 attivamente e tenere il centro con ...Cf6.",
+   "Bianco: Cf3, Cc3, e3 e Qb3 o c5 per pressione sul lato di donna."
+  ],
+  "insidie": [
+   "Prendere con ...dxc4 senza pensare al recupero del pedone da parte del Bianco."
+  ]
+ },
+ {
+  "m": "d4 Nf6 c4 g6",
+  "t": "Indiana di Re (impostazione)",
+  "idea": "Il Nero lascia al Bianco il centro, poi lo attacca dall'esterno con i pedoni e con l'Alfiere fianchettato in g7. Ne nascono partite sbilanciate: il Bianco ha lo spazio, il Nero il contrattacco.",
+  "piani": [
+   "Nero: arrocco corto, ...d6, ...e5 oppure ...c5 per aprire la diagonale.",
+   "Bianco: spazio al centro, poi attacco al lato di Donna con c5 o con la spinta d5."
+  ],
+  "insidie": [
+   "Il Nero che attende troppo viene schiacciato: serve un piano concreto (spinta ...e5 o ...c5)."
+  ]
+ },
+ {
+  "m": "d4 Nf6 c4 e6 Nc3 Bb4",
+  "t": "Difesa Nimzo-Indiana",
+  "idea": "Il Nero inchioda il Cavallo c3 e impedisce al Bianco di prendere il centro con e4. Se il Bianco ricatta con Ad2 o a3, il Nero può cambiare l'Alfiere con un cavallo e rovinare la struttura dei pedoni bianchi.",
+  "piani": [
+   "Nero: controllare e4 con ...Cf6, ...c5, ...d5 e a volte dare l'Alfiere per il Cavallo.",
+   "Bianco: Dc2 per riprendere con la Donna senza pedoni doppi, oppure e3 e Cge2."
+  ],
+  "insidie": [
+   "Lasciare la coppia degli alfieri senza compenso: va concesso solo se la struttura bianca peggiora davvero."
+  ]
+ },
+ {
+  "m": "d4 d5 Bf4",
+  "t": "Sistema Londra",
+  "idea": "Il Bianco sviluppa l'Alfiere di casa chiara fuori dalla catena prima di giocare e3, poi si costruisce una posizione solida con pochi calcoli. Facile da imparare: i piani sono sempre simili, qualunque risposta dia il Nero.",
+  "piani": [
+   "Bianco: e3, Cf3, Ad3 (o c3), Cbd2, arrocco corto.",
+   "Nero: ...c5 e ...Cc6 sul centro, oppure ...e6 con ...Ad6 per cambiare gli alfieri."
+  ],
+  "insidie": [
+   "Pensare che il Londra si giochi \"a memoria\": con ...c5 e ...Db6 il Nero attacca il pedone b2 e il centro, e il Bianco deve rispondere con precisione."
+  ]
+ },
+ {
+  "m": "c4",
+  "t": "Apertura Inglese",
+  "idea": "Il Bianco controlla d5 con un pedone laterale e decide il resto dopo la risposta del Nero. Si può trasporre in molte aperture di d4 o giocare in modo originale con ...e5 trasposto in una Siciliana rovesciata.",
+  "piani": [
+   "Bianco: Cc3 e g3 con Ag2 oppure sviluppo classico con e3 e Cf3.",
+   "Nero: occupare il centro con ...e5, ...c5 o ...Cf6."
+  ],
+  "insidie": [
+   "Troppa flessibilità: se non si ha un piano, l'avversario prende il centro."
+  ]
+ },
+ {
+  "m": "Nf3",
+  "t": "Apertura Réti",
+  "idea": "Il Cavallo sviluppato controlla il centro senza occuparlo con un pedone. Il Bianco aspetta di vedere come sistema il Nero per scegliere tra c4, g3 o d4.",
+  "piani": [
+   "Bianco: Cf3, g3, Ag2, arrocco, poi c4 o d3.",
+   "Nero: occupare il centro con ...d5 ed ...e6 o ...c5."
+  ],
+  "insidie": [
+   "Lasciare al Nero tre pedoni liberi in centro: bisogna poi attaccarli."
+  ]
+ }
+]
