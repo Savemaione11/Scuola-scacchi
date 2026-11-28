@@ -2298,5 +2298,61 @@
   ],
   "descrizione": "Lo spazio diventa una colonna aperta, la colonna un'invasione, l'invasione materiale o attacco: saper quando trasformare vale quanto ottenere il vantaggio.",
   "spiegazione": "Un vantaggio raramente mantiene la stessa forma fino alla fine. Lo spazio diventa una colonna aperta; la colonna, un'invasione; l'invasione, materiale o un attacco al Re. Saper quando trasformare vale quanto saper ottenere il vantaggio.\n\nPrima di cambiare una forma di vantaggio con un'altra si confronta ciò che si dà con ciò che si ottiene e si cerca la miglior risposta dell'avversario. Trasformare troppo presto può far svanire il vantaggio; troppo tardi dà all'avversario il tempo di riorganizzarsi."
+ },
+ {
+  "id": "scacchi-come-lotta",
+  "titolo": "Gli scacchi come lotta di forze",
+  "livello": 2,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "sviluppo-centro"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Mobilitare le truppe, trovare i punti deboli, attaccare: l'idea di fondo che lega apertura, mediogioco e finale.",
+  "spiegazione": "Una partita si capisce meglio come uno scontro tra due eserciti uguali. All'inizio le forze sono pari, quindi la prima cosa da fare è mobilitarle: portare fuori i pezzi, occupare le linee e le case importanti, in genere in non più di sei mosse. Chi trascura lo sviluppo lascia all'avversario il tempo di colpire un punto vitale prima che ci si possa riorganizzare.\n\nDa lì in poi il ragionamento è sempre lo stesso: dove l'avversario è debole, con che forze posso attaccarlo e quanto tempo ho. Per questo conviene prima sviluppare i Cavalli e poi gli Alfieri, e rimandare mosse che non danno forza a nessun pezzo."
+ },
+ {
+  "id": "punti-deboli-e-forti",
+  "titolo": "Punti deboli e punti forti",
+  "livello": 3,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "scacchi-come-lotta"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Un punto debole è ciò che solo i pezzi pesanti possono attaccare: ciò che per te è debole è per l'altro un punto forte.",
+  "spiegazione": "Un punto debole è un pezzo o una casa che i pezzi meno preziosi dell'avversario non possono difendere né raggiungere con sicurezza. Una Donna con pochissime case, un pedone che non può avanzare né essere protetto da altri pedoni, una casa che solo Donna e Torri possono attaccare sono tutti punti deboli.\n\nIl punto debole dell'avversario è un punto forte per noi: se riusciamo a mettervi un pezzo che da lì domina molte case, la battaglia è quasi decisa. Per questo, prima di attaccare, si cerca dove stanno i punti deboli e si prepara l'arrivo."
+ },
+ {
+  "id": "attacco-togliere-ostacoli",
+  "titolo": "L'attacco come eliminazione degli ostacoli",
+  "livello": 3,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "punti-deboli-e-forti"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Attaccare significa togliere di mezzo ciò che impedisce ai propri pezzi di agire: pezzi avversari, ma anche propri pedoni bloccati.",
+  "spiegazione": "Dare ai pezzi qualcosa di utile da fare si chiama attaccare: è il processo con cui si eliminano gli ostacoli. Sono ostacoli i pezzi minori avversari che intercettano le nostre linee, e anche i nostri pedoni bloccati, soprattutto se isolati. Un pezzo nemico si può minacciare con tanti pezzi finché si cattura con sicurezza; un nostro pedone bloccato si libera di solito mettendo un pezzo sotto la sua protezione e forzando lo scambio.\n\nL'obiettivo ultimo dell'attacco è il Re: ha nove case, le otto intorno e quella dove sta, e si riducono solo spingendolo sul bordo o ostruendo con i suoi stessi pezzi."
+ },
+ {
+  "id": "tre-condizioni-attacco",
+  "titolo": "Quando attaccare: forze, terreno e tempo",
+  "livello": 4,
+  "filone": "Strategia",
+  "prerequisiti": [
+   "attacco-togliere-ostacoli"
+  ],
+  "temi": [
+   "middlegame"
+  ],
+  "descrizione": "Tre cose decidono se, dove e come attaccare: il rapporto di forze, la natura del terreno, il tempo prima dei rinforzi.",
+  "spiegazione": "Prima di lanciare un attacco si guardano tre cose. Il rapporto tra le forze che attaccano e quelle che difendono nel settore. La natura del terreno: quali pezzi avversari sono esposti e quali protetti, dove si può avanzare con sicurezza e dove bisogna passare in fretta. Il tempo: se i rinforzi dell'avversario possono arrivare, l'attacco deve essere rapido; se no, si può procedere passo per passo e risparmiare forze.\n\nSe nessuna delle tre condizioni è favorevole, l'attacco non va lanciato: conviene migliorare la posizione e aspettare."
  }
 ]
