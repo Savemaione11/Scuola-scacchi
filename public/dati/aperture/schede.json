@@ -2181,6 +2181,402 @@
    ],
    "celebri": "La giocarono Fischer, Bronstein e Kasparov.",
    "trappole": []
+  },
+  {
+   "id": "leningrado",
+   "approfondisce": "olandese",
+   "cat": "chiuse",
+   "t": "Olandese Leningrado",
+   "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8",
+   "stile": [
+    "dinamica",
+    "di attacco"
+   ],
+   "diff": 2,
+   "slogan": "L'Indiana di Re con il pedone in f5.",
+   "per": "Chi gioca il Nero e vuole attaccare sul lato di Re.",
+   "idea": "Il Nero fianchetta l'Alfiere in g7 e arrocca, poi prepara la spinta ...e5 per aprire il centro. Il pedone f5 controlla e4 e dà al Nero la base per un attacco sul lato di Re.",
+   "perche": "Si sceglie la Leningrado per ottenere una posizione ricca e dinamica contro 1.d4. È la Difesa Olandese più attiva: il Nero gioca per vincere, non per pareggiare.",
+   "forza": [
+    "Attacco sul lato di Re con ...e5 e ...f4.",
+    "Il pedone f5 controlla e4.",
+    "Struttura simile alla Indiana di Re, già nota a molti."
+   ],
+   "deboli": [
+    "La diagonale a2-g8 e la casa e6 sono punti delicati.",
+    "Il Re nero è esposto se il centro si apre male.",
+    "Il Bianco ha un piccolo vantaggio di spazio."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il pedone f controlla e4: è la Difesa Olandese.",
+    "Il Bianco prepara il fianchetto.",
+    "Il Nero sviluppa il Cavallo.",
+    "L'Alfiere va sulla lunga diagonale.",
+    "Il Nero prepara il fianchetto in g7: è la Leningrado.",
+    "Il Bianco sviluppa il Cavallo.",
+    "L'Alfiere nero prende la lunga diagonale.",
+    "Il Bianco arrocca.",
+    "Il Nero arrocca.",
+    "Il Bianco guadagna spazio sul lato di Donna.",
+    "Il Nero prepara ...e5.",
+    "Il Bianco sviluppa il Cavallo.",
+    "La Donna va in e8 per prepararsi a ...Dh5 e ...e5."
+   ],
+   "bianco": [
+    "Spingere d5 per bloccare l'Alfiere in g7.",
+    "Controllare e4 con Cd5 o Cf3.",
+    "Tenere la struttura solida e puntare al centro."
+   ],
+   "nero": [
+    "Dopo ...Dh5 preparare ...e5.",
+    "Spingere ...f4 per attaccare sul lato di Re.",
+    "Non lasciare il Re troppo scoperto."
+   ],
+   "strutture": "Pedoni neri in f5, g6 e d6: il Nero attacca sul lato di Re mentre il Bianco usa lo spazio sul lato di Donna.",
+   "varianti": [
+    {
+     "t": "Linea classica",
+     "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5",
+     "d": "Il Bianco chiude il centro con d5."
+    },
+    {
+     "t": "Con ...c6",
+     "m": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6",
+     "d": "Il Nero prepara ...Da5."
+    }
+   ],
+   "celebri": "Prende il nome dai grandi maestri di Leningrado che la giocarono negli anni Cinquanta.",
+   "trappole": []
+  },
+  {
+   "id": "grunfeld_cambi",
+   "approfondisce": "grunfeld",
+   "cat": "indiane",
+   "t": "Grünfeld: Variante dei Cambi",
+   "m": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5",
+   "stile": [
+    "dinamica",
+    "teorica"
+   ],
+   "diff": 3,
+   "slogan": "Il Bianco costruisce, il Nero demolisce.",
+   "per": "Chi gioca il Nero e vuole attaccare il centro avversario con i pezzi.",
+   "idea": "Dopo gli scambi il Bianco ha un grande centro con pedoni in c3, d4 ed e4. Il Nero lo attacca con ...c5 e l'Alfiere in g7, puntando alla casa d4 e al pedone c3 debole.",
+   "perche": "È la variante principale della Grünfeld: chi la conosce capisce subito il tipo di partita. Il piano è chiaro, anche se la teoria è molto estesa.",
+   "forza": [
+    "Il centro bianco diventa un bersaglio.",
+    "L'Alfiere in g7 è fortissimo.",
+    "Il Nero ha un contro-gioco chiaro e rapido."
+   ],
+   "deboli": [
+    "Il Bianco ha spazio e una struttura di pedoni larga.",
+    "Il Nero deve conoscere la teoria a memoria.",
+    "Se il Nero perde un tempo, il centro bianco travolge."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero prepara il fianchetto.",
+    "Il Bianco sviluppa il Cavallo.",
+    "Il Nero sfida il centro con ...d5: è la Grünfeld.",
+    "Il Bianco prende.",
+    "Il Nero riprende con il Cavallo.",
+    "Il Bianco occupa il centro con un pedone in più.",
+    "Il Nero cambia il Cavallo.",
+    "Il Bianco riprende e ha un centro enorme.",
+    "L'Alfiere prende la lunga diagonale contro d4 e c3.",
+    "Il Bianco sviluppa.",
+    "Il Nero attacca d4."
+   ],
+   "bianco": [
+    "Consolidare il centro con Ae3, Tc1 e Ac4.",
+    "Cacciare il Cavallo e l'Alfiere neri con d5.",
+    "Cercare l'attacco sul lato di Re prima che il Nero si organizzi."
+   ],
+   "nero": [
+    "Attaccare d4 con ...c5, ...Cc6 e ...Ag4.",
+    "Sfruttare la colonna c aperta con ...Tc8.",
+    "Colpire i pedoni c3 e d4."
+   ],
+   "strutture": "Il Bianco ha un grande centro; il Nero lo attacca da fuori con pedoni e pezzi.",
+   "varianti": [
+    {
+     "t": "Sistema con Ac4",
+     "m": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6",
+     "d": "Il Bianco sviluppa in modo classico."
+    },
+    {
+     "t": "Sistema con Cf3",
+     "m": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1",
+     "d": "La Torre attacca b7."
+    }
+   ],
+   "celebri": "Kasparov, Kramnik e Carlsen l'hanno giocata ad altissimo livello.",
+   "trappole": []
+  },
+  {
+   "id": "nimzo_rubinstein",
+   "approfondisce": "nimzo",
+   "cat": "indiane",
+   "t": "Nimzo-Indiana: Variante Rubinstein",
+   "m": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6",
+   "stile": [
+    "posizionale",
+    "strategica"
+   ],
+   "diff": 3,
+   "slogan": "Sviluppo solido, nessun pedone doppiato.",
+   "per": "Chi gioca il Bianco e vuole un vantaggio duraturo contro la Nimzo.",
+   "idea": "Il Bianco evita pedoni doppiati e sviluppa con e3, Ad3 e Cf3. Dopo l'arrocco sceglie il momento di giocare a3 per cambiare l'Alfiere. Il Nero risponde con ...d5 e ...c5, aprendo il centro.",
+   "perche": "La Rubinstein si sceglie per giocare una posizione sana, con pochi rischi. Il Bianco sviluppa pezzi in modo naturale e punta a un piccolo vantaggio di spazio.",
+   "forza": [
+    "Sviluppo naturale e solido per il Bianco.",
+    "Il Bianco non ha punti deboli.",
+    "La posizione ha piani chiari e ripetibili."
+   ],
+   "deboli": [
+    "Il Nero ha molte risposte e può sempre pareggiare.",
+    "Il Bianco non ha una vera iniziativa.",
+    "Il Nero ottiene un gioco facile con ...d5 e ...c5."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Cavallo controlla e4.",
+    "Il Bianco guadagna spazio.",
+    "Il Nero prepara ...d5.",
+    "Il Bianco sviluppa.",
+    "Il Nero inchioda il Cavallo.",
+    "Il Bianco prepara l'Alfiere e il Cavallo: è la Rubinstein.",
+    "Il Nero arrocca.",
+    "L'Alfiere va in d3.",
+    "Il Nero apre il centro.",
+    "Il Bianco sviluppa il Cavallo.",
+    "Il Nero attacca d4.",
+    "Il Bianco arrocca.",
+    "Il Nero sviluppa il Cavallo."
+   ],
+   "bianco": [
+    "Giocare a3 per cambiare l'Alfiere e conservare la struttura.",
+    "Prendere in c4 con l'Alfiere al momento giusto.",
+    "Usare la maggioranza centrale."
+   ],
+   "nero": [
+    "Aprire il centro con ...dxc4 e ...c5.",
+    "Sviluppare i pezzi e arroccare prima.",
+    "Cercare il gioco sul lato di Donna."
+   ],
+   "strutture": "Centro simmetrico con pedoni isolati o centrali dopo gli scambi: il Bianco è libero di scegliere il tipo di posizione.",
+   "varianti": [
+    {
+     "t": "Linea principale",
+     "m": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7",
+     "d": "Il Nero cambia e ottiene un gioco attivo."
+    },
+    {
+     "t": "Variante con ...b6",
+     "m": "d4 Nf6 c4 e6 Nc3 Bb4 e3 b6",
+     "d": "Il Nero fianchetta l'Alfiere."
+    }
+   ],
+   "celebri": "Akiba Rubinstein la usò negli anni Venti.",
+   "trappole": []
+  },
+  {
+   "id": "gdd_accettato",
+   "approfondisce": "gambetto_donna",
+   "cat": "chiuse",
+   "t": "Gambetto di Donna Accettato",
+   "m": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6",
+   "stile": [
+    "posizionale",
+    "solida"
+   ],
+   "diff": 2,
+   "slogan": "Prendi il pedone, poi restituiscilo.",
+   "per": "Chi gioca il Nero e vuole uno sviluppo libero senza pedoni deboli.",
+   "idea": "Il Nero cattura il pedone c4 ma non cerca di tenerlo: lo restituisce al momento giusto per sviluppare i pezzi. Il Bianco riprende con l'Alfiere e ottiene uno sviluppo naturale. Il Nero risponde con ...c5 e ...a6, equilibrando.",
+   "perche": "È una delle risposte più semplici al Gambetto di Donna: l'Alfiere di casa chiara è libero e il Nero ha pochi problemi di sviluppo. Funziona bene anche per chi ha poco tempo per studiare teoria.",
+   "forza": [
+    "L'Alfiere c8 esce senza problemi.",
+    "Struttura sana e senza debolezze.",
+    "Il Nero ha subito la partita libera."
+   ],
+   "deboli": [
+    "Il Bianco ha un po' più di spazio.",
+    "Il pedone isolato d4 o il pedone d5 possono essere un problema.",
+    "Non è facile vincere come Nero."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Bianco offre il pedone c.",
+    "Il Nero prende il pedone.",
+    "Il Bianco sviluppa il Cavallo.",
+    "Il Nero sviluppa e controlla e4.",
+    "Il Bianco prepara di riprendere.",
+    "Il Nero apre la diagonale all'Alfiere.",
+    "Il Bianco riprende il pedone con l'Alfiere.",
+    "Il Nero attacca il centro.",
+    "Il Bianco arrocca.",
+    "Il Nero prepara ...b5 o ...cxd4."
+   ],
+   "bianco": [
+    "Sfruttare il vantaggio di sviluppo con Dc2 e Td1.",
+    "Spingere d5 al momento giusto.",
+    "Cercare di creare un pedone isolato per il Nero."
+   ],
+   "nero": [
+    "Giocare ...b5 per cacciare l'Alfiere.",
+    "Cambiare i pezzi per liberarsi.",
+    "Aprire il centro con ...c5 e ...cxd4."
+   ],
+   "strutture": "Pedone isolato in d4 o d5 dopo gli scambi: chi lo controlla meglio vince.",
+   "varianti": [
+    {
+     "t": "Linea principale",
+     "m": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Qe2 b5 Bb3 Bb7",
+     "d": "Il Nero fianchetta l'Alfiere e il Bianco prende il centro."
+    },
+    {
+     "t": "Linea con ...Cc6",
+     "m": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O Nc6",
+     "d": "Il Nero sviluppa il Cavallo subito."
+    }
+   ],
+   "celebri": "",
+   "trappole": []
+  },
+  {
+   "id": "caro_avanzamento",
+   "approfondisce": "caro_kann",
+   "cat": "semiaperte",
+   "t": "Caro-Kann: Variante d'Avanzamento",
+   "m": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3",
+   "stile": [
+    "posizionale",
+    "solida"
+   ],
+   "diff": 2,
+   "slogan": "Spazio al Bianco, un Alfiere libero al Nero.",
+   "per": "Chi gioca il Nero e vuole una difesa solida senza perdere l'Alfiere buono.",
+   "idea": "Il Bianco avanza in e5 e guadagna spazio. Il Nero porta l'Alfiere in f5 prima di chiudere con ...e6, poi attacca la base della catena con ...c5 e ...Cc6.",
+   "perche": "L'avanzamento è la risposta più popolare del Bianco alla Caro-Kann. Il Nero, anche se ha meno spazio, ha una struttura robusta e un piano chiaro: l'Alfiere esterno è la chiave.",
+   "forza": [
+    "L'Alfiere f5 è attivo e non resta chiuso.",
+    "Il Nero ha un piano semplice: ...c5 e ...Cc6.",
+    "Struttura sana e senza debolezze."
+   ],
+   "deboli": [
+    "Il Bianco ha molto spazio.",
+    "Il pedone e5 limita i pezzi neri.",
+    "Servono pazienza e precisione."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero prepara ...d5 senza chiudere l'Alfiere.",
+    "Il Bianco prende anche d4.",
+    "Il Nero sfida il centro.",
+    "Il Bianco avanza e guadagna spazio: è l'avanzamento.",
+    "L'Alfiere esce prima di ...e6.",
+    "Il Bianco sviluppa il Cavallo.",
+    "Il Nero chiude la struttura solidamente.",
+    "Il Bianco sviluppa l'Alfiere.",
+    "Il Nero attacca la base della catena bianca.",
+    "Il Bianco sviluppa l'altro Alfiere."
+   ],
+   "bianco": [
+    "Spingere c3 e Cbd2 per tenere il centro.",
+    "Attaccare sul lato di Re con h4 se il Nero si distrae.",
+    "Dopo ...c5, cambiare in c5 o mantenere d4."
+   ],
+   "nero": [
+    "Dopo ...c5 giocare ...Cc6 e ...Db6.",
+    "Cambiare l'Alfiere bianco se serve.",
+    "Attaccare il pedone d4."
+   ],
+   "strutture": "Catena d4-e5 per il Bianco; il Nero la attacca con ...c5 e ...f6.",
+   "varianti": [
+    {
+     "t": "Con ...Cc6",
+     "m": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Nc6",
+     "d": "Il Nero gioca ...Cc6 con tempo."
+    },
+    {
+     "t": "Con ...Ce7",
+     "m": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Ne7",
+     "d": "Il Nero prepara ...Cg6 e libera l'Alfiere."
+    }
+   ],
+   "celebri": "Nigel Short la rese popolare negli anni Ottanta.",
+   "trappole": []
+  },
+  {
+   "id": "evans",
+   "approfondisce": "italiana",
+   "cat": "gambetti",
+   "t": "Gambetto Evans",
+   "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O",
+   "stile": [
+    "romantica",
+    "tattica"
+   ],
+   "diff": 2,
+   "slogan": "Un pedone per un grande centro e l'iniziativa.",
+   "per": "Chi gioca il Bianco e ama l'attacco rapido.",
+   "idea": "Il Bianco sacrifica il pedone b per guadagnare un tempo con c3 e spingere d4 con un grande centro. Dopo ...exd4 O-O il Bianco ha un forte sviluppo e linee aperte verso il Re nero.",
+   "perche": "Il Gambetto Evans si sceglie per sorprendere e per giocare con l'iniziativa. Piace a chi vuole un attacco diretto e ha studiato un po' di teoria.",
+   "forza": [
+    "Sviluppo rapidissimo e centro dominante.",
+    "Molti avversari non conoscono la teoria.",
+    "Attacco diretto sul lato di Re."
+   ],
+   "deboli": [
+    "Un pedone in meno: se l'attacco si ferma, il Bianco è peggio.",
+    "Il Nero può restituire il pedone e semplificare.",
+    "Serve preparazione precisa."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende e5.",
+    "L'Alfiere punta f7: è la Partita Italiana.",
+    "Il Nero sviluppa l'Alfiere.",
+    "Il sacrificio: il pedone b sfida l'Alfiere.",
+    "Il Nero accetta.",
+    "Il Bianco guadagna un tempo attaccando l'Alfiere.",
+    "L'Alfiere si ritira.",
+    "Il Bianco prende il centro con un tempo.",
+    "Il Nero cattura il pedone.",
+    "Il Bianco arrocca e ha un forte sviluppo."
+   ],
+   "bianco": [
+    "Ripresa del pedone con Cxd4 e Ab2 sulla grande diagonale.",
+    "Attaccare f7 e il centro con Ag5 e Dd2.",
+    "Evitare gli scambi che aiutano il Nero."
+   ],
+   "nero": [
+    "Restituire il pedone con ...d6 o ...Cge7.",
+    "Scambiare le Donne per semplificare.",
+    "Non lasciare i Cavalli senza protezione."
+   ],
+   "strutture": "Il Bianco ha un centro avanzato e pezzi attivi; il Nero ha un pedone in più ma sviluppo ritardato.",
+   "varianti": [
+    {
+     "t": "Linea principale",
+     "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d6 cxd4 Bb6",
+     "d": "Il Nero restituisce il pedone e si organizza."
+    },
+    {
+     "t": "Evans rifiutato",
+     "m": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6",
+     "d": "Il Nero rifiuta il gambetto."
+    }
+   ],
+   "celebri": "Fu inventato dal capitano gallese William Evans nel 1827.",
+   "trappole": []
   }
  ]
 }

@@ -58,7 +58,7 @@ export function unmount(){timers.forEach(clearTimeout);timers=[];if(keyH)window.
 
 /* ---------- Scopri: due sezioni separate, «Con il Bianco» e «Con il Nero» ---------- */
 /* Aperture che si giocano con il Nero (difese e sistemi da Nero); tutte le altre sono con il Bianco. */
-const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko","najdorf","drago","marshall","berlinese","winawer","indiana_re_classica"]);
+const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko","najdorf","drago","marshall","berlinese","winawer","indiana_re_classica","leningrado","grunfeld_cambi","nimzo_rubinstein","gdd_accettato","caro_avanzamento"]);
 const colDi=s=>CON_IL_NERO.has(s.id)?"b":"w";
 function vistaScopri(box,cat,sc){
   const KS="aperture.scopri.colore";
