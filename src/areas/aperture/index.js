@@ -40,8 +40,9 @@ export function mount(root,ctx){
   el=root;
   const [vista0,arg]=(ctx.sub||"").split("/");
   const vista=vista0==="repertorio"?"preferiti":vista0;
-  el.innerHTML=`<section><div class="eyebrow">Allenati</div><h1>Aperture</h1>
-    <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v===""&&vista==="scheda")||(v==="preferiti"&&vista==="ripasso")?"on":""}">${t}</a>`).join("")}</nav>
+  /* dentro una scheda restano solo il titolo dell'apertura e «Indietro»: tab e intestazione tornano nelle liste */
+  el.innerHTML=vista==="scheda"?`<section><div id="ap"><p class="lead">Carico l'apertura…</p></div></section>`:`<section><h1>Aperture</h1>
+    <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v==="preferiti"&&vista==="ripasso")?"on":""}">${t}</a>`).join("")}</nav>
     ${AIUTO[vista||""]?`<details class="ap-aiuto"><summary>Come funziona</summary><p>${AIUTO[vista||""]}</p></details>`:""}
     <div id="ap"><p class="lead">Carico le aperture…</p></div></section>`;
   const box=el.querySelector("#ap");
@@ -109,7 +110,7 @@ function vistaScheda(box,cat,sc,id){
   const fig=sc.schede.filter(x=>x.approfondisce===s.id);
   const lista=v=>`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
-  box.innerHTML=`<a class="back" href="#aperture">&larr; ${esc(nomeCat)}</a>
+  box.innerHTML=`<a class="back" href="#aperture">&larr; Indietro</a>
    <h1 class="ap-mtit">${esc(s.t)}</h1>${s.slogan?`<p class="ap-slogan grande ap-mtit">${esc(s.slogan)}</p>`:""}<div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
      <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn pri" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
      <div class="ap-riga2"><select class="ap-select" id="lsel" aria-label="Vedi la linea"><option value="">Linea principale</option>
