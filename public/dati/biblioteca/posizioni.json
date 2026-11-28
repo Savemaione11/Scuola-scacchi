@@ -10278,5 +10278,205 @@
   "soluzione": "a2h2 h4g4 h6h5 g4f5 g7g6",
   "spiegazione": "Il Nero dà matto in 3 mosse: Th2+ Rg4 h5+ Rf5 g6#. Il motore ha confermato che il matto è forzato; si parte dagli scacchi e si guarda quali case restano al Re.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "ill-matto-donna-re-1",
+  "fen": "5k2/8/6K1/8/8/1Q6/8/8 w - - 0 1",
+  "titolo": "Matto di Donna e Re",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "b3f7",
+  "spiegazione": "Il Bianco muove e dà matto con Df7#: la Donna dà scacco e il Re protegge la casa dove arriva, quindi il Re nero non può catturarla; tutte le case vicine al Re nero sono controllate.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-donna-re-2",
+  "fen": "8/8/6Q1/8/8/1K6/8/k7 w - - 0 1",
+  "titolo": "Matto di Donna e Re",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "g6g1",
+  "spiegazione": "Il Bianco muove e dà matto con Dg1#: la Donna dà scacco e il Re protegge la casa dove arriva, quindi il Re nero non può catturarla; tutte le case vicine al Re nero sono controllate.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-donna-re-3",
+  "fen": "8/8/8/8/8/5K2/2Q5/6k1 w - - 0 1",
+  "titolo": "Matto di Donna e Re",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "c2g2",
+  "spiegazione": "Il Bianco muove e dà matto con Dg2#: la Donna dà scacco e il Re protegge la casa dove arriva, quindi il Re nero non può catturarla; tutte le case vicine al Re nero sono controllate.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-torre-re-1",
+  "fen": "8/R7/8/8/8/4K3/8/4k3 w - - 0 1",
+  "titolo": "Matto di Torre e Re",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "a7a1",
+  "spiegazione": "Il Bianco muove e dà matto con Ta1#: la Torre dà scacco lungo una traversa o una colonna mentre il Re bianco controlla le case vicine: il Re nero non ha vie di fuga.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-torre-re-2",
+  "fen": "8/8/8/8/8/2K5/R7/2k5 w - - 0 1",
+  "titolo": "Matto di Torre e Re",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "a2a1",
+  "spiegazione": "Il Bianco muove e dà matto con Ta1#: la Torre dà scacco lungo una traversa o una colonna mentre il Re bianco controlla le case vicine: il Re nero non ha vie di fuga.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-torre-re-3",
+  "fen": "7k/8/4R1K1/8/8/8/8/8 w - - 0 1",
+  "titolo": "Matto di Torre e Re",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "e6e8",
+  "spiegazione": "Il Bianco muove e dà matto con Te8#: la Torre dà scacco lungo una traversa o una colonna mentre il Re bianco controlla le case vicine: il Re nero non ha vie di fuga.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-due-torri-1",
+  "fen": "5R2/8/8/8/8/5K1R/8/5k2 w - - 0 1",
+  "titolo": "Matto con due Torri",
+  "tema": "mateIn1",
+  "livello": 3,
+  "soluzione": "h3h1",
+  "spiegazione": "Il Bianco muove e dà matto con Th1#: una Torre chiude una linea e l'altra dà scacco sulla linea successiva: è il matto a scala.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-due-torri-2",
+  "fen": "5R2/8/1K6/8/8/8/R7/3k4 w - - 0 1",
+  "titolo": "Matto con due Torri",
+  "tema": "mateIn1",
+  "livello": 3,
+  "soluzione": "f8f1",
+  "spiegazione": "Il Bianco muove e dà matto con Tf1#: una Torre chiude una linea e l'altra dà scacco sulla linea successiva: è il matto a scala.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-due-torri-3",
+  "fen": "8/8/8/8/7k/8/1R6/4K1R1 w - - 0 1",
+  "titolo": "Matto con due Torri",
+  "tema": "mateIn1",
+  "livello": 3,
+  "soluzione": "b2h2",
+  "spiegazione": "Il Bianco muove e dà matto con Th2#: una Torre chiude una linea e l'altra dà scacco sulla linea successiva: è il matto a scala.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-due-alfieri-1",
+  "fen": "8/3B4/1B4K1/8/7k/8/8/8 w - - 0 1",
+  "titolo": "Matto con due Alfieri",
+  "tema": "mateIn1",
+  "livello": 3,
+  "soluzione": "b6f2",
+  "spiegazione": "Il Bianco muove e dà matto con Af2#: i due Alfieri coprono diagonali diverse e, con il Re bianco, tolgono tutte le case al Re nero.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-due-alfieri-2",
+  "fen": "5K1k/B7/6B1/8/8/8/8/8 w - - 0 1",
+  "titolo": "Matto con due Alfieri",
+  "tema": "mateIn1",
+  "livello": 3,
+  "soluzione": "a7d4",
+  "spiegazione": "Il Bianco muove e dà matto con Ad4#: i due Alfieri coprono diagonali diverse e, con il Re bianco, tolgono tutte le case al Re nero.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-due-alfieri-3",
+  "fen": "8/4B3/8/8/4B3/8/8/2k1K3 w - - 0 1",
+  "titolo": "Matto con due Alfieri",
+  "tema": "mateIn1",
+  "livello": 3,
+  "soluzione": "e7a3",
+  "spiegazione": "Il Bianco muove e dà matto con Aa3#: i due Alfieri coprono diagonali diverse e, con il Re bianco, tolgono tutte le case al Re nero.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-alfiere-cavallo-1",
+  "fen": "7k/4N3/6K1/8/8/8/1B6/8 w - - 0 1",
+  "titolo": "Matto di Alfiere e Cavallo",
+  "tema": "mateIn1",
+  "livello": 4,
+  "soluzione": "b2e5",
+  "spiegazione": "L'Alfiere dà scacco sulla grande diagonale, il Cavallo copre la casa di fuga accanto all'angolo e il Re bianco chiude le altre: è il matto finale che si cerca nell'angolo di colore dell'Alfiere.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-alfiere-cavallo-2",
+  "fen": "k7/3N4/1K6/8/8/8/6B1/8 w - - 0 1",
+  "titolo": "Matto di Alfiere e Cavallo",
+  "tema": "mateIn1",
+  "livello": 4,
+  "soluzione": "g2d5",
+  "spiegazione": "L'Alfiere dà scacco sulla grande diagonale, il Cavallo copre la casa di fuga accanto all'angolo e il Re bianco chiude le altre: è il matto finale che si cerca nell'angolo di colore dell'Alfiere.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-patta-stallo-1",
+  "fen": "k7/8/K7/8/8/8/8/Q7 w - - 0 1",
+  "titolo": "Matto o stallo?",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "a1h8",
+  "spiegazione": "Con Dh8# il Bianco dà matto e vince. Se invece giocasse Db2 il Nero non avrebbe nessuna mossa legale pur non essendo sotto scacco: è stallo, e la partita finisce patta.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-patta-stallo-2",
+  "fen": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
+  "titolo": "Matto o stallo?",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "g4g7",
+  "spiegazione": "Con Dg7# il Bianco dà matto e vince. Se invece giocasse Dg6 il Nero non avrebbe nessuna mossa legale pur non essendo sotto scacco: è stallo, e la partita finisce patta.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-patta-stallo-3",
+  "fen": "8/8/8/8/6Q1/5K2/8/7k w - - 0 1",
+  "titolo": "Matto o stallo?",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "g4g2",
+  "spiegazione": "Con Dg2# il Bianco dà matto e vince. Se invece giocasse Dg3 il Nero non avrebbe nessuna mossa legale pur non essendo sotto scacco: è stallo, e la partita finisce patta.",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-matto-arabo",
+  "fen": "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+  "titolo": "Il matto arabo",
+  "tema": "mateIn1",
+  "livello": 1,
+  "soluzione": "h1h7",
+  "spiegazione": "La Torre in h7 dà scacco e il Cavallo in f6 la protegge, quindi il Re non può catturarla; il Cavallo copre anche g8. È un matto classico già noto ai giocatori di scacchi arabi, per questo si chiama «matto arabo».",
+  "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
+ },
+ {
+  "id": "ill-studio-reti",
+  "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+  "titolo": "Lo studio dei due re",
+  "tema": "endgame",
+  "livello": 6,
+  "soluzione": "h8g7 a6b6 g7f6 h5h4 f6e5 h4h3 e5d6 h3h2 c6c7 h2h1q c7c8q",
+  "spiegazione": "L'idea di Réti (1921): con Rg7 il Re bianco fa due cose insieme. Se il Nero corre con il pedone h, il Re bianco lo insegue lungo una diagonale e intanto si avvicina al proprio pedone, in modo che entrambi i pedoni promuovano in tempo e si arrivi a due Donne. Se invece il Re nero va verso il pedone c6, il Re bianco lo raggiunge e lo protegge. Il Re cammina in diagonale e minaccia due bersagli: per questo la partita finisce patta.",
+  "fonte": "Posizione classica (fatto), verificata con Stockfish e chess.js; spiegazione scritta per il progetto."
+ },
+ {
+  "id": "ill-studio-saavedra",
+  "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+  "titolo": "La promozione a Torre",
+  "tema": "endgame",
+  "livello": 6,
+  "soluzione": "c6c7 d5d6 b6b5 d6d5 b5b4 d5d4 b4b3 d4d3 b3c2 d3d4 c7c8r",
+  "spiegazione": "Il pedone c7 vuole promuovere, ma il Nero lo ferma con una serie di scacchi di Torre. Alla fine il Re bianco si rifugia in c2 e il pedone promuove a Torre, non a Donna: con la Donna il Nero riesce a pattare, mentre con la Torre il Bianco vince. È l'esempio classico di sottopromozione, cioè promuovere a un pezzo diverso dalla Donna.",
+  "fonte": "Posizione classica (fatto), verificata con Stockfish e chess.js; spiegazione scritta per il progetto."
  }
 ]
