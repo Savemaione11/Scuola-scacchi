@@ -3319,6 +3319,45 @@
   "apertura": "nimzo_rubinstein"
  },
  {
+  "id": "ap-tarrasch",
+  "titolo": "Difesa Tarrasch",
+  "livello": 4,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "pedone-isolato"
+  ],
+  "temi": [],
+  "descrizione": "Il Nero rompe subito in c5 e accetta un pedone isolato in d5 in cambio di attività.",
+  "unita": "",
+  "spiegazione": "Si gioca 1.d4 d5 2.c4 e6 3.Cc3 c5. Il Nero non si limita a sostenere d5: colpisce subito il centro bianco con ...c5. Dopo 4.cxd5 exd5 ottiene un pedone d5 isolato, ma in cambio i suoi pezzi trovano linee aperte e il gioco è comodo.\n\n## L'idea di fondo\n\nDopo 3...c5 il Bianco ha un vantaggio minimo e più strade. Quella che definisce l'apertura è 4.cxd5 exd5 5.Cf3 Cc6: il Nero resta con il pedone d5 senza vicini sulle colonne c ed e, una volta che il suo pedone c è stato cambiato. Se hai già letto «Il pedone isolato» riconosci la struttura; qui la guardiamo dal punto di vista dell'apertura.\n\nPrima dei cambi la tensione in d4 e in d5 conta più della struttura futura: chi cambia per primo decide che pedone resta isolato. Per questo l'ordine delle mosse è parte del piano.\n\n## Il fianchetto e la scelta del Nero\n\nIl Bianco prepara g3 e Ag2: l'Alfiere preme su d5 lungo la diagonale. Il Nero risponde con ...Cf6 e ...Ae7, arrocca e sceglie quando risolvere la tensione. In questa linea il Bianco può cambiare in c5, lasciando il Nero con l'isolato, oppure sviluppare l'Alfiere in g5 e lasciare che sia il Nero a prendere in d4.\n\n@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5 cxd4 Nxd4 h6 Be3 Re8 Rc1 Bf8 | Il Nero ha preso in d4 e il Cavallo bianco si è piazzato davanti al pedone d5, che resta isolato. Il motore dà al Bianco un piccolo vantaggio (circa +0,6): è la posizione tipica da giocare «con» o «contro» l'isolato.\n\n## Perché il Nero deve restare attivo\n\nIl pedone d5 si difende bene finché i pezzi neri sono attivi. Il Nero deve evitare di scambiare troppi pezzi: ogni cambio avvicina il finale, dove l'isolato diventa un bersaglio. Le spinte ...d4 (dove possibile con tempo, per esempio contro un pezzo) sono la sua risorsa per liberarsi.\n\nIl Bianco, al contrario, cerca di bloccare con un Cavallo in d4, scambiare i pezzi minori e raddoppiare le Torri sulle colonne aperte. Prima di cambiare chiediti sempre: che pezzo resta al Nero e quale casa controlla?\n\n!> Errore tipico del Nero: arroccare e aspettare. Senza un piano (spinta in d4, attacco sul lato di Re) il Bianco blocca e semplifica con calma.\n\n> Da ricordare: nella Tarrasch il pedone isolato è la contropartita dell'attività. Per il Nero conta tenere i pezzi in gioco, per il Bianco bloccare e semplificare."
+ },
+ {
+  "id": "ap-budapest",
+  "titolo": "Gambetto di Budapest",
+  "livello": 3,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "attacco-al-difensore"
+  ],
+  "temi": [],
+  "descrizione": "Un pedone offerto per sviluppo e pressione su e5: due strade, ...Cg4 e la Fajarowicz.",
+  "unita": "",
+  "spiegazione": "Si gioca 1.d4 Cf6 2.c4 e5. Il Nero offre un pedone per anticipare lo sviluppo e per attaccare il pedone avanzato in e5. Dopo 3.dxe5 il Bianco ha un pedone in più, ma il pedone e5 può diventare un bersaglio. Il motore preferisce il Bianco (circa +0,8) ma la posizione è ricca di trappole e resta giocabile.\n\n## Il pedone offerto e il tempo guadagnato\n\nDopo 3.dxe5 il Nero ha due strade: 3...Cg4 (il Cavallo attacca subito e5) e 3...Ce4 (la variante Fajarowicz, che lascia e5 per puntare allo sviluppo con scacco). In entrambe il Nero spende tempi nello sviluppo e non ha fretta di riprendere: il pedone recuperato conta meno dei pezzi in gioco.\n\nIl Bianco deve decidere se tenere il pedone, sviluppare i pezzi o restituirlo al momento giusto. Mosse come Cf3 e Af4 difendono e5 e sviluppano insieme.\n\n## La pressione con ...Cg4\n\nIl Cavallo in g4, un secondo Cavallo in c6 e la Donna in e7 attaccano e5 tre volte. Lo scacco ...Ab4+ guadagna un tempo e obbliga il Bianco a interporre: con Cbd2 il Cavallo copre ma blocca per un momento l'Alfiere di c1. Dopo e3 il Nero riprende in e5, scambia i Cavalli e la posizione è praticamente pari, con il Bianco solo di poco migliore (circa +0,4).\n\n@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Nc6 Bf4 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2 | Il Nero ha riguadagnato il pedone con pezzi attivi: il Bianco conserva un piccolo vantaggio, ma la posizione è comoda per il Nero.\n\n## La Fajarowicz\n\nCon 3...Ce4 il Cavallo non attacca e5: occupa una casa avanzata e il Nero lavora con gli altri pezzi. Dopo 4.Cf3 Ab4+ 5.Cbd2 Cc6 il Nero ha sviluppo e minacce, ma è più rischioso: il motore dà al Bianco circa +0,9 e consiglia a3, per rompere la pressione sull'Alfiere.\n\n@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | d4 Nf6 c4 e5 dxe5 Ne4 Nf3 Bb4+ Nbd2 Nc6 | La Fajarowicz: il Cavallo e4 e l'Alfiere b4 sono avanzati, ma il Bianco con a3 può chiarire il centro con vantaggio.\n\n!> Errore tipico: difendere ancora e5 con mosse che lasciano indietro lo sviluppo. Un pezzo in più sviluppato conta più del pedone.\n\n> Da ricordare: il Gambetto di Budapest è un'arma a sorpresa. Il Nero ha tempi e pezzi attivi, ma il Bianco con sviluppo preciso resta in vantaggio."
+ },
+ {
+  "id": "ap-sveshnikov",
+  "titolo": "Siciliana Sveshnikov",
+  "livello": 5,
+  "filone": "Aperture",
+  "prerequisiti": [
+   "struttura-boleslavsky"
+  ],
+  "temi": [],
+  "descrizione": "Casa d5 e due modi di cambiare in f6 dopo 7.Ag5 a6 8.Ca3 b5.",
+  "unita": "",
+  "spiegazione": "Si gioca 1.e4 c5 2.Cf3 Cc6 3.d4 cxd4 4.Cxd4 Cf6 5.Cc3 e5. Il Nero scaccia il Cavallo dal centro e accetta una casa debole in d5 in cambio di spazio e di iniziativa. Dopo 6.Cdb5 d6 il pedone d6 è arretrato, ma sostiene e5 e il centro nero è solido.\n\n## Il prezzo di ...e5\n\nIl pedone c nero è scomparso, quindi nessun pedone può controllare d5: un Cavallo bianco in d5 non si scaccia con un pedone e può essere solo cambiato. In compenso il Nero ha spazio, coppia di Alfieri e il controgioco sull'ala di Donna con ...a6 e ...b5. Le strutture di questo tipo sono spiegate in «Il pedone arretrato» e «Il Cavallo su un avamposto».\n\n## 7.Ag5, a6 e Ca3\n\nIl Bianco inchioda il Cavallo f6 con Ag5, e dopo ...a6 sposta il Cavallo b5 su a3, dove non può essere attaccato. Il Nero risponde con ...b5, guadagna spazio e allontana pezzi. Il Cavallo a3 dovrà trovare un percorso utile, di solito c2.\n\n@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 | Ora il Bianco ha due piani: Cd5 subito oppure Axf6 prima. Il motore dà il Bianco di poco meglio (circa +0,2).\n\n## Prima Cd5 oppure prima Axf6\n\n**Con 9.Cd5** il Cavallo entra in d5. Dopo ...Ae7 il Bianco cambia con Axf6 Axf6 e prosegue con c3, che sostiene d4 e libera la casa c2 per il Cavallo di a3. La posizione è equilibrata (circa +0,3).\n\n@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 | Il Nero ha ripreso con l'Alfiere e la sua struttura è intatta; il Cavallo d5 resta, il Cavallo a3 va a c2.\n\n**Con 9.Axf6** il Bianco cambia subito. La ripresa giusta è gxf6: 9...Dxf6? perde perché 10.Cd5 attacca la Donna e, dopo ...Dd8, 11.Axb5! axb5 12.Cxb5 porta al Bianco un vantaggio netto (circa +1,6). Dopo 9...gxf6 10.Cd5 f5 il Nero ha due pedoni doppiati in f ma anche il controllo del centro e la colonna g aperta: la posizione è equilibrata (circa +0,1).\n\n@ rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Bxf6 gxf6 Nd5 f5 | Il Nero riprende con il pedone g e spinge ...f5 per liberarsi.\n\n!> Errore tipico: riprendere in f6 con la Donna senza vedere Cd5 e Ab5.\n\n> Da ricordare: memorizzare solo l'entrata del Cavallo in d5 non basta. Nella Sveshnikov contano la ripresa giusta in f6 e che cosa lasciano le due strutture sulle ali."
+ },
+ {
   "id": "torre-cavallo-contro-torre",
   "titolo": "Torre e Cavallo contro Torre",
   "livello": 5,
