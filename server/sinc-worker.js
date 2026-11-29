@@ -145,6 +145,9 @@ async function preparaPartite(db) {
       "patta TEXT, ris TEXT, motivo TEXT, rev INTEGER NOT NULL DEFAULT 1)"),
     db.prepare("CREATE INDEX IF NOT EXISTS partite_agg ON partite (agg)"),
   ]);
+  // colonna aggiunta dopo: decimi di secondo spesi per ogni semimossa (misurati dall'orologio del server).
+  // Sui database creati prima l'ALTER la aggiunge; se c'è già dà errore e va bene così.
+  try { await db.prepare("ALTER TABLE partite ADD COLUMN tempi TEXT NOT NULL DEFAULT ''").run(); } catch (e) { /* già presente */ }
   prontoPartite = true;
 }
 
@@ -153,6 +156,7 @@ const nomePulito = (n, predefinito) => {
   return t || predefinito;
 };
 const listaMosse = (r) => (r.mosse ? r.mosse.split(" ") : []);
+const listaTempi = (r) => (r.tempi ? r.tempi.split(" ").map(Number) : []);
 const turnoIniziale = (r) => (r.fen ? r.fen.split(" ")[1] : "w");
 function chiMuove(r, n = listaMosse(r).length) {
   const t = turnoIniziale(r);
@@ -173,6 +177,8 @@ function vista(r, tu, ora) {
     presenti: { w: ora - r.visto_w < PRESENZA_MS, b: ora - r.visto_b < PRESENZA_MS },
     minuti: r.minuti, inc: r.inc, fen: r.fen || null, mosse,
     ms: { w: r.ms_w, b: r.ms_b }, ts: r.ts,
+    // secondi spesi per semimossa (uno per mossa, stesso ordine): servono a «Il tuo tempo» nella revisione
+    tempi: listaTempi(r).map((d) => (d >= 0 ? d / 10 : null)),
     orologio: !!r.minuti && completa(r) && !r.ris && mosse.length >= 2,
     turno: chiMuove(r, mosse.length),
     patta: r.patta || null, ris: r.ris || null, motivo: r.motivo || null,
@@ -193,8 +199,8 @@ function controllaTempo(r, ora) {
 
 async function salva(db, r) {
   await db.prepare(
-    "UPDATE partite SET agg=?, tok_w=?, tok_b=?, nome_w=?, nome_b=?, visto_w=?, visto_b=?, mosse=?, ms_w=?, ms_b=?, ts=?, patta=?, ris=?, motivo=?, rev=? WHERE id=?"
-  ).bind(r.agg, r.tok_w, r.tok_b, r.nome_w, r.nome_b, r.visto_w, r.visto_b, r.mosse, r.ms_w, r.ms_b, r.ts, r.patta, r.ris, r.motivo, r.rev, r.id).run();
+    "UPDATE partite SET agg=?, tok_w=?, tok_b=?, nome_w=?, nome_b=?, visto_w=?, visto_b=?, mosse=?, tempi=?, ms_w=?, ms_b=?, ts=?, patta=?, ris=?, motivo=?, rev=? WHERE id=?"
+  ).bind(r.agg, r.tok_w, r.tok_b, r.nome_w, r.nome_b, r.visto_w, r.visto_b, r.mosse, r.tempi || "", r.ms_w, r.ms_b, r.ts, r.patta, r.ris, r.motivo, r.rev, r.id).run();
 }
 
 async function partita(req, env) {
@@ -258,7 +264,12 @@ async function partita(req, env) {
     // «n» = quante mosse aveva la partita secondo chi muove: evita doppioni e mosse fuori turno
     if (b.n !== mosse.length || chiMuove(r, mosse.length) !== tu || typeof b.uci !== "string" || !UCI.test(b.uci)) return risposta(req, { ...vista(r, tu, ora), rifiutata: true });
     if (r.minuti && mosse.length >= 2) r["ms_" + tu] -= ora - r.ts;
-    mosse.push(b.uci); r.mosse = mosse.join(" ");
+    // tempo speso: dall'ultima mossa (o dall'inizio della partita) a questa, con l'ora del server
+    const tempi = listaTempi(r);
+    while (tempi.length < mosse.length) tempi.push(-1);   // mosse giocate prima della colonna «tempi»: tempo sconosciuto
+    tempi.length = mosse.length;
+    tempi.push(Math.max(0, Math.round((ora - (r.ts || ora)) / 100)));
+    mosse.push(b.uci); r.mosse = mosse.join(" "); r.tempi = tempi.join(" ");
     if (r.minuti && mosse.length > 2) r["ms_" + tu] += r.inc * 1000;
     if (r.minuti && r["ms_" + tu] <= 0) { r["ms_" + tu] = 0; r.ris = tu === "w" ? "0-1" : "1-0"; r.motivo = "tempo"; }
     else if (b.fine && typeof b.fine === "object" && MOTIVI_FINE.has(b.fine.motivo)) {

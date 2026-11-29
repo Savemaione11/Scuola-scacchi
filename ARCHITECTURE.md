@@ -40,7 +40,7 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 - **Finali pratici**: Re e pedone, Lucena e Philidor sono in `allenamento/finali-dati.js` (giocati contro la tablebase in `finali.js`); compaiono anche in Gioca › «Si parte da».
 - **Preferiti = repertorio personale** (Aperture › Preferiti). Il ripasso inserisce deviazioni dell'avversario (`repertorio.js › deviazione`) e Stockfish giudica la risposta (`aperture.deviazioni`, `aperture.senzaDeviazioni`).
 - **Partite per tema** (`#partite/temi`, `#partite/tema/<argomento>`) e **Indovina le mosse** (`partite/indovina.js`, record in `biblioteca.indovina`).
-- **Gestione del tempo**: Gioca salva in ogni partita `tempi` (secondi per semimossa) e `cadenza`; la revisione mostra «Il tuo tempo» (`gioca/tempo.js`) con le mosse lunghe finite male e quelle di fretta.
+- **Gestione del tempo**: Gioca salva in ogni partita `tempi` (secondi per semimossa) e `cadenza`; la revisione mostra «Il tuo tempo» (`gioca/tempo.js`) con le mosse lunghe finite male e quelle di fretta. Anche le partite online lo hanno: il Worker misura i secondi di ogni mossa con la sua ora (colonna `tempi` di `partite`, aggiunta da sola con ALTER) e li manda nello stato; `online.js` li salva con la partita. Con un Worker vecchio l'app misura solo le proprie mosse.
 
 ## Convenzioni
 1. **Un'area, una cartella.** Ogni thread modifica solo `src/areas/<area>/` e `public/dati/<area>/`. Per cambiare `src/core/`, `src/main.js`, gli stili comuni o `package.json` si chiede al thread «struttura».
