@@ -390,6 +390,13 @@ a.lz:hover{border-color:var(--accent)}
 .lz.next .lz-n{background:var(--accent-fg);color:var(--accent)}
 .lz.next small{color:var(--accent-fg)}
 .lz.soon{color:var(--muted)}
+.vf{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 20px 18px;padding:12px 16px;border:1px dashed var(--line);border-radius:var(--r-md);background:var(--surface-2)}
+.vf small{display:block;color:var(--muted);font-size:var(--fs-s)}
+.vf.pronta{border:2px solid var(--accent);border-style:solid}
+.vf.ok{border-color:var(--ok)}
+.vf .btn{margin:0;flex:none}
+p.vf{display:block;margin:0 20px 18px}
+.cap.bloccato>summary{opacity:.7}
 @media (max-width:900px){
   .sc-top{align-items:stretch}.sc-avanz{min-width:0;width:100%}
   .sc-next{grid-template-columns:1fr;grid-template-areas:"k" "t" "b";padding:16px}
@@ -399,6 +406,7 @@ a.lz:hover{border-color:var(--accent)}
   .cap-n{width:40px;height:40px;font-size:calc(18px*var(--k))}
   details.cap>summary>small{display:none}
   .lzs{grid-template-columns:1fr;padding:0 14px 14px}
+  .vf{margin:0 14px 14px;flex-direction:column;align-items:stretch}
 }
 
 /* ---------- Movimento sobrio: cambio pagina, pulsanti, schede, barre di avanzamento ----------
