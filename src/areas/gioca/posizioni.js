@@ -12,10 +12,6 @@ const ELEMENTARI = [
   { id: "re-donna", titolo: "Re e Donna contro Re", fen: "8/8/8/4k3/8/8/8/3QK3 w - - 0 1", d: "Dai matto: Donna a un salto di Cavallo dal Re nemico, poi arriva il Re." },
   { id: "due-torri", titolo: "Matto con le due Torri", fen: "8/8/8/4k3/8/8/8/R3K2R w - - 0 1", d: "Le Torri spingono il Re verso il bordo a scala, una traversa alla volta." },
   { id: "re-torre", titolo: "Re e Torre contro Re", fen: "8/8/8/4k3/8/8/8/R3K3 w - - 0 1", d: "Si stringe la gabbia con la Torre e si usa il Re per l'opposizione." },
-  { id: "pedone-vinci", titolo: "Re e pedone: porta il pedone a Donna", fen: "4k3/8/8/8/8/4K3/4P3/8 w - - 0 1", d: "Il Re davanti al pedone: conquista le case chiave e poi spingi." },
-  { id: "pedone-difendi", titolo: "Re e pedone: difendi la patta", fen: "8/8/4k3/8/8/4K3/4P3/8 b - - 0 1", d: "Col Nero: prendi l'opposizione e non lasciarla più." },
-  { id: "lucena", titolo: "Torre e pedone: costruisci il ponte", fen: "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1", d: "Taglia il Re nero, porta la Torre in quarta e ripara il tuo Re dagli scacchi." },
-  { id: "philidor", titolo: "Torre e pedone: la difesa sulla terza", fen: "4k3/r7/8/4PK2/8/8/8/1R6 b - - 0 1", d: "Col Nero: Torre sulla sesta traversa finché il pedone non avanza, poi scacchi da dietro." },
 ];
 
 const lato = (fen) => fen.split(" ")[1];

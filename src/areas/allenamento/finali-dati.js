@@ -1,6 +1,6 @@
 /* Finali teorici da giocare contro la difesa perfetta della tablebase.
    Ogni posizione è stata scelta per non ripetere quelle delle lezioni e della Biblioteca
-   (opposizione, casa chiave, quadrato, Lucena, Philidor, matti di Donna e di Torre: lì c'è già la teoria).
+   (matti di Donna e di Torre: lì c'è già la teoria; Re e pedone, Lucena e Philidor sono qui da giocare).
    Esiti controllati con Stockfish 16 (profondità 24-26); durante il gioco giudica la tablebase.
 
    obiettivo: 'vinci' | 'patta'      (sempre per chi ha la mossa nella posizione iniziale)
@@ -38,6 +38,42 @@ export const FINALI = [
     ],
   },
   {
+    id: 'pedone-re-davanti', gruppo: 'Finali di pedoni', livello: 2,
+    titolo: 'Re e pedone: il Re davanti', fen: '4k3/8/8/8/8/4K3/4P3/8 w - - 0 1',
+    obiettivo: 'vinci', fine: 'promozione', compito: 'Porta il pedone a Donna',
+    breve: 'Re e pedone contro Re: il Re sta davanti al pedone e lo accompagna fino in fondo.',
+    idea: [
+      'Il pedone da solo non passa: il Re avversario lo ferma. Il tuo Re deve camminare davanti al pedone, non dietro, e conquistare le case davanti a lui.',
+      'Muovi il Re di una casa e poi il pedone solo quando il Re nero non può più bloccarlo. Se spingi il pedone troppo presto, il Re nero gli si mette davanti e diventa difficile avanzare.',
+      'Quando il tuo Re arriva in sesta traversa, davanti al pedone, la vittoria è sicura: da lì il pedone arriva a promozione qualunque cosa faccia il Nero.',
+    ],
+    teoria: { nome: 'L’opposizione', href: '#scuola/opposizione' },
+  },
+  {
+    id: 'pedone-sesta', gruppo: 'Finali di pedoni', livello: 2,
+    titolo: 'Re e pedone: la sesta traversa', fen: '3k4/8/3K4/3P4/8/8/8/8 w - - 0 1',
+    obiettivo: 'vinci', fine: 'promozione', compito: 'Vinci e promuovi',
+    breve: 'Re in sesta traversa davanti al pedone in quinta: vinci, ma una mossa sola sbaglia.',
+    idea: [
+      'Con il Re in sesta davanti al pedone in quinta si vince sempre, anche se il Nero muove e ha l’opposizione. Ma la mossa deve essere quella giusta: spostare il Re in quinta (Re5) rovina tutto e la partita diventa patta.',
+      'Il Re deve restare in sesta traversa: va di lato (Re6 o Rc6) e cede il passo al pedone, che avanza in sesta con il Re nero costretto a indietreggiare.',
+      'La regola da ricordare: il Re davanti al pedone, sulla sesta traversa, non torna mai indietro.',
+    ],
+    teoria: { nome: 'L’opposizione', href: '#scuola/opposizione' },
+  },
+  {
+    id: 'pedone-opposizione', gruppo: 'Finali di pedoni', livello: 2,
+    titolo: 'Re e pedone: difendi con l’opposizione', fen: '8/8/4k3/8/8/4K3/4P3/8 b - - 0 1',
+    obiettivo: 'patta', fine: 'tieni', compito: 'Pareggia col Nero',
+    breve: 'Il Bianco ha un pedone in più: col Nero devi tenere il Re di fronte al suo, non lasciarlo passare.',
+    idea: [
+      'Per pareggiare il Re nero deve restare davanti al pedone e al Re bianco, alla stessa distanza, nella stessa colonna: questa è l’opposizione.',
+      'Qui c’è una sola mossa che salva la partita: la prima, Re5. Le altre danno al Bianco il tempo di avanzare e vince.',
+      'Poi continua a rispondere a ogni mossa del Re con una mossa che mantiene l’opposizione. Non farti spingere indietro.',
+    ],
+    teoria: { nome: 'L’opposizione', href: '#scuola/opposizione' },
+  },
+  {
     id: 'passato-esterno', gruppo: 'Finali di pedoni', livello: 2,
     titolo: 'Il pedone passato esterno', fen: '8/8/8/8/P2k3p/7P/8/3K4 w - - 0 1',
     obiettivo: 'vinci', fine: 'promozione', compito: 'Vinci e promuovi un pedone',
@@ -60,6 +96,42 @@ export const FINALI = [
       'Ogni mossa che non porta il Re verso entrambi gli obiettivi arriva tardi di un tempo.',
     ],
     teoria: { nome: 'Regola del quadrato', href: '#scuola/quadrato' },
+  },
+  {
+    id: 'lucena', gruppo: 'Finali di Torre', livello: 3,
+    titolo: 'Torre e pedone: la posizione di Lucena', fen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
+    obiettivo: 'vinci', fine: 'promozione', compito: 'Costruisci il ponte e promuovi',
+    breve: 'Pedone in settima, Re davanti, ma il Re nero ti sbarra la strada: serve il ponte.',
+    idea: [
+      'Il tuo Re non riesce a uscire dalla casa di promozione perché la Torre nera dà scacco appena può. Prima devi allontanare il Re nero con uno scacco di Torre (Td1+), poi portare la Torre in quarta traversa.',
+      'Con la Torre in quarta traversa il Re esce dal riparo verso il lato del Re nero, avanzando traversa dopo traversa. Alla fine la Torre si mette tra il Re e la Torre nera e para l’ultimo scacco: è il ponte.',
+      'La vittoria è sempre possibile se il Re nero è tagliato fuori dalla colonna del pedone. Non avere fretta: ogni mossa di Torre ha un compito.',
+    ],
+    teoria: { nome: 'Posizione di Lucena', href: '#scuola/lucena' },
+  },
+  {
+    id: 'lucena-scacco', gruppo: 'Finali di Torre', livello: 3,
+    titolo: 'Torre e pedone: allontana il Re nero', fen: '4K3/4P1k1/8/8/8/8/r7/3R4 w - - 0 1',
+    obiettivo: 'vinci', fine: 'promozione', compito: 'Libera il passaggio e promuovi',
+    breve: 'Ancora una Lucena, ma il Re nero è più vicino: prima uno scacco di Torre, poi il Re esce.',
+    idea: [
+      'Il Re nero sta vicino al pedone e controlla le case dove il tuo Re vorrebbe passare. Con uno scacco di Torre lo respingi di un passo (Tg1+).',
+      'Appena il Re nero si sposta, il tuo Re ha una casa libera accanto al pedone e può uscire dal riparo senza rischiare altri scacchi.',
+      'Il piano resta quello della Lucena: scacco per allontanare, poi Re fuori, poi la Torre che fa da ponte se serve.',
+    ],
+    teoria: { nome: 'Posizione di Lucena', href: '#scuola/lucena' },
+  },
+  {
+    id: 'philidor', gruppo: 'Finali di Torre', livello: 3,
+    titolo: 'Torre e pedone: la difesa di Philidor', fen: '4k3/r7/8/4PK2/8/8/8/1R6 b - - 0 1',
+    obiettivo: 'patta', fine: 'tieni', compito: 'Pareggia col Nero',
+    breve: 'Pedone in quinta, Re bianco davanti: col Nero la Torre sulla sesta traversa salva la partita.',
+    idea: [
+      'Metti subito la Torre sulla sesta traversa: così il Re bianco non può avanzare oltre la quinta senza perdere il pedone.',
+      'Tieni il Re nero vicino al pedone e non muovere la Torre dalla sesta finché il pedone non avanza.',
+      'Quando il Bianco spinge il pedone in sesta, la Torre torna indietro e dà scacchi da lontano, da dietro: il Re bianco non ha riparo.',
+    ],
+    teoria: { nome: 'Posizione di Philidor', href: '#scuola/philidor' },
   },
   {
     id: 'torre-pedone', gruppo: 'Finali di Torre', livello: 3,
