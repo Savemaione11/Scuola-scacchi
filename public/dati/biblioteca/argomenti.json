@@ -367,7 +367,11 @@
   "prerequisiti": [
    "doppio-attacco",
    "scacco-scoperta",
-   "matto-in-due"
+   "matto-in-due",
+   "attrazione",
+   "deviazione",
+   "sgombero",
+   "interferenza"
   ],
   "temi": [
    "sacrifice"
@@ -381,9 +385,7 @@
   "titolo": "L'attrazione",
   "livello": 3,
   "filone": "Tattica",
-  "prerequisiti": [
-   "combinazioni-due-mosse"
-  ],
+  "prerequisiti": [],
   "temi": [
    "attraction"
   ],
@@ -395,9 +397,7 @@
   "titolo": "La deviazione",
   "livello": 3,
   "filone": "Tattica",
-  "prerequisiti": [
-   "combinazioni-due-mosse"
-  ],
+  "prerequisiti": [],
   "temi": [
    "deflection"
   ],
@@ -409,9 +409,7 @@
   "titolo": "Lo sgombero",
   "livello": 3,
   "filone": "Tattica",
-  "prerequisiti": [
-   "combinazioni-due-mosse"
-  ],
+  "prerequisiti": [],
   "temi": [
    "clearance"
   ],
@@ -424,8 +422,7 @@
   "livello": 3,
   "filone": "Tattica",
   "prerequisiti": [
-   "inchiodatura",
-   "combinazioni-due-mosse"
+   "inchiodatura"
   ],
   "temi": [
    "interference"
@@ -813,7 +810,6 @@
   "livello": 5,
   "filone": "Strategia",
   "prerequisiti": [
-   "colonne-aperte",
    "case-deboli",
    "attacco-di-minoranza"
   ],
@@ -3321,7 +3317,7 @@
  {
   "id": "ap-tarrasch",
   "titolo": "Difesa Tarrasch",
-  "livello": 4,
+  "livello": 5,
   "filone": "Aperture",
   "prerequisiti": [
    "pedone-isolato"
@@ -3379,9 +3375,7 @@
   "livello": 5,
   "filone": "Finali",
   "prerequisiti": [
-   "donna-contro-torre",
-   "finali-tablebase",
-   "fortezze-difensive"
+   "donna-contro-torre"
   ],
   "temi": [
    "queenEndgame",
