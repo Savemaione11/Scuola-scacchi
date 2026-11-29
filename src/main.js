@@ -8,7 +8,7 @@ import * as scuola from "./areas/scuola/index.js";
 import * as allenamento from "./areas/allenamento/index.js";
 import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
-import * as partite from "./areas/partite/index.js";
+import * as puzzle from "./areas/puzzle/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import {img3d,ICONE_3D} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
@@ -36,20 +36,21 @@ function aggiornaProssima(key){
 }
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
-const AREAS={home,scuola,allenamento,gioca,biblioteca,partite,profilo};
+const AREAS={home,scuola,allenamento,gioca,biblioteca,puzzle,profilo};
 const app=document.querySelector("#app");
 let current=null;
 
 /* Voci del menu: barra laterale su PC, barra in basso su telefono. Ogni voce ha un ruolo solo:
    Oggi = cosa fare adesso · Gioca = partite contro il computer e analisi · Scuola = il percorso a lezioni ·
-   Allenamento = esercizi e ripasso · Biblioteca = consultare un argomento · Partite = l'archivio dei maestri · Profilo = progressi e impostazioni */
+   Allenamento = esercizi per argomento e ripasso · Biblioteca = consultare un argomento (in fondo le partite dei maestri) ·
+   Puzzle = puzzle su misura, del giorno e test d'ingresso · Profilo = progressi e impostazioni */
 const NAV=[
   {id:"home",label:"Oggi",short:"Oggi"},
   {id:"gioca",label:"Gioca",short:"Gioca"},
   {id:"scuola",label:"Scuola",short:"Scuola"},
   {id:"allenamento",label:"Allenamento",short:"Allenati"},
   {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
-  {id:"partite",label:"Partite",short:"Partite"},
+  {id:"puzzle",label:"Puzzle",short:"Puzzle"},
   {id:"profilo",label:"Profilo",short:"Profilo"}
 ];
 const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${img3d(n.id,"ni")}<span>${short?n.short:n.label}</span></a>`;
@@ -98,6 +99,12 @@ function route(){
   let [name,...rest]=(location.hash||"#home").slice(1).split("/");
   /* le Aperture sono una sezione dell'Allenamento: i vecchi indirizzi #aperture/... restano validi */
   if(name==="aperture"){rest=["aperture",...rest];name="allenamento"}
+  /* vecchi indirizzi: le Partite sono l'ultima sezione della Biblioteca, i Puzzle hanno una voce propria */
+  if(name==="partite"){history.replaceState(null,"","#biblioteca/partite"+(rest.length?"/"+rest.join("/"):""));name="biblioteca";rest=["partite",...rest]}
+  if(name==="allenamento"&&["puzzle","allenati","ingresso","giorno"].includes(rest[0])){
+    if(rest[0]==="puzzle")rest=rest.slice(1);
+    name="puzzle";history.replaceState(null,"","#puzzle"+(rest.length?"/"+rest.join("/"):""));
+  }
   /* la mappa della Scuola ora è la pagina della Scuola */
   if(name==="scuola"&&rest[0]==="mappa"){history.replaceState(null,"","#scuola");rest=[]}
   const key=AREAS[name]?name:"home";

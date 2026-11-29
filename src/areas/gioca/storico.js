@@ -7,6 +7,8 @@ import { TEMI as TEMI_LEZIONI } from './temi.js';
 
 const partite = () => store.get('gioca.partite', []);
 const revisioni = () => store.get('gioca.revisioni', {});
+/* quante partite sono state giocate (per il «primo passo» della pagina Oggi) */
+export const partiteGiocate = () => partite().length;
 const GRAVI = ['errore', 'grave'];
 const ESCLUSI = ['generico', 'posizionale'];
 

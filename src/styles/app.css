@@ -448,3 +448,25 @@ p.vf{display:block;margin:0 20px 18px}
 .carica::before{content:"";flex:none;width:30px;height:8px;background:radial-gradient(circle closest-side,var(--accent) 92%,transparent) 0 50%/10px 8px repeat-x;animation:carica 1.1s ease-in-out infinite}
 @keyframes carica{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.carica::before{animation:none}}
+
+/* ---------- Ritocchi (29/11): stessi caratteri ovunque, ombre morbide e piccoli guizzi ----------
+   Titoli di schede e riquadri in Fraunces, come i titoli di pagina; il testo resta in Atkinson. */
+.bk-cb b,.bk-box b,.bk-xt,.gioca details.panel>summary,.al-tema>b,.bv-scelta b{font-family:var(--font-display);font-weight:600;letter-spacing:.005em}
+h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+/* barra laterale e barra in basso staccate dal fondo con un'ombra calda */
+.sidebar{box-shadow:inset -1px 0 0 rgba(255,235,200,.03),8px 0 28px -12px rgba(0,0,0,.55)}
+.brand .mk{box-shadow:0 4px 14px -4px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.sidenav a.on{box-shadow:inset 0 1px 0 rgba(255,235,200,.06),0 6px 16px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+@media (max-width:900px){
+  .bottomnav{box-shadow:0 -10px 28px -8px rgba(0,0,0,.6);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+}
+/* le emoji dei riquadri hanno un'ombra, come le icone 3D del menu */
+.bk-tiles i,.bk-big,.al-tile>.e,.al-h1 .al-e,.h1i.al-e,.bv-e,.vuoto>.ve,.al-card>.e{filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+@media (prefers-reduced-motion:no-preference){
+  .bk-tiles i,.al-tile>.e{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  .bk-tiles a:hover i,.al-tile:hover>.e{transform:rotate(-8deg) scale(1.12)}
+  /* il pezzo di puzzle del menu si «incastra» quando lo apri */
+  .sidenav a[data-v="puzzle"].on .ni,.bottomnav a[data-v="puzzle"].on .ni{animation:mv-incastra .55s cubic-bezier(.3,1.6,.5,1)}
+  .sidenav a[data-v="puzzle"]:hover .ni{transform:rotate(12deg) scale(1.08)}
+}
+@keyframes mv-incastra{0%{transform:rotate(-25deg) scale(.8)}60%{transform:rotate(8deg) scale(1.15)}100%{transform:rotate(0) scale(1.08)}}

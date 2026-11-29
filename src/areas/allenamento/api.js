@@ -33,11 +33,14 @@ import { archivio } from './archivio.js';
 import { erroriDovuti } from './errori.js';
 import { temiDeboli } from '../gioca/api.js';
 
+/* il test d'ingresso è già stato fatto? (per il «primo passo» della pagina Oggi) */
+export const testFatto = () => !!archivio.get('ingresso', null);
+
 export function proponi(minuti) {
   const blocchi = []; let resto = Math.max(5, Math.round(minuti));
   const p = leggiProfilo(), carte = leggiCarte();
   if (!archivio.get('ingresso', null) && resto >= 10) {
-    blocchi.push({ tipo: 'ingresso', min: 10, titolo: 'Test d’ingresso', nota: '12 puzzle per trovare il tuo livello', href: '#allenamento/ingresso' });
+    blocchi.push({ tipo: 'ingresso', min: 10, titolo: 'Test d’ingresso', nota: '12 puzzle per trovare il tuo livello', href: '#puzzle/ingresso' });
     resto -= 10;
   }
   const puzzleDovuti = ripassiScaduti(carte).length;
@@ -67,7 +70,7 @@ export function proponi(minuti) {
       const min = Math.floor(resto / deboli.length);
       deboli.forEach(x => blocchi.push({ tipo: 'puzzle', min, titolo: `Puzzle: ${x.nome}`, nota: x.nota, href: `#allenamento/tema/${encodeURIComponent(x.tema)}` }));
     } else {
-      blocchi.push({ tipo: 'puzzle', min: resto, titolo: 'Puzzle su misura', nota: 'Scelti sui temi che hai provato meno', href: '#allenamento/allenati' });
+      blocchi.push({ tipo: 'puzzle', min: resto, titolo: 'Puzzle su misura', nota: 'Scelti sui temi che hai provato meno', href: '#puzzle/allenati' });
     }
   }
   return blocchi;
@@ -87,5 +90,5 @@ export async function puzzleDelGiorno() {
   const pz = { id: 'pos-' + x.id, fen: x.fen, mosse: x.soluzione.split(' '), r: [600, 900, 1100, 1350, 1650, 1950, 2250][x.livello] ?? 1350, temi: [x.tema],
     subito: true, titolo: x.titolo, spiegazione: x.spiegazione, giuste: x.mosse_giuste };
   const f = store.get('scuola.puzzleGiorno', null);
-  return { pz, nome: x.titolo || 'Trova la mossa', data: oggi(), fatto: f && f.giorno === oggi() ? f : null, href: '#allenamento/giorno' };
+  return { pz, nome: x.titolo || 'Trova la mossa', data: oggi(), fatto: f && f.giorno === oggi() ? f : null, href: '#puzzle/giorno' };
 }

@@ -3,7 +3,7 @@
   "short_name": "Scacchi",
   "description": "Lezioni, esercizi, aperture e partite. Gratis, funziona anche senza Internet.",
   "lang": "it",
-  "start_url": "./#scuola",
+  "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
