@@ -87,7 +87,7 @@ function vediPartita(el,p,D){
    <div class="lesson">
     <div><div class="boardbox" id="bb"></div>
      <div class="underboard"><span id="turno" class="turn"></span>
-      <span class="ctrl"><button class="btn" id="ini" aria-label="Inizio">&#8676;</button><button class="btn" id="ind" aria-label="Mossa precedente">&larr;</button><button class="btn pri" id="avanti" aria-label="Mossa successiva">&rarr;</button><button class="btn" id="fine" aria-label="Fine">&#8677;</button></span></div></div>
+      <span class="ctrl"><button class="btn" id="ini" aria-label="Inizio">&#8676;</button><button class="btn" id="ind" aria-label="Mossa precedente">&larr;</button><button class="btn" id="avanti" aria-label="Mossa successiva">&rarr;</button><button class="btn" id="fine" aria-label="Fine">&#8677;</button></span></div></div>
     <div class="sidecol">
      <div class="panel"><span class="kind">${e?.emoji||""} ${p.anno}</span><h2>${esc(p.titolo)}</h2>
       <p class="muted" style="margin:0 0 6px">${p.titolo===`${p.bianco} – ${p.nero}`?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</p>
