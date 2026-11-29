@@ -41,7 +41,7 @@ export function creaSpiegatore({ livello = 1500 } = {}) {
     bottone.title = 'Perché questa mossa?';
     bottone.onclick = async () => {
       const pos = daiPosizione(); if (!pos) return;
-      box.innerHTML = '<p class="nota">Sto analizzando la mossa…</p>';
+      box.innerHTML = '<p class="nota carica">Sto analizzando la mossa…</p>';
       try {
         const s = await perche(pos.fen, pos.uci);
         const l = s.lezione;

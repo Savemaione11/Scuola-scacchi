@@ -43,10 +43,10 @@ export function mount(root,ctx){
   const [vista0,arg]=(ctx.sub||"").split("/");
   const vista=vista0==="repertorio"?"preferiti":vista0;
   /* dentro una scheda restano solo il titolo dell'apertura e «Indietro»: tab e intestazione tornano nelle liste */
-  el.innerHTML=vista==="scheda"?`<section><div id="ap"><p class="lead">Carico l'apertura…</p></div></section>`:`<section><h1>Aperture</h1>
+  el.innerHTML=vista==="scheda"?`<section><div id="ap"><p class="lead carica">Carico l'apertura…</p></div></section>`:`<section><h1>Aperture</h1>
     <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v==="preferiti"&&vista==="ripasso")?"on":""}">${t}</a>`).join("")}</nav>
     ${AIUTO[vista||""]?`<details class="ap-aiuto"><summary>Come funziona</summary><p>${AIUTO[vista||""]}</p></details>`:""}
-    <div id="ap"><p class="lead">Carico le aperture…</p></div></section>`;
+    <div id="ap"><p class="lead carica">Carico le aperture…</p></div></section>`;
   const box=el.querySelector("#ap");
   Promise.all([caricaCatalogo(),schede()]).then(([cat,sc])=>{
     if(!el)return;
