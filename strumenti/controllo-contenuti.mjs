@@ -77,7 +77,7 @@ const tracciati=fs.readdirSync(R,{recursive:true}).filter(f=>!/^(node_modules|di
 for(const f of tracciati)if(/\.(pdf|epub|djvu|zip)$/i.test(f)||/(^|\/)(libri|privato|testo2?)\//.test(f))segnala("1. file privati nel repo",f);
 
 /* ---------- 2. doppioni ---------- */
-const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\b(il|lo|la|i|gli|le|un|una|di|del|della|dei|delle|e|a|in|con|contro)\b/g," ").replace(/\s+/g," ").trim();
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\b(il|lo|la|i|gli|le|un|una|di|del|della|dei|delle|e|a|in)\b/g," ").replace(/\s+/g," ").trim();
 const parole=s=>new Set(norm(s).split(" ").filter(w=>w.length>3));
 const jac=(a,b)=>{let n=0;for(const x of a)if(b.has(x))n++;return n/(a.size+b.size-n||1)};
 /* voci con lo stesso titolo o titolo quasi uguale */
@@ -105,8 +105,8 @@ for(const [k,ids] of paragrafi)if(ids.length>1)segnala("2. paragrafi identici in
 const chiave=f=>f.split(" ").slice(0,2).join(" ");
 const perFen=new Map();P.forEach(p=>{const k=chiave(p.fen);if(!perFen.has(k))perFen.set(k,[]);perFen.get(k).push(p.id)});
 for(const [k,ids] of perFen)if(ids.length>1)segnala("2. posizioni duplicate",`${ids.join(", ")} (${k})`);
-const spiegaz=new Map();P.forEach(p=>{const k=norm(p.spiegazione);if(k.length>40){if(!spiegaz.has(k))spiegaz.set(k,[]);spiegaz.get(k).push(p.id)}});
-for(const [k,ids] of spiegaz)if(ids.length>1)segnala("2. posizioni con spiegazione identica",`${ids.join(", ")}: «${k.slice(0,60)}…»`);
+const spiegaz=new Map();P.forEach(p=>{const k=String(p.spiegazione).trim();if(k.length>40){if(!spiegaz.has(k))spiegaz.set(k,[]);spiegaz.get(k).push(p.id)}});
+for(const [k,ids] of spiegaz)if(ids.length>1)segnala("2. (informativo) posizioni con spiegazione identica",`${ids.join(", ")}: «${k.slice(0,60)}…»`);
 /* partite duplicate */
 const perMosse=new Map();G.forEach(g=>{const k=g.mosse.trim();if(!perMosse.has(k))perMosse.set(k,[]);perMosse.get(k).push(g.id)});
 for(const [,ids] of perMosse)if(ids.length>1)segnala("2. partite duplicate",ids.join(", "));

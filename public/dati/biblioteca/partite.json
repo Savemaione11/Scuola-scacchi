@@ -2480,26 +2480,6 @@
   "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
-  "id": "botvinnik-capablanca-1938-2",
-  "titolo": "Botvinnik – Capablanca",
-  "bianco": "Botvinnik",
-  "nero": "Capablanca",
-  "luogo": "Torneo AVRO, Paesi Bassi",
-  "anno": 1938,
-  "livello": 6,
-  "temi": [
-   "Attaccare le case di un colore"
-  ],
-  "argomento": "case-di-un-colore",
-  "intro": "Una partita che mostra bene il tema «Attaccare le case di un colore»: senza l'Alfiere di un colore, le case di quel colore vicino al Re restano a pedoni e pezzi: si fissa la debolezza, poi si aprono linee.",
-  "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
-  "note": {
-   "57": "Un'imprecisione: dopo 29.De5 passa in vantaggio il Nero (circa 1,4 pedoni). Meglio era Dc7+, con la continuazione Rh6 Dd6 Rg7: il Bianco avrebbe tenuto la posizione migliore.",
-   "58": "Un'imprecisione: dopo 29...De7 passa in vantaggio il Bianco (circa 4,0 pedoni). Meglio era Ca5, con la continuazione Ac1 De7 Ag5: il Nero avrebbe tenuto la posizione migliore."
-  },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
- },
- {
   "id": "spassky-petrosian-1969",
   "titolo": "Spassky – Petrosian",
   "bianco": "Spassky",
@@ -3435,28 +3415,6 @@
    "57": "Forchetta: il Cavallo attacca insieme Torre e Donna. 29.Cxe6 è la mossa più forte: dopo 29.Ag1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
    "63": "Il colpo giusto. 32.Ce5+ è la mossa più forte: dopo 32.Cxe7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
    "75": "Forchetta: il Cavallo attacca insieme il Re e Torre. 38.Ce6+ è la mossa più forte: dopo 38.b5 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta. Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 38...Re8 39.Cxf8 Cd3 40.Tc7."
-  },
-  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
- },
- {
-  "id": "rotlewi-rubinstein-1907-2",
-  "titolo": "Rotlewi – Rubinstein",
-  "bianco": "Rotlewi",
-  "nero": "Rubinstein",
-  "luogo": "Łódź",
-  "anno": 1907,
-  "livello": 5,
-  "temi": [
-   "Vantaggi statici e dinamici"
-  ],
-  "argomento": "dinamica-statica",
-  "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
-  "mosse": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
-  "note": {
-   "47": "Un'imprecisione: dopo 24.Dxd2 passa in vantaggio il Nero (circa 8,6 pedoni). Meglio era Axb7, con la continuazione Txe2 Ag2 Txb2: il Bianco avrebbe tenuto la posizione migliore.",
-   "10": "Sulla scacchiera c'è la Difesa Tarrasch: Variante Simmetrica.",
-   "35": "Qui la bilancia pende: dopo 18.e4 il Nero è vicino alla vittoria, e il vantaggio non verrà più restituito.",
-   "50": "Il Bianco abbandona: il Nero ha il matto in 3 (26.Ad4 Axd4 27.Tf2 Axf2)."
   },
   "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
