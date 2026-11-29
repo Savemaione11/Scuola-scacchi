@@ -12,6 +12,7 @@ import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
 import {carica,trovaPartita,EPOCHE,epocaDi,trovaSezione,schedaPartita,animaSchede as anima_,esc} from "../biblioteca/api.js";
 import "../biblioteca/biblioteca.css";
 import {avviaIndovina,record} from "./indovina.js";
+import {htmlArticolo,avviaArticolo} from "../biblioteca/argomento.js";
 import {menu as tendina} from "../../core/menu.js";
 import "./partite.css";
 
@@ -102,12 +103,13 @@ function tema(el,D,a){
 /* ---------- Un'epoca: introduzione al periodo e partite ---------- */
 function epoca(el,D,e){
   const a=D.per[e.arg],v=dellEpoca(D,e);
-  const testo=String(a?.spiegazione||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  const testo=String(a?.spiegazione||"").trim();
   const main=guscio(el,D,e.id,`
    <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-big" aria-hidden="true">${e.emoji}</i><div><h1>${esc(e.nome)}</h1><p>${esc(a?a.descrizione:"")} <span class="pt-anni">${anni(e)}</span></p></div></header>
-   ${testo.length?`<details class="info"><summary>Il periodo in breve</summary><div>${testo.map(p=>`<p>${esc(p)}</p>`).join("")}</div></details>`:""}
+   ${testo?`<details class="info pt-periodo" style="--sc:var(--c-oro)"><summary>Il periodo e le sue idee</summary><div class="bk-read">${htmlArticolo(testo)}</div></details>`:""}
    ${v.length?`<div class="bk-grid">${v.map(schedaPartita).join("")}</div>`:`<p class="muted">Nessuna partita di quest'epoca nell'archivio.</p>`}`);
   animaSchede(main,D);
+  const per=main.querySelector(".pt-periodo");if(per)pulisci(avviaArticolo(per,testo));
 }
 
 /* ---------- Una partita ---------- */

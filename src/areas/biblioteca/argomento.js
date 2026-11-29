@@ -64,6 +64,16 @@ function diagramma(fig,d){
   return ()=>{ferma();io&&io.disconnect()};
 }
 
+/* Lo stesso testo a blocchi, con i diagrammi animati, fuori dalla pagina dell'argomento (introduzione delle epoche in Partite).
+   Senza scacchiera degli esempi accanto, le case citate restano testo semplice. Restituisce la funzione che ferma i diagrammi. */
+export function htmlArticolo(testo){return htmlTesto(blocchi(testo))}
+export function avviaArticolo(el,testo){
+  const dia=blocchi(testo).filter(b=>b.t==="dia").map(b=>b.x);
+  el.querySelectorAll(".bk-sq").forEach(b=>b.replaceWith(document.createTextNode(b.textContent)));
+  const pul=[...el.querySelectorAll(".bk-fig")].map(f=>diagramma(f,dia[+f.dataset.d]));
+  return ()=>pul.forEach(f=>f());
+}
+
 export async function paginaArgomento(el,a,D){
   visto(a.id);try{sessionStorage.setItem("biblioteca.da",a.id)}catch(e){}
   const s=trovaSezione(a.sez),pv=D.anteprime.arg[a.id]||{},u=unitaDi(a);
