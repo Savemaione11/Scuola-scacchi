@@ -3,22 +3,23 @@
    #biblioteca/s/<sez>    una sezione
    #biblioteca/a/<id>     pagina di un argomento
    #biblioteca/salvati    argomenti salvati, visti e studiati
-   Le partite dei maestri sono nell'area Partite (#partite). */
+   #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
+import * as partite from "../partite/index.js";
 
 let pulizia=[];
 const pulisci=f=>pulizia.push(f);
 const animaSchede=(r,D)=>anima_(r,D,pulisci);
 export async function mount(el,ctx){
   const [pagina,id]=(ctx.sub||"").split("/");
-  /* vecchi indirizzi: le partite ora hanno un'area propria */
-  if(pagina==="partite")return location.replace("#partite"+(id?"/"+id:""));
-  if(pagina==="partita")return location.replace("#partite/p/"+id);
+  /* le partite dei maestri: ultima sezione della Biblioteca */
+  if(pagina==="partite"){conPartite=true;return partite.mount(el,{sub:(ctx.sub||"").split("/").slice(1).join("/")})}
+  if(pagina==="partita")return location.replace("#biblioteca/partite/p/"+id);
   if(pagina==="mappa"||pagina==="argomenti")return location.replace(id?"#biblioteca/s/"+id:"#biblioteca");
   el.innerHTML=`<section class="bib"><p class="muted carica">Apro la biblioteca…</p></section>`;
   let D;
@@ -29,7 +30,8 @@ export async function mount(el,ctx){
   if(pagina==="salvati")return miei(el,D);
   panoramica(el,D);
 }
-export function unmount(){pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
+let conPartite=false;
+export function unmount(){if(conPartite){conPartite=false;partite.unmount()}pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
 
 const conta=(D,s)=>D.A.filter(a=>a.sez===s.id).length;
 const fatti=(D,s)=>{const st=studiati();return D.A.filter(a=>a.sez===s.id&&st.includes(a.id)).length};
@@ -44,8 +46,10 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
      ${voce("#biblioteca/salvati","🔖","I miei argomenti",salvati().length||null,attivo==="salvati")}
      <p class="bk-sg">Argomenti</p>
      ${SEZIONI.map(s=>voce("#biblioteca/s/"+s.id,s.emoji,s.nome,conta(D,s),attivo===s.id,s.c)).join("")}
+     <p class="bk-sg">Partite</p>
+     ${voce("#biblioteca/partite","📜","Partite dei maestri",D.partite.length,false,"oro")}
    </nav>`;
-  const strip=striscia?`<nav class="bk-strip" aria-label="Sezioni">${[["#biblioteca","🏠","Panoramica","home"],...SEZIONI.map(s=>["#biblioteca/s/"+s.id,s.emoji,s.nome,s.id,s.c])]
+  const strip=striscia?`<nav class="bk-strip" aria-label="Sezioni">${[["#biblioteca","🏠","Panoramica","home"],...SEZIONI.map(s=>["#biblioteca/s/"+s.id,s.emoji,s.nome,s.id,s.c]),["#biblioteca/partite","📜","Partite","partite","oro"]]
      .map(([h,e,n,id,c])=>`<a href="${h}" class="${attivo===id?"on":""}" style="--sc:var(--c-${c||"oliva"})">${e} ${esc(n)}</a>`).join("")}</nav>`:"";
   el.innerHTML=`<section class="bib bk">${side}<div class="bk-main">${strip}${corpo}</div><div class="bk-pop" aria-hidden="true"></div></section>`;
   const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
@@ -64,7 +68,8 @@ function panoramica(el,D){
    <div id="scaffali">
     ${rec.length?`<div class="bk-shelf"><div class="bk-sh"><span><i aria-hidden="true">⏯️</i><h2>Riprendi da qui</h2></span></div>
       <div class="bk-row">${rec.map(a=>scheda(a,D)).join("")}</div></div>`:""}
-    <div class="bk-tiles big" aria-label="Sezioni">${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return `<a href="#biblioteca/s/${s.id}" style="--sc:var(--c-${s.c})"><i aria-hidden="true">${s.emoji}</i><b>${esc(s.nome)}</b><span>${esc(s.d)}</span><small>${f?`${f} di ${n} studiati`:`${n} argomenti`}</small></a>`}).join("")}</div>
+    <div class="bk-tiles big" aria-label="Sezioni">${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return `<a href="#biblioteca/s/${s.id}" style="--sc:var(--c-${s.c})"><i aria-hidden="true">${s.emoji}</i><b>${esc(s.nome)}</b><span>${esc(s.d)}</span><small>${f?`${f} di ${n} studiati`:`${n} argomenti`}</small></a>`}).join("")}
+     <a href="#biblioteca/partite" class="bk-partite" style="--sc:var(--c-oro)"><i aria-hidden="true">📜</i><b>Partite dei maestri</b><span>Le partite più belle, dai romantici a oggi, per epoca e per tema: sfogliale o indovina le mosse.</span><small>${D.partite.length} partite</small></a></div>
    </div>`,{striscia:false});
   animaSchede(main,D);
   const q=main.querySelector("#q"),ris=main.querySelector("#ris"),sc=main.querySelector("#scaffali");
@@ -73,7 +78,7 @@ function panoramica(el,D){
     if(t.length<2){ris.innerHTML="";sc.hidden=false;return}
     const a=D.A.filter(a=>norm(a.titolo+" "+a.descrizione).includes(t)).sort((x,y)=>(norm(y.titolo).includes(t)-norm(x.titolo).includes(t))||perLivello(x,y));
     sc.hidden=true;
-    ris.innerHTML=a.length?`<h2 class="bk-rt">Argomenti <small>${a.length}</small></h2><div class="bk-grid">${a.map(x=>scheda(x,D)).join("")}</div>`:`<p class="muted">Nessun argomento per «${esc(q.value)}». Le partite si cercano in <a href="#partite">Partite</a>.</p>`;
+    ris.innerHTML=a.length?`<h2 class="bk-rt">Argomenti <small>${a.length}</small></h2><div class="bk-grid">${a.map(x=>scheda(x,D)).join("")}</div>`:`<p class="muted">Nessun argomento per «${esc(q.value)}». Le partite si cercano in <a href="#biblioteca/partite">Partite dei maestri</a>.</p>`;
     animaSchede(ris,D)});
 }
 

@@ -35,16 +35,18 @@ export const CATEGORIE = [
     temi: [['Combinazioni lunghe', ['long', 'veryLong']]] },
 ];
 
+/* I Puzzle hanno una voce propria nel menu principale (#puzzle): su misura, del giorno, test d'ingresso, per tema. */
+export const PUZZLE = { id: 'puzzle', emoji: '🧩', nome: 'Puzzle', colore: '#f08a5d', breve: 'Puzzle su misura, puzzle del giorno, test d’ingresso' };
+
 /* Esercizi trasversali: stanno sotto le sezioni per argomento. */
 export const ESERCIZI = [
-  { id: 'puzzle', emoji: '🧩', nome: 'Puzzle', colore: '#f08a5d', breve: 'Puzzle su misura, puzzle del giorno, test d’ingresso' },
   { id: 'errori', emoji: '🎯', nome: 'I tuoi errori', colore: '#d9645a', breve: 'Le posizioni sbagliate nelle tue partite, da rifare' },
   { id: 'ripasso', emoji: '🔁', nome: 'Ripasso', colore: '#e9b04a', breve: 'Quello che hai sbagliato torna al momento giusto' },
 ];
 
 export const RIEPILOGO = { id: '', emoji: '🏠', nome: 'Riepilogo' };
 
-export const categoria = id => CATEGORIE.find(c => c.id === id) || ESERCIZI.find(c => c.id === id) || null;
+export const categoria = id => CATEGORIE.find(c => c.id === id) || ESERCIZI.find(c => c.id === id) || (id === 'puzzle' ? PUZZLE : null);
 export const temiDi = c => (c && c.temi ? c.temi.flatMap(([, t]) => t) : []);
 export const categoriaDelTema = t => CATEGORIE.find(c => temiDi(c).includes(t)) || null;
 

@@ -17,7 +17,7 @@ export function scheda(a,D,{grande=false}={}){
 }
 export function schedaPartita(p){
   const e=epocaDi(p.anno),chi=`${p.bianco} – ${p.nero}`;
-  return `<a class="bk-card gm" href="#partite/p/${p.id}" data-g="${p.id}" style="--sc:var(--c-oro)">
+  return `<a class="bk-card gm" href="#biblioteca/partite/p/${p.id}" data-g="${p.id}" style="--sc:var(--c-oro)">
     <div class="bk-th" data-mini="g:${p.id}"></div>
     <span class="bk-cb"><b>${esc(p.titolo)}</b>${p.titolo===chi?"":`<span class="bk-who">${esc(chi)}</span>`}<span class="bk-lv">${e?e.emoji+" ":""}${esc(p.luogo)}, ${p.anno}</span></span></a>`;
 }

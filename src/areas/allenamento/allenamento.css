@@ -236,3 +236,23 @@ a.al-bar:hover span:first-child{color:var(--accent)}
 [data-fen]{position:relative}
 [data-fen]:hover>.al-prev.pronta{display:flex;opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){.al-prev{display:none!important}}
+
+/* ---------- area Puzzle (voce propria del menu) ---------- */
+.pz-area{max-width:1100px}
+.pz-grs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+.pz-gr{border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:var(--r-md);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,var(--surface)),var(--surface) 70%);box-shadow:var(--ombra-0);transition:box-shadow .2s,transform .2s}
+.pz-gr:hover{box-shadow:var(--ombra-1)}
+.pz-gr[open]{box-shadow:var(--ombra-1)}
+.pz-gr summary{display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:10px 16px;cursor:pointer;list-style:none}
+.pz-gr summary::-webkit-details-marker{display:none}
+.pz-gr summary::after{content:"›";margin-left:auto;font-size:1.3em;color:var(--muted);transition:transform .2s}
+.pz-gr[open] summary::after{transform:rotate(90deg)}
+.pz-gr summary .e{font-size:calc(22px*var(--k));filter:drop-shadow(0 2px 3px rgb(0 0 0/.35))}
+.pz-gr summary b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:600}
+.pz-gr summary small{color:var(--muted);font-size:var(--fs-s)}
+.pz-temi{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.pz-temi a{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--fg);text-decoration:none;font-weight:600;font-size:var(--fs-s)}
+.pz-temi a small{color:var(--muted);font-weight:500}
+.pz-temi a:hover{border-color:var(--c);transform:var(--sollevo);box-shadow:var(--ombra-1)}
+.pz-temi .pz-mix{border-style:dashed}
+@media (max-width:900px){.pz-grs{grid-template-columns:minmax(0,1fr)}}

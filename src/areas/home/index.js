@@ -12,7 +12,8 @@ import {prossimaUnita,componiSessione,verificaPronta} from "../scuola/index.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
-import {andamento} from "../gioca/api.js";
+import {andamento,partiteGiocate} from "../gioca/api.js";
+import {testFatto} from "../allenamento/api.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -54,6 +55,7 @@ export function mount(el){
   el.innerHTML=`<div class="hm">
    <header class="hm-testa"><h1>${saluto}${nome?", "+esc(nome):""}</h1><p class="muted">${data}</p>
     <div class="pill hm-fuoco${giorni>1?" vivo":""}" title="Giorni consecutivi in cui hai aperto la scuola">${img3d("fuoco","i3d sm")}<span>${giorni} ${giorni===1?"giorno":"giorni"} di fila</span></div></header>
+   ${primoPasso(fatte)}
    <div class="hm-griglia">
     <section class="card hm-lez">
      <div class="miniboard boardbox" id="hmMini" aria-hidden="true"></div>
@@ -90,6 +92,17 @@ export function mount(el){
   collegaFen(el);
   puzzleDelGiorno(el.querySelector("#hmPuz"));
 }
+/* Il primo passo scelto nel benvenuto («Conosco le regole» → test d'ingresso, «Gioco già spesso» → una partita):
+   resta in cima a Oggi finché non è fatto. Chi è alle prime armi ha già la prima lezione in evidenza. */
+function primoPasso(fatte){
+  const e=store.get("profilo.esperienza","");
+  let x=null;
+  try{
+    if(e==="regole"&&!testFatto())x={em:"🎯",t:"Il test d'ingresso",n:"12 puzzle senza aiuti trovano il tuo punto di partenza. Poi lezioni ed esercizi si adattano a te.",h:"#puzzle/ingresso",b:"Fai il test"};
+    else if(e==="gioco"&&!partiteGiocate()&&!fatte)x={em:"⚔️",t:"Una partita contro il computer",n:"Dalla revisione capisco i tuoi punti deboli e ti propongo le lezioni giuste.",h:"#gioca",b:"Gioca"};
+  }catch(err){x=null}
+  return x?`<a class="card hm-primo" href="${x.h}"><span class="hm-primo-e" aria-hidden="true">${x.em}</span><span class="hm-primo-t"><small>Il tuo primo passo</small><b>${x.t}</b><span class="muted">${x.n}</span></span><span class="btn pri">${x.b} <span aria-hidden="true">→</span></span></a>`:"";
+}
 /* una riga sulle partite rivedute: la precisione dell'ultima e il confronto con la media */
 function partiteRiga(){
   let a=[];try{a=andamento(6).filter(x=>x.precisione!=null)}catch(e){a=[]}
@@ -107,13 +120,13 @@ async function puzzleDelGiorno(box){
   try{lista=await (await fetch(import.meta.env.BASE_URL+"dati/biblioteca/posizioni.json")).json()}catch(e){}
   if(!vivo||!box.isConnected)return;
   lista=lista.filter(p=>p.soluzione&&p.soluzione.split(" ").length===1);
-  if(!lista.length){box.innerHTML=`<h2>Puzzle del giorno</h2><p class="muted">Non riesco a caricarlo adesso. <a href="#allenamento/puzzle">Vai ai puzzle</a>.</p>`;return}
+  if(!lista.length){box.innerHTML=`<h2>Puzzle del giorno</h2><p class="muted">Non riesco a caricarlo adesso. <a href="#puzzle">Vai ai puzzle</a>.</p>`;return}
   const p=lista[hashGiorno()%lista.length];
   const fatto=store.get("scuola.puzzleGiorno",null);
   const g0=new Chess(p.fen),turno=g0.turn()==="w"?"Bianco":"Nero";
   const giuste=[p.soluzione.slice(0,4),...(p.mosse_giuste||[]).map(m=>String(m).slice(0,4))];
   box.innerHTML=`<div class="hm-pz"><div class="boardbox" id="hmPb"></div>
-   <div class="hm-pzt"><h2>Puzzle del giorno</h2><p class="eyebrow">${esc(p.titolo||"Trova la mossa")}</p><p id="hmPm">Muove il <b>${turno}</b>. Trova la mossa migliore.</p><div class="actions"><a class="btn" href="#allenamento/puzzle">Altri puzzle</a></div></div></div>`;
+   <div class="hm-pzt"><h2>Puzzle del giorno</h2><p class="eyebrow">${esc(p.titolo||"Trova la mossa")}</p><p id="hmPm">Muove il <b>${turno}</b>. Trova la mossa migliore.</p><div class="actions"><a class="btn" href="#puzzle">Altri puzzle</a></div></div></div>`;
   const b=new Board(box.querySelector("#hmPb"),{fen:p.fen,orient:g0.turn()});
   const msg=box.querySelector("#hmPm");
   const chiudi=(ok,ora)=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});box.classList.add(ok?"ok":"ko");if(ora)box.classList.add("ora");msg.innerHTML=(ok?"<b>Giusto!</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+". ")+esc(p.spiegazione||"")};

@@ -5,7 +5,7 @@
    «Partite magistrali» diventano l'introduzione delle epoche (vedi EPOCHE.arg). */
 export const FUORI="maestri";
 export const SEZIONI=[
-  {id:"fondamenti",nome:"Primi passi",emoji:"🧩",c:"oro",d:"Scacchiera, pezzi, regole, notazione e il valore dei pezzi.",
+  {id:"fondamenti",nome:"Primi passi",emoji:"🌱",c:"oro",d:"Scacchiera, pezzi, regole, notazione e il valore dei pezzi.",
    ids:["scacchiera","movimento-pezzi","scacco-matto","mosse-speciali","patta","notazione","valore-pezzi","valore-delle-case","scacchi-come-lotta"]},
   {id:"aperture",nome:"Aperture",emoji:"📖",c:"acqua",d:"I principi dell'apertura, i primi repertori, gambetti e trappole.",ids:[]},
   {id:"tattica",nome:"Tattica",emoji:"⚔️",c:"terra",d:"I motivi tattici: doppio attacco, inchiodatura, deviazione e gli altri colpi.",ids:["risorse-di-patta"]},

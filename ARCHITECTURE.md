@@ -39,7 +39,7 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 - **Verifica di capitolo** (`src/areas/scuola/verifiche.js`, rotta `#scuola/verifica-<n>`): 10 domande prese dalle verifiche delle lezioni del capitolo, soglia 70%; sblocca il capitolo dopo (`sbloccato`) e rimette nel ripasso (FSRS `u:<lezione>`) le lezioni con errori. Chiave `scuola.verifiche`.
 - **Finali pratici**: Re e pedone, Lucena e Philidor sono in `allenamento/finali-dati.js` (giocati contro la tablebase in `finali.js`); compaiono anche in Gioca › «Si parte da».
 - **Preferiti = repertorio personale** (Aperture › Preferiti). Il ripasso inserisce deviazioni dell'avversario (`repertorio.js › deviazione`) e Stockfish giudica la risposta (`aperture.deviazioni`, `aperture.senzaDeviazioni`).
-- **Partite per tema** (`#partite/temi`, `#partite/tema/<argomento>`) e **Indovina le mosse** (`partite/indovina.js`, record in `biblioteca.indovina`).
+- **Partite per tema** (`#biblioteca/partite/temi`, `#biblioteca/partite/tema/<argomento>`) e **Indovina le mosse** (`partite/indovina.js`, record in `biblioteca.indovina`).
 - **Gestione del tempo**: Gioca salva in ogni partita `tempi` (secondi per semimossa) e `cadenza`; la revisione mostra «Il tuo tempo» (`gioca/tempo.js`) con le mosse lunghe finite male e quelle di fretta. Anche le partite online lo hanno: il Worker misura i secondi di ogni mossa con la sua ora (colonna `tempi` di `partite`, aggiunta da sola con ALTER) e li manda nello stato; `online.js` li salva con la partita. Con un Worker vecchio l'app misura solo le proprie mosse.
 
 ## Convenzioni
@@ -58,11 +58,12 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 - **Oggi** (`home`): l'unica pagina «cosa faccio adesso»: lezione da riprendere, piano per il tempo disponibile, puzzle del giorno, settimana.
 - **Gioca**: partite contro il computer e analisi.
 - **Scuola**: il percorso a capitoli con lezioni numerate e le lezioni a 10 passi (`#scuola` = capitoli, `#scuola/<unità>` = lezione).
-- **Allenamento**: solo esercizi (aperture, tattica, matti, mediogioco, finali, calcolo, puzzle, ripasso).
+- **Allenamento**: esercizi per argomento (aperture, tattica, matti, mediogioco, finali, calcolo), i tuoi errori, ripasso.
+- **Puzzle** (`#puzzle`, voce propria del menu): su misura (`/allenati`), del giorno (`/giorno`), test d'ingresso (`/ingresso`), per tema (`/tema/<t>`, `/mix/<sezione>`). Il codice e i progressi sono quelli dell'Allenamento (`mountPuzzle` in `allenamento/index.js`, chiavi `allenamento.*`).
 - **Biblioteca**: solo consultazione degli argomenti (sezioni → argomento). Nessuna mappa di collegamenti.
-- **Partite**: l'archivio delle partite dei maestri, per epoca (`#partite`, `#partite/<epoca>`, `#partite/p/<id>`).
+- **Partite dei maestri**: ultima sezione della Biblioteca (`#biblioteca/partite`, `/<epoca>`, `/temi`, `/p/<id>`); il codice resta in `src/areas/partite/`, montato da `biblioteca/index.js`.
 - **Profilo**: progressi, salvataggio, impostazioni.
-I vecchi indirizzi (`#scuola/mappa`, `#biblioteca/partite`, `#biblioteca/partita/<id>`) portano alla nuova pagina.
+I vecchi indirizzi (`#scuola/mappa`, `#partite/...`, `#biblioteca/partita/<id>`, `#allenamento/puzzle|allenati|giorno|ingresso`) portano alla nuova pagina. Dopo il benvenuto (e all'apertura dell'app installata) si arriva su Oggi.
 
 ## Contratti tra aree
 - `src/areas/allenamento/api.js` → `registraUnita(idUnita, temi, esito)`: la Scuola la chiama a fine unità. La mappa unità → temi Lichess è in `src/areas/scuola/curriculum.js`.

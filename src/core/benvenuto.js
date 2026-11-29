@@ -15,7 +15,8 @@ export function benvenuto(){
   const chiudi=()=>{store.set("profilo.benvenuto",true);d.remove()};
   /* tre passi: chi sei · da dove parti · come funziona. Il pallino in alto dice a che punto sei. */
   const punti=n=>`<div class="bv-punti" aria-label="Passo ${n} di 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
-  let meta="#home";
+  /* dopo il benvenuto si arriva sempre su Oggi: la scelta del passo 2 decide che cosa Oggi propone per primo */
+  const meta="#home";
   const prima=()=>{
     d.innerHTML=`<div class="bv-box">${punti(1)}${img3d("scuola","bv-i")}<h1 id="bvT">Benvenuto nella Scuola di scacchi</h1>
       <p>Si impara dalle basi, a piccoli passi, e si ripassa al momento giusto. È gratis e funziona anche senza Internet.</p>
@@ -30,14 +31,14 @@ export function benvenuto(){
   };
   const LIV=[
     {v:"nuovo",e:"🌱",t:"Sono alle prime armi",n:"Parti dalla prima lezione: la scacchiera e i pezzi.",h:"#scuola/scacchiera"},
-    {v:"regole",e:"♟️",t:"Conosco le regole",n:"Un breve test di 12 puzzle trova il tuo punto di partenza.",h:"#allenamento/ingresso"},
+    {v:"regole",e:"♟️",t:"Conosco le regole",n:"Un breve test di 12 puzzle trova il tuo punto di partenza.",h:"#puzzle/ingresso"},
     {v:"gioco",e:"⚔️",t:"Gioco già spesso",n:"Comincia con una partita: poi lezioni ed esercizi su misura.",h:"#gioca"}
   ];
   const seconda=()=>{
     d.innerHTML=`<div class="bv-box">${punti(2)}<h1 id="bvT">Da dove parti?</h1>
       <div class="bv-scelte">${LIV.map((l,i)=>`<button type="button" class="bv-scelta" data-i="${i}"><span class="bv-e" aria-hidden="true">${l.e}</span><span><b>${l.t}</b><span class="muted">${l.n}</span></span></button>`).join("")}</div>
       <p class="bv-gia"><button type="button" class="bv-link" id="bvI">Indietro</button></p></div>`;
-    d.querySelectorAll(".bv-scelta").forEach(x=>x.onclick=()=>{const l=LIV[+x.dataset.i];store.set("profilo.esperienza",l.v);meta=l.h;terza()});
+    d.querySelectorAll(".bv-scelta").forEach(x=>x.onclick=()=>{const l=LIV[+x.dataset.i];store.set("profilo.esperienza",l.v);terza()});
     d.querySelector(".bv-scelta").focus();
     d.querySelector("#bvI").onclick=prima;
   };

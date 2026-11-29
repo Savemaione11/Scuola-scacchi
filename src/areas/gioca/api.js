@@ -42,4 +42,4 @@ export { Motore } from './engine.js';
  *   temiDeboli(max) -> [{ tema, nome, n, puzzle, lezione }] errori ricorrenti nelle tue partite
  *   erroriDaRipassare() -> [{ id, fen, migliore, giocata, sanGiocata, tema, perdita, linea, mossa, partita }]
  */
-export { partitaDaRivedere, andamento, temiDeboli, erroriDaRipassare } from './storico.js';
+export { partitaDaRivedere, andamento, temiDeboli, erroriDaRipassare, partiteGiocate } from './storico.js';
