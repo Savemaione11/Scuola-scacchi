@@ -8,7 +8,7 @@ export const LEVELS=[
  {n:3,t:'Giocatore di circolo',d:'Circa 1200–1500. Combinazioni, Lucena e Philidor, primo repertorio.',u:[['Combinazioni a due mosse','combinazioni-due'],['Posizione di Lucena','lucena'],['Posizione di Philidor','philidor'],['Strutture pedonali: introduzione','strutture-pedonali']]},
  {n:4,t:'Intermedio',d:'Circa 1500–1800. Strategia, calcolo, finali pratici.',u:[['Case deboli e avamposti','case-deboli'],['Colonne aperte','colonne-aperte'],['Alfiere buono e cattivo','alfiere-buono'],['Tecnica del calcolo','calcolo']]},
  {n:5,t:'Avanzato',d:'Circa 1800–2100. Profilassi, strutture tipiche, dinamica.',u:[['Il pedone isolato','pedone-isolato'],['Struttura Carlsbad','carlsbad'],['Profilassi','profilassi'],['Finali di Torre teorici','finali-torre']]},
- {n:6,t:'Esperto',d:'Oltre 2100. Calcolo profondo, studi, preparazione, autoanalisi.',u:[['Calcolo alla Dvoretsky','dvoretsky'],['Studi artistici','studi'],['Analisi delle proprie partite','autoanalisi']]}
+ {n:6,t:'Esperto',d:'Oltre 2100. Calcolo profondo, studi, preparazione, autoanalisi.',u:[['Calcolo profondo','dvoretsky'],['Studi artistici','studi'],['Analisi delle proprie partite','autoanalisi']]}
 ];
 for(const l of LEVELS)for(const u of (EXTRA[l.n]||[]))if(!l.u.some(x=>x[1]===u[1]))l.u.push(u);
 export const TRACKS=['Tutti','Tattica','Strategia','Finali','Aperture','Calcolo','Partite magistrali','Psicologia','Storia'];
