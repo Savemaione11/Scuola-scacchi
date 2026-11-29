@@ -42,6 +42,8 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 - **Partite per tema** (`#biblioteca/partite/temi`, `#biblioteca/partite/tema/<argomento>`) e **Indovina le mosse** (`partite/indovina.js`, record in `biblioteca.indovina`).
 - **Gestione del tempo**: Gioca salva in ogni partita `tempi` (secondi per semimossa) e `cadenza`; la revisione mostra «Il tuo tempo» (`gioca/tempo.js`) con le mosse lunghe finite male e quelle di fretta. Anche le partite online lo hanno: il Worker misura i secondi di ogni mossa con la sua ora (colonna `tempi` di `partite`, aggiunta da sola con ALTER) e li manda nello stato; `online.js` li salva con la partita. Con un Worker vecchio l'app misura solo le proprie mosse.
 
+- **Ricerca unica** (`src/core/ricerca.js`, stili in fondo ad `app.css`): pannello a comparsa che cerca insieme lezioni della Scuola (`TUTTE`), argomenti della Biblioteca, schede e varianti delle aperture, partite dei maestri (anche epoche e temi). Si apre dalla casella «Cerca» della barra laterale (PC), dalla lente in basso a destra (telefono), con «/» o Ctrl+K. Usa gli stessi JSON delle aree, quindi funziona senza rete. Una nuova area da cercare si aggiunge in `costruisciIndice()`.
+
 ## Convenzioni
 1. **Un'area, una cartella.** Ogni thread modifica solo `src/areas/<area>/` e `public/dati/<area>/`. Per cambiare `src/core/`, `src/main.js`, gli stili comuni o `package.json` si chiede al thread «struttura».
 2. **Interfaccia di un'area.** `src/areas/<area>/index.js` esporta `mount(el, ctx)` e `unmount()`. `ctx.sub` è la parte dell'indirizzo dopo `#area/` (per esempio `#scuola/inchiodatura` dà `sub="inchiodatura"`). In `unmount` si liberano timer, motori e listener.

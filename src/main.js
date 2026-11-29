@@ -18,6 +18,7 @@ import {avviaSinc} from "./core/sinc.js";
 import {benvenuto} from "./core/benvenuto.js";
 import {store} from "./core/store.js";
 import {applicaTesto} from "./core/testo.js";
+import {avviaRicerca} from "./core/ricerca.js";
 
 applicaTesto();
 
@@ -124,6 +125,7 @@ function route(){
   window.scrollTo(0,0);
 }
 initMenu();
+avviaRicerca();
 avviaOffline(avviso);
 /* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
 avviaSinc((chiavi,motivo)=>{avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
