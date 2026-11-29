@@ -144,9 +144,16 @@
   "intro": "Una partita che mostra bene il tema «Il pedone isolato»: un pedone senza pedoni amici sulle colonne vicine: dà spazio e iniziativa, ma non può essere difeso da altri pedoni.",
   "mosse": "c4 e6 Nf3 d5 d4 Nf6 Bg5 Be7 Nc3 O-O e3 Nbd7 Bd3 c5 O-O cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 Qd3 Nbd5 Ne5 Bc6 Rad1 Nb4 Qh3 Bd5 Nxd5 Nbxd5 f4 Rc8 f5 exf5 Rxf5 Qd6 Nxf7 Rxf7 Bxf6 Bxf6 Rxd5 Qc6 Rd6 Qe8 Rd7",
   "note": {
-   "38": "Un'imprecisione: dopo 19...Dd6 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era Tc7, con la continuazione Dh4 Dd6 Te1: il Nero avrebbe tenuto la posizione migliore."
+   "38": "Errore: 19...Dd6 permette il colpo che segue. Con 19...Tc7 il Nero restava in difficoltà ma ancora in partita (circa +2,3); ora il Bianco ha una posizione vinta.",
+   "17": "Dopo 9.exd4 il Bianco ha il pedone isolato in d4. Nel finale è una debolezza, ma nel mediogioco gli dà le case e5 e c5 e linee aperte per i pezzi.",
+   "25": "Il Cavallo si installa in e5, sostenuto dal pedone d4: è il piano tipico con il pedone isolato, pezzi attivi e attacco sull'arrocco.",
+   "33": "Il pedone f avanza per aprire la colonna f contro il punto f7: il Bianco ha più spazio e usa i pezzi pronti.",
+   "39": "Sacrificio in f7: dopo 20...Txf7 21.Axf6 il Cavallo d5 resta inchiodato dall'Alfiere b3 contro la Torre f7 e il Re g8.",
+   "43": "La Torre prende il Cavallo inchiodato: il Bianco ha recuperato il materiale con gli interessi.",
+   "45": "La Torre attacca la Donna e non si può prendere con comodo: 23...Dxd6 24.Dxc8+ Ad8 25.Axf7+ e il Bianco vince ancora materiale.",
+   "47": "La Torre in d7 attacca la Torre f7, inchiodata contro il Re dall'Alfiere b3. Il Nero perde altro materiale e abbandona."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "bernstein-capablanca-1914",
@@ -184,9 +191,14 @@
   "intro": "Una partita che mostra bene il tema «I pedoni sospesi»: due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5 O-O c5 dxc5 Bxc3 bxc3 bxc5 Rb1 Qe7 Qb3 Bc6 Qa3 Rc8 Nd4 Rc7 Nb3 Nd7 Rfd1 Nb6 Bf3 Bb7 Na5 Rd8 Nxb7 Rxb7 h3 Rbd7 Rb5 Rc7 Qb3 Rcd7 a4 d4 exd4 cxd4 a5 Nc8 cxd4 Rxd4 Rxd4 Rxd4",
   "note": {
-   "58": "Un'imprecisione: dopo 29...Txd4 passa in vantaggio il Bianco (circa 3,2 pedoni). Meglio era Cd6, con la continuazione Tc5 Df6 Ac6: il Nero avrebbe tenuto la posizione migliore."
+   "58": "Imprecisione: 29...Txd4 semplifica nel modo sbagliato. Meglio 29...Cd6, che rimette in gioco il Cavallo.",
+   "26": "Il Nero riprende verso il centro: ecco i pedoni sospesi c5 e d5, affiancati ma senza pedoni amici sulle colonne b ed e.",
+   "27": "La Torre va sulla colonna b semiaperta. I pedoni sospesi si attaccano con i pezzi, per costringerli ad avanzare o a restare legati alla difesa.",
+   "52": "Il Nero spinge d4 per liberarsi della pressione. È il momento critico dei pedoni sospesi: chi avanza lascia indietro il compagno.",
+   "55": "Il pedone a caccia il Cavallo da b6: il Nero perde il controllo delle case centrali proprio mentre il pedone d4 ha bisogno di aiuto.",
+   "60": "Il pedone d è sparito e i pezzi bianchi sono più attivi: dopo 31.Tb8 la Torre entra in ottava traversa e la Donna segue in b7. Stockfish dà il Bianco vicino alla vittoria."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "anand-carlsen-2013",
@@ -223,8 +235,16 @@
   "argomento": "pedone-arretrato",
   "intro": "Una partita che mostra bene il tema «Il pedone arretrato»: un pedone che i vicini hanno superato e che non può più essere difeso né spinto in sicurezza: bersaglio ideale sulla colonna semiaperta.",
   "mosse": "d4 Nf6 c4 Nc6 Nf3 e6 a3 d5 Nc3 a6 cxd5 exd5 Bg5 Be7 e3 h6 Bh4 O-O Bd3 Be6 O-O Nd7 Bg3 Bd6 Rc1 Bxg3 hxg3 Ne7 Na4 c6 Qc2 a5 b4 b5 Nc5 Nb6 bxa5 Nc4 a6 Bc8 a4 Bxa6 Ra1 Qd6 axb5 Bxb5 Qc3 Qc7 Rfb1 Nd6 Bc2 Nb7 Nxb7 Qxb7 Qc5 Rfb8 Ne5 Rxa1 Rxa1 Nc8 g4 Nb6 Bf5 Rd8 Rb1 Na4 Qc2 Nb6 Bh7+ Kh8 Bd3 Bxd3 Qxd3 f6 Ng6+ Kg8 Qf5 Re8 Nf4 Qc7 Qg6 Re7 Nh5 Nd7 Rc1 Nf8 Qc2 Re6 Nf4 Rd6 Ra1 Qc8 Qc5 Rd8 Qb6 Rd6 Ra7 Qxg4 Qb8 Rd7 f3 Qf5 g4",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "12": "Dopo il cambio in d5 la struttura è quella classica del Gambetto di Donna: il Bianco può premere sulla colonna c semiaperta.",
+   "30": "Con 15...c6 il Nero difende d5, ma il pedone c6 diventa arretrato: non può avanzare senza essere preso ed è sulla colonna c, che il Bianco controlla.",
+   "35": "Il Cavallo si installa in c5, davanti al pedone arretrato: una casa da cui nessun pedone nero può più cacciarlo.",
+   "75": "Il Cavallo entra con scacco in g6. È l'unica mossa che mantiene la pressione: dopo 38.Cf3 il vantaggio bianco si ridurrebbe di molto.",
+   "98": "Errore: 49...Dxg4 prende un pedone ma lascia libera l'ottava traversa. Meglio 49...Td7; ora dopo 50.Db8 il Bianco ha una posizione vinta.",
+   "101": "Con 51.f3 la Donna nera viene cacciata da g4 e non ha più case comode.",
+   "103": "Dopo 52.g4 la Donna è intrappolata: 52...Dxf4 53.exf4 Txa7 54.Dxa7 e il Nero ha ceduto la Donna per un Cavallo."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-capablanca-1938",
@@ -241,9 +261,20 @@
   "intro": "Una partita che mostra bene il tema «Il pedone passato protetto»: un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
   "note": {
-   "80": "Un'imprecisione: dopo 40...De1+ passa in vantaggio il Bianco (circa 9,8 pedoni). Meglio era Dxe7, con la continuazione Dxe7 a5 De8+: il Nero avrebbe tenuto la posizione migliore."
+   "80": "Un'imprecisione: dopo 40...De1+ passa in vantaggio il Bianco (circa 9,8 pedoni). Meglio era Dxe7, con la continuazione Dxe7 a5 De8+: il Nero avrebbe tenuto la posizione migliore.",
+   "6": "Difesa Nimzo-Indiana: l'Alfiere inchioda il Cavallo c3 e controlla la casa e4.",
+   "11": "Il Bianco accetta i pedoni doppiati in cambio della coppia degli Alfieri e del centro: il suo piano sarà spingere e4.",
+   "28": "Con 14...c4 il Nero guadagna spazio sull'ala di Donna, ma toglie ogni pressione al centro: ora il Bianco può preparare f3 ed e4 con calma.",
+   "36": "Il Cavallo nero va in b3, lontano dal Re, per prendere il pedone a4. Intanto il Bianco avanza al centro e sull'ala di Re, dove si decide la partita.",
+   "37": "Il Bianco lascia il pedone a4 e spinge e4: un centro mobile vale più di un pedone sull'ala.",
+   "53": "Dopo il cambio delle Torri il Bianco ha un pedone passato in e6, a due passi dalla promozione.",
+   "59": "Il colpo celebre: 30.Aa3!! devia la Donna nera, che deve lasciare la difesa del Re. Se 30...Dxa3, segue un secondo sacrificio.",
+   "61": "Il Cavallo si offre: dopo 31...gxh5 32.Dg5+ e 33.Dxf6+ la Donna bianca entra e il pedone e6 corre verso la promozione.",
+   "67": "Il pedone arriva in e7: la promozione non si può più fermare. Al Nero resta solo la speranza dello scacco perpetuo.",
+   "75": "Il Re bianco cammina fino a h5 per sfuggire agli scacchi. È l'unica via: dopo 38.Rg5 il Nero avrebbe lo scacco perpetuo.",
+   "81": "Gli scacchi sono finiti e il Nero abbandona: il pedone e7 promuove e Stockfish trova il matto in pochi tratti."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "topalov-kramnik-1998",
@@ -260,9 +291,14 @@
   "intro": "Una partita che mostra bene il tema «Il pedone passato protetto»: un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6 Be2 Bb7 Bxf6 Bxf6 cxd5 exd5 b4 c6 O-O a5 b5 c5 Re1 Re8 Rc1 Nd7 g3 Nf8 Na4 c4 Bf1 Qd6 Bg2 Rad8 h4 Ne6 Nc3 g6 Nd2 Ba8 h5 g5 Nf1 Be7 g4 Qd7 Ng3 Ng7 a4 Bb4 Bh3 Bb7 Qc2 Bd6 Nf5 Nxf5 gxf5 Bb4 Kg2 Qd6 f3 Re7 Re2 Rde8 Rce1 Qf6 Bg4 Bd6 Qd1 Bb4 Qc2 Rd8 Rd1 Bc8 e4 Bxc3 e5 Rxe5 dxe5 Bxe5 Rde1 Bc7 Re8+ Kg7 Rxd8 Bxd8 Rd1 Bb7 f4 d4+ Bf3 d3",
   "note": {
-   "91": "Un'imprecisione: dopo 46.Td1 passa in vantaggio il Nero (circa 3,5 pedoni). Meglio era Dd2, con la continuazione Axf5 Dxd5 Ad3: il Bianco avrebbe tenuto la posizione migliore."
+   "91": "46.Td1 è troppo passiva: con 46.Dd2 il Bianco teneva d5 sotto tiro.",
+   "34": "Il Nero chiude l'ala di Donna con c4 e ottiene due pedoni uniti, c4 e d5: più avanti diventeranno pericolosi.",
+   "79": "Il Bianco apre il centro, ma è proprio ciò che il Nero aspettava. Meglio era 40.Ca2 (circa -1,1).",
+   "82": "Sacrificio di qualità: la Torre si dà per il pedone e5. Dopo 42.dxe5 Axe5 il Nero ha due pedoni passati uniti, c4 e d5, e la coppia degli Alfieri.",
+   "94": "Il pedone d avanza con scacco, protetto dal compagno in c4.",
+   "96": "Il pedone d3 è passato e protetto: il Bianco non può fermarlo senza perdere materiale. Stockfish lo valuta circa -4,7 e la partita finisce qui."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "karpov-dolmatov-1980",
@@ -298,8 +334,18 @@
   "argomento": "maggioranze-pedonali",
   "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni»: avere più pedoni dell'avversario su un'ala serve a creare un pedone passato: si avanza prima il candidato.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Nbd7 Bg5 c6 e3 Qa5 cxd5 Nxd5 Rc1 Nxc3 bxc3 Ba3 Rc2 b6 Bd3 Ba6 O-O Bxd3 Qxd3 O-O e4 Rfe8 e5 h6 Bh4 c5 Nd2 cxd4 cxd4 Rac8 Nc4 Qb5 f4 Rc7 Qxa3 Rxc4 Rxc4 Qxc4 Bf2 Qc7 Rc1 Qb7 Qd6 Nf8 g3 Rc8 Rxc8 Qxc8 d5 exd5 Qxd5 g6 Kg2 Ne6 Qf3 Kg7 a3 h5 h4 Qc2 Qb7 Qa4 Qf3 b5 f5 gxf5 Qxf5 Qxa3 Qxh5 a5 Qg4+ Kf8 h5 Qc1 Qe4 b4 Be3 Qc7 Qa8+ Kg7 h6+ Kh7 Qe4+ Kg8 Qa8+ Qd8 Qxd8+ Nxd8 Kf3 a4 Ke4 Nc6 Bc1 Na5 Bd2 b3 Kd3 Nc4 Bc3 a3 Kxc4 b2 Bxb2 axb2",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "12": "Variante Cambridge Springs: la Donna in a5 inchioda il Cavallo c3 e mette pressione sull'ala di Donna.",
+   "42": "Il Nero recupera subito il pezzo: dopo 21...Txc4 22.Txc4 Dxc4 il materiale è pari. Ogni altra mossa avrebbe perso.",
+   "58": "Ora la struttura è chiara: il Nero ha due pedoni contro uno sull'ala di Donna (a7 e b6 contro a2), il Bianco quattro contro tre sull'altra ala. La maggioranza più lontana dai Re conta di più nel finale.",
+   "70": "Il Nero mette in moto la sua maggioranza: prima b5, poi a5.",
+   "74": "Il Nero prende l'ultimo pedone bianco dell'ala di Donna: ora ha due pedoni passati uniti, a e b.",
+   "94": "Cambio delle Donne: nel finale di Cavallo contro Alfiere i due pedoni passati decidono. Stockfish dà circa -2,5.",
+   "104": "Il Cavallo si offre in c4 per far passare i pedoni.",
+   "108": "Il pedone si sacrifica per deviare l'Alfiere: dopo 55.Axb2 axb2 il nuovo pedone in b2 non si può più fermare.",
+   "110": "Il pedone b promuoverà: il Bianco abbandona. Una lezione su come una maggioranza lontana diventa un pedone passato vincente."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "nimzowitsch-salwe-1911",
@@ -316,9 +362,15 @@
   "intro": "Una partita che mostra bene il tema «Le catene di pedoni»: una diagonale di pedoni che si difendono: si attacca dalla parte verso cui punta e si colpisce la base.",
   "mosse": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 Bd7 dxc5 Bxc5 O-O f6 b4 Be7 Bf4 fxe5 Nxe5 Nxe5 Bxe5 Nf6 Nd2 O-O Nf3 Bd6 Qe2 Rac8 Bd4 Qc7 Ne5 Be8 Rae1 Bxe5 Bxe5 Qc6 Bd4 Bd7 Qc2 Rf7 Re3 b6 Rg3 Kh8 Bxh7 e5 Bg6 Re7 Re1 Qd6 Be3 d4 Bg5 Rxc3 Rxc3 dxc3 Qxc3 Kg8 a3 Kf8 Bh4 Be8 Bf5 Qd4 Qxd4 exd4 Rxe7 Kxe7 Bd3",
   "note": {
-   "36": "Un'imprecisione: dopo 18...Axe5 passa in vantaggio il Bianco (circa 2,0 pedoni). Meglio era Ce4, con la continuazione f4 Cxc3 Dg4: il Nero avrebbe tenuto la posizione migliore."
+   "36": "Il Nero cede l'Alfiere per il Cavallo e5, ma l'Alfiere bianco che riprende diventa ancora più forte. Meglio era 18...Ce4 (circa +0,5); ora il Bianco ha un vantaggio netto.",
+   "6": "Variante d'avanzamento della Francese: la catena bianca d4-e5 contro quella nera e6-d5. Il Nero attacca la base della catena, d4, con c5.",
+   "13": "Il Bianco cede il pedone d4, base della catena, ma in cambio occuperà la casa d4 con i pezzi: il blocco conta più del pedone.",
+   "17": "Con b4 il Bianco toglie la casa c5 ai pezzi neri e prepara il dominio di d4.",
+   "31": "L'Alfiere si piazza in d4, davanti al pedone d5: il pedone nero è fermo e il Bianco controlla le case scure del centro.",
+   "47": "Il Bianco prende il pedone h7: l'arrocco nero è scoperto.",
+   "71": "Nel finale il Bianco ha la coppia degli Alfieri contro Alfiere e Cavallo, e il pedone nero d4 è isolato e da difendere. Stockfish dà circa +2,6."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "carlsen-kramnik-2013",
@@ -334,8 +386,15 @@
   "argomento": "isole-di-pedoni",
   "intro": "Una partita che mostra bene il tema «Le isole di pedoni»: meno isole significano struttura migliore, ma spesso le isole sono il prezzo di un vantaggio altrove.",
   "mosse": "d4 Nf6 Bg5 d5 e3 c5 Bxf6 gxf6 dxc5 e6 Nf3 Nd7 c4 dxc4 c6 Nb6 Nbd2 c3 bxc3 bxc6 Qc2 Bg7 Bd3 f5 e4 Qf6 Rc1 O-O O-O c5 Rfe1 Rd8 a4 c4 Bf1 fxe4 Nxe4 Qf5 Nd4 Bxd4 cxd4 Bb7 Nc5 Qxc2 Rxc2 Bc6 a5 Rxd4 axb6 axb6 Nxe6 fxe6 Bxc4 Bd7 h3 Kf7 Bb3 Ke7 Rce2 Rd6 Re4 Ra3 R1e3 h5 Rh4 Be8 Kh2 Bg6 Rb4 Kf6 Kg3 e5 Kh4 Rd4+ Rxd4 exd4 Re6+ Kg7 Rxb6 d3 Bd1 Ra2 Kg3 h4+ Kxh4 Rxf2 Kg3 Rf6 Rxf6 Kxf6 Kf4 d2 Ke3 Ke5 g3 Bf5 h4 Be6 Kxd2 Ke4 Ke2 Bg4+ Ke1 Be6 Kf2 Ke5 Ke3 Bd7 Bc2 Bg4 Bg6 Bd7 h5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "8": "Il Nero riprende verso il centro e accetta i pedoni doppiati in f: avrà più isole di pedoni, in cambio della coppia degli Alfieri.",
+   "51": "Il Cavallo si dà per due pedoni: dopo 26...fxe6 27.Axc4 il Bianco ha due pedoni per il pezzo e il Nero tante isole da difendere.",
+   "75": "L'unica mossa: con 38.g4 il Nero avrebbe vinto. Dopo il cambio la Torre bianca entra con scacco in e6.",
+   "88": "44...Tf6 offre il cambio delle Torri, ma nel finale di Alfieri i pedoni bianchi uniti dell'ala di Re contano di più. Meglio era 44...Ta2 (circa +1,1).",
+   "97": "Con 49.h4 il Bianco fissa i pedoni neri e prepara la marcia del Re. Ora il vantaggio è vicino alla vittoria.",
+   "113": "Il finale di Alfieri è vinto: i pedoni bianchi uniti avanzano e quelli neri, divisi in isole, cadono uno alla volta. Stockfish dà circa +5,5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "malakhov-narciso-dublan-2004",
@@ -371,8 +430,17 @@
   "argomento": "case-deboli",
   "intro": "Una partita che mostra bene il tema «Case deboli e avamposti»: una casa che nessun pedone amico può più controllare: l'avversario può installarci un pezzo che non si scaccia.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7 Rc1 c6 Qc2 Re8 Bd3 dxc4 Bxc4 Nd5 Ne4 f5 Bxe7 Qxe7 Ned2 b5 Bxd5 cxd5 O-O a5 Nb3 a4 Nc5 Nxc5 Qxc5 Qxc5 Rxc5 b4 Rfc1 Ba6 Ne5 Reb8 f3 b3 a3 h6 Kf2 Kh7 h4 Rf8 Kg3 Rfb8 Rc7 Bb5 R1c5 Ba6 R5c6 Re8 Kf4 Kg8 h5 Bf1 g3 Ba6 Rf7 Kh7 Rcc7 Rg8 Nd7 Kh8 Nf6 Rgf8 Rxg7 Rxf6 Ke5 Rf7 Rgxf7 Kg8 Rg7+ Kh8 Rh7+ Kg8",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "28": "Dopo 11...f5 e 14...cxd5 la casa e5 non può più essere controllata da un pedone nero: è un avamposto per il Cavallo bianco.",
+   "32": "Con 16...a4 il Nero caccia il Cavallo, ma lo manda proprio in c5, un'altra casa che nessun pedone nero può più controllare. Meglio era 16...Aa6.",
+   "36": "Dopo il cambio delle Donne il Bianco ha la colonna c e la casa e5: nel finale gli avamposti valgono ancora di più.",
+   "41": "Il Cavallo arriva in e5, l'avamposto preparato da tempo: da qui controlla d7, c6 e f7.",
+   "53": "La Torre entra in settima traversa: il Nero è tutto sulla difensiva.",
+   "67": "Anche la seconda Torre arriva in settima: il Bianco minaccia il Re dalle case f7 e g7.",
+   "72": "Errore: 36...Tgf8 permette 37.Txg7 con l'attacco decisivo. Era meglio 36...Ab5; ora Stockfish trova il matto.",
+   "82": "Il Re nero è chiuso in un angolo e il matto è vicino: il Nero abbandona. Le Torri in settima e il Re bianco attivo hanno fatto tutto."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "lasker-capablanca-1914",
@@ -389,9 +457,15 @@
   "intro": "Una partita che mostra bene il tema «Gli avamposti»: una casa debole dell'avversario che possiamo appoggiare: il pezzo lì sistemato si elimina solo scambiandolo.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd6 Nc3 Ne7 O-O O-O f4 Re8 Nb3 f6 f5 b6 Bf4 Bb7 Bxd6 cxd6 Nd4 Rad8 Ne6 Rd7 Rad1 Nc8 Rf2 b5 Rfd2 Rde7 b4 Kf7 a3 Ba8 Kf2 Ra7 g4 h6 Rd3 a5 h4 axb4 axb4 Rae7 Kf3 Rg8 Kf4 g6 Rg3 g5+ Kf3 Nb6 hxg5 hxg5 Rh3 Rd7 Kg3 Ke8 Rdh1 Bb7 e5 dxe5 Ne4 Nd5 N6c5 Bc8 Nxd7 Bxd7 Rh7 Rf8 Ra1 Kd8 Ra8+ Bc8 Nc5 Ne7 Ne6+ Kd7",
   "note": {
-   "60": "Un'imprecisione: dopo 30...Cb6 passa in vantaggio il Bianco (circa 3,6 pedoni). Meglio era Th8, con la continuazione Th3 Txe6 fxe6+: il Nero avrebbe tenuto la posizione migliore."
+   "60": "Imprecisione: 30...Cb6 lascia le colonne h al Bianco. Con 30...Th8 il Nero contestava la colonna; ora il vantaggio bianco diventa netto.",
+   "7": "Variante di cambio della Spagnola: il Nero ha la coppia degli Alfieri, il Bianco una maggioranza di pedoni sana sull'ala di Re.",
+   "19": "Mossa sorprendente: 10.f4 prepara f5 e lascia la casa e5 al Nero, ma toglie spazio agli Alfieri neri.",
+   "23": "Con f5 il Bianco blocca l'Alfiere c8 e si prende la casa e6 come avamposto.",
+   "31": "Il Cavallo arriva in e6, l'avamposto creato dal pedone f5: da lì domina la posizione e nessun pedone nero può cacciarlo.",
+   "69": "La spinta e5 apre la strada al secondo Cavallo verso e4: tutti i pezzi bianchi entrano in gioco.",
+   "85": "Forchetta: il Cavallo dà scacco e attacca la Torre f8. Il Nero perde altro materiale e abbandona."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "karpov-kasparov-1985",
@@ -428,8 +502,16 @@
   "argomento": "complessi-di-colore",
   "intro": "Una partita che mostra bene il tema «I complessi di colore»: un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Bg4 Nc3 Qxd4 Nxd4 O-O-O Be3 Bb4 Ne2 Bxe2 Kxe2 Bxc3 bxc3 Nf6 f3 Nd7 Rad1 Ne5 Rd4 b6 f4 Nd7 Rhd1 c5 R4d3 Nb8 Kf3 Rde8 f5 f6 g4 Re7 Bf4 Rhe8 Re3 Nc6 g5 Na5 h4 Nc4 Re2 Rf7 Rg1 Kd7 h5 Nd6 h6 fxg5 Rxg5 g6 fxg6 hxg6 Rxg6 Ref8 Rg7 Rxg7 hxg7 Rg8 Rg2 Ne8 Be5 Ke6 Kf4 Kf7 Kf5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "8": "Variante di cambio della Spagnola: il Nero ha i due Alfieri, il Bianco una struttura di pedoni migliore per il finale.",
+   "22": "Il Nero cede anche il secondo Alfiere per il Cavallo: resta senza Alfieri e le case scure diventano un problema.",
+   "39": "Il Bianco avanza i pedoni dell'ala di Re per guadagnare spazio e aprire linee alle Torri.",
+   "57": "Il pedone h arriva in h6 e la colonna g si apre: le case scure attorno al Re nero sono deboli e l'Alfiere bianco non ha rivali.",
+   "63": "Con la presa in g6 il Bianco ottiene un pedone passato in h. Stockfish dà circa +3,4.",
+   "67": "Il pedone passato arriva in g7, sostenuto dall'Alfiere sulle case scure: il Nero è legato alla sua difesa.",
+   "75": "Il Re bianco entra in f5: il Nero non ha più mosse utili. Stockfish dà circa +4,2 e la partita finisce qui."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "sasikiran-iljushin-2005",
@@ -446,9 +528,18 @@
   "intro": "Una partita che mostra bene il tema «I complessi di colore»: un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più.",
   "mosse": "d4 e6 c4 f5 g3 Nf6 Bg2 d5 Nf3 c6 Bf4 Be7 Qc2 O-O Nbd2 Nbd7 h4 Ne4 Rb1 h6 Rc1 a5 h5 Bf6 e3 a4 Nh4 Nb6 Bxe4 fxe4 Ng6 Re8 f3 exf3 c5 Nd7 Nxf3 b6 cxb6 Nxb6 O-O Ba6 Rf2 Bb5 Nfe5 Nc4 Ng4 Bg5 N6e5 Nxe5 Nxe5 Qf6 Kh2 Rac8 Bxg5 Qxg5 Qg6 Qxg6 hxg6 Re7 Rcc2 Rf8 g4 Rf6 Kg3 Rc7 Rf4 Kf8 Kh4 Ke7 g5 hxg5+ Kxg5 Rc8 Rh2 Rxf4 exf4 c5 dxc5 d4 Rh7 Rg8 Nf7 d3 Nh6 d2 Nxg8+ Kd7 Rh1 Be2 Nf6+ Kc6 Ne8 e5 fxe5 d1=Q Rxd1 Bxd1 Nxg7 Kd5",
   "note": {
-   "71": "Un'imprecisione: dopo 36.g5 passa in vantaggio il Nero (circa 1,3 pedoni). Meglio era Txf6, con la continuazione Rxf6 Tf2+ Re7: il Bianco avrebbe tenuto la posizione migliore."
+   "71": "Imprecisione: 36.g5 permette 36...hxg5+ con scacco. Meglio era 36.Txf6, che teneva il vantaggio.",
+   "4": "Difesa Olandese: con f5 il Nero controlla e4 ma indebolisce le case chiare attorno al suo Re.",
+   "29": "Il Bianco cede l'Alfiere per il Cavallo e4: in cambio il pedone e4 diventa debole e le case chiare nere restano senza difesa.",
+   "31": "Il Cavallo entra in g6 sfruttando le case chiare: qui è fortissimo e nessun pedone nero lo può cacciare.",
+   "38": "Il Nero apre il gioco nel momento sbagliato. Meglio era 19...e5; ora il Bianco ha un vantaggio netto.",
+   "60": "Cambio delle Donne: il pedone g6, sostenuto dal Cavallo, resta una spina nel fianco del Nero.",
+   "82": "L'unica mossa: 41...Tg8 difende l'ottava traversa. Dopo 41...Txc5 il Bianco vincerebbe subito.",
+   "87": "Il Cavallo prende la Torre con scacco: il Bianco ha ora materiale in più, anche se il pedone d2 sembra pericoloso.",
+   "97": "La Torre si dà per la nuova Donna: dopo 49...Axd1 50.Cxg7 il Bianco resta con il pedone e passato e il Cavallo, ed è vincente.",
+   "100": "Il pedone e corre verso la promozione e il Nero non ha pezzi per fermarlo. Stockfish dà circa +8,8."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "yates-nimzowitsch-1926",
@@ -484,8 +575,15 @@
   "argomento": "buco-in-d5",
   "intro": "Una partita che mostra bene il tema «Il buco in d5»: nelle strutture siciliane con ...e5 la casa d5 non è più difendibile dai pedoni neri: si scambiano i difensori e si occupa.",
   "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 Nc6 g4 Nxd4 Qxd4 e5 Qd3 Be7 g5 Nd7 Be3 Nc5 Qd2 Be6 O-O-O O-O f3 Rc8 Kb1 Nd7 h4 b5 Bh3 Bxh3 Rxh3 Nb6 Bxb6 Qxb6 Nd5 Qd8 f4 exf4 Qxf4 Qd7 Qf5 Rcd8 Ra3 Qa7 Rc3 g6 Qg4 Qd7 Qf3 Qe6 Rc7",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "16": "Con 8...e5 il Nero guadagna tempo sulla Donna, ma lascia un buco in d5: la casa non potrà più essere controllata da un pedone nero.",
+   "19": "Il pedone g avanza per cacciare il Cavallo f6, il difensore naturale di d5.",
+   "30": "Il Nero ha difficoltà a trovare un piano. Meglio era 15...f6; ora il vantaggio bianco diventa netto.",
+   "37": "Il Bianco cede l'Alfiere per il Cavallo b6: ora nessun pezzo nero leggero può più contestare d5.",
+   "39": "Il Cavallo si piazza in d5, la casa debole del Nero: è il pezzo più forte della scacchiera e non può essere cacciato.",
+   "55": "La Torre entra in c7, in settima traversa: il Cavallo d5 domina e la posizione nera è senza speranza. Stockfish dà circa +1,9 ma la pressione è enorme."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "kasparov-shirov-1994",
@@ -501,8 +599,17 @@
   "argomento": "buco-in-d5",
   "intro": "Una partita che mostra bene il tema «Il buco in d5»: nelle strutture siciliane con ...e5 la casa d5 non è più difendibile dai pedoni neri: si scambiano i difensori e si occupa.",
   "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Ndb5 d6 Bf4 e5 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 Bb7 Nc2 Nb8 a4 bxa4 Rxa4 Nd7 Rb4 Nc5 Rxb7 Nxb7 b4 Bg5 Na3 O-O Nc4 a5 Bd3 axb4 cxb4 Qb8 h4 Bh6 Ncb6 Ra2 O-O Rd2 Qf3 Qa7 Nd7 Nd8 Nxf8 Kxf8 b5 Qa3 Qf5 Ke8 Bc4 Rc2 Qxh7 Rxc4 Qg8+ Kd7 Nb6+ Ke7 Nxc4 Qc5 Ra1 Qd4 Ra3 Bc1 Ne3",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "14": "Variante Sveshnikov della Siciliana: con e5 il Nero accetta un buco in d5 in cambio di gioco attivo e della coppia degli Alfieri.",
+   "19": "Il Cavallo occupa subito d5, la casa debole del Nero.",
+   "33": "Sacrificio di qualità: la Torre prende l'Alfiere b7, il difensore delle case chiare. Dopo 17...Cxb7 il Cavallo d5 non avrà più rivali.",
+   "47": "Due Cavalli sulle case deboli b6 e d5: la qualità sacrificata è ripagata dal dominio delle case chiare.",
+   "54": "Il Nero perde il filo. Meglio era 27...Ta8; dopo 27...Cd8 il Bianco ha un vantaggio netto.",
+   "55": "Il Cavallo prende la Torre in f8: il Bianco ha recuperato la qualità e conserva l'attacco.",
+   "67": "Forchetta: il Cavallo dà scacco e attacca la Torre c4. Ora il Bianco ha un pezzo in più.",
+   "75": "Il Cavallo torna a difendere: con un pezzo in più e il Re nero esposto il Bianco vince. Stockfish dà circa +4,7."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "leonhardt-nimzowitsch-1912",
@@ -541,9 +648,16 @@
   "intro": "Una partita che mostra bene il tema «Il blocco del pedone passato»: un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove.",
   "mosse": "e4 Nc6 d4 d5 e5 f6 f4 Bf5 Ne2 e6 Ng3 fxe5 fxe5 Qd7 Nxf5 exf5 Bb5 a6 Be2 g6 O-O Bh6 Bxh6 Nxh6 Qd2 Qg7 Nc3 Ne7 Bf3 Rd8 Ne2 g5 c4 O-O Qb4 c6 g3 f4 gxf4 g4 Bg2 Nhf5 Qb3 dxc4 Qxc4+ Kh8 Qc3 h5 Rad1 h4 Rd3 Nd5 Qd2 Rg8 Bxd5 cxd5 Kh1 g3 hxg3 hxg3 Kg2 Nh4+ Kg1 Rdf8 Nxg3 Qxg3+ Rxg3 Rxg3+ Kh2 Rg7 Qd3 Rfg8 Rf3 Nxf3+",
   "note": {
-   "73": "Un errore pesante: dopo 37.Tf3 passa in vantaggio il Nero (circa 3,8 pedoni). Meglio era Dh3, con la continuazione Th7 f5 Cg2: il Bianco avrebbe tenuto la posizione migliore."
+   "73": "Un errore pesante: 37.Tf3 lascia la Torre in presa al Cavallo con scacco. Con 37.e6 il Bianco teneva l'equilibrio.",
+   "6": "Il Nero attacca subito la catena di pedoni bianca con f6: vuole aprire il gioco prima che il Bianco si consolidi.",
+   "16": "Dopo il cambio in f5 il Nero non ha più il pedone e: il pedone f5 controlla e4 e frena il centro bianco, ma la casa e6 resta debole.",
+   "38": "Il Nero spinge f4 e g4: attacca l'arrocco con i pedoni, come in molte partite di blocco.",
+   "55": "Il Bianco cede l'Alfiere per il Cavallo d5: resta un pedone passato in d4 ma il Nero lo blocca con i pezzi.",
+   "59": "L'unica ripresa: con 30.Cxg3 il Bianco perderebbe subito.",
+   "68": "La Torre riprende con scacco: dopo il cambio delle Donne il Nero ha l'iniziativa.",
+   "74": "Il Cavallo prende la Torre con scacco: il Nero ha la qualità in più e un attacco sulla colonna h. Stockfish dà circa -4,7."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-sorokin-1931",
@@ -641,8 +755,15 @@
   "argomento": "debolezze-re-arroccato",
   "intro": "Una partita che mostra bene il tema «Le debolezze dell'arrocco»: ogni avanzata dei pedoni davanti al Re crea case deboli: l'attacco apre linee, elimina il difensore chiave e porta i pezzi pesanti.",
   "mosse": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 Bd6 e4 dxe4 Nxe4 Nxe4 Bxe4 Nf6 Bc2 Bb4+ Bd2 Bxd2+ Qxd2 O-O Ne5 Qc7 O-O-O c5 Qe3 b6 dxc5 bxc5 g4 Rb8 Rhg1 Qb6 b3 Rb7 g5 Ne8 Bxh7+ Kxh7 Qh3+ Kg8 Rg4",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "14": "Il Nero cede il centro: dopo i cambi in e4 il Bianco ha un pedone in d4 e pezzi più attivi.",
+   "27": "Il Bianco arrocca lungo: ora i due Re sono su ali diverse e chi attacca per primo ha il vantaggio.",
+   "33": "Il pedone g avanza contro l'arrocco nero: con i Re su ali opposte i pedoni diventano arieti.",
+   "39": "Con g5 il Cavallo f6 viene cacciato: il Re nero perde il suo difensore principale.",
+   "41": "Sacrificio classico dell'Alfiere in h7: dopo 21...Rxh7 22.Dh3+ Rg8 23.Tg4 il Bianco porta la Torre verso la colonna h.",
+   "45": "La Torre si prepara ad andare in h4: il matto sulla colonna h non si può evitare a lungo e il Nero abbandona. Stockfish dà circa +8,3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "englisch-steinitz-1883",
@@ -699,9 +820,17 @@
   "intro": "Una partita che mostra bene il tema «Alfiere buono e alfiere cattivo»: un Alfiere è cattivo quando i suoi pedoni centrali stanno sulle case del suo colore e lo bloccano.",
   "mosse": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 Qd2 O-O f4 c5 Nf3 Nc6 g3 a6 Bg2 b5 O-O cxd4 Nxd4 Nxd4 Qxd4 Qc5 Qxc5 Nxc5 Ne2 Bd7 Nd4 Rac8 Kf2 Rc7 Ke3 Re8 Rf2 Nb7 Bf1 Na5 b3 h6 Bd3 Nc6 Nxc6 Bxc6 Kd4 Bd7 g4 Bc8 h4 g6 Rh1 Kg7 h5 Rh8 Rfh2 Bd7 g5 hxg5 fxg5 Rxh5 Rxh5 gxh5 Rxh5 Kf8 Rh8+ Ke7 g6 fxg6 Bxg6 b4 Rh7+ Kd8 Bd3 Rc3 Rh8+ Ke7 a3",
   "note": {
-   "77": "Un'imprecisione: dopo 39.Ad3 passa in vantaggio il Nero (circa 0,6 pedoni). Meglio era Th8+, con la continuazione Re7 Ad3 Ae8: il Bianco avrebbe tenuto la posizione migliore."
+   "77": "Un'imprecisione: dopo 39.Ad3 passa in vantaggio il Nero (circa 0,6 pedoni). Meglio era Th8+, con la continuazione Re7 Ad3 Ae8: il Bianco avrebbe tenuto la posizione migliore.",
+   "12": "Il Bianco cambia l'Alfiere delle case scure: il Nero resta con l'Alfiere c8, chiuso dietro i pedoni e6 e d5 sulle case chiare. È un Alfiere cattivo.",
+   "30": "Cambio delle Donne: nel finale l'Alfiere cattivo del Nero pesa ancora di più.",
+   "45": "L'Alfiere bianco in d3 è buono: i suoi pedoni stanno su case scure e lui è libero di muoversi.",
+   "49": "Il Re bianco si piazza in d4: nel finale il Re è un pezzo d'attacco.",
+   "53": "Il Bianco apre la colonna h sull'ala dove è più forte.",
+   "72": "L'unica presa: dopo 36...Tc8 il pedone g6 sarebbe troppo forte.",
+   "78": "Errore: 39...Tc3 lascia entrare la Torre bianca. Meglio era 39...Tc6, con il Bianco solo un po' meglio.",
+   "81": "La Torre bianca è attiva e l'Alfiere nero resta passivo: il finale è vinto. Stockfish dà circa +3,8."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "keres-botvinnik-1948",
@@ -717,8 +846,19 @@
   "argomento": "alfiere-buono-cattivo",
   "intro": "Una partita che mostra bene il tema «Alfiere buono e alfiere cattivo»: un Alfiere è cattivo quando i suoi pedoni centrali stanno sulle case del suo colore e lo bloccano.",
   "mosse": "c4 e6 g3 d5 Bg2 d4 b4 c5 b5 e5 d3 Bd6 e4 Qc7 Ne2 h5 h4 Nh6 O-O Bg4 f3 Be6 f4 Bg4 f5 Nd7 Nd2 g6 fxg6 fxg6 Nf3 Be7 Rf2 Qd6 Bxh6 Rxh6 Qd2 Rh8 Ng5 Nf6 Re1 Qb6 Nf3 Nd7 Ng5 Rf8 Rxf8+ Bxf8 a4 Bh6 a5 Qf6 Nc1 O-O-O Nb3 Rf8 Ra1 Qe7 Qc1 Kb8 Ra2 Rf7 Qa3 Bxg5 hxg5 Bd1 Qc1 Bxb3 Rb2 Bd1 Qxd1 Qxg5 Qe1 Nf8 Kh2 Qf6 Bh3 Nh7 Qd1 Ng5 b6 h4 Qg4 hxg3+ Kxg3 Rf8 bxa7+ Kxa7 a6 Nxh3 Qxh3 Qf4+ Kg2 Qf1+ Kh2 Rf2+ Rxf2 Qxf2+ Kh1 Qe1+ Kg2 Qe2+ Kg1 Qe3+ Qxe3 dxe3 axb7 Kxb7 Kg2 Kb6 Kf3 Ka5 Kxe3 Kb4 Kd2 g5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "6": "Il Nero spinge d4 e guadagna spazio al centro: il Bianco avrà una posizione chiusa, con l'Alfiere g2 che morde sul pedone d4.",
+   "10": "Con 5...e5 i pedoni neri stanno su case scure: il suo Alfiere delle case chiare sarà libero, quello delle scure più legato.",
+   "35": "Il Bianco cede l'Alfiere delle case scure per il Cavallo h6: restano i pezzi che decideranno il finale.",
+   "64": "Il Nero cambia il suo Alfiere cattivo, quello delle case scure, chiuso dai pedoni c5, d4 ed e5.",
+   "70": "L'Alfiere si offre in d1 per guadagnare il pedone g5: dopo 36.Dxd1 Dxg5 il Nero ha un pedone in più e il Re bianco è esposto.",
+   "90": "Il Cavallo elimina l'Alfiere bianco in h3, l'ultimo difensore delle case chiare attorno al Re.",
+   "94": "Inizia la serie di scacchi decisiva. È la mossa più forte: dopo 47...Dg5+ il vantaggio sarebbe molto minore.",
+   "98": "La Donna riprende con scacco e continua a inseguire il Re bianco.",
+   "104": "Il Nero forza il cambio delle Donne: il finale di Re e pedoni è vinto per lui.",
+   "116": "Il pedone g corre verso la promozione e il Re bianco è troppo lontano. Stockfish dà circa -7,4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "burn-alekhine-1911",
@@ -775,9 +915,16 @@
   "intro": "Una partita che mostra bene il tema «Alfieri di colore opposto nel mediogioco»: nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 b6 O-O Bb7 a3 Bxc3 bxc3 dxc4 Bxc4 c5 Bd3 Nbd7 Re1 Ne4 Bb2 Rc8 c4 Ndf6 Ne5 Rc7 a4 Nd6 a5 Nd7 axb6 axb6 Qh5 g6 Qh6 Nxe5 dxe5 Ne4 Bxe4 Bxe4 Red1 Rd7 Rd6 Bb7 Rad1 Rxd6 exd6 f6 d7 Bc6 h4 Bxd7 h5 gxh5 e4 e5 f4 exf4 Rd6 Qe8 Bxf6 Rf7 Rd5",
   "note": {
-   "66": "Un'imprecisione: dopo 33...Tf7 passa in vantaggio il Bianco (circa 4,1 pedoni). Meglio era Dg6, con la continuazione Dxg6+ hxg6 Ae7: il Nero avrebbe tenuto la posizione migliore."
+   "66": "Errore: 33...Tf7 lascia il Bianco con un attacco vincente. Con 33...Dg6 il Nero cambiava le Donne e teneva la partita.",
+   "6": "Difesa Nimzo-Indiana: l'Alfiere inchioda il Cavallo c3 e controlla e4.",
+   "16": "Il Nero cambia il suo Alfiere per il Cavallo: il Bianco ha pedoni doppiati ma due Alfieri.",
+   "44": "Dopo il cambio in e4 restano Alfieri di colore diverso: il Bianco ha quello delle case scure, che punta verso g7, il Nero quello delle chiare. Nel mediogioco questi Alfieri favoriscono chi attacca.",
+   "47": "La Torre entra in d6: il Bianco occupa la colonna aperta e minaccia il Nero sulle case scure.",
+   "53": "Il pedone passato arriva in d7: il Nero deve dare l'Alfiere per fermarlo.",
+   "65": "L'Alfiere prende in f6 e apre la strada verso il Re nero sulle case scure, dove il Nero non ha difensori.",
+   "67": "La Torre entra in d5 e attacca il pedone h5: il Nero ha un pezzo in meno di fatto. Stockfish dà circa +5,3."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "gligoric-larsen-1967",
@@ -793,8 +940,17 @@
   "argomento": "alfieri-colore-opposto-mediogioco",
   "intro": "Una partita che mostra bene il tema «Alfieri di colore opposto nel mediogioco»: nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 b6 Bd3 Bb7 Nf3 Ne4 O-O f5 Bxe4 fxe4 Nd2 Bxc3 bxc3 O-O Qg4 Rf5 d5 Rg5 Qf4 exd5 cxd5 Bxd5 c4 Bc6 Nxe4 Rg6 Bb2 Na6 f3 Nb4 Bc3 Nd3 Qf5 Qh4 Nf6+ gxf6 Qxd3 Rh6 h3 Kf7 Rf2 Rg8 Kf1 Rxg2 Rxg2 Qxh3 e4 Rg6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "6": "Difesa Nimzo-Indiana: l'Alfiere inchioda il Cavallo c3 e controlla e4.",
+   "16": "Il Nero riprende verso il centro e apre la colonna f: le sue Torri useranno questa linea contro il Re bianco.",
+   "22": "La Torre si alza in f5 per andare sull'ala di Re: un'idea d'attacco tipica quando la colonna f è aperta.",
+   "38": "Il Cavallo arriva in d3, un avamposto nel cuore della posizione bianca: blocca i pezzi e prepara l'attacco.",
+   "41": "Il Cavallo si sacrifica in f6 con scacco per poi prendere il Cavallo d3 con la Donna: il Bianco recupera il pezzo, ma la colonna g si apre per le Torri nere.",
+   "49": "Errore: 25.Rf1 lascia arrivare la Torre in g2. Con 25.Df5 il Bianco resisteva ancora; ora il Nero ha un attacco vincente.",
+   "52": "La Donna nera entra in h3: il Re bianco è circondato. Stockfish dà circa -6,2.",
+   "54": "Il Nero porta l'ultima Torre in g6 e il matto sulla colonna g è imminente: il Bianco abbandona."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "capablanca-tartakower-1924",
@@ -810,8 +966,20 @@
   "argomento": "alfiere-contro-cavallo",
   "intro": "Una partita che mostra bene il tema «L'Alfiere superiore al Cavallo»: in posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro.",
   "mosse": "d4 e6 Nf3 f5 c4 Nf6 Bg5 Be7 Nc3 O-O e3 b6 Bd3 Bb7 O-O Qe8 Qe2 Ne4 Bxe7 Nxc3 bxc3 Qxe7 a4 Bxf3 Qxf3 Nc6 Rfb1 Rae8 Qh3 Rf6 f4 Na5 Qf3 d6 Re1 Qd7 e4 fxe4 Qxe4 g6 g3 Kf8 Kg2 Rf7 h4 d5 cxd5 exd5 Qxe8+ Qxe8 Rxe8+ Kxe8 h5 Rf6 hxg6 hxg6 Rh1 Kf8 Rh7 Rc6 g4 Nc4 g5 Ne3+ Kf3 Nf5 Bxf5 gxf5 Kg3 Rxc3+ Kh4 Rf3 g6 Rxf4+ Kg5 Re4 Kf6 Kg8 Rg7+ Kh8 Rxc7 Re8 Kxf5 Re4 Kf6 Rf4+ Ke5 Rg4 g7+ Kg8 Rxa7 Rg1 Kxd5 Rc1 Kd6 Rc2 d5 Rc1 Rc7 Ra1 Kc6 Rxa4 d6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "4": "Difesa Olandese: con f5 il Nero controlla e4 ma indebolisce le case chiare attorno al suo Re e la diagonale e8-h5.",
+   "22": "L'unica ripresa: con un'altra mossa il Nero perderebbe materiale.",
+   "51": "Dopo il cambio delle Donne e di una coppia di Torri resta un finale di Torre, in cui il Re bianco sarà molto più attivo di quello nero.",
+   "55": "Con il cambio in g6 si apre la colonna h: la Torre bianca entrerà in settima traversa.",
+   "59": "La Torre arriva in h7, in settima traversa: i pedoni neri e il Re sono legati alla difesa.",
+   "69": "Momento celebre: il Bianco lascia prendere il pedone c3 e porta il Re verso g5 e f6. In un finale di Torre il Re attivo vale più di un pedone.",
+   "71": "L'unica mossa: il Re continua la marcia. Con 36.Rg2 il vantaggio svanirebbe.",
+   "75": "Il Re arriva in g5 e prepara f6: da lì sostiene il pedone g e attacca i pedoni neri.",
+   "79": "Scacco in g7 per guadagnare il pedone c7: la Torre fa il lavoro mentre il Re difende il pedone passato.",
+   "87": "Ancora l'unica mossa: il Re va verso il centro per proteggere i pedoni. Il Bianco ora vince.",
+   "103": "Il pedone d è troppo veloce: il Nero non può fermare sia lui sia il pedone g. Stockfish dà vittoria per il Bianco."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "chekhover-lasker-1935",
@@ -828,9 +996,15 @@
   "intro": "Una partita che mostra bene il tema «L'Alfiere superiore al Cavallo»: in posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro.",
   "mosse": "c4 Nf6 Nc3 e6 Nf3 d5 d4 dxc4 e4 Bb4 Bg5 c5 Bxf6 Qxf6 Bxc4 cxd4 Qxd4 Nc6 Qxf6 gxf6 Rc1 Bd7 O-O Rc8 a3 Bd6 Ne2 Ne5 Nxe5 Bxe5 Bb5 Rxc1 Bxd7+ Kxd7 Rxc1 Rc8 Rxc8 Kxc8 b3 Kc7 Kf1 b5 Ke1 Bb2 a4 bxa4 bxa4 Kc6 Kd2 Kc5 Nc3 Kb4 Nb5 a5 Nd6 Kxa4 Kc2 Be5 Nxf7 Bxh2 Nd8 e5 Nc6 Bg1 f3 Bc5 Nb8 Kb5 g4 Be7 g5 fxg5 Nd7 Bd6 Nf6 Kc4",
   "note": {
-   "71": "Un'imprecisione: dopo 36.g5 passa in vantaggio il Nero (circa 5,2 pedoni). Meglio era Rb2, con la continuazione h6 Rb3 a4+: il Bianco avrebbe tenuto la posizione migliore."
+   "71": "Imprecisione: 36.g5 apre la strada all'Alfiere. Meglio era 36.Rb2.",
+   "20": "Cambio delle Donne: il Nero ha i pedoni doppiati in f ma la coppia degli Alfieri, che nel finale conta molto.",
+   "33": "Il Bianco cambia l'ultimo Alfiere chiaro: resta Cavallo contro Alfiere, con pedoni sulle due ali.",
+   "48": "Il Re continua la marcia verso l'ala di Donna. Con pedoni sulle due ali l'Alfiere, che corre lontano in un passo, è più forte del Cavallo.",
+   "55": "Il Cavallo va a caccia del pedone f7, ma intanto il Re nero prende a4 e la maggioranza nera dell'ala di Donna diventa decisiva.",
+   "60": "L'Alfiere prende h2: lavora sulle due ali insieme, cosa che il Cavallo non sa fare.",
+   "76": "Il Re nero entra in c4 e il pedone passato dell'ala di Donna avanza. Stockfish dà circa -5,4."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "ahues-alekhine-1936",
@@ -868,9 +1042,18 @@
   "intro": "Una partita che mostra bene il tema «Il Cavallo su un avamposto»: un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile.",
   "mosse": "d4 e6 c4 d5 Nc3 Nf6 Bg5 Be7 Nf3 O-O e3 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 f5 O-O Nd7 a3 Rf6 Ne5 Nxe5 dxe5 Rh6 g3 Bd7 f3 Ng5 f4 Nh3+ Kh1 g5 cxd5 exd5 Qc2 gxf4 exf4 Qf7 Ne2 Kh8 Nd4 Rf8 Rce1 Be6 Qc5 Rg8 Nxe6 Rxe6 Qxa7 Qh5 Qe3 Rh6 Qe2 Qe8 e6 Rxg3 Qe5+ Kg8 Bxf5 Rg7 Bxh3 Rxh3 Rg1",
   "note": {
-   "40": "Un'imprecisione: dopo 20...Df7 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era d4, con la continuazione Ce2 c5 Axf5: il Nero avrebbe tenuto la posizione migliore."
+   "40": "Imprecisione: 20...Df7 lascia il Cavallo arrivare in d4. Meglio era 20...d4.",
+   "12": "Il Cavallo si piazza in e4, una casa centrale sostenuta dal pedone d5: è l'avamposto tipico di questa variante.",
+   "18": "Con f5 il Nero rinforza il Cavallo e4, ma indebolisce la casa e5, che il Bianco occuperà subito.",
+   "23": "Il Cavallo bianco va in e5: avamposto contro avamposto.",
+   "25": "Il pedone riprende in e5: il Bianco ha un pedone avanzato che toglie spazio ai pezzi neri.",
+   "34": "Il Nero attacca con g5, ma apre il proprio Re. Meglio era 17...dxc4 (circa +1,1).",
+   "43": "Il Cavallo arriva in d4, una casa centrale che nessun pedone nero può più attaccare.",
+   "49": "Il Bianco cambia il Cavallo per l'Alfiere e6, il difensore delle case chiare: il pedone e5 diventa passato.",
+   "57": "Il pedone passato e6 avanza: l'avamposto è diventato un'arma d'attacco.",
+   "65": "La Torre va in g1 e lega la Torre nera g7 al Re: il Bianco ha un pezzo in più e il pedone e6. Stockfish dà circa +7,3."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "matulovic-marjanovic-1979",
@@ -887,9 +1070,16 @@
   "intro": "Una partita che mostra bene il tema «Le manovre del Cavallo»: il Cavallo è lento: si pianifica il percorso partendo dalla casa d'arrivo e andando a ritroso.",
   "mosse": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 c3 c5 Bd3 Nc6 Ne2 cxd4 cxd4 f6 exf6 Nxf6 Nf3 Bd6 O-O Qc7 Nc3 a6 Bg5 O-O Bh4 Bd7 Re1 Kh8 Rc1 Bf4 Bg3 Nh5 Bxf4 Qxf4 Bb1 Rf6 Na4 Raf8 Nc5 Bc8 Nd3 Qh6 Nde5 Nxe5 Nxe5 Qg5 f3 g6 Rc7 Qh4 Qd2 Rf4 Rec1 Rxd4 Qh6",
   "note": {
-   "56": "Un errore pesante: dopo 28...Txd4 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Rg8, con la continuazione Txc8 Txc8 Txc8+: il Nero avrebbe tenuto la posizione migliore."
+   "56": "Un errore pesante: 28...Txd4 lascia il Re nero senza difesa. Meglio era 28...Rg8.",
+   "15": "Il pedone riprende in d4: il Bianco ha un pedone isolato ma i suoi Cavalli avranno case centrali.",
+   "40": "Il Nero raddoppia le Torri sulla colonna f, ma lascia libero il Cavallo bianco. Meglio era 20...Cxd4 (circa +0,7).",
+   "41": "Il Cavallo da a4 salta in c5: è il primo passo della manovra che lo porterà in e5.",
+   "43": "Da c5 a d3: il Cavallo cambia strada per arrivare alla casa centrale e5.",
+   "45": "Il Cavallo arriva in e5: in tre mosse è passato da a4 al centro, la casa più forte della scacchiera.",
+   "51": "La Torre entra in c7, in settima traversa: ora il Bianco attacca su tutta la scacchiera.",
+   "57": "La Donna entra in h6 e il matto in h7 non si può evitare a lungo: Stockfish trova il matto in pochi tratti."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "lasker-tarrasch-1923",
@@ -926,9 +1116,19 @@
   "intro": "Una partita che mostra bene il tema «Scambiare i pezzi leggeri»: uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore.",
   "mosse": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nc6 Nxc6 bxc6 O-O d5 c4 Nf6 cxd5 cxd5 exd5 exd5 Nc3 Be7 Qa4+ Qd7 Re1 Qxa4 Nxa4 Be6 Be3 O-O Bc5 Rfe8 Bxe7 Rxe7 b4 Kf8 Nc5 Bc8 f3 Rea7 Re5 Bd7 Nxd7+ Rxd7 Rc1 Rd6 Rc7 Nd7 Re2 g6 Kf2 h5 f4 h4 Kf3 f5 Ke3 d4+ Kd2 Nb6 Ree7 Nd5 Rf7+ Ke8 Rb7 Nxb4 Bc4",
   "note": {
-   "66": "Un errore pesante: dopo 33...Cxb4 passa in vantaggio il Bianco (circa 6,4 pedoni). Meglio era Tb8, con la continuazione Txb8+ Rxf7 Ac4: il Nero avrebbe tenuto la posizione migliore."
+   "66": "Errore: 33...Cxb4 perde un pezzo. Meglio era 33...Tb8; ora il Bianco ha una posizione vinta.",
+   "12": "Il pedone b riprende in c6: il Nero ha un centro di pedoni, ma anche case deboli da difendere.",
+   "20": "Dopo i cambi al centro il Nero ha un pedone d5 isolato. Il piano di Fischer sarà cambiare i pezzi e arrivare a un finale in cui il pedone isolato pesa.",
+   "26": "Cambio delle Donne: nel finale il pedone isolato d5 sarà ancora più debole.",
+   "33": "Il Bianco cambia l'Alfiere per l'Alfiere e7: restano Alfiere e Cavallo, e il Cavallo bianco va verso c5.",
+   "37": "Il Cavallo si piazza in c5, davanti al pedone isolato d: una casa da cui nessun pedone nero può cacciarlo.",
+   "43": "Il Cavallo si cambia con l'Alfiere nero: resta il buon Alfiere bianco contro il Cavallo nero.",
+   "47": "La Torre entra in c7, in settima traversa: ora tutti i pezzi bianchi sono più attivi.",
+   "56": "28...f5 indebolisce le case nere. Meglio era 28...d4 (circa +0,9).",
+   "63": "Scacco in f7: la Torre attacca il Re e poi passa sulla colonna b. È la mossa più forte.",
+   "67": "L'Alfiere entra in c4 e minaccia il matto con le Torri in settima traversa. Stockfish dà circa +5,9."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "kmoch-alekhine-1927",
@@ -966,8 +1166,19 @@
   "argomento": "pezzo-cattivo-avversario",
   "intro": "Una partita che mostra bene il tema «Il pezzo cattivo dell'avversario: non scambiarlo»: un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta.",
   "mosse": "Nf3 d5 c4 c6 b3 Bf5 Bb2 e6 g3 Nf6 Bg2 Nbd7 O-O h6 d3 Be7 Nbd2 O-O Rc1 a5 a3 Re8 Rc2 Bh7 Qa1 Bf8 Re1 Qb6 Bh3 Bc5 Rf1 Bf8 Rcc1 Rad8 Rfe1 Bc5 Rf1 Bf8 Bg2 Bd6 Ne5 Bxe5 Bxe5 Nxe5 Qxe5 Nd7 Qb2 Nf6 b4 axb4 Qxb4 Qxb4 axb4 Ra8 Ra1 Nd7 Nb3 Kf8 Ra5 dxc4 dxc4 Nb6 Rxa8 Rxa8 Na5 Ra7 Rd1 Ke8 Nxb7 Rxb7 Bxc6+ Rd7 c5 Ke7 Bxd7 Nxd7 c6 Nb6 c7 Bf5 Rd8 e5 Rb8 Nc8 b5 Kd6 b6 Ne7 Rf8 Bc8 Rxf7 Nd5 Rxg7 Nxb6 Rh7 Nd5 Rxh6+ Kxc7 e4 Ne7 f3 Kd7 h4 Ke8 Rf6 Ng8 Rc6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "24": "Il Nero ritira l'Alfiere in h7 per salvarlo dagli scambi. Ma in questa posizione il pezzo più debole del Nero è proprio questo Alfiere, chiuso dai suoi pedoni.",
+   "41": "Il Cavallo va in e5 e il Nero lo cambia con il suo Alfiere scuro, il pezzo buono. Resta l'Alfiere h7, quello cattivo.",
+   "52": "Il cambio delle Donne porta a un finale in cui l'Alfiere cattivo del Nero non trova spazio.",
+   "63": "Il cambio delle Torri sulla colonna a apre la strada al Cavallo verso a5.",
+   "68": "Il Nero aspetta, ma l'Alfiere h7 resta fuori gioco. Meglio era 34...g5 (circa +0,8); ora il vantaggio bianco è netto.",
+   "69": "Il Cavallo prende b7: il Bianco apre la colonna e attacca il pedone c6.",
+   "71": "Forchetta: l'Alfiere dà scacco e attacca la Torre. Il Bianco vince materiale.",
+   "79": "Il pedone passato arriva in c7: il Nero deve usare i suoi pezzi per fermarlo.",
+   "87": "L'unica mossa: il pedone b avanza e i due pedoni uniti diventano imparabili.",
+   "107": "Il Bianco ha materiale in più e il Re nero è lontano. Stockfish dà circa +5,3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "capablanca-lasker-1915",
@@ -984,9 +1195,18 @@
   "intro": "Una partita che mostra bene il tema «Due pezzi leggeri contro una Torre»: nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 exd4 Re1 d5 Nxd4 Bd6 Nxc6 Bxh2+ Kh1 Qh4 Rxe4+ dxe4 Qd8+ Qxd8 Nxd8+ Kxd8 Kxh2 Be6 Be3 f5 Nc3 Ke7 g4 g6 Kg3 h5 gxf5 h4+ Kh2 gxf5 Ne2 b5 Bb3 Bxb3 axb3 Rhg8 Rd1 Rad8 Rxd8 Kxd8 Nd4 Kd7 Nxf5 a5 Nxh4 a4 bxa4 bxa4 Ng2 Rb8 Bd4 Rb4 Bg7 Rc4 Ne3 Rc6 c4 Rg6 Bc3 Kd6 Bd4 Kd7 Nd5 Rc6 c5 Rg6 Be3 c6 Nc3 Ke6 Nxa4 Rg8 b4 Ke5 Nb6 Rg7 Nc4+ Kd5 Nd6 Rg8 b5 cxb5 Nxb5 Rg6 Nc3+ Ke5 Ne2 Ra6 Nd4 Kd5 c6 Ra7 Kg3 Rg7+ Kf4 Rf7+ Kg5 Rg7+ Kf6 Rh7 Kg6 Rc7 Bf4 Rc8 Be3 Rc7 Kf5 Rf7+ Kg4 Rg7+ Kh3 Rh7+ Kg2 Rg7+ Kf1 Ra7 Ke2 Ra2+ Kd1 Kc4 c7 Ra8 Nf5 Kd3 Nd6 Rh8 Kc1",
   "note": {
-   "136": "Un'imprecisione: dopo 68...Th8 passa in vantaggio il Bianco (circa 6,1 pedoni). Meglio era Ta1+, con la continuazione Ac1 e3 fxe3: il Nero avrebbe tenuto la posizione migliore."
+   "136": "68...Th8 non cambia il risultato: il pedone c è troppo forte.",
+   "10": "Variante aperta della Spagnola: il Nero prende il pedone e4 e lascia la Torre bianca libera di usare la colonna e.",
+   "18": "Il Nero si dà all'attacco con il sacrificio in h2 seguito da Dh4.",
+   "21": "La Torre si dà per il Cavallo e4 con scacco: dopo 11...dxe4 12.Dd8+ e 13.Cxd8+ il Bianco cambia le Donne e recupera l'Alfiere h2.",
+   "27": "Dopo la serie di cambi il Bianco ha due pezzi leggeri contro una Torre. Nel finale due pezzi leggeri ben coordinati, con un Re attivo, sono spesso più forti della Torre.",
+   "81": "Il Cavallo prende il pedone a4: il Bianco ha due pedoni sull'ala di Donna e la Torre nera deve sorvegliarli da sola.",
+   "101": "Il pedone c avanza fino a c6: la Torre non riesce insieme a fermarlo e a difendere i propri pedoni.",
+   "115": "L'unica mossa precisa: l'Alfiere torna in e3 e tiene la Torre lontana dal pedone.",
+   "131": "Il pedone arriva in c7: il Nero dovrà dare la Torre per fermarlo.",
+   "137": "Il pedone c promuove alla mossa seguente: il Nero abbandona. Alfiere, Cavallo e Re hanno battuto la Torre."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "timman-karpov-1980",
@@ -1003,9 +1223,18 @@
   "intro": "Una partita che mostra bene il tema «Due pezzi leggeri contro una Torre»: nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Ng5 Rf8 Nf3 Re8 Nbd2 Bf8 Ng5 Re7 d5 Na5 Bc2 c6 b4 Nc4 Nxc4 bxc4 dxc6 Bxc6 a4 Bb7 Nf3 h6 Qe2 Qc7 Nd2 Rc8 Ba3 d5 b5 d4 cxd4 exd4 Nxc4 axb5 axb5 Qxc4 Qxc4 Rxc4 Bd3 Rc3 Bxe7 Bxe7 Ra7 Rxd3 Rxb7 Bc5 Rb1 Rc3 b6 Bd6 g3 d3 Kg2 g5 Ra7 Kg7 Ra4 Be5 Ra5 Bb8 b7 d2 Rd1 Rb3 Ra4 Rb2 Rd4 Rxb7 R1xd2 h5 Ra4 Rb5 Rdd4 Bc7 Rab4 Re5 Rdc4 Bd6 Ra4 Rb5 Rc2 Be5 Rac4 Rb7 Rc5 Re7 Ra5 Nxe4 Re2 Bf6 f3 Nc5 Rxe7 Bxe7 Ra7 Bd6 Ra8 h4 gxh4 gxh4 Kf2 Ne6 Ra1 Bg3+ Ke3 Nf4",
   "note": {
-   "55": "Un'imprecisione: dopo 28.axb5 passa in vantaggio il Nero (circa 0,4 pedoni). Meglio era Cd6, con la continuazione Dxc2 Cxc8 Dxc8: il Bianco avrebbe tenuto la posizione migliore."
+   "55": "Imprecisione: 28.axb5 lascia il Cavallo c4 in presa. Meglio era 28.Cd6.",
+   "30": "Il Bianco chiude il centro con d5: il Nero risponde portando il Cavallo verso c4, sul lato dove ha più spazio.",
+   "56": "La Donna prende il Cavallo c4 e dopo i cambi il Nero resta con una Torre molto attiva.",
+   "66": "Dopo la serie di cambi il Nero ha Alfiere e Cavallo contro una Torre, e un pedone passato in d. Stockfish dà un leggero vantaggio al Nero.",
+   "72": "Il pedone d avanza, sostenuto dai pezzi leggeri: il Bianco deve usare le Torri per bloccarlo.",
+   "82": "Il pedone arriva in d2: una Torre bianca resta legata alla sua sorveglianza.",
+   "108": "Il Cavallo prende il pedone e4: ora i pezzi leggeri attaccano i pedoni dell'ala di Re.",
+   "114": "Dopo il cambio di una Torre resta Torre contro Alfiere e Cavallo: con pedoni sulle due ali i pezzi leggeri sono più forti. Stockfish dà circa -1,6.",
+   "120": "La spinta h4 apre l'ala di Re: il Nero avrà un pedone passato e il Re bianco difende male.",
+   "126": "Il Cavallo arriva in f4 e i pezzi neri dominano. Stockfish dà circa -3,4."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-lilienthal-1936",
@@ -1021,8 +1250,17 @@
   "argomento": "colonne-aperte-penetrazione",
   "intro": "Una partita che mostra bene il tema «Colonne aperte e penetrazione»: la colonna aperta non è il fine: conta la casa d'entrata in ottava o in settima da cui la Torre attacca da dietro.",
   "mosse": "Nf3 Nf6 c4 b6 g3 Bb7 Bg2 c5 O-O g6 d4 cxd4 Nxd4 Bxg2 Kxg2 Bg7 Nc3 O-O e4 Nc6 Be3 Qc8 b3 Qb7 f3 Rfd8 Rc1 Rac8 Qd2 a6 Rfd1 Nxd4 Bxd4 d6 a4 Ne8 Nd5 Rc6 Bxg7 Nxg7 h4 Re8 Rc3 Nh5 Qd4 b5 cxb5 axb5 Rdc1 Rxc3 Rxc3 bxa4 Rc7 Qb5 bxa4 Qe2+ Qf2 Qxf2+ Kxf2 e6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "14": "Cambio degli Alfieri sulla grande diagonale: il Re bianco va in g2, ma i pezzi pesanti cercheranno le colonne.",
+   "27": "La Torre va sulla colonna c semiaperta: è la strada per entrare nella posizione nera.",
+   "37": "Il Cavallo si piazza in d5: copre c7 e prepara l'arrivo delle Torri.",
+   "46": "Il Nero cerca gioco sull'ala di Donna, ma apre linee che servono al Bianco. Meglio era 23...Cf6; ora il vantaggio bianco è netto.",
+   "49": "Le Torri bianche sono raddoppiate sulla colonna c: chi controlla la colonna aperta decide dove si gioca.",
+   "53": "La Torre entra in c7, in settima traversa: è la penetrazione preparata da tempo.",
+   "57": "L'unica mossa: la Donna si mette in mezzo e il cambio porta a un finale vinto.",
+   "60": "La Torre in settima traversa e il Cavallo d5 legano tutti i pezzi neri. Stockfish dà circa +3,8."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "fischer-reshevsky-1962",
@@ -1038,8 +1276,18 @@
   "argomento": "colonne-aperte-penetrazione",
   "intro": "Una partita che mostra bene il tema «Colonne aperte e penetrazione»: la colonna aperta non è il fine: conta la casa d'entrata in ottava o in settima da cui la Torre attacca da dietro.",
   "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 g6 g4 Bg7 g5 Nh5 Be2 e5 Nb3 Nf4 Nd5 Nxd5 Qxd5 Nc6 Bg4 Bxg4 hxg4 Qc8 Qd1 Nd4 c3 Nxb3 axb3 Qe6 Ra5 f6 Qd5 Qxd5 Rxd5 Kd7 gxf6 Bxf6 g5 Be7 Ke2 Raf8 Be3 Rc8 b4 b5 Rdd1 Ke6 Ra1 Rc6 Rh3 Bf8 Rah1 Rc7 Rh4 d5 Ra1 Rc6 exd5+ Kxd5 Rd1+ Ke6 Rd8 Kf5 Ra8 Re6 Rh3 Bg7 Rxh8 Bxh8 Rxh7 Re8 Rf7+ Kg4 f3+ Kg3 Kd3 e4+ fxe4 Rd8+ Bd4 Kg4 Rf1 Be5 Ke3 Bc7 Rg1+ Kh4 Kf3 Rd7 e5 Rf7+ Ke4 Rf5 e6 Bd8 Bf6 Bxf6 gxf6 Rxf6 Kd5 Rf2 Re1",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "18": "Con 9...e5 il Nero lascia la casa d5 senza difesa di pedoni.",
+   "21": "Il Cavallo va subito in d5, la casa debole del Nero.",
+   "33": "La presa verso il centro apre la colonna a alla Torre bianca.",
+   "35": "La Torre usa la colonna a appena aperta e va in a5, da dove attacca lungo la quinta traversa.",
+   "55": "Anche l'altra Torre entra in gioco lungo la terza traversa: le Torri bianche cercano le linee aperte.",
+   "63": "Il pedone prende con scacco e apre la colonna d: il Re nero è esposto. È la mossa più forte.",
+   "67": "La Torre entra in d8, in ottava traversa: l'unica mossa che tiene il vantaggio.",
+   "73": "Cambio delle Torri sulla colonna h: il Bianco ora entra con l'altra Torre in settima traversa.",
+   "107": "Le Torri bianche hanno conquistato tutte le colonne aperte e il pedone passato è troppo forte. Stockfish dà circa +6,1."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "reshevsky-capablanca-1935",
@@ -1075,8 +1323,16 @@
   "argomento": "colonne-semiaperte",
   "intro": "Una partita che mostra bene il tema «Le colonne semiaperte»: una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri.",
   "mosse": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Qc7 Nf3 Ne7 Bd3 Bd7 a4 Nbc6 Qd2 h6 O-O c4 Be2 a5 Ba3 Na7 g3 Nac8 Nh4 Qd8 f4 Nf5 Nxf5 exf5 Bf3 Be6 Rfb1 b6 Qg2 Ra7 Rb5 Rd7 g4 Ne7 Bxe7 Kxe7 Kh1 g6 Rab1 Kf8 gxf5 Bxf5 Bxd5 Qh4 Be4 Qxf4 Bxf5 gxf5 Rxb6 Ke7 e6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "11": "Il Bianco ha pedoni doppiati in c, ma la colonna b si apre per le sue Torri.",
+   "22": "Il Nero chiude l'ala di Donna con c4: ora il Bianco ha la colonna b semiaperta e attaccherà lì e sull'ala di Re.",
+   "37": "La Torre va sulla colonna b semiaperta: il bersaglio è il pedone b del Nero.",
+   "41": "La Torre si piazza in b5 e preme lungo la colonna.",
+   "53": "Con 27.Axd5 il Bianco vince un pedone centrale: i pezzi neri non possono difendere tutto.",
+   "59": "La Torre prende b6: la colonna semiaperta ha portato a vincere materiale.",
+   "61": "Il pedone e avanza contro il Re nero e il Bianco ha un pedone in più con pezzi più attivi. Stockfish dà circa +5,3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "nimzowitsch-capablanca-1927",
@@ -1197,9 +1453,16 @@
   "intro": "Una partita che mostra bene il tema «Il controllo delle lunghe diagonali»: un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea.",
   "mosse": "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Qa4+ Nbd7 Qxc4 a6 Qc2 c5 Nf3 b5 a4 Bb7 O-O Rc8 axb5 axb5 Qb3 Qb6 Na3 Ba6 Nc4 bxc4 Qxb6 Nxb6 Rxa6 Nbd5 Bd2 Ne4 Ba5 c3 Ne5 Nd2 Rd1 c2 Rc1 Nb3 Rxc2 Nxd4 Rd2 Nb3 Bxd5 Nxd2 Bb7 Nb3 Bxc8 Nxa5 Bd7+",
   "note": {
-   "48": "Un'imprecisione: dopo 24...Cxd2 passa in vantaggio il Bianco (circa 5,7 pedoni). Meglio era exd5, con la continuazione Txd5 Cxa5 Txa5: il Nero avrebbe tenuto la posizione migliore."
+   "48": "Imprecisione: 24...Cxd2 non salva la partita. Meglio era 24...exd5, ma il Bianco resta in vantaggio.",
+   "7": "Apertura Catalana: l'Alfiere in g2 punta lungo la grande diagonale fino a b7 e a8.",
+   "18": "Il Nero mette l'Alfiere in b7 per contrastare l'Alfiere g2 sulla stessa diagonale.",
+   "26": "Errore: 13...Aa6 lascia la grande diagonale all'Alfiere bianco. Meglio era 13...Ac6.",
+   "31": "La Torre prende l'Alfiere a6: il Bianco ha un pezzo in più e la diagonale lunga è sua.",
+   "47": "L'Alfiere g2 prende in d5 e domina la grande diagonale: ora minaccia b7.",
+   "49": "L'Alfiere va in b7 e attacca la Torre c8: la diagonale lunga decide la partita.",
+   "53": "L'Alfiere dà scacco in d7 e il Bianco resta con un pezzo in più. Stockfish dà circa +5,5."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "trifunovic-pachman-1947",
@@ -1256,8 +1519,15 @@
   "argomento": "qualita-in-piu",
   "intro": "Una partita che mostra bene il tema «La qualità in più»: una Torre contro un pezzo leggero vale circa due pedoni, ma solo se trova linee aperte.",
   "mosse": "c4 Nf6 Nc3 e6 Nf3 b6 e4 Bb7 Bd3 c5 e5 Ng4 h3 Bxf3 Qxf3 Nxe5 Qxa8 Nxd3+ Ke2 Nf4+ Kf1 Nc6 Qxd8+ Kxd8 b3 Nd3 h4 Be7 Rh3 Nxc1 Rxc1 h5 Rd1 a6 a3 Kc7 Ne2 Bf6 Rb1 b5 Nc3 Rb8 cxb5 axb5 Ne4 Bd4 Rc1 Ra8 Nxc5 Rxa3 Rd3 e5 f4 d6 Ne4 Kd7 fxe5 Bxe5 Ng5 Nb4 Rf3 f6 Nf7 Bd4 Rg3 f5 Ke2 Bf6 Ng5 Nc6 Kd1",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "15": "Il Bianco riprende con la Donna e accetta lo scambio di colpi: dopo 8...Cxe5 9.Dxa8 Cxd3+ avrà una Torre per un Alfiere, cioè la qualità, contro un pedone.",
+   "18": "Il Cavallo prende l'Alfiere d3 con scacco: il conto è qualità in più per il Bianco, pedone in più per il Nero.",
+   "23": "Cambio delle Donne: si gioca un finale in cui la Torre in più del Bianco deve trovare colonne aperte.",
+   "30": "Il Nero prende anche l'Alfiere c1: ora ha due Alfieri e un Cavallo per Torre e Cavallo bianchi.",
+   "49": "Il Cavallo prende il pedone c5: il Bianco recupera il pedone e la sua qualità comincia a pesare.",
+   "71": "La posizione è in equilibrio: la qualità in più non basta se l'avversario ha pezzi leggeri attivi e pedoni. Stockfish dà circa +0,1."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "korchnoi-spassky-1959",
@@ -1273,8 +1543,19 @@
   "argomento": "donna-contro-torre-pezzo",
   "intro": "Una partita che mostra bene il tema «Donna contro Torre e pezzo leggero»: contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti.",
   "mosse": "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 Nf6 d4 e6 Bd3 dxe4 Nxe4 Qxd4 c3 Qd8 O-O Be7 Rd1 Nbd7 Qg3 Nxe4 Bxe4 g6 Bf4 Qb6 Bc7 Qxb2 Qf3 Rc8 Rab1 Qxb1 Bxb1 Rxc7 Qg3 Rc8 Qe3 Nc5 h4 O-O h5 Rcd8 Rd4 Rd5 hxg6 hxg6 Bc2 Rfd8 Rg4 Bf6 Kf1 Bg7 Rg5 Rxg5 Qxg5 Rd5 Qe3 Bf6 f4 Kg7 g3 b6 Kg2 Nb7 Bb3 Rd6 Kf3 Nc5 Bc2 Rd5 Kg2 Kf8 Kh3 Ke7 Kg2 Nb7 c4 Ra5 a4 Nd6 Qe2 Rc5 Bd3 Nf5 Bxf5 Rxf5 Qf3 Rc5 Qa3 Kf8 Qb4 Kg7 Kf3 Kg8 Qb3 Ra5 Qb4 Rc5 Qb3 Bg7 Kg2 Bf8 Kh3 Ra5 Kg2 Bc5 Kh3 Be7 Kg2 Kg7 Kh3 Bf6 Kg2 e5 Kf3 Rc5 fxe5 Bxe5 g4 Bd4 Kg2 Bf6 Qb4 Re5 Kf3 Bg5 Qb2 Bf6 Qb4 Rc5 Ke2 Bd4 Kd3 Be5 Qb1 Kf6 Qf1+ Ke7 Qf3 Kf8 Qh1 Kg7 Qb1 Bf6 Qg1 Ra5 Qd1 a6 Qg1 c5 Qd1 b5 cxb5 axb5 axb5 Rxb5 Kc4 Ra5 Qf3 Bd4 Kd5 Ra6 Qf4 Rf6 Qe4 Kh6 Qe7 Kg5 Qd7 Rf4 Kc6 Bf2 Kb5 Bd4 Kc4 Kh4 Kd3 g5 Kc4 Kg3 Kd3 Be5 Kc2 c4 Qd5 f6 Qh1 Rf2+ Kd1 c3 Qg1+ Rg2 Qe1+ Kh2",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "30": "La Donna nera prende il pedone b2, ma resta lontana dal Re: un rischio calcolato.",
+   "34": "Il Nero dà la Donna per Torre e Alfiere: dopo 18.Axb1 Txc7 ha Torre, Alfiere e un pedone contro la Donna. Il materiale è in equilibrio.",
+   "57": "La Donna riprende in g5: il Bianco ha la Donna, il Nero Torre e Alfiere. Il Re nero è ben protetto.",
+   "88": "Dopo il cambio dell'Alfiere bianco resta Donna contro Torre e Alfiere: il Nero ha un pedone in più e una fortezza solida.",
+   "116": "Il Nero spinge e5 per guadagnare spazio al centro: Torre e Alfiere si coordinano meglio con i pedoni avanzati.",
+   "167": "Il Bianco perde il filo: 84.De4 lascia entrare il Re nero. Meglio era 84.Dh2; ora il Nero è in vantaggio netto.",
+   "174": "Il Re nero va verso l'ala di Re per sostenere i pedoni: la Donna non può dare scacchi utili.",
+   "188": "L'unica mossa: 94...f6 chiude la diagonale e prepara Tf2+.",
+   "192": "Il pedone c arriva in c3 e la promozione non si può fermare.",
+   "196": "Il Re nero si mette al sicuro e il pedone c promuoverà: il Bianco abbandona. Torre e Alfiere ben coordinati hanno battuto la Donna."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "carlsen-kramnik-2015",
@@ -1310,8 +1591,17 @@
   "argomento": "donna-contro-due-torri",
   "intro": "Una partita che mostra bene il tema «Donna contro due Torri»: due Torri valgono un po' più della Donna, ma decidono coordinazione e pedoni.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Bg5 h6 Bxf6 Qxf6 Nc3 c6 e3 Nd7 Bd3 Bb4 a3 Ba5 O-O dxc4 Bxc4 O-O Rc1 Bc7 Ba2 Rd8 Qc2 Nf8 Ne4 Qf5 Qb1 Nd7 Nfd2 e5 d5 Nb8 Rfd1 Qg6 d6 Bb6 Nf3 Nd7 Rc4 Re8 Qc1 Bd8 Ng3 e4 Nd2 Nf6 Ndxe4 Nxe4 d7 Bxd7 Rxd7 Nd6 Rd4 Be7 R4xd6 Bxd6 Bxf7+ Qxf7 Rxf7 Kxf7 Qc4+ Kf8 Ne4 Rad8 g3 Re7 Kg2 Be5 b3 g6 h4 Kg7 Qc5 Rdd7 Qxa7 Bd4 Nc5 Bxc5 Qxc5 Re6 h5 g5 Qc3+ Kh7 Qc2+ Kg7 Qf5 Rde7 f4 gxf4 exf4 Rd6 Kf3 Re1 Qg4+ Kf7 Qc8 Re7 Qf5+ Kg7 a4 Re1 Qg4+ Kf7 Qc8 Re7 b4 Rd3+ Kg4 Kg7 Qf5 Rd6 Qc5 Rdd7 Kh4 Re6 Qc3+ Kh7 Qc2+ Kg7 Qb2+ Kh7 Qb1+ Kg7 Qf5 Rdd6 Kh3 Re7 Kg4 Ree6 Kf3 Re7 Qc2 Ree6 Qf5 Re8 b5 cxb5 Qxb5 Re7 g4 Rf6 a5 Rfe6 Qb2+ Kg8 Qb3 Kh7 Qd3+ Kg8 g5 hxg5 fxg5 Re5 Kf4 R5e6 g6 b6 a6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "39": "Il pedone d avanza fino a d6: un cuneo nella posizione nera che lega tutti i pezzi.",
+   "53": "Il pedone va in d7 e attacca insieme l'Alfiere c8 e la Torre e8: il Nero deve restituire materiale.",
+   "61": "Sacrificio in f7: dopo 31...Dxf7 32.Txf7 Rxf7 33.Dc4+ la Donna bianca attacca con scacco e il Bianco resta in vantaggio.",
+   "83": "Ora è Donna contro due Torri, con un pedone in più per il Bianco. La Donna è più forte quando le Torri non sono collegate e il Re avversario è esposto agli scacchi.",
+   "141": "Il pedone b si cambia e apre linee: le Torri nere hanno sempre meno case sicure.",
+   "155": "Con 78.g5 il Bianco apre l'ala di Re e crea un pedone passato. Stockfish dà circa +4,2.",
+   "161": "Il pedone arriva in g6: le Torri sono legate alla difesa del Re.",
+   "163": "Il pedone a corre verso la promozione e le Torri non possono fermare tutto. Stockfish dà circa +6,3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "karpov-anand-1998",
