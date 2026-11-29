@@ -65,7 +65,6 @@
   "reti-doppia-minaccia",
   "matto-alfiere-cavallo",
   "case-corrispondenti",
-  "studi-artistici",
   "finali-tablebase"
  ],
  "aperture": [
@@ -236,7 +235,6 @@
  ],
  "calcolo": [
   "controllo-prima-di-muovere",
-  "problemistica",
   "tecnica-calcolo",
   "calcolo-profondo",
   "analisi-partite"
@@ -257,6 +255,7 @@
   "vantaggio-di-spazio"
  ],
  "storia": [
+  "storia-leggere-documenti",
   "storia-origini",
   "storia-medioevo",
   "storia-nuovi-scacchi",
@@ -265,5 +264,13 @@
   "storia-philidor-modenesi",
   "storia-automa-turco",
   "storia-ottocento"
+ ],
+ "composizione": [
+  "composizione-consegne",
+  "problemistica",
+  "composizione-chiave-difese",
+  "composizione-confutazioni",
+  "studi-artistici",
+  "composizione-studio-difesa"
  ]
 }
