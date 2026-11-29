@@ -9,6 +9,8 @@ import {it} from "../../core/notation.js";
 import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
 import {carica,trovaPartita,EPOCHE,epocaDi,schedaPartita,animaSchede as anima_,esc} from "../biblioteca/api.js";
 import "../biblioteca/biblioteca.css";
+import {avviaIndovina,record} from "./indovina.js";
+import {menu as tendina} from "../../core/menu.js";
 import "./partite.css";
 
 let pulizia=[];
@@ -25,6 +27,8 @@ export async function mount(el,ctx){
   try{D=await carica()}catch(e){el.innerHTML=`<section class="bib"><h1>Partite</h1><p class="muted">Impossibile caricare le partite. Controlla la connessione e riprova.</p></section>`;return}
   if(!el.isConnected)return;
   if(pagina==="p"&&trovaPartita(id))return vediPartita(el,trovaPartita(id),D);
+  if(pagina==="temi")return temi(el,D);
+  if(pagina==="tema"&&D.per[id])return tema(el,D,D.per[id]);
   const e=EPOCHE.find(x=>x.id===pagina);
   if(e)return epoca(el,D,e);
   panoramica(el,D);
@@ -34,7 +38,7 @@ export function unmount(){pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
 /* ---------- Guscio: epoche a sinistra (PC) o striscia scorrevole (telefono) ---------- */
 function guscio(el,D,attivo,corpo,{striscia=true}={}){
   try{sessionStorage.removeItem("biblioteca.da")}catch(e){}
-  const voci=[["","📜","Tutte le epoche",D.partite.length],...EPOCHE.map(e=>[e.id,e.emoji,e.nome,dellEpoca(D,e).length])];
+  const voci=[["","📜","Tutte le epoche",D.partite.length],...EPOCHE.map(e=>[e.id,e.emoji,e.nome,dellEpoca(D,e).length]),["temi","🧩","Per tema",temiConPartite(D).length]];
   el.innerHTML=`<section class="bib bk pt">
     <nav class="bk-side" aria-label="Epoche">${voci.map(([id,em,nome,n])=>`<a href="#partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true">${em}</i><span>${esc(nome)}</span><small>${n}</small></a>`).join("")}</nav>
     <div class="bk-main">${striscia?`<nav class="bk-strip" aria-label="Epoche">${voci.map(([id,em,nome])=>`<a href="#partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)">${em} ${esc(id?nome:"Tutte")}</a>`).join("")}</nav>`:""}${corpo}</div>
@@ -58,6 +62,37 @@ function panoramica(el,D){
     ep.hidden=true;
     ris.innerHTML=v.length?`<h2 class="bk-rt">Partite <small>${v.length}</small></h2><div class="bk-grid">${v.map(schedaPartita).join("")}</div>`:`<p class="muted">Nessuna partita per «${esc(q.value)}».</p>`;
     animaSchede(ris,D)});
+}
+
+/* ---------- Per tema: le partite modello raggruppate per argomento di strategia o di finale ---------- */
+const diTema=(D,a)=>D.partite.filter(p=>p.argomento===a.id).sort((x,y)=>x.livello-y.livello||x.anno-y.anno);
+function temiConPartite(D){
+  const ids=[...new Set(D.partite.map(p=>p.argomento).filter(Boolean))];
+  return ids.map(id=>D.per[id]).filter(a=>a&&!/^storia-/.test(a.id));
+}
+function temi(el,D){
+  const tutti=temiConPartite(D).sort((a,b)=>a.livello-b.livello||a.titolo.localeCompare(b.titolo,"it"));
+  const gruppi={};tutti.forEach(a=>{(gruppi[a.filone||"Altro"]=gruppi[a.filone||"Altro"]||[]).push(a)});
+  const ordine=["Strategia","Finali","Calcolo","Tattica","Aperture"].filter(g=>gruppi[g]).concat(Object.keys(gruppi).filter(g=>!["Strategia","Finali","Calcolo","Tattica","Aperture"].includes(g)));
+  const main=guscio(el,D,"temi",`
+   <header class="bk-hero"><h1>Partite per tema</h1>
+    <label class="bk-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Cerca un tema, per esempio «pedone isolato»" autocomplete="off"></label></header>
+   <p class="muted">Partite modello, antiche e moderne, scelte per mostrare un'idea. Aprine una e prova a <b>indovinare le mosse</b>.</p>
+   <div id="elenco">${ordine.map(g=>`<h2 class="bk-rt">${esc(g)} <small>${gruppi[g].length}</small></h2><div class="bk-tiles big" data-g>${gruppi[g].map(a=>{const n=diTema(D,a).length;
+     return `<a href="#partite/tema/${a.id}" style="--sc:var(--c-oro)" data-t="${esc(norm(a.titolo))}"><i aria-hidden="true">🧩</i><b>${esc(a.titolo)}</b><span>${esc((a.descrizione||"").split(/(?<=\.)\s/)[0])}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`).join("")}</div>`,{striscia:true});
+  const q=main.querySelector("#q");
+  q.addEventListener("input",()=>{const t=norm(q.value.trim());
+    main.querySelectorAll("[data-t]").forEach(a=>{a.hidden=!!t&&!a.dataset.t.includes(t)});
+    main.querySelectorAll("[data-g]").forEach(g=>{const h=g.previousElementSibling;const v=[...g.children].some(c=>!c.hidden);g.hidden=!v;if(h)h.hidden=!v})});
+}
+function tema(el,D,a){
+  const v=diTema(D,a);
+  const main=guscio(el,D,"temi",`
+   <p><a class="back" href="#partite/temi">&larr; Per tema</a></p>
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-big" aria-hidden="true">🧩</i><div><h1>${esc(a.titolo)}</h1><p>${esc(a.descrizione||"")}</p></div></header>
+   ${a.sez&&D.A.includes(a)?`<p><a href="#biblioteca/a/${a.id}">Leggi l'argomento nella Biblioteca</a></p>`:""}
+   <div class="bk-grid">${v.map(schedaPartita).join("")}</div>`);
+  animaSchede(main,D);
 }
 
 /* ---------- Un'epoca: introduzione al periodo e partite ---------- */
@@ -92,11 +127,12 @@ function vediPartita(el,p,D){
      <div class="panel"><span class="kind">${e?.emoji||""} ${p.anno}</span><h2>${esc(p.titolo)}</h2>
       <p class="muted" style="margin:0 0 6px">${p.titolo===`${p.bianco} – ${p.nero}`?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</p>
       <p>${esc(p.intro||"")}</p>
-      <div class="moves" id="mv" role="group" aria-label="Mosse"></div>
+      <div id="vista"><div class="moves" id="mv" role="group" aria-label="Mosse"></div>
       <div class="comment" id="cm" aria-live="polite"></div>
       <div class="actions"><button class="btn why" id="perche" disabled aria-label="Perché questa mossa?"><b>?</b> Perché questa mossa</button>
-       <button class="btn" id="analizza">Analizza</button><button class="btn" id="gioca">Gioca da qui</button></div>
-      <div class="whybox" id="box"></div>
+       <button class="btn pri" id="indovina">Indovina le mosse${record(p.id)?` · ${record(p.id).pt}/${record(p.id).max}`:""}</button>
+       ${tendina("Altro",'<button type="button" id="analizza">Analizza la partita</button><button type="button" id="gioca">Gioca da qui</button>',"dx")}</div>
+      <div class="whybox" id="box"></div></div><div id="indov" hidden></div>
      </div></div></div></section>`;
   const $=s=>el.querySelector(s);
   const board=new Board($("#bb"),{fen:fens[0],onRender:b=>{const t=b.game.turn();$("#turno").innerHTML=`<i style="background:${t==="w"?"#fbfaf6":"#1b1d1c"}"></i>Muove il ${t==="w"?"Bianco":"Nero"}`}});
@@ -115,9 +151,16 @@ function vediPartita(el,p,D){
   }
   $("#ini").onclick=()=>{pos=0;disegna()};$("#ind").onclick=()=>{pos=Math.max(0,pos-1);disegna()};
   $("#avanti").onclick=()=>{pos=Math.min(sans.length,pos+1);disegna(true)};$("#fine").onclick=()=>{pos=sans.length;disegna()};
+  let esci=null,ind=false;
+  const nav=on=>{ind=on;["#ini","#ind","#avanti","#fine"].forEach(x=>{$(x).disabled=on});$("#vista").hidden=on;$("#indov").hidden=!on;[...$("#vista").parentElement.children].forEach(c=>{if(c.id!=="vista"&&c.id!=="indov")c.hidden=on});if(!on)disegna()};
+  $("#indovina").onclick=()=>{
+    nav(true);
+    esci=avviaIndovina({p,board,panel:$("#indov"),fens,sans,ucis,note,fine:()=>{esci=null;nav(false)}});
+    pulisci(()=>{if(esci)esci()});
+  };
   $("#analizza").onclick=()=>analizzaPartita(pgn);
   $("#gioca").onclick=()=>giocaPosizione(fens[pos]);
-  const tasti=ev=>{if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;
+  const tasti=ev=>{if(ind||/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;
     if(ev.key==="ArrowRight"){pos=Math.min(sans.length,pos+1);disegna(true);ev.preventDefault()}
     else if(ev.key==="ArrowLeft"){pos=Math.max(0,pos-1);disegna();ev.preventDefault()}};
   document.addEventListener("keydown",tasti);pulisci(()=>document.removeEventListener("keydown",tasti));
