@@ -43,6 +43,27 @@ export function aggiungi(rep,{colore,mosse,nome},{sostituisci=false}={}){
 }
 export function rimuovi(rep,id){rep.linee=rep.linee.filter(l=>l.id!==id)}
 
+/** Risposta già scelta dall'utente dopo `mosse` (se una sua linea passa da lì), o null. */
+export function rispostaSalvata(rep,colore,mosse){
+  const l=rep.linee.find(x=>x.colore===colore&&x.mosse.length>mosse.length&&prefisso(mosse,x.mosse));
+  return l?l.mosse[mosse.length]:null;
+}
+
+/** Una deviazione dell'avversario lungo la linea: dove l'avversario potrebbe giocare un'altra mossa nota del catalogo
+    e l'utente non ha già una risposta salvata. Ritorna {ply, san} o null. */
+export function deviazione(cat,rep,linea,rnd=Math.random){
+  const mio=linea.colore==="w"?0:1,cand=[];
+  for(let ply=0;ply<linea.mosse.length;ply++){
+    if(ply%2===mio)continue;
+    const pre=linea.mosse.slice(0,ply);
+    const alt=seguiti(cat,pre).filter(f=>f.san!==linea.mosse[ply]&&rispostaSalvata(rep,linea.colore,[...pre,f.san])===null).slice(0,3);
+    if(alt.length)cand.push({ply,alt});
+  }
+  if(!cand.length)return null;
+  const c=cand[Math.floor(rnd()*cand.length)];
+  return {ply:c.ply,san:c.alt[Math.floor(rnd()*c.alt.length)].san};
+}
+
 /** Tutte le carte (una per mossa dell'utente) del repertorio, senza duplicati per posizione. */
 export function carte(rep){
   const m=new Map();

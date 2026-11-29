@@ -9,14 +9,33 @@ import {menu} from "./menu.js";
 import {scelta,impostaScelta} from "../../core/menu.js";
 import * as R from "./repertorio.js";
 import * as S from "./srs.js";
-import {giocaPosizione} from "../gioca/api.js";
+import {giocaPosizione,Motore} from "../gioca/api.js";
 
 const BASE=import.meta.env.BASE_URL;
-let el=null,timers=[],keyH=null,schedeCache=null;
+let el=null,timers=[],keyH=null,schedeCache=null,motore=null;
 const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const epdDi=g=>g.fen().split(" ").slice(0,4).join(" ");
-const KC="aperture.carte";
+const KC="aperture.carte",KD="aperture.deviazioni";
+/* Stockfish per giudicare le risposte alle deviazioni (si avvia al primo uso, si chiude uscendo dall'area). */
+const punti=l=>l.matto!=null?(l.matto>0?10000-l.matto:-10000-l.matto):l.cp;
+const prova=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+function analizzaDev(fen){
+  if(!motore)motore=new Motore();
+  return prova(motore.analizza(fen,{depth:12,multipv:4}),20000).catch(()=>null);
+}
+/* perdita in centesimi di pedone della mossa dell'utente rispetto alla migliore; null se il motore non risponde */
+async function giudicaDev(fen,uci,a){
+  try{
+    if(!a||!a.linee.length||!motore)return null;
+    const best=a.linee[0],mia=a.linee.find(x=>x.mosse[0]===uci);
+    if(mia)return {loss:punti(best)-punti(mia),best:best.mosse[0]};
+    const g=new Chess(fen);g.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]});
+    const r2=await prova(motore.analizza(g.fen(),{depth:12}),20000);
+    if(!r2||!r2.linee.length)return null;
+    return {loss:punti(best)+punti(r2.linee[0]),best:best.mosse[0]};
+  }catch(e){return null}
+}
 
 /** «1.e4 e5 2.Cf3» in notazione italiana */
 function testoMosse(mosse,da=0){
@@ -36,7 +55,7 @@ const AIUTO={
   "":"Scegli con quale colore giochi e apri la scheda di un'apertura: trovi l'idea, perché sceglierla, i punti di forza e deboli e la partita spiegata mossa per mossa. Dal pulsante «Aggiungi ai preferiti» la salvi per ripassarla.",
   esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo. Con la ricerca vai dritto a una variante. Dal pulsante «Aggiungi ai preferiti» salvi la linea.",
   preferiti:"I preferiti sono l'elenco delle linee che vuoi sapere a memoria. In ogni posizione tengono una sola mossa tua. Aggiungi linee dalle schede o da Esplora, poi premi «Ripassa ora» per allenarti.",
-  ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa dei preferiti. Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
+  ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa dei preferiti. Ogni tanto l'avversario esce dalla tua linea con un'altra mossa nota: allora la risposta la trovi tu e Stockfish la giudica (e puoi aggiungerla ai preferiti). Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
 };
 export function mount(root,ctx){
   el=root;
@@ -58,7 +77,7 @@ export function mount(root,ctx){
     else vistaScopri(box,cat,sc);
   }).catch(e=>{box.innerHTML=`<p class="lead">Non riesco a caricare i dati delle aperture (${esc(e.message)}). Controlla la connessione e ricarica.</p>`});
 }
-export function unmount(){timers.forEach(clearTimeout);timers=[];if(keyH)window.removeEventListener("keydown",keyH);keyH=null;el=null}
+export function unmount(){timers.forEach(clearTimeout);timers=[];if(motore){motore.chiudi();motore=null};if(keyH)window.removeEventListener("keydown",keyH);keyH=null;el=null}
 
 /* ---------- Scopri: due sezioni separate, «Con il Bianco» e «Con il Nero» ---------- */
 /* Aperture che si giocano con il Nero (difese e sistemi da Nero); tutte le altre sono con il Bianco. */
@@ -267,7 +286,9 @@ function vistaRepertorio(box,cat){
       <span class="ap-bar" title="Padronanza ${Math.round(pad*100)}%"><i style="width:${Math.round(pad*100)}%"></i></span>
       ${sc?`<span class="ap-badge sc">${sc} da ripassare</span>`:`<span class="ap-badge">in regola</span>`}
       <span class="ap-host"><button class="btn ap-mn" data-l="${l.id}" aria-label="Azioni per questa linea">&#8943;</button></span></div>`};
+  const aperte=l=>{const m=new Map();l.forEach(x=>{const f=(x.nome||"Senza nome").split(": ")[0];m.set(f,(m.get(f)||0)+1)});return [...m].map(([f,n])=>`${esc(f)} (${n})`).join(", ")};
   const sez=col=>{const l=rep.linee.filter(x=>x.colore===col);return `<div class="ap-sez">Con il ${col==="w"?"Bianco":"Nero"} · ${l.length} ${l.length===1?"linea":"linee"}</div>
+    ${l.length?`<p class="muted ap-scelte">Le tue aperture: ${aperte(l)}</p>`:""}
     ${l.length?`<div class="ap-righe">${l.map(riga).join("")}</div>`:`<div class="ap-vuoto">Nessuna linea con il ${col==="w"?"Bianco":"Nero"}.</div>`}`};
   const dovute=tutte.filter(c=>S.scaduta(carte[c.chiave],ora)).length;
   box.innerHTML=`<div class="ap-stat"><div><b>${rep.linee.length}</b><span>linee</span></div><div><b>${tutte.length}</b><span>mosse da sapere</span></div><div><b>${dovute}</b><span>da ripassare oggi</span></div></div>
@@ -278,7 +299,8 @@ function vistaRepertorio(box,cat){
       ${scelta("col",[{v:"w",nome:"con il Bianco"},{v:"b",nome:"con il Nero"}],"w")}
       <button class="btn pri" id="gen">Aggiungi</button></div><div id="fb"></div></details>
     ${sez("w")}${sez("b")}`;
-  menu(box.querySelector("#mt"),[{t:"Ripassa tutte le linee, anche quelle non in scadenza",href:"#aperture/ripasso/tutto"},{t:"Scopri altre aperture",href:"#aperture"}]);
+  const sd=store.get("aperture.senzaDeviazioni",false);
+  menu(box.querySelector("#mt"),[{t:"Ripassa tutte le linee, anche quelle non in scadenza",href:"#aperture/ripasso/tutto"},{t:sd?"Riattiva le deviazioni dell'avversario":"Ripassa senza deviazioni dell'avversario",f:()=>{store.set("aperture.senzaDeviazioni",!sd);vistaRepertorio(box,cat)}},{t:"Scopri altre aperture",href:"#aperture"}]);
   box.querySelectorAll(".ap-mn").forEach(b=>{const l=rep.linee.find(x=>x.id===b.dataset.l);
     menu(b,[{t:"Apri in Esplora",href:"#aperture/esplora/"+l.mosse.join(",")},{t:"Elimina dai preferiti",f:()=>{R.rimuovi(rep,l.id);R.salva(rep);vistaRepertorio(box,cat)}}])});
   box.querySelector("#gen").onclick=()=>{
@@ -304,7 +326,8 @@ function vistaRipasso(box,cat,tutto){
     const prox=S.prossimaScadenza(Object.values(carte));
     box.innerHTML=`<div class="ap-vuoto">Hai ripassato tutto. ${prox?`Il prossimo ripasso è il ${new Date(prox).toLocaleDateString("it",{weekday:"long",day:"numeric",month:"long"})}.`:""}
       <div class="actions"><a class="btn pri" href="#aperture/ripasso/tutto">Allenati comunque su tutto</a></div></div>`;return}
-  const res={ok:0,ko:0,linee:0};
+  const res={ok:0,ko:0,linee:0,dev:0,devOk:0};
+  const senzaDev=store.get("aperture.senzaDeviazioni",false);
   box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div><div class="underboard"><span class="turn" id="turn"></span><span id="cnt"></span></div></div>
     <div class="panel" id="pn"></div></div>`;
   const board=new Board(box.querySelector("#bd"),{});
@@ -314,16 +337,59 @@ function vistaRipasso(box,cat,tutto){
     if(li>=coda.length)return fine();
     const l=coda[li],mio=l.colore==="w"?0:1;
     let ply=0,errori=0;
+    const dev=!senzaDev&&Math.random()<0.6?R.deviazione(cat,rep,l):null;
     board.orient=l.colore;board.setFen(new Chess().fen());board.interactive=false;board.arrows=[];
     box.querySelector("#cnt").textContent=`Linea ${li+1} di ${coda.length}`;
     const testa=`<span class="kind">Ripasso</span><h2>${esc(l.nome||"La tua linea")}</h2>
       <div class="ap-miei">${coda.map((_,i)=>`<span class="${i<li?"ok":i===li?"cur":""}"></span>`).join("")}</div>`;
     const msg=(t,cls="info")=>{pn.innerHTML=testa+`<p>Giochi con il <b>${l.colore==="w"?"Bianco":"Nero"}</b>. Trova le mosse dei tuoi preferiti.</p><div class="fb ${cls}">${t}</div><div class="actions" id="act"></div>`};
+    /* l'avversario esce dalla linea: la risposta la giudica Stockfish nel browser */
+    function devia(l,dev){
+      const g=board.game,fen=g.fen(),prima=[...l.mosse.slice(0,dev.ply),dev.san];
+      const nome=nomePosizione(cat,prima);
+      box.querySelector("#turn").innerHTML=`<i style="background:${g.turn()==="w"?"var(--sq-light)":"var(--fg)"}"></i> Tocca a te`;
+      msg(`<b>L'avversario cambia strada</b>: gioca ${it(dev.san)}${nome?` (${esc(nome.it)})`:""}. Non è nella tua linea. Trova la risposta migliore.`);
+      const analisi=analizzaDev(fen);
+      board.interactive=true;board.arrows=[];board.render();
+      board.onMove=async(from,to,mv)=>{
+        board.interactive=false;board.play(from+to+(mv.promotion||""));
+        msg("Controllo la tua mossa con Stockfish…");
+        const uci=from+to+(mv.promotion||"");
+        const r=await giudicaDev(fen,uci,await analisi);
+        if(!el)return;
+        const st=store.get(KD,{n:0,ok:0});st.n++;
+        const buona=r&&r.loss<=120;if(buona){st.ok++;res.devOk++}
+        res.dev++;store.set(KD,st);
+        let testo,cls,aggiungi=null;
+        if(!r){testo=`Non riesco a controllare con Stockfish adesso. Hai giocato ${it(mv.san)}.`;cls="info"}
+        else{
+          const sanB=r.best?new Chess(fen).move({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]}).san:null;
+          if(r.loss<=50){testo=`<b>Ottima risposta.</b> ${it(mv.san)} è tra le migliori secondo Stockfish.`;cls="ok";aggiungi={san:mv.san,t:"Aggiungi la mia risposta ai preferiti"}}
+          else if(r.loss<=120){testo=`<b>Giocabile.</b> ${it(mv.san)} va bene, ma Stockfish preferisce ${it(sanB)}.`;cls="ok";aggiungi={san:mv.san,t:"Aggiungi la mia risposta ai preferiti"}}
+          else{testo=`<b>Qui si perde terreno.</b> Con ${it(mv.san)} la posizione peggiora; Stockfish gioca ${it(sanB)}.`;cls="bad";aggiungi={san:sanB,t:"Aggiungi la risposta di Stockfish ai preferiti"};
+            const mm=new Chess(fen).move({from:r.best.slice(0,2),to:r.best.slice(2,4),promotion:r.best[4]});board.arrows=[[mm.from,mm.to]];board.render()}
+        }
+        msg(testo,cls);
+        const act=pn.querySelector("#act");
+        act.innerHTML=`${aggiungi?`<button class="btn" id="ag">${aggiungi.t}</button>`:""}<button class="btn pri" id="nx">${li+1<coda.length?"Linea successiva &rarr;":"Vedi il risultato"}</button>`;
+        const ag=act.querySelector("#ag");
+        if(ag)ag.onclick=()=>{
+          const nuove=[...prima,aggiungi.san],nv=nomePosizione(cat,nuove);
+          const rp=R.leggi(),r2=R.aggiungi(rp,{colore:l.colore,mosse:nuove,nome:nv?nv.it:l.nome});
+          if(r2.stato==="aggiunta")R.salva(rp);
+          ag.disabled=true;ag.textContent=r2.stato==="aggiunta"?"Aggiunta ai preferiti":"Già nei preferiti";
+        };
+        act.querySelector("#nx").onclick=()=>{li++;linea()};
+        box.querySelector("#turn").textContent="Deviazione";
+      };
+    }
     function passo(){
       if(ply>=l.mosse.length){res.linee++;return finita()}
       const g=board.game;
       box.querySelector("#turn").innerHTML=`<i style="background:${g.turn()==="w"?"var(--sq-light)":"var(--fg)"}"></i> ${ply%2===mio?"Tocca a te":"Risponde l'avversario"}`;
-      if(ply%2!==mio){board.interactive=false;later(()=>{if(!el)return;const m=g.move(l.mosse[ply]);g.undo();board.play(m.from+m.to);ply++;passo()},ply===0?300:550);return}
+      if(ply%2!==mio){board.interactive=false;
+        if(dev&&ply===dev.ply){later(()=>{if(!el)return;const m=g.move(dev.san);g.undo();board.play(m.from+m.to);devia(l,dev)},ply===0?300:550);return}
+        later(()=>{if(!el)return;const m=g.move(l.mosse[ply]);g.undo();board.play(m.from+m.to);ply++;passo()},ply===0?300:550);return}
       const atteso=l.mosse[ply],chiave=l.colore+"|"+epdDi(g),dovuta=tutto||S.scaduta(carte[chiave],ora);
       errori=0;board.interactive=true;board.arrows=[];board.render();
       msg(ply<2?"Fai la prima mossa.":"La tua mossa?");
@@ -354,7 +420,7 @@ function vistaRipasso(box,cat,tutto){
     const prox=S.prossimaScadenza(Object.values(carte));
     const tot=res.ok+res.ko;
     box.innerHTML=`<div class="panel"><span class="kind">Fine del ripasso</span><h2>${res.linee} ${res.linee===1?"linea ripassata":"linee ripassate"}</h2>
-      <div class="ap-stat"><div><b>${tot?Math.round(res.ok/tot*100):0}%</b><span>al primo colpo</span></div><div><b>${res.ok}</b><span>mosse giuste</span></div><div><b>${res.ko}</b><span>da rivedere</span></div></div>
+      <div class="ap-stat"><div><b>${tot?Math.round(res.ok/tot*100):0}%</b><span>al primo colpo</span></div><div><b>${res.ok}</b><span>mosse giuste</span></div><div><b>${res.ko}</b><span>da rivedere</span></div>${res.dev?`<div><b>${res.devOk}/${res.dev}</b><span>deviazioni giuste</span></div>`:""}</div>
       <p>${res.ko?"Le mosse sbagliate tornano già nel prossimo ripasso; quelle giuste si allontanano (1, 3, 7, 14, 30 giorni…).":"Le mosse giuste tornano sempre più di rado: 1, 3, 7, 14, 30 giorni e oltre."}
       ${prox&&!tutto?` Prossimo ripasso: ${new Date(prox).toLocaleDateString("it",{weekday:"long",day:"numeric",month:"long"})}.`:""}</p>
       <div class="actions"><a class="btn pri" href="#aperture/preferiti">Torna ai preferiti</a></div></div>`;
