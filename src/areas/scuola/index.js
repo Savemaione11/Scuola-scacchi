@@ -6,8 +6,12 @@ import {disponibile,carica} from "./lessons/index.js";
 import {startLesson} from "./lesson.js";
 import {proponi} from "../allenamento/api.js";
 import {partitaDaRivedere} from "../gioca/api.js";
+import {sbloccato,superata,haVerifica,completo,verificaPronta,leggi as leggiVerifiche,componi,capitolo,SOGLIA,QUESTE} from "./verifiche.js";
+export {verificaPronta};
 
 export function mount(el,ctx){
+  const mv=/^verifica-(\d+)$/.exec(ctx.sub||"");
+  if(mv){apriVerifica(el,+mv[1]);return}
   const info=TUTTE.find(x=>x.id===ctx.sub);
   if(info&&disponibile(info.id)){apriLezione(el,info);return}
   renderMap(el);
@@ -18,9 +22,17 @@ async function apriLezione(el,info){
   const prossima=prossimaUnita(progress,info.id);
   startLesson(el,unit,{prossima,info});
 }
+async function apriVerifica(el,n){
+  const c=capitolo(n),progress=store.get("scuola.progress",{done:[],reviews:{}});
+  if(!c||!haVerifica(c)||!sbloccato(c,progress)){location.hash="#scuola";return}
+  el.innerHTML='<p class="muted carica" style="padding:24px">Preparo la verifica…</p>';
+  const unit=await componi(n);
+  if(!unit||!el.isConnected)return;
+  startLesson(el,unit,{prossima:null,rifai:()=>apriVerifica(el,n)});
+}
 /* prima unità disponibile non ancora completata, nell'ordine del percorso (saltando `salta`) */
 export function prossimaUnita(progress,salta){
-  const u=TUTTE.find(x=>x.id!==salta&&disponibile(x.id)&&!progress.done.includes(x.id));
+  const u=TUTTE.find(x=>x.id!==salta&&disponibile(x.id)&&!progress.done.includes(x.id)&&sbloccato(capitolo(x.cap),progress));
   return u?{id:u.id,titolo:u.nome,num:u.num,cap:u.cap,capitolo:u.capitolo}:null;
 }
 export function unmount(){}
@@ -67,25 +79,33 @@ function renderMap(app){
   const prossima=prossimaUnita(progress),passo=prossima?store.get("scuola.passo."+prossima.id,0):0;
   const num=Object.fromEntries(TUTTE.map(x=>[x.id,x.num]));
   /* una riga per lezione: numero, titolo e stato. Solo la prossima è piena di colore. */
-  const riga=([nome,id])=>{
+  const riga=([nome,id],bloccato)=>{
+    if(bloccato)return `<li class="lz soon" title="Supera la verifica del capitolo precedente"><span class="lz-n">🔒</span><span class="lz-t">${nome}</span></li>`;
     if(!disponibile(id))return `<li class="lz soon" title="In preparazione"><span class="lz-n">${num[id]}</span><span class="lz-t">${nome}</span><small>presto</small></li>`;
     const d=fatta(id),nx=prossima&&id===prossima.id;
     return `<li><a class="lz${d?' done':nx?' next':''}" href="#scuola/${id}"><span class="lz-n">${d?'✓':num[id]}</span><span class="lz-t">${nome}</span><small>${d?'ripeti':nx?(passo>0?'riprendi':'prossima'):''}</small></a></li>`;
   };
   const capitolo=c=>{
     const ok=c.u.filter(([,id])=>fatta(id)).length,cur=prossima&&prossima.cap===c.n,tutto=ok===c.u.length;
+    const bl=!sbloccato(c,progress),vs=leggiVerifiche()[c.n],succ=CAPITOLI.find(x=>x.n===c.n+1);
+    const prec=CAPITOLI.find(x=>x.n===c.n-1);
+    const verifica=!haVerifica(c)?'':bl?`<p class="vf muted">🔒 Si sblocca superando la <a href="#scuola/verifica-${prec.n}">verifica del capitolo ${prec.n}</a>.</p>`
+      :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} domande dalle lezioni, da ${Math.ceil(QUESTE*SOGLIA)} giuste${succ?` per sbloccare il capitolo ${succ.n}`:' per completare il percorso'}${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
+      <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
     const da=num[c.u[0][1]],a=num[c.u[c.u.length-1][1]];
-    return `<details class="cap${cur?' cur':''}${tutto?' fatto':''}"${cur?' open':''}><summary>
-      <span class="cap-n">${tutto?'✓':c.n}</span>
+    return `<details class="cap${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}"${cur?' open':''}><summary>
+      <span class="cap-n">${bl?'🔒':tutto?'✓':c.n}</span>
       <span class="cap-t"><h3>${c.t}</h3><p>${c.d}</p><span class="cap-bar"><i style="width:${ok/c.u.length*100}%"></i></span></span>
       <small>Lezioni ${da}–${a}<b>${ok}/${c.u.length}</b></small></summary>
-      <ol class="lzs">${c.u.map(riga).join('')}</ol></details>`;
+      <ol class="lzs">${c.u.map(u=>riga(u,bl)).join('')}</ol>${verifica}</details>`;
   };
   app.innerHTML=`<section class="sc-top"><h1>Scuola</h1>
     <div class="sc-avanz"><span class="cap-bar"><i style="width:${done/tot*100}%"></i></span><span><b>${done}/${tot}</b> lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?'o':'i'} oggi</a>`:''}</span></div></section>
    ${prossima?`<a class="sc-next" href="#scuola/${prossima.id}"><span class="sc-k">${passo>0?'Riprendi':'Prossima lezione'} · Capitolo ${prossima.cap}, ${prossima.capitolo}</span>
      <span class="sc-tt"><span class="lz-n">${prossima.num}</span><b>${prossima.titolo}</b></span><span class="btn pri big">${passo>0?'Riprendi':'Inizia'} &rarr;</span></a>`
+    :verificaPronta(progress)?(v=>`<a class="sc-next" href="#scuola/${v.id}"><span class="sc-k">Capitolo ${v.cap}, ${v.capitolo}</span>
+     <span class="sc-tt"><b>${v.titolo}</b></span><span class="btn pri big">Inizia &rarr;</span></a>`)(verificaPronta(progress))
     :`<div class="sc-next fine"><b>Hai completato tutte le lezioni.</b><span class="muted">Ora ripassa e allenati: le lezioni restano qui sotto da ripetere.</span></div>`}
-   <details class="info"><summary>Come funziona il percorso</summary><div><p>Un unico percorso, dalle regole al gioco da maestro, diviso in <b>${CAPITOLI.length} capitoli</b> di difficoltà crescente. Le lezioni sono numerate e vanno fatte in ordine: ognuna ha dieci passi, con teoria, esercizi guidati, una partita storica e una verifica.</p><p>La lezione colorata è la <b>prossima</b>; quelle con la spunta sono completate e puoi ripeterle quando vuoi.</p><p>Quello che sbagli torna nel <b>ripasso</b> al momento giusto.</p></div></details>
+   <details class="info"><summary>Come funziona il percorso</summary><div><p>Un unico percorso, dalle regole al gioco da maestro, diviso in <b>${CAPITOLI.length} capitoli</b> di difficoltà crescente. Le lezioni sono numerate e vanno fatte in ordine: ognuna ha dieci passi, con teoria, esercizi guidati, una partita storica e una verifica.</p><p>La lezione colorata è la <b>prossima</b>; quelle con la spunta sono completate e puoi ripeterle quando vuoi.</p><p>Alla fine di ogni capitolo c'è una <b>verifica</b>: superandola si sblocca il capitolo dopo. Quello che sbagli torna nel <b>ripasso</b> al momento giusto.</p></div></details>
    <div class="caps">${CAPITOLI.map(capitolo).join('')}</div>`;
 }

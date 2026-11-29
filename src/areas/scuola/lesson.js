@@ -9,6 +9,9 @@ import {it} from "../../core/notation.js";
 import {img3d} from "../../core/icons.js";
 import {registraUnita} from "../allenamento/api.js";
 import {menu as tendina} from '../../core/menu.js';
+import {registra as registraVerifica,SOGLIA,capitolo} from "./verifiche.js";
+import {TUTTE} from "./curriculum.js";
+import {disponibile} from "./lessons/index.js";
 const $=s=>document.querySelector(s);
 const INIZIO='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 let app=null;
@@ -22,7 +25,7 @@ export function startLesson(el,unit,ctx={}){
   app=el;U=unit;X=ctx;STEPS=unit.passi;progress=store.get("scuola.progress",{done:[],reviews:{}});
   L={i:0,results:{},board:null};
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
-  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div>${X.info?`<div class="eyebrow">Lezione ${X.info.num} · Capitolo ${X.info.cap}, ${X.info.capitolo}</div>`:''}<h1>${U.titolo}</h1></div></div>
+  app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div>${U.verifica?`<div class="eyebrow">Verifica · Capitolo ${U.verifica.cap}</div>`:X.info?`<div class="eyebrow">Lezione ${X.info.num} · Capitolo ${X.info.cap}, ${X.info.capitolo}</div>`:''}<h1>${U.titolo}</h1></div></div>
    <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span>${tendina('Aiuto','<div class="mnu-p"><p>Dieci passi: spiegazione, esempi, esercizi con aiuto, una partita storica e la verifica.</p><p>Muovi i pezzi trascinandoli, o toccando il pezzo e poi la casa. Se sbagli ti spiego perché. Per tornare a un passo usa l\'elenco dei passi.</p></div>','dx up')}<button class="btn" id="snd" aria-pressed="${Sound.on}" style="padding:4px 10px;font-size:13px">${Sound.on?'Suoni attivi':'Suoni spenti'}</button></div></div>
    <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
@@ -146,6 +149,7 @@ function verify(s,P,head){
   run();
 }
 function summary(P,head){
+  if(U.verifica)return riepilogoVerifica(P,head);
   const idx=STEPS.map((s,i)=>[s,i]).filter(([s])=>s.type==='click'||s.type==='play');
   const practice=idx.map(([,i])=>L.results[i]);const pOk=practice.filter(Boolean).length;
   const ver=STEPS.find(s=>s.type==='verify');
@@ -168,4 +172,33 @@ function summary(P,head){
     ${tema?`<a class="btn" href="#allenamento/tema/${tema}" style="text-decoration:none">Puzzle su questo tema</a>`:''}
     <button class="btn" id="again">Ripeti la lezione</button></div>`;
   $('#again').onclick=()=>startLesson(app,U,X);
+}
+
+/* Riepilogo della verifica di capitolo: esito, capitolo sbloccato e lezioni da rivedere (tornano nel ripasso). */
+function riepilogoVerifica(P,head){
+  const ver=STEPS.find(s=>s.type==='verify'),v=L.verify||[],su=ver.items.length,punti=v.filter(Boolean).length;
+  const n=U.verifica.cap;
+  if(L.esitoVerifica===undefined)L.esitoVerifica=registraVerifica(n,punti,su);
+  const ok=L.esitoVerifica;
+  const sbagliate={};
+  ver.items.forEach((q,i)=>{if(v[i]===false)(sbagliate[q._lez]=sbagliate[q._lez]||[]).push(q)});
+  const progress=store.get("scuola.progress",{done:[],reviews:{}});
+  const rivedere=Object.keys(sbagliate).map(id=>{
+    const info=TUTTE.find(x=>x.id===id);
+    if(L.ripasso)return {id,nome:U.verifica.lezioni[id].nome,num:info&&info.num,skill:[...new Set(sbagliate[id].map(q=>q.skill).filter(Boolean))]};
+    const tot=ver.items.filter(q=>q._lez===id).length,giuste=tot-sbagliate[id].length;
+    let scad;try{scad=registraUnita(id,U.verifica.lezioni[id].temi,giuste/tot)}catch(e){scad=Date.now()+864e5}
+    progress.reviews[id]=Math.min(scad,progress.reviews[id]||scad);
+    return {id,nome:U.verifica.lezioni[id].nome,num:info&&info.num,skill:[...new Set(sbagliate[id].map(q=>q.skill).filter(Boolean))]};
+  });
+  L.ripasso=true;store.set('scuola.progress',progress);
+  const prossimo=capitolo(n+1),primaLez=prossimo&&prossimo.u.find(([,id])=>disponibile(id));
+  const c=U.copertina||{};resetBoard(c.fen||INIZIO,c.orient);L.board.arrows=[];L.board.hl=[];L.board.render();
+  P.innerHTML=head+`<div class="done">${img3d('trofeo','i3d md')}<p>${ok?'Verifica superata!':'Non ci siamo ancora.'}</p></div>
+   <div class="summary"><div><b>${punti}/${su}</b><span>risposte giuste al primo colpo</span></div><div><b>${Math.ceil(su*SOGLIA)}</b><span>per superarla</span></div></div>
+   <div class="callout">${ok?(prossimo?`<b>Capitolo ${prossimo.n} sbloccato: ${prossimo.t}.</b>`:'<b>Hai superato anche l\'ultima verifica.</b>'):'<b>Per sbloccare il capitolo dopo servono almeno '+Math.ceil(su*SOGLIA)+' risposte giuste.</b> Le domande cambiano a ogni tentativo.'}
+    ${rivedere.length?`<br>Da rivedere (tornano nel ripasso): ${rivedere.map(r=>`<a href="#scuola/${r.id}">${r.num?'Lezione '+r.num+', ':''}${r.nome}</a>${r.skill.length?' ('+r.skill.join('; ')+')':''}`).join(' · ')}.`:'<br>Nessun errore: ottimo lavoro.'}</div>
+   <div class="actions">${ok&&primaLez?`<a class="btn pri" href="#scuola/${primaLez[1]}" style="text-decoration:none">Inizia il capitolo ${prossimo.n}</a>`:`<a class="btn pri" href="#scuola" style="text-decoration:none">Torna alla Scuola</a>`}
+    <button class="btn" id="again">${ok?'Rifai la verifica':'Riprova'}</button></div>`;
+  $('#again').onclick=()=>X.rifai&&X.rifai();
 }

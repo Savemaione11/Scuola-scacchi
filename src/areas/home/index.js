@@ -8,7 +8,7 @@ import {Chess} from "chess.js";
 import {img3d} from "../../core/icons.js";
 import {TUTTE,CAPITOLI} from "../scuola/curriculum.js";
 import {traguardi,vetrina,festeggia} from "./traguardi.js";
-import {prossimaUnita,componiSessione} from "../scuola/index.js";
+import {prossimaUnita,componiSessione,verificaPronta} from "../scuola/index.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
@@ -45,6 +45,7 @@ export function mount(el){
   const {n:giorni,giorni:elenco}=serie();
   const prossima=prossimaUnita(progress);
   const unita=prossima?TUTTE.find(u=>u.id===prossima.id):null;
+  const vf=unita?null:verificaPronta(progress);
   const passo=unita?store.get("scuola.passo."+unita.id,0):0;
   const fatte=progress.done.length,tot=TUTTE.length;
   const cap=unita?CAPITOLI.find(c=>c.n===unita.cap):null;
@@ -57,11 +58,11 @@ export function mount(el){
     <section class="card hm-lez">
      <div class="miniboard boardbox" id="hmMini" aria-hidden="true"></div>
      <div class="hm-corpo">
-      <p class="hm-ora">${unita?(passo>0?"Riprendi da qui":"Ora tocca a te"):"Percorso completato"}</p>
-      <h2>${unita?esc(unita.nome):"Hai finito tutte le lezioni"}</h2>
-      <p class="muted">${unita?`Lezione ${unita.num} · ${esc(unita.capitolo)}`:"Ripassa e allenati per non perdere la mano."}</p>
+      <p class="hm-ora">${unita?(passo>0?"Riprendi da qui":"Ora tocca a te"):vf?"Ora tocca a te":"Percorso completato"}</p>
+      <h2>${unita?esc(unita.nome):vf?esc(vf.titolo):"Hai finito tutte le lezioni"}</h2>
+      <p class="muted">${unita?`Lezione ${unita.num} · ${esc(unita.capitolo)}`:vf?`Capitolo ${vf.cap} · ${esc(vf.capitolo)}: supera la verifica per sbloccare il capitolo dopo`:"Ripassa e allenati per non perdere la mano."}</p>
       ${cap?`<div class="hm-cap" title="Lezioni del capitolo completate"><span class="bar"><i style="width:${capFatte/cap.u.length*100}%"></i></span><span>${capFatte}/${cap.u.length}</span></div>`:""}
-      <a class="btn pri big" href="${unita?"#scuola/"+unita.id:"#allenamento"}">${unita?(passo>0?"Riprendi la lezione":"Inizia la lezione"):"Vai all'Allenamento"} <span aria-hidden="true">→</span></a>
+      <a class="btn pri big" href="${unita?"#scuola/"+unita.id:vf?"#scuola/"+vf.id:"#allenamento"}">${unita?(passo>0?"Riprendi la lezione":"Inizia la lezione"):vf?"Inizia la verifica":"Vai all'Allenamento"} <span aria-hidden="true">→</span></a>
      </div>
     </section>
     <section class="card hm-puz" id="hmPuz"><p class="muted carica">Carico il puzzle del giorno…</p></section>
