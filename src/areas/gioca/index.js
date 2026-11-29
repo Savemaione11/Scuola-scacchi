@@ -17,6 +17,7 @@ import { interroga as interrogaTb, inverti as invertiTb } from "./tablebase.js";
 import { finaliDaGiocare, apertureDaGiocare, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
 import { parere, parereHtml } from "./maestro.js";
 import { disponibile } from "../scuola/lessons/index.js";
+import { htmlSfida, attivaSfida, apriOnline, chiudiOnline } from "./online.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -70,10 +71,13 @@ export function mount(root, ctx) {
   if (rich?.tipo === "gioca") return menu(rich);
   // #gioca/rivedi/<id>: apre la revisione di una partita salvata (da Oggi o dal Profilo)
   const [a, id] = String(ctx?.sub || "").split("/");
+  // #gioca/online/<codice>: partita con un amico (il link che si manda)
+  if (a === "online" && id) return apriOnline(el, decodeURIComponent(id), depOnline());
   if (a === "rivedi" && id) { const p = partite().find((x) => x.id === decodeURIComponent(id)); if (p) { history.replaceState(null, "", "#gioca"); return apriRevisione(p); } }
   menu();
 }
-export function unmount() { vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", [p, ...partite()].slice(0, 40)), indietro: () => { location.hash = "#gioca"; } });
+export function unmount() { chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
@@ -126,6 +130,7 @@ function menu(rich = null) {
       </div>
     </div>
     ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
+    ${htmlSfida(TEMPI)}
     <details class="panel" id="importa">
       <summary>Importa le tue partite <small>da Lichess, Chess.com o PGN</small></summary>
       <div class="grid2" style="margin-top:0">
@@ -139,6 +144,7 @@ function menu(rich = null) {
       <div class="lista" id="trovate"></div>
     </details>
   </div>`;
+  attivaSfida($("#amico"), TEMPI);
   const aggDesc = () => { $("#oppd").textContent = AVVERSARI.find((a) => a.id === sc.opp)?.d || ""; };
   aggDesc();
   const chips = (sel, chiave) => $(sel).addEventListener("click", (e) => {
@@ -299,7 +305,7 @@ function pannelloPartita(G, t) {
     <div class="moves" id="mv">${listaMosse(G)}</div>
     <div class="comment" id="com" aria-live="polite">${G.nota || "Muovi trascinando un pezzo o toccandolo e poi toccando la casa di arrivo."}</div>
     <div class="actions">
-      ${G.finita ? `<button class="btn pri" id="riv">Rivedi la partita</button><button class="btn" id="nuova">Nuova partita</button>` : `
+      ${G.finita ? `<button class="btn pri" id="riv">Rivedi la partita</button><button class="btn" id="nuovap">Nuova partita</button>` : `
       <button class="btn" id="sugg" ${G.pensa ? "disabled" : ""}>Suggerimento</button>
       ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
     </div>
@@ -311,7 +317,7 @@ function pannelloPartita(G, t) {
   $("#qperche")?.addEventListener("click", () => qPerche(G, t));
   if (G.finita) {
     $("#riv").onclick = () => apriRevisione(G.salvata);
-    $("#nuova").onclick = () => menu();
+    $("#nuovap").onclick = () => menu();
   } else {
     $("#sugg").onclick = () => suggerimento(G, t);
     $("#annulla").onclick = () => annulla(G, t);
