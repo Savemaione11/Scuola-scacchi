@@ -156,7 +156,7 @@ function gioca(id, st, dep, mio) {
   const tok = archivio()[id]?.tok;
   const tu = st.tu;
   dep.layout(`Con ${esc(st.nomi[tu === "w" ? "b" : "w"] || "un amico")}`, true);
-  const S = { id, tok, tu, st, dep, mio, mosse: [], offset: 0, errori: 0, inVolo: false, salvata: false, offerta: false, avviso: "", ultimaForzatura: 0 };
+  const S = { id, tok, tu, st, dep, mio, mosse: [], offset: 0, errori: 0, inVolo: false, salvata: false, offerta: false, avviso: "", ultimaForzatura: 0, tempiLoc: [], mioDa: null };
   G = S;
   const iniz = st.fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   S.inizio = iniz;
@@ -219,6 +219,8 @@ function applica(S, r, primo = false) {
   if (!r.patta) S.offerta = false;
   b.arrows = [];
   b.interactive = r.completa && !r.ris && r.turno === S.tu && !S.inVolo;
+  // riserva per «Il tuo tempo» se il server non manda i tempi (Worker non aggiornato): da quando vedo il mio turno
+  if (b.interactive && S.mioDa == null) S.mioDa = Date.now();
   b.sel = null; b.render();
   if (r.ris && !S.finita) fine(S);
   pannello(S);
@@ -263,6 +265,8 @@ async function muoviIo(S, da, a) {
   const uci = da + a + (mv.promotion ? "q" : "");
   const n = S.mosse.length;
   b.play(uci); S.mosse.push(uci); b.interactive = false; b.sel = null; b.render();
+  if (S.mioDa != null) S.tempiLoc[n] = (Date.now() - S.mioDa) / 1000;
+  S.mioDa = null;
   // fine partita sulla scacchiera: la dichiara chi ha mosso, insieme alla mossa
   const g = b.game; let motivo = null;
   if (g.in_checkmate()) motivo = "matto"; else if (g.in_stalemate()) motivo = "stallo"; else if (g.insufficient_material()) motivo = "materiale";
@@ -278,6 +282,7 @@ async function muoviIo(S, da, a) {
     // mossa non arrivata: si toglie e si riprova a sincronizzare
     S.avviso = "La mossa non è arrivata: riprova.";
     ricostruisci(S, S.mosse.slice(0, n)); b.interactive = true; b.render();
+    delete S.tempiLoc[n]; S.mioDa = Date.now();
     pannello(S);
   }
   if (!S.finita) sonda(S, intervallo(S));
@@ -320,9 +325,23 @@ function fine(S) {
   ricorda(S.id, { fine: true });
   if (S.st.motivo === "annullata" || S.mosse.length < 2) return;
   const altro = avversario(S), cont = S.tu === "w" ? ["Tu", altro] : [altro, "Tu"];
-  const p = { id: `o-${S.id}`, bianco: cont[0], nero: cont[1], mosse: S.mosse.slice(), fenIniziale: S.st.fen || undefined, risultato: S.st.ris, data: new Date().toISOString().slice(0, 10), origine: "Online", mio: S.tu };
+  const p = { id: `o-${S.id}`, bianco: cont[0], nero: cont[1], mosse: S.mosse.slice(), fenIniziale: S.st.fen || undefined, risultato: S.st.ris, data: new Date().toISOString().slice(0, 10), origine: "Online", mio: S.tu, ...tempiPartita(S) };
   S.salvata = p;
   if (!S.dep.partite().some((x) => x.id === p.id)) S.dep.salvaPartita(p);
+}
+
+/* Secondi per mossa da salvare con la partita (per «Il tuo tempo» nella revisione).
+   Prima scelta: i tempi del server, che sono quelli scalati dall'orologio. Se il server è vecchio e non li manda,
+   quelli misurati qui per le mie mosse (le altre restano vuote: la revisione guarda solo le mie). */
+function tempiPartita(S) {
+  const st = S.st, n = S.mosse.length;
+  const dalServer = Array.isArray(st.tempi) && st.tempi.length === n;
+  const tempi = Array.from({ length: n }, (_, i) => {
+    const t = dalServer ? st.tempi[i] : S.tempiLoc[i];
+    return Number.isFinite(t) ? Math.round(t) : null;
+  });
+  if (!tempi.some((t) => t != null)) return {};
+  return { tempi, cadenza: st.minuti ? `${st.minuti}+${st.inc || 0}` : "inf", perTempo: st.motivo === "tempo" };
 }
 
 /* ---------- pannello ---------- */

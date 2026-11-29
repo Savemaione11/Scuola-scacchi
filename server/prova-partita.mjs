@@ -70,10 +70,35 @@ await chiama({ az: "muovi", id: q.id, tok: B, n: 1, uci: "e7e5" });
 sq.prepare("UPDATE partite SET ts = ts - 61000 WHERE id = ?").run(q.id);   // passano 61 s
 q = await chiama({ az: "stato", id: q.id, tok: B }); assert.equal(q.ris, "0-1"); assert.equal(q.motivo, "tempo");
 
+// tempi per mossa: secondi trascorsi dall'ultima mossa, misurati dal server
+q = await chiama({ az: "crea", tok: A, minuti: 5, inc: 0, colore: "w" });
+await chiama({ az: "entra", id: q.id, tok: B });
+sq.prepare("UPDATE partite SET ts = ts - 4000 WHERE id = ?").run(q.id);
+await chiama({ az: "muovi", id: q.id, tok: A, n: 0, uci: "e2e4" });
+sq.prepare("UPDATE partite SET ts = ts - 12500 WHERE id = ?").run(q.id);
+q = await chiama({ az: "muovi", id: q.id, tok: B, n: 1, uci: "e7e5" });
+assert.equal(q.tempi.length, 2); assert.ok(Math.abs(q.tempi[0] - 4) < 0.5 && Math.abs(q.tempi[1] - 12.5) < 0.5, String(q.tempi));
+q = await chiama({ az: "muovi", id: q.id, tok: B, n: 2, uci: "g1f3" }); assert.equal(q.rifiutata, true); assert.equal(q.tempi.length, 2);
+
 // partita che parte da una posizione con il Nero al tratto
 q = await chiama({ az: "crea", tok: A, minuti: 0, colore: "w", fen: "8/8/8/4k3/8/8/8/3QK3 b - - 0 1" });
 assert.equal(q.turno, "b");
 // id sbagliato / assente
 p = await chiama({ az: "stato", id: "zzzzzzzz" }); assert.equal(p.stato, 404);
 p = await chiama({ az: "stato", id: "no" }); assert.equal(p.stato, 400);
+
+// database creato dal Worker vecchio (senza la colonna «tempi»): si aggiunge da sola, le mosse vecchie hanno tempo sconosciuto
+{
+  const { creaDb: crea2 } = await import("./d1-finto.mjs");
+  const env2 = { DB: crea2() };
+  env2.DB.sq.exec("CREATE TABLE partite (id TEXT PRIMARY KEY, creata INTEGER NOT NULL, agg INTEGER NOT NULL, tok_w TEXT, tok_b TEXT, nome_w TEXT, nome_b TEXT, visto_w INTEGER NOT NULL DEFAULT 0, visto_b INTEGER NOT NULL DEFAULT 0, minuti INTEGER NOT NULL DEFAULT 0, inc INTEGER NOT NULL DEFAULT 0, fen TEXT, mosse TEXT NOT NULL DEFAULT '', ms_w INTEGER NOT NULL DEFAULT 0, ms_b INTEGER NOT NULL DEFAULT 0, ts INTEGER NOT NULL DEFAULT 0, patta TEXT, ris TEXT, motivo TEXT, rev INTEGER NOT NULL DEFAULT 1)");
+  const t = Date.now();
+  env2.DB.sq.prepare("INSERT INTO partite (id, creata, agg, tok_w, tok_b, nome_w, nome_b, minuti, mosse, ms_w, ms_b, ts) VALUES ('abcdefgh', ?, ?, ?, ?, 'a', 'b', 5, 'e2e4', 300000, 300000, ?)").run(t, t, A, B, t - 3000);
+  // il modulo tiene in memoria «già preparato»: qui serve un'istanza nuova del Worker
+  const w2 = (await import("./sinc-worker.js?vecchio")).default;
+  const c2 = async (corpo) => (await w2.fetch(new Request("https://x/partita", { method: "POST", headers: { Origin: "http://localhost:5173" }, body: JSON.stringify(corpo) }), env2)).json();
+  let v = await c2({ az: "stato", id: "abcdefgh", tok: A }); assert.deepEqual(v.tempi, []);
+  v = await c2({ az: "muovi", id: "abcdefgh", tok: B, n: 1, uci: "e7e5" });
+  assert.equal(v.tempi.length, 2); assert.equal(v.tempi[0], null); assert.ok(Math.abs(v.tempi[1] - 3) < 0.5);
+}
 console.log("Partite online: tutte le prove superate.");
