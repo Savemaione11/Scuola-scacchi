@@ -1,6 +1,6 @@
-/* Unità «Calcolo alla Dvoretsky» (livello 6). */
+/* Unità «Calcolo profondo» (livello 6). */
 const Z='8/8/5k2/3p3p/3P3P/5K2/8/8 w - - 5 54';
-export default {id:'dvoretsky',livello:6,titolo:'Calcolo alla Dvoretsky',temi:['zugzwang','quietMove'],
+export default {id:'dvoretsky',livello:6,titolo:'Calcolo profondo',temi:['zugzwang','quietMove'],
  copertina:{fen:Z,arrows:[['f3','f4']],hl:['f4']},
  passi:[
  {kind:'Teoria',title:'Pensare come un maestro',type:'theory',fen:Z,arrows:[['f3','f4']],hl:['f4'],
