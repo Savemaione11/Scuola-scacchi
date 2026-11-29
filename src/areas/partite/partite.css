@@ -2,3 +2,7 @@
 .pt-anni{font-style:normal;font-family:var(--font-body);font-size:calc(13px*var(--k));font-weight:600;color:var(--muted);white-space:nowrap}
 .pt .bk-sec p .pt-anni{margin-left:4px}
 .pt .bk-hero h1 .h1i{width:auto;height:auto;font-size:.85em;vertical-align:0}
+/* introduzione dell'epoca: testo a blocchi della Biblioteca, con i diagrammi */
+details.info.pt-periodo>.bk-read{color:var(--fg);line-height:1.7;max-width:72ch}
+details.info.pt-periodo>.bk-read p{margin:0 0 1.1em}
+details.info.pt-periodo>.bk-read .bk-fig .bk-fc{margin:0}
