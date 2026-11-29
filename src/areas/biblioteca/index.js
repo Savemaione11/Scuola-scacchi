@@ -52,9 +52,9 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
   return el.querySelector(".bk-main");
 }
 
-/* ---------- Panoramica: ricerca, «riprendi da qui» e le sezioni in riquadri grandi ---------- */
+/* ---------- Panoramica: ricerca, «riprendi da qui» (solo l'ultimo argomento aperto) e le sezioni in riquadri grandi ---------- */
 function panoramica(el,D){
-  const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,8);
+  const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   const main=guscio(el,D,"home",`
    <header class="bk-hero"><h1>Biblioteca</h1>
     <label class="bk-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Cerca un argomento: inchiodatura, Lucena, pedone isolato…" autocomplete="off"></label>
