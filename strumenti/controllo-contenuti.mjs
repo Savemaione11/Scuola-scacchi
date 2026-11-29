@@ -27,7 +27,7 @@ const imp=f=>import(pathToFileURL(path.join(R,f)).href);
 const {CAPITOLI,TUTTE}=await imp("src/areas/scuola/curriculum.js");
 const {SEZIONI,sezioneDi,FUORI}=await imp("src/areas/biblioteca/sezioni.js");
 const LEZ={};
-for(const f of fs.readdirSync(path.join(R,"src/areas/scuola/lessons")).filter(f=>f.endsWith(".js"))){
+for(const f of fs.readdirSync(path.join(R,"src/areas/scuola/lessons")).filter(f=>f.endsWith(".js")&&f!=="index.js")){
   try{LEZ[f.slice(0,-3)]=(await imp("src/areas/scuola/lessons/"+f)).default}catch(e){segnala("lezioni non caricabili",`${f}: ${e.message}`)}
 }
 const per=Object.fromEntries(A.map(a=>[a.id,a]));
@@ -161,8 +161,12 @@ const nelPercorso=TUTTE.map(x=>x.id);
 nelPercorso.forEach((id,i)=>{if(!LEZ[id])segnala("3. lezioni del percorso senza file",id);if(nelPercorso.indexOf(id)!==i)segnala("3. lezioni ripetute nel percorso",id)});
 for(const id of Object.keys(LEZ))if(!nelPercorso.includes(id))segnala("3. lezioni fuori dal percorso",id);
 conta("lezioni nel percorso",nelPercorso.length);conta("capitoli",CAPITOLI.length);
+/* una lezione viene dopo le lezioni che sono prerequisiti della voce con lo stesso id */
+const numLez=Object.fromEntries(TUTTE.map(x=>[x.id,x.num]));
+for(const x of TUTTE)for(const q of per[x.id]?.prerequisiti||[])
+  if(numLez[q]&&numLez[q]>x.num)segnala("3. lezione prima del suo prerequisito",`${x.num}. ${x.id} prima di ${numLez[q]}. ${q}`);
 /* livello delle lezioni lungo il percorso: segnala salti all'indietro di 2 o più */
-for(let i=1;i<TUTTE.length;i++){const a=TUTTE[i-1],b=TUTTE[i];if(a.livello-b.livello>=2)segnala("3. lezioni più facili dopo più difficili",`${b.num}. ${b.id} (liv. ${b.livello}) dopo ${a.num}. ${a.id} (liv. ${a.livello})`)}
+for(let i=1;i<TUTTE.length;i++){const a=TUTTE[i-1],b=TUTTE[i];if(a.livello-b.livello>=2)segnala("3. (informativo) lezioni più facili dopo più difficili",`${b.num}. ${b.id} (liv. ${b.livello}) dopo ${a.num}. ${a.id} (liv. ${a.livello})`)}
 
 /* ---------- 4. diagrammi, mosse e testi brevi ---------- */
 const valida=(fen,dove)=>{const v=new Chess().validate_fen(fen);if(!v.valid){segnala("4. FEN non valide",`${dove}: ${fen} (${v.error})`);return false}return true};
