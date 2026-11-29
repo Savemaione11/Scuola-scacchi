@@ -20,7 +20,7 @@ export async function mount(el,ctx){
   if(pagina==="partite")return location.replace("#partite"+(id?"/"+id:""));
   if(pagina==="partita")return location.replace("#partite/p/"+id);
   if(pagina==="mappa"||pagina==="argomenti")return location.replace(id?"#biblioteca/s/"+id:"#biblioteca");
-  el.innerHTML=`<section class="bib"><p class="muted">Apro la biblioteca…</p></section>`;
+  el.innerHTML=`<section class="bib"><p class="muted carica">Apro la biblioteca…</p></section>`;
   let D;
   try{D=await carica()}catch(e){el.innerHTML=`<section class="bib"><h1>Biblioteca</h1><p class="muted">Impossibile caricare la biblioteca. Controlla la connessione e riprova.</p></section>`;return}
   if(!el.isConnected)return;

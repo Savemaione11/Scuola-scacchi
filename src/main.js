@@ -17,6 +17,9 @@ import {avviso} from "./core/avviso.js";
 import {avviaSinc} from "./core/sinc.js";
 import {benvenuto} from "./core/benvenuto.js";
 import {store} from "./core/store.js";
+import {applicaTesto} from "./core/testo.js";
+
+applicaTesto();
 
 /* Scorciatoia sempre visibile nella barra laterale (PC): la prossima lezione, da qualunque pagina. */
 const sideNext=document.createElement("a");sideNext.className="side-next";sideNext.hidden=true;

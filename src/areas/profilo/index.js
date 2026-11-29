@@ -5,6 +5,7 @@ import {store} from "../../core/store.js";
 import {menu} from "../../core/menu.js";
 import {pezzoUrl} from "../../core/pezzi.js";
 import {Sound} from "../../core/sound.js";
+import {DIMENSIONI,dimensioneTesto,impostaTesto} from "../../core/testo.js";
 import {avviso} from "../../core/avviso.js";
 import * as B from "../../core/backup.js";
 import * as O from "../../core/offline.js";
@@ -272,17 +273,23 @@ function impostazioni(){
     <p>Se la <b>installi</b>, la trovi tra le app con la sua icona e si apre a schermo intero.</p>
   </div></details>
   <div class="pf-box">
+    <h2>Testo</h2>
+    <div class="pf-seg" role="radiogroup" aria-label="Dimensione del testo">${DIMENSIONI.map(([v,n])=>`<button type="button" role="radio" data-testo="${v}" aria-checked="${v===dimensioneTesto()}">${n}</button>`).join("")}</div>
+    <p class="muted pf-small">Ingrandisce tutti i testi dell'app; scacchiere e pulsanti restano al loro posto.</p>
+  </div>
+  <div class="pf-box">
     <h2>Suoni</h2>
     <div class="pf-set"><span>Suoni delle mosse</span><button type="button" class="pf-sw" id="pfSnd" role="switch" aria-checked="${Sound.on}"><i></i></button></div>
     <div class="pf-set"><label for="pfVol">Volume</label><input type="range" id="pfVol" min="0" max="1" step="0.05" value="${Sound.volume}"${Sound.on?"":" disabled"}><button type="button" class="btn" id="pfProva"${Sound.on?"":" disabled"}>Prova</button></div>
     <p class="muted pf-small">Suono di legno registrato (Kenney, pubblico dominio).</p>
   </div>
-  <div class="pf-box" id="pfOff"><h2>Senza Internet</h2><p class="muted">Controllo cosa è già sul dispositivo…</p></div>
+  <div class="pf-box" id="pfOff"><h2>Senza Internet</h2><p class="muted carica">Controllo cosa è già sul dispositivo…</p></div>
   <div class="pf-box" id="pfApp"></div>`;
 }
 
 function legaImpostazioni(){
   const $=s=>el.querySelector(s);
+  el.querySelectorAll("[data-testo]").forEach(b=>b.onclick=()=>{impostaTesto(b.dataset.testo);el.querySelectorAll("[data-testo]").forEach(x=>x.setAttribute("aria-checked",x===b))});
   $("#pfSnd").onclick=e=>{const on=!Sound.on;Sound.attiva(on);e.currentTarget.setAttribute("aria-checked",on);$("#pfVol").disabled=!on;$("#pfProva").disabled=!on;if(on)Sound.play("move")};
   $("#pfVol").oninput=e=>Sound.regola(+e.target.value);
   $("#pfVol").onchange=()=>Sound.play("move");

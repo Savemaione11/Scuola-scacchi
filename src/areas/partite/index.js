@@ -20,7 +20,7 @@ const dellEpoca=(D,e)=>D.partite.filter(p=>epocaDi(p.anno)?.id===e.id).sort((a,b
 
 export async function mount(el,ctx){
   const [pagina,id]=(ctx.sub||"").split("/");
-  el.innerHTML=`<section class="bib"><p class="muted">Apro l'archivio delle partite…</p></section>`;
+  el.innerHTML=`<section class="bib"><p class="muted carica">Apro l'archivio delle partite…</p></section>`;
   let D;
   try{D=await carica()}catch(e){el.innerHTML=`<section class="bib"><h1>Partite</h1><p class="muted">Impossibile caricare le partite. Controlla la connessione e riprova.</p></section>`;return}
   if(!el.isConnected)return;

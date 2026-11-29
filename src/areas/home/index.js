@@ -64,7 +64,7 @@ export function mount(el){
       <a class="btn pri big" href="${unita?"#scuola/"+unita.id:"#allenamento"}">${unita?(passo>0?"Riprendi la lezione":"Inizia la lezione"):"Vai all'Allenamento"} <span aria-hidden="true">→</span></a>
      </div>
     </section>
-    <section class="card hm-puz" id="hmPuz"><p class="muted">Carico il puzzle del giorno…</p></section>
+    <section class="card hm-puz" id="hmPuz"><p class="muted carica">Carico il puzzle del giorno…</p></section>
     <section class="card hm-serie">
      <div class="hm-sett" aria-label="La tua settimana">${settimana(elenco).map(g=>`<span class="${g.on?"on":""}${g.oggi?" oggi":""}"><i></i>${g.l.toUpperCase()}</span>`).join("")}</div>
      <div class="hm-perc"><span class="bar"><i style="width:${fatte/tot*100}%"></i></span><span><b>${fatte}</b>/${tot} lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?"o":"i"} da fare</a>`:""}</span></div>

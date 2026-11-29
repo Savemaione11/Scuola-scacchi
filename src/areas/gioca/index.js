@@ -425,7 +425,7 @@ async function valutaUtente(G, t, fenPrima, uci, fenDopo, indice) {
 }
 async function qPerche(G, t) {
   const box = $("#qsp"); if (!box || !G.q) return;
-  box.innerHTML = `<p class="nota">Sto confrontando le due mosse…</p>`;
+  box.innerHTML = `<p class="nota carica">Sto confrontando le due mosse…</p>`;
   try {
     const sp = await spiega(getMotore(), G.q.fenPrima, G.q.migliore, G.q.uci, { maia: (f) => rete(G.liv || 1500).then((n) => probabilita(n, new Chess(f), null)), livelloMaia: G.liv || 1500 });
     if (!vivi(t)) return;
@@ -793,7 +793,7 @@ function sanDa(fen, uci) { const g = new Chess(fen); const m = giocaUci(g, uci);
 function maiaPer(R) { return (fen) => rete(R.liv).then((n) => probabilita(n, new Chess(fen), null)); }
 
 async function chiediPerche(R, p, t) {
-  const box = $("#spiega"); box.innerHTML = `<p class="nota">Sto confrontando le due mosse…</p>`;
+  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Sto confrontando le due mosse…</p>`;
   const a = p.migliore, b = p.uci;
   try {
     if (p.migliore === p.uci) {
