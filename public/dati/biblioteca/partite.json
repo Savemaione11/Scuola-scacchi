@@ -1944,9 +1944,12 @@
   "intro": "Una partita che mostra bene il tema «Attaccare la base della catena»: se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge.",
   "mosse": "c4 Nf6 Nc3 e6 d4 Bb4 e3 O-O Bd3 d6 Ne2 e5 O-O Nc6 d5 Nb8 a3 Bxc3 Nxc3 a5 e4 Ne8 Be3 f6 Qd2 Rf7 b4 Nd7 c5 b6 cxb6 Nxb6 bxa5 Rxa5 Nb5 Ra8 Qc2 Na4 Rfb1 g6 Na7 c5 Nxc8 Qxc8 Bb5 Rfa7 Bc6 f5 f3 f4 Bf2 g5 Rb3 g4 fxg4 Qxg4 Bxa8 Rxa8 Rab1",
   "note": {
-   "38": "Un'imprecisione: dopo 19...Ca4 passa in vantaggio il Bianco (circa 3,0 pedoni). Meglio era f5, con la continuazione f3 fxe4 fxe4: il Nero avrebbe tenuto la posizione migliore."
+   "38": "Un'imprecisione: dopo 19...Ca4 passa in vantaggio il Bianco (circa 3,0 pedoni). Meglio era f5, con la continuazione f3 fxe4 fxe4: il Nero avrebbe tenuto la posizione migliore.",
+   "9": "Sulla scacchiera c'è la Difesa Nimzo-Indiana: Variante normale.",
+   "24": "Qui la bilancia pende: dopo 12...f6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "59": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 30...Rg7 31.h3 Dc8 32.Tb7+."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "korchnoi-barcza-1966",
@@ -1963,9 +1966,12 @@
   "intro": "Una partita che mostra bene il tema «Attaccare la base della catena»: se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge.",
   "mosse": "c4 e6 d4 Bb4+ Nc3 c5 d5 d6 e4 Nf6 Bd3 Nbd7 Ne2 e5 O-O Bxc3 Nxc3 O-O g3 Ne8 Kh1 f6 f4 Rf7 Qe2 Nf8 Bd2 Qe7 Rae1 Rb8 a3 b6 Rf2 Rb7 Nd1 Qd8 Ne3 Rbe7 f5 Rb7 h4 Bd7 g4 h6 Rh2 Nh7 Rg1 Kf8 Ng2 Qb8 b4 Ke7 Ne1 Kd8 Nf3 Kc8 g5 fxg5 hxg5 Nxg5 Nxg5 hxg5 Rh8 Kc7 Bxg5 Nf6 Rxb8 Rxb8 Rg2",
   "note": {
-   "44": "Un'imprecisione: dopo 22...h6 passa in vantaggio il Bianco (circa 4,0 pedoni). Meglio era g5, con la continuazione Th2 h6 Rg2: il Nero avrebbe tenuto la posizione migliore."
+   "44": "Un'imprecisione: dopo 22...h6 passa in vantaggio il Bianco (circa 4,0 pedoni). Meglio era g5, con la continuazione Th2 h6 Rg2: il Nero avrebbe tenuto la posizione migliore.",
+   "5": "Sulla scacchiera c'è la Difesa Kangaroo: Difesa Keres.",
+   "67": "Mossa precisa: 34.Txb8 è l'unica mossa buona; con 34.Dh2 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "69": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 35...a5 36.bxa5 bxa5 37.De1."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "nimzowitsch-wolf-1923",
@@ -2022,8 +2028,14 @@
   "argomento": "contrattacco-centrale",
   "intro": "Una partita che mostra bene il tema «Contrattacco centrale contro l'attacco d'ala»: contro un attacco su un'ala la risposta classica è una rottura al centro, prima che il Re avversario si metta al sicuro.",
   "mosse": "e4 c5 Nc3 d6 g3 Nc6 Bg2 g6 d3 Bg7 f4 Nf6 Nf3 O-O O-O Rb8 h3 b5 a3 a5 Be3 b4 axb4 axb4 Ne2 Bb7 b3 Ra8 Rc1 Ra2 g4 Qa8 Qe1 Qa6 Qf2 Na7 f5 Nb5 fxg6 hxg6 Ng5 Na3 Qh4 Rc8 Rxf6 exf6 Qh7+ Kf8 Nxf7 Rxc2 Bh6 Rxc1+ Nxc1 Kxf7 Qxg7+ Ke8 g5 f5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "10": "Sulla scacchiera c'è la Difesa Siciliana: Chiusa.",
+   "42": "Qui la bilancia pende: dopo 21...Ca3 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "47": "Il colpo giusto. 24.Dh7+ è la mossa più forte: dopo 24.Ch7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "55": "Il colpo giusto. 28.Dxg7+ è la mossa più forte: dopo 28.Axg7 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "58": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 30.Dxg6+ Rd8 31.Dh7 Dc6."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "nimzowitsch-bernstein-1923",
@@ -2081,8 +2093,17 @@
   "argomento": "due-debolezze",
   "intro": "Una partita che mostra bene il tema «Il principio delle due debolezze»: una debolezza sola raramente basta: ne serve una seconda, lontana, che i difensori non raggiungano in tempo.",
   "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Qc7 Nc3 e6 g3 a6 Bg2 Nf6 O-O Nxd4 Qxd4 Bc5 Bf4 d6 Qd2 h6 Rad1 e5 Be3 Bg4 Bxc5 dxc5 f3 Be6 f4 Rd8 Nd5 Bxd5 exd5 e4 Rfe1 Rxd5 Rxe4+ Kd8 Qe2 Rxd1+ Qxd1+ Qd7 Qxd7+ Kxd7 Re5 b6 Bf1 a5 Bc4 Rf8 Kg2 Kd6 Kf3 Nd7 Re3 Nb8 Rd3+ Kc7 c3 Nc6 Re3 Kd6 a4 Ne7 h3 Nc6 h4 h5 Rd3+ Kc7 Rd5 f5 Rd2 Rf6 Re2 Kd7 Re3 g6 Bb5 Rd6 Ke2 Kd8 Rd3 Kc7 Rxd6 Kxd6 Kd3 Ne7 Be8 Kd5 Bf7+ Kd6 Kc4 Kc6 Be8+ Kb7 Kb5 Nc8 Bc6+ Kc7 Bd5 Ne7 Bf7 Kb7 Bb3 Ka7 Bd1 Kb7 Bf3+ Kc7 Ka6 Nc8 Bd5 Ne7 Bc4 Nc6 Bf7 Ne7 Be8 Kd8 Bxg6 Nxg6 Kxb6 Kd7 Kxc5 Ne7 b4 axb4 cxb4 Nc8 a5 Nd6 b5 Ne4+ Kb6 Kc8 Kc6 Kb8 b6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "10": "Sulla scacchiera c'è la Difesa Siciliana: Variante Taimanov.",
+   "43": "Il colpo giusto. 22.Dxd1+ è la mossa più forte: dopo 22.Af1 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "90": "Mossa precisa: 45...Ce7 è l'unica mossa buona; con 45...Rd7 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "101": "Il colpo giusto. 51.Ac6+ è la mossa più forte: dopo 51.Rc4 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "125": "Mossa precisa: 63.Rxb6 è l'unica mossa buona; con 63.Rb7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "129": "Mossa precisa: 65.b4 è l'unica mossa buona; con 65.Rb6 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "137": "Mossa precisa: 69.Rb6 è l'unica mossa buona; con 69.Rc4 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "141": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 71...Ra8 72.a6 Cf6 73.Rd6."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "fischer-barczay-1967",
@@ -2099,9 +2120,12 @@
   "intro": "Una partita che mostra bene il tema «Fissare le debolezze»: un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nh4 exd4 cxd4 Nb6 Nf3 d5 e5 Ne4 Nbd2 Nxd2 Bxd2 Bf5 Bc2 Bxc2 Qxc2 Rc8 b3 Nd7 e6 fxe6 Rxe6 c5 Ba5 Qxa5 Rxe7 Qd8 Ng5",
   "note": {
-   "46": "Un'imprecisione: dopo 23...Dd8 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era cxd4, con la continuazione De2 Cf6 De6+: il Nero avrebbe tenuto la posizione migliore."
+   "46": "Un'imprecisione: 23...Dd8 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 23...cxd4 24.De2.",
+   "13": "Mossa precisa: 7.Ab3 è l'unica mossa buona; con 7.d4 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "21": "Sulla scacchiera c'è la Partita Spagnola: Chiusa.",
+   "47": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 24...g6 25.De2 Tf6 26.Cxh7."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "smyslov-denker-1946",
@@ -2118,9 +2142,13 @@
   "intro": "Una partita che mostra bene il tema «Fissare le debolezze»: un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca.",
   "mosse": "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 e6 Be3 Nd4 Nce2 d6 c3 Nc6 d4 cxd4 Nxd4 Nxd4 Bxd4 e5 Be3 Ne7 Ne2 O-O O-O Be6 Qd2 Qc7 Rfc1 f5 c4 fxe4 Nc3 Nf5 Nxe4 Nxe3 Qxe3 h6 Rd1 Rfd8 Rac1 Rac8 b3 b6 Nc3 Qe7 Bd5 Kh7 Bxe6 Qxe6 Rd3 Rc7 Rcd1 Rf7 Ne4 Bf8 Rd5 Qg4 R1d3 Be7 Nxd6 Bxd6 Rxd6 Rdf8 Qxe5 Rxf2 Rd7+ R8f7 Rxf7+ Rxf7 Rd8 Rg7 Qe8 g5 Qh8+ Kg6 Rd6+ Kf7 Qxh6 Qf5 Rd1 Qc5+ Kg2 Qe7 Rf1+ Kg8 Qf6 Qe8 Qf5 g4 Rf2 Qe7 Qd3 Rg5 Re2 Qf8 Qe4 Rg7 Qd5+ Qf7 Re6 Qc7",
   "note": {
-   "104": "Un errore pesante: dopo 52...Dc7 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era Rh8, con la continuazione Dd8+ Rh7 Dd3+: il Nero avrebbe tenuto la posizione migliore."
+   "104": "Il Nero abbandona: il Bianco ha il matto in 2 (53.Te8+ Rh7 54.Dh5#).",
+   "13": "Sulla scacchiera c'è la Difesa Siciliana: Chiusa.",
+   "23": "Mossa precisa: 12.Ae3 è l'unica mossa buona; con 12.Ce2 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "40": "Qui la bilancia pende: dopo 20...h6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "71": "Forchetta: la Torre attacca insieme Torre e Re. 36.Txf7+ è la mossa più forte: dopo 36.De3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "hertneck-karpov-1994",
@@ -2136,8 +2164,15 @@
   "argomento": "provocare-debolezze",
   "intro": "Una partita che mostra bene il tema «Provocare debolezze»: una minaccia che l'avversario può parare solo avanzando un pedone o cedendo una casa: la concessione è indotta, non forzata.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O Nf3 c5 dxc5 Na6 e3 Nxc5 Bd2 b6 a3 Bxc3 Bxc3 Bb7 Be2 d6 b3 e5 O-O Rc8 Rfc1 Qe7 b4 Nce4 Be1 Rc7 Qb2 Qe6 a4 Ba6 b5 Bb7 a5 h6 Rd1 Rfc8 h3 Nd7 Nd2 Nec5 axb6 axb6 f3 e4 fxe4 Nxe4 Nxe4 Bxe4 Bg3 Qg6 Kh2 d5 Rac1 Nf6 Bf1 Rc5 cxd5 Nxd5 Rxc5 Rxc5 Qd4 Kh7 Rd2 h5 Rf2 f6 Be2 Nc3 Bf1 Nd5 Be2 f5 Be5 Nc3 Bf1 Nxb5 Qb2 Nc7 Bxc7 Rxc7 g3 h4 Qe5 Rc1 Qf4 hxg3+ Qxg3 Qxg3+ Kxg3 g5 Ba6 Rg1+ Kh2 Rb1 Bf1 Rb3 Bg2 Kg6 Bxe4 fxe4 Kg2 b5 Rc2 Kh5 Kf2 Kh4 Rc5 Rb2+ Ke1 b4 Kd1 b3 Rb5 Kxh3 Rxg5 Rg2",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "7": "Sulla scacchiera c'è la Difesa Nimzo-Indiana: Variante Classica.",
+   "18": "L'Alfiere in d2 resta inchiodato al Re. 9...Axc3 è la mossa più forte: dopo 9...Aa5 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "85": "Qui la bilancia pende: dopo 43.Axc7 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "89": "Mossa precisa: 45.De5 è l'unica mossa buona; con 45.gxh4 la valutazione peggiorerebbe molto. Ora il Nero ha un vantaggio netto.",
+   "104": "Mossa precisa: 52...Rg6 è l'unica mossa buona; con 52...Ad3 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "122": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 62.Th5+ Rg4 63.Te5 Tg1+."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "lasker-tartakower-1923",
@@ -2153,8 +2188,13 @@
   "argomento": "semplificazione-favorevole",
   "intro": "Una partita che mostra bene il tema «La semplificazione favorevole»: si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali.",
   "mosse": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 g6 h3 Bg7 Nf3 Ne4 Nbd2 f5 O-O O-O Ne5 Nxe5 Bxe5 Bxe5 dxe5 Nxd2 Qxd2 f4 Rad1 Qc7 Rfe1 e6 Rc1 Qd8 Be2 Qa5 b4 Qc7 c4 Qxe5 cxd5 Qd6 Bf3 Rd8 Qd4 Bd7 Qc5 Qxc5 bxc5 Rac8 c6 bxc6 dxc6 Be8 c7 Rd7 Rxe6 Bf7 Rec6 Bd5 Bxd5+ Rxd5 Ra6 Kf7 Rxa7 Ke7 Ra4 g5 Rac4 Kd7 Rc5 Rxc5 Rxc5 Rxc7 Rxc7+ Kxc7 Kf1 Kd6 Ke2 Ke5 a4 Kd4 Kf3",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "11": "Sulla scacchiera c'è la Difesa Caro-Kann: Variante dei Cambi.",
+   "59": "Mossa precisa: 30.Tec6 è l'unica mossa buona; con 30.Tf6 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "75": "Il colpo giusto. 38.Txc7+ è la mossa più forte: dopo 38.Txg5 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "83": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 42...Rc3 43.Rg4 Rb4 44.Rxg5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-zagoriansky-1943",
@@ -2190,8 +2230,11 @@
   "argomento": "cambiare-piano",
   "intro": "Una partita che mostra bene il tema «Passare da un piano all'altro»: un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Nbd7 Bg5 Be7 e3 O-O Rc1 c6 Qc2 a6 a3 Re8 h3 b5 c5 Nh5 Bf4 Nxf4 exf4 a5 Bd3 g6 h4 Bf6 h5 Nf8 g3 Ra7 Nd1 Bg7 Ne3 f5 Qe2 a4 Nc2 Rae7 Kf1 Bf6 Ne5 Bxe5 Qxe5 Qc7 Qf6 Rf7 Qh4 Qe7 hxg6 Nxg6 Qh5 Qf6 Be2 Rg7 Qf3 Nf8 Qe3 Ree7 Nb4 Bd7 Bh5 Ng6 Nd3 Be8 Ke2 Kf8 Kd2 Rb7 Bf3 Ke7 Rhe1 Nf8 Nb4 Kd8 Kd3 Rge7 Qd2 Ra7 Rh1 Rec7 Rh2 Bg6 Qe3 Kc8 Rch1 Kb7 Kd2 Re7 Nd3 Nd7 Bh5 Ra8 Bxg6 hxg6 Rh7 Rae8 Ne5 Nf8 Rh8 Rg7 Nf3 Rb8 Ng5 Re7 Qe5 Qxe5 fxe5 Ra8 Rg8 b4 Rhh8 Ree8 axb4 Ka7 Kc3 Ka6 Nf7 Rec8 Nd6 Rd8 Rh1 Rd7 Ra1",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "17": "Sulla scacchiera c'è il Gambetto di Donna rifiutato: Difesa Ortodossa.",
+   "127": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 64...Txd6 65.Txa4+ Rb7 66.Txa8."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "sokolov-andersson-1988",
@@ -2208,9 +2251,14 @@
   "intro": "Una partita che mostra bene il tema «Passare da un piano all'altro»: un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 cxd5 exd5 Ne2 Nc6 O-O Ne7 f3 Ng6 Bc2 c6 Kh1 Be6 a3 Bd6 h3 Nh5 e4 dxe4 fxe4 Ng3+ Nxg3 Bxg3 Be3 Bc7 e5 Bb6 Qd2 Qd7 Rf3 Rad8 Rd1 Qc8 Qf2 Rd7 Rg3 Bd8 Bg5 Bxg5 Rxg5 Qd8 Qe3 Qe7 Ne4 b6 Rf1 Rfd8 Nd6 Rxd6 exd6 Rxd6 Rg3 Qd7 Rd1 Ne7 Qe5 g6 Be4 Bf5 Re3 h5 b4 Bxe4 Rxe4 Nd5 Qe8+ Kg7 Rc1 Qxe8 Rxe8 Nf4 Rc8 Ne2 R8xc6 Rxd4 R1c2 Rd1+ Kh2 Nd4 Rc1 Rd2 Rc7 a5 bxa5 bxa5 Ra7 h4 Kh1 Ne2 Rb1 Rd5 Kh2 Rf5 Rab7 Rf4 R7b5 Nc3 R1b3 Nxb5 Rxb5 Ra4 Rb3 g5 Kg1 Kg6 Kf2 f6 Ke3 Rc4 Kd3 Rf4 Ke3 Rc4 Kd3 Rc5 a4 Rf5 Kc4 Rf2 g3 hxg3 Rxg3 Rb2",
   "note": {
-   "105": "Un errore pesante: dopo 53.T7b5 passa in vantaggio il Nero (circa 2,6 pedoni). Meglio era Ta7, con la continuazione Tf5 Tb3 g5: il Bianco avrebbe tenuto la posizione migliore."
+   "105": "Errore decisivo: 53.T7b5 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 53.T1b3 Cd4 54.Td3 Cf5. La punizione: 53...Cc3 54.T1b3 Cxb5.",
+   "9": "Sulla scacchiera c'è la Difesa Nimzo-Indiana: Variante normale.",
+   "31": "Mossa precisa: 16.Cxg3 è l'unica mossa buona; con 16.Rg1 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "89": "Mossa precisa: 45.Tc1 è l'unica mossa buona; con 45.Td6 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "108": "Mossa precisa: 54...Cxb5 è l'unica mossa buona; con 54...Ce2 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "132": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 67.Rc3 Tb1 68.Tg2 Ta1."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "capablanca-bogoljubov-1922",
@@ -2227,9 +2275,13 @@
   "intro": "Una partita che mostra bene il tema «Quali pezzi scambiare»: prima di scambiare si confronta la funzione dei pezzi, non solo il valore.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O d4 exd4 cxd4 Bg4 Be3 Na5 Bc2 Nc4 Bc1 c5 b3 Na5 Bb2 Nc6 d5 Nb4 Nbd2 Nxc2 Qxc2 Re8 Qd3 h6 Nf1 Nd7 h3 Bh5 N3d2 Bf6 Bxf6 Qxf6 a4 c4 bxc4 Nc5 Qe3 bxa4 f4 Qe7 g4 Bg6 f5 Bh7 Ng3 Qe5 Kg2 Rab8 Rab1 f6 Nf3 Rb2+ Rxb2 Qxb2+ Re2 Qb3 Nd4 Qxe3 Rxe3 Rb8 Rc3 Kf7 Kf3 Rb2 Nge2 Bg8 Ne6 Nb3 c5 dxc5 Nxc5 Nd2+ Kf2 Ke7 Ke1 Nb1 Rd3 a3 d6+ Kd8 Nd4 Rb6 Nde6+ Bxe6 fxe6",
   "note": {
-   "92": "Un'imprecisione: dopo 46...a3 passa in vantaggio il Bianco (circa 3,7 pedoni). Meglio era Rd6, con la continuazione Cxa4 Tb4 Td4: il Nero avrebbe tenuto la posizione migliore."
+   "92": "Errore: 46...a3 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 46...Rd6 47.Cxa4 Tb4 48.Td4. La punizione: 47.d6+ Rf7 48.d7.",
+   "13": "Mossa precisa: 7.Ab3 è l'unica mossa buona; con 7.d4 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "16": "Sulla scacchiera c'è la Partita Spagnola: Chiusa.",
+   "68": "Il colpo giusto. 34...Dxb2+ è la mossa più forte: dopo 34...De7 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "99": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 50...Txd6 51.Txd6+ Re8 52.Txa6."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "teichmann-nimzowitsch-1911",
@@ -2267,9 +2319,11 @@
   "intro": "Una partita che mostra bene il tema «Gioco su entrambe le ali e cambio d'ala»: si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati.",
   "mosse": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 d6 d4 Bd7 Bxc6 Bxc6 Qd3 exd4 Nxd4 g6 Nxc6 bxc6 Qa6 Qd7 Qb7 Rc8 Qxa7 Bg7 O-O O-O Qa6 Rfe8 Qd3 Qe6 f3 Nd7 Bd2 Ne5 Qe2 Nc4 Rab1 Ra8 a4 Nxd2 Qxd2 Qc4 Rfd1 Reb8 Qe3 Rb4 Qg5 Bd4+ Kh1 Rab8 Rxd4 Qxd4 Rd1 Qc4 h4 Rxb2 Qd2 Qc5 Re1 Qh5 Ra1 Qxh4+ Kg1 Qh5 a5 Ra8 a6 Qc5+ Kh1 Qc4 a7 Qc5 e5 Qxe5 Ra4 Qh5+ Kg1 Qc5+ Kh2 d5 Rh4 Rxa7 Nd1",
   "note": {
-   "47": "Un'imprecisione: dopo 24.Dg5 passa in vantaggio il Nero (circa 3,5 pedoni). Meglio era Dd3, con la continuazione Dc5+ Rf1 Tab8: il Bianco avrebbe tenuto la posizione migliore."
+   "47": "Un'imprecisione: dopo 24.Dg5 passa in vantaggio il Nero (circa 3,5 pedoni). Meglio era Dd3, con la continuazione Dc5+ Rf1 Tab8: il Bianco avrebbe tenuto la posizione migliore.",
+   "11": "Sulla scacchiera c'è la Partita Spagnola: Difesa Steinitz.",
+   "83": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 42...Dxc2 43.Dxc2 Txc2 44.Th3."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "taimanov-botvinnik-1952",
@@ -2328,9 +2382,13 @@
   "intro": "Una partita che mostra bene il tema «La tempesta di pedoni»: più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio.",
   "mosse": "Nf3 Nf6 g3 d5 Bg2 e6 O-O Be7 d3 c5 Nbd2 Nc6 e4 b6 Re1 Bb7 e5 Nd7 h4 Qc7 Qe2 h6 h5 b5 Nf1 b4 c4 bxc3 bxc3 c4 d4 Qa5 Qc2 Nb6 Bd2 Qa4 Ne3 Qxc2 Nxc2 Kd7 Rab1 Rab8 Bh3 Kc7 Kf1 Bc8 Ng1 Bd7 Ne2 Na4 Ne3 a6 f4 g6 hxg6 fxg6 Kg1 h5 Kg2 Rb5 Rxb5 axb5 Rb1 Rb8 Nc2 Ra8 Nc1 Nd8 Nb4 Nf7 Nxd5+ exd5 e6 Nd6 exd7 Ne4 Be1 Naxc3 Rb2 Ba3 Rc2 Bxc1 Bxc3 Nxc3 Rxc1 Rxa2+ Kf3 Ra3 Kg2 Ne2 Re1 Ra2 Kf1 Nxg3+ Kg1 Ne2+ Kf1 Nxf4 Re8 Ra1+",
   "note": {
-   "71": "Un'imprecisione: dopo 36.Cxd5+ passa in vantaggio il Nero (circa 3,1 pedoni). Meglio era Ce2, con la continuazione Cb6 Tb2 Axb4: il Bianco avrebbe tenuto la posizione migliore."
+   "71": "Un'imprecisione: 36.Cxd5+ dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 36.g4 hxg4 37.Axg4 Ch6.",
+   "8": "Sulla scacchiera c'è l'Attacco Indiano di Re.",
+   "86": "Il colpo giusto. 43...Txa2+ è la mossa più forte: dopo 43...b4 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "94": "Il colpo giusto. 47...Cxg3+ è la mossa più forte: dopo 47...c3 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "100": "Il colpo giusto. 50...Ta1+ è la mossa più forte: dopo 50...Tf2+ la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta. Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 51.Rf2 Cxh3+ 52.Rg3 Ta3+."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "grischuk-shirov-2006",
@@ -2346,8 +2404,14 @@
   "argomento": "tempesta-di-pedoni",
   "intro": "Una partita che mostra bene il tema «La tempesta di pedoni»: più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio.",
   "mosse": "e4 c5 Nf3 Nc6 Bb5 e6 Bxc6 bxc6 d3 Ne7 Qe2 Qc7 Ng5 e5 f4 exf4 O-O Ng6 Qh5 d6 Bxf4 h6 Nxf7 Qxf7 Bxd6 Qe6 Bxf8 Rxf8 Nd2 Bd7 Qxc5 Qe7 Rxf8+ Kxf8 Rf1+ Kg8 Qxe7 Nxe7 Nb3 Rd8 Nc5 Bc8 Kf2 Rf8+ Ke2 Rxf1 Kxf1 Ng6 b4 Kf7 Ke2 Nf4+ Kf3 Ne6 Nb3 Ke7 Ke3 Kd6 d4 Nc7 c4 Be6 Kd3 Bg8 a4 Ne6 g3 Ng5 Nd2 a6 h4 Nh3 Ke3 g5 d5 cxd5 exd5 gxh4 gxh4 Bh7 Ne4+ Ke5 Nc5 Nf4 d6 Ne6 d7 Nd8 Nxa6 Kd6 Nc5 Bg8 Kd4 Nc6+ Kc3 Ke7 b5 Ne5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "5": "Sulla scacchiera c'è la Difesa Siciliana: Attacco Nyezhmetdinov-Rossolimo.",
+   "26": "Mossa precisa: 13...De6 è l'unica mossa buona; con 13...Axd6 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "91": "Mossa precisa: 46.Cc5 è l'unica mossa buona; con 46.b5 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "95": "Mossa precisa: 48.Rc3 è l'unica mossa buona; con 48.Re4 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "98": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 50.b6 Cc6 51.b7 Rd8."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "karpov-korchnoi-1974",
@@ -2364,9 +2428,15 @@
   "intro": "Una partita che mostra bene il tema «Il pedone h come ariete»: contro l'arrocco corto il pedone h avanza fino al contatto e, scambiato, apre la colonna per la Torre.",
   "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4 h5 Nxh5 g4 Nf6 Nde2 Qa5 Bh6 Bxh6 Qxh6 Rfc8 Rd3 R4c5 g5 Rxg5 Rd5 Rxd5 Nxd5 Re8 Nef4 Bc6 e5 Bxd5 exf6 exf6 Qxh7+ Kf8 Qh8+ Ke7 Nxd5+ Qxd5 Re1+",
   "note": {
-   "46": "Un'imprecisione: dopo 23...Ac6 passa in vantaggio il Bianco (circa 5,2 pedoni). Meglio era Ae6, con la continuazione Cxe6 fxe6 Cxf6+: il Nero avrebbe tenuto la posizione migliore."
+   "46": "Un'imprecisione: dopo 23...Ac6 passa in vantaggio il Bianco (circa 5,2 pedoni). Meglio era Ae6, con la continuazione Cxe6 fxe6 Cxf6+: il Nero avrebbe tenuto la posizione migliore.",
+   "18": "Sulla scacchiera c'è la Difesa Siciliana: Variante del Drago.",
+   "41": "Forchetta: la Torre attacca insieme Donna e Torre. 21.Td5 è la mossa più forte: dopo 21.Cf4 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "47": "Mossa precisa: 24.e5 è l'unica mossa buona; con 24.Cxf6+ la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "51": "Il colpo giusto. 26.Dxh7+ è la mossa più forte: dopo 26.c3 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "55": "Il colpo giusto. 28.Cxd5+ è la mossa più forte: dopo 28.Dh3 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "57": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 29...De5 30.Txe5+ dxe5 31.Dh4."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-denker-1945",
@@ -2402,8 +2472,12 @@
   "argomento": "re-al-centro",
   "intro": "Una partita che mostra bene il tema «Attaccare il Re al centro»: un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi.",
   "mosse": "d4 Nf6 c4 e6 Nf3 d5 Nc3 c6 e3 Nbd7 Bd3 Bb4 O-O O-O Qc2 Bd6 b3 dxc4 bxc4 e5 Bb2 Re8 Ne4 Nxe4 Bxe4 h6 Rad1 exd4 Bh7+ Kh8 Rxd4 Bc5 Rf4 Qe7 Re4 Qf8 Rh4 f6 Bg6 Re7 Rh5 Bd6 Rd1 Be5 Ba3 c5 Nh4",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "12": "Sulla scacchiera c'è la Difesa Semislava: Variante Romih.",
+   "32": "Qui la bilancia pende: dopo 16...Ac5 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "47": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 24...Te6 25.f4 Ac7 26.Thd5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-capablanca-1938-2",
@@ -2440,9 +2514,13 @@
   "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di qualità»: una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
   "mosse": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 e3 Nbd7 cxd5 exd5 Be2 Bd6 b4 O-O O-O a6 Qb3 Qe7 Rb1 Ne4 a4 Ndf6 b5 Nxc3 Qxc3 Ne4 Qc2 Rfc8 Bb2 c6 bxc6 Bxc6 Qb3 Qd7 Ra1 b5 a5 Bb7 Ne5 Qd8 Rfd1 Qh4 g3 Qe7 f3 Ng5 h4 Ne6 f4 f6 Nf3 Nd8 Kf2 Nf7 Nd2 Rc4 Qd3 Re8 Bf3 Bb4 Ba3 Bxa3 Rxa3 Nd6 Re1 f5 Raa1 Ne4+ Bxe4 fxe4 Qb1 Qd7 Ra2 Rec8 Nxc4 dxc4 d5 Bxd5 Rd1 c3 Rc2 Qh3 Rg1 Qg4 Kg2 Qf3+ Kh2 Qxe3 f5 Qc5 Rf1 b4 f6 b3 Rcf2 c2 Qc1 e3 f7+ Kf8 Rf5 b2 Qxb2 c1=Q Qxg7+ Kxg7 Rg5+",
   "note": {
-   "109": "Un errore pesante: dopo 55.Dxg7+ passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Txc1, con la continuazione Dxc1 Db4+ Dc5: il Bianco avrebbe tenuto la posizione migliore."
+   "109": "Un errore pesante: dopo 55.Dxg7+ passa in vantaggio il Nero (circa oltre 10 pedoni). Meglio era Txc1, con la continuazione Dxc1 Db4+ Dc5: il Bianco avrebbe tenuto la posizione migliore.",
+   "9": "Sulla scacchiera c'è la Difesa Indiana di Donna: Variante Kasparov-Petrosian.",
+   "47": "Mossa precisa: 24.g3 è l'unica mossa buona; con 24.Tf1 la valutazione peggiorerebbe molto. Ora il Nero sta un po' meglio.",
+   "61": "Qui la bilancia pende: dopo 31.Dd3 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "111": "Il Bianco abbandona: il Nero ha il matto in 9 (56...Rf8 57.Tg8+ Re7 58.Txc1)."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "euwe-alekhine-1935",
@@ -2458,8 +2536,16 @@
   "argomento": "scambio-qualita",
   "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di qualità»: una Torre data per un pezzo leggero in cambio di qualcosa di duraturo: un passato protetto, una casa forte, un Re scoperto.",
   "mosse": "d4 Nf6 c4 g6 Nc3 d5 Qb3 dxc4 Qxc4 Bg7 Bf4 c6 Rd1 Qa5 Bd2 b5 Qb3 b4 Na4 Na6 e3 Be6 Qc2 O-O b3 Rab8 Bd3 Rfc8 Ne2 c5 Bxa6 Qxa6 Nxc5 Qb5 Nf4 Bg4 f3 e5 Nfd3 exd4 fxg4 dxe3 Bxe3 Nxg4 Bf4 Bc3+ Rd2 Rxc5 Nxc5 Qxc5 Bxb8 Qe7+ Kd1 Ne3+ Kc1 Nxc2 Rxc2 h5 Rd1 Bg7 h3 a5 Bf4 Qe4 Bc7 Qe3+ Kb1 a4 bxa4 b3 axb3 Qxb3+ Kc1 Bh6+ Rdd2 Qxa4 Be5 Kh7 Bc3 Qb5 Bd4 Qe2 g4 Qe1+ Kb2 Bxd2 Rc8 Bc1+",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "7": "Sulla scacchiera c'è la Difesa Grünfeld: Variante Russian.",
+   "35": "Un'imprecisione: 18.Cf4 dà all'avversario un vantaggio: ora il Nero sta un po' meglio. Meglio era 18.e4 Cd7 19.Ae3 Ag4.",
+   "41": "Qui la bilancia pende: dopo 21.fxg4 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "48": "La Torre si offre in cambio dell'iniziativa. 24...Txc5 è la mossa più forte: dopo 24...Te8+ la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "54": "Forchetta: il Cavallo attacca insieme il Re e Donna. 27...Ce3+ è la mossa più forte: dopo 27...a5 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "72": "Il colpo giusto. 36...Dxb3+ è la mossa più forte: dopo 36...h4 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "88": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 45.Rb3 De6+ 46.Ra4 Dd7+."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "boleslavsky-flohr-1950",
@@ -2475,8 +2561,14 @@
   "argomento": "sacrificio-di-pedone",
   "intro": "Una partita che mostra bene il tema «Il sacrificio posizionale di pedone»: un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all'avversario per neutralizzare la compensazione.",
   "mosse": "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Qxd4 Be3 Qd8 O-O-O Nbd7 Bc4 Qa5 Bd2 Qb6 Rhe1 Nxe4 Rxe4 Nf6 Bxe6 fxe6 Rxe6+ Be7 Rde1 Nd5 Bg5 O-O-O Bxe7 Nxe7 Rxe7 Rhf8 Qg4+ Kb8 Qxg7 Qxf2 b3 Rg8 Qxh7 Rxg2 Rxb7+ Ka8 Rbe7 Qc5 h4 a5 Re8 Qd4 Kb1 Rd2 Rxd8+ Qxd8 Qe4 Qf6 h5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "8": "Sulla scacchiera c'è la Difesa Caro-Kann: Variante Mindeno.",
+   "26": "Un'imprecisione: 13...Cxe4 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 13...Ae7 14.Cg5.",
+   "37": "Mossa precisa: 19.Axe7 è l'unica mossa buona; con 19.Txe7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "49": "Il colpo giusto. 25.Txb7+ è la mossa più forte: dopo 25.Rb1 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "63": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 32...Rb7 33.a4 Dd6 34.Th1."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "chernin-miles-1985",
@@ -2556,9 +2648,13 @@
   "intro": "Una partita che mostra bene il tema «Dalla difesa al contrattacco»: ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire.",
   "mosse": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 dxc5 Nc6 a3 Bxc5 Qg4 g6 Nf3 a6 Bd3 b5 b4 Ba7 h4 h5 Qg3 Qe7 f5 Bb8 fxg6 Ndxe5 gxf7+ Qxf7 Ng5 Qf6 Rf1 Ng4 Rxf6 Bxg3+ Kd1",
   "note": {
-   "35": "Un'imprecisione: dopo 18.Tf1 passa in vantaggio il Nero (circa 3,6 pedoni). Meglio era Ad2, con la continuazione Cc4 Df3 Dxf3: il Bianco avrebbe tenuto la posizione migliore."
+   "35": "Un'imprecisione: 18.Tf1 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 18.Ad2 Cg4 19.Df3 De5+.",
+   "12": "Sulla scacchiera c'è la Difesa Francese: Variante Steinitz.",
+   "31": "Un'imprecisione: 16.gxf7+ dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 16.Af4 Cxf3+ 17.Dxf3 Ce5.",
+   "38": "Il colpo giusto. 19...Axg3+ è la mossa più forte: dopo 19...Cxf6 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "39": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 20...Cxf6 21.a4 O-O 22.axb5."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "diez-del-corral-korchnoi-1968",
@@ -2574,8 +2670,14 @@
   "argomento": "dalla-difesa-al-contrattacco",
   "intro": "Una partita che mostra bene il tema «Dalla difesa al contrattacco»: ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire.",
   "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e6 Nxc6 bxc6 Bd3 Nf6 O-O d6 b3 Be7 Bb2 e5 Nd2 O-O Nc4 Be6 Qe2 Nd7 Rad1 Re8 Qd2 Nc5 Rfe1 f6 Na5 Qc7 Bc4 Bxc4 Nxc4 Nxe4 Rxe4 d5 Rg4 dxc4 Qh6 Bc5 Qxf6 cxb3 axb3 Re7 Qg5 Rf8 Rf1 Qd7 Rc4 Bxf2+ Kh1 Ref7 Qh5 Qd2 Rxc6 Bb6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "8": "Sulla scacchiera c'è la Difesa Siciliana: Variante Taimanov.",
+   "38": "Forchetta: il pedone attacca insieme Cavallo e Torre. 19...d5 è la mossa più forte: dopo 19...Tad8 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "49": "Qui la bilancia pende: dopo 25.Tf1 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "52": "Il colpo giusto. 26...Axf2+ è la mossa più forte: dopo 26...Ab6 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "58": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 30.Dxf7+ Txf7 31.Tc8+ Ad8."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "sveshnikov-kasparov-1979",
@@ -2591,8 +2693,16 @@
   "argomento": "re-attivo-centralizzato",
   "intro": "Una partita che mostra bene il tema «L'attività del Re e la centralizzazione»: nel finale il Re diventa un pezzo d'attacco: si porta al centro e poi dove c'è lavoro da fare.",
   "mosse": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nc3 Nxe5 dxe5 Bxb5 Nxb5 Qxd1+ Kxd1 Nd5 Ke2 a6 Rd1 O-O-O Na3 e6 Nc4 Be7 Bd2 b6 g3 Kb7 Ne3 Nc7 Nc4 Rd4 Rac1 Nd5 f3 Rc8 Ne3 Nxe3 Bxe3 Rxd1 Rxd1 Rc2+ Rd2 Rxd2+ Kxd2 Kc6 f4 b5 Kd3 Kd5 h4 h5 Bf2 Bb4 b3 g6 Ke2 Bc5 Bxc5 Kxc5 Kd3 Kb4 Kc2 Ka3 Kb1 a5 Ka1 a4 bxa4 Kxa4 Kb1 Ka3 Ka1 b4 Kb1 b3 axb3",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "8": "Sulla scacchiera c'è la Difesa Siciliana: Variante Alapin.",
+   "69": "Qui la bilancia pende: dopo 35.Axc5 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "74": "Mossa precisa: 37...Ra3 è l'unica mossa buona; con 37...Rc5 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "78": "Mossa precisa: 39...a4 è l'unica mossa buona; con 39...b4 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "82": "Mossa precisa: 41...Ra3 è l'unica mossa buona; con 41...b4 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "86": "Mossa precisa: 43...b3 è l'unica mossa buona; con 43...Ra4 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "87": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 44...Rxb3 45.Rc1 Rc3 46.Rd1."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "kline-capablanca-1913",
@@ -2630,9 +2740,12 @@
   "intro": "Una partita che mostra bene il tema «Creare un passato lontano»: un pedone passato lontano dai pedoni centrali costringe il Re avversario a seguirlo, lasciando via libera al proprio.",
   "mosse": "d4 d5 c4 dxc4 Nf3 Nf6 Qa4+ Qd7 Qxc4 Qc6 Na3 Qxc4 Nxc4 e6 a3 c5 Bf4 Nc6 dxc5 Bxc5 b4 Be7 b5 Nb8 Nd6+ Bxd6 Bxd6 Ne4 Bc7 Nd7 Nd4 Nb6 f3 Nd5 Ba5 Nef6 Nc2 Bd7 e4 Rc8 Kd2 Nb6 Ne3 O-O a4 Rfd8 Bd3 e5 Rhc1 Be6 Rxc8 Rxc8 Bb4 Ne8 a5 Nd7 Nd5 Bxd5 exd5 Nc5 Bf5 Rd8 Kc3 b6 axb6 axb6 Bxc5 bxc5 b6 Nd6 Bd7 Rxd7 Ra8+ Ne8 b7",
   "note": {
-   "72": "Un errore pesante: dopo 36...Txd7 passa in vantaggio il Bianco (circa oltre 10 pedoni). Meglio era e4, con la continuazione Ac6 exf3 gxf3: il Nero avrebbe tenuto la posizione migliore."
+   "72": "Errore: 36...Txd7 dà all'avversario un vantaggio: ora il Bianco ha il matto in 3. Meglio era 36...g5 37.Ac6 Tb8 38.Ta6. La punizione: 37.Ta8+ Td8 38.Txd8+.",
+   "7": "Sulla scacchiera c'è il Gambetto di Donna accettato: Variante Mannheim.",
+   "26": "Mossa precisa: 13...Axd6 è l'unica mossa buona; con 13...Rd7 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "75": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 38...g6 39.b8=D Rg7 40.Dxe8."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "marshall-lasker-1907",
@@ -2689,8 +2802,14 @@
   "argomento": "cavallo-contro-alfiere-finale",
   "intro": "Una partita che mostra bene il tema «Finali Cavallo contro Alfiere»: il Cavallo prevale con case forti, bersagli vicini e pedoni nemici fissi sul colore dell'Alfiere; l'Alfiere preferisce posizioni aperte.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 Qb3 Nc6 e3 d5 Nf3 O-O a3 dxc4 Bxc4 Bd6 Bb5 e5 Bxc6 exd4 Nxd4 bxc6 Nxc6 Qd7 Nd4 Qg4 O-O Ba6 h3 Qh4 Nf3 Qh5 Re1 Rab8 Qa4 Bb7 e4 h6 Be3 Rfe8 Bd4 Nh7 Bxa7 Ra8 Qb5 Qxb5 Nxb5 Rxe4 Rxe4 Bxe4 Nd2 Bd3 Nxd6 Rxa7 N6e4 Nf8 Nc5 Bf5 Nf3 Ne6 Rc1 Kf8 Nxe6+ Bxe6 Nd4 Rb7 b4 Bd7 f4 Ke7 Kf2 Ra7 Rc3 Kd6 Rd3 Ke7 Ke3 Ra4 Rc3 Kd6 Rd3 Ke7 Rc3 Kd6 Ne2 g6 Rd3+ Ke6 Kd4 Ra6 Re3+ Kd6 Nc3 f5 b5 Ra8 Kc4 Be6+ Kb4 c5+ bxc6 Bg8 Nb5+ Kxc6 Rd3 g5 Rd6+ Kb7 fxg5 hxg5 Rg6 Rf8 Rxg5 f4 Nd4 Rc8 Rg7+ Kb6 Rg6+ Kb7 Nb5 Rf8 Nd6+ Kb8 h4",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "7": "Sulla scacchiera c'è la Difesa Nimzo-Indiana: Variante Spielmann.",
+   "22": "Mossa precisa: 11...bxc6 è l'unica mossa buona; con 11...Axh2 la valutazione peggiorerebbe molto. Ora il Nero sta un po' meglio.",
+   "40": "Qui la bilancia pende: dopo 20...Tfe8 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "53": "Mossa precisa: 27.Cxd6 è l'unica mossa buona; con 27.a4 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "125": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 63...f3 64.gxf3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-gligoric-1964",
@@ -2728,9 +2847,13 @@
   "intro": "Una partita che mostra bene il tema «L'attività della Torre nel finale»: nei finali di Torre l'attività vale spesso un pedone: la Torre sta dietro i passati e la settima è preziosa.",
   "mosse": "d4 d5 Nf3 Nf6 c4 c6 Nc3 Qb6 Qc2 Bg4 Bg5 Nbd7 e3 Ne4 Bf4 e6 Bd3 Qa5 O-O Nxc3 bxc3 Bxf3 gxf3 dxc4 Bxc4 Nb6 Qb3 Rd8 Be2 Bd6 Bg3 Bxg3 hxg3 O-O f4 c5 Bf3 Rd7 a4 Nd5 Rfc1 g6 Qb5 Qxb5 axb5 cxd4 cxd4 b6 Rc4 f5 Rc6 Kf7 Bxd5 exd5 Rac1 Rfd8 Kf1 Ke7 Ke2 Rd6 R6c3 R6d7 Kd3 Ra8 Rc6 Rd6 Ke2 Rxc6 Rxc6 Kd7 f3 Re8 Kd3 Re7 g4 Re6 Rc1 Re7 Rh1 Ke6 Rc1 Kd7 Re1 Rf7 Ra1 Kd6 Rc1 Kd7 Rc6 Rf8 Ke2 Rf7 Kf2 Rf8 Kg3 Re8 Rc3 Re7 Kh4 h6 Kg3 h5 Kh4 Rh7 Kg5 fxg4 fxg4 hxg4 Kxg4 Rh1 Kg5 Rb1 Ra3 Rxb5 Rxa7+ Kd6 Kxg6 Rb3 f5 Rxe3 f6 Rg3+ Kh7 Rf3 f7 Rf4 Kg7 Rg4+ Kf6 Rf4+ Kg5 Rf1 Kg6 Rg1+ Kf6 Rf1+ Kg7 Rg1+ Kf8 Rd1 Ke8 Re1+ Kd8 Rf1 Rd7+ Kc6 Ke8 Rf4 Re7 Kb5 Rc7",
   "note": {
-   "148": "Un'imprecisione: dopo 74...Tf4 passa in vantaggio il Bianco (circa 4,9 pedoni). Meglio era b5, con la continuazione Td8 b4 f8=T: il Nero avrebbe tenuto la posizione migliore."
+   "148": "Un'imprecisione: dopo 74...Tf4 passa in vantaggio il Bianco (circa 4,9 pedoni). Meglio era b5, con la continuazione Td8 b4 f8=T: il Nero avrebbe tenuto la posizione migliore.",
+   "8": "Sulla scacchiera c'è la Difesa Slava: Variante Süchting.",
+   "50": "Qui la bilancia pende: dopo 25...f5 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "114": "Un'imprecisione: 57...Txb5 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 57...Re6 58.Txa7 Tg1+ 59.Rh6.",
+   "151": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 76...Te4+ 77.Rd7 Tf4 78.Re6."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "von-holzhausen-nimzowitsch-1926",
@@ -2767,8 +2890,15 @@
   "argomento": "dominio-e-zugzwang",
   "intro": "Una partita che mostra bene il tema «Dominio e zugzwang»: un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi.",
   "mosse": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 Ne4 Bd2 d5 Ne5 Nxc3 Bxc3 O-O cxd5 exd5 Qa4 Bd6 O-O Qe7 Qb3 c6 e4 c5 exd5 cxd4 Bxd4 Bxe5 Rfe1 Nd7 Bxe5 Nxe5 d6 Qxd6 Bxb7 Rae8 Rad1 Qc7 Bd5 Ng4 Qc4 Qxc4 Bxc4 g6 Bb3 Nf6 Kg2 Rxe1 Rxe1 Re8 Rxe8+ Nxe8 Kf3 Kf8 Ke4 Nc7 h4 Ke7 f4 h6 Bc4 Kf6 g4 Ke7 Ke5 f6+ Ke4 Kf8 h5 g5 fxg5 fxg5 Kf5 Kg7 Ke5 Ne8 Be6 Nf6 b4 Ne8 b5 Nf6 a4 Ne8 Bf5 Nf6 Ke6 Ne8 Be4 Nf6 Bf3 Ng8 Kd6 Kf6 Kc6 Ke7 Kb7 Kd6 Kxa7 Kc5 Ka6 Nf6 Bc6 Nxg4 a5 bxa5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "13": "Sulla scacchiera c'è la Difesa Indiana di Donna: Variante Opocensky.",
+   "34": "Mossa precisa: 17...Cd7 è l'unica mossa buona; con 17...Dd7 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "74": "Un'imprecisione: 37...g5 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 37...f5+.",
+   "86": "Mossa precisa: 43...Cf6 è l'unica mossa buona; con 43...Cc7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "109": "Mossa precisa: 55.a5 è l'unica mossa buona; con 55.Ad7 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "110": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 56.b6 Rxc6 57.b7 Rc7."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "alekhine-samisch-1925",
@@ -2804,8 +2934,12 @@
   "argomento": "conversione-vantaggio",
   "intro": "Una partita che mostra bene il tema «Accumulare e convertire i piccoli vantaggi»: una casa migliore, un pedone debole, un pezzo più attivo: nessuno vince da solo, la tecnica sta nel concatenarli.",
   "mosse": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Qc2 c5 Rd1 Qa5 Bd3 h6 Bh4 cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 O-O Rac8 Ne5 Bb5 Rfe1 Nbd5 Bxd5 Nxd5 Bxe7 Nxe7 Qb3 Bc6 Nxc6 bxc6 Re5 Qb6 Qc2 Rfd8 Ne2 Rd5 Rxd5 cxd5 Qd2 Nf5 b3 h5 h3 h4 Qd3 Rc6 Kf1 g6 Qb1 Qb4 Kg1 a5 Qb2 a4 Qd2 Qxd2 Rxd2 axb3 axb3 Rb6 Rd3 Ra6 g4 hxg3 fxg3 Ra2 Nc3 Rc2 Nd1 Ne7 Nc3 Rc1+ Kf2 Nc6 Nd1 Rb1 Ke2 Rxb3 Rxb3",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "13": "Sulla scacchiera c'è il Gambetto di Donna rifiutato: Difesa Ortodossa.",
+   "85": "Qui la bilancia pende: dopo 43.Cd1 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "89": "Il Bianco abbandona: il Nero è vicino alla vittoria. Per esempio 45...Cxd4+ 46.Re3 Cxb3 47.h4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "karpov-parma-1970",
@@ -2864,9 +2998,14 @@
   "intro": "Una partita che mostra bene il tema «La struttura Carlsbad»: il Bianco ha d4-e3 contro d5-c6, con la colonna c semiaperta per lui e la colonna e per il Nero: attacco di minoranza o spinta in e4.",
   "mosse": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 c6 e3 Be7 Qc2 Bg4 Nge2 Bxe2 Bxe2 Nbd7 O-O O-O Bd3 Re8 f3 Nf8 Bh4 a6 Rad1 Ng6 Bf2 Bd6 e4 dxe4 fxe4 Ng4 e5 Bc7 Bc4 Re7 Kh1 Nxf2+ Qxf2 Qd7 Ne4 Rf8 Qf3 Qe8 Qh5 Kh8 Rd3 h6 Rdf3 Nxe5 dxe5 Rxe5 Rxf7 Rxf7 Qxf7",
   "note": {
-   "51": "Un'imprecisione: dopo 26.Tdf3 passa in vantaggio il Nero (circa 3,0 pedoni). Meglio era Cf6, con la continuazione Txe5 Cxe8 Txh5: il Bianco avrebbe tenuto la posizione migliore."
+   "51": "Un'imprecisione: dopo 26.Tdf3 passa in vantaggio il Nero (circa 3,0 pedoni). Meglio era Cf6, con la continuazione Txe5 Cxe8 Txh5: il Bianco avrebbe tenuto la posizione migliore.",
+   "12": "Sulla scacchiera c'è il Gambetto di Donna rifiutato: Variante dei Cambi.",
+   "30": "Qui la bilancia pende: dopo 15...Ad6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "52": "Forchetta: il Cavallo attacca insieme Torre e Alfiere. 26...Cxe5 è la mossa più forte: dopo 26...f6 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "55": "Mossa precisa: 28.Txf7 è l'unica mossa buona; con 28.Dxf7 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "57": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 29...Te7 30.Df3."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "smyslov-timman-1981",
@@ -2883,9 +3022,14 @@
   "intro": "Una partita che mostra bene il tema «La morsa Maróczy»: i pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione.",
   "mosse": "d4 Nf6 Nf3 g6 g3 c5 Bg2 cxd4 Nxd4 Bg7 c4 Nc6 Nc3 Nxd4 Qxd4 O-O O-O d6 Qd3 Bf5 e4 Be6 b3 a6 Bb2 Nd7 Qd2 Nc5 f4 Rc8 f5 Bd7 f6 exf6 Nd5 f5 exf5 Bxf5 Bxg7 Kxg7 Qd4+ f6 g4 Be6 Nxf6 Rxf6 g5 Bf5 Rad1 b5 cxb5 axb5 gxf6+ Qxf6 Qxf6+ Kxf6 Rxd6+ Ne6 Rb6 Rc5 Re1",
   "note": {
-   "41": "Un'imprecisione: dopo 21.Dd4+ passa in vantaggio il Nero (circa 1,3 pedoni). Meglio era g4, con la continuazione Ad3 Tfe1 f6: il Bianco avrebbe tenuto la posizione migliore."
+   "41": "Un'imprecisione: dopo 21.Dd4+ passa in vantaggio il Nero (circa 1,3 pedoni). Meglio era g4, con la continuazione Ad3 Tfe1 f6: il Bianco avrebbe tenuto la posizione migliore.",
+   "5": "Sulla scacchiera c'è la Difesa Indiana: Variante Przepiorka.",
+   "30": "Qui la bilancia pende: dopo 15...Tc8 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "35": "Mossa precisa: 18.Cd5 è l'unica mossa buona; con 18.Dxd6 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "47": "Mossa precisa: 24.g5 è l'unica mossa buona; con 24.Tae1 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "61": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 31...Rg5 32.Tbxe6 Axe6 33.Txe6."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "pavlovic-leon-hoyos-2012",
@@ -2901,8 +3045,12 @@
   "argomento": "morsa-maroczy",
   "intro": "Una partita che mostra bene il tema «La morsa Maróczy»: i pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione.",
   "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Nf6 Nc3 d6 Be2 Bg7 Be3 O-O O-O Nxd4 Bxd4 Bd7 Qd2 Bc6 f3 a5 b3 Nd7 Be3 Nc5 Rab1 e6 Rfc1 Be5 Bf1 Qe7 Rc2 f5 exf5 Rxf5 Bd4 Raf8 Ne2 Bxh2+ Kxh2 Rh5+ Kg1 Qh4",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "8": "Sulla scacchiera c'è la Difesa Siciliana: accelerato del Drago.",
+   "41": "Errore decisivo: 21.Ce2 dà all'avversario un vantaggio: ora il Nero ha una posizione vinta. Meglio era 21.Te1 Cd7 22.Ce4 Af4. La punizione: 21...Axh2+ 22.Rxh2 Dh4+.",
+   "46": "Mossa precisa: 23...Dh4 è l'unica mossa buona; con 23...Cd3 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta. Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 24.Cf4 Txf4 25.Axc5 Dh2+."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "yermolinsky-salov-1997",
@@ -2919,9 +3067,15 @@
   "intro": "Una partita che mostra bene il tema «La struttura a Riccio»: il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5.",
   "mosse": "Nf3 Nf6 c4 c5 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Qxd4 O-O Rd1 Nc6 Qf4 Qb8 e4 d6 b3 Ne5 Qe3 Ned7 Qe2 a6 Nd4 Qc7 Bd2 Rfe8 Rac1 Rac8 Be3 Qb8 f3 d5 cxd5 exd5 exd5 Ba3 Rc2 Rxc3 Rxc3 Nxd5 Rcd3 Nc5 f4 Nxd3 Rxd3 Bc5 Bxd5 Bxd5 Nf5 Be4 Bxc5 Bxd3 Qxd3 bxc5 Qc3 f6 Qc4+ Kh8 Qf7 Rg8 h4 Qe8 Qd5 Qe1+ Kg2 Qe2+ Kh3 h5 Nd6 Qg4+ Kg2 Rf8 Kf2 Kh7 Qxc5 Rd8 Qc2+ g6 Qc4 Qd7 Ne4 Qe7 Qc3 Kg7 Kf3 Re8 Qd3 Qb7",
   "note": {
-   "41": "Un'imprecisione: dopo 21.exd5 passa in vantaggio il Nero (circa 1,9 pedoni). Meglio era Af4, con la continuazione Da8 e5 Aa3: il Bianco avrebbe tenuto la posizione migliore."
+   "41": "Un'imprecisione: dopo 21.exd5 passa in vantaggio il Nero (circa 1,9 pedoni). Meglio era Af4, con la continuazione Da8 e5 Aa3: il Bianco avrebbe tenuto la posizione migliore.",
+   "12": "Sulla scacchiera c'è l'Apertura Inglese: Variante Simmetrica.",
+   "46": "Mossa precisa: 23...Cxd5 è l'unica mossa buona; con 23...Da8 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "56": "Forchetta: l'Alfiere attacca insieme Torre e Cavallo. 28...Ae4 è la mossa più forte: dopo 28...Da8 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "62": "Mossa precisa: 31...f6 è l'unica mossa buona; con 31...Te5 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "66": "Mossa precisa: 33...Tg8 è l'unica mossa buona; con 33...Te1+ la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "94": "Il Bianco abbandona: il Nero è vicino alla vittoria. Per esempio 48.Dd4 Dc6 49.a3 Te6."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "larsen-quinteros-1982",
@@ -2938,9 +3092,14 @@
   "intro": "Una partita che mostra bene il tema «La struttura a Riccio»: il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5.",
   "mosse": "c4 Nf6 Nc3 c5 g3 e6 Nf3 b6 Bg2 Bb7 O-O Be7 Re1 O-O e4 d6 d4 cxd4 Nxd4 Qc7 b3 a6 Bb2 Nbd7 f4 Rfe8 f5 e5 Nc2 b5 Ne3 b4 Ncd5 Nxd5 Nxd5 Bxd5 cxd5 Bg5 h4 Bh6 Bf1 Rec8 Bc4 a5 Kg2 a4 Re2 Ra5 Qe1 Qb6 Kf3 Rac5 Bc1 Bxc1 Rxc1 axb3 axb3 Ra5 g4 Rca8 g5 Nc5 h5 Ra3 Re3 Ra2 Qg3 Rb2 f6 Raa2 Be2 Rc2 g6 fxg6 hxg6 h6 f7+ Kf8 Rxc2 Rxc2 Qg4 Qd8 Kg3 Rc3 Rxc3 bxc3 Bd1 Nd3 Qf3 Qg5+ Qg4 Qxg4+ Kxg4 Nf2+",
   "note": {
-   "89": "Un'imprecisione: dopo 45.Df3 passa in vantaggio il Nero (circa 3,0 pedoni). Meglio era Rh2, con la continuazione Cb4 Df5 c2: il Bianco avrebbe tenuto la posizione migliore."
+   "89": "Un'imprecisione: 45.Df3 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 45.Df5 Cb4 46.Rh2 c2.",
+   "12": "Sulla scacchiera c'è l'Apertura Inglese: Variante Simmetrica.",
+   "74": "Mossa precisa: 37...fxg6 è l'unica mossa buona; con 37...hxg6 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "78": "Mossa precisa: 39...Rf8 è l'unica mossa buona; con 39...Rh8 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "83": "Qui la bilancia pende: dopo 42.Rg3 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "94": "Forchetta: il Cavallo attacca insieme Alfiere e Re. 47...Cf2+ è la mossa più forte: dopo 47...Cb4 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta. Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 48.Rf3 Cxd1 49.Re2 Cf2."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-smyslov-1958",
@@ -2956,8 +3115,14 @@
   "argomento": "struttura-stonewall",
   "intro": "Una partita che mostra bene il tema «La struttura Stonewall»: pedoni neri in c6, d5, e6, f5: controllano e4 ma lasciano e5 al Bianco e chiudono l'Alfiere in c8.",
   "mosse": "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 c6 Nc3 d5 Bg5 Nbd7 e3 Qe8 Qc2 Kh8 Ne2 h6 Bxf6 Bxf6 cxd5 exd5 Nf4 g5 Nd3 Rg8 Qc3 Be7 Nfe5 Nf6 f3 Be6 Nc5 Bxc5 Qxc5 Nd7 Nxd7 Qxd7 Rae1 Rg7 Rf2 b6 Qc3 Qd6 Rc2 Bd7 b4 h5 Kh1 h4 gxh4 gxh4 f4 Rag8 Bf3 Be8 Qd2 Qh6 Qe2 h3 Rcc1 Rg2 Bxg2 Rxg2 Qf3 Qh4 b5 Bh5 Qxg2 hxg2+ Kg1 c5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "14": "Sulla scacchiera c'è la Difesa Olandese: Variante Stonewall.",
+   "65": "Un'imprecisione: 33.Tcc1 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 33.b5 De6 34.bxc6 Axc6.",
+   "69": "Un'imprecisione: 35.Df3 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 35.Df1 Ah5 36.e4 dxe4.",
+   "74": "Il colpo giusto. 37...hxg2+ è la mossa più forte: dopo 37...Dxe1+ la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "76": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 39.dxc5 bxc5 40.a4 Af3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "kasparov-ivanchuk-1995",
@@ -2973,8 +3138,14 @@
   "argomento": "catena-francese",
   "intro": "Una partita che mostra bene il tema «La catena francese»: d4-e5 contro e6-d5: il Bianco ha spazio sull'ala di Re, il Nero deve attaccare la catena con ...c5 o ...f6.",
   "mosse": "e4 e6 d4 d5 Nc3 Bb4 e5 b6 a3 Bf8 Nf3 Ne7 h4 h6 h5 a5 Bb5+ c6 Ba4 Nd7 Ne2 b5 Bb3 c5 c3 Nc6 O-O Qc7 Re1 c4 Bc2 Nb6 Bf4 Be7 Bg3 Rb8 Nh2 Qd8 Ng4 b4 axb4 axb4 cxb4 Nxb4 Bb1 Bd7 b3 Ra8 Rxa8 Qxa8 bxc4 Nxc4 Nc1 Ba4 Qe2 Qa7 Ne3 Qxd4 Nxc4 dxc4 Qf1 O-O",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "7": "Sulla scacchiera c'è la Difesa Francese: Variante Winawer.",
+   "23": "Mossa precisa: 12.Ab3 è l'unica mossa buona; con 12.Axb5 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "49": "La Donna in d8 resta inchiodata al Re. 25.Txa8 è la mossa più forte: dopo 25.Ag6 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "57": "Qui la bilancia pende: dopo 29.Ce3 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "62": "Il Bianco abbandona: il Nero è vicino alla vittoria. Per esempio 32.Ce2 Db2 33.Ae4 Ac2."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "gelfand-topalov-1997",
@@ -3012,9 +3183,15 @@
   "intro": "Una partita che mostra bene il tema «Il centro nell'Indiana di Re»: non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5.",
   "mosse": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Na6 Re1 Qe8 Bf1 c6 Rb1 Bg4 d5 c5 Be2 Kh8 a3 Bd7 b4 b6 Bg5 Ng8 Nb5 f6 Bh4 Qe7 Nd2 Nh6 Nf1 Rfc8 Ne3 Nc7 bxc5 Nxb5 cxb5 Rxc5 f3 Rac8 Bd3 Qf8 Bf2 f5 a4 R5c7 h3 Bf6 Qd2 Bg5 a5 fxe4 fxe4 Nf7 axb6 axb6 Qe2 Rb7 Nc4 Qd8 Rf1 Kg7 Kh1 Be8 Qb2 Nh6 Bxb6 Qe7 Qf2 Rcb8 Rb3 Ng8 Be2 Nf6 Bf3 Rxb6 Nxb6 Qc7 h4 Bh6 Na4 Rxb5 Be2 Rxb3 Qxf6+ Kg8 Nc5 Rg3 Ne6 Qf7 Qxf7+ Bxf7 Rb1 Be8 Bf3 Kf7 Rb7+ Kf6 Rxh7 Bf4 Nxf4 exf4 e5+ dxe5 d6 e4 Bxe4 Re3 Bd5 Kf5 Kh2 Re5 Bf3 Kf6 d7",
   "note": {
-   "95": "Un'imprecisione: dopo 48.Ce6 passa in vantaggio il Nero (circa 2,0 pedoni). Meglio era h5, con la continuazione Af4 Ce6 Df7: il Bianco avrebbe tenuto la posizione migliore."
+   "95": "Un'imprecisione: dopo 48.Ce6 passa in vantaggio il Nero (circa 2,0 pedoni). Meglio era h5, con la continuazione Af4 Ce6 Df7: il Bianco avrebbe tenuto la posizione migliore.",
+   "14": "Sulla scacchiera c'è la Difesa Indiana di Re: Variante Ortodossa.",
+   "64": "Qui la bilancia pende: dopo 32...Tb7 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "96": "Mossa precisa: 48...Df7 è l'unica mossa buona; con 48...Th3+ la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "112": "Un'imprecisione: 56...e4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 56...Rf5 57.Te7 Ab5 58.d7.",
+   "115": "Mossa precisa: 58.Ad5 è l'unica mossa buona; con 58.Te7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "121": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 61...Axd7 62.Txd7 Te1 63.Td4."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "alekhine-castillo-1939",
@@ -3030,8 +3207,16 @@
   "argomento": "strutture-benoni",
   "intro": "Una partita che mostra bene il tema «Le strutture Benoni»: con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d'ala come ...f5 o ...b5.",
   "mosse": "d4 c5 d5 e5 e4 d6 Nc3 Ne7 g3 Ng6 h4 Be7 h5 Nf8 Bb5+ Nbd7 a4 a6 Be2 h6 Be3 Bg5 Qd2 Nh7 Nf3 Bxe3 Qxe3 O-O Nd2 b6 Nc4 Qc7 f4 Re8 O-O Rb8 b3 f6 Qf2 Kh8 Kh2 Ndf8 Ne3 Ra8 Rh1 Bd7 Qf1 Qb7 Kg2 Re7 Bd3 Bc8 Qf3 Qc7 Rhf1 Qd8 Nc4 Qc7 Kh2 Qd8 Be2 Raa7 Rab1 Qc7 Rf2 Rb7 Ra1 Bd7 Ne3 Ra7 Raf1 Qb8 Ra1 Bc8 Qg2 Re8 Qf1 Qc7 Nc4 Qd8 Qd1 Rae7 Bg4 exf4 gxf4 f5 Bh3 b5 axb5 axb5 Nxb5 Rxe4 Nbxd6 Qh4 Qf3 Nf6 Nxe8 Ng4+ Kg2 Rxe8 Bxg4 fxg4 Qg3 Qxh5 f5 Bb7 Rd1 Ng6 fxg6 Bxd5+ Rxd5 Qxd5+ Kg1 Re1+ Rf1 Rxf1+ Kxf1 Qf5+ Qf2 Qxg6 Qf8+ Kh7 Ne3 Qa6+ Kf2 Qa7 Qf5+ g6 Qxg4 h5 Qf4 Qd7 Qe5",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "6": "Sulla scacchiera c'è la Difesa Benoni: Semi-Benoni.",
+   "14": "Mossa precisa: 7...Cf8 è l'unica mossa buona; con 7...O-O la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "88": "Errore: 44...b5 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 44...fxe4 45.Axc8. La punizione: 45.axb5.",
+   "100": "Qui la bilancia pende: dopo 50...Txe8 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "111": "La Torre si offre in cambio dell'iniziativa. 56.Txd5 è la mossa più forte: dopo 56.Tf3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "115": "Mossa precisa: 58.Tf1 è l'unica mossa buona; con 58.Rh2 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "133": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 67...Dc8 68.Rf1 Da6+ 69.Rg2."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "najdorf-ivkov-1961",
@@ -3068,8 +3253,14 @@
   "argomento": "struttura-scheveningen",
   "intro": "Una partita che mostra bene il tema «La struttura Scheveningen»: pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4.",
   "mosse": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 f4 a6 Be2 Be7 a4 Nc6 Be3 O-O O-O Bd7 Nb3 Na5 e5 Ne8 Nxa5 Qxa5 Qd2 Qc7 Bd4 Bc6 Qe3 dxe5 fxe5 g6 Ne4 Bxe4 Qxe4 Bc5 c3 Ng7 g4 Rad8 Kh1 Bxd4 cxd4 Qb6 Rfd1 Qxb2 Rab1 Qa2 Rxb7 Qxa4 Ra7 a5 h4 Rd7 Rxd7 Qxd7 h5 Qd5 Qxd5 exd5 Ra1 Ne6 Rxa5 Nxd4 Bf1 Rd8 Bg2 Nc6 Rxd5 Rxd5 Bxd5 Nxe5 hxg6 hxg6 g5 Nd3 Kh2 Nf4",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "10": "Sulla scacchiera c'è la Difesa Siciliana: Variante Scheveningen.",
+   "71": "Un'imprecisione: 36.Txd5 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 36.Tb5 Cxe5 37.hxg6 hxg6.",
+   "74": "Mossa precisa: 37...Cxe5 è l'unica mossa buona; con 37...Cb4 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "78": "Mossa precisa: 39...Cd3 è l'unica mossa buona; con 39...Cd7 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "80": "Il Bianco abbandona: il Nero è vicino alla vittoria. Per esempio 41.Ac4 Ce6 42.Rg3 Cxg5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "parma-larsen-1972",
@@ -3085,8 +3276,14 @@
   "argomento": "struttura-scheveningen",
   "intro": "Una partita che mostra bene il tema «La struttura Scheveningen»: pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4.",
   "mosse": "e4 e6 d4 c5 Nf3 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Nc6 Be3 Bd7 O-O a6 a4 Be7 f4 O-O Nb3 Na5 e5 Ne8 Nxa5 Qxa5 Qd2 Qc7 Bd4 dxe5 fxe5 Bc5 Ne4 Bxd4+ Qxd4 Bc6 Rad1 Qa5 Nc5 Qc7 a5 g6 b4 Ng7 Qd6 Qxd6 exd6 Nf5 Kf2 Rfd8 d7 Kf8 g4 Nh6 Rd6 Ke7 Rfd1 g5 Bf3 Bxf3 Kxf3 Ra7 Rb6 Ng8 Nxb7 Rxd7 Rxd7+ Kxd7 Nc5+ Ke7 Rxa6 Rxa6 Nxa6 Kd6 Nc5 Kc6 c4 h6 Nd3",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "12": "Sulla scacchiera c'è la Difesa Siciliana: Variante Scheveningen.",
+   "42": "Qui la bilancia pende: dopo 21...g6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "51": "Mossa precisa: 26.d7 è l'unica mossa buona; con 26.Td3 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "67": "Il colpo giusto. 34.Txd7+ è la mossa più forte: dopo 34.Cd6 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "79": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 40...Rc7 41.b5 Rb8 42.c5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "unzicker-bronstein-1955",
@@ -3143,9 +3340,17 @@
   "intro": "Una partita che mostra bene il tema «Il centro della Spagnola chiusa»: con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4 cxd4 Nc6 Nb3 Rd8 Bd2 Qb8 d5 Na7 Na5 Bd7 Bd3 Rc8 b4 Bd8 Nb3 Bb6 Nh4 g6 Qf3 Bd8 Bg5 Ne8 Bxd8 Rxd8 Qe3 Nc8 Nf5 Qb6 Qg5 f6 Qg3 Kh8 Nh6 Kg7 Qh4 Ne7 Re3 Ng8 Nxg8 Kxg8 Rg3 Kg7 Kh2 Rdc8 f4 exf4 Qxf4 Qd8 Nd4 Qe7 Nf5+ Bxf5 exf5 Qe5 Qf1 h5 Re1 h4 Rxe5 hxg3+ Kxg3 dxe5 Qe2 g5 Kh2 Rc3 h4 gxh4 Qg4+ Kf8 Be4 Rd8 Qxh4 Kg8 Qg4+ Kf8 Qh5 Ke7 Qh7+ Kf8 Bf3 Rxf3 gxf3 Rxd5 Kg3 Ng7 Qh8+ Kf7 Qc8 Rd2 f4 exf4+ Kg4 Rd4 Qb7+ Kg8 Qxa6 Rxb4 Qxf6 f3+ Kxf3 Rb1 Qd8+ Kf7 Qd5+ Kf8 Qd6+ Kg8 f6 Nf5 Qd3 Re1 Qxf5 Rf1+ Kg4 Rxf5 Kxf5 Kf7 a3",
   "note": {
-   "118": "Un'imprecisione: dopo 59...Td4 passa in vantaggio il Bianco (circa 3,5 pedoni). Meglio era Tg2+, con la continuazione Rf3 Tg3+ Rf2: il Nero avrebbe tenuto la posizione migliore."
+   "118": "Un'imprecisione: 59...Td4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 59...Tg2+ 60.Rf3 Tg3+ 61.Rxf4.",
+   "13": "Mossa precisa: 7.Ab3 è l'unica mossa buona; con 7.d4 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "25": "Sulla scacchiera c'è la Partita Spagnola: Chiusa.",
+   "76": "Mossa precisa: 38...Axf5 è l'unica mossa buona; con 38...Rf7 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "84": "Il colpo giusto. 42...hxg3+ è la mossa più forte: dopo 42...dxe5 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "87": "Un'imprecisione: 44.De2 dà all'avversario un vantaggio: ora il Bianco sta un po' meglio. Meglio era 44.fxg6 Cd6 45.Rh2 Tc3.",
+   "112": "Mossa precisa: 56...Rf7 è l'unica mossa buona; con 56...Re7 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "125": "Mossa precisa: 63.Rxf3 è l'unica mossa buona; con 63.Rg5 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "143": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 72...Rg8 73.Re6 Rh7 74.Rd5."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "chigorin-tarrasch-1893",
@@ -3182,8 +3387,12 @@
   "argomento": "vantaggio-di-sviluppo",
   "intro": "Una partita che mostra bene il tema «Il vantaggio di sviluppo»: più pezzi pronti a partecipare, prima dell'avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo.",
   "mosse": "d4 d5 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 Qc2 Bd6 Bxd6 Qxd6 e3 Ne7 Bd3 b6 Nf3 Ba6 O-O Bxd3 Qxd3 Nd7 e4 O-O e5 Qe6 Rae1 Rfe8 Nh4 Ng6 Nxg6 Qxg6 Qd2 Nf8 f4 Qf5 Nd1 f6 Ne3 Qd7 Qd3 fxe5 dxe5 Ne6 f5 Nc5 Qd4 Ne4 Nxd5 Qxd5 Qxe4 Rad8 e6 Qxe4 Rxe4 Rd6 g4 Kf8 g5 Ke7 Kg2 Rd5 Kg3 Kd6 h4 c5 f6 gxf6 gxf6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto di Donna rifiutato: Variante Charousek.",
+   "40": "Qui la bilancia pende: dopo 20...f6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "71": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 36...Txe6 37.Txe6+ Rxe6 38.f7."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "geller-kotov-1955",
@@ -3220,9 +3429,14 @@
   "intro": "Una partita che mostra bene il tema «L'iniziativa»: costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione.",
   "mosse": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e6 Nc3 Qc7 Be3 a6 Bd3 b5 O-O Bb7 Qe2 Nf6 Kh1 Be7 f4 d6 a4 b4 Na2 d5 e5 Ne4 c3 bxc3 Nxc3 Nb4 Rac1 Nxd3 Qxd3 Qb8 f5 Qxe5 fxe6 fxe6 Ncb5 Nc5 Qe2 Rc8 Na7 Rc7 b4 Nxa4 Nac6 Qe4 Rf4 Qg6 Rg4 Qf7 Rxg7 Qxg7 Nxe6 Qb2 Nxc7+ Kd7 Qxb2 Nxb2 Ne5+ Kd6 Nf7+ Kd7 Ne5+ Kd6 Bf4 Rf8 Nc4+ Kd7 Nb6+ Kd8 Ne6+",
   "note": {
-   "70": "Un'imprecisione: dopo 35...Tf8 passa in vantaggio il Bianco (circa 4,3 pedoni). Meglio era d4, con la continuazione Cc4+ Rd7 Cb6+: il Nero avrebbe tenuto la posizione migliore."
+   "70": "Un'imprecisione: dopo 35...Tf8 passa in vantaggio il Bianco (circa 4,3 pedoni). Meglio era d4, con la continuazione Cc4+ Rd7 Cb6+: il Nero avrebbe tenuto la posizione migliore.",
+   "11": "Sulla scacchiera c'è la Difesa Siciliana: Variante Taimanov.",
+   "42": "Un'imprecisione: 21...Cc5 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 21...Tc8 22.Txc8+ Axc8 23.Af4.",
+   "57": "Forchetta: il Cavallo attacca insieme Torre e Donna. 29.Cxe6 è la mossa più forte: dopo 29.Ag1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "63": "Il colpo giusto. 32.Ce5+ è la mossa più forte: dopo 32.Cxe7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "75": "Forchetta: il Cavallo attacca insieme il Re e Torre. 38.Ce6+ è la mossa più forte: dopo 38.b5 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta. Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 38...Re8 39.Cxf8 Cd3 40.Tc7."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "rotlewi-rubinstein-1907-2",
@@ -3239,9 +3453,12 @@
   "intro": "Una partita che mostra bene il tema «Vantaggi statici e dinamici»: il vantaggio statico dura molte mosse; quello dinamico dipende da attività e tempo e va usato presto.",
   "mosse": "d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3",
   "note": {
-   "47": "Un'imprecisione: dopo 24.Dxd2 passa in vantaggio il Nero (circa 8,6 pedoni). Meglio era Axb7, con la continuazione Txe2 Ag2 Txb2: il Bianco avrebbe tenuto la posizione migliore."
+   "47": "Un'imprecisione: dopo 24.Dxd2 passa in vantaggio il Nero (circa 8,6 pedoni). Meglio era Axb7, con la continuazione Txe2 Ag2 Txb2: il Bianco avrebbe tenuto la posizione migliore.",
+   "10": "Sulla scacchiera c'è la Difesa Tarrasch: Variante Simmetrica.",
+   "35": "Qui la bilancia pende: dopo 18.e4 il Nero è vicino alla vittoria, e il vantaggio non verrà più restituito.",
+   "50": "Il Bianco abbandona: il Nero ha il matto in 3 (26.Ad4 Axd4 27.Tf2 Axf2)."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "szabo-smyslov-1956",
@@ -3278,8 +3495,14 @@
   "argomento": "attivita-coordinazione-pezzi",
   "intro": "Una partita che mostra bene il tema «Attività e coordinazione dei pezzi»: pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Be7 Qe2 Nd6 Bxc6 bxc6 dxe5 Nb7 Nc3 O-O Nd4 Bc5 Rd1 Bxd4 Rxd4 d5 exd6 cxd6 b4 Re8 Be3 Be6 Qf3 Qd7 Ne4 Bf5 Ng3 Bxc2 Rc1 Ba4 Nh5 f5 Rf4 Re7 Rxf5 Rf7 Nxg7 Rxg7 Bh6 Qe7 Bxg7 Qxg7 h4 h6 Rc4",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "10": "Sulla scacchiera c'è la Partita Spagnola: Difesa di Berlino.",
+   "40": "Qui la bilancia pende: dopo 20...f5 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "45": "Il Cavallo si offre in cambio dell'iniziativa. 23.Cxg7 è la mossa più forte: dopo 23.Txf7 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "49": "Mossa precisa: 25.Axg7 è l'unica mossa buona; con 25.h4 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "53": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 27...Ac2 28.Tg4 Axf5 29.Dxf5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "gligoric-rabar-1955",
@@ -3296,9 +3519,13 @@
   "intro": "Una partita che mostra bene il tema «Attività e coordinazione dei pezzi»: pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli.",
   "mosse": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 c5 Nf3 b6 O-O Bb7 Bd2 cxd4 exd4 d5 cxd5 Bxc3 bxc3 exd5 Bg5 Qd6 Bxf6 Qxf6 Ne5 Qd6 Qh5 g6 Qh6 Ba6 Bxa6 Nxa6 Rae1 Rac8 Re3 Rc7 Rfe1 f6 Ng4 Qd8 Re8 Rxe8 Rxe8+ Qxe8 Nxf6+ Kf7 Nxe8 Kxe8 h4 Rf7 h5 gxh5 Qe6+",
   "note": {
-   "42": "Un'imprecisione: dopo 21...Dd8 passa in vantaggio il Bianco (circa 5,5 pedoni). Meglio era Tcf7, con la continuazione Dh4 Rg7 Ch6: il Nero avrebbe tenuto la posizione migliore."
+   "42": "Un'imprecisione: 21...Dd8 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 21...Tcf7 22.Te6 Dd8 23.Df4.",
+   "9": "Sulla scacchiera c'è la Difesa Nimzo-Indiana: Variante normale.",
+   "32": "Qui la bilancia pende: dopo 16...Aa6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "47": "Forchetta: il Cavallo attacca insieme Donna e Re. 24.Cxf6+ è la mossa più forte: dopo 24.h4 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "55": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 28...Rf8 29.Dxd5 Cc7 30.De5."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "alekhine-winter-1932",
@@ -3315,9 +3542,15 @@
   "intro": "Una partita che mostra bene il tema «La sicurezza del Re»: dipende dalle minacce che l'avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga.",
   "mosse": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5 Bb5 Qa5 Qb3 Bxf3 gxf3 Nxc3 bxc3 e6 d5 exd5 O-O O-O-O Bxc6 bxc6 Rb1 Qc7 Qa4 Rd7 Bd2 Bc5 c4 Kd8 Ba5 Bb6 Bxb6 axb6 Qa8+ Qc8 Qa3 Qb8 cxd5 cxd5 Rb4 Qd6 Re1 Rc7 Qb3 Re8 Rd1 Re5 Rxb6 Rc6 Rxc6 Rg5+ Kh1 Qxc6 Re1 Qf6 Qb8+ Kd7 f4 Rg6 Qe8+ Kc7 Rc1+ Kb6 Rb1+ Kc5 Qb5+",
   "note": {
-   "66": "Un'imprecisione: dopo 33...Tg6 passa in vantaggio il Bianco (circa 5,3 pedoni). Meglio era Th5, con la continuazione De8+ Rd6 Tc1: il Nero avrebbe tenuto la posizione migliore."
+   "66": "Un'imprecisione: dopo 33...Tg6 passa in vantaggio il Bianco (circa 5,3 pedoni). Meglio era Th5, con la continuazione De8+ Rd6 Tc1: il Nero avrebbe tenuto la posizione migliore.",
+   "12": "Sulla scacchiera c'è la Difesa Caro-Kann: Attacco Panov.",
+   "26": "Qui la bilancia pende: dopo 13...O-O-O il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "38": "Mossa precisa: 19...Ab6 è l'unica mossa buona; con 19...d4 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "42": "Mossa precisa: 21...Dc8 è l'unica mossa buona; con 21...Re7 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "59": "Mossa precisa: 30.Rh1 è l'unica mossa buona; con 30.Rf1 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "73": "Il Nero abbandona: il Bianco ha il matto in 9 (37...Rd6 38.Db8+ Rc5 39.Db4+)."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "svidler-motylev-2009",
@@ -3333,8 +3566,16 @@
   "argomento": "debolezze-permanenti-temporanee",
   "intro": "Una partita che mostra bene il tema «Debolezze permanenti e temporanee»: le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito.",
   "mosse": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 Nc3 Nxc3 bxc3 Bg4 Re1 O-O Bf4 Rb8 h3 Bh5 Re3 Bd6 Bxd6 Qxd6 Rb1 f6 c4 dxc4 Bxc4+ Kh8 c3 Rfe8 Ng5 Bg6 Rxe8+ Rxe8 Nf7+ Bxf7 Bxf7 Rf8 Bc4 Na5 Bd3 g6 Qe2 Kg7 h4 Rf7 h5 Re7 Qg4 Qe6 Qg3 Qf7 Rb5 b6 hxg6 hxg6 Rh5 Re8 Rh3 f5 Bxf5 Nc6 Bd3 Re6 Qh4 Qg8 Bc4 Re1+ Kh2 Qxc4 Qh8+ Kf7 Rh7+",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "12": "Sulla scacchiera c'è la Difesa Russa (Petrov): Attacco Classica.",
+   "33": "Il colpo giusto. 17.Axc4+ è la mossa più forte: dopo 17.d5 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "42": "Mossa precisa: 21...Axf7 è l'unica mossa buona; con 21...Rg8 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "58": "Un'imprecisione: 29...Df7 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 29...Dd6 30.Dh4 f5 31.g4.",
+   "63": "La Torre si offre in cambio dell'iniziativa. 32.Th5 è la mossa più forte: dopo 32.Rh2 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "75": "Mossa precisa: 38.Rh2 è l'unica mossa buona; con 38.Af1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "79": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 40...Re6 41.Dg8+ Rd6 42.Dxc4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "kotov-botvinnik-1939",
@@ -3412,8 +3653,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxa1 Bxf7+ Kf8 Bg5 Ne7 Ne5 Bxd4 Bg6 d5 Qf3+ Bf5 Bxf5 Bxe5 Be6+ Bf6 Bxf6 gxf6 Qxf6+ Ke8 Qf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "16": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "20": "Errore: 10...Axa1 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 10...d5 11.Axd5. La punizione: 11.Axf7+ Rf8 12.Ag5.",
+   "29": "Il colpo giusto. 15.Df3+ è la mossa più forte: dopo 15.Te1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "33": "Scacco di scoperta. 17.Ae6+ è la mossa più forte: dopo 17.Ag6+ la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "39": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l2",
@@ -3430,8 +3677,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxd4 Bxf7+ Kf8 Bg5 Bf6 Rae1 Ne7 Bh5 Ng6 Ne5 Nxe5 Rxe5 g6 Bh6+ Bg7 Rf5+ gxf5 Qf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "16": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "20": "Errore decisivo: 10...Axd4 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 10...d5 11.Axd5. La punizione: 11.Axf7+ Rf8 12.Ah5.",
+   "31": "La Torre si offre in cambio dell'iniziativa. 16.Txe5 è la mossa più forte: dopo 16.f4 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "37": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l3",
@@ -3448,8 +3700,15 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Nxe4 Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ d5 Ne5+ Kg8 Qxb4 Qf6 O-O c5 Qb5 b6 Qe8+ Qf8 Qc6 Ba6 Qxd5+ Qf7 Qxf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "11": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "19": "Forchetta: la Donna attacca insieme Cavallo e Re. 10.Db3+ è la mossa più forte: dopo 10.Ce5+ la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "23": "Mossa precisa: 12.Dxb4 è l'unica mossa buona; con 12.O-O la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "28": "Errore: 14...b6 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 14...h5 15.Cc3. La punizione: 15.De8+ Df8 16.Dc6.",
+   "31": "Mossa precisa: 16.Dc6 è l'unica mossa buona; con 16.Db5 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "35": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l4",
@@ -3466,8 +3725,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb6 e5 Ng8 d5 Nce7 d6 Nc6 Qd5 Nh6 Bxh6 Rf8 Bxg7 Nb4 Qd2 Rg8 Bf6",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "11": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "14": "Un'imprecisione: 7...Cg8 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 7...d5 8.exf6.",
+   "27": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 14...Cc6 15.Axd8 Cxd8 16.Dh6."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l5",
@@ -3484,8 +3747,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 Bb6 dxe5 Nxe4 Qd5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "12": "Errore: 6...Cxe4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 6...Cg4 7.Axf7+ Rxf7 8.Cg5+. La punizione: 7.Dd5 Axf2+ 8.Re2.",
+   "13": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 7...Axf2+ 8.Re2 De7 9.Dxe4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l6",
@@ -3502,8 +3769,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 Ng5 O-O d3 h6 h4 hxg5 hxg5 Nh7 Qh5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "16": "Errore decisivo: 8...Ch7 dà all'avversario un vantaggio: ora il Bianco ha il matto in 5. Meglio era 8...d5 9.gxf6 Dxf6 10.d4. La punizione: 9.Dh5 Axf2+ 10.Rxf2.",
+   "17": "Il Nero abbandona: il Bianco ha il matto in 4 (9...Axf2+ 10.Rxf2 Df6+ 11.gxf6)."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l7",
@@ -3520,8 +3791,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kd7 Bxg5 Qg7 Be6+ Kxe6 Qe8+ Nge7 d5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "16": "Errore: 8...g5 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 8...h5 9.a4 a5 10.Ab5. La punizione: 9.Cxg5.",
+   "19": "Il colpo giusto. 10.Dh5+ è la mossa più forte: dopo 10.Ag3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "22": "Errore: 11...Dg7 dà all'avversario un vantaggio: ora il Bianco ha il matto in 3. Meglio era 11...Cf6 12.Dh4 Tf8 13.f4. La punizione: 12.Ae6+ Rxe6 13.De8+.",
+   "27": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l8",
@@ -3538,8 +3815,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kd7 Bxg5 Qf8 Bf7 Nce7 dxe5 h6 Bh4 Rh7 e6+ Kc6 Be8+ Qxe8 Qxe8+",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "15": "Un'imprecisione: 8.Ah4 dà all'avversario un vantaggio: ora il Nero sta un po' meglio. Meglio era 8.Ae3 f5.",
+   "19": "Il colpo giusto. 10.Dh5+ è la mossa più forte: dopo 10.Ag3 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "30": "Un'imprecisione: 15...Rc6 dà all'avversario un vantaggio: ora il Bianco ha il matto in 10. Meglio era 15...Rd8 16.a4 a5 17.Cd2.",
+   "33": "Il Nero abbandona: il Bianco ha il matto in 8 (17...Rc5 18.b4+ Rc4 19.Cd2+)."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l9",
@@ -3556,8 +3839,15 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kd8 Bxg5 Nf6 Qh6 Rf8 f4 exd4 e5 dxc3+ Kh1 cxb2 exf6 bxa1=Q fxe7+ Nxe7 Qxf8+ Kd7 Bb5+ Nc6 Qe7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "19": "Il colpo giusto. 10.Dh5+ è la mossa più forte: dopo 10.Ag3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "24": "Mossa precisa: 12...Tf8 è l'unica mossa buona; con 12...Cxe4 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "29": "Mossa precisa: 15.Rh1 è l'unica mossa buona; con 15.Tf2 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "32": "Un'imprecisione: 16...bxa1=D dà all'avversario un vantaggio: ora il Bianco ha il matto in 6. Meglio era 16...Df7 17.Axf7 Txf7 18.Dh5.",
+   "39": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l10",
@@ -3574,8 +3864,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 O-O d6 d4 Bb6 Bg5 f6 Bh4 g5 Nxg5 fxg5 Qh5+ Kf8 Bxg5 Qe8 Qf3+ Kg7 Bxg8 Rxg8 Qf6#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "17": "Il Cavallo si offre in cambio dell'iniziativa. 9.Cxg5 è la mossa più forte: dopo 9.Ag3 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "21": "Errore decisivo: 11.Axg5 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 11.f4 Ae6. La punizione: 11...Dg7 12.f4 exd4.",
+   "26": "Errore decisivo: 13...Txg8 dà all'avversario un vantaggio: ora il Bianco dà matto alla mossa. Meglio era 13...Dg6 14.Ad5 Dxg5 15.Df7+. La punizione: 14.Df6#.",
+   "27": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l11",
@@ -3592,8 +3888,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d4 exd4 cxd4 Bb4+ Nc3 Nf6 O-O Bxc3 bxc3 Nxe4 Re1 d5 Rxe4+ dxe4 Ng5 O-O Qh5 h6 Nxf7 Qf6 Nxh6+ Kh8 Nf7+ Kg8 Qh8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "20": "Mossa precisa: 10...d5 è l'unica mossa buona; con 10...O-O la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "24": "Errore: 12...O-O dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 12...Ce5 13.Dh5 g6 14.Dh6. La punizione: 13.Dh5 Dxg5 14.Dxg5.",
+   "27": "Mossa precisa: 14.Cxf7 è l'unica mossa buona; con 14.Axf7+ la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "33": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l12",
@@ -3610,8 +3912,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Re1 O-O c3 Qe7 d4 exd4 e5 Ng4 cxd4 Nxd4 Nxd4 Qh4 Nf3 Qxf2+ Kh1 Qg1+ Nxg1 Nf2#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è la Partita Italiana: Giuoco Piano.",
+   "17": "Errore: 9.cxd4 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 9.b4. La punizione: 9...Cxd4 10.Cxd4 Dh4.",
+   "21": "Errore decisivo: 11.Cf3 dà all'avversario un vantaggio: ora il Nero ha il matto in 3. Meglio era 11.Ae3 Dxh2+. La punizione: 11...Dxf2+ 12.Rh1 Dg1+.",
+   "26": "Scacco matto: il Nero vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l13",
@@ -3628,8 +3935,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Re1 O-O c3 Re8 d4 exd4 e5 Ng4 Bg5 Nxf2 Bxd8 Nxd1 Rxd1 dxc3+ Kf1 cxb2 Nbd2 bxa1=Q Rxa1 Nxd8",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è la Partita Italiana: Giuoco Piano.",
+   "19": "Errore decisivo: 10.Axd8 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 10.Db3 Te7 11.Axf7+ Txf7. La punizione: 10...Cxd1 11.b4 Cxd8.",
+   "22": "Scacco di scoperta. 11...dxc3+ è la mossa più forte: dopo 11...d3+ la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "28": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 15.Te1 b6 16.Ce4 Aa3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l14",
@@ -3646,8 +3958,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 Re1 O-O c3 Re8 d4 exd4 e5 Ng4 Bg5 Nxf2 Qb3 dxc3 Bxd8 cxb2 Nc3 Nd1+ Kf1 bxa1=Q Rxd1 Qxd1+ Nxd1 Nxd8",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è la Partita Italiana: Giuoco Piano.",
+   "22": "Mossa precisa: 11...cxb2 è l'unica mossa buona; con 11...d5 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "28": "La Donna si offre in cambio dell'iniziativa. 14...Dxd1+ è la mossa più forte: dopo 14...d5 la valutazione peggiorerebbe molto. Ora il Nero ha un vantaggio netto.",
+   "30": "Il Bianco abbandona: il Nero ha un vantaggio netto. Per esempio 16.Cc3 b6 17.Cb5 Tb8."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l15",
@@ -3664,8 +3981,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6 d4 f6 f4 Nd7 Nc3 dxe5 Nd5 Qd6 dxe5 fxe5 fxe5 Qc6 Bb5 Qc5 Be3 Qxb5 Nxc7+ Kd8 Nxb5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Difesa Russa (Petrov): Variante Damiano.",
+   "14": "Qui la bilancia pende: dopo 7...Cd7 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "29": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 15...a6 16.Ag5+ Ae7 17.Axe7+."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l16",
@@ -3682,8 +4003,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bh5 c3 Nf6 d3 Be7 Be3 O-O g4 Bg6 Nh4 c6 Nxg6 hxg6 h4 b5 Bb3 a5 a4 b4 h5 gxh5 g5 Ng4 Rxh5 Nxe3 Rh8+ Kxh8 Qh5+ Kg8 g6 Re8 Qh7+ Kf8 Qh8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è la Difesa Philidor.",
+   "32": "Errore: 16...Cxe3 dà all'avversario un vantaggio: ora il Bianco ha il matto in 7. Meglio era 16...Dc8 17.g6 Cf6 18.Df3. La punizione: 17.Th8+ Rxh8 18.Dh5+.",
+   "41": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l17",
@@ -3700,8 +4025,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bxf3 Qxf3 Nf6 Qb3 Nxe4 Bxf7+ Kd7 Qxb7 Ng5 Bd5 Na6 Qc6+ Ke7 Qxa8",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è la Difesa Philidor.",
+   "12": "Errore: 6...Cxe4 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 6...d5 7.exd5 Ad6 8.Dxb7. La punizione: 7.Axf7+ Rd7 8.De6+.",
+   "21": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 11...Dxa8 12.Axa8 Cb4 13.Rd1."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l18",
@@ -3718,8 +4047,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 d6 Bc4 Bg4 h3 Bxf3 Qxf3 Qf6 Qb3 b6 Nc3 c6 Nd5 Qd8 Nxb6 Qxb6 Bxf7+ Kd7 Bxg8 d5 exd5 Qxb3 dxc6+ Nxc6 Bxb3",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è la Difesa Philidor.",
+   "10": "Qui la bilancia pende: dopo 5...Df6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "19": "Il colpo giusto. 10.Axf7+ è la mossa più forte: dopo 10.O-O la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "27": "Mossa precisa: 14.Axb3 è l'unica mossa buona; con 14.axb3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria. Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 14...Ac5 15.d3 Thf8 16.Ae3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l19",
@@ -3736,8 +4070,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 d6 h3 Nf6 c3 Nxe4 Qa4+ c6 Qxe4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "4": "Sulla scacchiera c'è la Difesa Philidor.",
+   "8": "Un'imprecisione: 4...Cxe4 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 4...Ae7 5.d3 c5 6.c4.",
+   "11": "Mossa precisa: 6.Dxe4 è l'unica mossa buona; con 6.d4 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria. Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 6...Cd7 7.Dc2 d5 8.d3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l20",
@@ -3754,8 +4092,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 O-O c6 Re1 Bd7 d4 Kd6 Rxe5 Ng6 Nxd5 Nxe5 dxe5+ Kc5 Qa3+ Kxc4 Qd3+ Kc5 b4#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "11": "Sulla scacchiera c'è la Partita Italiana: Attacco Fried Liver.",
+   "13": "Il colpo giusto. 7.Df3+ è la mossa più forte: dopo 7.Cc3 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "20": "Errore: 10...Ad7 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 10...Cg6 11.d4. La punizione: 11.d4 Rd6 12.Axd5.",
+   "26": "Un'imprecisione: 13...Cxe5 dà all'avversario un vantaggio: ora il Bianco ha il matto in 5. Meglio era 13...cxd5 14.Txd5+ Rc7 15.Dg3+.",
+   "33": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l21",
@@ -3772,8 +4116,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Qf6 Bc4 Qg6 O-O Qxe4 Bxf7+ Kxf7 Ng5+ Ke8 Nxe4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Sulla scacchiera c'è la Partita di Pedone di Re: Gambetto La Bourdonnais.",
+   "8": "Errore: 4...Dxe4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 4...d6 5.d4 Cc6 6.Cg5. La punizione: 5.Axf7+ Rd8 6.Ab3.",
+   "11": "Forchetta: il Cavallo attacca insieme Donna e Re. 6.Cg5+ è la mossa più forte: dopo 6.Te1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "13": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 7...d5 8.Cg5 Cf6 9.d4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l22",
@@ -3790,8 +4139,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Qf6 Bc4 Qg6 O-O Qxe4 Bxf7+ Ke7 Re1 Qf4 Rxe5+ Kxf7 d4 Qf6 Ng5+ Kg6 Qd3+ Kh6 Nf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Sulla scacchiera c'è la Partita di Pedone di Re: Gambetto La Bourdonnais.",
+   "8": "Un'imprecisione: 4...Dxe4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 4...d6 5.d4 Ae7 6.Cc3.",
+   "17": "Il colpo giusto. 9.Cg5+ è la mossa più forte: dopo 9.Cc3 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "21": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l23",
@@ -3808,8 +4162,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 Qf6 Bc4 Qg6 O-O Qxe4 Bxf7+ Ke7 Re1 Qf4 Rxe5+ Kd8 Re8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Sulla scacchiera c'è la Partita di Pedone di Re: Gambetto La Bourdonnais.",
+   "8": "Errore: 4...Dxe4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 4...d6 5.d4 Ae7 6.Cc3. La punizione: 5.Cxe5 Ae7 6.d4.",
+   "15": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l24",
@@ -3826,8 +4184,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ Kg6 Qf5+ Kh6 d4+ g5 h4 Kg7 Qf7+ Kh6 hxg5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "4": "Sulla scacchiera c'è la Partita di Pedone di Re: Difesa Damiano.",
+   "7": "Il colpo giusto. 4.Dh5+ è la mossa più forte: dopo 4.d4 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "12": "Errore: 6...Rg6 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 6...d5 7.Axd5+ Rg6 8.h4. La punizione: 7.Df5+ Rh6 8.h4.",
+   "21": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l25",
@@ -3844,8 +4207,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e6 d4 Nf6 Bd3 Nc6 Nf3 Be7 h4 O-O e5 Nd5 Bxh7+ Kxh7 Ng5+ Bxg5 hxg5+ Kg8 Qh5 f5 g6 Re8 Qh8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "4": "Sulla scacchiera c'è la Difesa Francese: Difesa Mediterranean.",
+   "10": "Un'imprecisione: 5...O-O dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 5...d6 6.Cc3 e5 7.Ab5.",
+   "23": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l26",
@@ -3862,8 +4229,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e6 d4 d5 e5 c5 c3 cxd4 cxd4 Bb4+ Nc3 Bxc3+ bxc3 Nc6 Bd3 Nge7 f4 Nf5 Nf3 O-O g4 Nh4 O-O Nxf3+ Qxf3 Bd7 Qh3 g6 f5 exf5 gxf5 gxf5 Rxf5 Bxf5 Bxf5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Sulla scacchiera c'è la Difesa Francese: Variante d'Avanzamento.",
+   "20": "Qui la bilancia pende: dopo 10...O-O il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "34": "Errore: 17...Axf5 dà all'avversario un vantaggio: ora il Bianco ha il matto in 8. Meglio era 17...Rh8 18.Rh1 f6 19.Ag5. La punizione: 18.Axf5 h5 19.Dxh5.",
+   "35": "Il Nero abbandona: il Bianco ha il matto in 7 (18...Dh4 19.Dxh4 h6 20.Dxh6)."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l27",
@@ -3880,8 +4252,18 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be3 c4 b3 b5 a4 a6 axb5 axb5 Rxa8 Qxa8 bxc4 dxc4 Be2 Nge7 O-O Nd5 Bd2 Be7 Ng5 Bxg5 Bxg5 O-O Bf3 Na5 Bxd5 Qxd5 f4 Bc6 Qd2 Nb3 Qc2 Nxd4 cxd4 Qxd4+ Kh1 Be4 Qc3 Qc5 Nd2 Bd3 Rc1 Rc8 Nb3 cxb3 Qxc5 Rxc5 Rxc5 h6 Rc3 b2 Rb3 b1=Q+ Rxb1 Bxb1 Be7 Kh7 g4 Be4+ Kg1 Bf3 h3 h5 g5 Kg6 Kf2 Bd5 Ke3 h4 Kf2 Kf5 Ke3 Bg2 Bf8 g6 Bb4 Bxh3 Be1 Kg4 Bd2 Bg2 Kf2 h3 Bc1 Bd5 Kg1 Kg3 Be3 h2+ Kf1 h1=Q+",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "10": "Sulla scacchiera c'è la Difesa Francese: Variante d'Avanzamento.",
+   "34": "Un'imprecisione: 17...Ca5 dà all'avversario un vantaggio: ora il Bianco sta un po' meglio. Meglio era 17...h6 18.Ad2.",
+   "37": "Un'imprecisione: 19.f4 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 19.Dg4 Rh8 20.Cd2 Ac6.",
+   "55": "Mossa precisa: 28.Dxc5 è l'unica mossa buona; con 28.Ae7 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "61": "Mossa precisa: 31.Tb3 è l'unica mossa buona; con 31.h3 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "79": "Mossa precisa: 40.Rf2 è l'unica mossa buona; con 40.Ab4 la valutazione peggiorerebbe molto. Ora il Nero ha un vantaggio netto.",
+   "83": "Errore: 42.Af8 dà all'avversario un vantaggio: ora il Nero ha una posizione vinta. Meglio era 42.g6 Rxg6. La punizione: 42...Axh3 43.Axg7 Ag4.",
+   "86": "Mossa precisa: 43...Axh3 è l'unica mossa buona; con 43...Af1 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "100": "Il Bianco abbandona: il Nero ha il matto in 15 (51.Re2 b4 52.Af2+ Rxf4)."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l28",
@@ -3898,8 +4280,10 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 b6 d4 Bb7 Bd3 Nc6 Be3 g6 f4 Bg7 Nf3 Nf6 c4 O-O Nc3",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "15": "Il Nero abbandona: il Bianco sta un po' meglio. Per esempio 8...d6 9.h3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l29",
@@ -3916,8 +4300,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 b6 d4 Bb7 Bd3 f5 exf5 Bxg2 Qh5+ g6 fxg6 Nf6 gxh7+ Nxh5 Bg6#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "10": "Sulla scacchiera c'è la Difesa Owen: Gambetto Matovinsky.",
+   "12": "Errore decisivo: 6...Cf6 dà all'avversario un vantaggio: ora il Bianco ha il matto in 2. Meglio era 6...Ag7 7.gxh7+ Rf8 8.Df5+. La punizione: 7.gxh7+ Cxh5 8.Ag6#.",
+   "15": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l30",
@@ -3934,8 +4322,10 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 b6 d4 Bb7 Bd3 g6 f4 Bg7 Be3 Nc6 Nf3 Nf6 c4 O-O Nc3 e6 e5 Ne8 g4 d5 cxd5 exd5 h4 a6 h5 b5 hxg6 hxg6 Qe2 b4 Qh2 bxc3 Qh7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "33": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l31",
@@ -3952,8 +4342,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 c5 b4 cxb4 d4 e6 a3 bxa3 c4 Bb4+ Bd2 Bxd2+ Qxd2 d5 e5 dxc4 Bxc4 Nc6 Ne2 Nge7 Rxa3 O-O O-O Nf5 Rd3 a6 f4 b5 Bb3 a5 g4 Nh6 h3 a4 Bc2 b4 f5 exf5 g5 b3 Bd1 Qa5 Qf4 Qb5 Rg3 Bd7 gxh6 g6 Qg5 f6 exf6 Rf7 Nf4 Nxd4 Nxg6 Ne6 Ne7+ Kh8 Qg7+ Nxg7 fxg7+ Rxg7 hxg7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "42": "Errore: 21...Da5 dà all'avversario un vantaggio: ora la posizione è in equilibrio. Meglio era 21...Aa6 22.gxh6 Axd3 23.Dxd3. La punizione: 22.gxh6 Dxd2 23.Txd2.",
+   "46": "Errore: 23...Ad7 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 23...Cg4 24.Cbc3 Db8 25.hxg4. La punizione: 24.gxh6 g6 25.Dh4.",
+   "54": "Errore decisivo: 27...Cxd4 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 27...Dc4 28.d5. La punizione: 28.Cxg6.",
+   "63": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l32",
@@ -3970,8 +4365,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 c5 b4 cxb4 d4 e6 a3 bxa3 Bxa3 Bxa3 Rxa3 Nc6 c4 Nf6 e5 Ng8 f4 Nh6 Nf3 O-O d5 exd5 cxd5 Ne7 d6 Ng6 Qd2 Qb6 Nc3 Nf5 Nd5 Qb1+ Kf2 b6 Rg1 Qe4 Nc7 Rb8 Bd3",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "30": "Qui la bilancia pende: dopo 15...Cf5 il Bianco è vicino alla vittoria, e il vantaggio non verrà più restituito.",
+   "33": "Mossa precisa: 17.Rf2 è l'unica mossa buona; con 17.Re2 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "39": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 20...Cxd6 21.exd6 Dxf4 22.Dxf4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l33",
@@ -3988,8 +4387,10 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 c5 f4 Nc6 Nf3 d6 Bc4 Nh6 O-O Bg4 c3 e6 h3 Bxf3 Qxf3 Qd7 d3 O-O-O f5 Ne5 Qe2 Nxc4 Bxh6 Na5 b4 Nc6 Bd2 exf5 exf5 f6 b5 Ne7 Qe6 Qxe6 fxe6 Ng6 d4 d5 Be3 c4 Bc1 Re8 Re1 Bd6 a4 Nf8 Nd2 Nxe6 Nf3 g5 Nh2 h5 a5 Rhg8 a6 b6 Nf1 f5 Ne3 Nc7 Rf1 f4 Nd1 Ne6 Ra2 g4 Nf2 f3 hxg4 hxg4 Nh1",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "71": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 36...Cc7 37.Tb2 Th8 38.Td1."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l34",
@@ -4006,8 +4407,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 c5 f4 e6 Nf3 Nc6 c3 d5 e5 Be7 d4 c4 Be2 Bh4+ g3 Be7 Be3 Bd7 Nbd2 Nh6 b3 b5 a4 a6 axb5 axb5 b4 O-O O-O Nf5 Bf2 Rxa1 Qxa1 Nxb4 cxb4 Bxb4 Qb1 Qa5 Qc2 Bc3 h3",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è la Difesa Siciliana: Attacco McDonnell.",
+   "16": "Mossa precisa: 8...Ae7 è l'unica mossa buona; con 8...Af6 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "41": "Qui la bilancia pende: dopo 21.h3 il Nero ha un vantaggio netto, e il vantaggio non verrà più restituito. Il Bianco abbandona: il Nero ha un vantaggio netto. Per esempio 21...h6 22.g4 Ce7 23.g5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l35",
@@ -4024,8 +4429,11 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "f4 e5 fxe5 Qh4+ g3 Qe4 Nf3 Nc6 Nc3 Qf5 e4 Qe6 d4 Qe7 Bg5 Qb4 a3 Qxb2 Na4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Mossa precisa: 4.Cf3 è l'unica mossa buona; con 4.d4 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "19": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 10...Dxa1 11.Dxa1 d6 12.Ab5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l36",
@@ -4042,8 +4450,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Qh5 Qe7 Nc3 c6 Nf3 Nf6 Qxe5 Bxf2+ Kxf2 Ng4+ Kf1 Nxe5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "4": "Sulla scacchiera c'è l'Apertura dell'Alfiere: Variante Boi.",
+   "13": "Errore decisivo: 7.Rxf2 dà all'avversario un vantaggio: ora il Nero ha una posizione vinta. Meglio era 7.Rd1 Dxe5 8.Cxe5 Ad4. La punizione: 7...Cg4+ 8.Re1 Cxe5.",
+   "16": "Mossa precisa: 8...Cxe5 è l'unica mossa buona; con 8...Dxe5 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta. Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 9.Ae2 Cxf3 10.Axf3 O-O."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l37",
@@ -4060,8 +4472,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Nf6 Nc3 c6 Qf3 b5 Bb3 b4 Na4 d5 d3 h6 Ne2 d4 Ng3 Bg4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è la Partita Viennese: Variante Stanley.",
+   "17": "Errore decisivo: 9.Cg3 dà all'avversario un vantaggio: ora il Nero ha una posizione vinta. Meglio era 9.Dg3. La punizione: 9...Ag4 10.Dxg4 Cxg4.",
+   "18": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 10.Dxg4 Cxg4 11.h3 Cf6."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l38",
@@ -4078,8 +4494,16 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Nf6 f4 Nxe4 Nf3 exf4 O-O Bc5+ d4 Bb6 Re1 f5 Nc3 Qe7 Bd5 c6 Bxe4 Qf6 Bxf5+ Kd8 Ne4 Qh6 g3 Na6 Nd6 Qxd6 Ne5 Qf6 Qh5 g6 Bxg6 hxg6 Qxh8+ Qxh8 Nf7+ Kc7 Bxf4+ d6 Bxd6+ Kd7 Re7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "4": "Sulla scacchiera c'è l'Apertura dell'Alfiere: Difesa di Berlino.",
+   "10": "Un'imprecisione: 5...Ac5+ dà all'avversario un vantaggio: ora la posizione è in equilibrio. Meglio era 5...d5 6.Ab3 Ae6 7.Cc3.",
+   "14": "Errore: 7...f5 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 7...O-O 8.Txe4 d5 9.Axd5. La punizione: 8.Cc3 Cc6 9.Axf4.",
+   "24": "Un'imprecisione: 12...Dh6 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 12...Dxf5 13.g3.",
+   "29": "Errore decisivo: 15.Ce5 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 15.Axf4 Df8 16.Ch4 d6. La punizione: 15...Axd4+ 16.Rf1 Axe5.",
+   "34": "Errore decisivo: 17...hxg6 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 17...Axd4+ 18.Rh1 Axe5 19.Ad3. La punizione: 18.Dxh8+ Rc7 19.Dxf6.",
+   "43": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l39",
@@ -4096,8 +4520,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Qe2 d6 c3 Nc6 f4 exf4 Nf3 g5 h4 g4 Ng5 Nh6 d4 Bb6 Bxf4 Qe7 Rf1 f6 Nd2 fxg5 Bxg5 Qg7 Qe3 Ng8 Bf7+ Kd7 Qf4 Nge7 Qxg4+ Kd8 Bxe7+ Nxe7 Qxg7",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è l'Apertura dell'Alfiere: Variante Lopez.",
+   "15": "Mossa precisa: 8.Cg5 è l'unica mossa buona; con 8.d4 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "25": "Forchetta: l'Alfiere attacca insieme Cavallo e Donna. 13.Axg5 è la mossa più forte: dopo 13.Ae3 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "37": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 19...c6 20.Dxh8+ Rc7 21.Df8."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l40",
@@ -4114,8 +4543,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 Bxg1 Rxg1 exf4 d4 Qh4+ g3 fxg3 Rxg3 Nf6 Nc3 Nh5 Bxf7+ Kxf7 Bg5 Nxg3 Qf3+ Kg6 Bxh4 Nh5 Qf5+ Kh6 Qg5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è l'Apertura dell'Alfiere: Variante Lopez.",
+   "12": "Un'imprecisione: 6...Dh4+ dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 6...Cc6 7.c3 d6 8.Axf4.",
+   "19": "L'Alfiere si offre in cambio dell'iniziativa. 10.Axf7+ è la mossa più forte: dopo 10.Df3 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "25": "Mossa precisa: 13.Axh4 è l'unica mossa buona; con 13.Ce2 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "29": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l41",
@@ -4132,8 +4567,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 exf4 Nf3 g5 h4 f6 hxg5 fxg5 Nc3 c6 d4 g4 Nh4 Bxd4 Nf5 Bxc3+ bxc3 Qf6 Bxf4 Qxc3+ Kf2 b5 Bb3 a5 Nd6+ Kd8 Qxg4 Ne7 Nf7+ Ke8 Qh5 Qd4+ Kf3 Qc3+ Ke2 Rf8 Nd6+ Kd8 Qe8+ Rxe8 Nf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è l'Apertura dell'Alfiere: Variante Lopez.",
+   "12": "Errore: 6...f6 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 6...g4 7.Cg5 Cc6 8.Axf7+. La punizione: 7.hxg5 Cc6 8.Cc3.",
+   "47": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l42",
@@ -4150,8 +4589,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 exf4 Nf3 g5 d4 Bb4+ c3 Ba5 h4 f6 hxg5 fxg5 g3 g4 Ne5 f3 Qe3 Nf6 Ng6 Qg7 Nxh8 Qxh8 e5 Ng8 Qg5 Ne7 Qh5+ Kd8 Qxh7 Qxh7 Rxh7 d6 e6 d5 Rh8+ Ng8 Bg5+ Ke8 Rxg8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è l'Apertura dell'Alfiere: Variante Lopez.",
+   "10": "Qui la bilancia pende: dopo 5...g5 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "45": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l43",
@@ -4168,8 +4611,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Qe2 Qe7 f4 exf4 Nf3 Nf6 d4 Bb4+ c3 Ba5 e5 Nh5 O-O O-O Ne1 Qh4 Nd3 g5 Nd2 c6 Ne4 Kh8 Nd6 Na6 Nf5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è l'Apertura dell'Alfiere: Variante Lopez.",
+   "14": "Qui la bilancia pende: dopo 7...Aa5 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "24": "Un'imprecisione: 12...c6 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 12...d5 13.Axd5 Ag4 14.Cf3.",
+   "29": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 15...d5 16.Cxh4 dxc4 17.Dxh5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l44",
@@ -4186,8 +4634,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 Bg7 d4 d6 Nc3 c6 h4 h6 hxg5 hxg5 Rxh8 Bxh8 Ne5 dxe5 Qh5 Qf6 dxe5 Qg7 e6 Nf6 exf7+ Kf8 Bxf4 Nxh5 Bd6#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "19": "Errore: 10.Ce5 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 10.Dd3 Ag7 11.e5 Ch6. La punizione: 10...dxe5 11.Dh5 Df6.",
+   "28": "Errore decisivo: 14...Rf8 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 14...Re7. La punizione: 15.Axf4 Re7 16.f8=A+.",
+   "31": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l45",
@@ -4204,8 +4656,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 Bg7 h4 g4 Ng5 Nh6 d4 d6 Bxf4 Qe7 O-O f6 c3 fxg5 Bxg5 Qd7 Qd2 Ng8 Bf7+ Kf8 Be6+ Ke8 Bxd7+",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato.",
+   "19": "Un'imprecisione: 10.c3 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 10.Cc3 c6 11.Dd2 b5.",
+   "29": "Forchetta: l'Alfiere attacca insieme Alfiere e Re. 15.Axd7+ è la mossa più forte: dopo 15.d5 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta. Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 15...Axd7 16.h5 Ab5 17.Ca3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l46",
@@ -4222,8 +4678,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Qh4+ Kf1 Nh6 d4 d6 Nd3 f3 g3 Qh3+ Kf2 Qg2+ Ke3 Ng8 Nf4 Bh6 Bf1 Qxh1 Bb5+ c6 Bxc6+ bxc6 Qxh1",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "14": "Sulla scacchiera c'è il Gambetto di Re accettato: Gambetto Salvio.",
+   "19": "Errore: 10.Rf2 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 10.Re1 Dh5. La punizione: 10...Dg2+ 11.Re3 c5.",
+   "22": "Errore decisivo: 11...Cg8 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 11...c5 12.dxc5 d5 13.Axd5. La punizione: 12.Cf4 Ah6 13.Af1.",
+   "27": "Il colpo giusto. 14.Ab5+ è la mossa più forte: dopo 14.Rd3 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "31": "Mossa precisa: 16.Dxh1 è l'unica mossa buona; con 16.Rd2 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto. Il Nero abbandona: il Bianco ha un vantaggio netto. Per esempio 16...Cd7."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l47",
@@ -4240,8 +4702,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Qh4+ Kf1 Nf6 Bxf7+ Kd8 d4 Nxe4 Qe2 Ng3+ hxg3 Qxh1+ Kf2 fxg3+ Kxg3 Qxc1 Nc6+ Nxc6 Qe8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "12": "Sulla scacchiera c'è il Gambetto di Re accettato: Gambetto Salvio.",
+   "17": "Errore: 9.De2 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 9.De1. La punizione: 9...Cg3+ 10.hxg3 Dxh1+.",
+   "20": "Il colpo giusto. 10...Dxh1+ è la mossa più forte: dopo 10...De7 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta.",
+   "24": "Errore decisivo: 12...Dxc1 dà all'avversario un vantaggio: ora il Bianco ha il matto in 2. Meglio era 12...Ae7 13.Ag5 Axg5 14.Dxg4. La punizione: 13.Cc6+ dxc6 14.De8#.",
+   "27": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l48",
@@ -4258,8 +4726,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Nh6 Nxg4 Qh4+ Nf2 d5 Bxd5 Bg4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "9": "Sulla scacchiera c'è il Gambetto di Re accettato: Gambetto Salvio.",
+   "11": "Errore: 6.Cxg4 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 6.O-O d6 7.Cd3 f3. La punizione: 6...d5 7.Cxh6 Dh4+.",
+   "15": "Errore: 8.Axd5 dà all'avversario un vantaggio: ora il Nero ha una posizione vinta. Meglio era 8.Ab5+ c6. La punizione: 8...Ag4 9.g3 fxg3.",
+   "16": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 9.Axb7 Axd1 10.Cc3 Axc2."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l49",
@@ -4276,8 +4749,16 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Ne5 Nh6 Nxg4 Nxg4 Qxg4 d5 Qxf4 dxc4 Qe5+ Be6 Qxh8 Qh4+ Kf1 Qf4+ Kg1 Qxe4 h3 Bd5 Qg8 f5 Qg3 f4 Qf3 Qe1+ Qf1 Bc5+ Kh2 Qg3#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "9": "Sulla scacchiera c'è il Gambetto di Re accettato: Gambetto Salvio.",
+   "11": "Errore: 6.Cxg4 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 6.O-O d6 7.Cd3 f3. La punizione: 6...d5 7.Ab5+ c6.",
+   "16": "Mossa precisa: 8...dxc4 è l'unica mossa buona; con 8...Ad6 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "20": "Il colpo giusto. 10...Dh4+ è la mossa più forte: dopo 10...Cc6 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "27": "Mossa precisa: 14.Dg8 è l'unica mossa buona; con 14.Rf2 la valutazione peggiorerebbe molto. Ora il Nero è vicino alla vittoria.",
+   "33": "Errore: 17.Df1 dà all'avversario un vantaggio: ora il Nero ha il matto in 4. Meglio era 17.Rh2 Dxh1+ 18.Rxh1 Axf3. La punizione: 17...Ac5+ 18.d4 cxd3+.",
+   "36": "Scacco matto: il Nero vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l50",
@@ -4294,8 +4775,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 h5 Bc4 Nh6 d4 Be7 Bxf4 Bxh4+ g3 Bg5 Rxh5 Bxf4 gxf4 d6 Nxg4 Bxg4 Qxg4 Nxg4 Rxh8+ Ke7 Rxd8 Kxd8 Bxf7 Nc6 c3 Ke7 Bb3 Ne3 Kf2 Ng4+ Kf3",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "9": "Sulla scacchiera c'è il Gambetto di Re accettato: Gambetto Kieseritzky.",
+   "14": "Qui la bilancia pende: dopo 7...Ae7 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "20": "Mossa precisa: 10...Axf4 è l'unica mossa buona; con 10...f6 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "27": "Il colpo giusto. 14.Txh8+ è la mossa più forte: dopo 14.Ab5+ la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "39": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 20...Cf6 21.Cd2 Th8 22.e5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l51",
@@ -4312,8 +4799,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 h6 Bc4 g5 h4 f6 Nxg5 fxg5 Qh5+ Ke7 Qf7+ Kd6 Qd5+ Ke7 Qe5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto di Re accettato: Difesa Becker.",
+   "12": "Errore decisivo: 6...fxg5 dà all'avversario un vantaggio: ora il Bianco ha il matto in 4. Meglio era 6...hxg5 7.Axg8 De7 8.Ab3. La punizione: 7.Dh5+ Re7 8.Df7+.",
+   "19": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l52",
@@ -4330,8 +4821,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 Ne7 h4 h5 Bc4 Ng6 Ng5 Ne5 Bb3 f6 Nh3 Ng6 d4 Nxh4 Nxf4 g5 Rxh4 gxh4 Ng6 Rh7 Bg8 Rg7 Qxh5 Rxg8 Ne5+ Ke7 Qf7+ Kd6 Nc4+ Kc6 Qd5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Bonsch-Osmolovsky.",
+   "16": "Errore: 8...Cg6 dà all'avversario un vantaggio: ora il Bianco sta un po' meglio. Meglio era 8...f3 9.d4 fxg2 10.Tg1. La punizione: 9.d4 d5 10.exd5.",
+   "28": "Errore: 14...Txg8 dà all'avversario un vantaggio: ora il Bianco ha il matto in 5. Meglio era 14...d5 15.Axd5 Rd7 16.Ah6. La punizione: 15.Ce5+ Tg6 16.Dxg6+.",
+   "35": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l53",
@@ -4348,8 +4844,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 Ne7 h4 h5 Bc4 Ng6 Ng5 Ne5 Bb3 f6 Nh3 g5 hxg5 fxg5 d4 Nf7 g3 fxg3 Bxf7+ Kxf7 Nxg5+ Ke8 Rxh5 Rxh5 Qxh5+ Ke7 Qf7+ Kd6 Qd5+ Ke7 Qe5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Bonsch-Osmolovsky.",
+   "16": "Un'imprecisione: 8...g5 dà all'avversario un vantaggio: ora il Bianco sta un po' meglio. Meglio era 8...f3 9.O-O fxg2 10.Rxg2.",
+   "22": "Errore: 11...fxg3 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 11...d5 12.Cc3 Cc6 13.Cxd5. La punizione: 12.Axf7+ Rxf7 13.O-O+.",
+   "28": "Errore: 14...Txh5 dà all'avversario un vantaggio: ora il Bianco ha il matto in 4. Meglio era 14...g2 15.Ae3 Df6 16.Dg4. La punizione: 15.Dxh5+ Re7 16.Df7+.",
+   "35": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l54",
@@ -4366,8 +4868,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 Ne7 h4 h5 Bc4 Ng6 Ng5 Ne5 Bb3 f6 Nh3 g5 hxg5 fxg5 d4 Ng6 g3 fxg3 Nxg5 g2 Bf7+ Ke7 Rg1 Nh4 Bxh5 Bg7 Qg4 Bxd4 Qxh4 Rxh5 Qxh5 Bxg1 Qf7+ Kd6 Qd5+ Ke7 Qe5+ Kf8 Qh8+ Ke7 Qg7+ Kd6 Nf7+",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Bonsch-Osmolovsky.",
+   "16": "Un'imprecisione: 8...g5 dà all'avversario un vantaggio: ora il Bianco sta un po' meglio. Meglio era 8...f3 9.gxf3 Cbc6 10.Rf1.",
+   "22": "Errore: 11...fxg3 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 11...d6 12.Dd3 Axh3 13.Txh3. La punizione: 12.O-O d5.",
+   "25": "Forchetta: l'Alfiere attacca insieme Cavallo e Re. 13.Af7+ è la mossa più forte: dopo 13.Tg1 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "47": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 24...Rc6 25.Dc3+ Ac5 26.Cxd8+."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l55",
@@ -4384,8 +4892,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 f6 Nxg5 fxg5 Qh5+ Ke7 Qxg5+ Ke8 Qh5+ Ke7 Qe5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Sulla scacchiera c'è il Gambetto di Re accettato.",
+   "8": "Errore decisivo: 4...f6 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 4...g4. La punizione: 5.Cxg5 Ch6 6.Dh5+.",
+   "17": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l56",
@@ -4402,8 +4914,15 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Nf3 g5 Bc4 g4 Bxf7+ Kxf7 Ne5+ Ke6 Qxg4+ Kxe5 Qf5+ Kd6 d4 Bg7 Bxf4+ Ke7 Bg5+ Bf6 e5 Bxg5 Qxg5+ Ke8 Qh5+ Ke7 O-O Qe8 Qg5+ Ke6 Rf6+ Nxf6 Qxf6+ Kd5 Nc3+ Kxd4 Qf4+ Kc5 b4+ Kc6 Qc4+ Kb6 Na4#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "9": "Sulla scacchiera c'è il Gambetto di Re accettato: Gambetto Lolli.",
+   "12": "Errore decisivo: 6...Re6 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 6...Re8 7.Dxg4 Cf6 8.Dxf4. La punizione: 7.Dxg4+ Rxe5.",
+   "16": "Mossa precisa: 8...Rd6 è l'unica mossa buona; con 8...Rd4 la valutazione peggiorerebbe molto. Ora la posizione è in equilibrio.",
+   "20": "Mossa precisa: 10...Re7 è l'unica mossa buona; con 10...Ae5 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "25": "Il colpo giusto. 13.Dxg5+ è la mossa più forte: dopo 13.Tf1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "45": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l57",
@@ -4420,8 +4939,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qg4 Bxf7+ Kxf7 Ne5+ Kf8 Nxg4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Greco.",
+   "12": "Errore: 6...Dg4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 6...Dh6 7.Cc3 Ce7 8.h4. La punizione: 7.Axf7+ Rf8 8.h3.",
+   "15": "Forchetta: il Cavallo attacca insieme Donna e Re. 8.Ce5+ è la mossa più forte: dopo 8.a4 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "17": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 9...Cc6 10.c3 d5 11.Cf2."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l58",
@@ -4438,8 +4962,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qh6 g3 Qh3+ Kf2 fxg3+ hxg3 Qg4 Bxf7+ Kf8 Rh4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Greco.",
+   "16": "Errore decisivo: 8...fxg3+ dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 8...Cf6. La punizione: 9.hxg3 Dg4 10.Axf7+.",
+   "21": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 11...Dxh4 12.gxh4 Rxf7 13.c4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l59",
@@ -4456,8 +4984,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qe7 Bxf4 Qxe4 Bxf7+ Kf8 Bg3 Nh6 Nc3 Qe7 Bb3 c6 Qd3 d5 Re1 Qf7 Bd6+ Kg8 Re7 Qf6 Nxd5 Qxd6 Nf6+ Kf8 Re8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Greco.",
+   "18": "Qui la bilancia pende: dopo 9...Ch6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "35": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l60",
@@ -4474,8 +5006,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qe7 Bxf4 Qxe4 Bxf7+ Kf8 Bg3 Nh6 Nc3 Qe7 Bb3 c6 Qd3 d5 Re1 Qf6 Bh4 Qg6 Be7+ Kg8 Qxg6 hxg6 Nxd5 cxd5 Bxd5+ Kh7 Ng5#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Greco.",
+   "18": "Qui la bilancia pende: dopo 9...Ch6 il Bianco è vicino alla vittoria, e il vantaggio non verrà più restituito.",
+   "27": "Un'imprecisione: 14.Ah4 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 14.Cxd5 cxd5 15.Axd5 Ad8.",
+   "37": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l61",
@@ -4492,8 +5029,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qh6 g3 Qh3+ Kf2 fxg3+ hxg3 Bxf3 Bxf7+ Kd8 Qxf3 Qd7 Rxh7 Rxh7 Bxg8 Rh2+ Kg1 Rxc2 Qxf8+ Qe8 Bg5+ Kd7 Be6+ Qxe6 Qd8+ Kc6 d5+ Qxd5 exd5+ Kxd5 Nc3+ Ke5 Qe8+ Kd4 Qe4+ Kc5 Be3#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Cozio.",
+   "16": "Errore decisivo: 8...fxg3+ dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 8...Cc6 9.Axf7+ Rd8 10.Axf4. La punizione: 9.hxg3 Axf3 10.Axf7+.",
+   "19": "L'Alfiere si offre in cambio dell'iniziativa. 10.Axf7+ è la mossa più forte: dopo 10.Dxf3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "25": "Mossa precisa: 13.Axg8 è l'unica mossa buona; con 13.Ag5+ la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "47": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l62",
@@ -4510,8 +5053,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qf6 e5 Qh6 g3 Qh3+ Kf2 fxg3+ hxg3 Bxf3 Qxf3 Qd7 Qxb7 Qc6 Bb5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Cozio.",
+   "18": "Errore decisivo: 9...fxg3+ dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 9...Ch6. La punizione: 10.hxg3 Axf3 11.Dxf3.",
+   "25": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 13...Dxb5 14.Dxb5+ Cd7 15.De2."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l63",
@@ -4528,8 +5075,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qh6 g3 g5 h4 f6 e5 dxe5 dxe5 fxe5 Qd5 Bxf3 Qxf3 c6 hxg5 Qxg5 gxf4 exf4 Bxf4 Qf6 Nc3 Bh6 Re1+ Kf8 Bxh6+ Nxh6 Qxf6+ Nf7 Qxf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Cozio.",
+   "17": "Errore: 9.e5 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 9.Cc3 Cd7 10.Rf2 O-O-O. La punizione: 9...fxe5 10.Cc3.",
+   "24": "Errore: 12...c6 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 12...Cc6 13.hxg5. La punizione: 13.hxg5 Dxg5 14.gxf4.",
+   "39": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l64",
@@ -4546,8 +5098,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 d6 Nf3 Bg4 d4 Qh6 g3 g5 h4 f6 e5 dxe5 dxe5 fxe5 Qd5 Bxf3 Qxf3 c6 hxg5 Qxg5 gxf4 exf4 Bxf4 Qf6 Nc3 Bd6 Re1+ Kd8 Rd1",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è il Gambetto di Re accettato: Variante Cozio.",
+   "17": "Un'imprecisione: 9.e5 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 9.Cc3 Cc6.",
+   "24": "Errore: 12...c6 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 12...Cc6 13.hxg5. La punizione: 13.hxg5 Dxg5 14.gxf4.",
+   "34": "Errore decisivo: 17...Rd8 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 17...Ce7 18.Te4 Tf8 19.Txh7. La punizione: 18.Td1 Cd7 19.Txd6.",
+   "35": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 18...Cd7 19.Txd6 Tc8 20.Txf6."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l65",
@@ -4564,8 +5122,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Be7 d4 Bh4+ Kf1 g5 g3 fxg3 hxg3 Bxg3 Qh5 Qf6+ Nf3 d6 Bxg5 Qg6 Qxg6 fxg6 Bxg8 Rxg8 Kg2",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è il Gambetto di Re accettato.",
+   "17": "Mossa precisa: 9.Cf3 è l'unica mossa buona; con 9.Df3 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "21": "Mossa precisa: 11.Dxg6 è l'unica mossa buona; con 11.Ab5+ la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "25": "Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 13...Af4 14.Axf4 g5 15.Ag3."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l66",
@@ -4582,8 +5145,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 exf4 Bc4 Ne7 Qf3 Ng6 d4 Qh4+ g3 fxg3 Bxf7+ Kd8 hxg3 Qf6 Qxf6+ gxf6 Bxg6",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto di Re accettato: Difesa Steinitz.",
+   "12": "Qui la bilancia pende: dopo 6...fxg3 il Bianco è vicino alla vittoria, e il vantaggio non verrà più restituito.",
+   "15": "Mossa precisa: 8.hxg3 è l'unica mossa buona; con 8.Rd1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "19": "Mossa precisa: 10.Axg6 è l'unica mossa buona; con 10.Ce2 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta. Il Nero abbandona: il Bianco ha una posizione vinta. Per esempio 10...d5 11.Ah5 Cc6 12.Ce2."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l67",
@@ -4600,8 +5168,15 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 Nf6 Nc3 exf4 d4 Bb4 Bd3 Qe7 Qe2 Nc6 e5 Nxd4 exf6 Nxe2 fxe7 Nxc3 a3 Ba5 Bd2",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "4": "Sulla scacchiera c'è il Gambetto di Re rifiutato.",
+   "7": "Un'imprecisione: 4.d4 dà all'avversario un vantaggio: ora il Nero sta un po' meglio. Meglio era 4.e5 Cg8 5.d4 Dh4+.",
+   "10": "Un'imprecisione: 5...De7 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 5...d5 6.e5 Ce4 7.Axf4.",
+   "15": "La Donna in e7 resta inchiodata al Re. 8.exf6 è la mossa più forte: dopo 8.Df2 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "19": "Mossa precisa: 10.a3 è l'unica mossa buona; con 10.Ad2 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "21": "Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 11...c5 12.bxc3 d5 13.h4."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l68",
@@ -4618,8 +5193,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 d5 exd5 Qxd5 Nc3 Qe6 Nf3 exf4+ Kf2 Bc5+ d4 Bd6 Bb5+ Kf8 Re1 Qf5 Re8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è il Gambetto di Re rifiutato: Controgambetto Falkbeer accettato.",
+   "13": "Mossa precisa: 7.d4 è l'unica mossa buona; con 7.Cd4 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "17": "Mossa precisa: 9.Te1 è l'unica mossa buona; con 9.Axf4 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "19": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l69",
@@ -4636,8 +5216,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 Bc5 Nf3 d6 c3 Qe7 d4 exd4 cxd4 Qxe4+ Kf2 Bb4 a3 Ba5 b4 Bb6 Bb5+ Kf8 Re1 Qf5 Re8#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "7": "Sulla scacchiera c'è il Gambetto di Re rifiutato: Variante Classica.",
+   "12": "Errore: 6...Dxe4+ dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 6...Ab6 7.Cc3 Cc6 8.Ae2. La punizione: 7.Rf2 Cf6 8.dxc5.",
+   "19": "Il colpo giusto. 10.Ab5+ è la mossa più forte: dopo 10.Cc3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria.",
+   "22": "Un'imprecisione: 11...Df5 dà all'avversario un vantaggio: ora il Bianco dà matto alla mossa. Meglio era 11...De7 12.Txe7 Cxe7 13.h3.",
+   "23": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l70",
@@ -4654,8 +5240,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 f5 Nxe5 Qe7 Qh5+ g6 Nxg6 Qxe4+ Kd1 Nf6 Qh3 hxg6 Qxh8 Ng4 Qh4 Ne3+ dxe3 Qxh4",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto Lettone: Variante Greco.",
+   "9": "Forchetta: il Cavallo attacca insieme Donna e Torre. 5.Cxg6 è la mossa più forte: dopo 5.De2 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "14": "Errore: 7...hxg6 dà all'avversario un vantaggio: ora la posizione è in equilibrio. Meglio era 7...Cg4 8.d3 Cxf2+ 9.Rd2. La punizione: 8.Dxh8 Cg4 9.Ae2.",
+   "17": "Errore decisivo: 9.Dh4 dà all'avversario un vantaggio: ora il Nero ha una posizione vinta. Meglio era 9.Ae2 Cxf2+ 10.Re1 Cxh1. La punizione: 9...Ce3+ 10.dxe3 Dxh4.",
+   "20": "Mossa precisa: 10...Dxh4 è l'unica mossa buona; con 10...Cc6 la valutazione peggiorerebbe molto. Ora il Nero ha una posizione vinta. Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 11.Cc3 d5 12.g3 Dd8."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l71",
@@ -4672,8 +5264,15 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 f5 Nxe5 Qe7 Qh5+ g6 Nxg6 Qxe4+ Kd1 Nf6 Qh3 hxg6 Qxh8 Ng4 d3 Nxf2+ Kd2 Qg4 Be2 Qf4+ Kc3 Qb4#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto Lettone: Variante Greco.",
+   "9": "Forchetta: il Cavallo attacca insieme Donna e Torre. 5.Cxg6 è la mossa più forte: dopo 5.Dh3 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "14": "Errore: 7...hxg6 dà all'avversario un vantaggio: ora la posizione è in equilibrio. Meglio era 7...Cg4 8.d3. La punizione: 8.Dxh8 Cg4 9.Ae2.",
+   "20": "Errore: 10...Dg4 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 10...Df4+ 11.Re2 Dxc1 12.Rxf2. La punizione: 11.Cc3 Cxh1 12.Cd5.",
+   "23": "Errore decisivo: 12.Rc3 dà all'avversario un vantaggio: ora il Nero dà matto alla mossa. Meglio era 12.Re1 Dxc1+ 13.Rxf2 Dxh1. La punizione: 12...Db4#.",
+   "24": "Scacco matto: il Nero vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l72",
@@ -4690,8 +5289,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Nf3 f5 exf5 e4 Ne5 Nf6 g4 d6 Nc4 h6 Bg2 d5 Ne3 d4 Nc4 b5 Nca3 a6 d3 Bb7 dxe4 Nxe4 Nd2 Bb4 c3 dxc3 Nxe4 cxb2+ Bd2 Bxd2+ Nxd2 Bxg2 Rg1 bxa1=Q Qxa1 O-O Rxg2 Qe7+ Kf1 Qxa3",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "9": "Errore: 5.g4 dà all'avversario un vantaggio: ora il Nero ha un vantaggio netto. Meglio era 5.Ae2 Ae7 6.d3 d6. La punizione: 5...De7 6.g5 Dxe5.",
+   "12": "Errore: 6...h6 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 6...d5 7.Ce3 d4 8.Cc4. La punizione: 7.d3 exd3 8.Axd3.",
+   "18": "Errore: 9...b5 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 9...g6. La punizione: 10.Ce5 Ab7 11.O-O.",
+   "27": "Errore decisivo: 14.c3 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 14.O-O Axd2 15.Axd2 O-O. La punizione: 14...dxc3 15.Cxe4 c2+.",
+   "42": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 22.Tg3 Dc5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l73",
@@ -4708,8 +5313,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 f5 Bxg8 Rxg8 Qh5+ g6 Qxh7 Rg7 Qh8 Qg5 Qh3 fxe4 Nc3 Qf5 Qe3 Rf7 Nh3 d5 Nxd5 Nc6 c3 Be6 c4 Nd4 Qc3 Qg4 O-O Ne2+",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "10": "Mossa precisa: 5...Tg7 è l'unica mossa buona; con 5...Dg5 la valutazione peggiorerebbe molto. Ora il Nero sta un po' meglio.",
+   "23": "Un'imprecisione: 12.c3 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 12.Dg5 Cd4 13.Ce3 De6.",
+   "30": "Il Bianco abbandona: il Nero ha una posizione vinta. Per esempio 16.Rh1 Cxc3 17.dxc3 De2."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l74",
@@ -4726,8 +5335,15 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 f4 f5 exf5 Qh4+ g3 Qe7 Qh5+ Kd8 fxe5 Qxe5+ Be2 Nf6 Qf3 d5 g4 h5 h3 hxg4 hxg4 Rxh1 Qxh1 Qg3+ Kd1 Nxg4 Qxd5+ Bd7 Nf3 Nf2+ Ke1 Nd3+ Kd1 Qe1+ Nxe1 Nf2#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "6": "Sulla scacchiera c'è il Gambetto di Re rifiutato: Controgambetto Panteldakis.",
+   "7": "Mossa precisa: 4.g3 è l'unica mossa buona; con 4.Re2 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "19": "Un'imprecisione: 10.h3 dà all'avversario un vantaggio: ora il Nero è vicino alla vittoria. Meglio era 10.g5 Cc6 11.gxf6 Cd4.",
+   "22": "Il Cavallo in g1 resta inchiodato al Re. 11...Txh1 è la mossa più forte: dopo 11...Th2 la valutazione peggiorerebbe molto. Ora il Nero sta un po' meglio.",
+   "27": "Errore: 14.Dxd5+ dà all'avversario un vantaggio: ora il Nero ha una posizione vinta. Meglio era 14.Axg4 Dxg4+ 15.Ce2 d4. La punizione: 14...Ad7 15.c3 Dxg1+.",
+   "36": "Scacco matto: il Nero vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l75",
@@ -4744,8 +5360,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "5": "Sulla scacchiera c'è il Gambetto di Donna accettato: Variante Vecchia.",
+   "8": "Qui la bilancia pende: dopo 4...c6 il Bianco ha un vantaggio netto, e il vantaggio non verrà più restituito.",
+   "11": "Mossa precisa: 6.Df3 è l'unica mossa buona; con 6.Cc3 la valutazione peggiorerebbe molto. Ora il Bianco è vicino alla vittoria. Il Nero abbandona: il Bianco è vicino alla vittoria. Per esempio 6...Cc6 7.Dxc6+ Ad7 8.Da6."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l76",
@@ -4762,8 +5382,15 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "d4 d5 c4 dxc4 e4 b5 a4 c6 axb5 cxb5 b3 a5 bxc4 b4 d5 e6 Nd2 exd5 exd5 Bc5 Nb3 Bb6 c5 Qe7+ Qe2 Qxe2+ Bxe2 Bd8 Bb5+ Kf8 c6 Bb6 Be3 Bxe3 fxe3 Nf6 d6 g6 d7 Bxd7 cxd7 Nbxd7 Bxd7 Nxd7 Rxa5",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "4": "Sulla scacchiera c'è il Gambetto di Donna accettato.",
+   "15": "Un'imprecisione: 8.d5 dà all'avversario un vantaggio: ora il Nero sta un po' meglio. Meglio era 8.e5.",
+   "22": "Un'imprecisione: 11...Ab6 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 11...Cd7 12.Cf3.",
+   "25": "Un'imprecisione: 13.De2 dà all'avversario un vantaggio: ora il Bianco ha un vantaggio netto. Meglio era 13.Ae3 Ad8 14.Ab5+ Cd7.",
+   "32": "Un'imprecisione: 16...Ab6 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 16...Ce7 17.Ae3 Cxd5 18.O-O-O.",
+   "45": "Il Nero abbandona: il Bianco sta un po' meglio. Per esempio 23...Txa5 24.Cxa5."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-l77",
@@ -4780,8 +5407,14 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "d4 d5 c4 c5 dxc5 Qa5+ Qd2 Qxd2+ Nxd2 dxc4 Nxc4 e6 Nd6+ Bxd6 cxd6 Nf6 f3 O-O e4 e5 b3 Rd8 Ba3 Ne8 Rd1 Be6 Bc4 Bd7 g3 b5 Bd5 Bc6 Bc5 Bxd5 Rxd5 Nd7 b4 a5 a3 axb4 axb4 Ra1+ Kf2 Rc1 Kg2 Nxc5 bxc5 b4 Ne2 Rc2 Kf2 b3 Rb1 b2 Ke1 f6 Kd1 Rc4 Rxb2 Kf7 Rb7+ Ke6 Re7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "14": "Mossa precisa: 7...Axd6 è l'unica mossa buona; con 7...Rd7 la valutazione peggiorerebbe molto. Ora il Bianco ha un vantaggio netto.",
+   "28": "Un'imprecisione: 14...Ad7 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 14...Axc4 15.bxc4 Cd7 16.c5.",
+   "50": "Il Cavallo in e2 resta inchiodato al Re. 25...Tc2 è la mossa più forte: dopo 25...Txh1 la valutazione peggiorerebbe molto. Ora il Bianco sta un po' meglio.",
+   "56": "Errore: 28...f6 dà all'avversario un vantaggio: ora il Bianco ha una posizione vinta. Meglio era 28...Cf6 29.Rd1 Tc4 30.Txe5. La punizione: 29.Rd1 Tc4 30.Txb2.",
+   "63": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-p1",
@@ -4798,8 +5431,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 d4 Bb6 dxe5 Nxe4 Qd5 Nxf2 Qxf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "14": "Errore: 7...Cxf2 dà all'avversario un vantaggio: ora il Bianco dà matto alla mossa. Meglio era 7...Axf2+ 8.Re2 O-O 9.Dxe4. La punizione: 8.Dxf7#.",
+   "15": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-p2",
@@ -4816,8 +5453,12 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 Ng5 O-O d3 h6 h4 hxg5 hxg5 Nh7 Qh5 Re8 Qxf7+ Kh8 g6 Rf8 Rxh7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "8": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "16": "Errore decisivo: 8...Ch7 dà all'avversario un vantaggio: ora il Bianco ha il matto in 5. Meglio era 8...d5 9.gxf6 Dxf6 10.d4. La punizione: 9.Dh5 Axf2+ 10.Rxf2.",
+   "23": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "greco-p3",
@@ -4834,7 +5475,13 @@
   "argomento": "storia-scuole-italiana-spagnola",
   "intro": "Una linea d'esempio della scuola italiana del Seicento: attacchi rapidi, sacrifici e matti improvvisi, fino al matto. I giocatori reali sono ignoti: è una partita dimostrativa tramandata nelle raccolte di Gioachino Greco.",
   "mosse": "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Nxc3 bxc3 Bxc3 Qb3 Bxa1 Bxf7+ Kf8 Bg5 Ne7 Ne5 Bxd4 Bg6 d5 Qf3+ Bf5 Bxf5 Bxe5 Be6+ Bf6 Bxf6 gxf6 Qxf6+ Ke8 Qf7#",
-  "note": {},
-  "fonte": "Linea dimostrativa tramandata in raccolte storiche di dominio pubblico; sequenza verificata con chess.js."
+  "note": {
+   "16": "Sulla scacchiera c'è la Partita Italiana: Variante Classica.",
+   "20": "Errore: 10...Axa1 dà all'avversario un vantaggio: ora il Bianco è vicino alla vittoria. Meglio era 10...d5 11.Axd5. La punizione: 11.Axf7+ Rf8 12.Ag5.",
+   "29": "Il colpo giusto. 15.Df3+ è la mossa più forte: dopo 15.Te1 la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "33": "Scacco di scoperta. 17.Ae6+ è la mossa più forte: dopo 17.Ag6+ la valutazione peggiorerebbe molto. Ora il Bianco ha una posizione vinta.",
+   "39": "Scacco matto: il Bianco vince."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  }
 ]
