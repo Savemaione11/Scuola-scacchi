@@ -1,0 +1,387 @@
+/* Partite online con un amico, con un link. Nessun account: ogni browser ha un codice segreto per ogni partita
+   (salvato in «gioca.online»), quindi ricaricando la pagina si riprende dallo stesso posto.
+   Le mosse passano dal server (server/sinc-worker.js, rotta /partita) con un controllo periodico:
+   piano gratuito, nessun servizio in più. L'orologio lo tiene il server. */
+import { Chess } from "chess.js";
+import { Board } from "../../core/board.js";
+import { store } from "../../core/store.js";
+import { it } from "../../core/notation.js";
+import { menu as tendina, scelta } from "../../core/menu.js";
+import { server } from "../../core/sinc.js";
+import { giocaUci } from "./motivi.js";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NOME_COL = { w: "Bianco", b: "Nero" };
+const ESITO_FINE = { matto: "matto", stallo: "stallo", materiale: "materiale", ripetizione: "ripetizione", cinquanta: "cinquanta" };
+
+/* ---------- accesso al server ---------- */
+async function chiama(corpo) {
+  const r = await fetch(`${server()}/partita`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(corpo), cache: "no-store" });
+  let j = null; try { j = await r.json(); } catch { /* risposta non valida */ }
+  if (!r.ok) { const e = new Error(j?.errore === "non trovato" ? "Il server delle partite online non è ancora aggiornato." : j?.errore || "Il server non risponde."); e.stato = r.status; e.assente = !!j?.assente; throw e; }
+  return j;
+}
+const nuovoToken = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
+const linkPartita = (id) => `${location.origin}${location.pathname}#gioca/online/${id}`;
+
+/* ---------- le mie partite online (codici segreti) ---------- */
+const archivio = () => store.get("gioca.online", {});
+function ricorda(id, dati) {
+  const a = { ...archivio(), [id]: { ...archivio()[id], ...dati, t: Date.now() } };
+  const ids = Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(0, 10);
+  store.set("gioca.online", Object.fromEntries(ids.map((k) => [k, a[k]])));
+}
+const nomeSalvato = () => store.get("gioca.nomeOnline", "");
+
+/* ---------- stato dello schermo ---------- */
+let el = null, vivo = false, gen = 0, G = null;
+const $ = (s) => el?.querySelector(s);
+
+export function chiudiOnline() {
+  vivo = false; gen++;
+  if (G) { clearTimeout(G.poll); clearInterval(G.orologio); document.removeEventListener("visibilitychange", G.vis); removeEventListener("online", G.vis); }
+  G = null; el = null;
+}
+
+/* ===================== pannello nel menu di Gioca ===================== */
+export function htmlSfida(TEMPI) {
+  const tempo = store.get("gioca.tempoAmico", "10+0");
+  const tm = TEMPI.some((x) => x.v === tempo) ? tempo : "10+0";
+  const aperte = Object.entries(archivio()).filter(([, d]) => !d.fine && Date.now() - d.t < 14 * 86400000).sort((a, b) => b[1].t - a[1].t);
+  return `<details class="panel" id="amico"${aperte.length ? " open" : ""}>
+    <summary>Gioca con un amico <small>online, con un link</small></summary>
+    ${aperte.length ? `<div class="etich" style="margin-top:0">Partite aperte</div><div class="lista">${aperte.map(([id, d]) => `<div class="voce"><div><b>${esc(d.vs ? `Contro ${d.vs}` : "In attesa di un amico")}</b><small>${esc(d.tm || "")}</small></div><button class="btn" data-onl="${esc(id)}">Riprendi</button></div>`).join("")}</div>` : ""}
+    <p class="nota" style="margin-top:0">Crei la partita, mandi il link al tuo amico e giocate in diretta, ciascuno dal suo telefono o computer. Nessun account.</p>
+    <div class="etich">Il tuo nome</div>
+    <input type="text" id="a-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
+    <div class="etich">Il tuo colore</div>
+    <div class="riga" id="a-col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${v === "r" ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
+    <div class="etich">Tempo</div>
+    ${scelta("a-tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), tm)}
+    <p class="errore-msg" id="a-err" role="alert"></p>
+    <div class="actions"><button class="btn pri" id="a-crea">Crea la partita</button></div>
+  </details>`;
+}
+
+export function attivaSfida(root, TEMPI) {
+  const q = (s) => root.querySelector(s);
+  let colore = "r";
+  q("#a-col")?.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    colore = b.dataset.v; q("#a-col").querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
+  });
+  root.querySelectorAll("[data-onl]").forEach((b) => b.onclick = () => { location.hash = `#gioca/online/${b.dataset.onl}`; });
+  q("#a-crea")?.addEventListener("click", async () => {
+    const btn = q("#a-crea"), err = q("#a-err"); err.textContent = "";
+    const nome = q("#a-nome").value.trim().slice(0, 20);
+    const tv = q("#a-tempo").dataset.v, tm = TEMPI.find((x) => x.v === tv) || TEMPI[0];
+    store.set("gioca.nomeOnline", nome); store.set("gioca.tempoAmico", tm.v);
+    btn.disabled = true; btn.textContent = "Creo la partita…";
+    try {
+      const tok = nuovoToken();
+      const st = await chiama({ az: "crea", tok, nome, minuti: tm.min, inc: tm.inc, colore });
+      ricorda(st.id, { tok, nome, tm: tm.nome });
+      location.hash = `#gioca/online/${st.id}`;
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "Crea la partita";
+      err.textContent = e.stato ? e.message : "Non riesco a collegarmi al server: controlla la connessione e riprova.";
+    }
+  });
+}
+
+/* ===================== schermata della partita ===================== */
+/* dep: { layout(titolo, orologi), apriRevisione(partita), partite() , salvaPartita(p), indietro() } */
+export async function apriOnline(root, id, dep) {
+  chiudiOnline();
+  el = root; vivo = true; const mio = ++gen;
+  const attivo = () => vivo && mio === gen;
+  const mia = archivio()[id];
+  el.innerHTML = `<div class="gioca"><div class="lhead"><button class="back" id="indietro">← Indietro</button><h1>Partita con un amico</h1></div><div class="panel"><p class="nota">Mi collego alla partita…</p></div></div>`;
+  $("#indietro").onclick = dep.indietro;
+  let st;
+  try {
+    st = mia ? await chiama({ az: "entra", id, tok: mia.tok, nome: mia.nome ?? nomeSalvato() }) : await chiama({ az: "stato", id });
+  } catch (e) {
+    if (!attivo()) return;
+    return schermataMessaggio(e.assente ? "Partita non trovata" : "Non riesco a collegarmi", e.assente ? "Questa partita non esiste più, oppure il link è sbagliato. Le partite online si cancellano dopo due settimane." : "Controlla la connessione e riprova.", dep, e.assente ? null : () => apriOnline(root, id, dep));
+  }
+  if (!attivo()) return;
+  if (st.tu) return gioca(id, st, dep, mio);
+  if (st.completa) return schermataMessaggio("La partita è al completo", "Questa partita ha già due giocatori. Chiedi al tuo amico un nuovo link, oppure creane una tu da Gioca.", dep);
+  if (st.ris) return schermataMessaggio("Partita chiusa", "Questa partita è stata annullata.", dep);
+  schermataEntra(id, st, dep, mio);
+}
+
+function schermataMessaggio(titolo, testo, dep, riprova = null) {
+  el.innerHTML = `<div class="gioca"><div class="lhead"><button class="back" id="indietro">← Indietro</button><h1>${esc(titolo)}</h1></div><div class="panel"><p>${esc(testo)}</p><div class="actions">${riprova ? `<button class="btn pri" id="ripr">Riprova</button>` : ""}<button class="btn" id="torna">Vai a Gioca</button></div></div></div>`;
+  $("#indietro").onclick = dep.indietro; $("#torna").onclick = dep.indietro;
+  if (riprova) $("#ripr").onclick = riprova;
+}
+
+// Chi apre il link vede chi lo sfida e con che tempo, e sceglie il nome prima di entrare.
+function schermataEntra(id, st, dep, mio) {
+  const creatore = st.tu ?? (st.nomi.w ? "w" : "b"), io = creatore === "w" ? "b" : "w";
+  const sfidante = st.nomi[creatore] || NOME_COL[creatore];
+  const tempo = st.minuti ? `${st.minuti} minuti${st.inc ? ` + ${st.inc} secondi a mossa` : " a testa"}` : "senza orologio";
+  el.innerHTML = `<div class="gioca"><div class="lhead"><button class="back" id="indietro">← Indietro</button><h1>Una partita ti aspetta</h1></div>
+    <div class="panel" style="max-width:520px">
+      <p><b>${esc(sfidante)}</b> ti sfida a scacchi.</p>
+      <p class="nota">Giocherai con il <b>${NOME_COL[io]}</b> · ${esc(tempo)}${st.fen ? " · da una posizione scelta" : ""}.</p>
+      <div class="etich">Il tuo nome</div>
+      <input type="text" id="e-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
+      <p class="errore-msg" id="e-err" role="alert"></p>
+      <div class="actions"><button class="btn pri" id="e-via">Entra nella partita</button></div>
+    </div></div>`;
+  $("#indietro").onclick = dep.indietro;
+  $("#e-via").onclick = async () => {
+    const nome = $("#e-nome").value.trim().slice(0, 20); store.set("gioca.nomeOnline", nome);
+    const b = $("#e-via"); b.disabled = true;
+    try {
+      const tok = nuovoToken();
+      const s = await chiama({ az: "entra", id, tok, nome });
+      if (vivo && mio === gen) {
+        if (!s.tu) return schermataMessaggio("La partita è al completo", "Nel frattempo si è unito qualcun altro.", dep);
+        ricorda(id, { tok, nome, tm: s.minuti ? `${s.minuti} min${s.inc ? ` + ${s.inc} s` : ""}` : "Senza tempo", vs: s.nomi[creatore] });
+        gioca(id, s, dep, mio);
+      }
+    } catch (e) { b.disabled = false; $("#e-err").textContent = e.stato ? e.message : "Non riesco a collegarmi: controlla la connessione e riprova."; }
+  };
+}
+
+/* ---------- la partita ---------- */
+const parole = (st) => st.minuti ? `${st.minuti} min${st.inc ? ` + ${st.inc} s` : ""}` : "Senza tempo";
+const avversario = (S) => S.st.nomi[S.tu === "w" ? "b" : "w"] || "Il tuo amico";
+
+function gioca(id, st, dep, mio) {
+  const tok = archivio()[id]?.tok;
+  const tu = st.tu;
+  dep.layout(`Con ${esc(st.nomi[tu === "w" ? "b" : "w"] || "un amico")}`, true);
+  const S = { id, tok, tu, st, dep, mio, mosse: [], offset: 0, errori: 0, inVolo: false, salvata: false, offerta: false, avviso: "", ultimaForzatura: 0 };
+  G = S;
+  const iniz = st.fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  S.inizio = iniz;
+  S.board = new Board($("#board"), { fen: iniz, orient: tu, onRender: (b) => { const tx = $("#turn"); if (!tx) return; const t = b.game.turn(); tx.innerHTML = `<i style="background:${t === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${NOME_COL[t]}`; } });
+  S.board.onMove = (da, a) => muoviIo(S, da, a);
+  $("#indietro").onclick = dep.indietro;
+  S.vis = () => { if (!S.finita && document.visibilityState !== "hidden") sonda(S, 0); };
+  document.addEventListener("visibilitychange", S.vis); addEventListener("online", S.vis);
+  S.orologio = setInterval(() => disegnaOrologi(S), 200);
+  applica(S, st, true);
+  sonda(S, st.completa && !st.ris ? 1500 : 2000);
+}
+
+// Prossimo controllo: spesso se aspetto la mossa dell'altro, più piano se tocca a me, molto piano a scheda nascosta.
+function intervallo(S) {
+  const st = S.st;
+  if (st.ris) return 0;
+  if (document.visibilityState === "hidden") return 6000;
+  if (!st.completa) return 2000;
+  return st.turno === S.tu && !st.patta ? 4000 : 1500;
+}
+function sonda(S, attesa) {
+  if (G !== S) return;
+  clearTimeout(S.poll);
+  S.poll = setTimeout(async () => {
+    if (G !== S) return;
+    let r = null;
+    try { r = await chiama({ az: "stato", id: S.id, tok: S.tok, rev: S.st.rev }); S.errori = 0; }
+    catch (e) {
+      if (e.assente) { S.avviso = "La partita non esiste più."; r = { ...S.st, rev: S.st.rev + 1, ris: "*", motivo: "annullata" }; }
+      else { S.errori++; if (S.errori >= 2 && !S.inVolo) { S.avviso = "Connessione assente: provo a ricollegarmi…"; pannello(S); } }
+    }
+    if (G !== S) return;
+    if (S.inVolo) return;                 // una mossa è in viaggio: ci pensa lei a riprendere i controlli
+    if (r) applica(S, r);
+    if (!S.finita) { const t = intervallo(S); if (t) sonda(S, S.errori ? 3000 : t); }
+  }, attesa);
+}
+
+/* Riceve lo stato del server (completo o «uguale») e aggiorna scacchiera, orologi e pannello. */
+function ricostruisci(S, mosse) {
+  const b = S.board; b.setFen(S.inizio); let ult = null;
+  for (const u of mosse) { ult = giocaUci(b.game, u); if (!ult) break; }
+  b.last = ult ? [ult.from, ult.to] : null; b.render(); S.mosse = mosse.slice();
+}
+function applica(S, r, primo = false) {
+  if (r.rev < S.st.rev) return;       // risposta arrivata in ritardo: ne esiste già una più recente
+  if (r.uguale) { S.st = { ...S.st, presenti: r.presenti, turno: r.turno, ora: r.ora }; S.offset = r.ora - Date.now(); if (S.avviso) S.avviso = ""; return pannello(S); }
+  const prima = S.st;
+  S.st = r; S.offset = r.ora - Date.now(); S.avviso = "";
+  const b = S.board, mosse = r.mosse;
+  // mosse nuove: si giocano una per volta (con suono e animazione); se la storia non coincide si ricostruisce la posizione
+  const coincide = S.mosse.every((u, i) => mosse[i] === u);
+  if (primo || !coincide) {
+    ricostruisci(S, mosse);
+  } else if (mosse.length > S.mosse.length) {
+    for (const u of mosse.slice(S.mosse.length)) { b.play(u); S.mosse.push(u); }
+  }
+  if (prima.patta && !r.patta && !r.ris && S.offerta) S.avviso = `${avversario(S)} ha rifiutato la patta.`;
+  if (!r.patta) S.offerta = false;
+  b.arrows = [];
+  b.interactive = r.completa && !r.ris && r.turno === S.tu && !S.inVolo;
+  b.sel = null; b.render();
+  if (r.ris && !S.finita) fine(S);
+  pannello(S);
+  disegnaOrologi(S);
+  if (S.finita) clearTimeout(S.poll);
+}
+
+/* ---------- orologi ---------- */
+const fmt = (ms) => {
+  const s = Math.max(0, ms) / 1000;
+  if (s < 20) return `${Math.floor(s)}.${Math.floor((s % 1) * 10)}`;
+  const m = Math.floor(s / 60); return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+};
+const restante = (S, c) => {
+  const st = S.st; let ms = st.ms[c];
+  if (st.orologio && st.turno === c && !st.ris) ms -= Date.now() + S.offset - st.ts;
+  return ms;
+};
+function disegnaOrologi(S) {
+  if (G !== S) return;
+  const mio = S.tu, altro = mio === "w" ? "b" : "w", st = S.st;
+  for (const [sel, c] of [["#ck-me", mio], ["#ck-opp", altro]]) {
+    const e = $(sel); if (!e) continue;
+    const ms = restante(S, c);
+    e.querySelector(".ct").textContent = st.minuti ? fmt(ms) : "senza tempo";
+    e.classList.toggle("on", !st.ris && st.completa && st.turno === c);
+    e.classList.toggle("low", !!st.minuti && ms < 20000);
+  }
+  const n = $("#ck-opp .cn");
+  if (n) n.innerHTML = `<span class="pres ${st.presenti[altro] ? "si" : "no"}" title="${st.presenti[altro] ? "connesso" : "non connesso"}"></span>${esc(S.st.nomi[altro] || "In attesa dell'amico…")}`;
+  const m = $("#ck-me .cn"); if (m) m.textContent = S.st.nomi[mio] ? `Tu · ${S.st.nomi[mio]}` : "Tu";
+  // bandierina: si chiede subito al server, che ha l'ultima parola
+  if (st.minuti && st.orologio && !st.ris && restante(S, st.turno) <= 0 && Date.now() - S.ultimaForzatura > 1500) { S.ultimaForzatura = Date.now(); sonda(S, 0); }
+}
+
+/* ---------- mosse ---------- */
+async function muoviIo(S, da, a) {
+  if (G !== S || S.finita || S.inVolo) return;
+  const st = S.st, b = S.board;
+  if (!st.completa || st.turno !== S.tu || st.ris) return;
+  const mv = b.game.moves({ square: da, verbose: true }).find((m) => m.to === a); if (!mv) return;
+  const uci = da + a + (mv.promotion ? "q" : "");
+  const n = S.mosse.length;
+  b.play(uci); S.mosse.push(uci); b.interactive = false; b.sel = null; b.render();
+  // fine partita sulla scacchiera: la dichiara chi ha mosso, insieme alla mossa
+  const g = b.game; let motivo = null;
+  if (g.in_checkmate()) motivo = "matto"; else if (g.in_stalemate()) motivo = "stallo"; else if (g.insufficient_material()) motivo = "materiale";
+  else if (g.in_threefold_repetition()) motivo = "ripetizione"; else if (g.in_draw()) motivo = "cinquanta";
+  S.inVolo = true;
+  try {
+    const r = await chiama({ az: "muovi", id: S.id, tok: S.tok, n, uci, fine: motivo ? { motivo: ESITO_FINE[motivo] } : undefined });
+    S.inVolo = false; if (G !== S) return;
+    S.errori = 0;
+    applica(S, r);
+  } catch (e) {
+    S.inVolo = false; if (G !== S) return;
+    // mossa non arrivata: si toglie e si riprova a sincronizzare
+    S.avviso = "La mossa non è arrivata: riprova.";
+    ricostruisci(S, S.mosse.slice(0, n)); b.interactive = true; b.render();
+    pannello(S);
+  }
+  if (!S.finita) sonda(S, intervallo(S));
+}
+
+async function azione(S, corpo, ok) {
+  if (G !== S || S.inVolo) return;
+  S.inVolo = true;
+  try {
+    const r = await chiama({ id: S.id, tok: S.tok, ...corpo });
+    S.inVolo = false; if (G !== S) return;
+    if (ok) ok();
+    applica(S, r);
+  } catch (e) { S.inVolo = false; if (G !== S) return; S.avviso = e.stato ? e.message : "Connessione assente: riprova tra poco."; pannello(S); }
+  if (!S.finita) sonda(S, intervallo(S));
+}
+
+/* ---------- fine partita ---------- */
+function testoEsito(S) {
+  const { ris, motivo } = S.st, tu = S.tu, altro = avversario(S);
+  const vinto = ris === (tu === "w" ? "1-0" : "0-1");
+  switch (motivo) {
+    case "annullata": return "Partita annullata: nessuna mossa è stata giocata.";
+    case "matto": return vinto ? "Scacco matto: hai vinto!" : `Scacco matto: ha vinto ${altro}.`;
+    case "tempo": return vinto ? `${altro} ha finito il tempo: hai vinto!` : "Hai finito il tempo.";
+    case "abbandono": return vinto ? `${altro} ha abbandonato: hai vinto!` : "Hai abbandonato.";
+    case "accordo": return "Patta per accordo.";
+    case "stallo": return "Patta per stallo.";
+    case "materiale": return "Patta per materiale insufficiente.";
+    case "ripetizione": return "Patta per triplice ripetizione.";
+    case "cinquanta": return "Patta per la regola delle 50 mosse.";
+    default: return vinto ? "Hai vinto!" : ris === "1/2-1/2" ? "Patta." : "Hai perso.";
+  }
+}
+function fine(S) {
+  S.finita = true; clearInterval(S.orologio);
+  S.esito = testoEsito(S);
+  S.board.interactive = false; S.board.arrows = []; S.board.render();
+  { const tx = $("#turn"); if (tx) tx.textContent = ""; }
+  ricorda(S.id, { fine: true });
+  if (S.st.motivo === "annullata" || S.mosse.length < 2) return;
+  const altro = avversario(S), cont = S.tu === "w" ? ["Tu", altro] : [altro, "Tu"];
+  const p = { id: `o-${S.id}`, bianco: cont[0], nero: cont[1], mosse: S.mosse.slice(), fenIniziale: S.st.fen || undefined, risultato: S.st.ris, data: new Date().toISOString().slice(0, 10), origine: "Online", mio: S.tu };
+  S.salvata = p;
+  if (!S.dep.partite().some((x) => x.id === p.id)) S.dep.salvaPartita(p);
+}
+
+/* ---------- pannello ---------- */
+function elencoMosse(S) {
+  const g = new Chess(S.inizio); let h = ""; let n = parseInt(S.inizio.split(" ")[5] || "1", 10);
+  if (S.inizio.split(" ")[1] === "b" && S.mosse.length) h += `<span class="n">${n}…</span>`;
+  for (const u of S.mosse) {
+    const turnoB = g.turn() === "w"; const m = giocaUci(g, u); if (!m) break;
+    if (turnoB) h += `<span class="n">${n}.</span>`; else n++;
+    h += `<button disabled>${esc(it(m.san))}</button>`;
+  }
+  return h || `<span class="nota">Nessuna mossa ancora.</span>`;
+}
+
+function pannello(S) {
+  const p = $("#pannello"); if (!p || G !== S) return;
+  const st = S.st, altro = avversario(S), mioTurno = st.turno === S.tu;
+  let stato, corpo = "", azioni = "";
+  if (S.finita) {
+    stato = S.esito;
+    azioni = `${S.salvata ? `<button class="btn pri" id="riv">Rivedi con il maestro</button>` : ""}<button class="btn${S.salvata ? "" : " pri"}" id="torna">Torna a Gioca</button>`;
+  } else if (!st.completa) {
+    stato = "In attesa del tuo amico…";
+    const url = linkPartita(S.id);
+    corpo = `<p class="nota">Manda questo link: appena lo apre, la partita parte. Giocherà con il ${NOME_COL[S.tu === "w" ? "b" : "w"]}.</p>
+      <input type="text" id="lnk" class="g-fen" readonly value="${esc(url)}" aria-label="Link della partita">
+      <div class="riga"><button class="btn pri" id="copia">Copia il link</button>${navigator.share ? `<button class="btn" id="cond">Condividi…</button>` : ""}</div>
+      <p class="nota">Puoi anche chiudere la pagina: la partita resta aperta e la ritrovi in Gioca › Gioca con un amico.</p>`;
+    azioni = `<button class="btn" id="annulla">Annulla la partita</button>`;
+  } else {
+    stato = mioTurno ? "Tocca a te." : `Muove ${altro}…`;
+    if (st.patta && st.patta !== S.tu && !S.offertaVista) { S.offertaVista = true; setTimeout(() => $("#p-si")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 50); }
+    if (!st.patta) S.offertaVista = false;
+    if (st.patta && st.patta !== S.tu) corpo += `<div class="offerta"><b>${esc(altro)} propone la patta.</b><div class="riga"><button class="btn pri" id="p-si">Accetta</button><button class="btn" id="p-no">Rifiuta</button></div></div>`;
+    else if (st.patta === S.tu) corpo += `<div class="offerta"><span>Hai proposto la patta: aspetto la risposta.</span><button class="btn" id="p-ritira">Ritira</button></div>`;
+    if (!st.presenti[S.tu === "w" ? "b" : "w"]) corpo += `<p class="nota">${esc(altro)} non risulta connesso: se ha chiuso la pagina, ritroverà la partita aperta dal link.</p>`;
+    azioni = tendina("Altro", `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx");
+  }
+  p.innerHTML = `<span class="kind">Con un amico · ${esc(parole(st))}</span>
+    <p class="stato" id="stato" aria-live="polite">${esc(stato)}</p>
+    ${S.avviso ? `<p class="errore-msg" role="alert">${esc(S.avviso)}</p>` : ""}
+    ${corpo}
+    <div class="moves" id="mv">${elencoMosse(S)}</div>
+    <div class="actions">${azioni}</div>`;
+  const mv = $("#mv"); if (mv) mv.scrollTop = mv.scrollHeight;
+  $("#copia")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(linkPartita(S.id)); $("#copia").textContent = "Copiato"; } catch { $("#lnk").select(); $("#copia").textContent = "Selezionato: copialo"; }
+  });
+  $("#lnk")?.addEventListener("focus", (e) => e.target.select());
+  $("#cond")?.addEventListener("click", () => navigator.share({ title: "Una partita a scacchi", text: `${nomeSalvato() || "Un amico"} ti sfida a scacchi. Apri il link per giocare:`, url: linkPartita(S.id) }).catch(() => {}));
+  $("#annulla")?.addEventListener("click", () => azione(S, { az: "abbandona" }));
+  $("#patta")?.addEventListener("click", () => azione(S, { az: "patta", mossa: "offri" }, () => { S.offerta = true; S.avviso = ""; }));
+  $("#p-si")?.addEventListener("click", () => azione(S, { az: "patta", mossa: "accetta" }));
+  $("#p-no")?.addEventListener("click", () => azione(S, { az: "patta", mossa: "rifiuta" }));
+  $("#p-ritira")?.addEventListener("click", () => azione(S, { az: "patta", mossa: "ritira" }));
+  $("#resa")?.addEventListener("click", () => {
+    if (S.mosse.length >= 2 && !confirm("Vuoi abbandonare la partita?")) return;
+    azione(S, { az: "abbandona" });
+  });
+  $("#riv")?.addEventListener("click", () => { const pa = S.salvata, d = S.dep; chiudiOnline(); d.apriRevisione(pa); });
+  $("#torna")?.addEventListener("click", S.dep.indietro);
+}

@@ -19,3 +19,17 @@ Per prove: aprendo la Scuola, in console `localStorage["sinc.server"]="https://�
 
 ## Prova in locale
 `npx wrangler dev --local` dalla cartella `server/` (il database è simulato), poi `localStorage["sinc.server"]="http://localhost:8787"`.
+
+## Partite online con un amico (stesso Worker)
+Il file `sinc-worker.js` contiene anche le partite online (rotta `/partita`): nessun secondo Worker e nessun altro servizio. Le tabelle si creano da sole nello stesso database D1.
+
+**Se il Worker era già attivo (solo salvataggio dei progressi) bisogna aggiornarlo, una volta sola:** Cloudflare › Workers e Pages › `scuola-scacchi-sinc` › **Modifica il codice** › cancella tutto, incolla il nuovo contenuto di `server/sinc-worker.js` › **Distribuisci**. Il binding `DB` resta com'è.
+
+Come funziona:
+- Chi crea la partita genera nel suo browser un codice segreto; il server lo associa al suo posto (Bianco o Nero). Chi apre il link ne genera un altro. Ricaricare la pagina o chiudere il browser non fa perdere il posto: il codice è in «gioca.online».
+- Le mosse passano da un controllo periodico (circa ogni 1,5 s mentre aspetti l'altro, 4 s quando tocca a te, 6 s a scheda nascosta): niente Durable Objects, tutto nel piano gratuito.
+- L'orologio lo tiene il server (ogni mossa scala il tempo trascorso, la bandierina cade quando arriva zero). Il server non conosce le regole: il controllo delle mosse e la fine per matto, stallo o ripetizione li fanno i browser. Va bene tra amici.
+- Le partite non toccate per 14 giorni si cancellano.
+- Costo: una partita da 20 minuti usa circa 1.000 richieste; il piano gratuito ne concede 100.000 al giorno, quindi decine di partite al giorno.
+
+Prova in locale senza Cloudflare: `node server/locale.mjs` (porta 8787, database in memoria), poi in console `localStorage["sinc.server"]="http://localhost:8787"`. Prove automatiche del server: `node --no-warnings server/prova-partita.mjs`.

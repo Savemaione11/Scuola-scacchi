@@ -100,3 +100,10 @@
 .gioca .g-colpart .g-mini{width:84px;margin-bottom:8px}
 .gioca .tbmini{font-size:var(--fs-s);font-weight:700;border-radius:999px;padding:2px 10px;background:var(--surface-2);color:var(--warn)}
 .gioca .tbmini.ok{color:var(--ok);background:var(--ok-soft)} .gioca .tbmini.bad{color:var(--bad);background:var(--bad-soft)}
+
+/* ---- partita con un amico ---- */
+.gioca .pres{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--muted);opacity:.5;vertical-align:baseline}
+.gioca .pres.si{background:var(--ok);opacity:1}
+.gioca .offerta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;border:1px solid var(--sec);border-radius:var(--r-sm);padding:10px 14px;margin:8px 0;background:var(--surface-2)}
+.gioca .offerta .riga{margin:0}
+.gioca #amico input[type=text]{width:100%;max-width:420px}
