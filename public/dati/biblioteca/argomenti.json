@@ -3398,5 +3398,81 @@
   "descrizione": "Rigioca una linea del 1617 in cui il Bianco parte senza il pedone f2 e il Nero ha il primo tratto.",
   "spiegazione": "Nei giochi a vantaggio si modificavano le condizioni iniziali per compensare la differenza di forza. Nel 1617 il siciliano Pietro Carrera descrive, fra gli altri, un vantaggio che combina materiale e tratto. Nella posizione qui riportata il Bianco rinuncia al pedone f2 e il Nero muove per primo.\n\n## Quando manca il pedone f2\n\nPrima di far partire il diagramma traccia la diagonale h4–g3–f2–e1. La casa f2 è vuota, quindi basta che la Donna nera arrivi in h4 per dare scacco al Re bianco se g3 è libera. Nella linea di Carrera il Nero occupa dapprima il centro e cambia poi l’Alfiere per il Cavallo f3. Lo scacco arriva dopo la ripresa gxf3.\n\n@ rnbqkbnr/pppppppp/8/8/8/8/PPPPP1PP/RNBQKBNR b KQkq - 0 1 | e5 Nc3 d5 e4 d4 Nce2 Bg4 Nf3 Bxf3 gxf3 Qh4+ Ng3 | Esempio teorico a vantaggio.\n\n## Come si prova sulla scacchiera\n\nCarrera interrompe qui la variante. Il diagramma mostra una linea di apertura e consente di confrontarla con la posizione iniziale moderna. Per una prova sulla scacchiera, rimetti il pedone bianco in f2 dalla posizione di partenza e immagina il percorso della Donna verso h4. Individua che cosa bloccherebbe lo scacco sulla diagonale.\n\n## Le condizioni cambiano il problema d’apertura\n\nNell’esempio di Carrera, il pedone f2 manca dalla posizione iniziale e il Nero ha il primo tratto. Per leggere la sequenza, verifica prima come questa disposizione cambia le diagonali verso il Re bianco. Una mossa che sarebbe innocua dalla posizione regolare può produrre una minaccia diversa quando manca il pedone che protegge o sbarra una linea.\n\nIl vantaggio di materiale e il vantaggio del primo tratto sono condizioni distinte. Per ricostruire un esempio a vantaggio, annota quale pezzo o pedone manca, da quale lato e chi muove. Poi confronta la prima minaccia con quella che nascerebbe dalla posizione ordinaria. In questo modo la sequenza mostra come si insegnava a compensare una differenza iniziale fra i due giocatori.",
   "unita": ""
+ },
+ {
+  "id": "composizione-consegne",
+  "titolo": "Le consegne della composizione",
+  "livello": 2,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "scacco-matto"
+  ],
+  "temi": [
+   "mate"
+  ],
+  "descrizione": "Matto diretto, studio, aiutomatto e automatto: che cosa chiede ogni consegna.",
+  "spiegazione": "## Leggere la consegna prima della scacchiera\n\nNella composizione la posizione è scelta per mettere in evidenza un'idea, e la stessa disposizione dei pezzi richiede ricerche diverse a seconda di che cosa si chiede. Prima di calcolare, rispondi a tre domande: chi muove, quale risultato è richiesto, che cosa vuole l'altro colore.\n\n- Matto diretto: il Bianco muove e deve dare matto entro il numero di mosse indicato, mentre il Nero cerca di impedirlo in ogni modo.\n- Studio: di solito si chiede di vincere o di pattare contro la miglior difesa, senza fissare il numero di mosse.\n- Aiutomatto: i due colori collaborano e il Nero viene condotto al proprio matto.\n- Automatto: il Bianco costringe il Nero a dargli matto, anche se il Nero cerca di evitarlo.\n- Problema retrogrado: la domanda riguarda la storia legale della posizione, cioè quali mosse sono state giocate per arrivarci.\n\n## Trasformare la consegna in una verifica\n\nIn un matto diretto in due scegli la prima mossa e controlla tutte le risposte legali del Nero: per ciascuna deve esistere un matto. In uno studio di patta cerca il tentativo di vittoria più forte e spiega come resiste la difesa. In un aiutomatto cerchi invece una sequenza in cui i due colori sono d'accordo. Comincia dai matti diretti e dagli studi: le altre forme diventano più leggibili quando sai già come si dimostra che una soluzione funziona.",
+  "unita": "Le consegne della composizione"
+ },
+ {
+  "id": "composizione-chiave-difese",
+  "titolo": "Chiave, minaccia e difese",
+  "livello": 3,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "problemistica",
+   "matto-in-due"
+  ],
+  "temi": [
+   "mate"
+  ],
+  "descrizione": "Dalla prima mossa alla verifica di tutte le risposte del Nero.",
+  "spiegazione": "## Separare la prima mossa dalla minaccia\n\nLa chiave è la mossa iniziale della soluzione. Prima di cercarla osserva le case di fuga del Re e le catture con cui il Nero potrebbe interrompere il matto. Una chiave può minacciare un matto preciso; in altri problemi il Bianco sfrutta il fatto che il Nero deve muovere, e ogni risposta indebolisce una difesa. Conviene scrivere la minaccia, se esiste, e descrivere a parte l'effetto di ogni risposta.\n\nNel problema qui sotto la chiave è 1.Bd8, una mossa quieta: senza scacco, senza catture e senza minaccia. Se il Nero potesse passare, il Bianco non avrebbe un matto in una mossa; ma il Nero deve muovere, e ognuna delle sue sette mosse legali gli toglie una difesa. Dopo 1…Bxd6+ il Nero dà scacco al Re bianco; 2.cxd6# lo risolve catturando l'Alfiere che lo dava e, nella stessa mossa, matta il Re nero.\n\n@ n4K2/1Nb1B3/B1kP1N2/2P5/8/5p2/8/2Q5 w - - 0 1 | Bd8 {La chiave: nessuna minaccia, ma il Nero è in zugzwang.} Bxd6+ {Il Nero dà scacco.} cxd6# {Il pedone cattura l'Alfiere e dà matto.} | Matto in due: la risposta più energica del Nero.\n\n## Rileggere una difesa\n\nDopo ogni mossa nera cerca che cosa è cambiato rispetto alla posizione dopo la chiave. Quale casa si è liberata? Quale pezzo non controlla più una linea? Poi cerca il matto adatto a quel cambiamento. Qui, per esempio, dopo 1…f2 il pedone minaccia di promuovere, ma 2.Qh1# arriva prima; dopo 1…Nb6 il Cavallo lascia a8 e 2.Na5# dà matto.\n\n@ n4K2/1Nb1B3/B1kP1N2/2P5/8/5p2/8/2Q5 w - - 0 1 | Bd8 Nb6 {Il Cavallo lascia a8.} Na5# {Il Cavallo bianco va in a5 e dà matto.} | Un'altra difesa, un altro matto.\n\nVerificare una chiave significa percorrere tutte le difese in questo modo, comprese le più tranquille.",
+  "unita": "Chiave, minaccia e difese"
+ },
+ {
+  "id": "composizione-confutazioni",
+  "titolo": "Tentativi e confutazioni",
+  "livello": 3,
+  "filone": "Calcolo",
+  "prerequisiti": [
+   "composizione-chiave-difese"
+  ],
+  "temi": [
+   "mate"
+  ],
+  "descrizione": "Perché una mossa quasi giusta fallisce, e che cosa sono soluzione alternativa e duale.",
+  "spiegazione": "## Un tentativo si studia dalla sua confutazione\n\nUna prima mossa può funzionare contro quasi tutte le difese e fallire contro una sola: è un tentativo, e la difesa che lo smentisce è la sua confutazione. Per capire un problema cerca proprio quella difesa e confronta le due posizioni, quella dopo il tentativo e quella dopo la chiave. La chiave deve impedire esattamente la risorsa che il tentativo lasciava libera, per esempio una fuga del Re o un pezzo capace di interporsi.\n\nNel problema della voce precedente, 1.Qf4 sembra buona e batte quasi tutte le difese, ma dopo 1…Nb6 il Bianco non ha più un matto. La chiave 1.Bd8 funziona perché lascia al Nero soltanto mosse che gli tolgono una difesa.\n\n@ n4K2/1Nb1B3/B1kP1N2/2P5/8/5p2/8/2Q5 w - - 0 1 | Qf4 {Un tentativo.} Nb6 {La confutazione: ora non c'è matto in una mossa.} | Il tentativo 1.Qf4 viene smentito da una sola difesa.\n\n## Soluzione alternativa e duale\n\nSe un problema è pensato con una sola soluzione e trovi una seconda prima mossa che rispetta la consegna, hai trovato una soluzione alternativa: il problema è difettoso. Se invece la chiave è quella voluta ma, dopo una certa risposta del Nero, il Bianco ha due matti diversi, si parla di duale. Quanto pesi un duale dipende dal tipo di composizione e dal ruolo di quel ramo.\n\n> Un matto dopo ogni difesa non basta: controlla anche che nessun'altra prima mossa risolva il problema e che dopo ogni difesa il matto sia quello previsto.",
+  "unita": "Tentativi e confutazioni"
+ },
+ {
+  "id": "composizione-studio-difesa",
+  "titolo": "Come si dimostra uno studio di patta",
+  "livello": 6,
+  "filone": "Finali",
+  "prerequisiti": [
+   "studi-artistici",
+   "quadrato-opposizione"
+  ],
+  "temi": [
+   "endgame"
+  ],
+  "descrizione": "Cercare il tentativo di vittoria più forte e mostrare come la difesa lo ferma.",
+  "spiegazione": "## Il compito del difensore\n\nUno studio di patta chiede una difesa che resista all'avversario migliore. Comincia dal piano con cui l'altro lato vorrebbe vincere: in un finale di pedoni può essere l'ingresso del Re, l'occupazione di una casa chiave o la creazione di un pedone passato. Poi chiediti che cosa puoi conservare dopo ogni cambio. Il punto decisivo è spesso la casa da cui il Re può ancora catturare il pedone o impedirgli di avanzare.\n\nIl difensore non deve per forza trovare l'unica mossa: in molti finali di pedoni parecchie mosse mantengono la patta. Conta che dopo ogni tentativo avversario esista almeno una risposta che salvi la posizione, e che tu sappia spiegare perché.\n\n## Confrontare lo studio con un finale teorico\n\nFermati nel primo momento in cui riconosci una posizione di teoria e spiega quale condizione rende possibile l'esito: l'opposizione, una casa chiave, il tratto. Poi ripercorri la manovra e segnala la mossa che conserva proprio quella condizione. Gli studi di patta della voce «Studi artistici» e la doppia minaccia di Réti si leggono bene così: la tecnica del finale diventa il criterio con cui verificare la manovra composta.\n\n> Domanda guida: quale condizione deve valere alla fine, e quale mossa la conserva?",
+  "unita": "Come si dimostra uno studio di patta"
+ },
+ {
+  "id": "storia-leggere-documenti",
+  "titolo": "Leggere una partita antica",
+  "livello": 2,
+  "filone": "Storia",
+  "prerequisiti": [
+   "notazione",
+   "notazione-descrittiva"
+  ],
+  "temi": [],
+  "descrizione": "Come distinguere una partita giocata da una linea dimostrativa e come ricostruirla.",
+  "spiegazione": "## Partita giocata o linea dimostrativa?\n\nUna sequenza di mosse in un trattato antico può essere una partita realmente giocata, oppure una linea costruita per mostrare come rispondere a una certa mossa. Prima di attribuirle un risultato guarda se sono indicati giocatori, data e condizioni di partenza. Anche quando i giocatori restano ignoti, una linea può servire come esempio di gioco: le linee attribuite a Greco, nel Seicento, sono spesso di questo tipo.\n\n## Ricostruire la linea\n\nAnnota la posizione iniziale e di chi è il tratto. Porta le mosse nella notazione moderna e verifica, una per una, che siano legali nella posizione che hai davanti: un errore di lettura si scopre quasi sempre così. La legalità, però, non conferma l'attribuzione: dice soltanto che la linea è possibile.\n\n!> Regole diverse: nei testi antichi l'arrocco, la mossa doppia del pedone o la presa al varco possono seguire regole differenti da quelle di oggi. Se una mossa sembra illegale, controlla prima la regola, poi la lettura.",
+  "unita": "Leggere una partita antica"
  }
 ]
