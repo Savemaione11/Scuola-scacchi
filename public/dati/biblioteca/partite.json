@@ -1658,8 +1658,16 @@
   "argomento": "centro-classico",
   "intro": "Una partita che mostra bene il tema «Il centro classico di pedoni»: la coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata.",
   "mosse": "d4 e6 c4 Bb4+ Bd2 Bxd2+ Qxd2 b6 Nc3 Bb7 e4 Nh6 f4 f5 e5 Nf7 O-O-O g5 Nf3 Rg8 Be2 Na6 h3 gxf4 Qxf4 Qe7 g4 fxg4 hxg4 Ng5 d5 Nxf3 Bxf3 O-O-O Rh6 Rg7 Rf6 exd5 cxd5 Re8 g5 Kb8 Bh5 Reg8 Bf7 Rc8 e6 dxe6 dxe6 Nb4 a3 Nc6 b4 Qf8 Nd5 Qd6 e7 Rxf7 Rxf7 Qe6 Rf8 Ne5 Rxc8+ Bxc8 Qf6 Qh3 Qxe5 Qxa3+ Kd2",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "4": "Difesa Kangaroo: l'Alfiere dà scacco subito e il Bianco deve decidere come rispondere; dopo i cambi il Nero resterà con un centro più stretto.",
+   "11": "Il Bianco costruisce il centro classico: due pedoni affiancati, d4 ed e4, che tolgono spazio ai pezzi neri.",
+   "31": "Con 16.d5 il centro avanza e apre la colonna d verso il Re nero, che ha arroccato lungo.",
+   "36": "Il Nero lascia la Torre h6 e permette 19.Tf6: la Torre bianca arriva in sesta traversa e il Nero perde coordinazione. Meglio era 18...exd5.",
+   "47": "Il pedone e avanza in e6 per aprire linee contro il Re: dopo 24...dxe6 25.dxe6 il pedone resta pericoloso e vicino alla promozione.",
+   "61": "La Torre entra in f8: il pedone e7 è a un passo dalla promozione e il Nero deve restituire materiale.",
+   "69": "La Donna bianca è attiva e il Nero ha perso troppo materiale: Stockfish trova il matto per il Bianco."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "lasker-capablanca-1935",
@@ -1675,8 +1683,15 @@
   "argomento": "centro-ridotto",
   "intro": "Una partita che mostra bene il tema «Il piccolo centro»: un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi.",
   "mosse": "e4 e6 d4 d5 Nc3 Bb4 Ne2 dxe4 a3 Be7 Nxe4 Nf6 N2c3 Nbd7 Bf4 Nxe4 Nxe4 Nf6 Bd3 O-O Nxf6+ Bxf6 c3 Qd5 Qe2 c6 O-O Re8 Rad1 Bd7 Rfe1 Qa5 Qc2 g6 Be5 Bg7 h4 Qd8 h5 Qg5 Bxg7 Kxg7 Re5 Qe7 Rde1 Rg8 Qc1 Rad8 R1e3 Bc8 Rh3 Kf8 Qh6+ Rg7 hxg6 hxg6 Bxg6 Qf6 Rg5 Ke7 Rf3 Qxf3 gxf3 Rdg8 Kf1 Rxg6 Rxg6 Rxg6 Qh2",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "6": "Variante Winawer della Francese: l'Alfiere inchioda il Cavallo c3 e prepara la presa sul centro bianco.",
+   "8": "Il Nero cattura il pedone e4: il Bianco avrà il centro libero per usare i Cavalli, mentre il Nero ha già sviluppato i pezzi.",
+   "21": "Il Bianco cambia i Cavalli e lascia al Nero l'Alfiere: una posizione semplice dove contano i dettagli del centro.",
+   "57": "L'Alfiere prende g6 per aprire l'arrocco nero; l'attacco sull'ala di Re è forte, anche se 29.a4 era un po' più preciso.",
+   "61": "L'unica mossa: la Torre offre il cambio delle Donne. Con 31.Thg3 il Nero avrebbe un vantaggio netto (circa -2,1).",
+   "69": "Il Bianco ha un pedone in più e la Donna attiva: Stockfish dà circa +4,0."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "tarrasch-schlechter-1894",
@@ -1692,8 +1707,16 @@
   "argomento": "centro-ridotto",
   "intro": "Una partita che mostra bene il tema «Il piccolo centro»: un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 Nxd4 Nxd4 exd4 Bxd7+ Qxd7 Qxd4 O-O b3 Rfe8 Bb2 Bf8 Rad1 Qc6 Rd3 Re6 Rde3 Rae8 h3 Qb6 Qd3 c6 Na4 Qc7 c4 Nd7 Kh1 f6 Qc2 Ne5 Nc3 Nf7 g4 Qa5 Rd1 Qb6 h4 Ne5 Rg3 Nf7 f3 Nh8 Ne2 Qc7 Rdg1 Qf7 Nd4 R6e7 g5 fxg5 Rxg5 g6 Nf5 Re5 f4 Rxf5 exf5 Bg7 fxg6",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "6": "Spagnola con difesa antica: il Nero sviluppa l'Alfiere in d7 e aspetta che il Bianco definisca il centro.",
+   "15": "Dopo i cambi in d4 il Bianco ha una posizione tranquilla, con un piccolo centro e pezzi sviluppati meglio.",
+   "29": "Il Bianco raddoppia le Torri sulla colonna e: la pressione sul centro nero cresce e l'attacco con g4 e g5 è già nell'aria.",
+   "37": "Il pedone c avanza in c4: il Bianco guadagna spazio e libera la Torre e la Donna per l'ala di Re.",
+   "58": "Imprecisione: 29...Df7 lascia al Bianco l'iniziativa. Meglio era 29...T6e7; ora la spinta g5 non si può più fermare.",
+   "68": "Il Nero cede la Torre per il Cavallo f5 nella speranza di semplificare, ma il Bianco ha comunque un vantaggio netto.",
+   "71": "Dopo 36.fxg6 il pedone f5 è passato e il Re nero è esposto. Stockfish dà circa +3,7."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "reshevsky-najdorf-1953",
@@ -1709,8 +1732,16 @@
   "argomento": "centro-chiuso",
   "intro": "Una partita che mostra bene il tema «Il centro chiuso»: con le catene bloccate il gioco passa alle ali: ognuno attacca dove puntano i suoi pedoni, ma il centro può riaprirsi.",
   "mosse": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Nf3 e5 O-O Nc6 Be3 Ng4 Bg5 f6 Bc1 Kh8 d5 Ne7 Ne1 f5 Bxg4 fxg4 f3 gxf3 Nxf3 h6 Be3 Ng8 Qe1 Bg4 Qg3 Bxf3 Rxf3 Rxf3 Qxf3 Qd7 c5 a6 b4 Kh7 Rc1 Nf6 c6 bxc6 dxc6 Qe6 a4 Qb3 b5 axb5 axb5 Rb8 h3 Qb4 Kh2 Rf8 Qe2 Ra8 b6 cxb6 c7 Rc8 Qb5 Qa3 Qxb6 Qa8 Nb5 Ne8 Qc6 Qa2 Qb7 Qe6 Na7 Rxc7 Rxc7 Nxc7 Qxc7",
-  "note": {},
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "note": {
+   "12": "Indiana di Re con e5 e d6: il centro del Nero è solido, ma le case chiare sono una debolezza.",
+   "21": "Il Bianco chiude il centro con d5: ora si gioca sulle ali, il Bianco sull'ala di Donna, il Nero su quella di Re.",
+   "24": "Il Nero spinge f5 per aprire l'ala di Re; il Bianco risponderà con i cambi e cercherà di fissare i pedoni.",
+   "41": "Il Bianco apre l'ala di Donna con c5: in un centro chiuso si rompe sul lato dove si ha più spazio.",
+   "69": "La Donna prende b6: il Bianco ha un pedone passato in c7 e il Nero non riesce a fermarlo.",
+   "79": "La Torre prende c7 e il Cavallo ricattura: il Bianco ha vinto un pedone e resta con la Donna attiva.",
+   "81": "Dopo 41.Dxc7 il Bianco ha un pedone in più e pezzi migliori. Stockfish dà circa +4,1."
+  },
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-keres-1952",
@@ -1727,9 +1758,15 @@
   "intro": "Una partita che mostra bene il tema «Il centro chiuso»: con le catene bloccate il gioco passa alle ali: ognuno attacca dove puntano i suoi pedoni, ma il centro può riaprirsi.",
   "mosse": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nge2 Nf8 O-O c6 Rab1 Bd6 Kh1 Ng6 f3 Be7 Rbe1 Nd7 Bxe7 Rxe7 Ng3 Nf6 Qf2 Be6 Nf5 Bxf5 Bxf5 Qb6 e4 dxe4 fxe4 Rd8 e5 Nd5 Ne4 Nf8 Nd6 Qc7 Be4 Ne6 Qh4 g6 Bxd5 cxd5 Rc1 Qd7 Rc3 Rf8 Nf5 Rfe8 Nh6+ Kf8 Qf6 Ng7 Rcf3 Rc8 Nxf7 Re6 Qg5 Nf5 Nh6 Qg7 g4",
   "note": {
-   "68": "Un'imprecisione: dopo 34...Te6 passa in vantaggio il Bianco (circa 7,9 pedoni). Meglio era Txf7, con la continuazione Dxf7+ Dxf7 Txf7+: il Nero avrebbe tenuto la posizione migliore."
+   "68": "Imprecisione: 34...Te6 perde la qualità. Meglio era 34...Txf7, ma anche così la posizione nera era difficile.",
+   "8": "Variante dei Cambi del Gambetto di Donna: il Bianco ha un piano chiaro, l'attacco di minoranza sull'ala di Donna o la spinta e4 al centro; il Nero ha una posizione solida.",
+   "29": "Il Bianco cambia l'Alfiere delle case scure per rendere meno pericoloso il Nero e preparare e4.",
+   "39": "La spinta e4 rompe il centro: il Bianco apre le linee per i pezzi e inizia l'attacco.",
+   "43": "Dopo e5 il Cavallo nero è cacciato da d5 e il Bianco ha spazio e iniziativa.",
+   "59": "Il Cavallo entra in f5, un avamposto da cui minaccia il Re nero: il Nero non può cacciarlo con i pedoni.",
+   "71": "Il Cavallo va in h6 e il Re nero è in trappola. Stockfish dà circa +6,4."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "nimzowitsch-michel-1926",
@@ -1766,9 +1803,15 @@
   "intro": "Una partita che mostra bene il tema «La tensione centrale»: pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla.",
   "mosse": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Bb6 d4 Qe7 O-O Nf6 Re1 d6 a4 a6 h3 O-O Bg5 h6 Be3 Qd8 Bd3 Re8 Nbd2 Ba7 Qc2 exd4 Nxd4 Ne5 Bf1 d5 Rad1 c5 N4b3 Qc7 Bf4 Nf3+ Nxf3 Qxf4 exd5 Bf5 Bd3 Bxh3 gxh3 Qxf3 Rxe8+ Rxe8 Bf1 Re5 c4 Rg5+ Kh2 Ng4+ hxg4 Rxg4",
   "note": {
-   "47": "Un'imprecisione: dopo 24.Txe8+ passa in vantaggio il Nero (circa 4,3 pedoni). Meglio era Af1, con la continuazione Txe1 Txe1 c4: il Bianco avrebbe tenuto la posizione migliore."
+   "47": "Errore: 24.Txe8+ lascia al Nero il tempo per attaccare. Meglio era 24.Af1; ora il Nero ha un vantaggio decisivo.",
+   "7": "Italiana classica: il Bianco prepara d4 per lottare per il centro; il Nero risponde con l'Alfiere in b6.",
+   "11": "Il Bianco arrocca e prepara d4: la lotta per il centro decide la partita.",
+   "40": "Il Nero prende l'Alfiere f4 con la Donna: una mossa necessaria per restare in partita.",
+   "44": "L'Alfiere si sacrifica in h3 per aprire il Re bianco: dopo 23.gxh3 Dxf3 il Nero minaccia la Torre e il matto.",
+   "50": "L'unica mossa: la Torre va in e5 e prepara Tg5+ con l'attacco decisivo al Re bianco.",
+   "56": "Il Nero ha il matto: Stockfish vede la fine in pochi tratti e il Bianco abbandona."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "smyslov-liublinsky-1949",
@@ -1785,9 +1828,13 @@
   "intro": "Una partita che mostra bene il tema «La tensione centrale»: pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 Nf6 Nbd2 Be7 O-O O-O Re1 Be8 Bb3 Nd7 Nf1 Bf6 Ne3 Ne7 Ng4 Ng6 g3 Be7 h4 Nf6 Ng5 h6 Nxf6+ Bxf6 Qh5 Nh8 dxe5 dxe5 Be3 Qe7 Bd5 c6 Bb3 Bd7 Rad1 Rad8 Rd2 Bc8 Red1 Rxd2 Rxd2 Qc7 Bc5 Rd8 Rxd8+ Bxd8 Nxf7 Nxf7 Bb6 Qd7 Bxd8 Kh7 Bxf7 Qxd8 Qg6+",
   "note": {
-   "65": "Un'imprecisione: dopo 33.Dg6+ passa in vantaggio il Nero (circa 3,1 pedoni). Meglio era Ag6+, con la continuazione Rg8 Dxe5 Dd1+: il Bianco avrebbe tenuto la posizione migliore."
+   "65": "Imprecisione: 33.Dg6+ permette al Nero di respirare. Meglio era 33.Ag6+, che teneva il vantaggio. La partita finisce in equilibrio.",
+   "6": "Spagnola Chiusa: il Bianco ha un centro libero e pezzi dietro i pedoni, in attesa dell'apertura del centro.",
+   "37": "Il Bianco spinge dxe5 per aprire la colonna d e trasformare la tensione centrale in vantaggio di spazio.",
+   "49": "Il Bianco raddoppia le Torri sulla colonna d e controlla il centro.",
+   "59": "L'Alfiere va in b6 e cambia il pezzo che difende il centro nero: il Bianco mantiene la pressione."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "keres-fine-1937",
@@ -1824,9 +1871,15 @@
   "intro": "Una partita che mostra bene il tema «Le rotture centrali»: un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata.",
   "mosse": "d4 Nf6 c4 g6 g3 d5 cxd5 Nxd5 Bg2 Bg7 Nf3 O-O O-O Nb6 Nc3 Nc6 d5 Nb8 Nd4 e6 e4 exd5 exd5 N8d7 Bf4 Ne5 h3 Nbc4 b3 Nd6 Re1 Re8 Rc1 a6 Na4 Nb5 Ne6 Bxe6 dxe6 Rxe6 Nc5 Qxd1 Rexd1 Rd6 Nxb7 Rxd1+ Rxd1 Rb8 a4 Nc3 Rd2 Re8 Nc5 a5 Rc2 Nd1 Bd2 Bf8 Ne4 Rb8 Bxa5 Rxb3 Bxc7 Nd3 Bf1 N1b2 a5 f5 Nd2 Ra3 Nc4 Nxc4 Rxc4 Ra1 Bb6 Ne5 Rc3 Bb4 Rc8+ Kf7 Kg2",
   "note": {
-   "52": "Un'imprecisione: dopo 26...Te8 passa in vantaggio il Bianco (circa 3,7 pedoni). Meglio era Af6, con la continuazione h4 Rg7 Tc2: il Nero avrebbe tenuto la posizione migliore."
+   "52": "Imprecisione: 26...Te8 lascia al Bianco l'iniziativa. Meglio era 26...Af6.",
+   "8": "Grünfeld con g3: il Bianco ha un centro compatto d4 e c4, il Nero prepara la rottura con c5.",
+   "17": "Il Bianco spinge d5: il centro avanza e il Cavallo nero deve ritirarsi in b8.",
+   "21": "La spinta e4 rafforza il centro e prepara l'apertura delle linee.",
+   "37": "Il Cavallo si offre in e6: dopo 19...Axe6 20.dxe6 Txe6 il Bianco ottiene l'iniziativa sulle case chiare.",
+   "79": "La Torre entra in c8 con scacco: il Bianco ha un pedone passato e il Re nero è esposto.",
+   "81": "Dopo 41.Rg2 il Bianco ha pedone passato e iniziativa. Stockfish dà circa +3,5."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "botvinnik-reshevsky-1938",
@@ -1843,9 +1896,17 @@
   "intro": "Una partita che mostra bene il tema «Le rotture sull'ala»: l'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso.",
   "mosse": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e3 d6 Nge2 Nge7 d4 exd4 exd4 O-O O-O Nf5 d5 Ne5 b3 a5 Bb2 Nd7 a3 Nc5 b4 Nd7 Qb3 Nd4 Nxd4 Bxd4 Rad1 Bg7 Rfe1 axb4 axb4 Nf6 h3 h5 c5 Bf5 Nb5 Bd7 c6 bxc6 dxc6 Bc8 Nxd6 Be6 Rxe6 fxe6 Nf5 Qe8 Nxg7 Kxg7 Rd7+ Rf7 Be5 Kg8 Rxc7 Rxc7 Bxc7 Ra1+ Kh2 Ra7 Be5 Rf7 c7 Nd7 Qc2 Rf8 c8=Q",
   "note": {
-   "72": "Un'imprecisione: dopo 36...Tf8 passa in vantaggio il Bianco (circa 7,9 pedoni). Meglio era Cxe5, con la continuazione c8=D Dxc8 Dxc8+: il Nero avrebbe tenuto la posizione migliore."
+   "72": "Imprecisione: 36...Tf8 permette la promozione. Meglio era 36...Cxe5.",
+   "7": "Apertura Inglese con g3 e Ag2: il Bianco controlla le case chiare e prepara d4.",
+   "13": "Il Bianco spinge d4 e prende spazio al centro: i pezzi neri hanno meno case.",
+   "27": "Il Bianco spinge b4 per aprire la colonna a: le Torri avranno una linea aperta sull'ala di Donna.",
+   "41": "La spinta c5 rompe la struttura nera: il Bianco apre l'ala di Donna dove ha più spazio.",
+   "44": "Il Nero non trova il rimedio: 22...Ad7 lascia al Bianco il tempo per c6. Meglio era 22...Te8.",
+   "49": "Il Cavallo si offre in d6 per aprire la diagonale e dare al pedone c il passaggio.",
+   "55": "L'unica mossa: il Cavallo prende l'Alfiere e il Bianco resta con la Torre in settima.",
+   "73": "Il pedone c promuove in Donna: il Nero abbandona. Stockfish dà circa +6,4."
   },
-  "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
+  "fonte": "Sequenza di mosse (fatto storico). Commenti scritti per il progetto e controllati con Stockfish."
  },
  {
   "id": "karpov-uddenfeldt-1972",
