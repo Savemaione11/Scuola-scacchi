@@ -41,7 +41,7 @@ function htmlTesto(B){
   });
   return out.join("");
 }
-/* Un diagramma nel testo: parte dall'inizio e avanza da solo (3 secondi a mossa, in loop) finché è visibile;
+/* Un diagramma nel testo: parte dall'inizio e avanza da solo (3 secondi a mossa; sulla posizione finale resta 6,5 secondi, poi riparte) finché è visibile;
    le frecce lo fermano per sfogliarlo, il tasto ▶ lo riavvia. Restituisce la funzione che lo ferma. */
 function diagramma(fig,d){
   const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
@@ -52,7 +52,7 @@ function diagramma(fig,d){
       fig.classList.toggle("auto",auto);const pp=fig.querySelector("[data-pp]");pp.textContent=auto?"❚❚":"▶";pp.setAttribute("aria-label",auto?"Pausa":"Riproduci")}};
   const ferma=()=>{clearTimeout(t);t=null};
   const passo=()=>{ferma();if(!auto||!visibile)return;
-    t=setTimeout(()=>{i=i+1<n?i+1:0;draw();passo()},i===n-1?4500:3000)};
+    t=setTimeout(()=>{i=i+1<n?i+1:0;draw();passo()},i===n-1?6500:3000)};
   fig.addEventListener("click",e=>{
     const pp=e.target.closest("[data-pp]");
     if(pp){auto=!auto;if(auto&&i>=n-1)i=0;draw();passo();return}

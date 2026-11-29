@@ -5,10 +5,12 @@ import fs from "node:fs";
 import ChessMod from "chess.js";
 import {PARTITE} from "../src/areas/biblioteca/partite.js";
 import {sezioneDi,epocaDi} from "../src/areas/biblioteca/sezioni.js";
+import {blocchi,leggiDiagramma} from "../src/areas/biblioteca/testo.js";
 const Chess=ChessMod.Chess||ChessMod;
 const D="public/dati/biblioteca/";
 const A=JSON.parse(fs.readFileSync(D+"argomenti.json","utf8"));
 const X=JSON.parse(fs.readFileSync(D+"posizioni.json","utf8"));
+const SCHEDE=Object.fromEntries(JSON.parse(fs.readFileSync("public/dati/aperture/schede.json","utf8")).schede.map(s=>[s.id,s]));
 const P=[...PARTITE,...JSON.parse(fs.readFileSync(D+"partite.json","utf8")).filter(p=>!PARTITE.some(x=>x.id===p.id))];
 
 /* Partite senza «argomento» nei dati: a quali argomenti fanno da esempio. */
@@ -91,6 +93,16 @@ const lichess=(tema,liv)=>{const f="public/dati/allenamento/puzzle/"+tema+".json
   const r=JSON.parse(fs.readFileSync(f,"utf8")).map(([id,fen,mosse,rating])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r:rating}});
   return r.sort((a,b)=>Math.abs(a.r-RATING[liv])-Math.abs(b.r-RATING[liv])).slice(0,4)};
 
+/* Anteprima di un'apertura: le mosse che la definiscono (scheda dell'Allenamento), mostrate alla fine. */
+const daApertura=a=>{const sc=SCHEDE[a.apertura]||SCHEDE[a.id.replace(/^ap-/,"")];if(!sc)return null;
+  const g=new Chess(),m=[];for(const x of sc.m.split(" ")){const r=g.move(x,{sloppy:true});if(!r)throw new Error(a.id+" "+x);m.push(r.from+r.to+(r.promotion||""))}
+  return {f:new Chess().fen(),m,k:m.length,o:"w"}};
+/* Ultima risorsa: il primo diagramma dell'articolo (al massimo 8 mosse). */
+const daArticolo=a=>{const d=blocchi(a.spiegazione).find(b=>b.t==="dia");if(!d)return null;
+  const {pos}=leggiDiagramma(d.x),m=pos.slice(1,9).map(p=>p.ultima.join(""));
+  return {f:d.x.fen,m,k:0,o:d.x.lato}};
+/* Finali senza esempi adatti tra le posizioni e i puzzle (i temi generici porterebbero finali diversi): solo il diagramma dell'articolo. */
+const DA_ARTICOLO=new Set(["torre-cavallo-contro-torre","donna-contro-torre-e-pedone"]);
 const giocata=(p)=>{const g=new Chess(),fens=[g.fen()],u=[];for(const m of p.mosse.split(" ")){const r=g.move(m,{sloppy:true});if(!r)throw new Error(p.id+" "+m);u.push(r.from+r.to+(r.promotion||""));fens.push(g.fen())}return {fens,u}};
 const pezzi=fen=>fen.split(" ")[0].replace(/[^a-zA-Z]/g,"");
 const firma=fen=>{const s=pezzi(fen),w=[...s].filter(c=>/[QRBNP]/.test(c)).sort().join(""),b=[...s].filter(c=>/[qrbnp]/.test(c)).sort().join("").toUpperCase();return [w+"/"+b,b+"/"+w]};
@@ -108,6 +120,7 @@ const chiave=p=>{const n=cacheG[p.id].u.length,note=Object.keys(p.note||{}).map(
 
 for(const a of A){
   const sez=sezioneDi(a);
+  if(DA_ARTICOLO.has(a.id)){const d=daArticolo(a);out.arg[a.id]=d?{p:d}:{};continue}
   /* partite collegate */
   let par=P.filter(p=>p.argomento===a.id||(EXTRA_PARTITE[p.id]||[]).includes(a.id));
   const ep=["partite-romantiche","partite-classiche","partite-moderne","partite-contemporanee"].includes(a.id);
@@ -132,10 +145,13 @@ for(const a of A){
   /* anteprima: la prima posizione (con la soluzione) oppure il momento chiave della prima partita */
   if(LICHESS_EXTRA[a.id]){e.lic=LICHESS_EXTRA[a.id].map(([id,fen,mosse,r])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r,t:"intermezzo"}})}
   else if(!pos.length&&!MANUALI[a.id]){const t=temi.find(t=>fs.existsSync("public/dati/allenamento/puzzle/"+t+".json"));if(t){e.lic=lichess(t,a.livello).map(x=>({...x,t}))}}
-  if(MANUALI[a.id])e.p={...MANUALI[a.id],k:MANUALI[a.id].m.length,o:"w",...(ARTE.has(a.id)?{art:1}:{})};
+  const ap=a.id.startsWith("ap-")?daApertura(a):null;
+  if(ap)e.p=ap;
+  else if(MANUALI[a.id])e.p={...MANUALI[a.id],k:MANUALI[a.id].m.length,o:"w",...(ARTE.has(a.id)?{art:1}:{})};
   else if(pos.length){const x=pos[0];e.p={f:x.fen,m:String(x.soluzione||"").split(/[ ,]+/).filter(Boolean).slice(0,6),k:0}}
   else if(e.lic?.length){const x=e.lic[0];e.p={f:x.f,m:x.m.slice(0,6),k:0}}
   else if(par.length){const p=par[0],{fens,u}=cacheG[p.id],k=chiave(p),da=Math.max(0,k-8);e.p={f:fens[da],m:u.slice(da,k),k:k-da,o:"w"}}
+  if(!e.p){const d=daArticolo(a);if(d)e.p=d}
   out.arg[a.id]=e;
 }
 /* verifica: tutte le mosse delle anteprime sono legali */
