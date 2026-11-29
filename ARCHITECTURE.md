@@ -35,6 +35,13 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 ## Partite online (Gioca › Gioca con un amico)
 `src/areas/gioca/online.js` + rotta `/partita` dello stesso Worker (`server/sinc-worker.js`, tabella `partite` in D1). Link `#gioca/online/<codice>`; ogni browser ha un token segreto per partita in `gioca.online`. Controllo periodico (polling), orologio tenuto dal server, patta, abbandono, riconnessione. A fine partita la partita entra in `gioca.partite` (origine «Online») e si apre la revisione con il parere del maestro. Dettagli e prove in `server/LEGGIMI.md`.
 
+## Funzioni recenti (rotte e chiavi)
+- **Verifica di capitolo** (`src/areas/scuola/verifiche.js`, rotta `#scuola/verifica-<n>`): 10 domande prese dalle verifiche delle lezioni del capitolo, soglia 70%; sblocca il capitolo dopo (`sbloccato`) e rimette nel ripasso (FSRS `u:<lezione>`) le lezioni con errori. Chiave `scuola.verifiche`.
+- **Finali pratici**: Re e pedone, Lucena e Philidor sono in `allenamento/finali-dati.js` (giocati contro la tablebase in `finali.js`); compaiono anche in Gioca › «Si parte da».
+- **Preferiti = repertorio personale** (Aperture › Preferiti). Il ripasso inserisce deviazioni dell'avversario (`repertorio.js › deviazione`) e Stockfish giudica la risposta (`aperture.deviazioni`, `aperture.senzaDeviazioni`).
+- **Partite per tema** (`#partite/temi`, `#partite/tema/<argomento>`) e **Indovina le mosse** (`partite/indovina.js`, record in `biblioteca.indovina`).
+- **Gestione del tempo**: Gioca salva in ogni partita `tempi` (secondi per semimossa) e `cadenza`; la revisione mostra «Il tuo tempo» (`gioca/tempo.js`) con le mosse lunghe finite male e quelle di fretta.
+
 ## Convenzioni
 1. **Un'area, una cartella.** Ogni thread modifica solo `src/areas/<area>/` e `public/dati/<area>/`. Per cambiare `src/core/`, `src/main.js`, gli stili comuni o `package.json` si chiede al thread «struttura».
 2. **Interfaccia di un'area.** `src/areas/<area>/index.js` esporta `mount(el, ctx)` e `unmount()`. `ctx.sub` è la parte dell'indirizzo dopo `#area/` (per esempio `#scuola/inchiodatura` dà `sub="inchiodatura"`). In `unmount` si liberano timer, motori e listener.

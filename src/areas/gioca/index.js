@@ -16,6 +16,7 @@ import { menu as tendina, scelta } from "../../core/menu.js";
 import { interroga as interrogaTb, inverti as invertiTb } from "./tablebase.js";
 import { finaliDaGiocare, apertureDaGiocare, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
 import { parere, parereHtml } from "./maestro.js";
+import { analisiTempo, durata } from "./tempo.js";
 import { disponibile } from "../scuola/lessons/index.js";
 import { htmlSfida, attivaSfida, apriOnline, chiudiOnline } from "./online.js";
 
@@ -278,7 +279,7 @@ async function nuovaPartita(sc) {
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
   layoutPartita(`Partita contro ${esc(opp.nome)}`, true);
-  const G = { colore, opp, liv, fens: [inizio], mosse: [], finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
+  const G = { colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i style="background:${tt === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
   $("#ck-opp .cn").textContent = opp.nome;
@@ -376,6 +377,7 @@ function avviaOrologio(G, t) {
 }
 // dopo ogni mossa: incremento a chi ha mosso (dalla seconda mossa di ciascuno) e ripartenza dell'orologio
 function dopoMossa(G, col) {
+  { const ora = Date.now(); G.tempi.push(ora - (G.tUltimo || ora)); G.tUltimo = ora; }
   if (G.tempo) { if (G.mosse.length > 2) G.tempo[col] += G.tempo.inc; G.tempo.ts = Date.now(); }
   disegnaOrologi(G);
 }
@@ -616,7 +618,7 @@ async function suggerimento(G, t) {
 function annulla(G, t) {
   if (G.pensa || G.mosse.length < 2) return;
   const n = G.board.game.turn() === G.colore ? 2 : 1;
-  G.mosse.splice(-n); G.fens.splice(-n); G.qhtml = "";
+  G.mosse.splice(-n); G.fens.splice(-n); G.tempi.splice(-n); G.tUltimo = Date.now(); G.qhtml = "";
   for (const k of Object.keys(G.qual)) if (+k >= G.mosse.length) delete G.qual[k];
   G.board.setFen(G.fens[G.fens.length - 1]); G.board.arrows = []; G.board.interactive = true; G.board.render();
   G.nota = "Mossa annullata."; G.tbhtml = ""; pannelloPartita(G, t);
@@ -640,7 +642,7 @@ function finePartita(G, risultato, testo, t) {
   G.finita = true; G.pensa = false; G.esito = testo; { const m = $("#bmeta"); if (m) m.innerHTML = ""; } clearInterval(G.timer); disegnaOrologi(G);
   G.board.interactive = false; G.board.arrows = []; G.board.render();
   const bianco = G.colore === "w" ? "Tu" : G.opp.nome, nero = G.colore === "w" ? G.opp.nome : "Tu";
-  const p = { id: "p-" + Date.now(), bianco, nero, mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio, risultato, data: new Date().toISOString().slice(0, 10), origine: "Partita", mio: G.colore };
+  const p = { id: "p-" + Date.now(), bianco, nero, mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio, risultato, data: new Date().toISOString().slice(0, 10), origine: "Partita", mio: G.colore, tempi: G.tempi.map((ms) => Math.round(ms / 1000)), cadenza: G.cadenza, perTempo: /tempo/i.test(testo) && risultato !== "1/2-1/2" };
   G.salvata = p;
   store.set("gioca.partite", [p, ...partite()].slice(0, 40));
   pannelloPartita(G, t);
@@ -706,6 +708,7 @@ function mostraRevisione(R, t) {
       <div><b>${[...rev.plies].filter((x) => ["errore", "grave"].includes(x.classe) && (!R.mio || x.col === R.mio)).length}</b><span>${R.mio ? "tuoi errori" : "errori"}</span></div>
     </div>
     ${parereHtml(parere(rev, R.mio, R.partita.risultato), esc, disponibile)}
+    ${tempoHtml(R)}
     <div class="moves" id="mv"></div>
     <div id="dett"></div>
     ${ric.length ? `<h2 style="margin-top:18px">Errori ricorrenti in questa partita</h2><div class="lista">${ric.map((x) => rigaTema(x, "in questa partita")).join("")}</div>` : ""}
@@ -724,6 +727,28 @@ function mostraRevisione(R, t) {
   rev.plies.length && vai(R, primoErrore(R), t);
   if (!rev.plies.length) vai(R, -1, t);
   disegnaMosse(R, t);
+}
+
+/* «Il tuo tempo»: dove si è speso troppo o troppo poco, agganciato alle mosse della revisione. Solo per le partite giocate qui. */
+function tempoHtml(R) {
+  const a = analisiTempo(R.rev, R.partita.tempi, R.mio, R.partita.cadenza, R.partita.perTempo);
+  if (!a) return "";
+  const san = (p) => `<button type="button" class="tm-v" data-vai="${p.i}">${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}${esc(it(p.san))}</button>`;
+  const max = Math.max(...a.mie.map((p) => p.sec), 1), cap = Math.max(20, a.medio * 4);
+  const barre = a.mie.map((p) => `<button type="button" class="tm-b ${["errore", "grave"].includes(p.classe) ? "bad" : p.classe === "imprecisione" ? "warn" : "ok"}" data-vai="${p.i}" style="height:${Math.max(6, Math.round(Math.min(p.sec, cap) / Math.min(max, cap) * 100))}%" title="${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}${esc(it(p.san))}: ${durata(p.sec)}" aria-label="Mossa ${Math.floor(p.i / 2) + 1}: ${durata(p.sec)}"></button>`).join("");
+  const info = [], righe = [];
+  if (a.perTempo) info.push("La partita è finita per il tempo.");
+  if (a.usoPerc != null) info.push(`Hai usato circa il ${Math.min(a.usoPerc, 100)}% del tempo a disposizione.`);
+  if (a.lenteSbagliate.length) righe.push(`Hai pensato a lungo e sbagliato lo stesso: ${a.lenteSbagliate.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}.`);
+  if (a.fretta.length) righe.push(`Hai giocato in fretta e sbagliato: ${a.fretta.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}. Erano momenti in cui valeva la pena fermarsi.`);
+  if (a.aperturaPerc >= 40 && a.prime >= 6 && a.mie.length >= a.prime + 4) righe.push(`Nelle prime ${a.prime} mosse hai speso il ${a.aperturaPerc}% del tempo: nelle posizioni note si può andare più veloci e tenere tempo per dopo.`);
+  if (!righe.length) righe.push("Nessuna mossa lunga finita male e nessun errore di fretta: il tempo è stato ben distribuito.");
+  const n = a.lenteSbagliate.length + a.fretta.length;
+  return `<details class="tm"><summary>Il tuo tempo <small>· ${durata(a.tot)}${n ? ` · ${n} ${n === 1 ? "mossa da rivedere" : "mosse da rivedere"}` : ""}</small></summary>
+    <div class="summary"><div><b>${durata(a.tot)}</b><span>tempo usato</span></div><div><b>${durata(a.medio)}</b><span>a mossa, in media</span></div><div><b>${durata(a.piuLunga.sec)}</b><span>la più lunga</span></div></div>
+    <div class="tm-barre" role="group" aria-label="Tempo speso per ogni tua mossa: tocca una barra per vedere la mossa">${barre}</div>
+    <p class="nota tm-leg">Ogni barra è una tua mossa; più è alta, più hai pensato. In rosso gli errori.</p>
+    ${[...info, ...righe].map((r) => `<p class="tm-r">${r}</p>`).join("")}</details>`;
 }
 
 function primoErrore(R) {
@@ -747,7 +772,7 @@ function disegnaMosse(R, t) {
   R.rev.plies.forEach((p, i) => {
     if (p.col === "w") h += `<span class="n">${Math.floor(i / 2 + 1)}.</span>`;
     const c = CLASSI[p.classe];
-    h += `<button data-i="${i}" class="c-${p.classe}${R.idx === i ? " on" : ""}" title="${c.nome}">${esc(it(p.san))}${c.simbolo && ["imprecisione", "errore", "grave"].includes(p.classe) ? esc(c.simbolo) : ""}</button>`;
+    h += `<button data-i="${i}" class="c-${p.classe}${R.idx === i ? " on" : ""}" title="${c.nome}${R.partita.tempi && Number.isFinite(R.partita.tempi[p.i]) ? " · " + durata(R.partita.tempi[p.i]) : ""}">${esc(it(p.san))}${c.simbolo && ["imprecisione", "errore", "grave"].includes(p.classe) ? esc(c.simbolo) : ""}</button>`;
   });
   mv.innerHTML = h;
   mv.querySelectorAll("button").forEach((b) => b.onclick = () => vai(R, +b.dataset.i, t));
