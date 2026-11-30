@@ -7,6 +7,7 @@
   "mosse-speciali",
   "patta",
   "notazione",
+  "simboli-di-valutazione",
   "valore-delle-case",
   "scacchi-come-lotta",
   "notazione-descrittiva"
@@ -36,6 +37,7 @@
   "matto-donna-re",
   "matto-torre-re",
   "matto-due-torri",
+  "mappa-finali-elementari",
   "quadrato-opposizione",
   "pedone-passato",
   "pedone-di-torre",
@@ -71,6 +73,7 @@
   "sviluppo-centro",
   "arrocco-sicurezza",
   "aperture-prime",
+  "famiglie-di-apertura",
   "trappole-apertura",
   "repertorio-base",
   "ap-italiana",
@@ -127,7 +130,8 @@
   "matto-soffocato",
   "matto-in-due",
   "autoblocco",
-  "matto-in-tre"
+  "matto-in-tre",
+  "matti-con-un-nome"
  ],
  "attacco": [
   "attacco-re-base",
@@ -193,8 +197,14 @@
  ],
  "mente": [
   "regole-di-torneo",
+  "etichetta-scacchistica",
+  "cadenze-di-gioco",
+  "chiedere-la-patta",
+  "tornei-e-abbinamenti",
+  "categorie-e-rating",
   "tempo-ed-errori",
-  "psicologia-torneo"
+  "psicologia-torneo",
+  "insegnare-agli-altri"
  ],
  "case": [
   "punti-deboli-e-forti",
