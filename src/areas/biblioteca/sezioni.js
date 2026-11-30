@@ -10,7 +10,7 @@ export const SEZIONI=[
   {id:"aperture",nome:"Aperture",emoji:"📖",c:"acqua",d:"I principi dell'apertura, i primi repertori, gambetti e trappole.",ids:[]},
   {id:"tattica",nome:"Tattica",emoji:"⚔️",c:"terra",d:"I motivi tattici: doppio attacco, inchiodatura, deviazione e gli altri colpi.",ids:["risorse-di-patta"]},
   {id:"matti",nome:"Matti",emoji:"👑",c:"rosa",d:"Riconoscere e costruire il matto, da una a tre mosse.",
-   ids:["matti-miniatura","matto-in-uno","matto-in-due","matto-in-tre","matto-del-corridoio","matto-soffocato","autoblocco"]},
+   ids:["matti-miniatura","matto-in-uno","matto-in-due","matto-in-tre","matto-del-corridoio","matto-soffocato","autoblocco","matti-con-un-nome"]},
   {id:"calcolo",nome:"Calcolo e metodo",emoji:"🧠",c:"lavanda",d:"Come si calcola, come si controlla una mossa e come si analizza.",
    ids:["tecnica-calcolo","calcolo-profondo","controllo-prima-di-muovere","analisi-partite"]},
   {id:"pedoni",nome:"Strutture di pedoni",emoji:"♟️",c:"oliva",d:"Pedoni isolati, sospesi, catene e le strutture tipiche delle aperture.",
