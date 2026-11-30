@@ -89,7 +89,7 @@
 .gioca .g-fen{width:100%;max-width:420px;margin-top:8px;font-family:ui-monospace,monospace;font-size:var(--fs-s)}
 .gioca .tbcard{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:var(--r-sm);padding:8px 12px;margin:6px 0;background:var(--surface-2)}
 .gioca .tbcard.vuota{display:block;color:var(--muted);font-size:var(--fs-s)}
-.gioca .tbcard .tbt{font-size:var(--fs-s);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.gioca .tbcard .tbt{font-size:var(--fs-s);font-weight:700;text-transform:none;letter-spacing:0;color:var(--muted)}
 .gioca .tbcard b{font-family:var(--font-display);font-size:var(--fs-l)}
 .gioca .tbcard small{grid-column:1/-1;color:var(--muted);font-size:var(--fs-s)}
 .gioca .tbcard.ok{border-left-color:var(--ok)} .gioca .tbcard.ok b{color:var(--ok)}

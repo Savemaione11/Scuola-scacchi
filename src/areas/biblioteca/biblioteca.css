@@ -17,7 +17,7 @@
 .bk-side a:hover{background:var(--surface)}
 .bk-side a.on{background:color-mix(in srgb,var(--sc) 16%,transparent);border-left-color:var(--sc);color:var(--fg)}
 .bk-side a.on small{color:var(--sc)}
-.bk-sg{margin:14px 10px 4px;font-size:calc(12px*var(--k));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bk-sg{margin:14px 10px 4px;font-size:calc(12px*var(--k));font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted)}
 .bk-strip{display:none}
 .bk-pop{display:none}
 
@@ -73,7 +73,7 @@
 .bk-flags{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:4px;justify-content:flex-end}
 .bk-flags .bk-n{margin-right:auto}
 .bk-flags em{font-style:normal;display:grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border-radius:999px;background:rgba(23,18,14,.78);font-size:calc(14px*var(--k));color:var(--fg)}
-.bk-flags em.ok{background:var(--ok);color:var(--accent-fg);font-weight:800}
+.bk-flags em.ok{background:var(--ok);color:var(--accent-fg);font-weight:700}
 .bk-cb{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
 .bk-cb b{font-size:var(--fs-l);line-height:1.3}
 .bk-lv{font-size:calc(13px*var(--k));color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -91,7 +91,7 @@
   .bk-pt{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
   .bk-pt b{font-family:var(--font-display);font-size:var(--fs-l)}
   .bk-pt p{margin:2px 0 0;font-size:var(--fs-s);color:var(--muted);line-height:1.5}
-  .bk-pk{font-size:calc(12px*var(--k));font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sc)}
+  .bk-pk{font-size:calc(12px*var(--k));font-weight:700;letter-spacing:0;text-transform:none;color:var(--sc)}
   .bk-pn{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
   .bk-pn em{font-style:normal;font-size:calc(13px*var(--k));font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--sc) 18%,transparent)}
   .bk-pn em.ok{background:var(--ok-soft);color:var(--ok)}
@@ -112,7 +112,7 @@
 .bk-lead{font-size:var(--fs-l);line-height:1.6;margin:0;color:var(--fg);font-weight:600;max-width:65ch}
 .bk-read{grid-area:read;max-width:68ch}
 .bk-read p{font-size:var(--fs-l);line-height:1.75;margin:0 0 1.1em}
-.bk-read p.first::first-letter{font-family:var(--font-display);float:left;font-size:3.3em;line-height:.9;padding:6px 10px 0 0;color:var(--sc);font-weight:800}
+.bk-read p.first::first-letter{font-family:var(--font-display);float:left;font-size:3.3em;line-height:.9;padding:6px 10px 0 0;color:var(--sc);font-weight:700}
 .bk-sq{display:inline;border:0;padding:0 3px;margin:0 -1px;border-radius:4px;font:inherit;font-weight:700;color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,transparent);cursor:pointer}
 .bk-sq:hover{background:color-mix(in srgb,var(--sc) 32%,transparent)}
 .sq.bk-ref::after{content:"";position:absolute;inset:6%;border-radius:50%;border:4px solid var(--sc);box-shadow:0 0 0 3px rgba(0,0,0,.25);pointer-events:none}
@@ -209,7 +209,7 @@
 
 /* ---------- Articoli: titoli, riquadri, elenchi e diagrammi nel testo ---------- */
 .bk-toc{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 22px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
-.bk-toc b{width:100%;font-size:calc(13px*var(--k));color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bk-toc b{width:100%;font-size:calc(13px*var(--k));color:var(--muted);text-transform:none;letter-spacing:0}
 .bk-toc a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:var(--surface-2);color:var(--fg);text-decoration:none;font-size:var(--fs-s);font-weight:600}
 .bk-toc a:hover{background:color-mix(in srgb,var(--sc) 22%,var(--surface-2))}
 .bk-read h2.bk-sh{font-size:var(--fs-xl);margin:1.6em 0 .55em;padding-top:4px;color:var(--fg);scroll-margin-top:16px}
@@ -240,4 +240,4 @@
 .bk-lab[hidden]{display:none}
 /* In riproduzione si vede solo la pausa; frecce e «avanti» compaiono quando il diagramma è fermo */
 .bk-fig.auto [data-k]{display:none}
-.bk-flags em.bk-n{background:var(--sc);color:var(--accent-fg);font-weight:800;font-family:var(--font-display)}
+.bk-flags em.bk-n{background:var(--sc);color:var(--accent-fg);font-weight:700;font-family:var(--font-display)}
