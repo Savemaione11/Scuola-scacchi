@@ -22,7 +22,19 @@
 .bk-pop{display:none}
 
 /* ---------- Intestazioni ---------- */
-.bk-hero{display:flex;flex-direction:column;gap:14px}
+.bk-hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:16px;row-gap:14px;align-items:start}
+.bk-hero>*{grid-column:1}
+/* Novità: riquadro piccolo in alto a destra (sul telefono sta sotto il titolo, a tutta larghezza) */
+.bk-news{grid-column:2;grid-row:1/span 3;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 10px 8px;font-size:calc(13px*var(--k))}
+.bk-news-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bk-news-h b{font-size:calc(13px*var(--k))}
+.bk-news-x{min-width:28px;min-height:28px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
+.bk-news-x:hover{background:var(--surface-2);color:var(--fg)}
+.bk-news ul{list-style:none;margin:0;padding:0}
+.bk-news li a{display:block;padding:4px 0;color:var(--fg);text-decoration:none;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-news li:first-child a{border-top:0}
+.bk-news li a:hover{text-decoration:underline}
+.bk-news-m{margin:2px 0 0;color:var(--muted);font-size:calc(12px*var(--k))}
 .bk-search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:50px;max-width:640px}
 .bk-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bk-search input{flex:1;min-width:0;align-self:stretch;min-height:40px;background:none;border:0;color:var(--fg);font:inherit;font-size:var(--fs-m);outline:none}
@@ -178,6 +190,7 @@
   .bk-tg{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "lab" "read" "links"}
   .bk-lab{position:static;max-width:560px;width:100%}
 }
+@media (max-width:760px){.bk-hero{grid-template-columns:minmax(0,1fr)}.bk-news{grid-column:1;grid-row:auto;order:2}}
 @media (max-width:600px){
   .bk-row{grid-auto-columns:165px;gap:10px}
   .bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}

@@ -6,7 +6,7 @@
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
-import {carica,studiati,salvati,recenti} from "./dati.js";
+import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
@@ -61,6 +61,7 @@ function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   const main=guscio(el,D,"home",`
    <header class="bk-hero"><h1>Biblioteca</h1>
+    ${novita(D)}
     <label class="bk-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Cerca un argomento: inchiodatura, Lucena, pedone isolato…" autocomplete="off"></label>
     <div class="bk-meter"><span><b>${st.length}</b> di ${D.A.length} argomenti studiati</span><i style="--p:${Math.round(st.length/D.A.length*100)}%"></i></div>
    </header>
@@ -72,6 +73,7 @@ function panoramica(el,D){
      <a href="#biblioteca/partite" class="bk-partite" style="--sc:var(--c-oro)"><i aria-hidden="true">📜</i><b>Partite dei maestri</b><span>Le partite più belle, dai romantici a oggi, per epoca e per tema: sfogliale o indovina le mosse.</span><small>${D.partite.length} partite</small></a></div>
    </div>`,{striscia:false});
   animaSchede(main,D);
+  main.querySelector(".bk-news-x")?.addEventListener("click",e=>{segnaNovitaViste(D.nuove.map(a=>a.id));e.currentTarget.closest(".bk-news").remove()});
   const q=main.querySelector("#q"),ris=main.querySelector("#ris"),sc=main.querySelector("#scaffali");
   const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   q.addEventListener("input",()=>{const t=norm(q.value.trim());
@@ -80,6 +82,15 @@ function panoramica(el,D){
     sc.hidden=true;
     ris.innerHTML=a.length?`<h2 class="bk-rt">Argomenti <small>${a.length}</small></h2><div class="bk-grid">${a.map(x=>scheda(x,D)).join("")}</div>`:`<p class="muted">Nessun argomento per «${esc(q.value)}». Le partite si cercano in <a href="#biblioteca/partite">Partite dei maestri</a>.</p>`;
     animaSchede(ris,D)});
+}
+
+/* Riquadro «Novità» in alto a destra: le ultime voci aggiunte, in piccolo; si chiude e torna solo con voci nuove. */
+function novita(D){
+  const viste=novitaViste(),v=(D.nuove||[]).filter(a=>!viste.includes(a.id));
+  if(!v.length)return "";
+  return `<aside class="bk-news" aria-label="Novità della biblioteca"><div class="bk-news-h"><b>🆕 Novità</b><button type="button" class="bk-news-x" aria-label="Segna le novità come viste" title="Segna come viste">×</button></div>
+   <ul>${v.slice(0,3).map(a=>{const s=trovaSezione(a.sez);return `<li><a href="#biblioteca/a/${a.id}" title="${esc(a.titolo)}${s?" · "+esc(s.nome):""}"><span>${esc(a.titolo)}</span></a></li>`}).join("")}</ul>
+   ${v.length>3?`<p class="bk-news-m">e altre ${v.length-3}</p>`:""}</aside>`;
 }
 
 /* ---------- Sezione ---------- */

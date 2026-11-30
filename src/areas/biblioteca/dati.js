@@ -9,10 +9,11 @@ let base=null,posizioni=null;
 /* Argomenti della Biblioteca (con .sez), anteprime e partite.
    Gli argomenti sulle epoche delle partite restano fuori dalla Biblioteca (D.A) ma si trovano in D.per: li usa l'area Partite. */
 export function carica(){
-  if(!base)base=Promise.all([json("argomenti.json"),json("anteprime.json").catch(()=>({arg:{},par:{}})),caricaDati(),json("ordine.json").catch(()=>({}))]).then(([A,anteprime,,ordine])=>{
+  if(!base)base=Promise.all([json("argomenti.json"),json("anteprime.json").catch(()=>({arg:{},par:{}})),caricaDati(),json("ordine.json").catch(()=>({})),json("novita.json").catch(()=>[])]).then(([A,anteprime,,ordine,novita])=>{
     const per={};A.forEach(a=>{a.sez=sezioneDi(a);per[a.id]=a});
     ordina(A,per,ordine);
-    return {A:A.filter(a=>a.sez!==FUORI),per,anteprime,partite:PARTITE};
+    const nuove=(Array.isArray(novita)?novita:[]).map(n=>per[n.id]).filter(a=>a&&a.sez!==FUORI);
+    return {A:A.filter(a=>a.sez!==FUORI),per,anteprime,partite:PARTITE,nuove};
   }).catch(e=>{base=null;throw e});
   return base;
 }
@@ -49,3 +50,7 @@ function ordina(A,per,ordine={}){
     out.forEach((a,i)=>{a.num=i+1});
   }
 }
+
+/* Novità: le voci nuove (public/dati/biblioteca/novita.json, la più recente per prima). Chi chiude il riquadro le segna come viste. */
+export const novitaViste=()=>lista("novitaViste");
+export const segnaNovitaViste=ids=>store.set("biblioteca.novitaViste",[...new Set([...novitaViste(),...ids])]);
