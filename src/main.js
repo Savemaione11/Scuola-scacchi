@@ -19,6 +19,7 @@ import {benvenuto} from "./core/benvenuto.js";
 import {store} from "./core/store.js";
 import {applicaTesto} from "./core/testo.js";
 import {avviaRicerca} from "./core/ricerca.js";
+import {avviaMovimento} from "./core/movimento.js";
 
 applicaTesto();
 
@@ -126,6 +127,7 @@ function route(){
 }
 initMenu();
 avviaRicerca();
+avviaMovimento(app);
 avviaOffline(avviso);
 /* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
 avviaSinc((chiavi,motivo)=>{avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
