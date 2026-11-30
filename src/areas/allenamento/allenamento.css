@@ -70,8 +70,8 @@
 .al-v:hover{background:var(--surface);color:var(--fg)}
 .al-v.on{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--fg)}
 .al-v.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--c)}
-.al-sep{font-size:calc(12px*var(--k));font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:16px 12px 6px;opacity:.8}
-.al-badge{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--warn);color:var(--accent-fg);font-size:calc(12px*var(--k));font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.al-sep{font-size:calc(12px*var(--k));font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);padding:16px 12px 6px;opacity:.8}
+.al-badge{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--warn);color:var(--accent-fg);font-size:calc(12px*var(--k));font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 .al-subv{display:flex;flex-direction:column;margin:2px 0 6px 34px;border-left:1px solid var(--line)}
 .al-subv a{padding:7px 12px;color:var(--muted);text-decoration:none;font-size:var(--fs-s);font-weight:600;border-radius:0 var(--r-sm) var(--r-sm) 0}
 .al-subv a:hover{color:var(--fg)}
@@ -159,7 +159,7 @@
 .al-consiglio{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;border-radius:var(--radius);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 18%,var(--surface)),var(--surface) 70%);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line))}
 .al-consiglio>.e{font-size:calc(30px*var(--k))}
 .al-consiglio>div:nth-child(2){flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}
-.al-consiglio small{font-size:calc(12px*var(--k));font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.al-consiglio small{font-size:calc(12px*var(--k));font-weight:700;letter-spacing:0;text-transform:none;color:var(--c)}
 .al-consiglio b{font-family:var(--font-display);font-size:var(--fs-xl)}
 .al-consiglio span{color:var(--muted);font-size:var(--fs-s)}
 .al-diff{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:var(--fs-s);font-weight:600;margin-top:-8px}

@@ -9,7 +9,7 @@
 .ap-linea button:hover{background:var(--surface-2)}
 .ap-linea button.on{background:var(--accent);color:var(--accent-fg)}
 .ap-linea .n{color:var(--muted);margin-left:4px;font-size:var(--fs-s)}
-.ap-sez{font-size:var(--fs-s);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.ap-sez{font-size:var(--fs-s);font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);margin:18px 0 8px}
 .ap-seg{display:flex;flex-wrap:wrap;gap:8px}
 .ap-seg button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:var(--r-sm);padding:8px 12px;text-align:left;min-width:92px}
 .ap-seg button:hover{border-color:var(--accent)}
@@ -93,7 +93,7 @@
 
 /* Scopri: scelta del colore, due sezioni separate */
 .ap-seg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
-.ap-seg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;min-height:68px;padding:10px 16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:800;font-size:var(--fs-l);cursor:pointer}
+.ap-seg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;min-height:68px;padding:10px 16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;font-size:var(--fs-l);cursor:pointer}
 .ap-seg button small{grid-column:2;font-size:var(--fs-s);font-weight:500;color:var(--muted)}
 .ap-seg button .ap-pz{grid-row:1/3;width:40px;height:40px;border-radius:50%;border:2px solid var(--line)}
 .ap-seg .ap-pz.w{background:#f4efe4}.ap-seg .ap-pz.b{background:#24211d}
