@@ -59,6 +59,24 @@ const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">$
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
 document.querySelector("#bottomnav").innerHTML=NAV.map(n=>voce(n,true)).join("");
 
+/* Indicatore della voce attiva: un riquadro che scivola da una voce all'altra (barra laterale e barra in basso). */
+const indicatori=["#sidenav","#bottomnav"].map(s=>{
+  const nav=document.querySelector(s),i=document.createElement("i");
+  i.className="nav-ind";i.setAttribute("aria-hidden","true");nav.prepend(i);return {nav,i,primo:true};
+});
+function posizionaIndicatori(){
+  indicatori.forEach(o=>{
+    const a=o.nav.querySelector("a.on");
+    if(!a||!a.offsetWidth){o.i.style.opacity="0";return}
+    o.i.style.width=a.offsetWidth+"px";o.i.style.height=a.offsetHeight+"px";
+    o.i.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+    o.i.style.opacity="1";
+    if(o.primo){o.primo=false;o.i.classList.add("pronto")}
+  });
+}
+window.addEventListener("resize",posizionaIndicatori);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(posizionaIndicatori);
+
 let osserva=null;
 function iconaTitolo(key,sub){
   if(osserva){osserva.disconnect();osserva=null}
@@ -113,6 +131,7 @@ function route(){
   const sub=key===name?rest.join("/"):"";
   document.querySelectorAll("[data-v]").forEach(a=>{const on=a.dataset.v===key;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.body.dataset.area=key;
+  posizionaIndicatori();
   /* in lezione (o altra pagina a tutto schermo) si nasconde la barra in basso su telefono */
   document.body.classList.toggle("focus",key==="scuola"&&sub!=="");
   if(current&&current.unmount)current.unmount();
