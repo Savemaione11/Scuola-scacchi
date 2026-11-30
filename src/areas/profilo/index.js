@@ -227,8 +227,8 @@ function legaSinc(){
   if(!togliSinc)togliSinc=S.ascolta(()=>{if(vivo&&el&&!el.querySelector("#pfSincIn:focus"))rifai()});
   if($("#pfSincOn"))$("#pfSincOn").onclick=()=>fai(async()=>{await S.attiva();avviso("Salvataggio automatico acceso. Scrivi il codice da qualche parte al sicuro.")});
   if($("#pfSincHave"))$("#pfSincHave").onclick=()=>{const f=$("#pfSincForm");f.hidden=!f.hidden;if(!f.hidden)f.querySelector("input").focus()};
-  if($("#pfSincForm"))$("#pfSincForm").onsubmit=e=>{e.preventDefault();const v=$("#pfSincIn").value;fai(async()=>{await S.collega(v);avviso("Collegato. I progressi si sono uniti.")})};
-  if($("#pfCollegaLink"))$("#pfCollegaLink").onclick=()=>{const c=codiceLink;codiceLink=null;fai(async()=>{await S.collega(c);avviso("Collegato. I progressi si sono uniti.")})};
+  if($("#pfSincForm"))$("#pfSincForm").onsubmit=e=>{e.preventDefault();const v=$("#pfSincIn").value;fai(async()=>{await S.collega(v);vaiOggi()})};
+  if($("#pfCollegaLink"))$("#pfCollegaLink").onclick=()=>{const c=codiceLink;codiceLink=null;fai(async()=>{await S.collega(c);vaiOggi()})};
   if($("#pfNoLink"))$("#pfNoLink").onclick=()=>{codiceLink=null;rifai()};
   const copia=async(t,ok)=>{try{await navigator.clipboard.writeText(t);avviso(ok)}catch(x){avviso("Non riesco a copiare: selezionalo a mano.")}};
   if($("#pfCopCod"))$("#pfCopCod").onclick=()=>copia(S.info().codice,"Codice copiato.");
@@ -237,6 +237,9 @@ function legaSinc(){
   if($("#pfOff1"))$("#pfOff1").onclick=()=>{S.scollega();avviso("Dispositivo scollegato.");rifai()};
   if($("#pfDel"))$("#pfDel").onclick=()=>{if(confirm("Cancellare i progressi online? Resteranno su ogni dispositivo, ma non si uniranno più."))fai(()=>S.eliminaOnline())};
 }
+
+/* dopo il collegamento con un codice si riparte da Oggi, con i progressi uniti */
+function vaiOggi(){history.replaceState(null,"","#home");location.reload()}
 
 function ricarica(){history.replaceState(null,"","#profilo");try{sessionStorage.setItem("profilo.caricato","1")}catch(x){}location.reload()}
 
