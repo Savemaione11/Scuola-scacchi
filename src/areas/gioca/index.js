@@ -19,6 +19,7 @@ import { parere, parereHtml } from "./maestro.js";
 import { analisiTempo, durata } from "./tempo.js";
 import { disponibile } from "../scuola/lessons/index.js";
 import { htmlSfida, attivaSfida, apriOnline, chiudiOnline } from "./online.js";
+import { mostraFine, chiudiFine, motivoDaTesto } from "./fine.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -78,7 +79,7 @@ export function mount(root, ctx) {
   menu();
 }
 const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", [p, ...partite()].slice(0, 40)), indietro: () => { location.hash = "#gioca"; } });
-export function unmount() { chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+export function unmount() { chiudiFine(); chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
@@ -279,7 +280,7 @@ async function nuovaPartita(sc) {
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
   layoutPartita(`Partita contro ${esc(opp.nome)}`, true);
-  const G = { colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
+  const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i style="background:${tt === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
   board.premoveColor = store.get("gioca.premove", true) ? colore : null;
@@ -307,7 +308,7 @@ function pannelloPartita(G, t) {
     <div class="moves" id="mv">${listaMosse(G)}</div>
     <div class="comment" id="com" aria-live="polite">${G.nota || "Muovi trascinando un pezzo o toccandolo e poi toccando la casa di arrivo."}</div>
     <div class="actions">
-      ${G.finita ? `<button class="btn pri" id="riv">Rivedi la partita</button><button class="btn" id="nuovap">Nuova partita</button>` : `
+      ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tendina("Altro", `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>`, "dx")}` : `
       <button class="btn" id="sugg" ${G.pensa ? "disabled" : ""}>Suggerimento</button>
       ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
     </div>
@@ -320,6 +321,7 @@ function pannelloPartita(G, t) {
   $("#qperche")?.addEventListener("click", () => qPerche(G, t));
   if (G.finita) {
     $("#riv").onclick = () => apriRevisione(G.salvata);
+    $("#rivi").onclick = () => rivincita(G);
     $("#nuovap").onclick = () => menu();
   } else {
     $("#sugg").onclick = () => suggerimento(G, t);
@@ -650,6 +652,19 @@ function finePartita(G, risultato, testo, t) {
   G.salvata = p;
   store.set("gioca.partite", [p, ...partite()].slice(0, 40));
   pannelloPartita(G, t);
+  mostraFine({ risultato, mio: G.colore, motivo: motivoDaTesto(testo), bianco, nero, nota: G.titolo ? `Partenza: ${G.titolo}` : "",
+    azioni: [
+      { t: "Analizza la partita", pri: true, fn: () => apriRevisione(p) },
+      { t: "Rivincita", fn: () => rivincita(G) },
+      { t: "Nuova partita", fn: () => menu() },
+    ] });
+}
+
+// Stesse condizioni; dalla posizione iniziale i colori si scambiano (se non erano a caso), da una posizione scelta no.
+function rivincita(G) {
+  const sc = { ...G.sc };
+  if (G.inizio === START && sc.colore !== "r") sc.colore = G.colore === "w" ? "b" : "w";
+  nuovaPartita(sc);
 }
 
 /* ---------- revisione ---------- */

@@ -9,6 +9,7 @@ import { it } from "../../core/notation.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { server } from "../../core/sinc.js";
 import { giocaUci } from "./motivi.js";
+import { mostraFine } from "./fine.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOME_COL = { w: "Bianco", b: "Nero" };
@@ -227,7 +228,7 @@ function applica(S, r, primo = false) {
   if (r.ris || !r.completa) b.pre = null;
   b.render();
   if (anticipata) setTimeout(() => { if (G === S && !S.finita && !S.inVolo && b.interactive) muoviIo(S, anticipata.slice(0, 2), anticipata.slice(2, 4)); }, 120);
-  if (r.ris && !S.finita) fine(S);
+  if (r.ris && !S.finita) fine(S, primo);
   pannello(S);
   disegnaOrologi(S);
   if (S.finita) clearTimeout(S.poll);
@@ -322,7 +323,7 @@ function testoEsito(S) {
     default: return vinto ? "Hai vinto!" : ris === "1/2-1/2" ? "Patta." : "Hai perso.";
   }
 }
-function fine(S) {
+function fine(S, primo = false) {
   S.finita = true; clearInterval(S.orologio);
   S.esito = testoEsito(S);
   S.board.interactive = false; S.board.premoveColor = null; S.board.pre = null; S.board.arrows = []; S.board.render();
@@ -333,6 +334,12 @@ function fine(S) {
   const p = { id: `o-${S.id}`, bianco: cont[0], nero: cont[1], mosse: S.mosse.slice(), fenIniziale: S.st.fen || undefined, risultato: S.st.ris, data: new Date().toISOString().slice(0, 10), origine: "Online", mio: S.tu, ...tempiPartita(S) };
   S.salvata = p;
   if (!S.dep.partite().some((x) => x.id === p.id)) S.dep.salvaPartita(p);
+  // la finestra compare solo se la partita finisce mentre la guardi, non riaprendo il link di una partita già chiusa
+  if (!primo) mostraFine({ risultato: S.st.ris, mio: S.tu, motivo: S.st.motivo, bianco: cont[0], nero: cont[1],
+    azioni: [
+      { t: "Analizza la partita", pri: true, fn: () => { const d = S.dep; chiudiOnline(); d.apriRevisione(p); } },
+      { t: "Torna a Gioca", fn: () => S.dep.indietro() },
+    ] });
 }
 
 /* Secondi per mossa da salvare con la partita (per «Il tuo tempo» nella revisione).
@@ -367,7 +374,7 @@ function pannello(S) {
   let stato, corpo = "", azioni = "";
   if (S.finita) {
     stato = S.esito;
-    azioni = `${S.salvata ? `<button class="btn pri" id="riv">Rivedi con il maestro</button>` : ""}<button class="btn${S.salvata ? "" : " pri"}" id="torna">Torna a Gioca</button>`;
+    azioni = `${S.salvata ? `<button class="btn pri" id="riv">Analizza la partita</button>` : ""}<button class="btn${S.salvata ? "" : " pri"}" id="torna">Torna a Gioca</button>`;
   } else if (!st.completa) {
     stato = "In attesa del tuo amico…";
     const url = linkPartita(S.id);
