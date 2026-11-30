@@ -63,7 +63,7 @@ function testa(){
   const nome=store.get("profilo.nome","");
   const av=store.get("profilo.avatar","n");
   const bits=[];
-  if(s.n)bits.push(`<span class="pf-fire">${s.n} ${s.n===1?"giorno":"giorni"} di fila</span>`);
+  if(s.n)bits.push(`<span class="pf-fire"><span data-conta>${s.n}</span> ${s.n===1?"giorno":"giorni"} di fila</span>`);
   bits.push(p.gen.n?`punteggio ${Math.round(p.gen.r)}`:"punteggio da calcolare");
   bits.push(`${(pr.done||[]).length} ${(pr.done||[]).length===1?"lezione completata":"lezioni completate"}`);
   if(s.dal)bits.push(`con noi dal ${dataIt(new Date(s.dal))}`);
@@ -113,15 +113,15 @@ function progressi(){
   const storia=(p.storia||[]).slice(-60).map(x=>x[1]);
   const spark=()=>{if(storia.length<2)return"";const mn=Math.min(...storia),mx=Math.max(...storia),h=mx-mn||1;
     const pts=storia.map((v,i)=>`${(i/(storia.length-1)*200).toFixed(1)},${(36-(v-mn)/h*32).toFixed(1)}`).join(" ");
-    return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Andamento del punteggio"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`};
+    return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Andamento del punteggio"><polyline points="${pts}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`};
   const ult=B.ultimoSalvataggio();
   const ricorda=fatte.length+p.gen.n>0&&(!ult||Date.now()-ult>14*864e5)
     ?`<a class="pf-nudge" href="#profilo/salva"><b>${ult?`Ultimo salvataggio ${fa(ult)}`:"Non hai ancora salvato i progressi"}</b><span>Salvali in un file o in un link: servono per passare dal telefono al computer o per non perderli.</span></a>`:"";
   return `${ricorda}
    <details class="info"><summary>Come leggere i numeri</summary><div><p>Il <b>punteggio</b> è una stima della tua forza negli esercizi: sale quando risolvi puzzle difficili, scende quando sbagli quelli facili. Parte da circa 1000.</p><p>Il <b>livello per tema</b> dice dove vai forte e dove no. I temi <b>da rinforzare</b> sono quelli sotto la tua media.</p></div></details>
    <div class="pr-grid">
-    <div class="pr-card"><b>${p.gen.n?Math.round(p.gen.r):"–"}</b><span>${p.gen.n?`punteggio generale · ${p.gen.n} esercizi`:"punteggio: si calcola dopo i primi esercizi"}</span>${spark()}</div>
-    <div class="pr-card"><b>${fatte.length}/${disp.length}</b><span>lezioni della Scuola completate</span></div>
+    <div class="pr-card"><b${p.gen.n?" data-conta":""}>${p.gen.n?Math.round(p.gen.r):"–"}</b><span>${p.gen.n?`punteggio generale · ${p.gen.n} esercizi`:"punteggio: si calcola dopo i primi esercizi"}</span>${spark()}</div>
+    <div class="pr-card"><b><b data-conta>${fatte.length}</b>/${disp.length}</b><span>lezioni della Scuola completate</span></div>
    </div>
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
@@ -145,11 +145,11 @@ function partiteHtml(){
   const prec=and.filter(x=>x.precisione!=null);
   const ultime=prec.slice(-5),media=ultime.length?Math.round(ultime.reduce((a,x)=>a+x.precisione,0)/ultime.length):null;
   const spark=prec.length<2?"":(()=>{const pts=prec.map((x,i)=>`${(i/(prec.length-1)*200).toFixed(1)},${(38-x.precisione/100*34).toFixed(1)}`).join(" ");
-    return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Precisione nelle ultime partite"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`})();
+    return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Precisione nelle ultime partite"><polyline points="${pts}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`})();
   const esito=x=>x.risultato==="1/2-1/2"?"½":(x.risultato==="1-0")===(x.mio==="w")?"vinta":x.risultato==="*"?"":"persa";
   return `<h2>Le tue partite</h2>
    <div class="pr-grid">
-    <div class="pr-card"><b>${media??"–"}%</b><span>precisione media nelle ultime ${ultime.length} partite rivedute</span>${spark}</div>
+    <div class="pr-card"><b>${media==null?"–":`<b data-conta>${media}</b>`}%</b><span>precisione media nelle ultime ${ultime.length} partite rivedute</span>${spark}</div>
     <div class="pr-card"><b>${and.reduce((a,x)=>a+x.errori,0)}</b><span>errori seri in ${and.length} partite · <a href="#allenamento/errori">rifalli</a></span></div>
    </div>
    ${temi.length?`<div class="pr-chips">${temi.map(t=>`<a class="pr-chip" href="${t.puzzle?"#allenamento/tema/"+t.puzzle:"#allenamento/errori"}">${esc(t.nome)} <em>${t.n}</em></a>`).join("")}</div>`:""}

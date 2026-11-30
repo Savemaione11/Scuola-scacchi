@@ -121,7 +121,7 @@
 .gioca .tm-v{border:0;background:var(--surface);color:var(--fg);border-radius:var(--r-sm);padding:1px 7px;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline dotted}
 .gioca .tm>summary small{font-weight:400;color:var(--muted)}
 /* Finestra di fine partita (fine.js): sta nel body, quindi non eredita .gioca */
-.gf{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:var(--radius);background:var(--surface);color:var(--fg);padding:0;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow-y:auto;box-sizing:border-box;box-shadow:var(--ombra-3);animation:gf-pop .35s cubic-bezier(.3,1.4,.5,1)}
+.gf{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:var(--radius);background:var(--surface);color:var(--fg);padding:0;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow-y:auto;box-sizing:border-box;box-shadow:var(--ombra-3);animation:gf-pop .35s cubic-bezier(.2,.7,.3,1)}
 .gf::backdrop{background:rgba(10,7,4,.55);animation:gf-sfondo .3s ease}
 .gf-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:calc(18px*var(--k));cursor:pointer}
 .gf-x:hover,.gf-x:focus-visible{background:var(--surface-2);color:var(--fg)}
@@ -142,6 +142,6 @@
 .gf-az{display:grid;gap:8px;padding:16px 20px 20px}
 .gf-az .btn{width:100%;justify-content:center}
 .gf-az .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-@keyframes gf-pop{from{transform:scale(.85);opacity:0}}
+@keyframes gf-pop{from{transform:translateY(16px) scale(.96);opacity:0}}
 @keyframes gf-sfondo{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.gf,.gf::backdrop{animation:none}}

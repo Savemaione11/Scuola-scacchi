@@ -51,20 +51,18 @@
 .hm-lista .tx span{font-size:calc(14px*var(--k));color:var(--muted)}
 /* festa per un traguardo nuovo */
 .hm-festa{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:auto;background:rgba(10,7,4,.35);animation:hm-sfondo .3s ease}
-.hm-festa-box{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 36px;border-radius:var(--radius);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 60%,var(--line));box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px var(--accent-soft);text-align:center;animation:hm-pop .5s cubic-bezier(.3,1.5,.5,1)}
+.hm-festa-box{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 36px;border-radius:var(--radius);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 60%,var(--line));box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px var(--accent-soft);text-align:center;animation:hm-pop .35s cubic-bezier(.2,.7,.3,1)}
 .hm-festa-box b{font-family:var(--font-display);font-size:var(--fs-xl)}
-.hm-festa-e{font-size:calc(56px*var(--k));line-height:1.1;animation:hm-gira .9s cubic-bezier(.3,1.4,.5,1)}
+.hm-festa-e{font-size:calc(56px*var(--k));line-height:1.1;animation:hm-gira .6s cubic-bezier(.2,.7,.3,1)}
 .hm-festa.via{opacity:0;transition:opacity .3s}
 @keyframes hm-sfondo{from{opacity:0}}
-@keyframes hm-pop{from{transform:scale(.6);opacity:0}}
-@keyframes hm-gira{from{transform:rotate(-25deg) scale(.4)}}
+@keyframes hm-pop{from{transform:translateY(14px) scale(.96);opacity:0}}
+@keyframes hm-gira{from{transform:scale(.6);opacity:0}}
 @media (prefers-reduced-motion:no-preference){
-  .hm-fuoco.vivo .i3d{animation:hm-fiamma 2.4s ease-in-out infinite;transform-origin:50% 90%}
   .hm-puz.ok.ora .boardbox{animation:hm-brilla 1s ease}
   .hm-puz.ko.ora .boardbox{animation:hm-scuoti .4s ease}
 }
-@keyframes hm-fiamma{50%{transform:scale(1.12) rotate(-3deg)}}
-@keyframes hm-brilla{30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 60%,transparent),0 0 30px color-mix(in srgb,var(--ok) 50%,transparent)}}
+@keyframes hm-brilla{30%{box-shadow:0 0 0 3px var(--ok)}}
 @keyframes hm-scuoti{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (max-width:900px){
   .hm-griglia{grid-template-columns:minmax(0,1fr)}
@@ -113,7 +111,7 @@
 /* il primo passo scelto nel benvenuto */
 .hm-primo{flex-direction:row!important;align-items:center;gap:16px!important;padding:14px 20px!important;text-decoration:none;color:var(--fg);
   background:color-mix(in srgb,var(--oro,var(--accent)) 10%,var(--surface))!important;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))!important;
-  box-shadow:var(--ombra-0);transition:transform .2s,box-shadow .2s;animation:hm-entra .5s cubic-bezier(.2,.9,.3,1.2)}
+  box-shadow:var(--ombra-0);transition:transform .2s,box-shadow .2s;animation:hm-entra .4s cubic-bezier(.2,.7,.3,1)}
 .hm-primo:hover{transform:var(--sollevo);box-shadow:var(--ombra-1)}
 .hm-primo-e{font-size:calc(34px*var(--k));filter:drop-shadow(0 4px 6px rgb(0 0 0/.4))}
 .hm-primo-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}

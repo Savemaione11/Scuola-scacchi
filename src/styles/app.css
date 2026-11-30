@@ -422,6 +422,25 @@ p.vf{display:block;margin:0 20px 18px}
 }
 @keyframes mv-entra{from{opacity:0;transform:translateY(10px)}}
 @keyframes mv-riempi{from{transform:scaleX(0)}}
+/* Entrata a cascata (le prime schede o righe di ogni elenco, 40 ms una dopo l'altra), barre del Profilo che si riempiono,
+   grafico che si disegna, pallini della settimana, lampo morbido sulla casa dopo una mossa sbagliata o giusta. */
+@media (prefers-reduced-motion:no-preference){
+  .hm-griglia>*,.hm-lista>*,.pr-grid>*,.pr-lvls>*,.pr-rip>*,.pr-chips>*,.caps>*,.al-riga>*,.bk-tiles>*{animation:mv-entra .38s cubic-bezier(.2,.7,.3,1) backwards}
+  .hm-griglia>:nth-child(2),.hm-lista>:nth-child(2),.pr-grid>:nth-child(2),.pr-lvls>:nth-child(2),.pr-rip>:nth-child(2),.pr-chips>:nth-child(2),.caps>:nth-child(2),.al-riga>:nth-child(2),.bk-tiles>:nth-child(2){animation-delay:.04s}
+  .hm-griglia>:nth-child(3),.hm-lista>:nth-child(3),.pr-lvls>:nth-child(3),.pr-rip>:nth-child(3),.pr-chips>:nth-child(3),.caps>:nth-child(3),.al-riga>:nth-child(3),.bk-tiles>:nth-child(3){animation-delay:.08s}
+  .hm-griglia>:nth-child(4),.hm-lista>:nth-child(4),.pr-lvls>:nth-child(4),.pr-rip>:nth-child(4),.pr-chips>:nth-child(4),.caps>:nth-child(4),.al-riga>:nth-child(4),.bk-tiles>:nth-child(4){animation-delay:.12s}
+  .pr-lvls>:nth-child(n+5),.pr-rip>:nth-child(n+5),.caps>:nth-child(n+5),.al-riga>:nth-child(n+5),.bk-tiles>:nth-child(n+5),.hm-lista>:nth-child(n+5){animation-delay:.16s}
+  .pr-bar i::after{transform-origin:left;animation:mv-riempi .8s cubic-bezier(.3,.7,.3,1) .1s backwards}
+  .pr-meter i{transform-origin:left;animation:mv-riempi .8s cubic-bezier(.3,.7,.3,1) .1s backwards}
+  .pr-spark polyline{stroke-dasharray:1;animation:mv-disegna 1s cubic-bezier(.4,.1,.3,1) .15s backwards}
+  .hm-sett i{animation:mv-pallino .3s cubic-bezier(.2,.7,.3,1) backwards}
+  .hm-sett span:nth-child(2) i{animation-delay:.05s}.hm-sett span:nth-child(3) i{animation-delay:.1s}.hm-sett span:nth-child(4) i{animation-delay:.15s}
+  .hm-sett span:nth-child(5) i{animation-delay:.2s}.hm-sett span:nth-child(6) i{animation-delay:.25s}.hm-sett span:nth-child(7) i{animation-delay:.3s}
+  .sq.flashbad::before,.sq.flashok::before{animation:mv-lampo .6s ease-out forwards}
+}
+@keyframes mv-disegna{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mv-pallino{from{transform:scale(.4);opacity:0}}
+@keyframes mv-lampo{from{opacity:.6}to{opacity:0}}
 /* Barra laterale: scorciatoia alla prossima lezione, in fondo */
 .side-next{margin-top:auto;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:var(--r-md);text-decoration:none;color:var(--fg);background:color-mix(in srgb,var(--oro) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--oro) 40%,transparent);transition:border-color .15s,transform .15s}
 .side-next:hover{border-color:var(--oro);transform:var(--sollevo);box-shadow:var(--ombra-1)}
