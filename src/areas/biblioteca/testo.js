@@ -11,9 +11,12 @@ import {Chess} from "chess.js";
 
 export function blocchi(t){
   /* un elenco attaccato a un paragrafo diventa un blocco a sé */
-  t=String(t||"").replace(/([^\n-][^\n]*)\n(- )/g,"$1\n\n$2").replace(/(\n- [^\n]*)\n([^\n-])/g,"$1\n\n$2");
+  /* un riquadro «!> Titolo» seguito da un elenco tiene l'elenco dentro di sé */
+  t=String(t||"").replace(/(^|\n)(!> [^\n:]*)\n((?:- [^\n]*(?:\n|$))+)/g,(m,a,h,l)=>a+h+"\u0001"+l.trim().split("\n").map(x=>x.replace(/^-\s*/,"").trim()).join("\u0001")+"\n");
+  t=t.replace(/([^\n-][^\n]*)\n(- )/g,"$1\n\n$2").replace(/(\n- [^\n]*)\n([^\n-])/g,"$1\n\n$2");
   return t.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{
     if(p.startsWith("## "))return {t:"h",x:p.slice(3).trim()};
+    if(p.startsWith("!> ")&&p.includes("\u0001")){const [tit,...li]=p.slice(3).split("\u0001");return {t:"warn",x:tit.trim(),li}}
     if(p.startsWith("!> "))return {t:"warn",x:p.slice(3).replace(/\n!?>\s?/g," ").trim()};
     if(p.startsWith("> "))return {t:"box",x:p.slice(2).replace(/\n>\s?/g," ").trim()};
     if(p.startsWith("@ "))return {t:"dia",x:diagramma(p.slice(2))};

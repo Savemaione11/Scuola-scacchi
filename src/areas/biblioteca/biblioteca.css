@@ -234,6 +234,7 @@
 .bk-box.warn{border-left-color:var(--warn,#d9822b);background:color-mix(in srgb,var(--warn,#d9822b) 12%,var(--surface))}
 .bk-box b{display:block;margin-bottom:4px;font-size:var(--fs-m)}
 .bk-read .bk-box p{margin:0;font-size:var(--fs-m);line-height:1.65}
+.bk-box .bk-ul{margin:4px 0 0;font-size:var(--fs-m);line-height:1.6}
 .bk-fig{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 1.5em;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
 .bk-fb{border-radius:6px;overflow:hidden;line-height:0}
 .bk-fb .mini{width:100%;display:block}
