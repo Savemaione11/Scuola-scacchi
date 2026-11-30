@@ -282,6 +282,7 @@ async function nuovaPartita(sc) {
   const G = { colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i style="background:${tt === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
+  board.premoveColor = store.get("gioca.premove", true) ? colore : null;
   $("#ck-opp .cn").textContent = opp.nome;
   avviaOrologio(G, t);
   $("#indietro").onclick = () => { if (!G.finita && G.mosse.length > 1 && !confirm("Vuoi lasciare la partita? Non verrà salvata.")) return; menu(); };
@@ -310,8 +311,9 @@ function pannelloPartita(G, t) {
       <button class="btn" id="sugg" ${G.pensa ? "disabled" : ""}>Suggerimento</button>
       ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
     </div>
-    <div class="riga opz"><label><input type="checkbox" id="live" ${G.live ? "checked" : ""}> Analisi delle mie mosse</label><label><input type="checkbox" id="val" ${G.valuta ? "checked" : ""}> Barra di valutazione</label>${pochi ? `<label><input type="checkbox" id="tbon" ${G.tbOn ? "checked" : ""}> Risultato della tablebase</label>` : ""}</div>`;
+    <div class="riga opz"><label><input type="checkbox" id="live" ${G.live ? "checked" : ""}> Analisi delle mie mosse</label><label><input type="checkbox" id="prem" ${G.board.premoveColor ? "checked" : ""}> Mossa anticipata</label><label><input type="checkbox" id="val" ${G.valuta ? "checked" : ""}> Barra di valutazione</label>${pochi ? `<label><input type="checkbox" id="tbon" ${G.tbOn ? "checked" : ""}> Risultato della tablebase</label>` : ""}</div>`;
   $("#tbon")?.addEventListener("change", (e) => { G.tbOn = e.target.checked; store.set("gioca.tablebase", G.tbOn); pannelloPartita(G, t); aggiornaTb(G, t); });
+  $("#prem").onchange = (e) => { store.set("gioca.premove", e.target.checked); G.board.premoveColor = e.target.checked ? G.colore : null; G.board.pre = null; G.board.sel = null; G.board.render(); };
   $("#val").onchange = (e) => { G.valuta = e.target.checked; store.set("gioca.mostraValutazione", G.valuta); $("#eb").hidden = !G.valuta; if (G.valuta) aggiornaBarra(G, t); };
   $("#live").onchange = (e) => { G.live = e.target.checked; store.set("gioca.analisiLive", G.live); pannelloPartita(G, t); if (G.live) prepara(G, t); };
   $("#eb").hidden = !G.valuta;
@@ -578,10 +580,12 @@ async function muoveAvversario(G, t) {
   if (g.insufficient_material()) return finePartita(G, "1/2-1/2", "Patta per materiale insufficiente.", t);
   if (g.in_threefold_repetition()) return finePartita(G, "1/2-1/2", "Patta per triplice ripetizione.", t);
   if (g.in_draw()) return finePartita(G, "1/2-1/2", "Patta per la regola delle 50 mosse.", t);
+  const anticipata = b.takePre();
   b.interactive = true; b.render(); pannelloPartita(G, t);
   prepara(G, t);
   if (G.valuta) aggiornaBarra(G, t);
   aggiornaTb(G, t);
+  if (anticipata) setTimeout(() => { if (vivi(t) && !G.finita && !G.pensa && b.game.turn() === G.colore) eseguiMossa(G, anticipata, t); }, 120);
 }
 
 // Estrae una mossa dalla distribuzione Maia, scartando le mosse quasi impossibili per una persona.
@@ -640,7 +644,7 @@ async function aggiornaBarra(G, t) {
 
 function finePartita(G, risultato, testo, t) {
   G.finita = true; G.pensa = false; G.esito = testo; { const m = $("#bmeta"); if (m) m.innerHTML = ""; } clearInterval(G.timer); disegnaOrologi(G);
-  G.board.interactive = false; G.board.arrows = []; G.board.render();
+  G.board.interactive = false; G.board.premoveColor = null; G.board.pre = null; G.board.arrows = []; G.board.render();
   const bianco = G.colore === "w" ? "Tu" : G.opp.nome, nero = G.colore === "w" ? G.opp.nome : "Tu";
   const p = { id: "p-" + Date.now(), bianco, nero, mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio, risultato, data: new Date().toISOString().slice(0, 10), origine: "Partita", mio: G.colore, tempi: G.tempi.map((ms) => Math.round(ms / 1000)), cadenza: G.cadenza, perTempo: /tempo/i.test(testo) && risultato !== "1/2-1/2" };
   G.salvata = p;

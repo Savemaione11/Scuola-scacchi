@@ -162,6 +162,7 @@ function gioca(id, st, dep, mio) {
   S.inizio = iniz;
   S.board = new Board($("#board"), { fen: iniz, orient: tu, onRender: (b) => { const tx = $("#turn"); if (!tx) return; const t = b.game.turn(); tx.innerHTML = `<i style="background:${t === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${NOME_COL[t]}`; } });
   S.board.onMove = (da, a) => muoviIo(S, da, a);
+  S.board.premoveColor = store.get("gioca.premove", true) ? tu : null;
   $("#indietro").onclick = dep.indietro;
   S.vis = () => { if (!S.finita && document.visibilityState !== "hidden") sonda(S, 0); };
   document.addEventListener("visibilitychange", S.vis); addEventListener("online", S.vis);
@@ -221,7 +222,11 @@ function applica(S, r, primo = false) {
   b.interactive = r.completa && !r.ris && r.turno === S.tu && !S.inVolo;
   // riserva per «Il tuo tempo» se il server non manda i tempi (Worker non aggiornato): da quando vedo il mio turno
   if (b.interactive && S.mioDa == null) S.mioDa = Date.now();
-  b.sel = null; b.render();
+  b.sel = null;
+  const anticipata = b.interactive ? b.takePre() : null;
+  if (r.ris || !r.completa) b.pre = null;
+  b.render();
+  if (anticipata) setTimeout(() => { if (G === S && !S.finita && !S.inVolo && b.interactive) muoviIo(S, anticipata.slice(0, 2), anticipata.slice(2, 4)); }, 120);
   if (r.ris && !S.finita) fine(S);
   pannello(S);
   disegnaOrologi(S);
@@ -320,7 +325,7 @@ function testoEsito(S) {
 function fine(S) {
   S.finita = true; clearInterval(S.orologio);
   S.esito = testoEsito(S);
-  S.board.interactive = false; S.board.arrows = []; S.board.render();
+  S.board.interactive = false; S.board.premoveColor = null; S.board.pre = null; S.board.arrows = []; S.board.render();
   { const tx = $("#turn"); if (tx) tx.textContent = ""; }
   ricorda(S.id, { fine: true });
   if (S.st.motivo === "annullata" || S.mosse.length < 2) return;
@@ -378,6 +383,7 @@ function pannello(S) {
     if (st.patta && st.patta !== S.tu) corpo += `<div class="offerta"><b>${esc(altro)} propone la patta.</b><div class="riga"><button class="btn pri" id="p-si">Accetta</button><button class="btn" id="p-no">Rifiuta</button></div></div>`;
     else if (st.patta === S.tu) corpo += `<div class="offerta"><span>Hai proposto la patta: aspetto la risposta.</span><button class="btn" id="p-ritira">Ritira</button></div>`;
     if (!st.presenti[S.tu === "w" ? "b" : "w"]) corpo += `<p class="nota">${esc(altro)} non risulta connesso: se ha chiuso la pagina, ritroverà la partita aperta dal link.</p>`;
+    corpo += `<div class="riga opz"><label><input type="checkbox" id="prem" ${S.board.premoveColor ? "checked" : ""}> Mossa anticipata</label></div>`;
     azioni = tendina("Altro", `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx");
   }
   p.innerHTML = `<span class="kind">Con un amico · ${esc(parole(st))}</span>
@@ -387,6 +393,7 @@ function pannello(S) {
     <div class="moves" id="mv">${elencoMosse(S)}</div>
     <div class="actions">${azioni}</div>`;
   const mv = $("#mv"); if (mv) mv.scrollTop = mv.scrollHeight;
+  $("#prem")?.addEventListener("change", (e) => { store.set("gioca.premove", e.target.checked); S.board.premoveColor = e.target.checked ? S.tu : null; S.board.pre = null; S.board.sel = null; S.board.render(); });
   $("#copia")?.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(linkPartita(S.id)); $("#copia").textContent = "Copiato"; } catch { $("#lnk").select(); $("#copia").textContent = "Selezionato: copialo"; }
   });
