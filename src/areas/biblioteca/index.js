@@ -4,6 +4,7 @@
    #biblioteca/a/<id>     pagina di un argomento
    #biblioteca/salvati    argomenti salvati, visti e studiati
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
+import {pezzoUrl} from "../../core/pezzi.js";
 import {LENTE} from "../../core/icons.js";
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
@@ -63,7 +64,7 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
 function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   const ev=D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sE=trovaSezione(ev.sez),diaE=(blocchi(ev.spiegazione).find(b=>b.t==="dia")||{}).x;
-  const riga=(h,t,d,n,x="")=>`<a class="ix-r" href="${h}"><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span><span class="ix-n">${n}${x}</span></a>`;
+  let nR=0;const riga=(h,t,d,n,x="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true"><img src="${pezzoUrl(nR%2?"b":"w","kqrbnp"[nR++%6])}" alt=""></span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span><span class="ix-n">${n}${x}</span></a>`;
   const main=guscio(el,D,"home",`
    <header class="ix-testa"><h1>Biblioteca</h1>
     <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca: inchiodatura, Lucena, pedone isolato" autocomplete="off" aria-label="Cerca nella biblioteca"></label>
