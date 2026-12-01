@@ -119,7 +119,7 @@ export async function paginaArgomento(el,a,D){
       ${titoli.length>=3?`<nav class="bk-toc" aria-label="In questa voce"><b>In questa voce</b>${titoli.map(([id,t])=>`<a href="#biblioteca/a/${a.id}" data-to="${id}">${esc(t)}</a>`).join("")}</nav>`:""}
       ${B.length?htmlTesto(B):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
     </div>
-    <aside class="bk-lab" id="lab" aria-label="Esempi sulla scacchiera"></aside>
+    <aside class="bk-lab" id="lab" aria-label="Esercizi ed esempi"></aside>
     ${u||tema||a.apertura?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
        ${a.apertura?`<a class="bk-act" href="#aperture/scheda/${encodeURIComponent(a.apertura)}"><i aria-hidden="true">📖</i><b>Apri la scheda</b><small>Linee, varianti e preferiti nell'Allenamento</small></a>`:""}
        ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">🎓</i><b>Fai la lezione</b><small>Dieci passi guidati nella Scuola</small></a>`:""}
@@ -145,7 +145,7 @@ export async function paginaArgomento(el,a,D){
   if(!esempi.length||(dia.length&&!esempi.some(x=>x.tipo!=="demo"))){lab.hidden=true;el.querySelector(".bk-tg").classList.add("solo")}
   else{
     const etichetta=(x,i)=>x.tipo==="par"?`📜 ${esc(x.p.bianco.split(" ").pop())} ${x.p.anno}`:x.tipo==="demo"?"♟️ Esempio":`🧩 ${esempi.slice(0,i+1).filter(y=>y.tipo==="pos").length}`;
-    lab.innerHTML=`<div class="bk-lh"><h2>♟️ Sulla scacchiera</h2><small>${esempi.some(x=>x.tipo==="pos")?"Prova a risolvere, poi guarda la soluzione":esempi.some(x=>x.tipo==="par")?"Sfoglia le mosse della partita":"Guarda l'esempio"}</small></div>
+    lab.innerHTML=`<div class="bk-lh"><h2>${esempi.some(x=>x.tipo==="pos")?"🧩 Esercizi":esempi.some(x=>x.tipo==="par")?"📜 Partita d'esempio":"♟️ Guarda l'esempio"}</h2><small>${esempi.some(x=>x.tipo==="pos")?"Prova a risolvere, poi guarda la soluzione":esempi.some(x=>x.tipo==="par")?"Sfoglia le mosse della partita":"Le mosse in sequenza"}</small></div>
       ${esempi.length>1?`<div class="bk-tabs" role="tablist">${esempi.map((x,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${etichetta(x,i)}</button>`).join("")}</div>`:""}
       <p class="bk-why" id="lw"></p><div class="boardbox" id="lb"></div><div id="lx"></div>`;
     let ferma=null;
