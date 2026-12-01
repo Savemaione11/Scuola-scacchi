@@ -154,10 +154,11 @@ export async function paginaArgomento(el,a,D){
       const x=esempi[i];lab.querySelector("#lw").innerHTML="<b>Perché questo esempio</b>"+esc(perche(x));ferma=x.tipo==="pos"?problema(lab,x):x.tipo==="par"?partita(lab,x.p):demo(lab,x.p)};
     lab.querySelector(".bk-tabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){apri(+b.dataset.i);b.scrollIntoView({inline:"nearest",block:"nearest"})}});
     apri(0);pul.push(()=>ferma&&ferma());
-    /* l'esempio sta dentro il testo: un'anteprima dimostrativa dopo il primo paragrafo, gli esercizi e le partite in fondo */
+    /* un'anteprima dimostrativa sta dentro il testo (dopo il primo paragrafo); la scacchiera laterale resta solo dove ci sono esercizi o partite da giocare */
     const rd=$(".bk-read");lab.classList.add("bk-inline");
     const p1=rd.querySelector("p");
-    if(esempi.every(x=>x.tipo==="demo")&&p1)p1.after(lab);else rd.append(lab);
+    if(esempi.every(x=>x.tipo==="demo")){if(p1)p1.after(lab)}
+    else{lab.classList.remove("bk-inline");el.querySelector(".bk-tg").classList.add("con-lab")}
   }
   /* una mossa o una casa citata nel testo si mostra sul diagramma più vicino (nella stessa sezione); senza diagrammi, sulla scacchiera degli esempi */
   const PEZZO={R:"K",D:"Q",T:"R",A:"B",C:"N"};

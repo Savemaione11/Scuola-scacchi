@@ -263,3 +263,10 @@
 /* Esempio sulla scacchiera dentro il testo: riquadro della stessa larghezza, scacchiera di misura contenuta */
 .bk-lab.bk-inline{margin:1.6em 0}
 .bk-lab.bk-inline .boardbox{max-width:460px;margin-inline:auto}
+
+/* Voci con esercizi o partite: scacchiera accanto al testo, che resta visibile mentre si legge */
+@media (min-width:1101px){
+ .bk-tg.con-lab{grid-template-columns:minmax(0,1fr) 440px;column-gap:32px;max-width:1240px;margin-inline:auto;grid-template-areas:"head head" "read lab" "links links"}
+ .bk-tg.con-lab .bk-lab{position:sticky;top:20px}
+ .bk-tg.con-lab .bk-links{max-width:none}
+}
