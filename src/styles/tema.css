@@ -691,3 +691,37 @@ b,strong{font-weight:700}
 .btn,button.btn,a.btn,.pz-gr>summary,summary{font-weight:700}
 /* titoli di sezione dentro le voci: stessa misura dei titoli di sezione delle altre pagine */
 .bk-read h2.bk-sh{font-size:calc(22px*var(--k)*var(--tk))}
+
+/* ---------- Coerenza (revisione 01/12 sera): tre misure di angolo, due tipi di riquadro, un tipo di pulsante ----------
+   riquadri 10px · pulsanti e campi 8px · filtri a pillola (chip, segmenti, ricerca) tondi; scacchiere 3px. */
+.al-rip,.bk-act,.ap-card,.al-numeri>*,.pf-box,.pr-lvls,.ix-r,.ix-ev,.og-ora,.og-piano,.og-puz,.bk-lab,.side-next,
+.bk-tiles a,.bk-card,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,.sch,
+details.panel:not([open]),details.info:not([open]){border-radius:10px!important}
+.btn,.mnu-b,.bk-tog,.bk-tabs button,.bk-ctl .btn,.comment,.bk-fig .bk-fn,.bk-indice .bk-search,.sidenav a,.nav-ind,.al-v{border-radius:8px!important}
+/* il menu a tendina («30 minuti», «Altro») è un pulsante come gli altri */
+.mnu-b{background:var(--tasto)!important;box-shadow:0 2px 0 var(--bordo-giu);font-weight:700}
+.mnu.open .mnu-b{box-shadow:0 2px 0 var(--accent)}
+/* pulsanti: stessa altezza ovunque fuori dalle barre sotto la scacchiera */
+.bk-tog,.bk-act .btn,.bk-read .btn{min-height:44px;font-weight:700}
+/* schede delle aperture: sono link, quindi tasto chiaro come le altre schede cliccabili */
+a.ap-card{background:var(--tasto)!important;box-shadow:0 2px 0 var(--bordo-giu)!important}
+/* «Errori tipici», «Da ricordare»: riquadro fermo come gli altri, senza barra colorata sul lato; il colore resta nel titolo */
+.bk-box,.bk-box.warn{border:1px solid var(--line)!important;border-radius:10px!important;background:var(--surface)!important}
+.bk-box b:first-child,.bk-box>b{color:var(--accent)}
+.bk-box.warn b:first-child,.bk-box.warn>b{color:var(--bad)}
+/* titoli: 22 per le sezioni di pagina, 18 per i titoli dei riquadri */
+.og-ph h2,.og-pzh h2,.ix-evt h2{font-size:calc(18px*var(--k))!important}
+.back,a.back{border-radius:8px!important}
+/* testo delle voci: paragrafi, elenchi e riquadri con la stessa misura e la stessa interlinea;
+   le righe di un elenco stanno vicine (ogni punto è spesso un elenco a sé), lo stacco vero è tra paragrafi */
+.bk-read p,.bk-read .bk-ul,.bk-read .bk-ul li,.bk-box p{font-size:calc(16.5px*var(--k));line-height:1.65}
+.bk-read p{margin:0 0 1em}
+.bk-read .bk-ul{margin:0 0 1em}
+.bk-read .bk-ul li{margin:0 0 .35em}
+.bk-read .bk-ul:has(+ .bk-ul){margin-bottom:.35em}
+.bk-read .bk-ul li:last-child{margin-bottom:0}
+.bk-box{padding:14px 16px!important}
+.bk-box b:first-child{display:block;margin-bottom:4px}
+@media (max-width:640px){.bk-read p,.bk-read .bk-ul,.bk-read .bk-ul li,.bk-box p{font-size:calc(16px*var(--k))}}
+.bk-read .bk-box p,.bk-tg .bk-box p,.bk-box .bk-ul li{font-size:calc(16.5px*var(--k))!important;line-height:1.65!important}
+@media (max-width:640px){.bk-read .bk-box p,.bk-tg .bk-box p,.bk-box .bk-ul li{font-size:calc(16px*var(--k))!important}}
