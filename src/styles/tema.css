@@ -663,3 +663,5 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .bk-tiles a i.pt-ti{width:36px;height:36px;font-size:0;background:none;padding:0}
 .bk-tiles a i.pt-ti svg{width:36px;height:36px}
 .pt-crumb{margin:0 0 14px}
+/* diagrammi e partite d'esempio senza riquadro: la scacchiera sta direttamente sulla pagina (Saverio 01/12) */
+.bk-fig,.bk-read .bk-fig,.bk-tg.con-lab .bk-fig,.bk-lab,.bk-tg.con-lab .bk-lab{background:none!important;border:0!important;padding:0!important}
