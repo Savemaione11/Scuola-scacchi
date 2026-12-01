@@ -48,8 +48,8 @@ function htmlTesto(B){
    le frecce lo fermano per sfogliarlo, il tasto ▶ lo riavvia. Restituisce la funzione che lo ferma. */
 function diagramma(fig,d){
   const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
-  let i=0,t=null,visibile=false,auto=n>1;
-  const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato);
+  let i=0,t=null,visibile=false,auto=n>1,rif=null,tRif=null;
+  const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif);
     if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
       fig.classList.toggle("auto",auto);const pp=fig.querySelector("[data-pp]");pp.textContent=auto?"❚❚":"▶";pp.setAttribute("aria-label",auto?"Pausa":"Riproduci")}};
@@ -61,6 +61,13 @@ function diagramma(fig,d){
     if(pp){auto=!auto;if(auto&&i>=n-1)i=0;draw();passo();return}
     const b=e.target.closest("[data-k]");if(!b)return;
     auto=false;ferma();i=Math.max(0,Math.min(n-1,i+ +b.dataset.k));draw()});
+  /* una mossa o una casa citata nel testo: se è una mossa del diagramma lo porta lì, altrimenti cerchia la casa */
+  fig.mostra=(pezzo,cattura,sq)=>{auto=false;ferma();clearTimeout(tRif);rif=null;
+    /* con il pezzo indicato (Cf3) cerca quella mossa; con la sola casa (f3) qualsiasi mossa che arriva lì */
+    const re=pezzo?new RegExp("^"+pezzo+"[a-h1-8]?"+(cattura?"x":"x?")+sq+"[+#]?$"):new RegExp("(^|[^a-h1-8])"+(cattura?"x":"")+sq+"[+#]?$");
+    let k=-1;for(let j=1;j<n;j++)if(re.test(s.pos[j].san)){k=j;break}
+    if(k>0)i=k;else{rif=sq;tRif=setTimeout(()=>{rif=null;draw()},2600)}
+    draw();return k>0};
   draw();
   const io="IntersectionObserver" in window?new IntersectionObserver(v=>{visibile=v[0].isIntersecting;if(visibile)passo();else ferma()},{threshold:.4}):null;
   if(io)io.observe(fig);else{visibile=true;passo()}
@@ -133,12 +140,21 @@ export async function paginaArgomento(el,a,D){
     lab.querySelector(".bk-tabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){apri(+b.dataset.i);b.scrollIntoView({inline:"nearest",block:"nearest"})}});
     apri(0);pul.push(()=>ferma&&ferma());
   }
+  /* una mossa o una casa citata nel testo si mostra sul diagramma più vicino (nella stessa sezione); senza diagrammi, sulla scacchiera degli esempi */
+  const PEZZO={R:"K",D:"Q",T:"R",A:"B",C:"N"};
+  const vicino=b=>{const l=[...read.querySelectorAll(".bk-fig,h2.bk-sh,.bk-sq")],k=l.indexOf(b);
+    for(let j=k+1;j<l.length;j++){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig"))return l[j]}
+    for(let j=k-1;j>=0;j--){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig"))return l[j]}
+    return null};
   /* le case citate nel testo si accendono sulla scacchiera degli esempi */
   const accendi=sq=>{const b=lab.querySelector(`.sq[data-sq="${sq}"]`);lab.querySelectorAll(".sq.bk-ref").forEach(x=>x.classList.remove("bk-ref"));if(b)b.classList.add("bk-ref")};
   const read=$(".bk-read");
-  read.addEventListener("pointerover",e=>{const b=e.target.closest(".bk-sq");if(b)accendi(b.dataset.sq)});
+  read.addEventListener("pointerover",e=>{const b=e.target.closest(".bk-sq");if(b&&!vicino(b))accendi(b.dataset.sq)});
   read.addEventListener("pointerout",e=>{if(e.target.closest(".bk-sq"))accendi(null)});
-  read.addEventListener("click",e=>{const b=e.target.closest(".bk-sq");if(!b)return;accendi(b.dataset.sq);const r=lab.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)lab.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>accendi(null),2500)});
+  read.addEventListener("click",e=>{const b=e.target.closest(".bk-sq");if(!b)return;
+    const f=vicino(b),m=b.textContent.match(/^([RDTAC]?)(x?)([a-h][1-8])$/);
+    if(f&&m&&f.mostra){f.mostra(PEZZO[m[1]]||"",m[2],m[3]);const r=f.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-20)f.scrollIntoView({behavior:"smooth",block:"center"});return}
+    accendi(b.dataset.sq);const r=lab.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)lab.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>accendi(null),2500)});
   return ()=>pul.forEach(f=>f());
 }
 
