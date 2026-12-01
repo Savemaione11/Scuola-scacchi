@@ -86,19 +86,37 @@ function renderMap(app){
     const d=fatta(id),nx=prossima&&id===prossima.id;
     return `<li><a class="lz${d?' done':nx?' next':''}" href="#scuola/${id}"><span class="lz-n">${d?'✓':num[id]}</span><span class="lz-t">${nome}</span><small>${d?'ripeti':nx?(passo>0?'riprendi':'prossima'):''}</small></a></li>`;
   };
+  /* Ogni capitolo è un tratto di percorso: tappe tonde a zig-zag collegate da una linea, nel colore del capitolo.
+     Fatte = piene con ✓, la prossima = grande e pulsante, chiuse = grigie con il lucchetto. */
+  const ZIG=[50,74,50,26],ALTO=78;
+  const COLORI=["#4f8a3c","#1c5c9c","#b8862b","#b5523b","#7a4f86","#2f7d7a","#c9692c"];
+  const tappa=([nome,id],i,bl,col)=>{
+    const x=ZIG[i%ZIG.length],dx=x>55?' dx':'';
+    const st=bl?'chiusa':!disponibile(id)?'presto':fatta(id)?'fatta':prossima&&id===prossima.id?'next':'aperta';
+    const cerchio=st==='chiusa'?LUCCHETTO:st==='fatta'?'✓':num[id];
+    const nota=st==='presto'?'<small>presto</small>':st==='next'?`<small>${passo>0?'riprendi':'tocca a te'}</small>`:'';
+    const dentro=`<span class="nd-c">${cerchio}</span><span class="nd-t"><b>${nome}</b>${nota}</span>`;
+    const tag=st==='chiusa'||st==='presto'?`<span class="nd ${st}" title="${st==='chiusa'?'Supera la verifica del capitolo precedente':'In preparazione'}">${dentro}</span>`
+      :`<a class="nd ${st}" href="#scuola/${id}">${dentro}</a>`;
+    return `<li class="${dx}" style="--x:${x}">${tag}</li>`;
+  };
+  const linea=(n,ok)=>{
+    const pt=i=>`${ZIG[i%ZIG.length]},${i*ALTO+ALTO/2}`,tutti=[...Array(n).keys()].map(pt).join(' ');
+    const fatti=ok>0?[...Array(Math.min(ok+1,n)).keys()].map(pt).join(' '):'';
+    return `<svg class="pt-l" viewBox="0 0 100 ${n*ALTO}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${tutti}" class="pl-tutta"/>${fatti?`<polyline points="${fatti}" class="pl-fatta"/>`:''}</svg>`;
+  };
   const capitolo=c=>{
     const ok=c.u.filter(([,id])=>fatta(id)).length,cur=prossima&&prossima.cap===c.n,tutto=ok===c.u.length;
     const bl=!sbloccato(c,progress),vs=leggiVerifiche()[c.n],succ=CAPITOLI.find(x=>x.n===c.n+1);
-    const prec=CAPITOLI.find(x=>x.n===c.n-1);
+    const prec=CAPITOLI.find(x=>x.n===c.n-1),col=COLORI[(c.n-1)%COLORI.length];
+    /* tappe fatte di fila dall'inizio: la linea piena arriva fin lì */
+    let fila=0;while(fila<c.u.length&&fatta(c.u[fila][1]))fila++;
     const verifica=!haVerifica(c)?'':bl?`<p class="vf muted">Si sblocca superando la <a href="#scuola/verifica-${prec.n}">verifica del capitolo ${prec.n}</a>.</p>`
       :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} domande dalle lezioni, da ${Math.ceil(QUESTE*SOGLIA)} giuste${succ?` per sbloccare il capitolo ${succ.n}`:' per completare il percorso'}${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
-    const da=num[c.u[0][1]],a=num[c.u[c.u.length-1][1]];
-    return `<details class="cap${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}"${cur?' open':''}><summary>
-      <span class="cap-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span>
-      <span class="cap-t"><h3>${c.t}</h3><p>${c.d}</p><span class="cap-bar"><i style="width:${ok/c.u.length*100}%"></i></span></span>
-      <small>Lezioni ${da}–${a}<b>${ok}/${c.u.length}</b></small></summary>
-      <ol class="lzs">${c.u.map(u=>riga(u,bl)).join('')}</ol>${verifica}</details>`;
+    return `<section class="pc${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}" style="--pc:${col}" id="cap-${c.n}">
+      <header class="pc-h"><span class="pc-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span><span class="pc-tt"><small>Capitolo ${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></span><b class="pc-c">${ok}/${c.u.length}</b></header>
+      <div class="pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl,col)).join('')}</ol></div>${verifica}</section>`;
   };
   app.innerHTML=`<section class="sc-top"><h1>Scuola</h1>
     <div class="sc-avanz"><span class="cap-bar"><i style="width:${done/tot*100}%"></i></span><span><b>${done}/${tot}</b> lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?'o':'i'} oggi</a>`:''}</span></div></section>
@@ -108,5 +126,8 @@ function renderMap(app){
      <span class="sc-tt"><b>${v.titolo}</b></span><span class="btn pri big">Inizia &rarr;</span></a>`)(verificaPronta(progress))
     :`<div class="sc-next fine"><b>Hai completato tutte le lezioni.</b><span class="muted">Ora ripassa e allenati: le lezioni restano qui sotto da ripetere.</span></div>`}
    <details class="info"><summary>Come funziona il percorso</summary><div><p>Un unico percorso, dalle regole al gioco da maestro, diviso in <b>${CAPITOLI.length} capitoli</b> di difficoltà crescente. Le lezioni sono numerate e vanno fatte in ordine: ognuna ha dieci passi, con teoria, esercizi guidati, una partita storica e una verifica.</p><p>La lezione colorata è la <b>prossima</b>; quelle con la spunta sono completate e puoi ripeterle quando vuoi.</p><p>Alla fine di ogni capitolo c'è una <b>verifica</b>: superandola si sblocca il capitolo dopo. Quello che sbagli torna nel <b>ripasso</b> al momento giusto.</p></div></details>
-   <div class="caps">${CAPITOLI.map(capitolo).join('')}</div>`;
+   <div class="caps percorso">${CAPITOLI.map(capitolo).join('')}</div>`;
+  /* si apre sul punto del percorso dove sei arrivato */
+  const qui=app.querySelector('.nd.next');
+  if(qui&&done>0)requestAnimationFrame(()=>qui.scrollIntoView({block:'center'}));
 }
