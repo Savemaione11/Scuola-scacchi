@@ -320,7 +320,7 @@ h1,h2,h3,.brand,.ix-t,.al-tile b,.bk-tiles a>b,.cap summary b,.og-primo b{font-f
 
 /* ---------- cliccabile = tasto chiaro con bordo sotto; fermo = riquadro piatto ---------- */
 :root{--tasto:#faf6ee;--tasto-su:#fffdf7;--bordo-giu:rgba(39,35,29,.2)}
-.ix-r,.ix-ev,.al-tile,.al-rip,.bk-tiles a,.bk-card,.bk-act,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,details.info>summary,details.panel>summary,.btn:not(.pri),.bk-tog,.sch{background:var(--tasto)!important;border:1px solid var(--line)!important;box-shadow:0 2px 0 var(--bordo-giu)!important;border-radius:6px}
+.ix-r,.ix-ev,.al-tile,.al-rip,.bk-tiles a,.bk-card,.bk-act,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,.btn:not(.pri),.bk-tog,.sch{background:var(--tasto)!important;border:1px solid var(--line)!important;box-shadow:0 2px 0 var(--bordo-giu)!important;border-radius:6px}
 @media (hover:hover){
   .ix-r:hover,.ix-ev:hover,.al-tile:hover,.al-rip:hover,.bk-tiles a:hover,.bk-card:hover,.bk-act:hover,a.lz:not(.next):hover,a.atile:hover,.pz-temi a:hover,.og-primo:hover,.btn:not(.pri):hover,.bk-tog:hover{background:var(--tasto-su)!important;border-color:var(--accent)!important}
 }
@@ -372,12 +372,28 @@ h1,h2,h3,.brand,.ix-t,.al-tile b,.bk-tiles a>b,.cap summary b,.og-primo b{font-f
   .ix-lista .ix-r:nth-child(5){animation-delay:.12s}
   .ix-lista .ix-r:nth-child(6){animation-delay:.15s}
   .ix-lista .ix-r:nth-child(n+7){animation-delay:.18s}
-  .ic-sez circle,.ic-sez rect[stroke]{transform-box:fill-box;transform-origin:center}
+  .ic-fig{transform-box:fill-box;transform-origin:50% 100%;transition:transform .18s ease-out}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .ix-r:hover .ic-sez circle{animation:tm-punto .5s ease-out}
-  .ix-r:hover .ic-sez circle:nth-of-type(2){animation-delay:.12s}
-  .ix-r:hover .ic-sez rect[stroke]{animation:tm-punto .5s ease-out}
+  .ix-r:hover .ic-fig{transform:translateY(-1.5px) scale(1.06)}
 }
 @keyframes tm-sale{from{opacity:0;transform:translateY(6px)}}
 @keyframes tm-punto{40%{transform:scale(1.5)}}
+
+/* ---------- revisione: mai un riquadro dentro un riquadro ----------
+   un pannello che si apre è lui stesso il tasto: chiuso = tasto chiaro, aperto = riquadro piatto */
+details.panel>summary,details.info>summary{background:none!important;border:0!important;box-shadow:none!important}
+details.panel:not([open]),details.info:not([open]){background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);border-radius:6px}
+details.panel[open],details.info[open]{box-shadow:none}
+@media (hover:hover){details.panel:not([open]):hover,details.info:not([open]):hover{background:var(--tasto-su);border-color:var(--accent)}}
+.gioca details.panel>summary{font-size:calc(18px*var(--k)*var(--tk))}
+/* stati vuoti e verifica dentro un riquadro: solo testo e un tasto, senza cornice propria */
+.vuoto{border:0!important;background:none!important;padding:8px 0!important;align-items:flex-start!important;text-align:left!important}
+.vf{border:0!important;background:none!important;border-top:1px solid var(--line)!important;border-radius:0!important;margin:0 20px!important;padding:14px 0 16px!important}
+details.cap[open]{border-color:var(--line)}
+
+/* ---------- ricerca: finestra sospesa, la pagina resta visibile dietro (anche su telefono) ---------- */
+.rc-ov{background:rgba(39,35,29,.22)!important;padding:10vh 16px 16px!important;align-items:flex-start!important}
+.rc-pan{width:min(640px,100%)!important;height:auto!important;max-height:min(70vh,560px)!important;background:var(--tasto)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:0 18px 50px rgba(39,35,29,.35),0 2px 0 var(--bordo-giu)!important;padding-top:0!important}
+@media (max-width:900px){.rc-ov{padding:max(12px,env(safe-area-inset-top)) 10px 10px!important}.rc-pan{max-height:62vh!important}}
+@media (max-width:900px){.bn-altro .ni,.bn-altro .ni .ico{width:22px;height:22px}}
