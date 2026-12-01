@@ -133,7 +133,7 @@ function vistaScheda(box,cat,sc,id){
   const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
   /* se la Biblioteca ha l'articolo completo di questa apertura, si offre il collegamento */
   const cercaArticolo=()=>fetch(BASE+"dati/biblioteca/argomenti.json").then(r=>r.json()).then(L=>{const a=L.find(x=>x.apertura===s.id);const p=box.querySelector("#apBib");
-    if(a&&p){p.innerHTML=`<a href="#biblioteca/a/${a.id}">📖 Studiala a fondo in Biblioteca: idee, piani, strutture ed errori tipici &rarr;</a>`;p.hidden=false}}).catch(()=>{});
+    if(a&&p){p.innerHTML=`<a href="#biblioteca/a/${a.id}">Studiala a fondo in Biblioteca: idee, piani, strutture ed errori tipici &rarr;</a>`;p.hidden=false}}).catch(()=>{});
   box.innerHTML=`<div class="ap-barra"><a class="back" href="#aperture">&larr; Indietro</a><h1 class="ap-mtit">${esc(s.t)}</h1><span></span></div><div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
      <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
      <div class="ap-riga2">${scelta("lsel",[{v:"",nome:"Linea principale"},...s.varianti.map((v,i)=>({v:"v"+i,nome:v.t,gruppo:"Varianti"})),...s.trappole.map((v,i)=>({v:"t"+i,nome:v.t,gruppo:"Trappole"}))],"")}

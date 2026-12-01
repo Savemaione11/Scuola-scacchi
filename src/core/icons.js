@@ -30,3 +30,6 @@ export const ICONE_LINEA={
   profilo:L('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>')
 };
 export const icoLinea=n=>`<span class="ni">${ICONE_LINEA[n]||""}</span>`;
+
+/** Lucchetto a linea per lezioni e capitoli ancora chiusi. */
+export const LUCCHETTO=`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Bloccato"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;

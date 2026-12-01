@@ -259,7 +259,7 @@ async function paginaSezione(main, cat) {
   if (cat.id === 'finali') {
     const f = finaliHtml();
     extra = `<h2 class="al-h2">Finali da sapere <small>${f.fatti} su ${f.totale}</small></h2>
-      ${f.cons ? `<div class="al-actions"><a class="btn pri" href="#allenamento/finali/${f.cons.id}">▶ ${esc(f.consTesto)}</a></div>` : ''}
+      ${f.cons ? `<div class="al-actions"><a class="btn pri" href="#allenamento/finali/${f.cons.id}">${esc(f.consTesto)}</a></div>` : ''}
       ${f.gruppi}${f.come}`;
   }
   if (cat.id === 'calcolo') {
@@ -283,7 +283,7 @@ async function paginaSezione(main, cat) {
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${statoSezione(p, cat)}</b><span>il tuo livello qui</span></div></div></div>
     ${cons ? `<div class="al-consiglio"><span class="e" aria-hidden="true">♟️</span><div><small>Il consiglio del maestro</small><b>${esc(TEMI[cons.t])}</b><span>${esc(cons.perche)}</span></div>
-      <div class="al-actions"><a class="btn pri" href="#allenamento/tema/${encodeURIComponent(cons.t)}">▶ Allenati</a>${nTemi > 1 ? `<a class="btn" href="#allenamento/mix/${cat.id}">🎲 Un po’ di tutto</a>` : ''}</div></div>
+      <div class="al-actions"><a class="btn pri" href="#allenamento/tema/${encodeURIComponent(cons.t)}">Allenati</a>${nTemi > 1 ? `<a class="btn" href="#allenamento/mix/${cat.id}">Un po’ di tutto</a>` : ''}</div></div>
       <div class="al-diff"><span>Difficoltà dei puzzle</span>${sfidaHtml()}</div>` : ''}
     ${cat.id === 'finali' || cat.id === 'calcolo' ? extra : ''}
     ${gruppi}
@@ -307,7 +307,7 @@ async function paginaPuzzle(main) {
     const ts = temiDi(c).filter(t => indice[t] && TEMI[t]);
     if (!ts.length) return '';
     return `<details class="pz-gr" style="--c:${c.colore}"><summary><span class="e" aria-hidden="true">${c.emoji}</span><b>${esc(c.nome)}</b><small>${ts.length} ${ts.length === 1 ? 'tema' : 'temi'}</small></summary>
-      <div class="pz-temi">${ts.length > 1 ? `<a href="#puzzle/mix/${c.id}" class="pz-mix">🎲 Un po’ di tutto</a>` : ''}${ts.map(t => `<a href="#puzzle/tema/${encodeURIComponent(t)}" title="${esc(SPIEGA[t] || '')}">${esc(TEMI[t])}<small>${(indice[t] || 0).toLocaleString('it')}</small></a>`).join('')}</div></details>`;
+      <div class="pz-temi">${ts.length > 1 ? `<a href="#puzzle/mix/${c.id}" class="pz-mix">Un po’ di tutto</a>` : ''}${ts.map(t => `<a href="#puzzle/tema/${encodeURIComponent(t)}" title="${esc(SPIEGA[t] || '')}">${esc(TEMI[t])}<small>${(indice[t] || 0).toLocaleString('it')}</small></a>`).join('')}</div></details>`;
   }).join('');
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero"><h1>Puzzle</h1><div class="al-numeri">
@@ -317,7 +317,7 @@ async function paginaPuzzle(main) {
       <div class="al-card al-big-c"><h2><span class="e" aria-hidden="true">🧩</span> Puzzle su misura</h2>
         <p class="al-note">Ti propongo i temi in cui hai più bisogno, alla tua misura. Gli errori tornano nel ripasso.</p>
         ${sfidaHtml()}
-        <div class="al-actions">${fatto ? '<a class="btn pri" href="#puzzle/allenati">▶ Allenati adesso</a>' : '<a class="btn pri" href="#puzzle/ingresso">▶ Comincia dal test</a><a class="btn" href="#puzzle/allenati">Salta il test</a>'}</div></div>
+        <div class="al-actions">${fatto ? '<a class="btn pri" href="#puzzle/allenati">Allenati adesso</a>' : '<a class="btn pri" href="#puzzle/ingresso">Comincia dal test</a><a class="btn" href="#puzzle/allenati">Salta il test</a>'}</div></div>
       <div class="al-card al-test"><span class="e" aria-hidden="true">🎯</span><div><h2>Test d’ingresso</h2>
         <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle senza aiuti, che si adattano a come rispondi: trovano il tuo livello di partenza.`}</p></div>
         <a class="btn" href="#puzzle/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
@@ -339,7 +339,7 @@ async function paginaPuzzle(main) {
       let fen = g.pz.fen;
       if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
       a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
-      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? '✅ Risolto' : '↩️ Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
+      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? 'Risolto' : 'Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
     });
   });
 }

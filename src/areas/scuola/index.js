@@ -1,5 +1,6 @@
 /* Area «Scuola»: il percorso guidato. #scuola = i capitoli in ordine con le lezioni numerate; #scuola/<unita> = lezione a 10 passi.
    Cosa fare oggi (lezione da riprendere, piano per il tempo disponibile) sta nella pagina Oggi (area home). */
+import {LUCCHETTO} from "../../core/icons.js";
 import {store} from "../../core/store.js";
 import {CAPITOLI,TUTTE} from "./curriculum.js";
 import {disponibile,carica} from "./lessons/index.js";
@@ -80,7 +81,7 @@ function renderMap(app){
   const num=Object.fromEntries(TUTTE.map(x=>[x.id,x.num]));
   /* una riga per lezione: numero, titolo e stato. Solo la prossima è piena di colore. */
   const riga=([nome,id],bloccato)=>{
-    if(bloccato)return `<li class="lz soon" title="Supera la verifica del capitolo precedente"><span class="lz-n">🔒</span><span class="lz-t">${nome}</span></li>`;
+    if(bloccato)return `<li class="lz soon" title="Supera la verifica del capitolo precedente"><span class="lz-n">${LUCCHETTO}</span><span class="lz-t">${nome}</span></li>`;
     if(!disponibile(id))return `<li class="lz soon" title="In preparazione"><span class="lz-n">${num[id]}</span><span class="lz-t">${nome}</span><small>presto</small></li>`;
     const d=fatta(id),nx=prossima&&id===prossima.id;
     return `<li><a class="lz${d?' done':nx?' next':''}" href="#scuola/${id}"><span class="lz-n">${d?'✓':num[id]}</span><span class="lz-t">${nome}</span><small>${d?'ripeti':nx?(passo>0?'riprendi':'prossima'):''}</small></a></li>`;
@@ -89,12 +90,12 @@ function renderMap(app){
     const ok=c.u.filter(([,id])=>fatta(id)).length,cur=prossima&&prossima.cap===c.n,tutto=ok===c.u.length;
     const bl=!sbloccato(c,progress),vs=leggiVerifiche()[c.n],succ=CAPITOLI.find(x=>x.n===c.n+1);
     const prec=CAPITOLI.find(x=>x.n===c.n-1);
-    const verifica=!haVerifica(c)?'':bl?`<p class="vf muted">🔒 Si sblocca superando la <a href="#scuola/verifica-${prec.n}">verifica del capitolo ${prec.n}</a>.</p>`
+    const verifica=!haVerifica(c)?'':bl?`<p class="vf muted">Si sblocca superando la <a href="#scuola/verifica-${prec.n}">verifica del capitolo ${prec.n}</a>.</p>`
       :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} domande dalle lezioni, da ${Math.ceil(QUESTE*SOGLIA)} giuste${succ?` per sbloccare il capitolo ${succ.n}`:' per completare il percorso'}${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
     const da=num[c.u[0][1]],a=num[c.u[c.u.length-1][1]];
     return `<details class="cap${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}"${cur?' open':''}><summary>
-      <span class="cap-n">${bl?'🔒':tutto?'✓':c.n}</span>
+      <span class="cap-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span>
       <span class="cap-t"><h3>${c.t}</h3><p>${c.d}</p><span class="cap-bar"><i style="width:${ok/c.u.length*100}%"></i></span></span>
       <small>Lezioni ${da}–${a}<b>${ok}/${c.u.length}</b></small></summary>
       <ol class="lzs">${c.u.map(u=>riga(u,bl)).join('')}</ol>${verifica}</details>`;

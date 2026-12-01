@@ -142,7 +142,7 @@ export async function paginaArgomento(el,a,D){
   if(!esempi.length&&pv.p)esempi.push({tipo:"demo",p:pv.p});
   if(!esempi.length||(dia.length&&!esempi.some(x=>x.tipo!=="demo"))){lab.hidden=true;el.querySelector(".bk-tg").classList.add("solo")}
   else{
-    const etichetta=(x,i)=>x.tipo==="par"?`📜 ${esc(x.p.bianco.split(" ").pop())} ${x.p.anno}`:"♟️ Esempio";
+    const etichetta=(x,i)=>x.tipo==="par"?`${esc(x.p.bianco.split(" ").pop())} ${x.p.anno}`:"Esempio";
     lab.innerHTML=`
       ${esempi.length>1?`<div class="bk-tabs" role="tablist">${esempi.map((x,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${etichetta(x,i)}</button>`).join("")}</div>`:""}
       <div class="boardbox" id="lb"></div><div id="lx"></div>`;
@@ -189,7 +189,7 @@ function partita(lab,p){
   info.innerHTML=`<p class="bk-xt"><b>${esc(p.titolo)}</b><br><small class="muted">${p.titolo.includes(p.bianco.split(" ").pop())?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</small></p>
     <div class="bk-ctl"><button class="btn" id="ind" aria-label="Mossa precedente">←</button><span class="bk-mv" id="mv"></span><button class="btn" id="av" aria-label="Mossa successiva">→</button>${note.length>1?`<button class="btn" id="nota">Prossimo commento →</button>`:""}</div>
     <div class="comment" id="cm"></div>
-    <div class="bk-ctl"><a class="btn" href="#biblioteca/partite/p/${p.id}">📜 Partita completa</a></div>`;
+    <div class="bk-ctl"><a class="btn" href="#biblioteca/partite/p/${p.id}">Partita completa</a></div>`;
   const disegna=suono=>{board.game=new Chess(fens[pos]);board.last=pos?[ucis[pos-1].slice(0,2),ucis[pos-1].slice(2,4)]:null;board.render();
     if(suono&&pos)Sound.play("move");
     info.querySelector("#mv").textContent=pos?`${Math.ceil(pos/2)}.${pos%2?"":".."} ${it(sans[pos-1])}`:"Posizione iniziale";
