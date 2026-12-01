@@ -113,8 +113,8 @@
 .bk-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-s);font-weight:600}
 .bk-crumb a{color:var(--muted);text-decoration:none}
 .bk-crumb a:last-child{color:var(--sc)}
-.bk-tg{display:grid;grid-template-columns:minmax(0,760px);justify-content:center;grid-template-areas:"head" "read" "lab" "links";row-gap:20px;align-items:start}
-.bk-topic>.bk-crumb{max-width:760px;margin-inline:auto}
+.bk-tg{display:grid;grid-template-columns:minmax(0,920px);justify-content:center;grid-template-areas:"head" "read" "lab" "links";row-gap:20px;align-items:start}
+.bk-topic>.bk-crumb{max-width:920px;margin-inline:auto}
 .bk-th1{grid-area:head;display:block;margin:0;padding-left:18px;border-left:5px solid var(--sc)}
 .bk-th1 h1{font-size:var(--fs-xxl)}
 .bk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0}
@@ -123,7 +123,7 @@
 .bk-tog[aria-pressed="true"]{background:color-mix(in srgb,var(--sc) 20%,var(--surface));border-color:var(--sc)}
 #studiato[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .bk-lead{font-size:var(--fs-l);line-height:1.6;margin:0;color:var(--fg);font-weight:600;max-width:65ch}
-.bk-read{grid-area:read;max-width:68ch}
+.bk-read{grid-area:read;max-width:none}
 .bk-read p{font-size:var(--fs-l);line-height:1.75;margin:0 0 1.1em}
 .bk-read p.first::first-letter{font-family:var(--font-display);float:left;font-size:3.3em;line-height:.9;padding:6px 10px 0 0;color:var(--sc);font-weight:700}
 .bk-link{color:var(--sc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -152,7 +152,7 @@
 .bk-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px}
 .bk-empty span{font-size:calc(56px*var(--k))}
 .bk-empty p{margin:0;color:var(--muted)}
-.bk-links{grid-area:links;display:flex;flex-direction:column;gap:14px;max-width:760px}
+.bk-links{grid-area:links;display:flex;flex-direction:column;gap:14px;max-width:920px}
 .bk-go{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .bk-act{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px 16px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none}
 .bk-act:hover{border-color:var(--sc)}
@@ -259,3 +259,7 @@
 /* In riproduzione si vede solo la pausa; frecce e «avanti» compaiono quando il diagramma è fermo */
 .bk-fig.auto [data-k]{display:none}
 .bk-flags em.bk-n{background:var(--sc);color:var(--accent-fg);font-weight:700;font-family:var(--font-display)}
+
+/* Esempio sulla scacchiera dentro il testo: riquadro della stessa larghezza, scacchiera di misura contenuta */
+.bk-lab.bk-inline{margin:1.6em 0}
+.bk-lab.bk-inline .boardbox{max-width:460px;margin-inline:auto}
