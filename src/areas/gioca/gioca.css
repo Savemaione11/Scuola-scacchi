@@ -40,7 +40,7 @@
 @media (max-width:860px){.gioca .grid2{grid-template-columns:1fr}.gioca .gwrap{margin-inline:auto}}
 
 /* Pannello a scomparsa (Importa) */
-.gioca details.panel>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:var(--tap);align-content:center;font-size:var(--fs-l);font-weight:700}
+.gioca details.panel>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:var(--tap);font-size:var(--fs-l);font-weight:700}
 .gioca details.panel>summary::-webkit-details-marker{display:none}
 .gioca details.panel>summary small{color:var(--muted);font-size:var(--fs-s);font-weight:400}
 .gioca details.panel>summary::after{content:"";margin-left:auto;align-self:center;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}

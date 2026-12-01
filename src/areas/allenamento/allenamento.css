@@ -188,9 +188,9 @@
 .al-test>div{flex:1;min-width:200px}
 .al-test h2{margin:0 0 4px}
 .al-big-c{display:flex;flex-direction:column;gap:10px}
-.al-big-c>.e{font-size:calc(30px*var(--k))}
+.al-big-c h2 .e{font-size:1.2em;margin-right:4px;vertical-align:-.1em}
 .al-big-c h2{margin:0}
-.al-big-c .al-actions{margin-top:auto}
+.al-big-c .al-actions{margin-top:4px}
 a.al-bar{color:var(--fg);text-decoration:none;border-radius:8px}
 a.al-bar:hover span:first-child{color:var(--accent)}
 .al-rips{display:grid;gap:8px}
