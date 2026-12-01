@@ -2742,8 +2742,11 @@
   "intro": "Una partita che mostra bene il tema «Le maggioranze di pedoni nel finale»: ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d4 exd4 O-O Be7 e5 Ne4 Nxd4 O-O Nf5 d5 Bxc6 bxc6 Nxe7+ Qxe7 Re1 Qh4 Be3 f6 f3 fxe5 fxe4 d4 g3 Qf6 Bxd4 exd4 Rf1 Qxf1+ Qxf1 Rxf1+ Kxf1 Rb8 b3 Rb5 c4 Rh5 Kg1 c5 Nd2 Kf7 Rf1+ Ke7 a3 Rh6 h4 Ra6 Ra1 Bg4 Kf2 Ke6 a4 Ke5 Kg2 Rf6 Re1 d3 Rf1 Kd4 Rxf6 gxf6 Kf2 c6 a5 a6 Nb1 Kxe4 Ke1 Be2 Nd2+ Ke3 Nb1 f5 Nd2 h5 Nb1 Kf3 Nc3 Kxg3 Na4 f4 Nxc5 f3 Ne4+ Kf4 Nd6 c5 b4 cxb4 c5 b3 Nc4 Kg3",
   "note": {
-   "75": "Un'imprecisione: dopo 38.Cd2+ passa in vantaggio il Nero (circa 3,3 pedoni). Meglio era Rd2, con la continuazione Rf3 Cc3 f5: il Bianco avrebbe tenuto la posizione migliore.",
-   "89": "Un'imprecisione: dopo 45.Ce4+ passa in vantaggio il Nero (circa 7,6 pedoni). Meglio era Rd2, con la continuazione f2 Ce4+ Rg2: il Bianco avrebbe tenuto la posizione migliore."
+   "28": "Il Nero fissa il pedone in d4: attacca l'Alfiere e, con la Donna in h4, rende scomoda ogni risposta. Il Bianco deve scegliere tra salvare l'Alfiere e tenere insieme la posizione.",
+   "29": "Il bivio. Con 15.Dd2 o 15.De2 il Bianco ha circa tre quarti di pedone di vantaggio e la Donna fuori dall'attacco. Con 15.g3? scaccia la Donna, ma dopo 15...Df6 le posizioni si capovolgono: il Nero passa in vantaggio e l'Alfiere in e3 non ha una casa utile.",
+   "41": "21.c4 non è la miglior resistenza: con il pedone nero d4 già passato, conveniva muovere il Cavallo con 21.Cd2, che teneva la posizione vicina alla parità (circa 0,0 contro -0,8).",
+   "75": "Il Nero è già vicino alla vittoria (circa tre pedoni). La miglior resistenza era 38.Rd2: dopo 38.Cd2+ il Re nero entra in e3 e il pedone d3 non si può più fermare.",
+   "89": "Ora la partita è decisa: il pedone f3 e il pedone b3 sono due passati lontani tra loro e il Cavallo bianco non può fermarli entrambi. Il piano della maggioranza è riuscito: due pedoni neri sono diventati passati, sostenuti dal Re."
   },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
@@ -3300,8 +3303,12 @@
   "intro": "Una partita che mostra bene il tema «Il centro della Spagnola chiusa»: con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4 cxd4 Nb4 Bb1 c5 d5 Nd7 Ra3 f5 Rae3 Nf6 Nh2 Kh8 b3 bxa4 bxa4 c4 Bb2 fxe4 Nxe4 Nfxd5 Rg3 Re6 Ng4 Qe8 Nxh6 c3 Nf5 cxb2 Qg4 Bc8 Qh4+ Rh6 Nxh6 gxh6 Kh2 Qe5 Ng5 Qf6 Re8 Bf5 Qxh6+ Qxh6 Nf7+ Kh7 Bxf5+ Qg6 Bxg6+ Kg7 Rxa8 Be7 Rb8 a5 Be4+ Kxf7 Bxd5+",
   "note": {
-   "49": "Un'imprecisione: dopo 25.Cg4 passa in vantaggio il Nero (circa 0,3 pedoni). Meglio era Cf3, con la continuazione Cf4 Cd4 Te5: il Bianco avrebbe tenuto la posizione migliore.",
-   "56": "Un'imprecisione: dopo 28...Ac8 passa in vantaggio il Bianco (circa 4,2 pedoni). Meglio era Tg6, con la continuazione Dh4+ Rg8 Cf6+: il Nero avrebbe tenuto la posizione migliore."
+   "49": "Il bivio. Con 25.Cf3 il Bianco conserva circa un pedone e mezzo di vantaggio. 25.Cg4 è ambizioso ma lascia al Nero una risorsa: dopo 25...Cd3 26.Axd3 cxd3 27.Dd2 De7 28.Cxh6 Txe4 29.Txe4 Dxe4 30.Axg7+ la posizione resta in equilibrio.",
+   "50": "L'errore decisivo. Dopo 25...De8? il Bianco ha il sacrificio 26.Cxh6: se il Nero riprende con la Torre, 27.Cxd6 attacca la Donna in e8 e vince materiale. L'unica difesa era 25...Cd3 una mossa prima.",
+   "52": "Il Nero cerca controgioco con il pedone passato in b2: è una buona resistenza, ma in tutti e due i casi il Bianco guadagna circa tre pedoni: dopo 26...Txh6 27.Cxd6 attacca la Donna.",
+   "56": "Con la Donna in g4 il Bianco controlla c8, h3 e la colonna g: il Nero non ha tempo di promuovere in b1. Con 28...Cc2 si resisteva meglio, ma anche in quel caso il Bianco aveva circa quattro pedoni di vantaggio.",
+   "67": "Il colpo finale. La Donna prende in h6 con scacco: dopo 34...Dxh6 35.Cf7+ Rh7 36.Axf5+ Dg6 37.Axg6+ il Bianco vince la Donna per un pezzo e il Re nero resta scoperto.",
+   "79": "Dopo 40.Ae4+ Rxf7 41.Axd5+ il Bianco è in netto vantaggio: la Torre in ottava e l'Alfiere bastano contro il Re scoperto e il solo Alfiere avversario."
   },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
