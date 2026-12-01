@@ -304,3 +304,4 @@
 .bk-lab #lx{display:flex;flex-direction:column}
 .bk-lab #lx .bk-ctl:first-of-type,.bk-lab #lx>.bk-ctl:has(#ind){order:-1;margin:8px 0 6px}
 .bk-lab #lx .bk-xt{margin:6px 0 0}
+.bk-lab .fb:empty{display:none}

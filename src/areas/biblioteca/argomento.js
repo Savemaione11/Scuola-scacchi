@@ -44,25 +44,13 @@ function htmlTesto(B){
   });
   return out.join("");
 }
-/* Descrizione breve di una mossa, per il riquadro sotto i tasti: «Il Bianco muove il Cavallo in f3.» */
-const NOME_PEZZO={K:"il Re",Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo",P:"il pedone"},PROMO={Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo"};
-function descrivi(san,prima){
-  const chi=(prima.split(" ")[1]==="w")?"Il Bianco":"Il Nero";
-  const fine=/#$/.test(san)?" e dà scacco matto":/\+$/.test(san)?" e dà scacco":"";
-  if(/^O-O-O/.test(san))return `${chi} arrocca lungo${fine}.`;
-  if(/^O-O/.test(san))return `${chi} arrocca corto${fine}.`;
-  const m=san.match(/^([KQRBN])?([a-h]?[1-8]?)(x)?([a-h][1-8])(?:=([QRBN]))?[+#]?$/);
-  if(!m)return "";
-  const nome=NOME_PEZZO[m[1]||"P"],casa=m[4],promo=m[5]?` e promuove a ${PROMO[m[5]]}`:"";
-  if(m[3])return `${chi} prende in ${casa} con ${nome}${promo}${fine}.`;
-  return `${chi} muove ${nome} in ${casa}${promo}${fine}.`}
 /* Un diagramma nel testo: parte dalla posizione iniziale e si sfoglia con le frecce, mossa per mossa; sotto i tasti
    c'è una breve descrizione della mossa (il commento dell'autore, se c'è). Non si ripete da solo. */
 function diagramma(fig,d){
   const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
   let i=0,t=null,visibile=false,auto=false,rif=null,tRif=null;
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif);
-    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione iniziale";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"");fn.hidden=!fn.textContent;
+    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione iniziale";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
       }};
   const ferma=()=>{clearTimeout(t);t=null};
@@ -181,10 +169,10 @@ function problema(lab,x){
   const board=new Board(box,{fen:x.fen,orient:lato});board.interactive=true;
   let i=0,fatto=false,timer=null;
   const msg=(cl,t)=>{info.querySelector(".fb").className="fb "+cl;info.querySelector(".fb").innerHTML=t};
-  info.innerHTML=`<p class="bk-xt"><b>${esc(x.titolo||"Trova la mossa migliore")}</b></p><div class="fb info">Tocca ${chi}${x.esito==="patta"?": salva la partita":""}.</div>
+  info.innerHTML=`<p class="bk-xt"><b>${esc(x.titolo||"Trova la mossa migliore")}</b></p><div class="fb info"></div>
     <div class="bk-ctl"><button class="btn" id="aiuto">💡 Aiuto</button><button class="btn" id="sol">👁️ Soluzione</button><button class="btn" id="ric">↺ Da capo</button><button class="btn" id="gioca">⚔️ Gioca da qui</button></div><div class="bk-sp" id="sp"></div>`;
   const fine=()=>{fatto=true;board.interactive=false;board.render();msg("ok","✓ Risolto!");if(x.spieg)info.querySelector("#sp").innerHTML=`<p>${esc(x.spieg)}</p>`};
-  const risposta=()=>{if(i>=x.sol.length){fine();return}timer=setTimeout(()=>{board.play(x.sol[i]);i++;if(i>=x.sol.length)fine();else msg("info","Bene! Continua.")},450)};
+  const risposta=()=>{if(i>=x.sol.length){fine();return}timer=setTimeout(()=>{board.play(x.sol[i]);i++;if(i>=x.sol.length)fine();else msg("info","")},450)};
   board.onMove=(from,to,mv)=>{
     if(fatto)return;const uci=from+to+(mv.promotion?mv.promotion:"");const att=x.sol[i]||"";
     const g=new Chess(board.game.fen());g.move({from,to,promotion:mv.promotion||"q"});
@@ -194,10 +182,10 @@ function problema(lab,x){
     if(g.in_checkmate()||uci.slice(0,4)!==att.slice(0,4)){fine();return}
     risposta();
   };
-  info.querySelector("#aiuto").onclick=()=>{if(fatto||!x.sol[i])return;board.hl=[x.sol[i].slice(0,2)];board.render();msg("info","Il pezzo da muovere è evidenziato.")};
+  info.querySelector("#aiuto").onclick=()=>{if(fatto||!x.sol[i])return;board.hl=[x.sol[i].slice(0,2)];board.render();msg("info","")};
   info.querySelector("#sol").onclick=()=>{if(fatto)return;clearTimeout(timer);board.interactive=false;
-    const passo=()=>{if(i>=x.sol.length){fine();msg("info","Ecco la soluzione.");return}board.play(x.sol[i]);i++;timer=setTimeout(passo,700)};passo()};
-  info.querySelector("#ric").onclick=()=>{clearTimeout(timer);i=0;fatto=false;board.setFen(x.fen);board.hl=[];board.interactive=true;board.render();msg("info",`Tocca ${chi}.`);info.querySelector("#sp").innerHTML=""};
+    const passo=()=>{if(i>=x.sol.length){fine();msg("info","");return}board.play(x.sol[i]);i++;timer=setTimeout(passo,700)};passo()};
+  info.querySelector("#ric").onclick=()=>{clearTimeout(timer);i=0;fatto=false;board.setFen(x.fen);board.hl=[];board.interactive=true;board.render();msg("info","");info.querySelector("#sp").innerHTML=""};
   info.querySelector("#gioca").onclick=()=>giocaPosizione(board.game.fen());
   return ()=>clearTimeout(timer);
 }
