@@ -11000,5 +11000,36 @@
   "soluzione": "f6g6",
   "spiegazione": "Rg6! minaccia Ta8 matto. Il Re nero è nell'angolo scuro con un Alfiere scuro: l'Alfiere non può coprire g8 né parare gli scacchi sull'ottava traversa, e il Bianco dà matto in tre mosse. Con un Alfiere chiaro la stessa posizione sarebbe patta.",
   "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (matto in 3) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "promozione-infilata",
+  "fen": "8/7P/8/8/6K1/2k5/p7/8 b - - 0 1",
+  "titolo": "Promuovere subito? Re nero in c3",
+  "tema": "queenEndgame",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "c3c2",
+   "c3b2"
+  ],
+  "soluzione": "c3b2",
+  "spiegazione": "Rb2 (o Rc2): prima si toglie il Re dalla grande diagonale. Su a1=D? il Bianco risponde h8=D+ e prende la Donna nera per infilata. Dopo Rb2 h8=D+ Rb1 il pedone in seconda traversa e il Re bianco lontano bastano per la patta.",
+  "gemello": "promozione-diagonale",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "promozione-diagonale",
+  "fen": "8/7P/8/8/6K1/3k4/p7/8 b - - 0 1",
+  "titolo": "Promuovere subito? Re nero in d3",
+  "tema": "queenEndgame",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "a2a1q"
+  ],
+  "soluzione": "a2a1q",
+  "spiegazione": "a1=D! La nuova Donna controlla h8 lungo la diagonale libera: il pedone bianco non può promuovere e il Nero vince. Con il Re in c3 la stessa mossa perderebbe, perché il Re chiuderebbe la diagonale.",
+  "gemello": "promozione-infilata",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-30) e controllato con chess.js. Spiegazione scritta per il progetto."
  }
 ]
