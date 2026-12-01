@@ -73,14 +73,16 @@ Board.prototype.render=function(){
   if(this.anim){scivola(this.el,this.anim,this.orient);this.anim=null}
   this.el.querySelectorAll('.sq').forEach(b=>{b.addEventListener('click',()=>self.click(b.dataset.sq));b.addEventListener('pointerdown',e=>self.down(e,b.dataset.sq))});
   if(this.pre&&pm)this.el.addEventListener('contextmenu',e=>{e.preventDefault();self.clearPre()},{once:true});
-  /* Tocco: se la pagina scorre, un gesto verticale sulla scacchiera scorre la pagina e non muove pezzi
-     (si muove con tocco-tocco o trascinando di lato); se la pagina sta tutta nello schermo, si trascina in ogni direzione. */
+  /* Tocco: finché non la usi, sulla scacchiera il dito in verticale fa scorrere la pagina (se la pagina scorre).
+     Appena tocchi la scacchiera per giocare, smette di scorrere e ogni gesto è una mossa:
+     per scorrere di nuovo si tocca fuori dalla scacchiera. */
   const gr=this.el.querySelector('.board'),sc=document.scrollingElement||document.documentElement;
-  /* misurato a pagina composta: se la pagina scorre, il dito in verticale la fa scorrere e non muove pezzi */
-  if(gr)requestAnimationFrame(()=>{gr.style.touchAction=sc.scrollHeight>window.innerHeight+8?'pan-y':'none'});
+  if(gr)requestAnimationFrame(()=>{gr.style.touchAction=self.inGioco||sc.scrollHeight<=window.innerHeight+8?'none':'pan-y'});
   if(this.opts.onRender)this.opts.onRender(this);
 };
 /* trascinamento: il pezzo resta "in mano" finché non si rilascia */
+/* da qui in poi la scacchiera è «in gioco»: niente più scorrimento della pagina sopra di lei */
+Board.prototype.blocca=function(){if(this.inGioco)return;this.inGioco=true;const gr=this.el.querySelector('.board');if(gr)gr.style.touchAction='none'};
 Board.prototype.down=function(e,sq){
   const pm=this.inPre();
   if(!(this.interactive||pm)||this.onClick||(e.button!==undefined&&e.button!==0))return;
@@ -105,6 +107,7 @@ Board.prototype.down=function(e,sq){
     self.suppress=true;setTimeout(()=>{self.suppress=false},0);
     /* pointercancel = il browser ha preso il gesto per scorrere la pagina: nessuna mossa, nessun pezzo lasciato in mano */
     if(ev.type==='pointercancel'){self.sel=null;self.render();return}
+    if(self.interactive)self.blocca();
     const s=sqAt(ev.clientX,ev.clientY);const to=s&&s.dataset.sq;
     if(to&&to!==sq){const mv=self.src().moves({square:sq,verbose:true}).find(m=>m.to===to);
       if(mv){self.sel=null;self.commit(sq,to,mv);return}
@@ -115,6 +118,7 @@ Board.prototype.down=function(e,sq){
   window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 };
 Board.prototype.click=function(sq){
+  if(this.interactive)this.blocca();
   if(this.suppress)return;
   if(this.onClick){this.onClick(sq);return}
   const pm=this.inPre();

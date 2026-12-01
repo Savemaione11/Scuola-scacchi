@@ -10,6 +10,7 @@ import * as ing from './ingresso.js';
 import { finaliHtml, giocaFinale, finaliDaRipassare, mini } from './finali.js';
 import * as cieca from './cieca.js';
 import { caricaIndice, caricaTema, piuVicino } from './puzzle.js';
+import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
@@ -213,6 +214,7 @@ function consiglio(p, cat, indice) {
 }
 
 /* ---------- riepilogo ---------- */
+const IC_AL={strategia:'piani'}; /* icona della Biblioteca usata per ogni sezione dell'Allenamento */
 async function riepilogo(main) {
   const p = leggiProfilo(), indice = await caricaIndice();
   if (!vivo(main)) return;
@@ -220,7 +222,7 @@ async function riepilogo(main) {
   const r = Math.round(p.gen.r), haDati = fatto || p.gen.n;
   const oggiN = p.storia.filter(([t]) => new Date(t).toDateString() === new Date().toDateString()).length;
   const tile = c => `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
-      <span class="e" aria-hidden="true">${c.emoji}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
+      <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
       <span class="st">${statoSezione(p, c)}</span>
       <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
         : [`Puzzle: ${conta.puzzle}`, `Finali: ${conta.finali}`, `Aperture: ${conta.aperture}`, `Lezioni: ${conta.unita}`]).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
@@ -306,7 +308,7 @@ async function paginaPuzzle(main) {
   const perTema = CATEGORIE.map(c => {
     const ts = temiDi(c).filter(t => indice[t] && TEMI[t]);
     if (!ts.length) return '';
-    return `<details class="pz-gr" style="--c:${c.colore}"><summary><span class="e" aria-hidden="true">${c.emoji}</span><b>${esc(c.nome)}</b><small>${ts.length} ${ts.length === 1 ? 'tema' : 'temi'}</small></summary>
+    return `<details class="pz-gr" style="--c:${c.colore}"><summary><span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${ts.length} ${ts.length === 1 ? 'tema' : 'temi'}</small></summary>
       <div class="pz-temi">${ts.length > 1 ? `<a href="#puzzle/mix/${c.id}" class="pz-mix">Un po’ di tutto</a>` : ''}${ts.map(t => `<a href="#puzzle/tema/${encodeURIComponent(t)}" title="${esc(SPIEGA[t] || '')}">${esc(TEMI[t])}<small>${(indice[t] || 0).toLocaleString('it')}</small></a>`).join('')}</div></details>`;
   }).join('');
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">

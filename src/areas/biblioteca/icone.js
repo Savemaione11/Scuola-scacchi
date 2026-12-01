@@ -20,12 +20,22 @@ const FIG={
   storia:'<path d="M19 12c-6-1-8 3-5.5 7M26 12c6-1 8 3 5.5 7" fill="none"/><path d="M19 10v4c-7 3-9 9-7 14 1.5 4 5 7 7 8h7c2-1 5.5-4 7-8 2-5 0-11-7-14v-4z"/><path d="M17 7h11v3H17z"/><path d="M17 36h11v3H17z"/><path d="M12.5 22.500h20M13 27h19" fill="none"/>',
   mente:'<path d="M11 10.500h8V15h-8z"/><path d="M26 12.500h8V15h-8z"/><path d="M6 15h33v22.500H6z"/><circle cx="14.5" cy="26.25" r="6.2"/><circle cx="30.5" cy="26.25" r="6.2"/><path d="M14.5 26.250V22M14.5 26.250l2.8 1.600M30.5 26.250V22M30.5 26.250l-3-2.3" fill="none"/>',
   salvati:'<path d="M13 7h19v32l-9.5-8-9.5 8z"/><path d="M17.5 13h10M17.5 18h10" fill="none"/>',
+  errori:'<circle cx="22.5" cy="22.5" r="14"/><path d="M16.5 16.5l12 12M28.5 16.5l-12 12" fill="none" stroke-width="2.6"/>',
+  ripasso:'<path d="M33.5 17.5a12 12 0 0 0-21.5-.5" fill="none" stroke-width="2.6"/><path d="M11.5 27.5a12 12 0 0 0 21.5.5" fill="none" stroke-width="2.6"/><path d="M10.5 10.5v7h7" fill="none" stroke-width="2.6"/><path d="M34.5 34.5v-7h-7" fill="none" stroke-width="2.6"/>',
   maestri:'<path d="M14 10H8c0 6 2 10 7 11M31 10h6c0 6-2 10-7 11" fill="none"/><path d="M14 7.500h17V17c0 6-4 10-8.5 10S14 23 14 17z"/><path d="M20.5 27h4v6h-4z"/><path d="M15 33h15v5.500H15z"/>'
 };
 const ORD=Object.keys(FIG);
+/* colori delle icone: toni pieni e caldi, uno per argomento, ripresi anche in Allenamento */
+export const COLORE={fondamenti:"#4f8a3c",aperture:"#1c5c9c",tattica:"#b5523b",matti:"#b8862b",calcolo:"#2f7d7a",pedoni:"#6b7b3a",
+  case:"#c9692c",pezzi:"#4d6b7a",centro:"#8a5a3c",piani:"#7a4f86",attacco:"#c2412f",finali:"#3f7a4f",composizione:"#5b5f9a",
+  storia:"#9a6a2e",mente:"#3d6f8f",salvati:"#76573a",maestri:"#b8862b",errori:"#c9692c",ripasso:"#4d6b7a"};
 export function iconaSezione(id){
-  const k=FIG[id]?id:"fondamenti",f=FIG[k],i=ORD.indexOf(k),scura=i%4===1||i%4===2;
+  const k=FIG[id]?id:"fondamenti",f=FIG[k];
   const fig=f[0]==="@"?`<image href="${pezzoUrl(f[1],f[2])}" x="1.5" y="1.5" width="42" height="42"/>`
     :`<g fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${f}</g>`;
-  return `<svg class="ic-sez" viewBox="0 0 45 45" aria-hidden="true"><rect width="45" height="45" fill="var(${scura?"--sq-dark":"--sq-light"})"/><g class="ic-fig">${fig}</g></svg>`;
+  /* casa colorata con una leggera scacchiera in trasparenza: resta «da scacchi» ma ogni argomento ha il suo colore */
+  const col=COLORE[k]||"var(--legno)";
+  return `<svg class="ic-sez" viewBox="0 0 45 45" aria-hidden="true"><rect width="45" height="45" rx="7" fill="${col}"/>`+
+    `<path d="M0 0h11v11H0zM22 0h11v11H22zM11 11h11v11H11zM33 11h12v11H33zM0 22h11v11H0zM22 22h11v11H22zM11 33h11v12H11zM33 33h12v12H33z" fill="#fff" opacity=".09"/>`+
+    `<g class="ic-fig">${fig}</g></svg>`;
 }
