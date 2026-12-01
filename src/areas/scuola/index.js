@@ -116,7 +116,7 @@ function renderMap(app){
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
     return `<section class="tp${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}" style="--pc:${col}" id="cap-${c.n}">
       <header class="pc-h"><span class="pc-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span><span class="pc-tt"><small>Capitolo ${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></span><b class="pc-c">${ok}/${c.u.length}</b></header>
-      <div class="pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl,col)).join('')}</ol></div>${verifica}</section>`;
+      <div class="sc-pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl,col)).join('')}</ol></div>${verifica}</section>`;
   };
   app.innerHTML=`<section class="sc-top"><h1>Scuola</h1>
     <div class="sc-avanz"><span class="cap-bar"><i style="width:${done/tot*100}%"></i></span><span><b>${done}/${tot}</b> lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?'o':'i'} oggi</a>`:''}</span></div></section>

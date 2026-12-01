@@ -133,20 +133,8 @@ export async function paginaArgomento(el,a,D,dove){
   $("#salva").onclick=e=>{const on=alterna("salvati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Salvato":"Salva per dopo"};
 
   /* ---------- Scacchiera laterale: solo partite da sfogliare (gli esercizi stanno in Allenamento e nei Puzzle) ---------- */
-  /* PC: i diagrammi stanno nella colonna a destra, accanto al passaggio, e restano fermi finché si legge */
-  /* PC: i diagrammi stanno nella colonna a destra, accanto al loro passaggio, e restano fermi finché si legge quel passaggio.
-     Ognuno vive in un contenitore che occupa solo la sua fascia di testo: così scorre via con essa e non copre il successivo. */
-  const lato=()=>{const r=$(".bk-read");if(!r)return;
-    [...r.children].forEach(c=>{c.style.gridRow="";c.style.gridColumn=""});r.classList.remove("a-lato");
-    if(!matchMedia("(min-width:1100px)").matches||!r.querySelector(".bk-figw")||el.querySelector(".bk-tg.con-lab"))return;
-    /* due diagrammi di fila, senza testo in mezzo, stanno nella stessa fascia uno sotto l'altro */
-    let pr=null;for(const c of [...r.children]){if(c.matches(".bk-figw")){if(pr){pr.append(...c.children);pr.classList.add("gruppo");c.remove()}else pr=c}else pr=null}
-    let riga=1;const inizi=[];
-    [...r.children].forEach(c=>{if(c.matches(".bk-figw"))inizi.push([c,Math.max(1,riga-1)]);else{c.style.gridColumn="1";c.style.gridRow=String(riga);riga++}});
-    const st=[];inizi.forEach(([,r0],k)=>st.push(k?Math.max(r0,st[k-1]+1):r0));
-    inizi.forEach(([c],k)=>{const fine=k+1<inizi.length?st[k+1]:Math.max(riga,st[k]+1);c.style.gridColumn="2";c.style.gridRow=`${st[k]} / ${fine}`});
-    r.classList.add("a-lato")};
-  lato();const mq=matchMedia("(min-width:1100px)");mq.addEventListener("change",lato);pul.push(()=>mq.removeEventListener("change",lato));
+  /* Una sola impaginazione per tutte le voci, su PC come sul telefono: una colonna di lettura, con i diagrammi
+     dentro il testo, tutti della stessa misura, e le partite d'esempio in fondo. */
   const lab=$("#lab");
   const esempi=[
     ...(pv.par||[]).map(trovaPartita).filter(Boolean).map(p=>({tipo:"par",p}))
@@ -164,11 +152,16 @@ export async function paginaArgomento(el,a,D,dove){
       const x=esempi[i];ferma=x.tipo==="par"?partita(lab,x.p):demo(lab,x.p)};
     lab.querySelector(".bk-tabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){apri(+b.dataset.i);b.scrollIntoView({inline:"nearest",block:"nearest"})}});
     apri(0);pul.push(()=>ferma&&ferma());
-    /* un'anteprima dimostrativa sta dentro il testo (dopo il primo paragrafo); la scacchiera laterale resta solo dove ci sono esercizi o partite da giocare */
-    const rd=$(".bk-read");lab.classList.add("bk-inline");
-    const p1=rd.querySelector("p");
-    if(esempi.every(x=>x.tipo==="demo")){if(p1)p1.after(lab)}
-    else{lab.classList.remove("bk-inline");el.querySelector(".bk-tg").classList.add("con-lab");lato()}
+    /* le partite d'esempio stanno in fondo al testo, con un titolo, nello stesso riquadro dei diagrammi */
+    const rd=$(".bk-read");
+    if(esempi.every(x=>x.tipo==="demo")){
+      /* l'anteprima diventa un diagramma come gli altri, dopo il primo paragrafo: si sfoglia con le frecce, niente ripetizione */
+      if(ferma)ferma();ferma=null;lab.hidden=true;lab.innerHTML="";
+      const d=daAnteprima(esempi[0].p);
+      if(d){const w=document.createElement("div");w.innerHTML=htmlTesto([{t:"dia",x:d}]);const fig=w.firstElementChild;
+        const p1=rd.querySelector("p");if(p1)p1.after(fig);else rd.prepend(fig);pul.push(diagramma(fig.querySelector(".bk-fig"),d))}}
+    else{const h=document.createElement("h2");h.className="bk-h2 bk-ex";h.textContent=esempi.length>1?"Le partite d'esempio":"La partita d'esempio";
+      rd.after(lab);lab.before(h);lab.classList.add("bk-esempi")}
   }
   /* una mossa o una casa citata nel testo si mostra sul diagramma più vicino (nella stessa sezione); senza diagrammi, sulla scacchiera degli esempi */
   const PEZZO={R:"K",D:"Q",T:"R",A:"B",C:"N"};
@@ -213,6 +206,12 @@ function partita(lab,p){
 }
 
 /* Un diagramma dimostrativo che si ripete da solo. */
+/* l'anteprima di una voce (posizione + mosse in coordinate) nel formato dei diagrammi del testo */
+function daAnteprima(p){
+  try{const g=new Chess(p.f),mosse=[];
+    for(const u of (p.m||[])){const r=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(!r)break;mosse.push({san:r.san})}
+    return {fen:p.f,mosse,didascalia:"",lato:p.f.split(" ")[1]==="b"&&!mosse.length?"b":"w"}}catch(e){return null}
+}
 function demo(lab,p){
   const box=lab.querySelector("#lb");box.classList.add("bk-demo");
   lab.querySelector("#lx").innerHTML=p.m?.length?`<p class="muted bk-xt">Le mosse si ripetono da sole.</p>`:"";
