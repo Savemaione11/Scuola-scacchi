@@ -11,7 +11,6 @@ import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {blocchi} from "./testo.js";
-import {cercaTutto,rispostaBreve} from "./cerca.js";
 import {svgPosizione} from "./mini.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
@@ -61,18 +60,17 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
   return el.querySelector(".bk-main");
 }
 
-/* ---------- Panoramica: ricerca, «riprendi da qui» (solo l'ultimo argomento aperto) e le sezioni in riquadri grandi ---------- */
+/* ---------- Panoramica: (sul telefono) il tasto della ricerca unica, «riprendi da qui» (solo l'ultimo argomento aperto) e le sezioni in riquadri grandi ---------- */
 function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   const ev=D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sE=trovaSezione(ev.sez),diaE=(blocchi(ev.spiegazione).find(b=>b.t==="dia")||{}).x;
   const riga=(h,t,d,n,x="",ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span><span class="ix-n">${n}${x}</span></a>`;
   const main=guscio(el,D,"home",`
    <header class="ix-testa"><h1>Biblioteca</h1>
-    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca: inchiodatura, Lucena, pedone isolato" autocomplete="off" aria-label="Cerca nella biblioteca"></label>
+    <button type="button" class="rc-apri ix-cerca">${LENTE}<span>Cerca o fai una domanda</span></button>
     <p class="ix-conta">${D.A.length} argomenti in ${SEZIONI.length} sezioni, più ${D.partite.length} partite dei maestri${st.length?` · ${st.length} studiati`:""}</p>
    </header>
    <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/partite">${iconaSezione("maestri")}<span>Partite dei maestri</span></a><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a></nav>
-   <div id="ris" aria-live="polite"></div>
    <div id="scaffali" class="ix">
     <a class="ix-ev" href="#biblioteca/a/${ev.id}">
      ${diaE?`<div class="ix-evb" aria-hidden="true">${svgPosizione(diaE.fen,null,diaE.lato)}</div>`:""}
@@ -85,23 +83,6 @@ function panoramica(el,D){
     </nav>
    </div>`,{striscia:false,indice:true});
   animaSchede(main,D);
-  const q=main.querySelector("#q"),ris=main.querySelector("#ris"),sc=main.querySelector("#scaffali");
-  /* voci, passaggi e partite insieme; la ricerca resta quando torni indietro */
-  const ultima=()=>{try{return sessionStorage.getItem("biblioteca.q")||""}catch(e){return ""}};
-  const cerca=()=>{const v=q.value.trim();try{sessionStorage.setItem("biblioteca.q",v)}catch(e){}
-    if(v.length<2){ris.innerHTML="";sc.hidden=false;return}
-    const R=cercaTutto(D,v);sc.hidden=true;
-    if(!R.voci.length&&!R.partite.length){ris.innerHTML=`<p class="muted">Niente per «${esc(v)}». Prova con meno parole o con un nome: Lucena, inchiodatura, Carlsbad.</p>`;return}
-    const passi=R.passi.slice(1,7),rb=rispostaBreve(R);
-    ris.innerHTML=`${rb?`<section class="ix-risp"><p class="ix-k">Risposta breve</p><p class="ix-rt">${esc(rb.testo)}</p>
-        <a class="ix-vai" href="#biblioteca/a/${rb.da.a.id}${rb.da.id?"/"+rb.da.id:""}">Da «${esc(rb.da.a.titolo)}»${rb.da.titolo?` › ${esc(rb.da.titolo)}`:""}: ${rb.da.id?"leggi il passaggio":"leggi la voce"}</a></section>`:""}
-      ${R.voci.length?`<h2 class="bk-rt">Voci utili</h2><div class="ix-passi">${R.voci.slice(0,5).map(a=>`<a class="ix-passo" href="#biblioteca/a/${a.id}"><b>${esc(a.titolo)}</b><small>${esc(a.descrizione)}</small></a>`).join("")}</div>`:""}
-      ${passi.length?`<h2 class="bk-rt">Altri passaggi</h2><div class="ix-passi">${passi.map(x=>`<a class="ix-passo" href="#biblioteca/a/${x.a.id}/${x.id}"><b>${esc(x.a.titolo)} <span aria-hidden="true">›</span> ${esc(x.titolo)}</b><small>${esc(x.riga)}</small></a>`).join("")}</div>`:""}
-      ${R.voci.length>5?`<details class="info ix-tutte"><summary>Tutte le voci (${R.voci.length})</summary><div class="bk-grid">${R.voci.slice(5,40).map(x=>scheda(x,D)).join("")}</div></details>`:""}
-      ${R.partite.length?`<h2 class="bk-rt">Partite <small>${R.partite.length}</small></h2><div class="ix-passi">${R.partite.slice(0,8).map(p=>`<a class="ix-passo" href="#biblioteca/partite/p/${p.id}"><b>${esc(p.titolo)}</b><small>${esc(p.bianco)} – ${esc(p.nero)} · ${esc(p.luogo)}, ${p.anno}</small></a>`).join("")}${R.partite.length>8?`<a class="ix-passo tutte" href="#biblioteca/partite"><b>Tutte le partite dei maestri</b></a>`:""}</div>`:""}`;
-    animaSchede(ris,D)};
-  q.addEventListener("input",cerca);
-  const u=ultima();if(u){q.value=u;cerca()}
 }
 
 /* Riquadro «Novità» in alto a destra: le ultime voci aggiunte, in piccolo; si chiude e torna solo con voci nuove. */

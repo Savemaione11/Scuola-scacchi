@@ -665,3 +665,20 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .pt-crumb{margin:0 0 14px}
 /* diagrammi e partite d'esempio senza riquadro: la scacchiera sta direttamente sulla pagina (Saverio 01/12) */
 .bk-fig,.bk-read .bk-fig,.bk-tg.con-lab .bk-fig,.bk-lab,.bk-tg.con-lab .bk-lab{background:none!important;border:0!important;padding:0!important}
+
+/* Ricerca unica: risposta breve in cima ai risultati */
+.rc-risp{margin:0 0 18px;padding:14px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.rc-risp .rc-k{margin:0 0 6px;font-size:var(--fs-s);font-weight:700;color:var(--accent)}
+.rc-risp .rc-rt{margin:0;font-size:calc(17px*var(--k));line-height:1.6;color:var(--fg)}
+.rc-risp.vuota .rc-rt{font-size:var(--fs-m);color:var(--muted)}
+.rc-vai,.rc-simili{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 0}
+.rc-vai span,.rc-simili span{font-size:var(--fs-s);color:var(--muted);margin-right:2px}
+.rc-vai a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:8px;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);color:var(--fg);text-decoration:none;font-weight:700;font-size:var(--fs-s)}
+@media (hover:hover) and (pointer:fine){.rc-vai a:hover{background:var(--tasto-su)}}
+.rc-simili .rc-sp{padding:6px 12px}
+/* Biblioteca: niente seconda casella di ricerca; sul telefono un tasto apre la ricerca unica */
+.ix-cerca{display:none}
+@media (max-width:900px){
+  .ix-cerca{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border-radius:10px;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);color:var(--muted);font:inherit;cursor:pointer;text-align:left}
+  .ix-cerca svg{width:18px;height:18px}
+}
