@@ -11,6 +11,7 @@ import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {blocchi} from "./testo.js";
+import {PERCORSI} from "./percorsi.js";
 import {svgPosizione} from "./mini.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
@@ -76,6 +77,12 @@ function panoramica(el,D){
      ${diaE?`<div class="ix-evb" aria-hidden="true">${svgPosizione(diaE.fen,null,diaE.lato)}</div>`:""}
      <div class="ix-evt"><p class="ix-k">In evidenza${sE?" · "+esc(sE.nome):""}</p><h2>${esc(ev.titolo)}</h2><p>${esc(ev.descrizione)}</p><span class="ix-vai">Leggi la voce</span></div>
     </a>
+    <p class="ix-k ix-pk">Percorsi brevi</p>
+    <nav class="ix-lista ix-perc" aria-label="Percorsi brevi">
+     ${PERCORSI.map(p=>{const f=p.voci.filter(v=>st.includes(v)).length,dopo=p.voci.find(v=>!st.includes(v))||p.voci[0];
+       return riga("#biblioteca/a/"+dopo,p.titolo,p.d,p.voci.length,f?` <small>voci · ${f} studiate</small>`:" <small>voci</small>",`<b class="ix-pn">${PERCORSI.indexOf(p)+1}</b>`)}).join("")}
+    </nav>
+    <p class="ix-k ix-pk">Sezioni</p>
     <nav class="ix-lista" aria-label="Sezioni">
      ${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return riga("#biblioteca/s/"+s.id,s.nome,s.d,n,f?` <small>${f} studiati</small>`:"",iconaSezione(s.id))}).join("")}
      ${riga("#biblioteca/partite","Partite dei maestri","Le partite più belle, dai romantici a oggi, per epoca e per tema; puoi anche indovinare le mosse.",D.partite.length," <small>partite</small>",iconaSezione("maestri"))}

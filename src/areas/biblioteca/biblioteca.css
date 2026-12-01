@@ -314,3 +314,12 @@
 .mini .cds{display:none}
 .bk-fb .mini .cds,.bk-lab .mini .cds{display:block}
 .mini .cd{font-family:var(--font-body);font-size:.27px;font-weight:700;opacity:.95}
+/* Domanda prima della soluzione e confronto fra varianti nei diagrammi delle voci */
+.bk-fig .bk-q{margin:0 0 8px;font-size:var(--fs-m);line-height:1.55}
+.bk-fig .bk-sol{min-height:40px;padding:0 14px}
+.bk-fig .bk-solw[hidden]{display:none}
+.bk-var{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.bk-var .btn{min-height:36px;padding:0 12px;font-size:var(--fs-s)}
+.ix-pk{margin:16px 0 8px}
+.ix-perc{margin-bottom:8px}
+.ix-pn{display:grid;place-items:center;width:32px;height:32px;margin:auto;border-radius:6px;background:var(--surface-2);font-size:var(--fs-m)}

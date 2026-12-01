@@ -13,6 +13,7 @@ import {trovaSezione} from "./sezioni.js";
 import {studiato,salvato,alterna,visto} from "./dati.js";
 import {anima,svgPosizione} from "./mini.js";
 import {blocchi,leggiDiagramma} from "./testo.js";
+import {percorsiDi} from "./percorsi.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const unitaDi=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita||x.nome===a.titolo);return u&&disponibile(u.id)?u:null};
@@ -39,7 +40,10 @@ function htmlTesto(B){
     else if(b.t==="warn"&&b.li)out.push(`<aside class="bk-box warn"><b>${esc(b.x)}</b><ul class="bk-ul">${b.li.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul></aside>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
       out.push(`<aside class="bk-box ${b.t}"><b>${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
-    else if(b.t==="dia")out.push(`<div class="bk-figw"><figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure></div>`);
+    else if(b.t==="dia"){const d=b.x,ctl=d.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:"";
+      const tab=d.varianti?`<div class="bk-var" role="tablist" aria-label="Varianti a confronto">${d.varianti.map((v,k)=>`<button class="btn${k?"":" pri"}" role="tab" aria-selected="${!k}" data-v="${k}">${esc(v.length?it(v[0].san):"Variante "+(k+1))}</button>`).join("")}</div>`:"";
+      const sol=`${tab}<p class="bk-fc">${conCase(d.didascalia)}</p>${ctl}`;
+      out.push(`<div class="bk-figw"><figure class="bk-fig${d.domanda?" domanda":""}" data-d="${nd++}"><div class="bk-fb"></div><figcaption>${d.domanda?`<p class="bk-q"><b>Tocca ${d.lato==="w"?"al Bianco":"al Nero"}.</b> Qual è la mossa giusta? Pensaci prima di guardare.</p><button class="btn bk-sol" type="button">Mostra la soluzione</button><div class="bk-solw" hidden>${sol}</div>`:sol}</figcaption></figure></div>`)}
   });
   return out.join("");
 }
@@ -58,7 +62,8 @@ function descrivi(san,prima){
 /* Un diagramma nel testo: parte dalla posizione iniziale e si sfoglia con le frecce, mossa per mossa; sotto i tasti
    c'è una breve descrizione della mossa (il commento dell'autore, se c'è). Non si ripete da solo. */
 function diagramma(fig,d){
-  const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
+  let s=leggiDiagramma(d),n=s.pos.length;
+  const box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn");
   let i=0,t=null,visibile=false,auto=false,rif=null,tRif=null;
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif);
     if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione iniziale";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"");fn.hidden=!fn.textContent;
@@ -68,6 +73,11 @@ function diagramma(fig,d){
   const passo=()=>{ferma();if(!auto||!visibile)return;
     t=setTimeout(()=>{i=i+1<n?i+1:0;draw();passo()},i===n-1?6500:3000)};
   fig.addEventListener("click",e=>{
+    if(e.target.closest(".bk-sol")){const w=fig.querySelector(".bk-solw");w.hidden=false;e.target.closest(".bk-sol").remove();fig.classList.remove("domanda");
+      i=Math.min(1,n-1);draw();return}
+    const tb=e.target.closest("[data-v]");
+    if(tb){fig.querySelectorAll("[data-v]").forEach(x=>{const on=x===tb;x.classList.toggle("pri",on);x.setAttribute("aria-selected",on)});
+      s=leggiDiagramma(d,+tb.dataset.v);n=s.pos.length;i=Math.min(1,n-1);auto=false;ferma();draw();return}
     const b=e.target.closest("[data-k]");if(!b)return;
     auto=false;ferma();i=Math.max(0,Math.min(n-1,i+ +b.dataset.k));draw()});
   /* una mossa o una casa citata nel testo: se è una mossa del diagramma lo porta lì, altrimenti cerchia la casa */
@@ -116,6 +126,7 @@ export async function paginaArgomento(el,a,D,dove){
       ${B.length?htmlTesto(B):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esercizi ed esempi"></aside>
+    ${percorsiDi(a.id).map(p=>{const k=p.voci.indexOf(a.id),nx=D.per[p.voci[k+1]];return `<div class="bk-links bk-perc"><h2 class="bk-h2">Percorso «${esc(p.titolo)}»</h2><div class="bk-go">${nx?`<a class="bk-act" href="#biblioteca/a/${nx.id}"><i aria-hidden="true">›</i><b>Prossima: ${esc(nx.titolo)}</b><small>Voce ${k+2} di ${p.voci.length}</small></a>`:`<p class="muted">Ultima voce del percorso: l'hai completato.</p>`}</div></div>`}).join("")}
     ${u||tema||a.apertura?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
        ${a.apertura?`<a class="bk-act" href="#aperture/scheda/${encodeURIComponent(a.apertura)}"><i aria-hidden="true">📖</i><b>Apri la scheda</b><small>Linee, varianti e preferiti nell'Allenamento</small></a>`:""}
        ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">🎓</i><b>Fai la lezione</b><small>Dieci passi guidati nella Scuola</small></a>`:""}
