@@ -29,7 +29,7 @@ const caseCliccabili=h=>h.replace(/(^|[^\wÀ-ÿ])([RDTAC]?x?)([a-h][1-8])(?![\w]
 const conCase=t=>grassetto(esc(t)).split(/(\[[^\]]+\]\((?:p:)?[a-z0-9_-]+\))/).map(x=>{const m=x.match(/^\[([^\]]+)\]\(((?:p:)?[a-z0-9_-]+)\)$/);return m?`<a class="bk-link" href="${m[2].startsWith("p:")?"#biblioteca/partite/p/"+m[2].slice(2):"#biblioteca/a/"+m[2]}">${m[1]}</a>`:caseCliccabili(x)}).join("");
 /* Il testo si scrive a blocchi (vedi testo.js): paragrafi, titoli «## », riquadri «> » e «!> », elenchi «- »
    e diagrammi «@ FEN | mosse {commento} | didascalia». */
-const titoloId=(t,i)=>"s"+i+"-"+t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+export const titoloId=(t,i)=>"s"+i+"-"+t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
 function htmlTesto(B){
   let primo=true,nd=0;const out=[];
   B.forEach((b,i)=>{
@@ -39,7 +39,7 @@ function htmlTesto(B){
     else if(b.t==="warn"&&b.li)out.push(`<aside class="bk-box warn"><b>${esc(b.x)}</b><ul class="bk-ul">${b.li.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul></aside>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
       out.push(`<aside class="bk-box ${b.t}"><b>${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
-    else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
+    else if(b.t==="dia")out.push(`<div class="bk-figw"><figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure></div>`);
   });
   return out.join("");
 }
@@ -93,12 +93,14 @@ export function avviaArticolo(el,testo){
   return ()=>pul.forEach(f=>f());
 }
 
-export async function paginaArgomento(el,a,D){
+export async function paginaArgomento(el,a,D,dove){
   visto(a.id);try{sessionStorage.setItem("biblioteca.da",a.id)}catch(e){}
   const s=trovaSezione(a.sez),pv=D.anteprime.arg[a.id]||{},u=unitaDi(a);
   const tema=a.temi.find(t=>!["middlegame","opening"].includes(t))||((pv.pos?.length||pv.lic?.length)?(a.id==="patta"?"stalemate":"mateIn1"):undefined);
   const B=blocchi(a.spiegazione),dia=B.filter(b=>b.t==="dia").map(b=>b.x);
   const titoli=B.map((b,i)=>b.t==="h"?[titoloId(b.x,i),b.x]:null).filter(Boolean);
+  /* se i titoli hanno già il loro numero («1. Valutare») si usa quello e gli altri restano senza: niente «2. 1.» */
+  const propri=titoli.some(([,t])=>/^\d+\.\s/.test(t));
 
   el.innerHTML=`<section class="bib bk-topic" style="--sc:var(--c-${s.c})">
    <nav class="bk-crumb"><a href="#biblioteca">Biblioteca</a><span aria-hidden="true">›</span><a href="#biblioteca/s/${s.id}">${esc(s.nome)}</a></nav>
@@ -108,8 +110,9 @@ export async function paginaArgomento(el,a,D){
        <button class="bk-tog" id="studiato" aria-pressed="${studiato(a.id)}">${studiato(a.id)?"Studiato":"Segna come studiato"}</button>
        <button class="bk-tog" id="salva" aria-pressed="${salvato(a.id)}">${salvato(a.id)?"Salvato":"Salva per dopo"}</button></div>
       <p class="bk-lead">${esc(a.descrizione)}</p></div></header>
-    <div class="bk-read">
-      ${titoli.length>=2?`<nav class="bk-toc" aria-label="Indice della voce"><b>Indice</b><ol>${titoli.map(([id,t],i)=>`<li><a href="#biblioteca/a/${a.id}" data-to="${id}"><span class="bk-tn" aria-hidden="true">${i+1}</span>${esc(t)}</a></li>`).join("")}</ol></nav>`:""}
+    <div class="bk-read${propri?" num-propri":""}">
+      ${titoli.length>=2?`<nav class="bk-toc" aria-label="Indice della voce"><b>Indice</b><ol>${titoli.map(([id,t],i)=>{const n=propri?(t.match(/^(\d+)\.\s+/)||[])[1]:String(i+1),tt=propri?t.replace(/^\d+\.\s+/,""):t;
+        return `<li><a href="#biblioteca/a/${a.id}/${id}" data-to="${id}"><span class="bk-tn${n?"":" vuoto"}" aria-hidden="true">${n||""}</span>${esc(tt)}</a></li>`}).join("")}</ol></nav>`:""}
       ${B.length?htmlTesto(B):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esercizi ed esempi"></aside>
@@ -121,19 +124,35 @@ export async function paginaArgomento(el,a,D){
    </div></section>`;
   const $=q=>el.querySelector(q),pul=[];
   el.querySelectorAll(".bk-fig").forEach(f=>pul.push(diagramma(f,dia[+f.dataset.d])));
-  el.querySelector(".bk-toc")?.addEventListener("click",e=>{const x=e.target.closest("[data-to]");if(!x)return;e.preventDefault();el.querySelector("#"+x.dataset.to)?.scrollIntoView({behavior:"smooth",block:"start"})});
+  /* il salto dall'indice cambia anche l'indirizzo (#biblioteca/a/<voce>/<paragrafo>), così il paragrafo si può condividere */
+  el.querySelector(".bk-toc")?.addEventListener("click",e=>{const x=e.target.closest("[data-to]");if(!x)return;e.preventDefault();
+    try{history.replaceState(null,"","#biblioteca/a/"+a.id+"/"+x.dataset.to)}catch(er){}
+    el.querySelector("#"+CSS.escape(x.dataset.to))?.scrollIntoView({behavior:"smooth",block:"start"})});
+  if(dove)setTimeout(()=>{const h=el.querySelector("#"+CSS.escape(dove));if(h)h.scrollIntoView({block:"start"})},80);
   $("#studiato").onclick=e=>{const on=alterna("studiati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Studiato":"Segna come studiato";if(on)avviso("Segnato come studiato")};
   $("#salva").onclick=e=>{const on=alterna("salvati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Salvato":"Salva per dopo"};
 
   /* ---------- Scacchiera laterale: solo partite da sfogliare (gli esercizi stanno in Allenamento e nei Puzzle) ---------- */
   /* PC: i diagrammi stanno nella colonna a destra, accanto al passaggio, e restano fermi finché si legge */
-  const lato=()=>{const r=$(".bk-read");if(!r)return;const f=[...r.children];
-    f.forEach(c=>{c.style.gridRow="";c.style.gridColumn=""});
-    if(!matchMedia("(min-width:1100px)").matches||!r.querySelector(".bk-fig"))return;
-    let riga=1;const inizi=[];
-    f.forEach((c,i)=>{if(c.matches(".bk-fig")){inizi.push([c,Math.max(1,riga-1)])}else{c.style.gridColumn="1";c.style.gridRow=String(riga);riga++}});
-    inizi.forEach(([c,r0],k)=>{const fine=k+1<inizi.length?Math.max(inizi[k+1][1],r0+1):riga;c.style.gridColumn="2";c.style.gridRow=`${r0} / ${Math.max(fine,r0+1)}`});
-    r.classList.add("a-lato")};
+  /* PC: una sola scacchiera ferma nella colonna a destra. I diagrammi del testo diventano segnaposto («Diagramma 2»):
+     mentre leggi si mostra quello del passaggio che hai davanti, e un clic sul segnaposto lo richiama. Sul telefono
+     i diagrammi restano dentro il testo, al loro posto. */
+  let segni=[],attivo=null;
+  const attiva=s=>{if(!s||s===attivo)return;attivo=s;segni.forEach(x=>{const on=x===s;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));x._w.classList.toggle("on",on)})};
+  const seguiLettura=()=>{if(!segni.length)return;let s=segni[0];for(const x of segni){if(x.getBoundingClientRect().top<innerHeight*.45)s=x;else break}attiva(s)};
+  let rq=0;const alScorrere=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;seguiLettura()})};
+  addEventListener("scroll",alScorrere,{passive:true});pul.push(()=>removeEventListener("scroll",alScorrere));
+  const lato=()=>{const r=$(".bk-read");if(!r)return;
+    r.querySelectorAll(".bk-segna").forEach(x=>{x._w.classList.remove("on");x.replaceWith(x._w)});
+    r.querySelector(".bk-palco")?.remove();r.classList.remove("a-lato");segni=[];attivo=null;
+    if(!matchMedia("(min-width:1100px)").matches||!r.querySelector(".bk-figw")||el.querySelector(".bk-tg.con-lab"))return;
+    const palco=document.createElement("aside");palco.className="bk-palco";palco.setAttribute("aria-label","Scacchiera della voce");
+    const dentro=document.createElement("div");dentro.className="bk-palco-in";palco.append(dentro);
+    segni=[...r.querySelectorAll(".bk-figw")].map((w,k)=>{const x=document.createElement("button");x.type="button";x.className="bk-segna";x._w=w;
+      x.innerHTML=`<span class="bk-segna-i" aria-hidden="true">${k+1}</span>Diagramma ${k+1}<small>sulla scacchiera a destra</small>`;
+      x.onclick=()=>attiva(x);w.replaceWith(x);dentro.append(w);return x});
+    r.prepend(palco);palco.style.gridRow=`1 / span ${r.children.length}`;
+    r.classList.add("a-lato");seguiLettura()};
   lato();const mq=matchMedia("(min-width:1100px)");mq.addEventListener("change",lato);pul.push(()=>mq.removeEventListener("change",lato));
   const lab=$("#lab");
   const esempi=[
@@ -156,13 +175,14 @@ export async function paginaArgomento(el,a,D){
     const rd=$(".bk-read");lab.classList.add("bk-inline");
     const p1=rd.querySelector("p");
     if(esempi.every(x=>x.tipo==="demo")){if(p1)p1.after(lab)}
-    else{lab.classList.remove("bk-inline");el.querySelector(".bk-tg").classList.add("con-lab")}
+    else{lab.classList.remove("bk-inline");el.querySelector(".bk-tg").classList.add("con-lab");lato()}
   }
   /* una mossa o una casa citata nel testo si mostra sul diagramma più vicino (nella stessa sezione); senza diagrammi, sulla scacchiera degli esempi */
   const PEZZO={R:"K",D:"Q",T:"R",A:"B",C:"N"};
-  const vicino=b=>{const l=[...read.querySelectorAll(".bk-fig,h2.bk-sh,.bk-sq")],k=l.indexOf(b);
-    for(let j=k+1;j<l.length;j++){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig"))return l[j]}
-    for(let j=k-1;j>=0;j--){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig"))return l[j]}
+  const comeFig=x=>{if(x.matches(".bk-segna")){attiva(x);return x._w.querySelector(".bk-fig")}return x};
+  const vicino=b=>{const l=[...read.querySelectorAll(".bk-read>.bk-figw .bk-fig,.bk-segna,h2.bk-sh,.bk-sq")],k=l.indexOf(b);
+    for(let j=k+1;j<l.length;j++){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig,.bk-segna"))return comeFig(l[j])}
+    for(let j=k-1;j>=0;j--){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig,.bk-segna"))return comeFig(l[j])}
     return null};
   /* le case citate nel testo si accendono sulla scacchiera degli esempi */
   const accendi=sq=>{const b=lab.querySelector(`.sq[data-sq="${sq}"]`);lab.querySelectorAll(".sq.bk-ref").forEach(x=>x.classList.remove("bk-ref"));if(b)b.classList.add("bk-ref")};

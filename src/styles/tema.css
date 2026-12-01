@@ -593,3 +593,42 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
   .bk-card .bk-lv{min-width:0}
   .pf-tabs{overflow-x:auto;scrollbar-width:none}
 }
+
+/* lettore su PC: ogni diagramma resta nella sua fascia (il contenitore è la fascia, la figura vi scorre dentro) */
+.bk-read:not(.a-lato) .bk-figw{display:contents}
+.bk-read.num-propri h2.bk-sh::before{content:none!important;display:none!important}
+.bk-tn.vuoto{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+/* lettore su PC: colonna destra con una sola scacchiera ferma */
+.bk-read.a-lato>*:not(.bk-palco){grid-column:1}
+.bk-read.a-lato>.bk-palco{grid-column:2;align-self:stretch}
+.bk-palco-in{position:sticky;top:24px}
+.bk-palco .bk-figw{display:none}
+.bk-palco .bk-figw.on{display:block}
+.bk-palco .bk-fig{position:static!important;margin:0}
+.bk-segna{display:flex;align-items:center;gap:10px;width:100%;margin:.4em 0 1.2em;padding:8px 12px;border-radius:8px;border:1px dashed var(--line);background:none;color:var(--muted);font:600 var(--fs-s)/1.2 var(--font-body);text-align:left;cursor:pointer}
+.bk-segna small{font-weight:400;margin-left:auto}
+.bk-segna-i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--fg);font-size:12px}
+.bk-segna.on{border-style:solid;border-color:var(--accent);color:var(--fg);background:var(--surface)}
+.bk-segna.on .bk-segna-i{background:var(--accent);color:#fffdf7}
+.bk-segna.on small{color:var(--accent)}
+
+/* Biblioteca: scorciatoie sotto la ricerca e risultati per passaggio */
+.ix-rapidi{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.ix-rapidi a{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;min-height:44px;border-radius:10px;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);color:var(--fg);text-decoration:none;font-weight:700;font-size:var(--fs-s)}
+.ix-rapidi a svg{width:32px;height:32px;flex:none}
+@media (hover:hover) and (pointer:fine){.ix-rapidi a:hover,.ix-passo:hover{background:var(--tasto-su)}}
+.ix-passi{display:grid;gap:8px;margin:0 0 22px}
+.ix-passo{display:grid;gap:3px;padding:10px 14px;border-radius:10px;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);color:var(--fg);text-decoration:none}
+.ix-passo b{font-weight:700;font-size:var(--fs-s)}
+.ix-passo b span{color:var(--muted);font-weight:400}
+.ix-passo small{color:var(--muted);font-size:var(--fs-s);line-height:1.4}
+.ix-passo.tutte b{color:var(--accent)}
+@media (max-width:600px){.ix-rapidi a{flex:1 1 0}}
+.ix-testa{margin-bottom:14px!important}
+#ris:empty{display:none}
+.ix-rapidi+#ris:empty+.ix,.ix-rapidi+#ris:empty+#scaffali{margin-top:0!important}
+.ix-rapidi~#scaffali{padding-top:0!important}
+/* le descrizioni delle materie vanno a capo (al massimo due righe) invece di tagliarsi */
+.ix-d{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.ix-rapidi{margin:-8px 0 0!important}
+.ix-testa{margin-bottom:0!important}
