@@ -51,6 +51,6 @@ export async function daChessCom(utente, max = 20) {
 export function esportaPgn(partita, risultato = '*') {
   const g = new Chess(partita.fenIniziale);
   for (const u of partita.mosse) g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
-  g.header('Event', 'Partita su Chesso', 'White', partita.bianco || 'Bianco', 'Black', partita.nero || 'Nero', 'Result', risultato);
+  g.header('Event', 'Partita su chess.o', 'White', partita.bianco || 'Bianco', 'Black', partita.nero || 'Nero', 'Result', risultato);
   return g.pgn();
 }
