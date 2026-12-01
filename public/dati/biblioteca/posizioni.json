@@ -10940,5 +10940,19 @@
   "spiegazione": "Th8! Il Bianco abbandona il pedone, ma se Txa7 segue Th7+ e la Torre in a7 cade per infilata. Il Nero deve lasciar stare il pedone, e il Bianco vince portando il Re verso b7. Ogni altra mossa fa solo patta: con il Re nero in g7 la manovra non esisterebbe.",
   "gemello": "pedone-torre-difesa",
   "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 22-75) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-alfiere-h7",
+  "fen": "rnbq1r2/pp3ppk/2p5/2bpP1N1/8/8/PPPB1PPP/R2Q1RK1 b - - 1 10",
+  "titolo": "Dopo il sacrificio in h7: dove va il Re?",
+  "tema": "defensiveMove",
+  "livello": 3,
+  "esito": "vince",
+  "mosse_giuste": [
+   "h7g8"
+  ],
+  "soluzione": "h7g8",
+  "spiegazione": "Rg8! è l'unica difesa: su Dh5 il Nero para con Af5 e resta con un pezzo in più. Rh8? perde per Dh5+ Rg8 Dh7 matto; Rh6? per lo scacco di scoperta del Cavallo; Dxg5? Axg5 lascia la Donna; Rg6? espone il Re e il Bianco recupera il materiale.",
+  "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0), soluzione e alternative verificate con Stockfish e chess.js. Spiegazione scritta per il progetto."
  }
 ]
