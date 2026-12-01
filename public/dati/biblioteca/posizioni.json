@@ -11042,7 +11042,7 @@
    "f5e4"
   ],
   "soluzione": "f5e4",
-  "spiegazione": "fxe4! tiene il pedone d5 a sostegno della Torre in c4, che resta un avamposto: il Nero è in vantaggio di circa un pedone. Con dxe4? la Torre perderebbe l'appoggio e il Cavallo bianco la catturerebbe.",
+  "spiegazione": "fxe4! (circa un pedone di vantaggio per il Nero). Dopo Db1 Tec8 Cxc4 dxc4 il Nero ricattura con il pedone: c4 diventa un passato protetto da b5 e l'Alfiere ottiene la casa d5. Con dxe4? la diagonale a2-g8 si apre: Db3, poi Da2, e dopo Cxc4 il Nero deve riprendere con l'Alfiere (bxc4? Dxc4+), mentre il pedone bianco d4 diventa passato.",
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
