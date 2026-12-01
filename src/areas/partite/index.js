@@ -45,7 +45,7 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
   const voci=[["","📜","Tutte le epoche",D.partite.length],...EPOCHE.map(e=>[e.id,e.emoji,e.nome,dellEpoca(D,e).length]),["temi","🗂️","Per tema",temiConPartite(D).length]];
   el.innerHTML=`<section class="bib bk pt">
     <nav class="bk-side" aria-label="Epoche"><a href="#biblioteca" class="bk-su" style="--sc:var(--c-oliva)"><i aria-hidden="true">←</i><span>Biblioteca</span></a><p class="bk-sg">Partite dei maestri</p>${voci.map(([id,em,nome,n])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true">${em}</i><span>${esc(nome)}</span><small>${n}</small></a>`).join("")}</nav>
-    <div class="bk-main">${striscia?`<nav class="bk-strip" aria-label="Epoche"><a href="#biblioteca" style="--sc:var(--c-oliva)">← Biblioteca</a>${voci.map(([id,em,nome])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)">${em} ${esc(id?nome:"Tutte")}</a>`).join("")}</nav>`:""}${corpo}</div>
+    <div class="bk-main">${striscia?`<nav class="bk-strip" aria-label="Epoche"><a href="#biblioteca" style="--sc:var(--c-oliva)">← Biblioteca</a>${voci.map(([id,em,nome])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)">${esc(id?nome:"Tutte")}</a>`).join("")}</nav>`:""}${corpo}</div>
     <div class="bk-pop" aria-hidden="true"></div></section>`;
   const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
   return el.querySelector(".bk-main");
@@ -131,7 +131,7 @@ function vediPartita(el,p,D){
      <div class="underboard"><span id="turno" class="turn"></span>
       <span class="ctrl"><button class="btn" id="ini" aria-label="Inizio">&#8676;</button><button class="btn" id="ind" aria-label="Mossa precedente">&larr;</button><button class="btn" id="avanti" aria-label="Mossa successiva">&rarr;</button><button class="btn" id="fine" aria-label="Fine">&#8677;</button></span></div></div>
     <div class="sidecol">
-     <div class="panel"><span class="kind">${e?.emoji||""} ${p.anno}</span><h2>${esc(p.titolo)}</h2>
+     <div class="panel"><span class="kind">${p.anno}</span><h2>${esc(p.titolo)}</h2>
       <p class="muted" style="margin:0 0 6px">${p.titolo===`${p.bianco} – ${p.nero}`?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</p>
       <p>${esc(p.intro||"")}</p>
       <div id="vista"><div class="moves" id="mv" role="group" aria-label="Mosse"></div>
