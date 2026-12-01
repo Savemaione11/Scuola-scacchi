@@ -365,9 +365,9 @@ h1,h2,h3,.brand,.ix-t,.al-tile b,.bk-tiles a>b,.cap summary b,.og-primo b{font-f
    i riquadri dell'indice entrano uno dopo l'altro (una volta, all'apertura della pagina);
    al passaggio i segni dell'icona si accendono in sequenza, come una mossa mostrata col dito. */
 @media (prefers-reduced-motion:no-preference){
-  .ix-lista .ix-r,.al-tile,.bk-tiles a{animation:tm-sale .28s cubic-bezier(.23,1,.32,1) backwards}
-  .ix-lista .ix-r:nth-child(2),.al-tile:nth-child(2),.bk-tiles a:nth-child(2){animation-delay:.03s}
-  .ix-lista .ix-r:nth-child(3),.al-tile:nth-child(3),.bk-tiles a:nth-child(3){animation-delay:.06s}
+  .ix-lista .ix-r,.bk-tiles a{animation:tm-sale .28s cubic-bezier(.23,1,.32,1) backwards}
+  .ix-lista .ix-r:nth-child(2),.bk-tiles a:nth-child(2){animation-delay:.03s}
+  .ix-lista .ix-r:nth-child(3),.bk-tiles a:nth-child(3){animation-delay:.06s}
   .ix-lista .ix-r:nth-child(4),.bk-tiles a:nth-child(4){animation-delay:.09s}
   .ix-lista .ix-r:nth-child(5){animation-delay:.12s}
   .ix-lista .ix-r:nth-child(6){animation-delay:.15s}
@@ -406,3 +406,6 @@ details.cap[open]{border-color:var(--line)}
   .bn-foglio:not([hidden]){right:10px;bottom:calc(82px + env(safe-area-inset-bottom));border-radius:14px}
   body:not(.focus) .content{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
+
+/* Allenamento: i riquadri compaiono tutti insieme con la pagina, niente entrata a scaglioni */
+.al-tile,.al-riga>*,.al-rip,.al-v{animation:none!important}
