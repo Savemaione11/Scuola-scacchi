@@ -598,19 +598,9 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .bk-read:not(.a-lato) .bk-figw{display:contents}
 .bk-read.num-propri h2.bk-sh::before{content:none!important;display:none!important}
 .bk-tn.vuoto{background:none;box-shadow:inset 0 0 0 2px var(--line)}
-/* lettore su PC: colonna destra con una sola scacchiera ferma */
-.bk-read.a-lato>*:not(.bk-palco){grid-column:1}
-.bk-read.a-lato>.bk-palco{grid-column:2;align-self:stretch}
-.bk-palco-in{position:sticky;top:24px}
-.bk-palco .bk-figw{display:none}
-.bk-palco .bk-figw.on{display:block}
-.bk-palco .bk-fig{position:static!important;margin:0}
-.bk-segna{display:flex;align-items:center;gap:10px;width:100%;margin:.4em 0 1.2em;padding:8px 12px;border-radius:8px;border:1px dashed var(--line);background:none;color:var(--muted);font:600 var(--fs-s)/1.2 var(--font-body);text-align:left;cursor:pointer}
-.bk-segna small{font-weight:400;margin-left:auto}
-.bk-segna-i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--fg);font-size:12px}
-.bk-segna.on{border-style:solid;border-color:var(--accent);color:var(--fg);background:var(--surface)}
-.bk-segna.on .bk-segna-i{background:var(--accent);color:#fffdf7}
-.bk-segna.on small{color:var(--accent)}
+/* lettore su PC: ogni diagramma scorre solo dentro la sua fascia */
+.bk-read.a-lato .bk-figw{align-self:stretch}
+.bk-read.a-lato .bk-figw.gruppo .bk-fig{position:static}
 
 /* Biblioteca: scorciatoie sotto la ricerca e risultati per passaggio */
 .ix-rapidi{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
@@ -632,3 +622,10 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .ix-d{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 .ix-rapidi{margin:-8px 0 0!important}
 .ix-testa{margin-bottom:0!important}
+
+/* Biblioteca: risposta breve in cima ai risultati, presa dal passaggio più adatto */
+.ix-risp{margin:0 0 22px;padding:16px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent)}
+.ix-risp .ix-k{margin:0 0 6px;font-size:var(--fs-s);font-weight:700;color:var(--accent)}
+.ix-rt{margin:0 0 10px;font-size:calc(17px*var(--k));line-height:1.6;color:var(--fg)}
+.ix-risp .ix-vai{font-weight:700;font-size:var(--fs-s);color:var(--accent)}
+.ix-tutte{margin:0 0 22px}

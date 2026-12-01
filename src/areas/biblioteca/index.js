@@ -11,7 +11,7 @@ import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {blocchi} from "./testo.js";
-import {cercaTutto} from "./cerca.js";
+import {cercaTutto,rispostaBreve} from "./cerca.js";
 import {svgPosizione} from "./mini.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
@@ -92,9 +92,12 @@ function panoramica(el,D){
     if(v.length<2){ris.innerHTML="";sc.hidden=false;return}
     const R=cercaTutto(D,v);sc.hidden=true;
     if(!R.voci.length&&!R.partite.length){ris.innerHTML=`<p class="muted">Niente per «${esc(v)}». Prova con meno parole o con un nome: Lucena, inchiodatura, Carlsbad.</p>`;return}
-    const passi=R.passi.slice(0,8);
-    ris.innerHTML=`${passi.length?`<h2 class="bk-rt">Passaggi <small>${R.passi.length}</small></h2><div class="ix-passi">${passi.map(x=>`<a class="ix-passo" href="#biblioteca/a/${x.a.id}/${x.id}"><b>${esc(x.a.titolo)} <span aria-hidden="true">›</span> ${esc(x.titolo)}</b><small>${esc(x.riga)}</small></a>`).join("")}</div>`:""}
-      ${R.voci.length?`<h2 class="bk-rt">Voci <small>${R.voci.length}</small></h2><div class="bk-grid">${R.voci.slice(0,24).map(x=>scheda(x,D)).join("")}</div>`:""}
+    const passi=R.passi.slice(1,7),rb=rispostaBreve(R);
+    ris.innerHTML=`${rb?`<section class="ix-risp"><p class="ix-k">Risposta breve</p><p class="ix-rt">${esc(rb.testo)}</p>
+        <a class="ix-vai" href="#biblioteca/a/${rb.da.a.id}${rb.da.id?"/"+rb.da.id:""}">Da «${esc(rb.da.a.titolo)}»${rb.da.titolo?` › ${esc(rb.da.titolo)}`:""}: ${rb.da.id?"leggi il passaggio":"leggi la voce"}</a></section>`:""}
+      ${R.voci.length?`<h2 class="bk-rt">Voci utili</h2><div class="ix-passi">${R.voci.slice(0,5).map(a=>`<a class="ix-passo" href="#biblioteca/a/${a.id}"><b>${esc(a.titolo)}</b><small>${esc(a.descrizione)}</small></a>`).join("")}</div>`:""}
+      ${passi.length?`<h2 class="bk-rt">Altri passaggi</h2><div class="ix-passi">${passi.map(x=>`<a class="ix-passo" href="#biblioteca/a/${x.a.id}/${x.id}"><b>${esc(x.a.titolo)} <span aria-hidden="true">›</span> ${esc(x.titolo)}</b><small>${esc(x.riga)}</small></a>`).join("")}</div>`:""}
+      ${R.voci.length>5?`<details class="info ix-tutte"><summary>Tutte le voci (${R.voci.length})</summary><div class="bk-grid">${R.voci.slice(5,40).map(x=>scheda(x,D)).join("")}</div></details>`:""}
       ${R.partite.length?`<h2 class="bk-rt">Partite <small>${R.partite.length}</small></h2><div class="ix-passi">${R.partite.slice(0,8).map(p=>`<a class="ix-passo" href="#biblioteca/partite/p/${p.id}"><b>${esc(p.titolo)}</b><small>${esc(p.bianco)} – ${esc(p.nero)} · ${esc(p.luogo)}, ${p.anno}</small></a>`).join("")}${R.partite.length>8?`<a class="ix-passo tutte" href="#biblioteca/partite"><b>Tutte le partite dei maestri</b></a>`:""}</div>`:""}`;
     animaSchede(ris,D)};
   q.addEventListener("input",cerca);

@@ -134,25 +134,18 @@ export async function paginaArgomento(el,a,D,dove){
 
   /* ---------- Scacchiera laterale: solo partite da sfogliare (gli esercizi stanno in Allenamento e nei Puzzle) ---------- */
   /* PC: i diagrammi stanno nella colonna a destra, accanto al passaggio, e restano fermi finché si legge */
-  /* PC: una sola scacchiera ferma nella colonna a destra. I diagrammi del testo diventano segnaposto («Diagramma 2»):
-     mentre leggi si mostra quello del passaggio che hai davanti, e un clic sul segnaposto lo richiama. Sul telefono
-     i diagrammi restano dentro il testo, al loro posto. */
-  let segni=[],attivo=null;
-  const attiva=s=>{if(!s||s===attivo)return;attivo=s;segni.forEach(x=>{const on=x===s;x.classList.toggle("on",on);x.setAttribute("aria-pressed",String(on));x._w.classList.toggle("on",on)})};
-  const seguiLettura=()=>{if(!segni.length)return;let s=segni[0];for(const x of segni){if(x.getBoundingClientRect().top<innerHeight*.45)s=x;else break}attiva(s)};
-  let rq=0;const alScorrere=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;seguiLettura()})};
-  addEventListener("scroll",alScorrere,{passive:true});pul.push(()=>removeEventListener("scroll",alScorrere));
+  /* PC: i diagrammi stanno nella colonna a destra, accanto al loro passaggio, e restano fermi finché si legge quel passaggio.
+     Ognuno vive in un contenitore che occupa solo la sua fascia di testo: così scorre via con essa e non copre il successivo. */
   const lato=()=>{const r=$(".bk-read");if(!r)return;
-    r.querySelectorAll(".bk-segna").forEach(x=>{x._w.classList.remove("on");x.replaceWith(x._w)});
-    r.querySelector(".bk-palco")?.remove();r.classList.remove("a-lato");segni=[];attivo=null;
+    [...r.children].forEach(c=>{c.style.gridRow="";c.style.gridColumn=""});r.classList.remove("a-lato");
     if(!matchMedia("(min-width:1100px)").matches||!r.querySelector(".bk-figw")||el.querySelector(".bk-tg.con-lab"))return;
-    const palco=document.createElement("aside");palco.className="bk-palco";palco.setAttribute("aria-label","Scacchiera della voce");
-    const dentro=document.createElement("div");dentro.className="bk-palco-in";palco.append(dentro);
-    segni=[...r.querySelectorAll(".bk-figw")].map((w,k)=>{const x=document.createElement("button");x.type="button";x.className="bk-segna";x._w=w;
-      x.innerHTML=`<span class="bk-segna-i" aria-hidden="true">${k+1}</span>Diagramma ${k+1}<small>sulla scacchiera a destra</small>`;
-      x.onclick=()=>attiva(x);w.replaceWith(x);dentro.append(w);return x});
-    r.prepend(palco);palco.style.gridRow=`1 / span ${r.children.length}`;
-    r.classList.add("a-lato");seguiLettura()};
+    /* due diagrammi di fila, senza testo in mezzo, stanno nella stessa fascia uno sotto l'altro */
+    let pr=null;for(const c of [...r.children]){if(c.matches(".bk-figw")){if(pr){pr.append(...c.children);pr.classList.add("gruppo");c.remove()}else pr=c}else pr=null}
+    let riga=1;const inizi=[];
+    [...r.children].forEach(c=>{if(c.matches(".bk-figw"))inizi.push([c,Math.max(1,riga-1)]);else{c.style.gridColumn="1";c.style.gridRow=String(riga);riga++}});
+    const st=[];inizi.forEach(([,r0],k)=>st.push(k?Math.max(r0,st[k-1]+1):r0));
+    inizi.forEach(([c],k)=>{const fine=k+1<inizi.length?st[k+1]:Math.max(riga,st[k]+1);c.style.gridColumn="2";c.style.gridRow=`${st[k]} / ${fine}`});
+    r.classList.add("a-lato")};
   lato();const mq=matchMedia("(min-width:1100px)");mq.addEventListener("change",lato);pul.push(()=>mq.removeEventListener("change",lato));
   const lab=$("#lab");
   const esempi=[
@@ -179,10 +172,9 @@ export async function paginaArgomento(el,a,D,dove){
   }
   /* una mossa o una casa citata nel testo si mostra sul diagramma più vicino (nella stessa sezione); senza diagrammi, sulla scacchiera degli esempi */
   const PEZZO={R:"K",D:"Q",T:"R",A:"B",C:"N"};
-  const comeFig=x=>{if(x.matches(".bk-segna")){attiva(x);return x._w.querySelector(".bk-fig")}return x};
-  const vicino=b=>{const l=[...read.querySelectorAll(".bk-read>.bk-figw .bk-fig,.bk-segna,h2.bk-sh,.bk-sq")],k=l.indexOf(b);
-    for(let j=k+1;j<l.length;j++){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig,.bk-segna"))return comeFig(l[j])}
-    for(let j=k-1;j>=0;j--){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig,.bk-segna"))return comeFig(l[j])}
+  const vicino=b=>{const l=[...read.querySelectorAll(".bk-fig,h2.bk-sh,.bk-sq")],k=l.indexOf(b);
+    for(let j=k+1;j<l.length;j++){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig"))return l[j]}
+    for(let j=k-1;j>=0;j--){if(l[j].matches("h2"))break;if(l[j].matches(".bk-fig"))return l[j]}
     return null};
   /* le case citate nel testo si accendono sulla scacchiera degli esempi */
   const accendi=sq=>{const b=lab.querySelector(`.sq[data-sq="${sq}"]`);lab.querySelectorAll(".sq.bk-ref").forEach(x=>x.classList.remove("bk-ref"));if(b)b.classList.add("bk-ref")};
