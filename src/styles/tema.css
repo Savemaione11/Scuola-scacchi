@@ -746,3 +746,9 @@ a.al-tile>.al-chips i{padding:3px 10px;border-radius:99px;background:var(--tasto
   a.al-tile:hover>.al-chips{opacity:1;visibility:visible;transition:opacity .15s ease-out}
 }
 a.al-tile>.al-chips:empty{display:none}
+
+/* Titoli di sezione: stessa misura in tutte le pagine (22px come in Allenamento, Profilo, Partite), anche dentro le voci,
+   con spazi fissi in px così non cambiano con la misura del titolo. I titoli dentro i riquadri restano a 18px. */
+.bk-read h2.bk-sh,.bk-tg .bk-h2{font-size:var(--fs-xl)}
+.bk-read h2.bk-sh{margin:32px 0 10px}
+.ap-seg button{border-radius:8px!important}
