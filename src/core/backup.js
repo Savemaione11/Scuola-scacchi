@@ -54,7 +54,7 @@ export function scaricaFile() {
 export async function condividiFile() {
   const f = new File([JSON.stringify(raccogli())], nomeFile(), { type: "application/json" });
   if (!navigator.canShare || !navigator.canShare({ files: [f] })) return false;
-  try { await navigator.share({ files: [f], title: "Progressi chess.o" }); segnaSalvato(); return true; }
+  try { await navigator.share({ files: [f], title: "Progressi Chess.o" }); segnaSalvato(); return true; }
   catch (e) { return e && e.name === "AbortError" ? "annullato" : false; }
 }
 export const puoCondividereFile = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["{}"], "a.json", { type: "application/json" })] })); } catch (e) { return false; } };
@@ -92,12 +92,12 @@ export async function leggiCodice(testo) {
 export async function leggiFile(file) {
   if (file.size > 20e6) throw new Error("Il file è troppo grande per essere un salvataggio.");
   let b;
-  try { b = JSON.parse(await file.text()); } catch (e) { throw new Error("Il file non è un salvataggio di chess.o."); }
+  try { b = JSON.parse(await file.text()); } catch (e) { throw new Error("Il file non è un salvataggio di Chess.o."); }
   return valida(b);
 }
 
 function valida(b) {
-  if (!b || b.app !== "scuola-scacchi" || typeof b.dati !== "object" || !b.dati) throw new Error("Il file non è un salvataggio di chess.o.");
+  if (!b || b.app !== "scuola-scacchi" || typeof b.dati !== "object" || !b.dati) throw new Error("Il file non è un salvataggio di Chess.o.");
   const pulito = {};
   for (const [k, v] of Object.entries(b.dati)) {
     if (!nostra(k) || typeof v !== "string") continue;
