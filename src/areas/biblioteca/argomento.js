@@ -40,25 +40,35 @@ function htmlTesto(B){
     else if(b.t==="warn"&&b.li)out.push(`<aside class="bk-box warn"><b>⚠️ ${esc(b.x)}</b><ul class="bk-ul">${b.li.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul></aside>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
       out.push(`<aside class="bk-box ${b.t}"><b>${b.t==="warn"?"⚠️":"📌"} ${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
-    else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button><button class="btn" data-pp aria-label="Pausa">❚❚</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
+    else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
   });
   return out.join("");
 }
-/* Un diagramma nel testo: parte dall'inizio e avanza da solo (3 secondi a mossa; sulla posizione finale resta 6,5 secondi, poi riparte) finché è visibile;
-   le frecce lo fermano per sfogliarlo, il tasto ▶ lo riavvia. Restituisce la funzione che lo ferma. */
+/* Descrizione breve di una mossa, per il riquadro sotto i tasti: «Il Bianco muove il Cavallo in f3.» */
+const NOME_PEZZO={K:"il Re",Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo",P:"il pedone"},PROMO={Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo"};
+function descrivi(san,prima){
+  const chi=(prima.split(" ")[1]==="w")?"Il Bianco":"Il Nero";
+  const fine=/#$/.test(san)?" e dà scacco matto":/\+$/.test(san)?" e dà scacco":"";
+  if(/^O-O-O/.test(san))return `${chi} arrocca lungo${fine}.`;
+  if(/^O-O/.test(san))return `${chi} arrocca corto${fine}.`;
+  const m=san.match(/^([KQRBN])?([a-h]?[1-8]?)(x)?([a-h][1-8])(?:=([QRBN]))?[+#]?$/);
+  if(!m)return "";
+  const nome=NOME_PEZZO[m[1]||"P"],casa=m[4],promo=m[5]?` e promuove a ${PROMO[m[5]]}`:"";
+  if(m[3])return `${chi} prende in ${casa} con ${nome}${promo}${fine}.`;
+  return `${chi} muove ${nome} in ${casa}${promo}${fine}.`}
+/* Un diagramma nel testo: parte dalla posizione iniziale e si sfoglia con le frecce, mossa per mossa; sotto i tasti
+   c'è una breve descrizione della mossa (il commento dell'autore, se c'è). Non si ripete da solo. */
 function diagramma(fig,d){
   const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
-  let i=0,t=null,visibile=false,auto=n>1,rif=null,tRif=null;
+  let i=0,t=null,visibile=false,auto=false,rif=null,tRif=null;
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif);
-    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
+    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"Posizione di partenza: usa le frecce per vedere le mosse.");fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
-      fig.classList.toggle("auto",auto);const pp=fig.querySelector("[data-pp]");pp.textContent=auto?"❚❚":"▶";pp.setAttribute("aria-label",auto?"Pausa":"Riproduci")}};
+      }};
   const ferma=()=>{clearTimeout(t);t=null};
   const passo=()=>{ferma();if(!auto||!visibile)return;
     t=setTimeout(()=>{i=i+1<n?i+1:0;draw();passo()},i===n-1?6500:3000)};
   fig.addEventListener("click",e=>{
-    const pp=e.target.closest("[data-pp]");
-    if(pp){auto=!auto;if(auto&&i>=n-1)i=0;draw();passo();return}
     const b=e.target.closest("[data-k]");if(!b)return;
     auto=false;ferma();i=Math.max(0,Math.min(n-1,i+ +b.dataset.k));draw()});
   /* una mossa o una casa citata nel testo: se è una mossa del diagramma lo porta lì, altrimenti cerchia la casa */
@@ -126,7 +136,7 @@ export async function paginaArgomento(el,a,D){
     ...(pv.par||[]).map(trovaPartita).filter(Boolean).map(p=>({tipo:"par",p}))
   ];
   if(!esempi.length&&pv.p)esempi.push({tipo:"demo",p:pv.p});
-  if(!esempi.length&&dia.length){lab.hidden=true;el.querySelector(".bk-tg").classList.add("solo");el.querySelectorAll(".bk-sq").forEach(b=>b.replaceWith(document.createTextNode(b.textContent)))}
+  if(dia.length&&!esempi.some(x=>x.tipo!=="demo")){lab.hidden=true;el.querySelector(".bk-tg").classList.add("solo")}
   else if(!esempi.length){lab.innerHTML=`<div class="bk-empty"><span aria-hidden="true">${s.emoji}</span><p>Per questo argomento non ci sono ancora esempi sulla scacchiera.${u?" Li trovi nella lezione della Scuola.":""}</p></div>`;lab.classList.add("vuoto")}
   else{
     const etichetta=(x,i)=>x.tipo==="par"?`📜 ${esc(x.p.bianco.split(" ").pop())} ${x.p.anno}`:x.tipo==="demo"?"♟️ Esempio":`🧩 ${esempi.slice(0,i+1).filter(y=>y.tipo==="pos").length}`;
@@ -149,6 +159,8 @@ export async function paginaArgomento(el,a,D){
   /* le case citate nel testo si accendono sulla scacchiera degli esempi */
   const accendi=sq=>{const b=lab.querySelector(`.sq[data-sq="${sq}"]`);lab.querySelectorAll(".sq.bk-ref").forEach(x=>x.classList.remove("bk-ref"));if(b)b.classList.add("bk-ref")};
   const read=$(".bk-read");
+  /* senza scacchiera laterale, una mossa citata lontano da ogni diagramma resta testo semplice */
+  if(lab.hidden)el.querySelectorAll(".bk-sq").forEach(b=>{if(!vicino(b))b.replaceWith(document.createTextNode(b.textContent))});
   read.addEventListener("pointerover",e=>{const b=e.target.closest(".bk-sq");if(b&&!vicino(b))accendi(b.dataset.sq)});
   read.addEventListener("pointerout",e=>{if(e.target.closest(".bk-sq"))accendi(null)});
   read.addEventListener("click",e=>{const b=e.target.closest(".bk-sq");if(!b)return;
