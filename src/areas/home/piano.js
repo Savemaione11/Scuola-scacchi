@@ -57,6 +57,7 @@ const DOVE={
   defensiveMove:["difesa-attiva","difesa-attiva","Difendersi bene"],
   difesaPeggiore:["difesa-attiva","difendere-posizione-peggiore","Difendere una posizione peggiore"],
   pianoCarlsbad:["carlsbad","carlsbad","La struttura Carlsbad"],
+  calcoloMisto:[null,"calcolo-misto","Che cosa giocheresti e perché?"],
   middlegame:["strutture-pedonali","medio-gioco-piano","Fare un piano nel medio gioco"],
   advantage:["conversione-vantaggio","conversione-vantaggio","Convertire un vantaggio"],
   crushing:["conversione-vantaggio","conversione-vantaggio","Convertire un vantaggio"],

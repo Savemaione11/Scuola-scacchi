@@ -12,7 +12,7 @@ export const SEZIONI=[
   {id:"matti",nome:"Matti",emoji:"👑",c:"rosa",d:"Riconoscere e costruire il matto, da una a tre mosse.",
    ids:["matti-miniatura","matto-in-uno","matto-in-due","matto-in-tre","matto-del-corridoio","matto-soffocato","autoblocco","matti-con-un-nome"]},
   {id:"calcolo",nome:"Calcolo e metodo",emoji:"🧠",c:"lavanda",d:"Come si calcola, come si controlla una mossa e come si analizza.",
-   ids:["tecnica-calcolo","calcolo-profondo","controllo-prima-di-muovere","analisi-partite"]},
+   ids:["tecnica-calcolo","calcolo-profondo","controllo-prima-di-muovere","calcolo-misto","analisi-partite"]},
   {id:"pedoni",nome:"Strutture di pedoni",emoji:"♟️",c:"oliva",d:"Pedoni isolati, sospesi, catene e le strutture tipiche delle aperture.",
    ids:["strutture-pedonali-intro","pedone-isolato","carlsbad","pedoni-sospesi","pedoni-doppiati","pedone-arretrato","pedone-passato-protetto","maggioranze-pedonali","catene-di-pedoni","isole-di-pedoni","strutture-simmetriche","cuneo-di-pedone","morsa-maroczy","struttura-riccio","struttura-stonewall","catena-francese","centro-indiana-di-re","strutture-benoni","struttura-scheveningen","struttura-boleslavsky","centro-spagnola-chiusa","blocco-pedone-passato","trasformazioni-pedonali"]},
   {id:"case",nome:"Case e colori",emoji:"🎯",c:"ruggine",d:"Case deboli, avamposti e complessi di colore.",

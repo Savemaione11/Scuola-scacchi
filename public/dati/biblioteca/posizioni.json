@@ -11348,5 +11348,44 @@
   "spiegazione": "Da6 (oppure Cd1). È la posizione gemella con la Torre nera in d8 invece che in e6, dietro al pedone d5. Ora b5? è prematura: c5! dxc5 bxc5 e i pedoni neri avanzano con d4, mentre il pedone debole che il Bianco cercava non c'è più (circa +0,2). Meglio aumentare prima la pressione con Da6, contro a7 e c6 (circa +0,65), e spingere b5 quando c5 non funziona più.",
   "gemello": "carlsbad-piano-c",
   "fonte": "Posizione (fatto) da una partita magistrale, con la variante del caso gemello costruita per il progetto; valutazioni verificate con Stockfish 16 (profondità 24) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "calcolo-misto-1",
+  "fen": "4r1k1/2p2ppp/r7/P1QpP3/PN4bq/2P5/5PPP/R3R1K1 b - - 2 23",
+  "titolo": "Che cosa giocheresti? (1)",
+  "tema": "calcoloMisto",
+  "livello": 5,
+  "mosse_giuste": [
+   "a6h6"
+  ],
+  "soluzione": "a6h6 h2h3 g4h3",
+  "spiegazione": "Th6. La Torre a6 è attaccata dal Cavallo e va spostata, ma tra le case possibili una sola aiuta l'attacco: da h6 minaccia Dxh2+ Rf1 Dh1 matto. Se il Bianco gioca h3, l'Alfiere si sacrifica in h3 e l'attacco continua (circa −2,3). Tg6 o Tae6 salvano la Torre ma lasciano al Bianco il tempo di difendersi (circa +3).",
+  "fonte": "Posizione (fatto) da una partita online, database con licenza libera; valutazioni verificate con Stockfish (profondità 22) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "calcolo-misto-2",
+  "fen": "5r2/1pk5/p7/4pB2/8/2q2Q2/2P3PP/3R3K b - - 5 31",
+  "titolo": "Che cosa giocheresti? (2)",
+  "tema": "calcoloMisto",
+  "livello": 4,
+  "mosse_giuste": [
+   "c3f3"
+  ],
+  "soluzione": "c3f3 g2f3 f8f5",
+  "spiegazione": "Dxf3. Il Nero ha un pezzo in meno, ma l'Alfiere f5 è attaccato dalla Torre e difeso solo dalla Donna. Dopo Dxf3 gxf3 Txf5 resta un finale di Torre in parità. Le altre mosse lasciano il pezzo in meno: dopo Dc6 Dxc6+ Rxc6 il Bianco ha il tempo di difendere l'Alfiere con g4 (circa +5,5).",
+  "fonte": "Posizione (fatto) da una partita online, database con licenza libera; valutazioni verificate con Stockfish (profondità 22) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "calcolo-misto-3",
+  "fen": "r5k1/pp1nq1pp/1n5r/2bPNR2/2P5/1P6/PB2Q1PP/R3N2K b - - 0 20",
+  "titolo": "Che cosa giocheresti? (3)",
+  "tema": "calcoloMisto",
+  "livello": 4,
+  "mosse_giuste": [
+   "h6h2"
+  ],
+  "soluzione": "h6h2 h1h2 e7h4",
+  "spiegazione": "Txh2+. Il Re bianco in h1 non ha case di fuga, la colonna h è aperta, l'Alfiere c5 controlla g1 e la Donna può arrivare in h4. Dopo Txh2+ Rxh2 Dh4 è matto. Riprendere in d5 con il Cavallo è sensato ma lento (circa +1,9).",
+  "fonte": "Posizione (fatto) da una partita online, database con licenza libera; valutazioni verificate con Stockfish (profondità 22) e controllate con chess.js. Spiegazione scritta per il progetto."
  }
 ]

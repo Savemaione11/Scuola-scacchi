@@ -38,7 +38,7 @@ export const CATEGORIE = [
     ] },
   { id: 'calcolo', emoji: '🧠', nome: 'Calcolo', colore: '#a3c862', fase: 'base',
     breve: 'Scacchiera a mente e combinazioni lunghe',
-    temi: [['Combinazioni lunghe', ['long', 'veryLong']]] },
+    temi: [['Combinazioni lunghe', ['long', 'veryLong']], ['Senza tema annunciato', ['calcoloMisto']]] },
 ];
 
 /* I Puzzle hanno una voce propria nel menu principale (#puzzle): su misura, del giorno, test d'ingresso, per tema. */
@@ -104,6 +104,7 @@ export const SPIEGA = {
   rookEndgame: 'I finali più frequenti: Torre attiva, Re vicino ai pedoni.',
   pianoCarlsbad: 'Rottura in e4 o spinta b5? Prima guarda che cosa fanno i pezzi avversari quando la struttura si apre.',
   difesaPeggiore: 'Una sola mossa salva la partita: scegli la posizione di patta e la casa da cui ci arrivi in tempo.',
+  calcoloMisto: 'Nessun tema annunciato: combinazione, mossa tranquilla o cambio? Prima guarda che cosa è attaccato e come sta il Re.',
   cambioTorri: 'Cambiare le Torri o tenerle? Conta il finale di pedoni, e un solo tempo può decidere.',
   bishopEndgame: 'Alfiere buono e cattivo, case del colore giusto.',
   knightEndgame: 'Il Cavallo è lento: conta bene le mosse per arrivare in tempo.',
