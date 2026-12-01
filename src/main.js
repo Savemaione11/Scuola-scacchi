@@ -16,6 +16,7 @@ import "./styles/tema.css";
 import {img3d,ICONE_3D,icoLinea,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {apertura} from "./core/apertura.js";
+import {logoSvg} from "./core/logo.js";
 import {avviaOffline} from "./core/offline.js";
 import {avviso} from "./core/avviso.js";
 import {avviaSinc} from "./core/sinc.js";
@@ -171,6 +172,7 @@ avviaOffline(avviso);
 /* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
 avviaSinc((chiavi,motivo)=>{avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
 window.addEventListener("hashchange",route);
+{const mk=document.querySelector(".brand .mk");if(mk)mk.innerHTML=logoSvg();}
 apertura();
 route();
 benvenuto();

@@ -18,7 +18,7 @@ export function benvenuto(){
   /* dopo il benvenuto si arriva sempre su Oggi: la scelta del passo 2 decide che cosa Oggi propone per primo */
   const meta="#home";
   const prima=()=>{
-    d.innerHTML=`<div class="bv-box">${punti(1)}${img3d("scuola","bv-i")}<h1 id="bvT">Benvenuto in Chesso</h1>
+    d.innerHTML=`<div class="bv-box">${punti(1)}${img3d("scuola","bv-i")}<h1 id="bvT">Benvenuto in Chess.o</h1>
       <p>Si impara dalle basi, a piccoli passi, e si ripassa al momento giusto. È gratis e funziona anche senza Internet.</p>
       <form id="bvF"><label for="bvN">Come ti chiami? <span class="muted">(facoltativo)</span></label><input id="bvN" autocomplete="given-name" maxlength="30" placeholder="Il tuo nome" value="${esc(store.get("profilo.nome",""))}">
       <button class="btn pri big" type="submit">Avanti</button></form>

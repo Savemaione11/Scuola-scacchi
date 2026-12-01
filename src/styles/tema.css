@@ -414,23 +414,25 @@ details.cap[open]{border-color:var(--line)}
 
 /* ================= Chesso: apertura, colore delle aree, percorso della Scuola ================= */
 :root{--a-home:#b8862b;--a-gioca:#4f8a3c;--a-scuola:#1c5c9c;--a-allenamento:#b5523b;--a-puzzle:#c9692c;--a-biblioteca:#7a4f86;--a-profilo:#4d6b7a}
-/* ogni area ha il suo colore, solo sull'icona: nel menu, nella barra e nel foglio «Altro» */
-[data-area=home] .ni{color:var(--a-home)!important}[data-area=gioca] .ni{color:var(--a-gioca)!important}
-[data-area=scuola] .ni{color:var(--a-scuola)!important}[data-area=allenamento] .ni{color:var(--a-allenamento)!important}
-[data-area=puzzle] .ni{color:var(--a-puzzle)!important}[data-area=biblioteca] .ni{color:var(--a-biblioteca)!important}
-[data-area=profilo] .ni{color:var(--a-profilo)!important}
+/* icone neutre; solo la voce dove ti trovi prende il colore della sua area */
+.sidenav a .ni,.bottomnav a .ni,.bn-foglio a .ni{color:var(--muted)!important}
+.on[data-area=home] .ni{color:var(--a-home)!important}.on[data-area=gioca] .ni{color:var(--a-gioca)!important}
+.on[data-area=scuola] .ni{color:var(--a-scuola)!important}.on[data-area=allenamento] .ni{color:var(--a-allenamento)!important}
+.on[data-area=puzzle] .ni{color:var(--a-puzzle)!important}.on[data-area=biblioteca] .ni{color:var(--a-biblioteca)!important}
+.on[data-area=profilo] .ni{color:var(--a-profilo)!important}
 
 /* apertura */
 .ap{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .25s ease-out}
 .ap.via{opacity:0}
-.ap-c{display:grid;justify-items:center;gap:18px}
-.ap-sq{position:relative;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px #5e3b22,0 10px 26px rgba(39,35,29,.3);animation:ap-sq .35s cubic-bezier(.23,1,.32,1) backwards}
-.ap-sq .ch{background:var(--sq-light)}.ap-sq .sc{background:var(--sq-dark)}
-.ap-n{position:absolute;width:44px;height:44px;left:0;top:88px;animation:ap-salto .55s .3s cubic-bezier(.5,0,.25,1) forwards}
-.ap-t{font:700 34px/1 var(--font-display);color:var(--fg);letter-spacing:.01em;animation:ap-t .4s .75s ease-out backwards}
-@keyframes ap-sq{from{opacity:0;transform:scale(.9)}}
-@keyframes ap-salto{0%{transform:translate(0,0)}55%{transform:translate(22px,-62px) scale(1.12)}100%{transform:translate(44px,-88px)}}
-@keyframes ap-t{from{opacity:0;transform:translateY(6px)}}
+.ap-c{position:relative;padding:80px 20px 40px}
+.ap-t{display:block;font:700 clamp(52px,15vw,84px)/1 var(--font-display);color:var(--fg);letter-spacing:.01em;white-space:nowrap}
+.ap-t span{display:inline-block;transform-origin:50% 100%}
+.ap-t .ap-o{color:var(--accent)}
+.ap-x{position:absolute;left:0;top:0}
+.ap-y{display:block}
+.ap-x,.ap-y{will-change:transform}
+.ap-p{display:block;width:clamp(56px,16vw,88px);height:auto;opacity:0;transform-origin:50% 88%;filter:drop-shadow(0 3px 2px rgba(39,35,29,.25))}
+.ap-t i,.brand .nome b{font-style:normal;color:var(--accent)}
 
 /* percorso della Scuola */
 .caps.percorso{gap:22px}
@@ -479,3 +481,7 @@ a.nd:hover .nd-c{filter:brightness(1.06)}
   .nd-t b{font-size:14px}
   .pc-tt p{display:none}
 }
+
+/* marchio nella barra laterale: il logo pedone-water */
+.brand .mk{display:grid;place-items:center}
+.brand .mk .logo{width:34px;height:34px}
