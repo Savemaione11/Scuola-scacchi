@@ -17,7 +17,7 @@ for(const a of A){
     if(b.t!=="dia")continue;
     const v=new Chess().validate_fen(b.x.fen);
     if(!v.valid){console.error(`✗ ${a.id}: FEN non valida (${v.error}) ${b.x.fen}`);errori++;continue}
-    try{const s=leggiDiagramma(b.x);lavori.push({id:a.id,d:b.x,fine:s.finale.fen(),san:s.pos.slice(1).map(p=>p.san).join(" ")})}
+    try{(b.x.varianti||[0]).forEach((_,v)=>{const s=leggiDiagramma(b.x,v);lavori.push({id:a.id,d:b.x,fine:s.finale.fen(),san:s.pos.slice(1).map(p=>p.san).join(" ")})})}
     catch(e){console.error(`✗ ${a.id}: ${e.message}`);errori++}
   }
 }

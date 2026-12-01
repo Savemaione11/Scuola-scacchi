@@ -6,6 +6,8 @@
      !> Etichetta: testo    riquadro di avvertimento (errori tipici)
      - voce                 elenco (una voce per riga)
      @ FEN | mosse | testo  diagramma: mosse in notazione SAN inglese, ognuna seguita se serve da {commento}
+                            «?» prima delle mosse = domanda: la soluzione resta nascosta finché non la si chiede;
+                            «mosse // altre mosse» = confronto fra varianti (una linguetta per variante).
    Lo stesso modulo lo usa strumenti/verifica-biblioteca.mjs per controllare le posizioni. */
 import {Chess} from "chess.js";
 
@@ -27,20 +29,24 @@ export function blocchi(t){
 
 /* «FEN | Nf3 {commento} Nc6 | didascalia» → {fen, mosse:[{san,nota}], didascalia, lato} */
 export function diagramma(s){
-  const [fen,mosse="",...resto]=s.split("|").map(x=>x.trim());
-  const out=[];const re=/\{([^}]*)\}|(\S+)/g;let m;
-  while((m=re.exec(mosse))){
-    if(m[1]!==undefined){if(out.length)out[out.length-1].nota=m[1].trim();else out.inizio=m[1].trim()}
-    else if(!/^\d+\.+$/.test(m[2]))out.push({san:m[2].replace(/^\d+\.+/,""),nota:""});
-  }
-  return {fen,mosse:out,inizio:out.inizio||"",didascalia:resto.join("|"),lato:fen.split(" ")[1]==="b"?"b":"w"};
+  const [fen,campo="",...resto]=s.split("|").map(x=>x.trim());
+  let testo=campo,domanda=false;
+  if(/^\?(\s|$)/.test(testo)){domanda=true;testo=testo.slice(1).trim()}
+  const linea=mosse=>{const out=[];const re=/\{([^}]*)\}|(\S+)/g;let m;
+    while((m=re.exec(mosse))){
+      if(m[1]!==undefined){if(out.length)out[out.length-1].nota=m[1].trim();else out.inizio=m[1].trim()}
+      else if(!/^\d+\.+$/.test(m[2]))out.push({san:m[2].replace(/^\d+\.+/,""),nota:""});
+    }
+    return out};
+  const righe=testo.split(/\s\/\/\s/).map(linea),out=righe[0];
+  return {fen,mosse:out,inizio:out.inizio||"",varianti:righe.length>1?righe:null,domanda,didascalia:resto.join("|"),lato:fen.split(" ")[1]==="b"?"b":"w"};
 }
 
 /* Posizioni dopo ogni mossa; errore se una mossa non è legale. */
-export function leggiDiagramma(d){
-  const g=new Chess(d.fen);
-  const pos=[{fen:g.fen(),ultima:null,san:"",num:"",nota:d.inizio}];
-  for(const m of d.mosse){
+export function leggiDiagramma(d,v=0){
+  const g=new Chess(d.fen),mosse=d.varianti?d.varianti[v]:d.mosse;
+  const pos=[{fen:g.fen(),ultima:null,san:"",num:"",nota:mosse.inizio||d.inizio}];
+  for(const m of mosse){
     const fenPrima=g.fen().split(" "),num=fenPrima[5]+(fenPrima[1]==="w"?".":"...");
     const r=g.move(m.san,{sloppy:true});
     if(!r)throw new Error(`mossa illegale ${m.san} in ${d.fen}`);

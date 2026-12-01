@@ -2867,7 +2867,8 @@
   "note": {
    "96": "Un errore pesante: dopo 48...Ta7 passa in vantaggio il Bianco (circa 6,5 pedoni). Meglio era Txg7, con la continuazione Rd2 e3+ Re2: il Nero avrebbe tenuto la posizione migliore.",
    "97": "Un errore pesante: dopo 49.Rc4 passa in vantaggio il Nero (circa 7,3 pedoni). Meglio era Txa7, con la continuazione h5 gxh5 c4: il Bianco avrebbe tenuto la posizione migliore.",
-   "98": "Un errore pesante: dopo 49...Ta4+ passa in vantaggio il Bianco (circa 0,3 pedoni). Meglio era Txg7, con la continuazione a4 e3 Rd3: il Nero avrebbe tenuto la posizione migliore."
+   "98": "Un errore pesante: dopo 49...Ta4+ passa in vantaggio il Bianco (circa 0,3 pedoni). Meglio era Txg7, con la continuazione a4 e3 Rd3: il Nero avrebbe tenuto la posizione migliore.",
+   "95": "Trascrizione dubbia: così com'è, dopo 48.Txg7 il Nero potrebbe riprendere con Txg7, perché la sua Torre è in b7 sulla stessa traversa. Le mosse di questo tratto vanno prese con cautela; la voce sulle partite modello usa la variante del motore."
   },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
