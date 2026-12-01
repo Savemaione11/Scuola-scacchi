@@ -114,7 +114,7 @@ function renderMap(app){
     const verifica=!haVerifica(c)?'':bl?`<p class="vf muted">Si sblocca superando la <a href="#scuola/verifica-${prec.n}">verifica del capitolo ${prec.n}</a>.</p>`
       :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} domande dalle lezioni, da ${Math.ceil(QUESTE*SOGLIA)} giuste${succ?` per sbloccare il capitolo ${succ.n}`:' per completare il percorso'}${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
-    return `<section class="pc${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}" style="--pc:${col}" id="cap-${c.n}">
+    return `<section class="tp${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}" style="--pc:${col}" id="cap-${c.n}">
       <header class="pc-h"><span class="pc-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span><span class="pc-tt"><small>Capitolo ${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></span><b class="pc-c">${ok}/${c.u.length}</b></header>
       <div class="pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl,col)).join('')}</ol></div>${verifica}</section>`;
   };

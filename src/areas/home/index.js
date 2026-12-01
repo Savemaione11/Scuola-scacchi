@@ -32,6 +32,8 @@ function settimana(giorni){
   for(let i=0;i<7;i++){const k=d.toISOString().slice(0,10);out.push({k,on:giorni.includes(k),oggi:k===oggi(),l:d.toLocaleDateString("it-IT",{weekday:"narrow"})});d.setDate(d.getDate()+1)}
   return out;
 }
+/* la fiamma dei giorni di fila, disegnata come le figurine: contorno scuro, fuoco arancio, cuore giallo */
+const FIAMMA=`<svg class="fiamma" viewBox="0 0 24 24" aria-hidden="true"><path class="f-fuori" d="M12 2.5c.8 3.6 5.8 6 5.8 11.3A5.8 5.8 0 0 1 12 19.6a5.8 5.8 0 0 1-5.8-5.8c0-2.8 1.6-4.6 2.5-6.6 1.1 1.6 1.7 2.3 2.3 2.8.4-2.9-.1-5.5 1-7.5z"/><path class="f-dentro" d="M12 18.2a3 3 0 0 1-3-3c0-2 1.9-2.9 3-4.9 1.1 2 3 2.9 3 4.9a3 3 0 0 1-3 3z"/></svg>`;
 const hashGiorno=()=>{let h=0;for(const c of oggi())h=(h*31+c.charCodeAt(0))>>>0;return h};
 
 let vivo=false;
@@ -43,6 +45,7 @@ export function mount(el){
   const saluto=h<5?"Buonanotte":h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
   const nome=store.get("profilo.nome","");
   let data=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});data=data[0].toUpperCase()+data.slice(1);
+  const mese=new Date().toLocaleDateString("it-IT",{month:"short"}).replace(".","");
   const {n:giorni,giorni:elenco}=serie();
   const prossima=prossimaUnita(progress);
   const unita=prossima?TUTTE.find(u=>u.id===prossima.id):null;
@@ -57,7 +60,14 @@ export function mount(el){
   const titolo=unita?unita.nome:vf?vf.titolo:"Hai finito tutte le lezioni";
   const dove=unita?`Lezione ${unita.num} · ${unita.capitolo}`:vf?`Capitolo ${vf.cap} · ${vf.capitolo}`:"Ripassa e allenati per non perdere la mano";
   el.innerHTML=`<div class="og">
-   <header class="og-testa"><h1>Oggi</h1><p>${data}<span aria-hidden="true"> · </span><span class="og-fila" title="Giorni consecutivi in cui hai aperto la scuola"><span data-conta>${giorni}</span> ${giorni===1?"giorno":"giorni"} di fila</span></p></header>
+   <header class="og-testa">
+    <div class="og-cal" aria-hidden="true"><span>${mese}</span><b>${new Date().getDate()}</b></div>
+    <div class="og-ciao"><h1>${saluto}${nome?`, ${esc(nome)}`:""}</h1><p>${data}</p></div>
+    <div class="og-serie${giorni>1?" accesa":""}" title="Giorni consecutivi in cui hai aperto l'app">
+     <span class="og-serie-n">${FIAMMA}<b data-conta>${giorni}</b></span><span class="og-serie-t">${giorni===1?"giorno":"giorni"}<br>di fila</span>
+     <span class="og-sett" aria-hidden="true">${settimana(elenco).map(x=>`<i class="${x.on?"on":""}${x.oggi?" oggi":""}">${x.on?FIAMMA:""}<small>${x.l}</small></i>`).join("")}</span>
+    </div>
+   </header>
    ${primoPasso(fatte)}
    <div class="og-griglia">
     <div class="og-col">
