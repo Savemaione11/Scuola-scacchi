@@ -10988,6 +10988,117 @@
   "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 26-30) e controllato con chess.js. Spiegazione scritta per il progetto."
  },
  {
+  "id": "torre-alfiere-angolo",
+  "fen": "7k/8/5K2/8/8/2b5/R7/8 w - - 0 1",
+  "titolo": "Torre contro Alfiere: l'angolo sbagliato",
+  "tema": "rookEndgame",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "f6g6"
+  ],
+  "soluzione": "f6g6",
+  "spiegazione": "Rg6! minaccia Ta8 matto. Il Re nero è nell'angolo scuro con un Alfiere scuro: l'Alfiere non può coprire g8 né parare gli scacchi sull'ottava traversa, e il Bianco dà matto in tre mosse. Con un Alfiere chiaro la stessa posizione sarebbe patta.",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (matto in 3) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "promozione-infilata",
+  "fen": "8/7P/8/8/6K1/2k5/p7/8 b - - 0 1",
+  "titolo": "Promuovere subito? Re nero in c3",
+  "tema": "queenEndgame",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "c3c2",
+   "c3b2"
+  ],
+  "soluzione": "c3b2",
+  "spiegazione": "Rb2 (o Rc2): prima si toglie il Re dalla grande diagonale. Su a1=D? il Bianco risponde h8=D+ e prende la Donna nera per infilata. Dopo Rb2 h8=D+ Rb1 il pedone in seconda traversa e il Re bianco lontano bastano per la patta.",
+  "gemello": "promozione-diagonale",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "promozione-diagonale",
+  "fen": "8/7P/8/8/6K1/3k4/p7/8 b - - 0 1",
+  "titolo": "Promuovere subito? Re nero in d3",
+  "tema": "queenEndgame",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "a2a1q"
+  ],
+  "soluzione": "a2a1q",
+  "spiegazione": "a1=D! La nuova Donna controlla h8 lungo la diagonale libera: il pedone bianco non può promuovere e il Nero vince. Con il Re in c3 la stessa mossa perderebbe, perché il Re chiuderebbe la diagonale.",
+  "gemello": "promozione-infilata",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "bivio-spassky-petrosian",
+  "fen": "4r1k1/1b2q1pp/p7/Pp1p1p2/2rPBP1P/3QP1P1/3N1K2/R3R3 b - - 0 37",
+  "titolo": "Spassky–Petrosian 1969: con quale pedone riprendere?",
+  "tema": "middlegame",
+  "livello": 4,
+  "mosse_giuste": [
+   "f5e4"
+  ],
+  "soluzione": "f5e4",
+  "spiegazione": "fxe4! tiene il pedone d5 a sostegno della Torre in c4, che resta un avamposto: il Nero è in vantaggio di circa un pedone. Con dxe4? la Torre perderebbe l'appoggio e il Cavallo bianco la catturerebbe.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "bivio-karpov-parma",
+  "fen": "2r5/2q2pkp/p3r1p1/2pRp3/1P6/P2QP2P/6P1/2R3K1 w - - 0 33",
+  "titolo": "Karpov–Parma 1970: prendere il pedone o entrare?",
+  "tema": "middlegame",
+  "livello": 4,
+  "mosse_giuste": [
+   "d5d7"
+  ],
+  "soluzione": "d5d7",
+  "spiegazione": "Td7! porta la Torre in settima e attacca Donna e f7: circa +2,5. Prendere subito con bxc5 vale solo +0,5, perché lascia al Nero il tempo di riorganizzarsi.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "bivio-rubinstein-alekhine",
+  "fen": "8/p2k4/1p4p1/1r1p2K1/3P1P2/R3P3/8/8 w - - 0 58",
+  "titolo": "Rubinstein–Alekhine 1911: quale pedone prima?",
+  "tema": "rookEndgame",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "a3a7"
+  ],
+  "soluzione": "a3a7",
+  "spiegazione": "Txa7+! prende il pedone con scacco, e g6 resta comunque in presa: circa +4. Prendendo prima g6, il Nero risponde a5 e il suo passato diventa veloce (circa +0,7).",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "bivio-diez-korchnoi",
+  "fen": "r3r1k1/p1q1b1pp/2pp1p2/4p3/2N1R3/1P6/PBPQ1PPP/3R2K1 b - - 0 19",
+  "titolo": "Diez del Corral–Korchnoi 1968: aspettare o rompere?",
+  "tema": "defensiveMove",
+  "livello": 4,
+  "mosse_giuste": [
+   "d6d5"
+  ],
+  "soluzione": "d6d5",
+  "spiegazione": "d5! Il pedone debole diventa un'arma: attacca Cavallo e Torre insieme e libera il gioco del Nero, che tiene l'equilibrio. Con mosse d'attesa il Bianco aumenterebbe la pressione su d6 e otterrebbe oltre tre pedoni di vantaggio.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "bivio-geller-kotov",
+  "fen": "r4bk1/1bq2pp1/p2p4/3P1NpQ/1np5/8/PB3PPP/4R1K1 w - - 0 26",
+  "titolo": "Geller–Kotov 1955: sacrificare o portare un pezzo?",
+  "tema": "kingsideAttack",
+  "livello": 4,
+  "mosse_giuste": [
+   "e1e3"
+  ],
+  "soluzione": "e1e3",
+  "spiegazione": "Te3! porta la Torre verso g3 o h3 prima di colpire: circa +4. Il sacrificio immediato Axg7 vale solo la parità, perché con due pezzi all'attacco il Nero si difende.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
   "id": "difesa-peggiore-a",
   "fen": "R7/P4k2/8/2K5/8/8/8/r7 b - - 0 1",
   "titolo": "Pedone di Torre: Re nero in f7",
