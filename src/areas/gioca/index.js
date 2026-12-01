@@ -10,7 +10,8 @@ import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
 import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
 import { rivedi, temiRicorrenti, CLASSI, classifica } from "./review.js";
 import { lezionePerTema } from "./temi.js";
-import { leggiPgn, daLichess, daChessCom, esportaPgn } from "./importa.js";
+import { leggiPgn, leggiPgnMulti, daLichess, daChessCom, esportaPgn, scaricaFile } from "./importa.js";
+import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { interroga as interrogaTb, inverti as invertiTb } from "./tablebase.js";
@@ -75,6 +76,7 @@ export function mount(root, ctx) {
   const [a, id] = String(ctx?.sub || "").split("/");
   // #gioca/online/<codice>: partita con un amico (il link che si manda)
   if (a === "online" && id) return apriOnline(el, decodeURIComponent(id), depOnline());
+  if (a === "studio" && id) { const s = studi().find((x) => x.id === decodeURIComponent(id)); if (s) { history.replaceState(null, "", "#gioca"); return studia(s); } }
   if (a === "rivedi" && id) { const p = partite().find((x) => x.id === decodeURIComponent(id)); if (p) { history.replaceState(null, "", "#gioca"); return apriRevisione(p); } }
   menu();
 }
@@ -129,9 +131,11 @@ function menu(rich = null) {
       </div>
       <div class="panel">
         <h2>Le tue partite</h2>
-        ${salvate.length ? `<div class="lista">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`}
+        ${salvate.length ? `<div class="lista" id="tue">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>
+        <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte (${salvate.length})</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`}
       </div>
     </div>
+    ${studi().length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista">${studi().map((x) => rigaStudio(x)).join("")}</div></div>` : ""}
     ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
     ${htmlSfida(TEMPI)}
     <details class="panel" id="importa">
@@ -140,9 +144,9 @@ function menu(rich = null) {
         <div><div class="etich" style="margin-top:0">Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
         <div><div class="etich" style="margin-top:0">Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>
       </div>
-      <div class="etich">Oppure incolla un PGN</div>
+      <div class="etich">Oppure un PGN: incollalo qui o apri un file (anche con molte partite)</div>
       <textarea id="pgn" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
-      <div class="actions"><button class="btn" id="b-pgn">Analizza il PGN</button></div>
+      <div class="actions"><button class="btn" id="b-pgn">Leggi il PGN</button><label class="btn g-file">Apri un file PGN<input type="file" id="f-pgn" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label></div>
       <p class="errore-msg" id="err" role="alert"></p>
       <div class="lista" id="trovate"></div>
     </details>
@@ -204,14 +208,57 @@ function menu(rich = null) {
     if (sc.partenza !== "inizio" && !sc.fen) { $("#fen")?.focus(); return; }
     nuovaPartita(sc);
   };
-  el.querySelectorAll("[data-riv]").forEach((b) => b.onclick = () => { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); });
+  $(".gioca").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-riv]"); if (b) { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); return; }
+    const st = e.target.closest("[data-studio]"); if (st) { const s = studi().find((x) => x.id === st.dataset.studio); if (s) studia(s); }
+  });
+  $("#tutte")?.addEventListener("click", (e) => { $("#tue").innerHTML = partite().map((p) => voce(p)).join(""); e.currentTarget.remove(); });
+  $("#pgn-tutte")?.addEventListener("click", () => {
+    const rv = revisioni();
+    scaricaFile(`chess-o-partite-${new Date().toISOString().slice(0, 10)}.pgn`, partite().map((p) => esportaPgn(p, p.risultato, rv[p.id] || null)).join("\n"));
+  });
+  $("#f-pgn").addEventListener("change", async (e) => {
+    const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
+    if (f.size > 5e6) { $("#err").textContent = "Il file è troppo grande: dividilo in file più piccoli."; return; }
+    mostraPgn(await f.text());
+  });
   $("#b-li").onclick = () => cerca("lichess");
   $("#b-cc").onclick = () => cerca("chesscom");
-  $("#b-pgn").onclick = () => {
-    const p = leggiPgn($("#pgn").value);
-    if (!p) { $("#err").textContent = "Non riesco a leggere questo PGN. Controlla di aver incollato tutta la partita."; return; }
-    apriRevisione({ ...p, id: "pgn-" + Date.now(), origine: "PGN" });
+  $("#b-pgn").onclick = () => mostraPgn($("#pgn").value);
+}
+
+/* PGN incollato o da file: una partita si apre subito, più partite si elencano e si possono salvare tutte. */
+function mostraPgn(testo) {
+  const err = $("#err"), out = $("#trovate"); err.textContent = ""; out.innerHTML = "";
+  const { partite: L, scartate } = leggiPgnMulti(testo);
+  if (!L.length) { err.textContent = "Non riesco a leggere questo PGN. Controlla di aver incollato tutta la partita."; return; }
+  const ora = Date.now();
+  imp = L.map((p, i) => ({ ...p, id: `pgn-${ora}-${i}`, origine: "PGN" }));
+  if (imp.length === 1) return apriRevisione(imp[0]);
+  const MAXP = 40;
+  out.innerHTML = `<p class="nota">${imp.length} partite nel PGN${scartate ? `, ${scartate} non leggibili` : ""}.${imp.length > MAXP ? ` Ne mostro e salvo le prime ${MAXP}.` : ""}</p>
+    <div class="actions"><button class="btn pri" id="salva-imp">Salva tutte nelle tue partite</button></div>`
+    + imp.slice(0, MAXP).map((p, i) => `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.data)} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse</small></div><button class="btn" data-i="${i}">Analizza</button></div>`).join("");
+  out.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => apriRevisione(imp[+b.dataset.i]));
+  $("#salva-imp").onclick = (e) => {
+    const gia = new Set(partite().map((p) => p.bianco + "|" + p.nero + "|" + p.mosse.join("")));
+    const nuove = imp.slice(0, MAXP).filter((p) => !gia.has(p.bianco + "|" + p.nero + "|" + p.mosse.join(""))).map((p) => ({ ...p, mio: indovinaColore(p) || undefined }));
+    store.set("gioca.partite", [...nuove, ...partite()].slice(0, MAXP));
+    e.currentTarget.disabled = true;
+    e.currentTarget.textContent = nuove.length ? `Salvate ${nuove.length === 1 ? "una partita" : nuove.length + " partite"}` : "Erano già tutte salvate";
+    if (nuove.length && partite().length >= MAXP) out.insertAdjacentHTML("afterbegin", `<p class="nota">Si tengono le ultime ${MAXP} partite: le più vecchie sono uscite dall'elenco.</p>`);
   };
+}
+
+/* Posizione da studiare: si torna alla revisione da cui si è arrivati, oppure al menu. */
+function studia(s, partita = null) {
+  const t = ++token;
+  apriStudio(s, {
+    el, layout: (tit) => layoutPartita(tit), motore: getMotore, vivo: () => vivi(t),
+    maia: (fen) => rete(livelloUtente()).then((n) => probabilita(n, new Chess(fen), null)),
+    indietro: () => (partita ? apriRevisione(partita) : menu()),
+    giocaDa: (fen, colore) => nuovaPartita({ colore, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen, titolo: "Posizione da studiare", tempo: "inf" }),
+  });
 }
 
 function corsoHtml() {
@@ -757,10 +804,12 @@ function mostraRevisione(R, t) {
     ${ric.length ? `<h2 style="margin-top:18px">Errori ricorrenti in questa partita</h2><div class="lista">${ric.map((x) => rigaTema(x, "in questa partita")).join("")}</div>` : ""}
     <div class="riga" style="margin-top:14px"><label class="nota">Confronta con un giocatore di circa
       <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select> punti</label>
-      <button class="btn" id="pgn">Copia il PGN</button></div>`;
+      ${tendina("PGN", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il file PGN</button>`, "dx")}</div>`;
   $("#liv").onchange = (e) => { R.liv = +e.target.value; store.set("gioca.livello", R.liv); };
   p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); $("#dett")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
-  $("#pgn").onclick = async () => { try { await navigator.clipboard.writeText(esportaPgn(R.partita, R.partita.risultato)); $("#pgn").textContent = "Copiato"; } catch { $("#pgn").textContent = "Non riesco a copiare"; } };
+  const testoPgn = () => esportaPgn(R.partita, R.partita.risultato, rev);
+  $("#pgn").onclick = async () => { try { await navigator.clipboard.writeText(testoPgn()); $("#pgn").textContent = "Copiato"; } catch { $("#pgn").textContent = "Non riesco a copiare"; } };
+  $("#pgn-f").onclick = () => scaricaFile(`${[R.partita.bianco, R.partita.nero].join("-").replace(/[^\wÀ-ÿ-]+/g, "_")}${R.partita.data ? "-" + R.partita.data : ""}.pgn`, testoPgn());
   // grafico
   $("#sotto").innerHTML = grafico(rev);
   $("#sotto svg").addEventListener("click", (e) => {
@@ -846,11 +895,16 @@ function dettaglio(R, t) {
     </div>
     <div class="actions">
       ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))} è meglio?</button>` : `<button class="btn" id="perche">Perché è una buona mossa?</button>`}
-      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la mossa migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="daqui">Gioca da qui contro il computer</button>`, "dx")}
+      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la mossa migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="studia">Salva questa posizione da studiare</button><button type="button" id="daqui">Gioca da qui contro il computer</button>`, "dx")}
     </div>
     <div class="spiega" id="spiega" aria-live="polite"></div>`;
   $("#perche").onclick = () => chiediPerche(R, p, t);
   $("#mostra")?.addEventListener("click", () => { R.vista = "prima"; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = [[p.migliore.slice(0, 2), p.migliore.slice(2, 4)]]; R.board.render(); });
+  $("#studia").onclick = () => {
+    const origine = { id: R.partita.id, titolo: `${R.partita.bianco} – ${R.partita.nero}`, mossa: `${num}${it(p.san)}` };
+    moduloSalva($("#spiega"), { fen: p.fenPrima, origine, tema: ["errore", "grave", "imprecisione"].includes(p.classe) && p.tema && p.tema !== "generico" ? p.tema : null, apri: (s) => { if (R.annulla) R.annulla.v = true; studia(s, R.partita); } });
+    $("#spiega").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
   $("#daqui").onclick = () => { if (R.annulla) R.annulla.v = true; nuovaPartita({ colore: p.col, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen: p.fenPrima, titolo: "Dalla tua partita", tempo: "inf" }); };
   $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">La scacchiera mostra la posizione prima della mossa. Gioca la mossa che ti interessa: ti spiego come si confronta con quella di Stockfish.</p>`; };
 }
