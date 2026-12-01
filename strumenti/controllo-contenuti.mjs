@@ -173,6 +173,10 @@ const valida=(fen,dove)=>{const v=new Chess().validate_fen(fen);if(!v.valid){seg
 let nDia=0;
 for(const a of A)for(const b of blocchi(a.spiegazione))if(b.t==="dia"){nDia++;if(!valida(b.x.fen,"biblioteca/"+a.id))continue;try{leggiDiagramma(b.x)}catch(e){segnala("4. mosse illegali",`biblioteca/${a.id}: ${e.message}`)}}
 conta("diagrammi Biblioteca",nDia);
+/* rimandi [testo](id) tra voci: l'id deve esistere e non puntare alla voce stessa */
+{const ids=new Set(A.map(a=>a.id));let nl=0;
+for(const a of A)for(const m of a.spiegazione.matchAll(/\[([^\]]+)\]\(([a-z0-9_-]+)\)/g)){nl++;if(!ids.has(m[2]))segnala("4. rimandi a voci inesistenti",`${a.id}: ${m[2]}`);else if(m[2]===a.id)segnala("4. rimandi alla voce stessa",a.id)}
+conta("rimandi tra voci",nl)}
 const uci=(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
 for(const p of P){
   if(!valida(p.fen,"posizione/"+p.id))continue;

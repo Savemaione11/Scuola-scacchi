@@ -25,7 +25,9 @@ const NOMI_TEMA={mateIn1:"Matto in una",mateIn2:"Matto in due",mateIn3:"Matto in
 
 /* Il testo: paragrafi, con le case (e4, Cf3, …) che si accendono sulla scacchiera. */
 const grassetto=h=>h.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
-const conCase=t=>grassetto(esc(t)).replace(/(^|[^\wÀ-ÿ])([RDTAC]?x?)([a-h][1-8])(?![\w])/g,(m,pre,pz,sq)=>`${pre}<button type="button" class="bk-sq" data-sq="${sq}">${pz}${sq}</button>`);
+const caseCliccabili=h=>h.replace(/(^|[^\wÀ-ÿ])([RDTAC]?x?)([a-h][1-8])(?![\w])/g,(m,pre,pz,sq)=>`${pre}<button type="button" class="bk-sq" data-sq="${sq}">${pz}${sq}</button>`);
+/* [testo](id-della-voce) = rimando a un'altra voce della Biblioteca */
+const conCase=t=>grassetto(esc(t)).split(/(\[[^\]]+\]\([a-z0-9_-]+\))/).map(x=>{const m=x.match(/^\[([^\]]+)\]\(([a-z0-9_-]+)\)$/);return m?`<a class="bk-link" href="#biblioteca/a/${m[2]}">${m[1]}</a>`:caseCliccabili(x)}).join("");
 /* Il testo si scrive a blocchi (vedi testo.js): paragrafi, titoli «## », riquadri «> » e «!> », elenchi «- »
    e diagrammi «@ FEN | mosse {commento} | didascalia». */
 const titoloId=(t,i)=>"s"+i+"-"+t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);

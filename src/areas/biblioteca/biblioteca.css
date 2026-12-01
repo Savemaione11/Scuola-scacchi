@@ -125,6 +125,8 @@
 .bk-read{grid-area:read;max-width:68ch}
 .bk-read p{font-size:var(--fs-l);line-height:1.75;margin:0 0 1.1em}
 .bk-read p.first::first-letter{font-family:var(--font-display);float:left;font-size:3.3em;line-height:.9;padding:6px 10px 0 0;color:var(--sc);font-weight:700}
+.bk-link{color:var(--sc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.bk-link:hover{text-decoration-thickness:2px}
 .bk-sq{display:inline;border:0;padding:0 3px;margin:0 -1px;border-radius:4px;font:inherit;font-weight:700;color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,transparent);cursor:pointer}
 .bk-sq:hover{background:color-mix(in srgb,var(--sc) 32%,transparent)}
 .sq.bk-ref::after{content:"";position:absolute;inset:6%;border-radius:50%;border:4px solid var(--sc);box-shadow:0 0 0 3px rgba(0,0,0,.25);pointer-events:none}
