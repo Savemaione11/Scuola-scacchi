@@ -1,6 +1,6 @@
 /* Stili dell'area Aperture: solo variabili di tokens.css. */
 .ap-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 20px}
-.ap-tabs a{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:var(--fs-s);font-weight:500;text-decoration:none}
+.ap-tabs a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:0 16px;font-size:var(--fs-s);font-weight:500;text-decoration:none}
 .ap-tabs a.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .ap-nome{font-family:var(--font-display);font-size:var(--fs-xl);margin:8px 0 2px}
 .ap-eco{font-size:var(--fs-s);color:var(--muted);margin:0 0 12px}
