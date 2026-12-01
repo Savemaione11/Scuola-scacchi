@@ -251,7 +251,7 @@ function disegnaOrologi(S) {
   for (const [sel, c] of [["#ck-me", mio], ["#ck-opp", altro]]) {
     const e = $(sel); if (!e) continue;
     const ms = restante(S, c);
-    e.querySelector(".ct").textContent = st.minuti ? fmt(ms) : "senza tempo";
+    e.querySelector(".ct").textContent = st.minuti ? fmt(ms) : "";
     e.classList.toggle("on", !st.ris && st.completa && st.turno === c);
     e.classList.toggle("low", !!st.minuti && ms < 20000);
   }

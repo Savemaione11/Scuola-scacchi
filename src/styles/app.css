@@ -5,7 +5,10 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.2;margi
 .content h1{font-size:var(--fs-xxl);font-weight:700}
 .h1i{display:inline-block;vertical-align:-.2em;width:1.15em;height:1.15em;margin-right:.35em;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,.sq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,.sq:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* caselle, selezione del testo e cursore nel colore della sezione, non nel blu del browser */
+body{accent-color:var(--accent);caret-color:var(--accent)}
+::selection{background:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--fg)}
 a{color:var(--accent)}
 
 .eyebrow{text-transform:none;letter-spacing:0;font-size:calc(13px*var(--k));font-weight:700;color:var(--muted)}
@@ -492,6 +495,9 @@ p.vf{display:block;margin:0 20px 18px}
 @media (max-width:900px){
   .rc-fab{display:grid;place-items:center;position:fixed;z-index:19;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--fg);box-shadow:var(--ombra-2);cursor:pointer}
   body.focus .rc-fab,body.rc-on .rc-fab{display:none}
+  .rc-fab{transition:transform .2s ease,opacity .2s ease}
+  body.rc-giu .rc-fab{transform:translateY(16px);opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.rc-fab{transition:none}}
 }
 body.rc-on{overflow:hidden}
 .rc-ov{position:fixed;inset:0;z-index:60;background:rgba(10,7,4,.62);display:flex;justify-content:center;align-items:flex-start;padding:9vh 16px 16px}

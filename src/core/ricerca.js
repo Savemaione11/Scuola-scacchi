@@ -196,5 +196,13 @@ export function avviaRicerca(){
     if((e.key==="k"||e.key==="K")&&(e.ctrlKey||e.metaKey)){e.preventDefault();apriRicerca();return}
     if(e.key==="/"&&!scrive&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();apriRicerca()}
   });
-  window.addEventListener("hashchange",()=>chiudi(true));
+  window.addEventListener("hashchange",()=>{chiudi(true);document.body.classList.remove("rc-giu")});
+  /* telefono: la lente si fa da parte mentre si scorre verso il basso (copriva testi e interruttori a destra)
+     e torna appena si risale o si arriva in fondo */
+  let y0=window.scrollY;
+  window.addEventListener("scroll",()=>{
+    const y=window.scrollY,fondo=y+innerHeight>=document.documentElement.scrollHeight-8;
+    if(Math.abs(y-y0)<12&&!fondo)return;
+    document.body.classList.toggle("rc-giu",y>y0&&y>80&&!fondo);y0=y;
+  },{passive:true});
 }

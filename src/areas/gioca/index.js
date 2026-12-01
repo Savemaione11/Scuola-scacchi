@@ -356,7 +356,7 @@ function disegnaOrologi(G) {
   for (const [id, c] of [["#ck-me", mio], ["#ck-opp", altro]]) {
     const e = $(id); if (!e) continue;
     const ms = G.tempo ? G.tempo[c] : null;
-    e.querySelector(".ct").textContent = G.tempo ? fmt(ms) : "senza tempo";
+    e.querySelector(".ct").textContent = G.tempo ? fmt(ms) : "";
     e.classList.toggle("on", !G.finita && turno === c);
     e.classList.toggle("low", !!G.tempo && ms < 20000);
   }
