@@ -10986,5 +10986,123 @@
   "spiegazione": "Rc4! Su Rc6 il Bianco gioca h3: dopo h5 h4 il Nero non ha più mosse di pedone e deve cedere col Re. Il Re bianco entra per b5 o d5 e prende e5. Ogni altra mossa fa solo patta o perde.",
   "gemello": "riserva-pari",
   "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 26-30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-peggiore-a",
+  "fen": "R7/P4k2/8/2K5/8/8/8/r7 b - - 0 1",
+  "titolo": "Pedone di Torre: Re nero in f7",
+  "tema": "difesaPeggiore",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "f7g7"
+  ],
+  "soluzione": "f7g7",
+  "spiegazione": "Rg7. Con il pedone in a7 e la Torre bianca davanti, in a8, il Re nero deve stare in g7 o in h7: da lì controlla h8, la Torre bianca resta chiusa nell'angolo e quella nera dà scacco appena il Re bianco si avvicina. Ogni altra mossa perde: dopo Re7?, per esempio, arriva Th8! e su Txa7 lo scacco Th7+ infila Re e Torre.",
+  "gemello": "difesa-peggiore-b",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish 16 (profondità 30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-peggiore-b",
+  "fen": "R7/P2k4/8/2K5/8/8/8/r7 b - - 0 1",
+  "titolo": "Pedone di Torre: Re nero in d7",
+  "tema": "difesaPeggiore",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "d7c7"
+  ],
+  "soluzione": "d7c7",
+  "spiegazione": "Rc7. È la stessa struttura della posizione con il Re in f7, ma qui il Re nero è dall'altra parte, vicino al pedone, e la casa giusta cambia: Rc7 minaccia Rb7 e la presa del pedone. Ora Th8 non funziona più, perché dopo Txa7 Th7+ Rb8 Txa7 Rxa7 restano solo i Re. Re7? invece perde come nell'altra posizione, per Th8! e l'infilata in h7.",
+  "gemello": "difesa-peggiore-a",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish 16 (profondità 30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-peggiore-c",
+  "fen": "8/8/4k3/8/3K4/4P3/8/8 b - - 0 1",
+  "titolo": "Re e pedone: Re bianco in d4",
+  "tema": "difesaPeggiore",
+  "livello": 3,
+  "esito": "patta",
+  "mosse_giuste": [
+   "e6d6"
+  ],
+  "soluzione": "e6d6",
+  "spiegazione": "Rd6. Il Re nero si mette di fronte a quello bianco e prende l'opposizione: ora tocca al Bianco, e il suo Re non può avanzare senza lasciare passare il Re nero. Ogni altra mossa perde, perché il Re bianco avanza verso le case davanti al pedone e ha ancora la spinta e3-e4 per riprendere l'opposizione.",
+  "gemello": "difesa-peggiore-d",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish 16 (profondità 30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-peggiore-d",
+  "fen": "8/8/4k3/8/2K5/4P3/8/8 b - - 0 1",
+  "titolo": "Re e pedone: Re bianco in c4",
+  "tema": "difesaPeggiore",
+  "livello": 3,
+  "esito": "patta",
+  "mosse_giuste": [
+   "e6e5"
+  ],
+  "soluzione": "e6e5",
+  "spiegazione": "Re5. Con il Re bianco in c4, più lontano, il Nero va subito davanti al pedone. Rd6?, la mossa giusta della posizione gemella, qui perde: Rd4! e l'opposizione è del Bianco, che ha anche la spinta e3-e4 di riserva. Dopo Re5 Rd3 Rd5 e4+ Re5 il Re nero resta davanti al pedone ed è patta.",
+  "gemello": "difesa-peggiore-c",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish 16 (profondità 30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "carlsbad-piano-a",
+  "fen": "r2qr1k1/1p3ppp/p1pb1nn1/3p4/3P4/2NBPP2/PPQ2BPP/3R1RK1 w - - 4 16",
+  "titolo": "Carlsbad: Donna nera in d8",
+  "tema": "pianoCarlsbad",
+  "livello": 5,
+  "mosse_giuste": [
+   "e3e4"
+  ],
+  "soluzione": "e3e4",
+  "spiegazione": "e4. I pezzi bianchi sono pronti per la rottura centrale: la Torre d1 sta dietro al pedone d4, dopo la spinta anche l'Alfiere f2 lo difende e il pedone f3 riprende in e4. Dopo e4 dxe4 fxe4 il Bianco ha il centro e la minaccia e5 contro Alfiere e Cavallo. Il motore dà circa +1,9 per e4 contro +1,1 della mossa successiva. È la posizione di una partita magistrale, in cui il Bianco giocò proprio e4.",
+  "gemello": "carlsbad-piano-b",
+  "fonte": "Posizione (fatto) da una partita magistrale, con la variante del caso gemello costruita per il progetto; valutazioni verificate con Stockfish 16 (profondità 24) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "carlsbad-piano-b",
+  "fen": "r3r1k1/1pq2ppp/p1pb1nn1/3p4/3P4/2NBPP2/PPQ2BPP/3R1RK1 w - - 4 16",
+  "titolo": "Carlsbad: Donna nera in c7",
+  "tema": "pianoCarlsbad",
+  "livello": 5,
+  "mosse_giuste": [
+   "g2g3",
+   "g1h1"
+  ],
+  "soluzione": "g2g3",
+  "spiegazione": "g3 (oppure Rh1). È la posizione gemella con la Donna nera in c7 invece che in d8: Donna e Alfiere d6 puntano insieme su h2, difeso solo dal Re. Dopo e4? arriva Axh2+ e il Nero vince un pedone (circa −0,6 per il Bianco). Prima si para la minaccia con g3 o Rh1 (circa +0,9), e la rottura in e4 potrà arrivare dopo.",
+  "gemello": "carlsbad-piano-a",
+  "fonte": "Posizione (fatto) da una partita magistrale, con la variante del caso gemello costruita per il progetto; valutazioni verificate con Stockfish 16 (profondità 24) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "carlsbad-piano-c",
+  "fen": "4r1k1/p4p1p/1ppqr1pb/3p3n/PP1P4/2NQP2P/2R1NPP1/1R4K1 w - - 4 25",
+  "titolo": "Carlsbad: Torre nera in e6",
+  "tema": "pianoCarlsbad",
+  "livello": 5,
+  "mosse_giuste": [
+   "b4b5"
+  ],
+  "soluzione": "b4b5",
+  "spiegazione": "b5. L'attacco di minoranza è pronto: a4 sostiene la spinta, le Torri bianche sono sulle colonne b e c e il Cavallo c3 attacca d5. Se il Nero risponde c5, dopo dxc5 bxc5 Cxd5 il pedone d5 cade, perché nessuna Torre nera lo difende da dietro. Il motore dà circa +1,0 per b5 contro +0,3 delle alternative. È la posizione di una partita magistrale, in cui il Bianco spinse b5.",
+  "gemello": "carlsbad-piano-d",
+  "fonte": "Posizione (fatto) da una partita magistrale, con la variante del caso gemello costruita per il progetto; valutazioni verificate con Stockfish 16 (profondità 24) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "carlsbad-piano-d",
+  "fen": "3rr1k1/p4p1p/1ppq2pb/3p3n/PP1P4/2NQP2P/2R1NPP1/1R4K1 w - - 4 25",
+  "titolo": "Carlsbad: Torre nera in d8",
+  "tema": "pianoCarlsbad",
+  "livello": 5,
+  "mosse_giuste": [
+   "d3a6",
+   "c3d1"
+  ],
+  "soluzione": "d3a6",
+  "spiegazione": "Da6 (oppure Cd1). È la posizione gemella con la Torre nera in d8 invece che in e6, dietro al pedone d5. Ora b5? è prematura: c5! dxc5 bxc5 e i pedoni neri avanzano con d4, mentre il pedone debole che il Bianco cercava non c'è più (circa +0,2). Meglio aumentare prima la pressione con Da6, contro a7 e c6 (circa +0,65), e spingere b5 quando c5 non funziona più.",
+  "gemello": "carlsbad-piano-c",
+  "fonte": "Posizione (fatto) da una partita magistrale, con la variante del caso gemello costruita per il progetto; valutazioni verificate con Stockfish 16 (profondità 24) e controllate con chess.js. Spiegazione scritta per il progetto."
  }
 ]
