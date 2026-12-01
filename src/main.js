@@ -1,9 +1,13 @@
 /* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
-import "@fontsource/alegreya-sans/400.css";
-import "@fontsource/alegreya-sans/400-italic.css";
-import "@fontsource/alegreya-sans/500.css";
-import "@fontsource/alegreya-sans/700.css";
-import "@fontsource/alegreya-sans/800.css";
+import "@fontsource/lato/400.css";
+import "@fontsource/lato/400-italic.css";
+import "@fontsource/lato/700.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/700.css";
+/* prova caratteri dei titoli: ?titoli=marcellus|baskerville */
+import "@fontsource/marcellus/400.css";
+import "@fontsource/libre-baskerville/700.css";
+{const q=new URLSearchParams(location.search).get("titoli");if(q)document.documentElement.dataset.titoli=q}
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as home from "./areas/home/index.js";
@@ -14,7 +18,7 @@ import * as biblioteca from "./areas/biblioteca/index.js";
 import * as puzzle from "./areas/puzzle/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import "./styles/tema.css";
-import {img3d,ICONE_3D,icoLinea} from "./core/icons.js";
+import {img3d,ICONE_3D,icoLinea,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {avviaOffline} from "./core/offline.js";
 import {avviso} from "./core/avviso.js";
@@ -61,7 +65,19 @@ const NAV=[
 ];
 const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${icoLinea(n.id)}<span>${short?n.short:n.label}</span></a>`;
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
-document.querySelector("#bottomnav").innerHTML=NAV.map(n=>voce(n,true)).join("");
+/* Telefono: quattro voci in basso, il resto dentro «Altro» (un foglio che si apre sopra la barra). */
+const IN_BASSO=["home","scuola","allenamento","gioca"],IN_ALTRO=NAV.filter(n=>!IN_BASSO.includes(n.id));
+const PUNTI=`<span class="ni"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>`;
+const bn=document.querySelector("#bottomnav");
+bn.innerHTML=IN_BASSO.map(id=>voce(NAV.find(n=>n.id===id),true)).join("")+
+  `<button type="button" class="bn-altro" aria-expanded="false" aria-controls="bn-foglio">${PUNTI}<span>Altro</span></button>`;
+bn.insertAdjacentHTML("afterend",`<div id="bn-foglio" class="bn-foglio" hidden>${IN_ALTRO.map(n=>voce(n,false)).join("")}<button type="button" class="rc-apri">${LENTE}<span>Cerca</span></button></div>`);
+const bnAltro=bn.querySelector(".bn-altro"),bnFoglio=document.querySelector("#bn-foglio");
+const chiudiAltro=()=>{bnFoglio.hidden=true;bnAltro.setAttribute("aria-expanded","false")};
+bnAltro.addEventListener("click",e=>{e.stopPropagation();const apri=bnFoglio.hidden;bnFoglio.hidden=!apri;bnAltro.setAttribute("aria-expanded",String(apri))});
+document.addEventListener("click",e=>{if(!bnFoglio.hidden&&!bnFoglio.contains(e.target))chiudiAltro()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")chiudiAltro()});
+window.addEventListener("hashchange",chiudiAltro);
 
 /* Indicatore della voce attiva: un riquadro che scivola da una voce all'altra (barra laterale e barra in basso). */
 const indicatori=["#sidenav","#bottomnav"].map(s=>{
@@ -70,7 +86,7 @@ const indicatori=["#sidenav","#bottomnav"].map(s=>{
 });
 function posizionaIndicatori(){
   indicatori.forEach(o=>{
-    const a=o.nav.querySelector("a.on");
+    const a=o.nav.querySelector(":scope>.on");
     if(!a||!a.offsetWidth){o.i.style.opacity="0";return}
     o.i.style.width=a.offsetWidth+"px";o.i.style.height=a.offsetHeight+"px";
     o.i.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
@@ -134,6 +150,7 @@ function route(){
   const key=AREAS[name]?name:"home";
   const sub=key===name?rest.join("/"):"";
   document.querySelectorAll("[data-v]").forEach(a=>{const on=a.dataset.v===key;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  bnAltro.classList.toggle("on",IN_ALTRO.some(n=>n.id===key));
   document.body.dataset.area=key;
   posizionaIndicatori();
   /* in lezione (o altra pagina a tutto schermo) si nasconde la barra in basso su telefono */
