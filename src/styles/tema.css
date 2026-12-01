@@ -1,15 +1,15 @@
-/* Due prove di identità, scelte con html[data-tema] (main.js, ?tema=circolo|lavagna).
-   Modello: i siti di scacchi veri. Sans compatto, riquadri funzionali, la scacchiera al centro, un colore che lavora.
-   «Circolo»: sabbia calda (non bianco), scacchiera in legno, blu. «Lavagna»: grigio medio, scacchiera verde, verde.
-   Importato per ultimo: ridefinisce i token. */
+/* Identità «Circolo»: il tavolo di un circolo di scacchi.
+   Sabbia calda (mai bianco), scacchiera in legno, un blu che lavora sui comandi.
+   Compatta, a riquadri, la scacchiera al centro. Carattere unico: Alegreya Sans, umanista con un filo di calligrafia.
+   Importato per ultimo: ridefinisce i token di tokens.css. */
 :root{
   --radius:6px; --r-md:5px; --r-sm:3px; --sollevo:none;
   --ombra-0:none; --ombra-1:none;
-  --font-body:"Noto Sans Variable","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Alegreya Sans","Gill Sans","Trebuchet MS",system-ui,sans-serif;
   --font-display:var(--font-body);
-  --tw:600;
-}
-:root[data-tema="circolo"]{
+  --tw:700;
+  /* Alegreya Sans ha l'occhio piccolo: tutta la scala del testo sale di un passo */
+  --k:1.09;
   --bg:#e2dbcc; --surface:#efe9dc; --surface-2:#d6cebd; --fg:#27231d; --muted:#665e50; --line:rgba(39,35,29,.17);
   --barra:#d6cebd;
   --accent:#1c5c9c; --accent-fg:#fff; --accent-soft:rgba(28,92,156,.12); --accent-giu:#154a80;
@@ -19,19 +19,9 @@
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(39,35,29,.2); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(39,35,29,.26);
   color-scheme:light;
 }
-:root[data-tema="lavagna"]{
-  --bg:#312e2b; --surface:#3d3a36; --surface-2:#4a4642; --fg:#f2f0eb; --muted:#bcb8b0; --line:rgba(255,255,255,.1);
-  --barra:#262421;
-  --accent:#8dc153; --accent-fg:#17200d; --accent-soft:rgba(141,193,83,.16); --accent-giu:#5f8f31;
-  --ok:#8dc153; --ok-soft:rgba(141,193,83,.16); --bad:#f08a70; --bad-soft:rgba(240,138,112,.16); --warn:#e6b84f;
-  --sq-light:#ebecd0; --sq-dark:#739552; --sq-sel:#f5f682; --sq-last:rgba(245,246,130,.55); --sq-hl:rgba(141,193,83,.6);
-  --arrow:#f08a70; --oro:#8dc153;
-  --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(0,0,0,.45); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(0,0,0,.55);
-  --font-display:"Montserrat Variable","Montserrat",var(--font-body);
-  --tw:800;
-  color-scheme:dark;
-}
-body[data-area]{--accent:var(--accent);--accent-soft:var(--accent-soft);--sq-hl:var(--sq-hl)}
+:root[data-testo="grande"]{--k:1.2}
+:root[data-testo="molto"]{--k:1.34}
+body[data-area]{--accent:#1c5c9c;--accent-soft:rgba(28,92,156,.12);--sq-hl:rgba(28,92,156,.5)}
 body{background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .content h1{font-weight:var(--tw)}
@@ -194,7 +184,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 
 /* ritocchi dopo la prima prova */
 .sidebar{box-shadow:none}
-.bk-topic{--sc:var(--accent)!important}
+
 .bk-topic>.bk-crumb{justify-content:flex-start;margin-inline:0;max-width:none}
 .bk-tg{margin-inline:0}
 .bk-lv .pips i.on,.bk-topic .pips i.on{background:var(--accent)}
@@ -287,3 +277,34 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
   .ix-r{grid-template-columns:44px minmax(0,1fr) auto;gap:0 12px}
   .ix-d{grid-column:2;grid-row:2}
 }
+
+/* ---------- coerenza: un solo colore, niente icone illustrate ---------- */
+[style*="--accent"]{--accent:#1c5c9c!important;--accent-soft:rgba(28,92,156,.12)!important}
+/* secondo tono: il legno della scacchiera, per i segni di sezione; il blu resta ai comandi */
+:root{--legno:#76573a}
+[style*="--sc"],.bib,.bk-topic,.bk-sec{--sc:var(--legno)!important}
+[style*="--c:"]{--c:var(--legno)!important}
+.bib{--c-oro:var(--legno);--c-acqua:var(--legno);--c-terra:var(--legno);--c-rosa:var(--legno);--c-lavanda:var(--legno);--c-oliva:var(--legno)}
+.bk-tiles a{display:flex!important;flex-direction:column;gap:4px;align-items:flex-start}
+.e,.h1i,.ve,.bk-big,.i3d,.bk-side a>i:not([class]),.bib a>i:not([class]),.bk-act>i{display:none!important}
+.al-subv a.on{color:var(--accent);background:var(--accent-soft)}
+.al-danger{color:#fff}
+.ap-stella.on{color:var(--warn);border-color:var(--warn)}
+.fn-mini,.gioca .g-mini{box-shadow:0 2px 0 rgba(0,0,0,.25);border-radius:3px}
+.bk-fb{box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.al-dlg::backdrop,.gf::backdrop{background:rgba(39,35,29,.5)}
+.hm-festa{background:rgba(39,35,29,.3)}
+.bv{background:rgba(39,35,29,.6)}
+
+/* ---------- movimento: poco e con uno scopo ----------
+   cambio pagina = dissolvenza breve (si fa spesso: niente spostamenti);
+   passaggio e pressione = risposta al gesto; chi chiede meno movimento tiene solo i colori. */
+.ix-r,.al-tile,.al-v,.bk-tiles a,.sidenav a,.btn,.bk-tog,.lz,.og-lista a .tx b{transition:background-color .12s ease,border-color .12s ease,color .12s ease}
+@media (prefers-reduced-motion:no-preference){
+  #app>*{animation:tm-entra .16s ease-out}
+  .ix-r,.al-tile,.bk-tiles a,.btn:not(.pri),.bk-tog{transition:background-color .12s ease,border-color .12s ease,color .12s ease,transform .1s ease-out}
+  .ix-r:active,.al-tile:active,.bk-tiles a:active,.btn:not(.pri):active,.bk-tog:active{transform:scale(.98)}
+  .btn.pri{transition:transform .1s ease-out,box-shadow .1s ease-out,filter .12s ease}
+  .og-case i{transition:background-color .3s ease,opacity .3s ease}
+}
+@keyframes tm-entra{from{opacity:0}}

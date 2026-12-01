@@ -1,6 +1,9 @@
 /* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
-import "@fontsource-variable/noto-sans/wght.css";
-import "@fontsource-variable/montserrat/wght.css";
+import "@fontsource/alegreya-sans/400.css";
+import "@fontsource/alegreya-sans/400-italic.css";
+import "@fontsource/alegreya-sans/500.css";
+import "@fontsource/alegreya-sans/700.css";
+import "@fontsource/alegreya-sans/800.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as home from "./areas/home/index.js";
@@ -11,8 +14,6 @@ import * as biblioteca from "./areas/biblioteca/index.js";
 import * as puzzle from "./areas/puzzle/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import "./styles/tema.css";
-/* prova grafica: ?tema=circolo|lavagna */
-document.documentElement.dataset.tema=new URLSearchParams(location.search).get("tema")==="lavagna"?"lavagna":"circolo";
 import {img3d,ICONE_3D,icoLinea} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {avviaOffline} from "./core/offline.js";
