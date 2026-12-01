@@ -10954,5 +10954,37 @@
   "soluzione": "h7g8",
   "spiegazione": "Rg8! è l'unica difesa: su Dh5 il Nero para con Af5 e resta con un pezzo in più. Rh8? perde per Dh5+ Rg8 Dh7 matto; Rh6? per lo scacco di scoperta del Cavallo; Dxg5? Axg5 lascia la Donna; Rg6? espone il Re e il Bianco recupera il materiale.",
   "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0), soluzione e alternative verificate con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "riserva-pari",
+  "fen": "8/7p/3k4/4p3/4P3/3K4/7P/8 w - - 0 1",
+  "titolo": "Tempi di riserva: pedone nero in h7",
+  "tema": "pawnEndgame",
+  "livello": 3,
+  "esito": "patta",
+  "mosse_giuste": [
+   "d3c4",
+   "d3d2",
+   "d3c2"
+  ],
+  "soluzione": "d3c4",
+  "spiegazione": "Muovi il Re e conserva le mosse di pedone. Su Rc4 il Nero risponde Rc6, e dopo h3 h6 h4 h5 le riserve sono pari: patta. Spingere subito h3? o h4? perde, perché il Nero resta con un tempo in più e prende e4.",
+  "gemello": "riserva-in-piu",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 26-30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "riserva-in-piu",
+  "fen": "8/8/3k3p/4p3/4P3/3K4/7P/8 w - - 0 1",
+  "titolo": "Tempi di riserva: pedone nero in h6",
+  "tema": "pawnEndgame",
+  "livello": 3,
+  "esito": "vince",
+  "mosse_giuste": [
+   "d3c4"
+  ],
+  "soluzione": "d3c4",
+  "spiegazione": "Rc4! Su Rc6 il Bianco gioca h3: dopo h5 h4 il Nero non ha più mosse di pedone e deve cedere col Re. Il Re bianco entra per b5 o d5 e prende e5. Ogni altra mossa fa solo patta o perde.",
+  "gemello": "riserva-pari",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 26-30) e controllato con chess.js. Spiegazione scritta per il progetto."
  }
 ]
