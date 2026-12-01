@@ -4,7 +4,11 @@ import {pezzoUrl} from "../../core/pezzi.js";
 const F="abcdefgh";
 
 /* SVG di una posizione. ultima = [da,a] per evidenziare l'ultima mossa. */
-export function svgPosizione(fen,ultima,orient="w"){
+/* Anello attorno a una casa citata nel testo (evid = «e4»). */
+function anello(sq,orient){if(!sq)return "";const c=F.indexOf(sq[0]),r=+sq[1];if(c<0||!r)return "";
+  const x=orient==="w"?c:7-c,y=orient==="w"?8-r:r-1;
+  return `<rect class="mini-ref" x="${x+.06}" y="${y+.06}" width=".88" height=".88" rx=".12" fill="none" stroke="var(--sc,#e9b04a)" stroke-width=".13"/>`}
+export function svgPosizione(fen,ultima,orient="w",evid=null){
   const righe=fen.split(" ")[0].split("/");let h="";
   for(let r=0;r<8;r++){let c=0;for(const ch of righe[r]){if(/\d/.test(ch)){c+=+ch;continue}
     const x=orient==="w"?c:7-c,y=orient==="w"?r:7-r;
@@ -12,7 +16,7 @@ export function svgPosizione(fen,ultima,orient="w"){
   let q="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=F[orient==="w"?c:7-c]+(orient==="w"?8-r:r+1);
     const scura=(r+c)%2===1,ev=ultima&&(ultima[0]===sq||ultima[1]===sq);
     q+=`<rect x="${c}" y="${r}" width="1" height="1" fill="var(${scura?"--sq-dark":"--sq-light"})"/>${ev?`<rect x="${c}" y="${r}" width="1" height="1" fill="var(--sq-last)"/>`:""}`}
-  return `<svg class="mini" viewBox="0 0 8 8" role="img" aria-label="Posizione sulla scacchiera" shape-rendering="crispEdges">${q}<g shape-rendering="auto">${h}</g></svg>`;
+  return `<svg class="mini" viewBox="0 0 8 8" role="img" aria-label="Posizione sulla scacchiera" shape-rendering="crispEdges">${q}<g shape-rendering="auto">${h}</g>${anello(evid,orient)}</svg>`;
 }
 /* Posizioni di un'anteprima {f,m,k}: fen dopo ogni mossa e mosse giocate. */
 export function sequenza(p){
