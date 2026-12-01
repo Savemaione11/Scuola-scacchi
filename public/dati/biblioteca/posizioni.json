@@ -11387,5 +11387,33 @@
   "soluzione": "h6h2 h1h2 e7h4",
   "spiegazione": "Txh2+. Il Re bianco in h1 non ha case di fuga, la colonna h è aperta, l'Alfiere c5 controlla g1 e la Donna può arrivare in h4. Dopo Txh2+ Rxh2 Dh4 è matto. Riprendere in d5 con il Cavallo è sensato ma lento (circa +1,9).",
   "fonte": "Posizione (fatto) da una partita online, database con licenza libera; valutazioni verificate con Stockfish (profondità 22) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-torre-attiva",
+  "fen": "8/4k3/8/p1R3p1/Pr4P1/4PK2/8/8 b - - 0 75",
+  "titolo": "Torri: difendere o attivarsi?",
+  "tema": "difesaPeggiore",
+  "livello": 5,
+  "esito": "patta",
+  "mosse_giuste": [
+   "b4a4"
+  ],
+  "soluzione": "b4a4 c5g5 a4a1",
+  "spiegazione": "Txa4. Il Nero non può difendere sia a5 sia g5: con Rf6 o Rd6 la Torre bianca prende a5 e il Nero resta passivo (circa +5). Con Txa4 il Nero lascia g5, mette la Torre dietro al suo pedone a e lega la Torre bianca: dopo Txg5 Ta1 la posizione è patta.",
+  "fonte": "Posizione (fatto) da una partita magistrale del 2026; valutazioni verificate con Stockfish (profondità 22) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-alfieri-contrari",
+  "fen": "8/4k1B1/2K5/1P3p1p/5P2/6P1/2b5/8 b - - 0 66",
+  "titolo": "Alfieri contrari: il secondo ingresso",
+  "tema": "difesaPeggiore",
+  "livello": 5,
+  "esito": "patta",
+  "mosse_giuste": [
+   "c2a4"
+  ],
+  "soluzione": "c2a4 g7c3 e7d8",
+  "spiegazione": "Aa4. L'Alfiere attacca b5 e obbliga il Re bianco a restare vicino al pedone: intanto il Re nero arriva in d8 e c8, davanti al pedone. Poi l'Alfiere controlla b7 dalle case chiare e ferma anche il giro del Re bianco per a6 e a7. Con Rd8? il Re bianco arriva in b7 per primo e il pedone passa (circa +5).",
+  "fonte": "Posizione (fatto) da una partita magistrale del 2026; valutazioni verificate con Stockfish (profondità 22) e controllate con chess.js. Spiegazione scritta per il progetto."
  }
 ]
