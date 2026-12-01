@@ -11415,5 +11415,35 @@
   "soluzione": "c2a4 g7c3 e7d8",
   "spiegazione": "Aa4. L'Alfiere attacca b5 e obbliga il Re bianco a restare vicino al pedone: intanto il Re nero arriva in d8 e c8, davanti al pedone. Poi l'Alfiere controlla b7 dalle case chiare e ferma anche il giro del Re bianco per a6 e a7. Con Rd8? il Re bianco arriva in b7 per primo e il pedone passa (circa +5).",
   "fonte": "Posizione (fatto) da una partita magistrale del 2026; valutazioni verificate con Stockfish (profondità 22) e controllate con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "ripasso-re-h2",
+  "fen": "8/8/5kp1/7p/8/7P/7K/8 w - - 0 1",
+  "titolo": "Un tempo decide: Re bianco in h2",
+  "tema": "pawnEndgame",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "h2g3"
+  ],
+  "soluzione": "h2g3 g6g5 g3f2",
+  "spiegazione": "Rg3! Il Re prende subito il controllo di f4 e g4: il Re nero deve passare dal centro e il Re bianco gli resta davanti. Ogni altra mossa perde: dopo Rg2? Rf5 Rg3 Re4 il Re nero entra in f3 e prende h3.",
+  "gemello": "ripasso-re-g2",
+  "fonte": "Posizione costruita per il progetto a partire dal finale di una partita del 2026; esito verificato con Stockfish (profondità 30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "ripasso-re-g2",
+  "fen": "8/8/5kp1/7p/8/7P/6K1/8 b - - 0 1",
+  "titolo": "Un tempo decide: tocca al Nero",
+  "tema": "pawnEndgame",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "f6f5"
+  ],
+  "soluzione": "f6f5 g2g3 f5e4",
+  "spiegazione": "Rf5! Il Re nero arriva per primo vicino a f4. Su Rg3 entra in e4 e poi in f3, gira dietro al Re bianco e vince il pedone h3. Con Re5? il Bianco risponde Rf3 e tiene la patta.",
+  "gemello": "ripasso-re-h2",
+  "fonte": "Posizione costruita per il progetto a partire dal finale di una partita del 2026; esito verificato con Stockfish (profondità 30) e controllato con chess.js. Spiegazione scritta per il progetto."
  }
 ]

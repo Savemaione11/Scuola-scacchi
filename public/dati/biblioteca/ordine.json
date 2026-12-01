@@ -83,7 +83,6 @@
   "famiglie-di-apertura",
   "trappole-apertura",
   "repertorio-base",
-  "dopo-apertura-piano",
   "ap-italiana",
   "ap-scozzese",
   "ap-quattro_cavalli",
@@ -111,6 +110,7 @@
   "ap-gambetto_donna",
   "ap-gdd_accettato",
   "ap-slava",
+  "dopo-apertura-piano",
   "ap-tarrasch",
   "ap-catalana",
   "ap-olandese",
@@ -197,10 +197,10 @@
   "due-debolezze",
   "eliminare-il-difensore-strategia",
   "conversione-vantaggio",
-  "percorso-valutazione-conversione",
   "percorso-difesa-patta",
   "partite-modello-coppie",
   "semplificazione-favorevole",
+  "percorso-valutazione-conversione",
   "quali-pezzi-scambiare",
   "quale-finale-ottenere",
   "cambiare-piano",
@@ -258,10 +258,11 @@
  ],
  "calcolo": [
   "controllo-prima-di-muovere",
-  "calcolo-misto",
   "tecnica-calcolo",
+  "calcolo-misto",
   "calcolo-profondo",
-  "analisi-partite"
+  "analisi-partite",
+  "ripasso-dalle-partite"
  ],
  "centro": [
   "centro-classico",
