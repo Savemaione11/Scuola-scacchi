@@ -44,13 +44,25 @@ function htmlTesto(B){
   });
   return out.join("");
 }
+/* Descrizione breve di una mossa, per il riquadro sotto i tasti: «Il Bianco muove il Cavallo in f3.» */
+const NOME_PEZZO={K:"il Re",Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo",P:"il pedone"},PROMO={Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo"};
+function descrivi(san,prima){
+  const chi=(prima.split(" ")[1]==="w")?"Il Bianco":"Il Nero";
+  const fine=/#$/.test(san)?" e dà scacco matto":/\+$/.test(san)?" e dà scacco":"";
+  if(/^O-O-O/.test(san))return `${chi} arrocca lungo${fine}.`;
+  if(/^O-O/.test(san))return `${chi} arrocca corto${fine}.`;
+  const m=san.match(/^([KQRBN])?([a-h]?[1-8]?)(x)?([a-h][1-8])(?:=([QRBN]))?[+#]?$/);
+  if(!m)return "";
+  const nome=NOME_PEZZO[m[1]||"P"],casa=m[4],promo=m[5]?` e promuove a ${PROMO[m[5]]}`:"";
+  if(m[3])return `${chi} prende in ${casa} con ${nome}${promo}${fine}.`;
+  return `${chi} muove ${nome} in ${casa}${promo}${fine}.`}
 /* Un diagramma nel testo: parte dalla posizione iniziale e si sfoglia con le frecce, mossa per mossa; sotto i tasti
    c'è una breve descrizione della mossa (il commento dell'autore, se c'è). Non si ripete da solo. */
 function diagramma(fig,d){
   const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
   let i=0,t=null,visibile=false,auto=false,rif=null,tRif=null;
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif);
-    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione iniziale";fn.textContent=s.pos[i].nota||"";fn.hidden=!fn.textContent;
+    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione iniziale";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"");fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
       }};
   const ferma=()=>{clearTimeout(t);t=null};
