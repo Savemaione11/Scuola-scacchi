@@ -89,7 +89,7 @@ function renderMap(app){
   /* Ogni capitolo è un tratto di percorso: tappe tonde a zig-zag collegate da una linea, nel colore del capitolo.
      Fatte = piene con ✓, la prossima = grande e pulsante, chiuse = grigie con il lucchetto. */
   const ZIG=[50,74,50,26],ALTO=78;
-  const COLORI=["#4f8a3c","#1c5c9c","#b8862b","#b5523b","#7a4f86","#2f7d7a","#c9692c"];
+  const COLORI=["#427332","#18528d","#86611f","#a84c36","#7a4f86","#2b7270","#a05323"];/* scuri abbastanza per il testo bianco e per i numeri sul tasto chiaro (contrasto AA) */
   const tappa=([nome,id],i,bl,col)=>{
     const x=ZIG[i%ZIG.length],dx=x>55?' dx':'';
     const st=bl?'chiusa':!disponibile(id)?'presto':fatta(id)?'fatta':prossima&&id===prossima.id?'next':'aperta';

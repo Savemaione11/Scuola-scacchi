@@ -14,6 +14,7 @@ import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
 import {andamento,partiteGiocate} from "../gioca/api.js";
 import {testFatto} from "../allenamento/api.js";
+import {pianoPersonale,segnaPasso} from "./piano.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -85,7 +86,8 @@ export function mount(el){
      </section>
     </div>
     <section class="og-puz" id="hmPuz"><p class="muted carica">Carico il puzzle del giorno…</p></section>
-   </div></div>`;
+   </div>
+   ${pianoHtml()}</div>`;
   festeggia(el,tr);
   const pianoEl=el.querySelector("#piano");
   const mostra=()=>{
@@ -94,6 +96,7 @@ export function mount(el){
   };
   el.querySelector("#tmenu").addEventListener("change",e=>{store.set("scuola.minuti",+e.currentTarget.dataset.v);mostra()});
   mostra();
+  el.querySelectorAll(".og-pp [data-k]").forEach(a=>a.addEventListener("click",()=>segnaPasso(a.dataset.k)));
   collegaFen(el);
   puzzleDelGiorno(el.querySelector("#hmPuz"));
 }
@@ -107,6 +110,21 @@ function primoPasso(fatte){
     else if(e==="gioco"&&!partiteGiocate()&&!fatte)x={em:"⚔️",t:"Una partita contro il computer",n:"Dalla revisione capisco i tuoi punti deboli e ti propongo le lezioni giuste.",h:"#gioca",b:"Gioca"};
   }catch(err){x=null}
   return x?`<a class="og-primo" href="${x.h}"><span class="hm-primo-t"><small>Il tuo primo passo</small><b>${x.t}</b><span class="muted">${x.n}</span></span><span class="btn pri">${x.b}</span></a>`:"";
+}
+/* Il piano personale: i tre punti deboli del momento e, per ciascuno, tre passi brevi (vedi piano.js). */
+function pianoHtml(){
+  let lista=[];try{lista=pianoPersonale(3)}catch(e){lista=[]}
+  const testa=`<h2 id="ogPP">Il tuo piano personale</h2>`;
+  if(!lista.length)return `<section class="og-pp" aria-labelledby="ogPP">${testa}
+   <p class="og-pp-vuoto">Il piano nasce dai tuoi errori: risolvi qualche puzzle o <a href="#gioca">gioca una partita</a> e rivedila, e qui troverai i tuoi tre punti deboli con un percorso breve per ciascuno. <a href="#puzzle/allenati">Puzzle su misura</a></p></section>`;
+  const passo=(x,p,i)=>`<li><a href="${p.href}" data-k="${esc(x.tema+":"+i)}"${p.fatto?' class="fatto"':""}><span class="og-pp-n" aria-hidden="true">${p.fatto?"✓":i+1}</span><span class="tx"><b>${esc(p.t)}</b><span>${esc(p.nota)}</span></span><span class="og-min">${p.fatto?"fatto":p.min+" min"}</span></a></li>`;
+  return `<section class="og-pp" aria-labelledby="ogPP">${testa}
+   <div class="og-pp-g">${lista.map((x,n)=>`<article class="og-pp-c">
+    <p class="og-k">Punto debole ${n+1}</p>
+    <h3>${esc(x.nome)}</h3>
+    <p class="og-pp-p">${x.perche.map(esc).join("<br>")}</p>
+    <ol class="og-pp-l">${x.passi.map((p,i)=>passo(x,p,i)).join("")}</ol>
+   </article>`).join("")}</div></section>`;
 }
 /* una riga sulle partite rivedute: la precisione dell'ultima e il confronto con la media */
 function partiteRiga(){

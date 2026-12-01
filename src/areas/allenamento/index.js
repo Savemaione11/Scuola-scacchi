@@ -24,11 +24,9 @@ import { salvaCopia, annullaCaricamento } from '../../core/backup.js';
 import { avviso } from '../../core/avviso.js';
 import { collegaFen } from '../../core/anteprima.js';
 import { paginaErrori, erroriDovuti } from './errori.js';
+import { paginaRipasso } from './ripasso.js';
 
-const FEN_INIZIO = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const FEN_ITALIANA = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
-const FEN_MATTO = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1';
-const FEN_FINALE = '8/8/8/4k3/8/4K3/4P3/8 w - - 0 1';
 const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatta a te' }, { v: 250, nome: 'Più difficile' }];
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
@@ -134,7 +132,7 @@ function pagina(main, sub) {
     return sessioneUI(main, { temi: temiDi(cat), titolo: `${cat.nome}: un po’ di tutto`, esci: '#allenamento/' + cat.id, nomeEsci: cat.nome });
   }
   if (a === 'ripasso' && b === 'puzzle') return sessioneUI(main, { soloRipasso: true, titolo: 'Ripasso dei puzzle', esci: '#allenamento/ripasso', nomeEsci: 'Ripasso' });
-  if (a === 'ripasso') return paginaRipasso(main);
+  if (a === 'ripasso') { paginaRipasso(main, contaRipassi()); collegaFen(main); return; }
   if (a === 'errori') return paginaErrori(main, sub.split('/').slice(1).join('/'), vivo, f => { ferma = f; });
   if (categoria(a)) return paginaSezione(main, categoria(a));
   return riepilogo(main);
@@ -344,27 +342,6 @@ async function paginaPuzzle(main) {
       a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? 'Risolto' : 'Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
     });
   });
-}
-
-/* ---------- Ripasso: tutto quello che torna oggi, da ogni sezione ---------- */
-function paginaRipasso(main) {
-  const c = contaRipassi(), cat = categoria('ripasso');
-  const riga = (emoji, nome, n, href, testo, fen, did) => `<a class="al-rip${n ? '' : ' zero'}" href="${href}" data-fen="${fen}" data-txt="${did}"><span class="e" aria-hidden="true">${emoji}</span>
-    <span><b>${nome}</b><small>${n ? testo : 'Niente in scadenza'}</small></span><span class="n">${n}</span><i class="vai">›</i></a>`;
-  main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
-    <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${c.tot}</b><span>da ripassare oggi</span></div></div></div>
-    <div class="al-rips">
-      ${riga('🎯', 'Errori delle tue partite', c.errori, '#allenamento/errori', 'Le posizioni che hai sbagliato giocando', FEN_ITALIANA, 'Esempio di posizione')}
-      ${riga('🧩', 'Puzzle sbagliati', c.puzzle, '#allenamento/ripasso/puzzle', 'Li rigiochi uno dopo l’altro', FEN_MATTO, 'Esempio di puzzle')}
-      ${riga('🏁', 'Finali teorici', c.finali, '#allenamento/finali', 'Tornano i finali fatti qualche giorno fa', FEN_FINALE, 'Esempio: finale di pedone')}
-      ${riga('📖', 'Aperture nei preferiti', c.aperture, '#aperture/ripasso', 'Rigiochi le tue linee mossa per mossa', FEN_ITALIANA, 'Esempio: Partita Italiana')}
-      ${riga('🎓', 'Lezioni della Scuola', c.unita, '#scuola', 'Le lezioni da ripassare sono segnate nel percorso', FEN_INIZIO, 'Si riparte dalle basi')}
-    </div>
-    <details class="info"><summary>Perché ripassare</summary><div>
-      <p>Quello che si impara si dimentica in fretta, se non lo si rivede. Il ripasso lo riporta davanti <b>proprio quando stai per dimenticarlo</b>: la prima volta dopo pochi giorni, poi dopo settimane, poi dopo mesi.</p>
-      <p>Bastano pochi minuti al giorno. Se sbagli, l’esercizio torna presto; se lo sai bene, si allontana.</p></div></details>
-  </section>`;
-  collegaFen(main);
 }
 
 /* ---------- test d'ingresso ---------- */
