@@ -362,3 +362,24 @@ h1,h2,h3,.brand,.ix-t,.al-tile b,.bk-tiles a>b,.cap summary b,.og-primo b{font-f
 .rc-fab{display:none!important}
 .bn-foglio .rc-apri{display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:0 12px;border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px;background:none;font:inherit;font-weight:700;color:var(--fg);text-align:left}
 .bn-foglio .rc-apri svg{width:20px;height:20px;flex:none}
+
+/* ---------- movimento sobrio per indice e icone ----------
+   i riquadri dell'indice entrano uno dopo l'altro (una volta, all'apertura della pagina);
+   al passaggio i segni dell'icona si accendono in sequenza, come una mossa mostrata col dito. */
+@media (prefers-reduced-motion:no-preference){
+  .ix-lista .ix-r,.al-tile,.bk-tiles a{animation:tm-sale .28s cubic-bezier(.23,1,.32,1) backwards}
+  .ix-lista .ix-r:nth-child(2),.al-tile:nth-child(2),.bk-tiles a:nth-child(2){animation-delay:.03s}
+  .ix-lista .ix-r:nth-child(3),.al-tile:nth-child(3),.bk-tiles a:nth-child(3){animation-delay:.06s}
+  .ix-lista .ix-r:nth-child(4),.bk-tiles a:nth-child(4){animation-delay:.09s}
+  .ix-lista .ix-r:nth-child(5){animation-delay:.12s}
+  .ix-lista .ix-r:nth-child(6){animation-delay:.15s}
+  .ix-lista .ix-r:nth-child(n+7){animation-delay:.18s}
+  .ic-sez circle,.ic-sez rect[stroke]{transform-box:fill-box;transform-origin:center}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .ix-r:hover .ic-sez circle{animation:tm-punto .5s ease-out}
+  .ix-r:hover .ic-sez circle:nth-of-type(2){animation-delay:.12s}
+  .ix-r:hover .ic-sez rect[stroke]{animation:tm-punto .5s ease-out}
+}
+@keyframes tm-sale{from{opacity:0;transform:translateY(6px)}}
+@keyframes tm-punto{40%{transform:scale(1.5)}}
