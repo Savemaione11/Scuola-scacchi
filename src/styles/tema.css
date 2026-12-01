@@ -426,10 +426,10 @@ details.cap[open]{border-color:var(--line)}
 .ap-c{display:grid;justify-items:center;gap:18px}
 .ap-sq{position:relative;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px #5e3b22,0 10px 26px rgba(39,35,29,.3);animation:ap-sq .35s cubic-bezier(.23,1,.32,1) backwards}
 .ap-sq .ch{background:var(--sq-light)}.ap-sq .sc{background:var(--sq-dark)}
-.ap-n{position:absolute;width:44px;height:44px;left:0;top:88px;animation:ap-salto .55s .3s cubic-bezier(.5,0,.25,1) forwards}
+.ap-n{position:absolute;width:44px;height:44px;left:44px;top:88px;animation:ap-salto .55s .3s cubic-bezier(.5,0,.25,1) forwards}
 .ap-t{font:700 34px/1 var(--font-display);color:var(--fg);letter-spacing:.01em;animation:ap-t .4s .75s ease-out backwards}
 @keyframes ap-sq{from{opacity:0;transform:scale(.9)}}
-@keyframes ap-salto{0%{transform:translate(0,0)}55%{transform:translate(22px,-62px) scale(1.12)}100%{transform:translate(44px,-88px)}}
+@keyframes ap-salto{0%{transform:translate(0,0)}100%{transform:translate(0,-88px)}}
 @keyframes ap-t{from{opacity:0;transform:translateY(6px)}}
 
 /* percorso della Scuola */
@@ -479,3 +479,7 @@ a.nd:hover .nd-c{filter:brightness(1.06)}
   .nd-t b{font-size:14px}
   .pc-tt p{display:none}
 }
+
+/* marchio nella barra laterale: il logo pedone-water */
+.brand .mk{display:grid;place-items:center}
+.brand .mk .logo{width:34px;height:34px}
