@@ -409,3 +409,5 @@ details.cap[open]{border-color:var(--line)}
 
 /* Allenamento: i riquadri compaiono tutti insieme con la pagina, niente entrata a scaglioni */
 .al-tile,.al-riga>*,.al-rip,.al-v{animation:none!important}
+/* Biblioteca e altri elenchi: nessuna entrata a scaglioni, solo la dissolvenza della pagina */
+.ix-lista .ix-r,.ix-r,.bk-tiles a,.bk-tiles>*,.caps>*,.hm-lista>*,.hm-griglia>*{animation:none!important}
