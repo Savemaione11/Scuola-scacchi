@@ -27,10 +27,9 @@ export function startLesson(el,unit,ctx={}){
   L={i:0,results:{},board:null};
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
   app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div>${U.verifica?`<div class="eyebrow">Verifica · Capitolo ${U.verifica.cap}</div>`:X.info?`<div class="eyebrow">Lezione ${X.info.num} · Capitolo ${X.info.cap}, ${X.info.capitolo}</div>`:''}<h1>${U.titolo}</h1></div></div>
-   <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span>${tendina('Aiuto','<div class="mnu-p"><p>Dieci passi: spiegazione, esempi, esercizi con aiuto, una partita storica e la verifica.</p><p>Muovi i pezzi trascinandoli, o toccando il pezzo e poi la casa. Se sbagli ti spiego perché. Per tornare a un passo usa l\'elenco dei passi.</p></div>','dx up')}<button class="btn" id="snd" aria-pressed="${Sound.on}" style="padding:4px 10px;font-size:13px">${Sound.on?'Suoni attivi':'Suoni spenti'}</button></div></div>
+   <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span></div></div>
    <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
-  $('#snd').onclick=e=>{Sound.on=!Sound.on;store.set('scuola.suoni',Sound.on);e.target.textContent=Sound.on?'Suoni attivi':'Suoni spenti';e.target.setAttribute('aria-pressed',Sound.on);if(Sound.on)Sound.play('move')};
   seguiEsito($('#panel'));
   /* lezione lasciata a metà: si riparte dal passo in cui eri, con gli esiti già ottenuti (non per le verifiche di capitolo né per le lezioni già finite) */
   let da=0;

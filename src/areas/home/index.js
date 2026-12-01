@@ -135,7 +135,8 @@ async function puzzleDelGiorno(box){
   const b=new Board(box.querySelector("#hmPb"),{fen:p.fen,orient:g0.turn()});
   const msg=box.querySelector("#hmPm");
   const chiudi=(ok,ora)=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});box.classList.add(ok?"ok":"ko");if(ora)box.classList.add("ora");msg.innerHTML=(ok?"<b>Giusto.</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+". ")+esc(p.spiegazione||"")};
-  if(fatto&&fatto.giorno===oggi()){b.play(p.soluzione);chiudi(fatto.ok);return}
+  /* già risolto oggi: si mostra la posizione dopo la mossa, in silenzio e senza animazione */
+  if(fatto&&fatto.giorno===oggi()){const u=p.soluzione,m=b.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(m)b.last=[m.from,m.to];b.render();chiudi(fatto.ok);return}
   b.interactive=true;b.render();
   b.onMove=(from,to)=>{if(!b.interactive)return;const uci=from+to;b.play(uci+(b.game.get(from)&&b.game.get(from).type==="p"&&(to[1]==="8"||to[1]==="1")?"q":""));chiudi(giuste.includes(uci),true)};
 }
