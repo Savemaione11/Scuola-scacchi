@@ -4,11 +4,14 @@
    #biblioteca/a/<id>     pagina di un argomento
    #biblioteca/salvati    argomenti salvati, visti e studiati
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
+import {pezzoUrl} from "../../core/pezzi.js";
 import {LENTE} from "../../core/icons.js";
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
+import {blocchi} from "./testo.js";
+import {svgPosizione} from "./mini.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
 import * as partite from "../partite/index.js";
@@ -39,7 +42,7 @@ const fatti=(D,s)=>{const st=studiati();return D.A.filter(a=>a.sez===s.id&&st.in
 const perLivello=(x,y)=>x.livello-y.livello||x.titolo.localeCompare(y.titolo,"it");
 
 /* ---------- Guscio: menu delle sezioni a sinistra (PC) o striscia scorrevole (telefono) ---------- */
-function guscio(el,D,attivo,corpo,{striscia=true}={}){
+function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
   try{sessionStorage.removeItem("biblioteca.da")}catch(e){}
   const voce=(href,em,nome,n,on,c)=>`<a href="${href}" class="${on?"on":""}" style="--sc:var(--c-${c||"oliva"})"${on?' aria-current="page"':""}><i aria-hidden="true">${em}</i><span>${esc(nome)}</span>${n!=null?`<small>${n}</small>`:""}</a>`;
   const side=`<nav class="bk-side" aria-label="Sezioni della biblioteca">
@@ -52,7 +55,7 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
    </nav>`;
   const strip=striscia?`<nav class="bk-strip" aria-label="Sezioni">${[["#biblioteca","🏠","Panoramica","home"],...SEZIONI.map(s=>["#biblioteca/s/"+s.id,s.emoji,s.nome,s.id,s.c]),["#biblioteca/partite","📜","Partite","partite","oro"]]
      .map(([h,e,n,id,c])=>`<a href="${h}" class="${attivo===id?"on":""}" style="--sc:var(--c-${c||"oliva"})">${e} ${esc(n)}</a>`).join("")}</nav>`:"";
-  el.innerHTML=`<section class="bib bk">${side}<div class="bk-main">${strip}${corpo}</div><div class="bk-pop" aria-hidden="true"></div></section>`;
+  el.innerHTML=`<section class="bib bk${indice?" bk-indice":""}">${indice?"":side}<div class="bk-main">${strip}${corpo}</div><div class="bk-pop" aria-hidden="true"></div></section>`;
   const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
   return el.querySelector(".bk-main");
 }
@@ -60,21 +63,26 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
 /* ---------- Panoramica: ricerca, «riprendi da qui» (solo l'ultimo argomento aperto) e le sezioni in riquadri grandi ---------- */
 function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
+  const ev=D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sE=trovaSezione(ev.sez),diaE=(blocchi(ev.spiegazione).find(b=>b.t==="dia")||{}).x;
+  let nR=0;const riga=(h,t,d,n,x="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true"><img src="${pezzoUrl(nR%2?"b":"w","kqrbnp"[nR++%6])}" alt=""></span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span><span class="ix-n">${n}${x}</span></a>`;
   const main=guscio(el,D,"home",`
-   <header class="bk-hero"><h1>Biblioteca</h1>
-    ${novita(D)}
-    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un argomento: inchiodatura, Lucena, pedone isolato…" autocomplete="off"></label>
-    <div class="bk-meter"><span><b>${st.length}</b> di ${D.A.length} argomenti studiati</span><i style="--p:${Math.round(st.length/D.A.length*100)}%"></i></div>
+   <header class="ix-testa"><h1>Biblioteca</h1>
+    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca: inchiodatura, Lucena, pedone isolato" autocomplete="off" aria-label="Cerca nella biblioteca"></label>
+    <p class="ix-conta">${D.A.length} argomenti in ${SEZIONI.length} sezioni, più ${D.partite.length} partite dei maestri${st.length?` · ${st.length} studiati`:""}</p>
    </header>
    <div id="ris"></div>
-   <div id="scaffali">
-    ${rec.length?`<div class="bk-shelf"><div class="bk-sh"><span><i aria-hidden="true">⏯️</i><h2>Riprendi da qui</h2></span></div>
-      <div class="bk-row">${rec.map(a=>scheda(a,D)).join("")}</div></div>`:""}
-    <div class="bk-tiles big" aria-label="Sezioni">${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return `<a href="#biblioteca/s/${s.id}" style="--sc:var(--c-${s.c})"><i aria-hidden="true">${s.emoji}</i><b>${esc(s.nome)}</b><span>${esc(s.d)}</span><small>${f?`${f} di ${n} studiati`:`${n} argomenti`}</small></a>`}).join("")}
-     <a href="#biblioteca/partite" class="bk-partite" style="--sc:var(--c-oro)"><i aria-hidden="true">📜</i><b>Partite dei maestri</b><span>Le partite più belle, dai romantici a oggi, per epoca e per tema: sfogliale o indovina le mosse.</span><small>${D.partite.length} partite</small></a></div>
-   </div>`,{striscia:false});
+   <div id="scaffali" class="ix">
+    <a class="ix-ev" href="#biblioteca/a/${ev.id}">
+     ${diaE?`<div class="ix-evb" aria-hidden="true">${svgPosizione(diaE.fen,null,diaE.lato)}</div>`:""}
+     <div class="ix-evt"><p class="ix-k">In evidenza${sE?" · "+esc(sE.nome):""}</p><h2>${esc(ev.titolo)}</h2><p>${esc(ev.descrizione)}</p><span class="ix-vai">Leggi la voce</span></div>
+    </a>
+    <nav class="ix-lista" aria-label="Sezioni">
+     ${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return riga("#biblioteca/s/"+s.id,s.nome,s.d,n,f?` <small>${f} studiati</small>`:"")}).join("")}
+     ${riga("#biblioteca/partite","Partite dei maestri","Le partite più belle, dai romantici a oggi, per epoca e per tema; puoi anche indovinare le mosse.",D.partite.length," <small>partite</small>")}
+     ${riga("#biblioteca/salvati","I miei argomenti","Quelli salvati, visti di recente e studiati.",salvati().length||"","")}
+    </nav>
+   </div>`,{striscia:false,indice:true});
   animaSchede(main,D);
-  main.querySelector(".bk-news-x")?.addEventListener("click",e=>{segnaNovitaViste(D.nuove.map(a=>a.id));e.currentTarget.closest(".bk-news").remove()});
   const q=main.querySelector("#q"),ris=main.querySelector("#ris"),sc=main.querySelector("#scaffali");
   const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   q.addEventListener("input",()=>{const t=norm(q.value.trim());

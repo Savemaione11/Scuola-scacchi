@@ -36,9 +36,9 @@ function htmlTesto(B){
     if(b.t==="h")out.push(`<h2 class="bk-sh" id="${titoloId(b.x,i)}">${esc(b.x)}</h2>`);
     else if(b.t==="p"){out.push(`<p${primo?' class="first"':""}>${conCase(b.x)}</p>`);primo=false}
     else if(b.t==="ul")out.push(`<ul class="bk-ul">${b.x.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul>`);
-    else if(b.t==="warn"&&b.li)out.push(`<aside class="bk-box warn"><b>⚠️ ${esc(b.x)}</b><ul class="bk-ul">${b.li.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul></aside>`);
+    else if(b.t==="warn"&&b.li)out.push(`<aside class="bk-box warn"><b>${esc(b.x)}</b><ul class="bk-ul">${b.li.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul></aside>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
-      out.push(`<aside class="bk-box ${b.t}"><b>${b.t==="warn"?"⚠️":"📌"} ${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
+      out.push(`<aside class="bk-box ${b.t}"><b>${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
     else if(b.t==="dia")out.push(`<figure class="bk-fig" data-d="${nd++}"><div class="bk-fb"></div><figcaption><p class="bk-fc">${conCase(b.x.didascalia)}</p>${b.x.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:""}</figcaption></figure>`);
   });
   return out.join("");
@@ -101,12 +101,12 @@ export async function paginaArgomento(el,a,D){
   const titoli=B.map((b,i)=>b.t==="h"?[titoloId(b.x,i),b.x]:null).filter(Boolean);
 
   el.innerHTML=`<section class="bib bk-topic" style="--sc:var(--c-${s.c})">
-   <nav class="bk-crumb"><a href="#biblioteca">Biblioteca</a><span aria-hidden="true">›</span><a href="#biblioteca/s/${s.id}">${s.emoji} ${esc(s.nome)}</a></nav>
+   <nav class="bk-crumb"><a href="#biblioteca">Biblioteca</a><span aria-hidden="true">›</span><a href="#biblioteca/s/${s.id}">${esc(s.nome)}</a></nav>
    <div class="bk-tg">
     <header class="ahead bk-th1"><div><h1>${esc(a.titolo)}</h1>
       <div class="bk-meta"><span class="bk-lv">${pips(a.livello)} ${nomeLivello(a.livello)}</span>
-       <button class="bk-tog" id="studiato" aria-pressed="${studiato(a.id)}">${studiato(a.id)?"✓ Studiato":"○ Segna come studiato"}</button>
-       <button class="bk-tog" id="salva" aria-pressed="${salvato(a.id)}">${salvato(a.id)?"🔖 Salvato":"🔖 Salva per dopo"}</button></div>
+       <button class="bk-tog" id="studiato" aria-pressed="${studiato(a.id)}">${studiato(a.id)?"Studiato":"Segna come studiato"}</button>
+       <button class="bk-tog" id="salva" aria-pressed="${salvato(a.id)}">${salvato(a.id)?"Salvato":"Salva per dopo"}</button></div>
       <p class="bk-lead">${esc(a.descrizione)}</p></div></header>
     <div class="bk-read">
       ${titoli.length>=3?`<nav class="bk-toc" aria-label="In questa voce"><b>In questa voce</b>${titoli.map(([id,t])=>`<a href="#biblioteca/a/${a.id}" data-to="${id}">${esc(t)}</a>`).join("")}</nav>`:""}
@@ -122,10 +122,19 @@ export async function paginaArgomento(el,a,D){
   const $=q=>el.querySelector(q),pul=[];
   el.querySelectorAll(".bk-fig").forEach(f=>pul.push(diagramma(f,dia[+f.dataset.d])));
   el.querySelector(".bk-toc")?.addEventListener("click",e=>{const x=e.target.closest("[data-to]");if(!x)return;e.preventDefault();el.querySelector("#"+x.dataset.to)?.scrollIntoView({behavior:"smooth",block:"start"})});
-  $("#studiato").onclick=e=>{const on=alterna("studiati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"✓ Studiato":"○ Segna come studiato";if(on)avviso("Segnato come studiato")};
-  $("#salva").onclick=e=>{const on=alterna("salvati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"🔖 Salvato":"🔖 Salva per dopo"};
+  $("#studiato").onclick=e=>{const on=alterna("studiati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Studiato":"Segna come studiato";if(on)avviso("Segnato come studiato")};
+  $("#salva").onclick=e=>{const on=alterna("salvati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Salvato":"Salva per dopo"};
 
   /* ---------- Scacchiera laterale: solo partite da sfogliare (gli esercizi stanno in Allenamento e nei Puzzle) ---------- */
+  /* PC: i diagrammi stanno nella colonna a destra, accanto al passaggio, e restano fermi finché si legge */
+  const lato=()=>{const r=$(".bk-read");if(!r)return;const f=[...r.children];
+    f.forEach(c=>{c.style.gridRow="";c.style.gridColumn=""});
+    if(!matchMedia("(min-width:1100px)").matches||!r.querySelector(".bk-fig"))return;
+    let riga=1;const inizi=[];
+    f.forEach((c,i)=>{if(c.matches(".bk-fig")){inizi.push([c,Math.max(1,riga-1)])}else{c.style.gridColumn="1";c.style.gridRow=String(riga);riga++}});
+    inizi.forEach(([c,r0],k)=>{const fine=k+1<inizi.length?Math.max(inizi[k+1][1],r0+1):riga;c.style.gridColumn="2";c.style.gridRow=`${r0} / ${Math.max(fine,r0+1)}`});
+    r.classList.add("a-lato")};
+  lato();const mq=matchMedia("(min-width:1100px)");mq.addEventListener("change",lato);pul.push(()=>mq.removeEventListener("change",lato));
   const lab=$("#lab");
   const esempi=[
     ...(pv.par||[]).map(trovaPartita).filter(Boolean).map(p=>({tipo:"par",p}))

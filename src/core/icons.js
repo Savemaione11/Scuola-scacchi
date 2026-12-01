@@ -17,3 +17,16 @@ export const img3d=(nome,cls="i3d")=>`<img class="${cls}" src="${ICONE_3D[nome]}
 
 /** Lente di ricerca disegnata (al posto dell'emoji 🔎): prende il colore del testo. */
 export const LENTE=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
+/** Set di icone a linea (20px, tratto 1.5) per la navigazione: prendono il colore del testo. */
+const L=d=>`<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const ICONE_LINEA={
+  home:L('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'),
+  gioca:L('<path d="M8 20h8M9 20l.6-3h4.8l.6 3M10 17c0-3-2-4-2-7a4 4 0 0 1 8 0c0 3-2 4-2 7M9 6.5 7.5 4M15 6.5 16.5 4"/>'),
+  scuola:L('<path d="M3 7.5 12 4l9 3.5-9 3.5z"/><path d="M7 10v5c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-5M21 8v5"/>'),
+  allenamento:L('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'),
+  biblioteca:L('<path d="M5 4v16M9.5 4v16M14 6l4.5-1.5 2.5 14.5-4.5 1.5z"/>'),
+  puzzle:L('<path d="M9 4h4v3a1.5 1.5 0 1 0 3 0V4h4v5h-3a1.5 1.5 0 1 0 0 3h3v8H4v-5h3a1.5 1.5 0 1 0 0-3H4V4z"/>'),
+  profilo:L('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>')
+};
+export const icoLinea=n=>`<span class="ni">${ICONE_LINEA[n]||""}</span>`;

@@ -1,6 +1,9 @@
 /* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
-import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
-import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource/alegreya-sans/400.css";
+import "@fontsource/alegreya-sans/400-italic.css";
+import "@fontsource/alegreya-sans/500.css";
+import "@fontsource/alegreya-sans/700.css";
+import "@fontsource/alegreya-sans/800.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as home from "./areas/home/index.js";
@@ -10,7 +13,8 @@ import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as puzzle from "./areas/puzzle/index.js";
 import * as profilo from "./areas/profilo/index.js";
-import {img3d,ICONE_3D} from "./core/icons.js";
+import "./styles/tema.css";
+import {img3d,ICONE_3D,icoLinea} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {avviaOffline} from "./core/offline.js";
 import {avviso} from "./core/avviso.js";
@@ -55,7 +59,7 @@ const NAV=[
   {id:"puzzle",label:"Puzzle",short:"Puzzle"},
   {id:"profilo",label:"Profilo",short:"Profilo"}
 ];
-const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${img3d(n.id,"ni")}<span>${short?n.short:n.label}</span></a>`;
+const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${icoLinea(n.id)}<span>${short?n.short:n.label}</span></a>`;
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
 document.querySelector("#bottomnav").innerHTML=NAV.map(n=>voce(n,true)).join("");
 
@@ -80,7 +84,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(posizionaIndic
 let osserva=null;
 function iconaTitolo(key,sub){
   if(osserva){osserva.disconnect();osserva=null}
-  if(key==="home"||(key==="scuola"&&sub))return;
+  return; /* identità «carta»: titoli senza icone illustrate */
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
