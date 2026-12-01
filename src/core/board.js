@@ -39,6 +39,9 @@ Board.prototype.render=function(){
   if(this.sel&&(this.interactive||pm)){targets=g.moves({square:this.sel,verbose:true}).map(m=>m.to)}
   let h=`<div class="board${(this.interactive||pm)?' jouable':''}" role="grid" aria-label="Scacchiera">`;
   const sqs=this.squares();
+  /* Re sotto scacco: la sua casa si accende di rosso (anche in modalità «riduci movimento») */
+  let scacco=null;
+  if(!pm&&typeof g.in_check==='function'&&g.in_check()){const t=g.turn();scacco=sqs.find(s=>{const q=g.get(s);return q&&q.type==='k'&&q.color===t})||null}
   sqs.forEach((sq,i)=>{
     const f=FILES.indexOf(sq[0]),r=+sq[1];const light=(f+r)%2===1;const p=g.get(sq);
     const cls=['sq',light?'l':'d'];
@@ -48,6 +51,7 @@ Board.prototype.render=function(){
     if(this.pre&&pm&&(this.pre[0]===sq||this.pre[1]===sq))cls.push('pre');
     if(targets.includes(sq)){cls.push('tgt');if(p)cls.push('cap')}
     if(this.flash&&this.flash[0]===sq)cls.push(this.flash[1]);
+    if(scacco===sq)cls.push('scacco');
     const canAct=((this.interactive||pm)&&((p&&p.color===g.turn())||targets.includes(sq)))||this.onClick;
     if(canAct)cls.push('can');
     const row=Math.floor(i/8),col=i%8;
@@ -116,19 +120,27 @@ Board.prototype.click=function(sq){
   if(pm&&this.pre)this.pre=null;   // un tocco altrove annulla la mossa anticipata
   this.sel=(p&&p.color===g.turn()&&this.sel!==sq)?sq:null;this.render();
 };
-Board.prototype.play=function(uci){const m=this.game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:'q'});if(m){this.last=[m.from,m.to];if(!this.suppress)this.anim=[m.from,m.to];Sound.play(m.captured?'capture':'move')}this.render();return m};
+Board.prototype.play=function(uci){const m=this.game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:'q'});if(m){this.last=[m.from,m.to];const pz=m.captured&&m.flags.indexOf('e')<0;this.anim=this.suppress?(pz?[m.from,m.to,(m.color==='w'?'b':'w')+m.captured,true]:null):[m.from,m.to,pz?(m.color==='w'?'b':'w')+m.captured:null];Sound.play(m.captured?'capture':'move')}this.render();return m};
 Board.prototype.flashSq=function(sq,cls){this.flash=[sq,cls];this.render();setTimeout(()=>{this.flash=null;this.render()},600)};
 
 
-/* Il pezzo mosso scivola dalla casa di partenza (non dopo un trascinamento: lì è già in mano). */
+/* Il pezzo mosso scivola dalla casa di partenza (non dopo un trascinamento: lì è già in mano).
+   Il pezzo preso resta un attimo sotto e svanisce mentre l'altro arriva. */
 const calmo=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function scivola(el,[from,to],orient){
+function scivola(el,[from,to,preso,soloPresa],orient){
   if(calmo())return;
   const sq=el.querySelector(`.sq[data-sq="${to}"]`),pc=sq&&sq.querySelector('.pc');
   if(!pc||!pc.animate)return;
   const s=orient==='w'?1:-1;
   const dx=(FILES.indexOf(from[0])-FILES.indexOf(to[0]))*s,dy=(+to[1]-+from[1])*s;
+  const dur=soloPresa?180:Math.min(260,150+Math.hypot(dx,dy)*18);
+  if(preso){
+    const v=document.createElement('span');v.className='pc preso';v.style.backgroundImage=`url("${pezzoUrl(preso[0],preso[1])}")`;
+    sq.insertBefore(v,pc);
+    v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}],{duration:dur,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'}).onfinish=()=>v.remove();
+  }
+  if(soloPresa)return;
   sq.style.zIndex=3;
-  const a=pc.animate([{transform:`translate(${dx*100}%,${dy*100}%)`},{transform:'none'}],{duration:Math.min(260,150+Math.hypot(dx,dy)*18),easing:'cubic-bezier(.25,.8,.35,1)'});
+  const a=pc.animate([{transform:`translate(${dx*100}%,${dy*100}%)`},{transform:'none'}],{duration:dur,easing:'cubic-bezier(.25,.8,.35,1)'});
   a.onfinish=a.oncancel=()=>{sq.style.zIndex=''};
 }
