@@ -629,3 +629,8 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .ix-rt{margin:0 0 10px;font-size:calc(17px*var(--k));line-height:1.6;color:var(--fg)}
 .ix-risp .ix-vai{font-weight:700;font-size:var(--fs-s);color:var(--accent)}
 .ix-tutte{margin:0 0 22px}
+/* indice: numeri e testo centrati sulla stessa riga; senza numero un pallino piccolo nello stesso spazio; niente righe divisorie */
+.bk-toc a{align-items:center!important;border-bottom:0!important;padding:5px 0!important}
+.bk-tn{transform:none!important}
+.bk-tn.vuoto{box-shadow:none!important;background:none!important;position:relative}
+.bk-tn.vuoto::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.6}
