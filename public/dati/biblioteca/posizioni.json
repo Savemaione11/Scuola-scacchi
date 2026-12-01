@@ -10986,5 +10986,19 @@
   "spiegazione": "Rc4! Su Rc6 il Bianco gioca h3: dopo h5 h4 il Nero non ha più mosse di pedone e deve cedere col Re. Il Re bianco entra per b5 o d5 e prende e5. Ogni altra mossa fa solo patta o perde.",
   "gemello": "riserva-pari",
   "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 26-30) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "torre-alfiere-angolo",
+  "fen": "7k/8/5K2/8/8/2b5/R7/8 w - - 0 1",
+  "titolo": "Torre contro Alfiere: l'angolo sbagliato",
+  "tema": "rookEndgame",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "f6g6"
+  ],
+  "soluzione": "f6g6",
+  "spiegazione": "Rg6! minaccia Ta8 matto. Il Re nero è nell'angolo scuro con un Alfiere scuro: l'Alfiere non può coprire g8 né parare gli scacchi sull'ottava traversa, e il Bianco dà matto in tre mosse. Con un Alfiere chiaro la stessa posizione sarebbe patta.",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (matto in 3) e controllato con chess.js. Spiegazione scritta per il progetto."
  }
 ]
