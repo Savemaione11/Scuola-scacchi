@@ -145,13 +145,13 @@ export async function paginaArgomento(el,a,D){
   if(!esempi.length||(dia.length&&!esempi.some(x=>x.tipo!=="demo"))){lab.hidden=true;el.querySelector(".bk-tg").classList.add("solo")}
   else{
     const etichetta=(x,i)=>x.tipo==="par"?`📜 ${esc(x.p.bianco.split(" ").pop())} ${x.p.anno}`:x.tipo==="demo"?"♟️ Esempio":`🧩 ${esempi.slice(0,i+1).filter(y=>y.tipo==="pos").length}`;
-    lab.innerHTML=`<div class="bk-lh"><h2>${esempi.some(x=>x.tipo==="pos")?"🧩 Esercizi":esempi.some(x=>x.tipo==="par")?"📜 Partita d'esempio":"♟️ Guarda l'esempio"}</h2><small>${esempi.some(x=>x.tipo==="pos")?"Prova a risolvere, poi guarda la soluzione":esempi.some(x=>x.tipo==="par")?"Sfoglia le mosse della partita":"Le mosse in sequenza"}</small></div>
+    lab.innerHTML=`${esempi.every(x=>x.tipo==="demo")?"":`<div class="bk-lh"><h2>${esempi.some(x=>x.tipo==="pos")?"🧩 Esercizi":"📜 Partita d'esempio"}</h2></div>`}
       ${esempi.length>1?`<div class="bk-tabs" role="tablist">${esempi.map((x,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${etichetta(x,i)}</button>`).join("")}</div>`:""}
-      <p class="bk-why" id="lw"></p><div class="boardbox" id="lb"></div><div id="lx"></div>`;
+      ${esempi.every(x=>x.tipo==="demo")?"":`<p class="bk-why" id="lw"></p>`}<div class="boardbox" id="lb"></div><div id="lx"></div>`;
     let ferma=null;
     const apri=i=>{if(ferma)ferma();ferma=null;
       lab.querySelectorAll(".bk-tabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.i===i)));
-      const x=esempi[i];lab.querySelector("#lw").innerHTML="<b>Perché questo esempio</b>"+esc(perche(x));ferma=x.tipo==="pos"?problema(lab,x):x.tipo==="par"?partita(lab,x.p):demo(lab,x.p)};
+      const x=esempi[i];const lw=lab.querySelector("#lw");if(lw)lw.innerHTML="<b>Perché questo esempio</b>"+esc(perche(x));ferma=x.tipo==="pos"?problema(lab,x):x.tipo==="par"?partita(lab,x.p):demo(lab,x.p)};
     lab.querySelector(".bk-tabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){apri(+b.dataset.i);b.scrollIntoView({inline:"nearest",block:"nearest"})}});
     apri(0);pul.push(()=>ferma&&ferma());
     /* un'anteprima dimostrativa sta dentro il testo (dopo il primo paragrafo); la scacchiera laterale resta solo dove ci sono esercizi o partite da giocare */
