@@ -64,14 +64,12 @@ function testa(){
   const av=store.get("profilo.avatar","n");
   const bits=[];
   if(s.n)bits.push(`<span class="pf-fire"><span data-conta>${s.n}</span> ${s.n===1?"giorno":"giorni"} di fila</span>`);
-  bits.push(p.gen.n?`punteggio ${Math.round(p.gen.r)}`:"punteggio da calcolare");
-  bits.push(`${(pr.done||[]).length} ${(pr.done||[]).length===1?"lezione completata":"lezioni completate"}`);
   if(s.dal)bits.push(`con noi dal ${dataIt(new Date(s.dal))}`);
   return `<div class="pf-head">
     ${menu(`<img class="pf-av" src="${pezzoUrl("w",av)}" alt="">`,`<div class="pf-avs">${AVATAR.map(t=>`<button type="button" data-av="${t}" aria-label="Scegli questo pezzo"${t===av?' class="on"':""}><img src="${pezzoUrl("w",t)}" alt=""></button>`).join("")}</div>`,"pf-avm")}
     <div class="pf-who">
       <h1 id="pfNome">${nome?esc(nome):"Il tuo profilo"}</h1>
-      <p class="pf-meta">${bits.join(" · ")}</p>
+      ${bits.length?`<p class="pf-meta">${bits.join(" · ")}</p>`:""}
       <button type="button" class="pf-lnk pf-edit" id="pfEdit">${nome?"Cambia nome":"Scegli il tuo nome"}</button></div>
   </div>`;
 }
@@ -83,7 +81,7 @@ function schede(cur){
 function disegna(scheda){
   if(!el)return;
   const corpo=scheda==="salva"?salva():scheda==="impostazioni"?impostazioni():progressi();
-  el.innerHTML=`<section class="area prog">${testa()}${schede(scheda)}${corpo}</section>`;
+  el.innerHTML=`<section class="area prog${scheda==="salva"||scheda==="impostazioni"?"":" pr-larga"}">${testa()}${schede(scheda)}${corpo}</section>`;
   legaTesta(scheda);
   if(scheda==="salva")legaSalva();
   if(scheda==="impostazioni")legaImpostazioni();
@@ -123,6 +121,7 @@ function progressi(){
     <div class="pr-card"><b${p.gen.n?" data-conta":""}>${p.gen.n?Math.round(p.gen.r):"–"}</b><span>${p.gen.n?`punteggio generale · ${p.gen.n} esercizi`:"punteggio: si calcola dopo i primi esercizi"}</span>${spark()}</div>
     <div class="pr-card"><b><b data-conta>${fatte.length}</b>/${disp.length}</b><span>lezioni della Scuola completate</span></div>
    </div>
+   <div class="pr-cols"><div class="pr-col">
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
      :`<div class="vuoto"><span class="ve" aria-hidden="true">📊</span><p>Qui vedrai quanto sei forte in ogni tema, dalla tattica ai finali. Bastano pochi puzzle.</p><a class="btn pri" href="#puzzle">Fai i primi puzzle</a></div>`}
@@ -131,9 +130,11 @@ function progressi(){
    <h2>Prossimi ripassi</h2>
    ${scad.length?`<ul class="pr-rip">${scad.map(([id,s])=>`<li><a href="#scuola/${id}">${esc(nome(id))}</a><span>${giorni(s)}</span></li>`).join("")}</ul>`
      :`<p class="muted">Nessun ripasso in programma.</p>`}
+   </div><div class="pr-col">
    <h2>Percorso della Scuola</h2>
    <div class="pr-lvls">${CAPITOLI.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
      return `<div class="pr-lv"><b>${l.n}. ${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>
+   </div></div>
    <div class="pf-box pf-azz"><div><h2>Ricominciare da zero</h2><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div>`;
 }
 

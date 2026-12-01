@@ -134,7 +134,7 @@ function menu(rich = null) {
     ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
     ${htmlSfida(TEMPI)}
     <details class="panel" id="importa">
-      <summary>Importa le tue partite <small>da Lichess, Chess.com o PGN</small></summary>
+      <summary>Importa le tue partite</summary>
       <div class="grid2" style="margin-top:0">
         <div><div class="etich" style="margin-top:0">Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
         <div><div class="etich" style="margin-top:0">Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>

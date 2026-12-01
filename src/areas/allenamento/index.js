@@ -314,17 +314,17 @@ async function paginaPuzzle(main) {
       <div><b>${fatto || p.gen.n ? pips(livDi(r)) : '–'}</b><span>${fatto || p.gen.n ? `${esc(nomeLivello(livDi(r)))} · ${r} punti` : 'Livello da scoprire'}</span></div>
       <div><b>${p.gen.n}</b><span>puzzle fatti</span></div></div></div>
     <div class="al-pz3">
-      <div class="al-card al-big-c"><span class="e" aria-hidden="true">🧩</span><h2>Puzzle su misura</h2>
+      <div class="al-card al-big-c"><h2><span class="e" aria-hidden="true">🧩</span> Puzzle su misura</h2>
         <p class="al-note">Ti propongo i temi in cui hai più bisogno, alla tua misura. Gli errori tornano nel ripasso.</p>
         ${sfidaHtml()}
         <div class="al-actions">${fatto ? '<a class="btn pri" href="#puzzle/allenati">▶ Allenati adesso</a>' : '<a class="btn pri" href="#puzzle/ingresso">▶ Comincia dal test</a><a class="btn" href="#puzzle/allenati">Salta il test</a>'}</div></div>
       <div class="al-card al-test"><span class="e" aria-hidden="true">🎯</span><div><h2>Test d’ingresso</h2>
         <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle senza aiuti, che si adattano a come rispondi: trovano il tuo livello di partenza.`}</p></div>
-        <a class="btn${fatto ? '' : ' pri'}" href="#puzzle/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
+        <a class="btn" href="#puzzle/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
       <a class="al-card al-giorno" href="#puzzle/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
     ${perTema ? `<h2 class="al-h2">Puzzle per tema</h2><div class="pz-grs">${perTema}</div>` : ''}
-    <div class="al-card"><h2>I tuoi temi</h2>${barre || '<div class="vuoto"><span class="ve" aria-hidden="true">🎯</span><p>I tuoi temi compariranno dopo i primi puzzle, dal più debole al più forte.</p><a class="btn pri" href="#puzzle">Inizia con i puzzle</a></div>'}</div>
+    <div class="al-card"><h2>I tuoi temi</h2>${barre || '<div class="vuoto"><span class="ve" aria-hidden="true">🎯</span><p>I tuoi temi compariranno dopo i primi puzzle, dal più debole al più forte.</p><a class="btn" href="#puzzle/allenati">Inizia con i puzzle</a></div>'}</div>
     <details class="info"><summary>Come funziona</summary><div>
       <p>Il <b>test d’ingresso</b> serve a trovare il tuo livello di partenza, non è un voto. Poi ogni puzzle sposta un poco il tuo punteggio, tema per tema.</p>
       <p>I <b>puzzle su misura</b> scelgono il tema in cui hai più bisogno e una difficoltà con cui riesci circa tre volte su quattro: abbastanza difficili da insegnarti qualcosa.</p>
