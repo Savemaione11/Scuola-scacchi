@@ -308,3 +308,8 @@
 
 /* Diagrammi nel testo: stessa cornice in legno della scacchiera interattiva */
 .bk-fb{border-radius:var(--r-md);overflow:hidden;box-shadow:0 0 0 4px #5e3b22,0 0 0 5px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.4)}
+
+/* Coordinate: sempre visibili nei diagrammi, nascoste nelle miniature piccole */
+.mini .cds{display:none}
+.bk-fb .mini .cds,.bk-lab .mini .cds{display:block}
+.mini .cd{font-family:var(--font-body);font-size:.27px;font-weight:700;opacity:.95}

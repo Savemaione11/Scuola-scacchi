@@ -20,7 +20,12 @@ export function svgPosizione(fen,ultima,orient="w",evid=null){
     if(scura)D+=b;else L+=b;
     if(ultima&&(ultima[0]===sq||ultima[1]===sq))E+=b}
   const q=`<path d="${L}" fill="var(--sq-light)"/><path d="${D}" fill="var(--sq-dark)"/>`+(E?`<path d="${E}" fill="var(--sq-last)"/>`:"");
-  return `<svg class="mini" viewBox="0 0 8 8" role="img" aria-label="Posizione sulla scacchiera" shape-rendering="crispEdges">${q}<g shape-rendering="auto">${h}</g>${anello(evid,orient)}</svg>`;
+  /* lettere e numeri nell'angolo delle case, come sulla scacchiera interattiva (si vedono nei diagrammi, non nelle miniature) */
+  let cd="";for(let i=0;i<8;i++){
+    const fl=F[orient==="w"?i:7-i],rk=orient==="w"?8-i:i+1;
+    cd+=`<text x="${i+.93}" y="7.94" text-anchor="end" class="cd" fill="var(${(i+7)%2===1?"--sq-light":"--sq-dark"})">${fl}</text>`;
+    cd+=`<text x=".06" y="${i+.21}" class="cd" fill="var(${(i)%2===1?"--sq-light":"--sq-dark"})">${rk}</text>`}
+  return `<svg class="mini" viewBox="0 0 8 8" role="img" aria-label="Posizione sulla scacchiera" shape-rendering="crispEdges">${q}<g shape-rendering="auto">${h}</g><g class="cds" shape-rendering="auto">${cd}</g>${anello(evid,orient)}</svg>`;
 }
 /* Posizioni di un'anteprima {f,m,k}: fen dopo ogni mossa e mosse giocate. */
 export function sequenza(p){
