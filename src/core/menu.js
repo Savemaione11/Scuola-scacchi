@@ -27,7 +27,28 @@ export function impostaScelta(m, v) {
   m.querySelectorAll(".mnu-o").forEach((x) => x.classList.toggle("on", x === o));
 }
 
-const chiudi = (salvo) => document.querySelectorAll(".mnu.open").forEach((m) => { if (m !== salvo) { m.classList.remove("open"); m.querySelector(".mnu-b")?.setAttribute("aria-expanded", "false"); } });
+/* L'elenco si posiziona rispetto alla finestra (position: fixed), così non resta tagliato né coperto
+   dai riquadri con scorrimento: si apre sotto il pulsante, o sopra se sotto non c'è posto. */
+function azzera(m) { const l = m.querySelector(".mnu-l"); if (l) l.removeAttribute("style"); m.classList.remove("up"); }
+function posiziona(m) {
+  const l = m.querySelector(".mnu-l"), b = m.querySelector(".mnu-b");
+  if (!l || !b) return;
+  const r = b.getBoundingClientRect(), sel = m.classList.contains("sel");
+  const fondo = (document.getElementById("bottomnav")?.offsetHeight || 0) + 8;
+  l.style.cssText = `position:fixed;right:auto;bottom:auto;top:0;left:0;max-height:none;min-width:${r.width}px;${sel ? `width:${r.width}px;max-width:none;` : ""}`;
+  const w = l.offsetWidth, h = l.scrollHeight + 2;
+  const sotto = innerHeight - fondo - r.bottom - 8, sopra = r.top - 8;
+  const su = h > sotto && sopra > sotto;
+  const max = Math.max(120, Math.min(innerHeight * 0.7, su ? sopra : sotto));
+  const hh = Math.min(h, max);
+  const x = Math.max(8, Math.min(m.classList.contains("dx") ? r.right - w : r.left, innerWidth - w - 8));
+  l.style.maxHeight = max + "px";
+  l.style.left = x + "px";
+  l.style.top = (su ? Math.max(8, r.top - 6 - hh) : r.bottom + 6) + "px";
+  m.classList.toggle("up", su);
+}
+
+const chiudi = (salvo) => document.querySelectorAll(".mnu.open").forEach((m) => { if (m !== salvo) { azzera(m); m.classList.remove("open"); m.querySelector(".mnu-b")?.setAttribute("aria-expanded", "false"); } });
 
 export function initMenu() {
   document.addEventListener("click", (e) => {
@@ -37,12 +58,7 @@ export function initMenu() {
     const b = e.target.closest(".mnu-b");
     if (b && m.contains(b)) {
       const ap = m.classList.toggle("open"); b.setAttribute("aria-expanded", String(ap));
-      if (m.dataset.auto === undefined) m.dataset.auto = m.classList.contains("up") ? "0" : "1";
-      if (ap && m.dataset.auto === "1") { /* se sotto non c'è posto, si apre verso l'alto */
-        m.classList.remove("up");
-        const l = m.querySelector(".mnu-l"), r = m.getBoundingClientRect(), h = Math.min(l.scrollHeight, innerHeight * 0.6, 420) + 12;
-        if (innerHeight - r.bottom < h && r.top > innerHeight - r.bottom) m.classList.add("up");
-      }
+      if (ap) posiziona(m); else azzera(m);
       return;
     }
     const o = e.target.closest(".mnu-o");
@@ -55,4 +71,8 @@ export function initMenu() {
     if (e.target.closest(".mnu-l button, .mnu-l a")) chiudi(null);
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") chiudi(null); });
+  /* con l'elenco fisso, se la pagina scorre o cambia misura l'elenco segue il pulsante */
+  const segui = (e) => { if (e.target.closest?.(".mnu-l")) return; document.querySelectorAll(".mnu.open").forEach(posiziona); };
+  addEventListener("scroll", segui, true);
+  addEventListener("resize", segui);
 }
