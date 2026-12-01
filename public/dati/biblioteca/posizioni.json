@@ -11043,6 +11043,21 @@
   ],
   "soluzione": "f5e4",
   "spiegazione": "fxe4! (circa un pedone di vantaggio per il Nero). Dopo Db1 Tec8 Cxc4 dxc4 il Nero ricattura con il pedone: c4 diventa un passato protetto da b5 e l'Alfiere ottiene la casa d5. Con dxe4? la diagonale a2-g8 si apre: Db3, poi Da2, e dopo Cxc4 il Nero deve riprendere con l'Alfiere (bxc4? Dxc4+), mentre il pedone bianco d4 diventa passato.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto.",
+  "gemello": "bivio-euwe-alekhine"
+ },
+ {
+  "id": "bivio-euwe-alekhine",
+  "fen": "1rr3k1/p4p1p/6p1/1qN5/1p3Bn1/1PbN4/P1QR2PP/4K2R b K - 3 24",
+  "titolo": "Euwe–Alekhine 1935: è il momento di dare la qualità?",
+  "tema": "middlegame",
+  "livello": 4,
+  "mosse_giuste": [
+   "c8c5"
+  ],
+  "soluzione": "c8c5",
+  "spiegazione": "Txc5! (circa −4 per il Bianco): dopo Cxc5 Dxc5 Axb8 De7+ Rd1 Ce3+ il Re bianco, rimasto al centro, viene inseguito e la Torre d2 è inchiodata. Con g5 o Axd2+ il Nero resta meglio, ma lascia al Bianco il tempo di mettere al sicuro il Re.",
+  "gemello": "bivio-spassky-petrosian",
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -11084,6 +11099,21 @@
   ],
   "soluzione": "d5d7",
   "spiegazione": "Td7! porta la Torre in settima e attacca Donna e f7: circa +2,5. Prendere subito con bxc5 vale solo +0,5, perché lascia al Nero il tempo di riorganizzarsi.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto.",
+  "gemello": "bivio-lasker-capablanca"
+ },
+ {
+  "id": "bivio-lasker-capablanca",
+  "fen": "2r2rk1/pp2bpp1/4pn1p/qb1BN3/3P3B/2N5/PPQ2PPP/3RR1K1 b - - 0 17",
+  "titolo": "Lasker–Capablanca 1921: con che cosa riprendere in d5?",
+  "tema": "middlegame",
+  "livello": 4,
+  "mosse_giuste": [
+   "f6d5"
+  ],
+  "soluzione": "f6d5",
+  "spiegazione": "Cxd5! (circa pari): il Nero cambia pezzi e il pedone bianco d4 resta isolato, bersaglio per il resto della partita. Con exd5? (circa +2,4 per il Bianco) la Torre c8 resta chiusa e l'Alfiere b5, dopo a4, deve tornare in e8.",
+  "gemello": "bivio-karpov-parma",
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -11098,6 +11128,21 @@
   ],
   "soluzione": "a3a7",
   "spiegazione": "Txa7+! prende il pedone con scacco, e g6 resta comunque in presa: circa +4. Prendendo prima g6, il Nero risponde a5 e il suo passato diventa veloce (circa +0,7).",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto.",
+  "gemello": "bivio-holzhausen-nimzowitsch"
+ },
+ {
+  "id": "bivio-holzhausen-nimzowitsch",
+  "fen": "8/5Rpp/2k5/2p5/1r2p1P1/2K4P/P7/8 b - - 3 47",
+  "titolo": "von Holzhausen–Nimzowitsch 1926: come attivare la Torre?",
+  "tema": "middlegame",
+  "livello": 4,
+  "mosse_giuste": [
+   "b4b7"
+  ],
+  "soluzione": "b4b7",
+  "spiegazione": "Tb7! (circa −2,9 per il Bianco): il Bianco non può cambiare (il finale di pedoni è perso) né prendere g7 (Txg7). Dopo Tf4 Rd5 Tf5+ Rd6 Tf4 Ta7 Txe4 Txa2 la Torre nera è attiva e il passato c5 corre. Con Td4 o g6 (circa pari) la settima resta al Bianco.",
+  "gemello": "bivio-rubinstein-alekhine",
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -11111,6 +11156,21 @@
   ],
   "soluzione": "d6d5",
   "spiegazione": "d5! Il pedone debole diventa un'arma: attacca Cavallo e Torre insieme e libera il gioco del Nero, che tiene l'equilibrio. Con mosse d'attesa il Bianco aumenterebbe la pressione su d6 e otterrebbe oltre tre pedoni di vantaggio.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto.",
+  "gemello": "bivio-spielmann-keres"
+ },
+ {
+  "id": "bivio-spielmann-keres",
+  "fen": "rbb1k2r/8/p1n1pq2/1p1pn1Np/1P5P/P1NB2Q1/2P3P1/R1B1KR2 b Qkq - 3 18",
+  "titolo": "Spielmann–Keres 1938: come passare al contrattacco?",
+  "tema": "middlegame",
+  "livello": 4,
+  "mosse_giuste": [
+   "e5g4"
+  ],
+  "soluzione": "e5g4",
+  "spiegazione": "Cg4! (circa −5 per il Bianco): il Cavallo scopre l'Alfiere b8 contro la Donna g3. Dopo Txf6 Axg3+ Rd1 Cxf6 il Nero ha un pezzo in più. Con Cc4 (circa −1) il Nero sta meglio, ma il Bianco resta in partita.",
+  "gemello": "bivio-diez-korchnoi",
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -11124,6 +11184,21 @@
   ],
   "soluzione": "e1e3",
   "spiegazione": "Te3! porta la Torre verso g3 o h3 prima di colpire: circa +4. Il sacrificio immediato Axg7 vale solo la parità, perché con due pezzi all'attacco il Nero si difende.",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto.",
+  "gemello": "bivio-topalov-smirin"
+ },
+ {
+  "id": "bivio-topalov-smirin",
+  "fen": "7r/1bNkb2p/p1N5/3p4/1P6/4B3/1n4PP/2R4K w - - 0 32",
+  "titolo": "Topalov–Smirin 1995: come tenere l'iniziativa?",
+  "tema": "middlegame",
+  "livello": 4,
+  "mosse_giuste": [
+   "c6e5"
+  ],
+  "soluzione": "c6e5",
+  "spiegazione": "Ce5+! (circa +3,8): dopo Rd6 Cf7+ il Cavallo attacca Re e Torre h8. Con Cxe7 (circa pari) il Bianco cambia un Cavallo attivo e lascia respirare il Nero.",
+  "gemello": "bivio-geller-kotov",
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
