@@ -125,7 +125,6 @@ function renderMap(app){
     :verificaPronta(progress)?(v=>`<a class="sc-next" href="#scuola/${v.id}"><span class="sc-k">Capitolo ${v.cap}, ${v.capitolo}</span>
      <span class="sc-tt"><b>${v.titolo}</b></span><span class="btn pri big">Inizia &rarr;</span></a>`)(verificaPronta(progress))
     :`<div class="sc-next fine"><b>Hai completato tutte le lezioni.</b><span class="muted">Ora ripassa e allenati: le lezioni restano qui sotto da ripetere.</span></div>`}
-   <details class="info"><summary>Come funziona il percorso</summary><div><p>Un unico percorso, dalle regole al gioco da maestro, diviso in <b>${CAPITOLI.length} capitoli</b> di difficoltà crescente. Le lezioni sono numerate e vanno fatte in ordine: ognuna ha dieci passi, con teoria, esercizi guidati, una partita storica e una verifica.</p><p>La lezione colorata è la <b>prossima</b>; quelle con la spunta sono completate e puoi ripeterle quando vuoi.</p><p>Alla fine di ogni capitolo c'è una <b>verifica</b>: superandola si sblocca il capitolo dopo. Quello che sbagli torna nel <b>ripasso</b> al momento giusto.</p></div></details>
    <div class="caps percorso">${CAPITOLI.map(capitolo).join('')}</div>`;
   /* si apre sul punto del percorso dove sei arrivato */
   const qui=app.querySelector('.nd.next');

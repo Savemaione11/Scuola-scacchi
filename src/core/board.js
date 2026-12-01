@@ -71,7 +71,9 @@ Board.prototype.render=function(){
   }
   this.el.innerHTML=h;
   if(this.anim){scivola(this.el,this.anim,this.orient);this.anim=null}
-  this.el.querySelectorAll('.sq').forEach(b=>{b.addEventListener('click',()=>self.click(b.dataset.sq));b.addEventListener('pointerdown',e=>self.down(e,b.dataset.sq))});
+  this.el.querySelectorAll('.sq').forEach(b=>{b.addEventListener('click',()=>self.click(b.dataset.sq));b.addEventListener('pointerdown',e=>self.down(e,b.dataset.sq));
+    /* toccare un proprio pezzo ferma subito lo scorrimento, già in questo stesso gesto */
+    b.addEventListener('touchstart',e=>{if(self.mioPezzo(b.dataset.sq)){self.blocca();if(e.cancelable)e.preventDefault()}},{passive:false})});
   if(this.pre&&pm)this.el.addEventListener('contextmenu',e=>{e.preventDefault();self.clearPre()},{once:true});
   /* Tocco: finché non la usi, sulla scacchiera il dito in verticale fa scorrere la pagina (se la pagina scorre).
      Appena tocchi la scacchiera per giocare, smette di scorrere e ogni gesto è una mossa:
@@ -82,6 +84,7 @@ Board.prototype.render=function(){
 };
 /* trascinamento: il pezzo resta "in mano" finché non si rilascia */
 /* da qui in poi la scacchiera è «in gioco»: niente più scorrimento della pagina sopra di lei */
+Board.prototype.mioPezzo=function(sq){if(!(this.interactive||this.inPre())||this.onClick)return false;const src=this.src(),p=src.get(sq);return !!p&&p.color===src.turn()};
 Board.prototype.blocca=function(){if(this.inGioco)return;this.inGioco=true;const gr=this.el.querySelector('.board');if(gr)gr.style.touchAction='none'};
 Board.prototype.down=function(e,sq){
   const pm=this.inPre();
@@ -89,7 +92,7 @@ Board.prototype.down=function(e,sq){
   const src=this.src();const p=src.get(sq);
   if(!p||p.color!==src.turn()){if(pm&&this.pre){this.pre=null;this.sel=null;this.render()}return}
   if(pm&&this.pre){this.pre=null}
-  e.preventDefault();
+  e.preventDefault();this.blocca();
   const wasSel=this.sel===sq,self=this;
   const size=this.el.clientWidth/8;
   const ghost=document.createElement('div');ghost.className='ghost '+p.color;ghost.style.backgroundImage='url("'+pezzoUrl(p.color,p.type)+'")';
