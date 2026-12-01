@@ -111,6 +111,7 @@ function menu(rich = null) {
       <p>Dopo la partita Stockfish rivede ogni mossa e segnala le svarioni. Su ogni errore puoi chiedere «perché questa mossa è meglio?».</p>
       <p>Puoi partire anche da un finale, da un'apertura o da una posizione tua. Con 7 pezzi o meno la <b>tablebase</b> dice il risultato esatto (vinta, patta o persa), giudica le tue mosse e fa giocare l'avversario alla perfezione; senza connessione al suo posto c'è Stockfish.</p>
       <p>Tutto gira nel tuo browser, senza account e senza costi.</p></div></details>
+    ${corsoHtml()}
     <div class="grid2">
       <div class="panel" id="nuova">
         <h2>Nuova partita</h2>
@@ -197,6 +198,8 @@ function menu(rich = null) {
   disegnaPartenza(); caricaAperture();
   $("#opp").addEventListener("change", () => { sc.opp = $("#opp").dataset.v; aggDesc(); });
   $("#tempo").addEventListener("change", () => { sc.tempo = $("#tempo").dataset.v; });
+  $("#riprendi")?.addEventListener("click", () => { const c = store.get("gioca.corso", null); if (c) nuovaPartita(c.sc, c); });
+  $("#scarta")?.addEventListener("click", () => { store.set("gioca.corso", null); menu(rich); });
   $("#via").onclick = () => {
     if (sc.partenza !== "inizio" && !sc.fen) { $("#fen")?.focus(); return; }
     nuovaPartita(sc);
@@ -211,6 +214,13 @@ function menu(rich = null) {
   };
 }
 
+function corsoHtml() {
+  const c = store.get("gioca.corso", null);
+  const o = c && c.sc && AVVERSARI.find((a) => a.id === c.sc.opp);
+  if (!o || !Array.isArray(c.mosse) || !c.mosse.length) return "";
+  return `<div class="panel" id="corso"><h2>Partita in corso</h2><p class="nota">Contro ${esc(o.nome)}, ${Math.ceil(c.mosse.length / 2) === 1 ? "una mossa giocata" : Math.ceil(c.mosse.length / 2) + " mosse giocate"}. Puoi riprenderla da dove eri.</p>
+    <div class="actions"><button class="btn pri" id="riprendi">Riprendi la partita</button><button class="btn" id="scarta">Scarta</button></div></div>`;
+}
 function voce(p) {
   const rev = revisioni()[p.id];
   return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">${rev ? "Riapri" : "Rivedi"}</button></div>`;
@@ -268,7 +278,13 @@ function layoutPartita(titolo, orologi = false) {
   </div>`;
 }
 
-async function nuovaPartita(sc) {
+/* Partita contro il computer in corso: si salva a ogni mossa e si può riprendere uscendo e tornando (anche dopo
+   che il telefono ha chiuso la pagina). Chiave gioca.corso, quindi finisce anche nel salvataggio e nella sincronizzazione. */
+function salvaCorso(G) {
+  if (G.finita || G.mosse.length < 1) return;
+  store.set("gioca.corso", { sc: { ...G.sc, colore: G.colore }, mosse: G.mosse.slice(), tempi: G.tempi.slice(), tempo: G.tempo ? { w: Math.round(G.tempo.w), b: Math.round(G.tempo.b) } : null, quando: Date.now() });
+}
+async function nuovaPartita(sc, ripresa = null) {
   const t = ++token;
   const colore = sc.colore === "r" ? (Math.random() < 0.5 ? "w" : "b") : sc.colore;
   const base = AVVERSARI.find((a) => a.id === sc.opp);
@@ -283,10 +299,17 @@ async function nuovaPartita(sc) {
   const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i style="background:${tt === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
+  if (ripresa) {
+    const g = new Chess(inizio); const fens = [inizio]; const ok = [];
+    for (const u of ripresa.mosse) { if (!giocaUci(g, u)) break; ok.push(u); fens.push(g.fen()); }
+    G.mosse = ok; G.fens = fens; G.tempi = (ripresa.tempi || []).slice(0, ok.length);
+    if (G.tempo && ripresa.tempo) { G.tempo.w = ripresa.tempo.w; G.tempo.b = ripresa.tempo.b; }
+    board.setFen(g.fen());
+  }
   board.premoveColor = store.get("gioca.premove", true) ? colore : null;
   $("#ck-opp .cn").textContent = opp.nome;
   avviaOrologio(G, t);
-  $("#indietro").onclick = () => { if (!G.finita && G.mosse.length > 1 && !confirm("Vuoi lasciare la partita? Non verrà salvata.")) return; menu(); };
+  $("#indietro").onclick = () => { if (!G.finita) salvaCorso(G); menu(); };   // la partita resta salvata: dal menu si riprende
   board.onMove = (f, to) => muoviUtente(G, f, to, t);
   if (liv) rete(liv).catch(() => {});   // scarica i pesi mentre si guarda la scacchiera
   getMotore().avvia().catch(() => {});
@@ -381,6 +404,7 @@ function avviaOrologio(G, t) {
 }
 // dopo ogni mossa: incremento a chi ha mosso (dalla seconda mossa di ciascuno) e ripartenza dell'orologio
 function dopoMossa(G, col) {
+  setTimeout(() => salvaCorso(G), 0);   // dopo che chi chiama ha aggiornato mosse e posizioni
   { const ora = Date.now(); G.tempi.push(ora - (G.tUltimo || ora)); G.tUltimo = ora; }
   if (G.tempo) { if (G.mosse.length > 2) G.tempo[col] += G.tempo.inc; G.tempo.ts = Date.now(); }
   disegnaOrologi(G);
@@ -627,7 +651,7 @@ function annulla(G, t) {
   G.mosse.splice(-n); G.fens.splice(-n); G.tempi.splice(-n); G.tUltimo = Date.now(); G.qhtml = "";
   for (const k of Object.keys(G.qual)) if (+k >= G.mosse.length) delete G.qual[k];
   G.board.setFen(G.fens[G.fens.length - 1]); G.board.arrows = []; G.board.interactive = true; G.board.render();
-  G.nota = "Mossa annullata."; G.tbhtml = ""; pannelloPartita(G, t);
+  G.nota = "Mossa annullata."; G.tbhtml = ""; salvaCorso(G); pannelloPartita(G, t);
   if (G.valuta) aggiornaBarra(G, t);
   aggiornaTb(G, t);
 }
@@ -645,7 +669,7 @@ async function aggiornaBarra(G, t) {
 }
 
 function finePartita(G, risultato, testo, t) {
-  G.finita = true; G.pensa = false; G.esito = testo; { const m = $("#bmeta"); if (m) m.innerHTML = ""; } clearInterval(G.timer); disegnaOrologi(G);
+  G.finita = true; G.pensa = false; G.esito = testo; store.set("gioca.corso", null); { const m = $("#bmeta"); if (m) m.innerHTML = ""; } clearInterval(G.timer); disegnaOrologi(G);
   G.board.interactive = false; G.board.premoveColor = null; G.board.pre = null; G.board.arrows = []; G.board.render();
   const bianco = G.colore === "w" ? "Tu" : G.opp.nome, nero = G.colore === "w" ? G.opp.nome : "Tu";
   const p = { id: "p-" + Date.now(), bianco, nero, mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio, risultato, data: new Date().toISOString().slice(0, 10), origine: "Partita", mio: G.colore, tempi: G.tempi.map((ms) => Math.round(ms / 1000)), cadenza: G.cadenza, perTempo: /tempo/i.test(testo) && risultato !== "1/2-1/2" };
