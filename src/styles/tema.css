@@ -682,3 +682,12 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
   .ix-cerca{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border-radius:10px;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);color:var(--muted);font:inherit;cursor:pointer;text-align:left}
   .ix-cerca svg{width:18px;height:18px}
 }
+
+/* ---------- Caratteri: due famiglie, due pesi (revisione 01/12) ----------
+   Libre Baskerville c'è solo in 700 e Lato in 400/700: niente grassetti finti (il browser «ingrossava» i <b> dentro i titoli)
+   e pesi intermedi ricondotti a quelli veri, così lo stesso ruolo ha sempre lo stesso aspetto. */
+html{font-synthesis-weight:none}
+b,strong{font-weight:700}
+.btn,button.btn,a.btn,.pz-gr>summary,summary{font-weight:700}
+/* titoli di sezione dentro le voci: stessa misura dei titoli di sezione delle altre pagine */
+.bk-read h2.bk-sh{font-size:calc(22px*var(--k)*var(--tk))}
