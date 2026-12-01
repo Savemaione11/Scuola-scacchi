@@ -16,6 +16,7 @@ import {avviaIndovina,record} from "./indovina.js";
 import {htmlArticolo,avviaArticolo} from "../biblioteca/argomento.js";
 import {menu as tendina} from "../../core/menu.js";
 import "./partite.css";
+import {iconaSezione} from "../biblioteca/icone.js";
 
 let pulizia=[];
 const pulisci=f=>pulizia.push(f);
@@ -54,11 +55,11 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
 /* ---------- Panoramica: ricerca + epoche ---------- */
 function panoramica(el,D){
   const main=guscio(el,D,"",`
-   <header class="bk-hero"><h1><span class="h1i" aria-hidden="true">📜</span>Partite dei maestri</h1>
-    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un giocatore, un luogo o un anno" autocomplete="off"></label></header>
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>Partite dei maestri</h1><p>Le partite più belle, dai romantici a oggi, per epoca e per tema.</p></div></header>
+   <header class="bk-hero pt-cerca"><label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un giocatore, un luogo o un anno" autocomplete="off"></label></header>
    <div id="ris"></div>
    <div class="bk-tiles big" id="epoche">${EPOCHE.map(e=>{const a=D.per[e.arg],n=dellEpoca(D,e).length;
-     return `<a href="#biblioteca/partite/${e.id}" style="--sc:var(--c-oro)"><i aria-hidden="true">${e.emoji}</i><b>${esc(e.nome)} <em class="pt-anni">${anni(e)}</em></b><span>${esc(a?a.descrizione:"")}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`);
+     return `<a href="#biblioteca/partite/${e.id}" style="--sc:var(--c-oro)"><b>${esc(e.nome)} <em class="pt-anni">${anni(e)}</em></b><span>${esc(a?a.descrizione:"")}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`);
   const q=main.querySelector("#q"),ris=main.querySelector("#ris"),ep=main.querySelector("#epoche");
   q.addEventListener("input",()=>{const t=norm(q.value.trim());
     if(t.length<2){ris.innerHTML="";ep.hidden=false;return}
@@ -69,8 +70,6 @@ function panoramica(el,D){
 }
 
 /* ---------- Per tema: le partite modello raggruppate per argomento di strategia o di finale ---------- */
-/* l'emoji del tema è quella della sua sezione in Biblioteca (pedoni ♟️, finali 🏁…) */
-const emojiTema=a=>trovaSezione(a.sez)?.emoji||"📜";
 const diTema=(D,a)=>D.partite.filter(p=>p.argomento===a.id).sort((x,y)=>x.livello-y.livello||x.anno-y.anno);
 function temiConPartite(D){
   const ids=[...new Set(D.partite.map(p=>p.argomento).filter(Boolean))];
@@ -81,11 +80,10 @@ function temi(el,D){
   const gruppi={};tutti.forEach(a=>{(gruppi[a.filone||"Altro"]=gruppi[a.filone||"Altro"]||[]).push(a)});
   const ordine=["Strategia","Finali","Calcolo","Tattica","Aperture"].filter(g=>gruppi[g]).concat(Object.keys(gruppi).filter(g=>!["Strategia","Finali","Calcolo","Tattica","Aperture"].includes(g)));
   const main=guscio(el,D,"temi",`
-   <header class="bk-hero"><h1>Partite per tema</h1>
-    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un tema, per esempio «pedone isolato»" autocomplete="off"></label></header>
-   <p class="muted">Partite modello, antiche e moderne, scelte per mostrare un'idea. Aprine una e prova a <b>indovinare le mosse</b>.</p>
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>Partite per tema</h1><p>Partite modello, antiche e moderne, scelte per mostrare un'idea. Aprine una e prova a indovinare le mosse.</p></div></header>
+   <header class="bk-hero pt-cerca"><label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un tema, per esempio «pedone isolato»" autocomplete="off"></label></header>
    <div id="elenco">${ordine.map(g=>`<h2 class="bk-rt">${esc(g)} <small>${gruppi[g].length}</small></h2><div class="bk-tiles big" data-g>${gruppi[g].map(a=>{const n=diTema(D,a).length;
-     return `<a href="#biblioteca/partite/tema/${a.id}" style="--sc:var(--c-oro)" data-t="${esc(norm(a.titolo))}"><i aria-hidden="true">${emojiTema(a)}</i><b>${esc(a.titolo)}</b><span>${esc((a.descrizione||"").split(/(?<=\.)\s/)[0])}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`).join("")}</div>`,{striscia:true});
+     return `<a href="#biblioteca/partite/tema/${a.id}" style="--sc:var(--c-oro)" data-t="${esc(norm(a.titolo))}"><i class="pt-ti" aria-hidden="true">${iconaSezione(a.sez)}</i><b>${esc(a.titolo)}</b><span>${esc((a.descrizione||"").split(/(?<=\.)\s/)[0])}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`).join("")}</div>`,{striscia:true});
   const q=main.querySelector("#q");
   q.addEventListener("input",()=>{const t=norm(q.value.trim());
     main.querySelectorAll("[data-t]").forEach(a=>{a.hidden=!!t&&!a.dataset.t.includes(t)});
@@ -94,8 +92,7 @@ function temi(el,D){
 function tema(el,D,a){
   const v=diTema(D,a);
   const main=guscio(el,D,"temi",`
-   <p><a class="back" href="#biblioteca/partite/temi">&larr; Per tema</a></p>
-   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-big" aria-hidden="true">${emojiTema(a)}</i><div><h1>${esc(a.titolo)}</h1><p>${esc(a.descrizione||"")}</p></div></header>
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione(a.sez)}</i><div><h1>${esc(a.titolo)}</h1><p>${esc(a.descrizione||"")}</p></div></header>
    ${a.sez&&D.A.includes(a)?`<p><a href="#biblioteca/a/${a.id}">Leggi l'argomento nella Biblioteca</a></p>`:""}
    <div class="bk-grid">${v.map(schedaPartita).join("")}</div>`);
   animaSchede(main,D);
@@ -106,7 +103,7 @@ function epoca(el,D,e){
   const a=D.per[e.arg],v=dellEpoca(D,e);
   const testo=String(a?.spiegazione||"").trim();
   const main=guscio(el,D,e.id,`
-   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-big" aria-hidden="true">${e.emoji}</i><div><h1>${esc(e.nome)}</h1><p>${esc(a?a.descrizione:"")} <span class="pt-anni">${anni(e)}</span></p></div></header>
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>${esc(e.nome)}</h1><p>${esc(a?a.descrizione:"")} <span class="pt-anni">${anni(e)}</span></p></div></header>
    ${testo?`<details class="info pt-periodo" style="--sc:var(--c-oro)"><summary>Il periodo e le sue idee</summary><div class="bk-read">${htmlArticolo(testo)}</div></details>`:""}
    ${v.length?`<div class="bk-grid">${v.map(schedaPartita).join("")}</div>`:`<p class="muted">Nessuna partita di quest'epoca nell'archivio.</p>`}`);
   animaSchede(main,D);
@@ -125,7 +122,7 @@ function vediPartita(el,p,D){
   const note=p.note||{};
   let pos=0;
   el.innerHTML=`<section class="bib game">
-   <p><a class="back" href="${indietro.h}">&larr; ${esc(indietro.t)}</a></p>
+   <nav class="bk-crumb pt-crumb"><a href="#biblioteca">Biblioteca</a><span aria-hidden="true">›</span>${indietro.h.startsWith("#biblioteca/a/")?"":`<a href="#biblioteca/partite">Partite dei maestri</a><span aria-hidden="true">›</span>`}<a href="${indietro.h}">${esc(indietro.t)}</a></nav>
    <div class="lesson">
     <div><div class="boardbox" id="bb"></div>
      <div class="underboard"><span id="turno" class="turn"></span>

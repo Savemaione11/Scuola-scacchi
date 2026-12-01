@@ -135,7 +135,7 @@ function sezione(el,D,s){
 function miei(el,D){
   const sal=salvati().map(id=>D.per[id]).filter(Boolean),st=studiati().map(id=>D.per[id]).filter(Boolean),rec=recenti().map(id=>D.per[id]).filter(Boolean);
   const blocco=(em,t,v,vuoto)=>`<h2 class="bk-rt">${t} <small>${v.length}</small></h2>${v.length?`<div class="bk-grid">${v.map(a=>scheda(a,D,{grande:true})).join("")}</div>`:`<p class="muted">${vuoto}</p>`}`;
-  const main=guscio(el,D,"salvati",`<header class="ahead bk-sec" style="--sc:var(--c-oliva)"><i class="bk-big" aria-hidden="true">🔖</i><div><h1>I miei argomenti</h1></div></header>
+  const main=guscio(el,D,"salvati",`<header class="ahead bk-sec" style="--sc:var(--c-oliva)"><i class="bk-ico" aria-hidden="true">${iconaSezione("salvati")}</i><div><h1>I miei argomenti</h1></div></header>
    ${blocco("🔖","Salvati per dopo",sal,"Nessun argomento salvato. Dentro ogni argomento c'è il pulsante «Salva».")}
    ${blocco("⏯️","Visti di recente",rec,"Non hai ancora aperto nessun argomento.")}
    ${blocco("✓","Studiati",st,"Quando finisci un argomento, segnalo come studiato: lo ritrovi qui.")}`);
