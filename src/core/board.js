@@ -73,6 +73,11 @@ Board.prototype.render=function(){
   if(this.anim){scivola(this.el,this.anim,this.orient);this.anim=null}
   this.el.querySelectorAll('.sq').forEach(b=>{b.addEventListener('click',()=>self.click(b.dataset.sq));b.addEventListener('pointerdown',e=>self.down(e,b.dataset.sq))});
   if(this.pre&&pm)this.el.addEventListener('contextmenu',e=>{e.preventDefault();self.clearPre()},{once:true});
+  /* Tocco: se la pagina scorre, un gesto verticale sulla scacchiera scorre la pagina e non muove pezzi
+     (si muove con tocco-tocco o trascinando di lato); se la pagina sta tutta nello schermo, si trascina in ogni direzione. */
+  const gr=this.el.querySelector('.board'),sc=document.scrollingElement||document.documentElement;
+  /* misurato a pagina composta: se la pagina scorre, il dito in verticale la fa scorrere e non muove pezzi */
+  if(gr)requestAnimationFrame(()=>{gr.style.touchAction=sc.scrollHeight>window.innerHeight+8?'pan-y':'none'});
   if(this.opts.onRender)this.opts.onRender(this);
 };
 /* trascinamento: il pezzo resta "in mano" finché non si rilascia */
@@ -98,7 +103,9 @@ Board.prototype.down=function(e,sq){
     window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
     ghost.remove();const d=self.dragging;self.dragging=null;
     self.suppress=true;setTimeout(()=>{self.suppress=false},0);
-    const s=ev.type==='pointercancel'?null:sqAt(ev.clientX,ev.clientY);const to=s&&s.dataset.sq;
+    /* pointercancel = il browser ha preso il gesto per scorrere la pagina: nessuna mossa, nessun pezzo lasciato in mano */
+    if(ev.type==='pointercancel'){self.sel=null;self.render();return}
+    const s=sqAt(ev.clientX,ev.clientY);const to=s&&s.dataset.sq;
     if(to&&to!==sq){const mv=self.src().moves({square:sq,verbose:true}).find(m=>m.to===to);
       if(mv){self.sel=null;self.commit(sq,to,mv);return}
       self.render();return}

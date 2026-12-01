@@ -60,8 +60,8 @@ const NAV=[
 ];
 const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${icoLinea(n.id)}<span>${short?n.short:n.label}</span></a>`;
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
-/* Telefono: quattro voci in basso, il resto dentro «Altro» (un foglio che si apre sopra la barra). */
-const IN_BASSO=["home","scuola","allenamento","gioca"],IN_ALTRO=NAV.filter(n=>!IN_BASSO.includes(n.id));
+/* Telefono: quattro voci in basso (Oggi, Scuola, Puzzle, Gioca), il resto dentro «Altro» (un foglio che si apre sopra la barra). */
+const IN_BASSO=["home","scuola","puzzle","gioca"],IN_ALTRO=NAV.filter(n=>!IN_BASSO.includes(n.id));
 const PUNTI=`<span class="ni"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>`;
 const bn=document.querySelector("#bottomnav");
 bn.innerHTML=IN_BASSO.map(id=>voce(NAV.find(n=>n.id===id),true)).join("")+
@@ -73,6 +73,7 @@ bnAltro.addEventListener("click",e=>{e.stopPropagation();const apri=bnFoglio.hid
 document.addEventListener("click",e=>{if(!bnFoglio.hidden&&!bnFoglio.contains(e.target))chiudiAltro()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")chiudiAltro()});
 window.addEventListener("hashchange",chiudiAltro);
+bnFoglio.addEventListener("click",e=>{if(e.target.closest(".rc-apri"))chiudiAltro()});
 
 /* Indicatore della voce attiva: un riquadro che scivola da una voce all'altra (barra laterale e barra in basso). */
 const indicatori=["#sidenav","#bottomnav"].map(s=>{
