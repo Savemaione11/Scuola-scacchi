@@ -11262,6 +11262,36 @@
   "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish 16 (profondità 30) e controllato con chess.js. Spiegazione scritta per il progetto."
  },
  {
+  "id": "difesa-patta-blocco",
+  "fen": "3r4/P7/8/2k5/4KPP1/1p2N3/8/8 w - - 0 79",
+  "titolo": "Ed. Lasker–Em. Lasker 1924: promuovere o bloccare?",
+  "tema": "difesaPeggiore",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "e3d1"
+  ],
+  "soluzione": "e3d1",
+  "spiegazione": "Cd1! Il Cavallo si mette davanti al pedone b e controlla b2 e c3. Il pedone a7 cadrà, ma intanto il Bianco spinge g5 e la Torre nera deve occuparsi anche di lui. Con a8=D? Txa8 il pedone b corre e il Cavallo arriva tardi: vince il Nero.",
+  "gemello": "difesa-patta-spola",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "difesa-patta-spola",
+  "fen": "8/8/8/8/NK1k4/1p4r1/8/8 w - - 4 95",
+  "titolo": "Ed. Lasker–Em. Lasker 1924: tenere il blocco",
+  "tema": "difesaPeggiore",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "a4b2"
+  ],
+  "soluzione": "a4b2",
+  "spiegazione": "Cb2! Il Cavallo fa la spola tra a4 e b2 e il Re bianco resta in b4: il pedone b3 non può avanzare. Con Ra3?? il Re nero arriva in c4 e poi in c2, e il pedone promuove.",
+  "gemello": "difesa-patta-blocco",
+  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
   "id": "carlsbad-piano-a",
   "fen": "r2qr1k1/1p3ppp/p1pb1nn1/3p4/3P4/2NBPP2/PPQ2BPP/3R1RK1 w - - 4 16",
   "titolo": "Carlsbad: Donna nera in d8",

@@ -127,7 +127,7 @@ export default {
    "title": "Dalla partita",
    "type": "replay",
    "start": "r2r2k1/4b1pp/p7/1p2q3/2n1P3/7N/PPR2PP1/R2Q1NK1 w - - 0 25",
-   "meta": "Em. Lasker – Ed. Lasker, 1924. Una partita che mostra bene il tema «Le fortezze difensive»: una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d'entrata coperte, pezzi che si muovono senza perdere il compito.",
+   "meta": "Ed. Lasker – Em. Lasker, 1924. Una partita che mostra bene il tema «Le fortezze difensive»: una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d'entrata coperte, pezzi che si muovono senza perdere il compito.",
    "moves": [
     "Qe2",
     "Rd4",
