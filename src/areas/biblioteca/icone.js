@@ -16,7 +16,8 @@ const DIS={
   finali:{z:["bK10","wP11","wK12"]},                  /* Re e pedone contro Re */
   composizione:{z:["bK00","wN12","wB22"]},
   storia:{z:["wK02","bK20"]},
-  mente:{z:["wK11"],o:"11"}
+  mente:{z:["wK11"],o:"11"},
+  salvati:{z:["wB11"],p:["00","22"]}             /* i tuoi segni sulla scacchiera */
 };
 export function iconaSezione(id){
   const d=DIS[id]||DIS.fondamenti;let h="";
