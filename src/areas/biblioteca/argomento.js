@@ -211,7 +211,7 @@ function partita(lab,p){
   let pos=note.find(n=>n>=8)??0;
   const board=new Board(box,{fen:fens[pos]});
   info.innerHTML=`<p class="bk-xt"><b>${esc(p.titolo)}</b><br><small class="muted">${p.titolo.includes(p.bianco.split(" ").pop())?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</small></p>
-    <div class="bk-ctl"><button class="btn" id="ind" aria-label="Mossa precedente">←</button><span class="bk-mv" id="mv"></span><button class="btn" id="av" aria-label="Mossa successiva">→</button>${note.length>1?`<button class="btn" id="nota">★ Prossimo commento</button>`:""}</div>
+    <div class="bk-ctl"><button class="btn" id="ind" aria-label="Mossa precedente">←</button><span class="bk-mv" id="mv"></span><button class="btn" id="av" aria-label="Mossa successiva">→</button>${note.length>1?`<button class="btn" id="nota">Prossimo commento →</button>`:""}</div>
     <div class="comment" id="cm"></div>
     <div class="bk-ctl"><a class="btn" href="#biblioteca/partite/p/${p.id}">📜 Partita completa</a></div>`;
   const disegna=suono=>{board.game=new Chess(fens[pos]);board.last=pos?[ucis[pos-1].slice(0,2),ucis[pos-1].slice(2,4)]:null;board.render();
