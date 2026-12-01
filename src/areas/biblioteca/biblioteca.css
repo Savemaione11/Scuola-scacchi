@@ -228,7 +228,8 @@
 .bk-toc a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:var(--surface-2);color:var(--fg);text-decoration:none;font-size:var(--fs-s);font-weight:600}
 .bk-toc a:hover{background:color-mix(in srgb,var(--sc) 22%,var(--surface-2))}
 .bk-read h2.bk-sh{font-size:var(--fs-xl);margin:1.6em 0 .55em;padding-top:4px;color:var(--fg);scroll-margin-top:16px}
-.bk-read h2.bk-sh::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--sc);margin-bottom:10px}
+.bk-read h2.bk-sh{align-items:center;flex-wrap:nowrap}
+.bk-read h2.bk-sh::before{content:"";flex:none;display:block;width:44px;height:4px;border-radius:0;background:var(--sc);margin:0}
 .bk-ul{margin:0 0 1.2em;padding-left:1.3em}
 .bk-ul li{font-size:var(--fs-l);line-height:1.65;margin:0 0 .45em}
 .bk-ul li::marker{color:var(--sc)}
