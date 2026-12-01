@@ -27,7 +27,7 @@ export const SEZIONI=[
    ids:["momento-per-attaccare","sacrificio-difensivo","attacco-re-base","attacco-con-sacrificio","demolizione-arrocco","debolezze-re-arroccato","attacco-arrocchi-opposti","tempesta-di-pedoni","pedone-h-ariete","re-al-centro","sicurezza-del-re","attacco-togliere-ostacoli","tre-condizioni-attacco","difesa-attiva","fortezze-difensive","dalla-difesa-al-contrattacco","difendere-posizione-peggiore"]},
   {id:"finali",nome:"Finali",emoji:"🏁",c:"verde",d:"Matti elementari, finali di pedoni, di Torre e di pezzi.",ids:["zugzwang"]},
   {id:"composizione",nome:"Composizione e studi",emoji:"✒️",c:"lavanda",d:"La consegna, le chiavi dei problemi e le idee degli studi di finale.",
-   ids:["composizione-consegne","problemistica","composizione-chiave-difese","composizione-confutazioni","studi-artistici","composizione-studio-difesa"]},
+   ids:["composizione-consegne","problemistica","composizione-chiave-difese","composizione-confutazioni","composizione-forme-avanzate","studi-artistici","composizione-studio-difesa"]},
   {id:"storia",nome:"Storia degli scacchi",emoji:"🏺",c:"sabbia",d:"Dalle origini in India e Persia fino a Steinitz: come è nato e cambiato il gioco.",ids:[]},
   {id:"mente",nome:"Mente e torneo",emoji:"🧘",c:"azzurro",d:"Tempo, errori, regole e psicologia della partita vera.",
    ids:["metodo-di-studio","tempo-ed-errori","psicologia-torneo","regole-di-torneo"]}
