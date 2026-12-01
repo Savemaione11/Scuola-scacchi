@@ -61,8 +61,8 @@ export function mount(el){
   const dove=unita?`Lezione ${unita.num} · ${unita.capitolo}`:vf?`Capitolo ${vf.cap} · ${vf.capitolo}`:"Ripassa e allenati per non perdere la mano";
   el.innerHTML=`<div class="og">
    <header class="og-testa">
-    <div class="og-cal" aria-hidden="true"><span>${mese}</span><b>${new Date().getDate()}</b></div>
-    <div class="og-ciao"><h1>${saluto}${nome?`, ${esc(nome)}`:""}</h1><p>${data}</p></div>
+    <div class="og-cal" title="${data}"><span>${mese}</span><b>${new Date().getDate()}</b></div>
+    <div class="og-ciao"><h1>${saluto}${nome?`, ${esc(nome)}`:""}</h1></div>
     <div class="og-serie${giorni>1?" accesa":""}" title="Giorni consecutivi in cui hai aperto l'app">
      <span class="og-serie-n">${FIAMMA}<b data-conta>${giorni}</b></span><span class="og-serie-t">${giorni===1?"giorno":"giorni"}<br>di fila</span>
      <span class="og-sett" aria-hidden="true">${settimana(elenco).map(x=>`<i class="${x.on?"on":""}${x.oggi?" oggi":""}">${x.on?FIAMMA:""}<small>${x.l}</small></i>`).join("")}</span>

@@ -109,7 +109,7 @@ export async function paginaArgomento(el,a,D){
        <button class="bk-tog" id="salva" aria-pressed="${salvato(a.id)}">${salvato(a.id)?"Salvato":"Salva per dopo"}</button></div>
       <p class="bk-lead">${esc(a.descrizione)}</p></div></header>
     <div class="bk-read">
-      ${titoli.length>=3?`<nav class="bk-toc" aria-label="In questa voce"><b>In questa voce</b>${titoli.map(([id,t])=>`<a href="#biblioteca/a/${a.id}" data-to="${id}">${esc(t)}</a>`).join("")}</nav>`:""}
+      ${titoli.length>=2?`<nav class="bk-toc" aria-label="Indice della voce"><b>Indice</b><ol>${titoli.map(([id,t],i)=>`<li><a href="#biblioteca/a/${a.id}" data-to="${id}"><span class="bk-tn" aria-hidden="true">${i+1}</span>${esc(t)}</a></li>`).join("")}</ol></nav>`:""}
       ${B.length?htmlTesto(B):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esercizi ed esempi"></aside>
