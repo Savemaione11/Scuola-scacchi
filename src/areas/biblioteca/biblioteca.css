@@ -113,8 +113,8 @@
 .bk-crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-s);font-weight:600}
 .bk-crumb a{color:var(--muted);text-decoration:none}
 .bk-crumb a:last-child{color:var(--sc)}
-.bk-tg{display:grid;grid-template-columns:minmax(0,920px);justify-content:center;grid-template-areas:"head" "read" "lab" "links";row-gap:20px;align-items:start}
-.bk-topic>.bk-crumb{max-width:920px;margin-inline:auto}
+.bk-tg{display:grid;grid-template-columns:minmax(0,820px);justify-content:center;grid-template-areas:"head" "read" "lab" "links";row-gap:20px;align-items:start}
+.bk-topic>.bk-crumb{max-width:820px;margin-inline:auto}
 .bk-th1{grid-area:head;display:block;margin:0;padding-left:18px;border-left:5px solid var(--sc)}
 .bk-th1 h1{font-size:var(--fs-xxl)}
 .bk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0}
@@ -152,7 +152,7 @@
 .bk-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px}
 .bk-empty span{font-size:calc(56px*var(--k))}
 .bk-empty p{margin:0;color:var(--muted)}
-.bk-links{grid-area:links;display:flex;flex-direction:column;gap:14px;max-width:920px}
+.bk-links{grid-area:links;display:flex;flex-direction:column;gap:14px;max-width:820px}
 .bk-go{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .bk-act{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:14px 16px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none}
 .bk-act:hover{border-color:var(--sc)}
@@ -270,3 +270,19 @@
  .bk-tg.con-lab .bk-lab{position:sticky;top:20px}
  .bk-tg.con-lab .bk-links{max-width:none}
 }
+
+/* Coerenza: diagrammi nel testo, esercizi e dimostrazioni condividono lo stesso riquadro, gli stessi raggi e scacchiere di misura simile */
+.bk-lab{border-top:1px solid var(--line);border-radius:var(--r-md);padding:14px;gap:10px}
+.bk-fig{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px}
+.bk-lab.bk-inline{background:none;border:0;padding:0;margin:1.4em 0}
+.bk-lab.bk-inline .boardbox{max-width:340px;margin-inline:auto}
+.bk-lh h2{font-size:var(--fs-m);margin:0}
+.bk-why{font-size:var(--fs-s);line-height:1.55}
+.bk-lab .comment,.bk-lab .fb{font-size:var(--fs-s)}
+@media (max-width:640px){.bk-lab{padding:10px;margin:0 -4px}}
+.bk-ctl .bk-mv{min-width:0;flex:1 1 auto;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.bk-fig{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* Scacchiere senza riquadro: sfondo trasparente, niente bordo né filo colorato */
+.bk-lab,.bk-lab.bk-inline,.bk-fig{background:none;border:0;box-shadow:none;padding:0}
+.bk-tg.con-lab .bk-lab{padding:0}
+@media (max-width:640px){.bk-lab{padding:0;margin:0}.bk-fig{padding:0;margin-inline:0}}
