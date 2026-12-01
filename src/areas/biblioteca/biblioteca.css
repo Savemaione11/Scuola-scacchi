@@ -238,7 +238,7 @@
 .bk-read .bk-box p{margin:0;font-size:var(--fs-m);line-height:1.65}
 .bk-box .bk-ul{margin:4px 0 0;font-size:var(--fs-m);line-height:1.6}
 .bk-fig{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 1.5em;padding:14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
-.bk-fb{border-radius:6px;overflow:hidden;line-height:0}
+.bk-fb{border-radius:0;overflow:hidden;line-height:0}
 .bk-fb .mini{width:100%;display:block}
 .bk-fig figcaption{display:flex;flex-direction:column;gap:6px}
 .bk-read .bk-fig .bk-fc{margin:0;font-size:var(--fs-m);line-height:1.6}
@@ -307,7 +307,7 @@
 .bk-lab .fb:empty{display:none}
 
 /* Diagrammi nel testo: stessa cornice in legno della scacchiera interattiva */
-.bk-fb{border-radius:var(--r-md);overflow:hidden;box-shadow:0 0 0 4px #5e3b22,0 0 0 5px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.4)}
+.bk-fb{border-radius:0;overflow:hidden;box-shadow:0 0 0 4px #5e3b22,0 0 0 5px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.4)}
 
 /* Coordinate: sempre visibili nei diagrammi, nascoste nelle miniature piccole */
 .mini .cds{display:none}
