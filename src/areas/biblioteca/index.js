@@ -4,7 +4,7 @@
    #biblioteca/a/<id>     pagina di un argomento
    #biblioteca/salvati    argomenti salvati, visti e studiati
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
-import {pezzoUrl} from "../../core/pezzi.js";
+import {iconaSezione} from "./icone.js";
 import {LENTE} from "../../core/icons.js";
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
@@ -64,7 +64,7 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
 function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   const ev=D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sE=trovaSezione(ev.sez),diaE=(blocchi(ev.spiegazione).find(b=>b.t==="dia")||{}).x;
-  let nR=0;const riga=(h,t,d,n,x="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true"><img src="${pezzoUrl(nR%2?"b":"w","kqrbnp"[nR++%6])}" alt=""></span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span><span class="ix-n">${n}${x}</span></a>`;
+  const riga=(h,t,d,n,x="",ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span><span class="ix-n">${n}${x}</span></a>`;
   const main=guscio(el,D,"home",`
    <header class="ix-testa"><h1>Biblioteca</h1>
     <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca: inchiodatura, Lucena, pedone isolato" autocomplete="off" aria-label="Cerca nella biblioteca"></label>
@@ -77,8 +77,8 @@ function panoramica(el,D){
      <div class="ix-evt"><p class="ix-k">In evidenza${sE?" · "+esc(sE.nome):""}</p><h2>${esc(ev.titolo)}</h2><p>${esc(ev.descrizione)}</p><span class="ix-vai">Leggi la voce</span></div>
     </a>
     <nav class="ix-lista" aria-label="Sezioni">
-     ${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return riga("#biblioteca/s/"+s.id,s.nome,s.d,n,f?` <small>${f} studiati</small>`:"")}).join("")}
-     ${riga("#biblioteca/partite","Partite dei maestri","Le partite più belle, dai romantici a oggi, per epoca e per tema; puoi anche indovinare le mosse.",D.partite.length," <small>partite</small>")}
+     ${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return riga("#biblioteca/s/"+s.id,s.nome,s.d,n,f?` <small>${f} studiati</small>`:"",iconaSezione(s.id))}).join("")}
+     ${riga("#biblioteca/partite","Partite dei maestri","Le partite più belle, dai romantici a oggi, per epoca e per tema; puoi anche indovinare le mosse.",D.partite.length," <small>partite</small>",iconaSezione("storia"))}
      ${riga("#biblioteca/salvati","I miei argomenti","Quelli salvati, visti di recente e studiati.",salvati().length||"","")}
     </nav>
    </div>`,{striscia:false,indice:true});
@@ -107,7 +107,7 @@ function sezione(el,D,s){
   const v=D.A.filter(a=>a.sez===s.id).sort((x,y)=>x.num-y.num),liv=[...new Set(v.map(a=>a.livello))];
   const n=fatti(D,s);
   const main=guscio(el,D,s.id,`
-   <header class="ahead bk-sec" style="--sc:var(--c-${s.c})"><i class="bk-big" aria-hidden="true">${s.emoji}</i><div><h1>${esc(s.nome)}</h1><p>${esc(s.d)}</p>
+   <header class="ahead bk-sec" style="--sc:var(--c-${s.c})"><i class="bk-ico" aria-hidden="true">${iconaSezione(s.id)}</i><div><h1>${esc(s.nome)}</h1><p>${esc(s.d)}</p>
     <div class="bk-meter"><span><b>${n}</b> di ${v.length} studiati</span><i style="--p:${Math.round(n/v.length*100)}%"></i></div></div></header>
    ${liv.length>1?`<div class="bk-bar"><div class="bk-chips" id="lv"><button data-l="t" class="on">Tutti</button>${liv.map(l=>`<button data-l="${l}">${nomeLivello(l)}</button>`).join("")}</div></div>`:""}
    <div id="vista"></div>`);

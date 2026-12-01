@@ -1,15 +1,14 @@
 /* Identità «Circolo»: il tavolo di un circolo di scacchi.
    Sabbia calda (mai bianco), scacchiera in legno, un blu che lavora sui comandi.
-   Compatta, a riquadri, la scacchiera al centro. Carattere unico: Alegreya Sans, umanista con un filo di calligrafia.
+   Compatta, a riquadri, la scacchiera al centro. Titoli in Libre Baskerville, testo in Lato.
    Importato per ultimo: ridefinisce i token di tokens.css. */
 :root{
   --radius:6px; --r-md:5px; --r-sm:3px; --sollevo:none;
   --ombra-0:none; --ombra-1:none;
-  --font-body:"Alegreya Sans","Gill Sans","Trebuchet MS",system-ui,sans-serif;
-  --font-display:var(--font-body);
-  --tw:700;
-  /* Alegreya Sans ha l'occhio piccolo: tutta la scala del testo sale di un passo */
-  --k:1.09;
+  --font-body:"Lato","Gill Sans","Trebuchet MS",system-ui,sans-serif;
+  --font-display:"Libre Baskerville","Baskerville","Iowan Old Style",Georgia,serif;
+  --tw:700; --tk:.92; /* --tk: Baskerville è largo, i titoli scendono di un filo */
+  --k:1;
   --bg:#e2dbcc; --surface:#efe9dc; --surface-2:#d6cebd; --fg:#27231d; --muted:#665e50; --line:rgba(39,35,29,.17);
   --barra:#d6cebd;
   --accent:#1c5c9c; --accent-fg:#fff; --accent-soft:rgba(28,92,156,.12); --accent-giu:#154a80;
@@ -19,8 +18,8 @@
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(39,35,29,.2); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(39,35,29,.26);
   color-scheme:light;
 }
-:root[data-testo="grande"]{--k:1.2}
-:root[data-testo="molto"]{--k:1.34}
+:root[data-testo="grande"]{--k:1.12}
+:root[data-testo="molto"]{--k:1.25}
 body[data-area]{--accent:#1c5c9c;--accent-soft:rgba(28,92,156,.12);--sq-hl:rgba(28,92,156,.5)}
 body{background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
@@ -310,3 +309,75 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 @keyframes tm-entra{from{opacity:0}}
 .bv-e,.rc-v>i,.bk-th.art span,.hm-med,.hm-festa-e,.bk-strip i,.pt-strip i{display:none!important}
 .lz-n svg,.cap-n svg{display:block}
+
+/* ---------- titoli: carattere elegante, solo su titoli veri ---------- */
+h1,h2,h3,.brand,.ix-t,.al-tile b,.bk-tiles a>b,.cap summary b,.og-primo b{font-family:var(--font-display);font-weight:var(--tw)}
+.content h1,.og-testa h1,.ix-testa h1,.bk-th1 h1{font-size:calc(30px*var(--k)*var(--tk));line-height:1.1}
+.og-ora h2{font-size:calc(25px*var(--k)*var(--tk))}
+.og-ph h2,.og-pzh h2,.ix-evt h2,.bk-read h2.bk-sh{font-size:calc(19px*var(--k)*var(--tk))}
+.ix-t,.al-tile b,.bk-tiles a>b{font-size:calc(17px*var(--k)*var(--tk));line-height:1.15}
+.brand{font-size:calc(18px*var(--tk))}
+
+/* ---------- cliccabile = tasto chiaro con bordo sotto; fermo = riquadro piatto ---------- */
+:root{--tasto:#faf6ee;--tasto-su:#fffdf7;--bordo-giu:rgba(39,35,29,.2)}
+.ix-r,.ix-ev,.al-tile,.al-rip,.bk-tiles a,.bk-card,.bk-act,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,details.info>summary,details.panel>summary,.btn:not(.pri),.bk-tog,.sch{background:var(--tasto)!important;border:1px solid var(--line)!important;box-shadow:0 2px 0 var(--bordo-giu)!important;border-radius:6px}
+@media (hover:hover){
+  .ix-r:hover,.ix-ev:hover,.al-tile:hover,.al-rip:hover,.bk-tiles a:hover,.bk-card:hover,.bk-act:hover,a.lz:not(.next):hover,a.atile:hover,.pz-temi a:hover,.og-primo:hover,.btn:not(.pri):hover,.bk-tog:hover{background:var(--tasto-su)!important;border-color:var(--accent)!important}
+}
+.ix-r::after,.al-tile::after,.bk-tiles a::after{content:"›";color:var(--muted);font-size:20px;line-height:1;align-self:center}
+.ix-r{grid-template-columns:44px minmax(0,1fr) auto 12px}
+.ix-r::after{grid-column:4;grid-row:1/3}
+.al-tile::after,.bk-tiles a::after{position:absolute;right:10px;top:10px}
+.al-tile,.bk-tiles a{position:relative}
+.lz.soon{background:none!important;box-shadow:none!important;border:1px dashed var(--line)!important;color:var(--muted)}
+.og-lista a .tx b{color:var(--accent)}
+.og-lista a:hover .tx b{text-decoration:underline}
+
+/* ---------- semplificare ---------- */
+.side-next{display:none!important}
+
+/* ---------- barra in basso del telefono: quattro voci e «Altro» ---------- */
+.bn-foglio{display:none}
+@media (max-width:900px){
+  .bottomnav{padding-top:4px}
+  .bottomnav a,.bn-altro{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--muted);border-radius:6px;min-height:var(--tap);position:relative;z-index:1}
+  .bottomnav a span,.bn-altro span{font-size:12px!important;letter-spacing:0}
+  .bn-altro.on{color:var(--fg)}
+  .bn-altro.on .ni{color:var(--accent)}
+  .bn-foglio:not([hidden]){display:flex;flex-direction:column;gap:2px;position:fixed;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;min-width:200px;padding:6px;background:var(--tasto);border-radius:8px;box-shadow:var(--ombra-3);transform-origin:bottom right}
+  .bn-foglio a{display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:0 12px;border-radius:6px;color:var(--fg);text-decoration:none;font-weight:700}
+  .bn-foglio a.on{background:var(--accent-soft);color:var(--accent)}
+  body.focus .bn-foglio{display:none!important}
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){.bn-foglio:not([hidden]){animation:mv-tendina-su .18s cubic-bezier(.23,1,.32,1)}}
+
+/* ---------- icone di sezione: scacchiera 3x3 con il tema della sezione ---------- */
+.ic-sez{display:block;width:100%;height:100%;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.ix-p{width:48px;height:48px;background:none!important;border-radius:0}
+.ix-r{grid-template-columns:48px minmax(0,1fr) auto 12px}
+.bk-ico{display:block;flex:none;width:64px;height:64px;font-style:normal}
+@media (max-width:900px){.ix-r{grid-template-columns:48px minmax(0,1fr) auto 12px}.bk-ico{width:52px;height:52px}}
+.rc-fab{display:none!important}
+.bn-foglio .rc-apri{display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:0 12px;border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px;background:none;font:inherit;font-weight:700;color:var(--fg);text-align:left}
+.bn-foglio .rc-apri svg{width:20px;height:20px;flex:none}
+
+/* ---------- movimento sobrio per indice e icone ----------
+   i riquadri dell'indice entrano uno dopo l'altro (una volta, all'apertura della pagina);
+   al passaggio i segni dell'icona si accendono in sequenza, come una mossa mostrata col dito. */
+@media (prefers-reduced-motion:no-preference){
+  .ix-lista .ix-r,.al-tile,.bk-tiles a{animation:tm-sale .28s cubic-bezier(.23,1,.32,1) backwards}
+  .ix-lista .ix-r:nth-child(2),.al-tile:nth-child(2),.bk-tiles a:nth-child(2){animation-delay:.03s}
+  .ix-lista .ix-r:nth-child(3),.al-tile:nth-child(3),.bk-tiles a:nth-child(3){animation-delay:.06s}
+  .ix-lista .ix-r:nth-child(4),.bk-tiles a:nth-child(4){animation-delay:.09s}
+  .ix-lista .ix-r:nth-child(5){animation-delay:.12s}
+  .ix-lista .ix-r:nth-child(6){animation-delay:.15s}
+  .ix-lista .ix-r:nth-child(n+7){animation-delay:.18s}
+  .ic-sez circle,.ic-sez rect[stroke]{transform-box:fill-box;transform-origin:center}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .ix-r:hover .ic-sez circle{animation:tm-punto .5s ease-out}
+  .ix-r:hover .ic-sez circle:nth-of-type(2){animation-delay:.12s}
+  .ix-r:hover .ic-sez rect[stroke]{animation:tm-punto .5s ease-out}
+}
+@keyframes tm-sale{from{opacity:0;transform:translateY(6px)}}
+@keyframes tm-punto{40%{transform:scale(1.5)}}
