@@ -1099,8 +1099,10 @@
   "intro": "Una partita che mostra bene il tema «Scambiare i pezzi leggeri»: uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore.",
   "mosse": "e4 Nf6 e5 Nd5 c4 Nb6 d4 d6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6 Nf3 Bb4 Bd3 Bg4 Be2 Bxf3 gxf3 Qh4+ Bf2 Qf4 Rg1 O-O-O Rg4 Qxh2 Rh4 Qg2 Bf1 Qg5 Qc2 h5 Rd1 Qh6 a3 Be7 Rh3 Bg5 Qe4 f6 exf6 Qxf6 Be2 Qf5 Qxf5 exf5 Bd3 g6 Ne2 h4 f4 Bf6 b4 Kb8 d5 Ne7 Kf1 Nbc8 b5 c6 bxc6 bxc6 Rb1+ Ka8 Nd4 Bxd4 Bxd4 Rh7 Be5 Nd6 c5 Nb7 d6 Nd5 Rc1 Rf8 Ba6 Nf6 Bxf6 Rxf6 Re3 Rf8 Rce1 Rhh8 d7 Kb8 Re8+ Kc7 Bxb7",
   "note": {
-   "48": "Un'imprecisione: dopo 24...Df5 passa in vantaggio il Bianco (circa 0,3 pedoni). Meglio era Rb8, con la continuazione b4 Af4 a4: il Nero avrebbe tenuto la posizione migliore.",
-   "76": "Un'imprecisione: dopo 38...Cb7 passa in vantaggio il Bianco (circa 2,2 pedoni). Meglio era Ce4, con la continuazione Axe4 fxe4 Thb3: il Nero avrebbe tenuto la posizione migliore."
+   "27": "Il Bianco ha sacrificato un pedone per l'attacco sulla colonna g, ma la scommessa non regge. Con 14.Dc1 il Bianco aveva circa 0,4 di vantaggio; dopo 14.Tg1? il Nero passa in vantaggio (circa 1,5).",
+   "48": "Il bivio. Dopo 24.De4 il Nero ha circa due pedoni di vantaggio e il Re al sicuro: 24...Rb8 o 24...Af4 bastavano per mantenerli. 24...Df5? propone il cambio delle Donne e il vantaggio scende a circa mezzo pedone.",
+   "76": "38...Cb7 è la miglior difesa, ma la posizione è già perduta (circa tre pedoni per il Bianco). Dopo 39.d6 il pedone passato in d6, sostenuto dai pezzi, non si può più fermare.",
+   "93": "La partita si chiude con un vantaggio decisivo (oltre sei pedoni): il pedone in d7 è sostenuto dalla Torre in e8 e il Nero ha perso troppo materiale per fermarlo."
   },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
@@ -1580,8 +1582,10 @@
   "intro": "Una partita che mostra bene il tema «Donna contro Torre e pezzo leggero»: contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti.",
   "mosse": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 h3 Ne7 d4 Bb6 Bd3 d5 Nbd2 dxe4 Nxe4 Nxe4 Bxe4 exd4 Qc2 h6 a4 c6 Rd1 Nd5 Nxd4 Re8 a5 Bxa5 Nf3 b5 Nd4 Bc7 Nxc6 Qd6 g3 Bb7 Bf4 Qxc6 Bxd5 Re1+ Kh2 Qxd5 Rxd5 Rxa1 Rd1 Rxd1 Qxd1 Rd8 Qe2 Bb6 Be3 Bxe3 Qxe3 Rd1 g4 Bc6 Qc5 Bd7 Qxa7 Rd2 Kg3 Rd3+ Kf4 Kh7 Qb7 Rd2 Ke3 Rd6 f4 g6 Qb8 Rd5 Ke4 Be6 Qb7 Rc5 Kd4 Rc4+ Ke5 b4 cxb4 Rc2 Kf6 Rxb2 Qb8 Rf2 f5 gxf5 Qg3 Rf1 g5",
   "note": {
-   "93": "Un'imprecisione: dopo 47.f5 passa in vantaggio il Nero (circa 3,2 pedoni). Meglio era b5, con la continuazione Ac4 b6 Tb2: il Bianco avrebbe tenuto la posizione migliore.",
-   "96": "Un'imprecisione: dopo 48...Tf1 passa in vantaggio il Bianco (circa 9,7 pedoni). Meglio era f4, con la continuazione Dxf2 Ad5 Dc2+: il Nero avrebbe tenuto la posizione migliore."
+   "38": "Il bivio. Con 19...Ab7 il Nero manteneva la parità (circa 0,0). 19...Ac7? permette 20.Cxc6 e il Bianco ha circa 0,7 di vantaggio, con un Cavallo ben piazzato.",
+   "60": "30...Td1? è l'errore più costoso del finale: con 30...Ad5 il Nero resisteva meglio (circa 2,0 per il Bianco contro 3,0 dopo la mossa giocata). La Donna ha già due pezzi leggeri da attaccare.",
+   "93": "47.f5 apre la posizione e il Nero è perduto in ogni caso: 47...gxf5 48.Dg3 dà il matto in sette, 47...Ac8 48.Dxc8 lo dà in dodici.",
+   "95": "Dopo 48.Dg3 qualunque mossa nera perde: Stockfish vede il matto in sei. Il Re bianco in f6 e la Donna hanno costruito la rete in finale."
   },
   "fonte": "Sequenza di mosse (fatto storico), legalità verificata con chess.js. Presentazione scritta per il progetto."
  },
