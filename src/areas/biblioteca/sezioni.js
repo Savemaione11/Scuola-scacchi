@@ -14,7 +14,7 @@ export const SEZIONI=[
   {id:"calcolo",nome:"Calcolo e metodo",emoji:"🧠",c:"lavanda",d:"Come si calcola, come si controlla una mossa e come si analizza.",
    ids:["tecnica-calcolo","calcolo-profondo","controllo-prima-di-muovere","analisi-partite"]},
   {id:"pedoni",nome:"Strutture di pedoni",emoji:"♟️",c:"oliva",d:"Pedoni isolati, sospesi, catene e le strutture tipiche delle aperture.",
-   ids:["strutture-pedonali-intro","pedone-isolato","carlsbad","pedoni-sospesi","pedoni-doppiati","pedone-arretrato","pedone-passato-protetto","maggioranze-pedonali","catene-di-pedoni","isole-di-pedoni","strutture-simmetriche","cuneo-di-pedone","morsa-maroczy","struttura-riccio","struttura-stonewall","catena-francese","centro-indiana-di-re","strutture-benoni","struttura-scheveningen","struttura-boleslavsky","centro-spagnola-chiusa","blocco-pedone-passato"]},
+   ids:["strutture-pedonali-intro","pedone-isolato","carlsbad","pedoni-sospesi","pedoni-doppiati","pedone-arretrato","pedone-passato-protetto","maggioranze-pedonali","catene-di-pedoni","isole-di-pedoni","strutture-simmetriche","cuneo-di-pedone","morsa-maroczy","struttura-riccio","struttura-stonewall","catena-francese","centro-indiana-di-re","strutture-benoni","struttura-scheveningen","struttura-boleslavsky","centro-spagnola-chiusa","blocco-pedone-passato","trasformazioni-pedonali"]},
   {id:"case",nome:"Case e colori",emoji:"🎯",c:"ruggine",d:"Case deboli, avamposti e complessi di colore.",
    ids:["case-deboli","complessi-di-colore","dominio-casa-centrale","buco-in-d5","punti-deboli-e-forti","case-di-un-colore","cavallo-su-avamposto","sovraprotezione"]},
   {id:"pezzi",nome:"I pezzi al lavoro",emoji:"🐴",c:"azzurro",d:"Alfieri, Cavalli, Torri e Donna: dove rendono di più e come si confrontano.",
