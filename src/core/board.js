@@ -11,6 +11,8 @@ export function Board(el,opts){
 }
 Board.prototype.setFen=function(f){this.game=new Chess(f);this.last=null;this.sel=null;this.pre=null;this.render()};
 /* Mossa anticipata: mentre tocca all'avversario si può scegliere in anticipo la propria mossa (premoveColor = il mio colore). */
+/* il dito può scorrere la pagina sopra la scacchiera, tranne quando i pezzi si possono muovere */
+Object.defineProperty(Board.prototype,'interactive',{configurable:true,get(){return !!this._int},set(v){this._int=!!v;const b=this.el&&this.el.querySelector&&this.el.querySelector('.board');if(b)b.classList.toggle('jouable',this._int||(typeof this.inPre==='function'&&this.inPre()))}});
 Board.prototype.inPre=function(){return !this.interactive&&!this.onClick&&!!this.premoveColor&&this.game.turn()!==this.premoveColor};
 /* la posizione vista come se toccasse a me (senza presa al varco), per sapere dove posso pre-muovere */
 Board.prototype.src=function(){
@@ -35,7 +37,7 @@ Board.prototype.center=function(sq){const f=FILES.indexOf(sq[0]),r=+sq[1];const 
 Board.prototype.render=function(){
   const g=this.src(),self=this;let targets=[];const pm=this.inPre();
   if(this.sel&&(this.interactive||pm)){targets=g.moves({square:this.sel,verbose:true}).map(m=>m.to)}
-  let h='<div class="board" role="grid" aria-label="Scacchiera">';
+  let h=`<div class="board${(this.interactive||pm)?' jouable':''}" role="grid" aria-label="Scacchiera">`;
   const sqs=this.squares();
   sqs.forEach((sq,i)=>{
     const f=FILES.indexOf(sq[0]),r=+sq[1];const light=(f+r)%2===1;const p=g.get(sq);
