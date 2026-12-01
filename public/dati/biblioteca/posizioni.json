@@ -10839,5 +10839,74 @@
   "soluzione": "e5c3 b2c3 d7d5",
   "spiegazione": "Il Nero sembrerebbe voler riprendere subito (Dxd5), ma prima c'è Axc3+, che cambia tutto: il motore valuta Axc3+ +5.5 pedoni contro parità per la ripresa immediata (valutazioni di chi muove). Prima di riprendere, controlla sempre se c'è uno scacco o una minaccia da inserire.",
   "fonte": "Posizione (fatto) da una partita reale (database Lichess, CC0) con soluzione e confronto verificati con Stockfish 15.1 e chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "cambio-torri-a",
+  "fen": "3r4/2k2p2/8/p5p1/5PP1/8/7P/3RK3 w - - 0 1",
+  "titolo": "Cambiare le Torri: Re in e1",
+  "tema": "cambioTorri",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "d1d8"
+  ],
+  "soluzione": "d1d8",
+  "spiegazione": "Cambia. Dopo Txd8 Rxd8 tocca al Bianco: fxg5 e il Re bianco, passando per d2 e c2, arriva in tempo davanti al pedone a del Nero, mentre sull'ala di Re il Bianco ha tre pedoni contro uno. Tenendo le Torri la posizione resta patta.",
+  "gemello": "cambio-torri-b",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-34) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "cambio-torri-b",
+  "fen": "3r4/2k2p2/8/p5p1/5PP1/8/7P/3R1K2 w - - 0 1",
+  "titolo": "Cambiare le Torri: Re in f1",
+  "tema": "cambioTorri",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "d1a1",
+   "d1c1",
+   "d1b1",
+   "d1e1"
+  ],
+  "soluzione": "d1a1",
+  "spiegazione": "Non cambiare. La posizione è la stessa della precedente, ma il Re bianco è in f1, una casa più lontano. Dopo Txd8 Rxd8 fxg5 il pedone a nero corre (a4, a3, a2, a1) e il Re bianco arriva con un tempo di ritardo: il finale di pedoni è perso. Con le Torri sulla scacchiera (Ta1, Tc1+, Tb1) il Bianco tiene la patta.",
+  "gemello": "cambio-torri-a",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-34) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "cambio-torri-c",
+  "fen": "3r4/p3k3/8/5pp1/5P2/6PP/5K2/3R4 w - - 0 1",
+  "titolo": "Cambiare le Torri: Re in f2",
+  "tema": "cambioTorri",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "d1d8"
+  ],
+  "soluzione": "d1d8",
+  "spiegazione": "Cambia. Dopo Txd8 Rxd8 fxg5 il Re bianco ha il tempo di tornare verso l'ala di Donna (e3, d3, c4) e fermare il pedone a, mentre il Bianco ha un pedone in più. Se invece si ritira la Torre la posizione è patta: il cambio è l'unica mossa che vince.",
+  "gemello": "cambio-torri-d",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-34) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "cambio-torri-d",
+  "fen": "3r4/p3k3/8/5pp1/5P2/6PP/6K1/3R4 w - - 0 1",
+  "titolo": "Cambiare le Torri: Re in g2",
+  "tema": "cambioTorri",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "d1a1",
+   "d1e1",
+   "d1f1",
+   "d1h1",
+   "d1g1",
+   "d1b1",
+   "d1c1"
+  ],
+  "soluzione": "d1a1",
+  "spiegazione": "Non cambiare. Con il Re in g2, un tempo più lontano dal pedone a nero, il finale di pedoni dopo Txd8 Rxd8 è perso: il Nero promuove con il pedone a. Qualunque ritirata della Torre mantiene la patta.",
+  "gemello": "cambio-torri-c",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-34) e controllato con chess.js. Spiegazione scritta per il progetto."
  }
 ]

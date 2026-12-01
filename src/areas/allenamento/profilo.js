@@ -9,7 +9,7 @@ export const TEMI = {
   clearance: 'Sgombero', xRayAttack: 'Raggi X', zugzwang: 'Zugzwang', quietMove: 'Mossa tranquilla',
   advancedPawn: 'Pedone avanzato', promotion: 'Promozione', exposedKing: 'Re esposto',
   attackingF2F7: 'Attacco su f2/f7', capturingDefender: 'Eliminazione del difensore', defensiveMove: 'Difesa',
-  endgame: 'Finali', pawnEndgame: 'Finali di pedoni', rookEndgame: 'Finali di torre',
+  cambioTorri: 'Cambiare le Torri', endgame: 'Finali', pawnEndgame: 'Finali di pedoni', rookEndgame: 'Finali di torre',
   bishopEndgame: 'Finali di alfiere', knightEndgame: 'Finali di cavallo', queenEndgame: 'Finali di donna',
   middlegame: 'Mediogioco', opening: 'Apertura', crushing: 'Vantaggio decisivo', advantage: 'Vantaggio',
   equality: 'Parità', long: 'Combinazioni lunghe', veryLong: 'Combinazioni molto lunghe',
