@@ -30,7 +30,7 @@ a{color:var(--accent)}
 .steps button.on{background:var(--accent);color:var(--accent-fg)}
 .steps button.ok{background:var(--ok-soft);color:var(--ok)}
 .lesson{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start}
-.boardbox{position:relative;width:100%;max-width:520px;aspect-ratio:1;container-type:inline-size;border-radius:var(--r-md);overflow:hidden;box-shadow:0 0 0 5px #5e3b22,0 0 0 6px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.boardbox{position:relative;width:100%;max-width:520px;aspect-ratio:1;container-type:inline-size;border-radius:0;overflow:hidden;box-shadow:0 0 0 5px #5e3b22,0 0 0 6px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;touch-action:pan-y}
 .board.jouable{touch-action:none}
 .pc.held{opacity:.3}
@@ -135,7 +135,7 @@ a.back,.back{display:inline-flex;align-items:center;color:var(--fg);text-decorat
 .dcol{display:flex;flex-direction:column;gap:28px;min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .cont{display:flex;gap:22px;align-items:center;padding:20px}
-.miniboard{width:168px;flex:none;border-radius:var(--r-md)}
+.miniboard{width:168px;flex:none;border-radius:0}
 .contbody{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
 .contbody h2{font-size:calc(26px*var(--k));font-weight:700}
 .contbody p{margin:0}

@@ -7,7 +7,7 @@ const F="abcdefgh";
 /* Anello attorno a una casa citata nel testo (evid = «e4»). */
 function anello(sq,orient){if(!sq)return "";const c=F.indexOf(sq[0]),r=+sq[1];if(c<0||!r)return "";
   const x=orient==="w"?c:7-c,y=orient==="w"?8-r:r-1;
-  return `<rect class="mini-ref" x="${x+.06}" y="${y+.06}" width=".88" height=".88" rx=".12" fill="none" stroke="var(--sc,#e9b04a)" stroke-width=".13"/>`}
+  return `<rect class="mini-ref" x="${x+.06}" y="${y+.06}" width=".88" height=".88" fill="none" stroke="var(--sc,#e9b04a)" stroke-width=".13"/>`}
 export function svgPosizione(fen,ultima,orient="w",evid=null){
   const righe=fen.split(" ")[0].split("/");let h="";
   for(let r=0;r<8;r++){let c=0;for(const ch of righe[r]){if(/\d/.test(ch)){c+=+ch;continue}
