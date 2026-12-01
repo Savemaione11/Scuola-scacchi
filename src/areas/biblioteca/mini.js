@@ -1,7 +1,7 @@
 /* Scacchiere in miniatura (solo disegno, in SVG) e anteprime animate per schede e finestre a comparsa. */
 import {Chess} from "chess.js";
 import {pezzoUrl} from "../../core/pezzi.js";
-const F="abcdefgh";
+const F="abcdefgh";let nMini=0;
 
 /* SVG di una posizione. ultima = [da,a] per evidenziare l'ultima mossa. */
 /* Anello attorno a una casa citata nel testo (evid = «e4»). */
@@ -13,9 +13,16 @@ export function svgPosizione(fen,ultima,orient="w",evid=null){
   for(let r=0;r<8;r++){let c=0;for(const ch of righe[r]){if(/\d/.test(ch)){c+=+ch;continue}
     const x=orient==="w"?c:7-c,y=orient==="w"?r:7-r;
     h+=`<image href="${pezzoUrl(ch===ch.toUpperCase()?"w":"b",ch.toLowerCase())}" x="${x}" y="${y}" width="1" height="1"/>`;c++}}
-  let q="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=F[orient==="w"?c:7-c]+(orient==="w"?8-r:r+1);
-    const scura=(r+c)%2===1,ev=ultima&&(ultima[0]===sq||ultima[1]===sq);
-    q+=`<rect x="${c}" y="${r}" width="1" height="1" fill="var(${scura?"--sq-dark":"--sq-light"})"/>${ev?`<rect x="${c}" y="${r}" width="1" height="1" fill="var(--sq-last)"/>`:""}`}
+  /* stesso legno dell'altra scacchiera: case chiare e scure con venatura sottile */
+  const id=++nMini;let L="",D="",E="";
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=F[orient==="w"?c:7-c]+(orient==="w"?8-r:r+1);
+    const b=`M${c} ${r}h1v1h-1z`,scura=(r+c)%2===1;
+    if(scura)D+=b;else L+=b;
+    if(ultima&&(ultima[0]===sq||ultima[1]===sq))E+=b}
+  const vena=(n,col)=>`<pattern id="mg${n}" width=".09" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(3)"><rect width=".026" height="8" fill="${col}"/></pattern>`;
+  const q=`<defs>${vena(id+"l","rgba(130,85,40,.09)")}${vena(id+"d","rgba(40,20,5,.14)")}</defs>`
+    +`<path d="${L}" fill="var(--sq-light)"/><path d="${L}" fill="url(#mg${id}l)"/><path d="${D}" fill="var(--sq-dark)"/><path d="${D}" fill="url(#mg${id}d)"/>`
+    +(E?`<path d="${E}" fill="var(--sq-last)"/>`:"");
   return `<svg class="mini" viewBox="0 0 8 8" role="img" aria-label="Posizione sulla scacchiera" shape-rendering="crispEdges">${q}<g shape-rendering="auto">${h}</g>${anello(evid,orient)}</svg>`;
 }
 /* Posizioni di un'anteprima {f,m,k}: fen dopo ogni mossa e mosse giocate. */

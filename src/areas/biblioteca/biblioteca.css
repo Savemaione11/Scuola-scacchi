@@ -305,3 +305,6 @@
 .bk-lab #lx .bk-ctl:first-of-type,.bk-lab #lx>.bk-ctl:has(#ind){order:-1;margin:8px 0 6px}
 .bk-lab #lx .bk-xt{margin:6px 0 0}
 .bk-lab .fb:empty{display:none}
+
+/* Diagrammi nel testo: stessa cornice in legno della scacchiera interattiva */
+.bk-fb{border-radius:var(--r-md);overflow:hidden;box-shadow:0 0 0 4px #5e3b22,0 0 0 5px rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.4)}
