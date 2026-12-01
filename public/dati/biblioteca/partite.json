@@ -2606,9 +2606,9 @@
  },
  {
   "id": "em-lasker-ed-lasker-1924",
-  "titolo": "Em. Lasker – Ed. Lasker",
-  "bianco": "Em. Lasker",
-  "nero": "Ed. Lasker",
+  "titolo": "Ed. Lasker – Em. Lasker",
+  "bianco": "Ed. Lasker",
+  "nero": "Em. Lasker",
   "luogo": "New York",
   "anno": 1924,
   "livello": 6,
