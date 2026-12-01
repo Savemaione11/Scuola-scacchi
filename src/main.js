@@ -60,8 +60,8 @@ const NAV=[
 ];
 const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${icoLinea(n.id)}<span>${short?n.short:n.label}</span></a>`;
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
-/* Telefono: quattro voci in basso (Oggi, Scuola, Puzzle, Gioca), il resto dentro «Altro» (un foglio che si apre sopra la barra). */
-const IN_BASSO=["home","scuola","puzzle","gioca"],IN_ALTRO=NAV.filter(n=>!IN_BASSO.includes(n.id));
+/* Telefono: cinque voci in basso (Oggi, Gioca, Scuola, Allenati, Puzzle), il resto dentro «Altro» (un foglio che si apre sopra la barra). */
+const IN_BASSO=["home","gioca","scuola","allenamento","puzzle"],IN_ALTRO=NAV.filter(n=>!IN_BASSO.includes(n.id));
 const PUNTI=`<span class="ni"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>`;
 const bn=document.querySelector("#bottomnav");
 bn.innerHTML=IN_BASSO.map(id=>voce(NAV.find(n=>n.id===id),true)).join("")+
