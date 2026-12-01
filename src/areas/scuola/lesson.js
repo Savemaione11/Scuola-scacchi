@@ -32,7 +32,13 @@ export function startLesson(el,unit,ctx={}){
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
   $('#snd').onclick=e=>{Sound.on=!Sound.on;store.set('scuola.suoni',Sound.on);e.target.textContent=Sound.on?'Suoni attivi':'Suoni spenti';e.target.setAttribute('aria-pressed',Sound.on);if(Sound.on)Sound.play('move')};
   seguiEsito($('#panel'));
-  showStep(0);
+  /* lezione lasciata a metà: si riparte dal passo in cui eri, con gli esiti già ottenuti (non per le verifiche di capitolo né per le lezioni già finite) */
+  let da=0;
+  if(!U.verifica&&!progress.done.includes(U.id)){
+    const n=+store.get('scuola.passo.'+U.id,0);
+    if(n>0&&n<STEPS.length-1){da=n;const r=store.get('scuola.ris.'+U.id,null);if(r&&r.results)L.results=r.results;if(r&&r.verify)L.verify=r.verify}
+  }
+  showStep(da);
 }
 function stepNav(){
   $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="${i===L.i?'on':(L.results[i]!==undefined?'ok':'')}" data-i="${i}" aria-label="Passo ${i+1}: ${s.title}">${i+1}. ${s.kind}</button>`).join('');
@@ -46,7 +52,7 @@ function resetBoard(fen,orient){const b=L.board;b.orient=orient||'w';b.arrows=[]
 function nextBtn(label){return `<button class="btn pri" id="next">${label||'Avanti'} &rarr;</button>`}
 function bindNext(){const n=$('#next');if(n)n.onclick=()=>showStep(L.i+1)}
 function showStep(i){
-  L.i=i;store.set('scuola.passo.'+U.id,i);const s=STEPS[i];stepNav();$('#bmeta').textContent='';
+  L.i=i;store.set('scuola.passo.'+U.id,i);if(!U.verifica)store.set('scuola.ris.'+U.id,{results:L.results,verify:L.verify||null});const s=STEPS[i];stepNav();$('#bmeta').textContent='';
   const P=$('#panel');const head=`<span class="kind">${s.kind}</span><h2>${s.title}</h2>`;
   if(s.type==='theory'){
     resetBoard(s.fen,s.orient);L.board.arrows=s.arrows||[];L.board.hl=s.hl||[];L.board.render();
