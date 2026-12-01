@@ -1,35 +1,37 @@
 /* Identità «Carta»: sala di lettura e tavolo da gioco.
-   Carta chiara, inchiostro quasi nero, verde pino come unico accento.
+   Versione da sera: fondo inchiostro, testo color carta, verde salvia come unico accento; la scacchiera è la cosa più chiara della pagina.
    Serif per titoli e lettura, sans per navigazione e comandi. Importato per ultimo: ridefinisce i token. */
 :root{
-  --bg:#f5f2ea; --surface:#fbf9f4; --surface-2:#ece8dc; --fg:#1c1d1a; --muted:#5c5e56; --line:rgba(28,29,26,.13);
-  --accent:#1f5a46; --accent-fg:#fbf9f4; --accent-soft:rgba(31,90,70,.09);
-  --ok:#2c7a4b; --ok-soft:rgba(44,122,75,.10); --bad:#a8432c; --bad-soft:rgba(168,67,44,.10); --warn:#a8641c;
-  --sq-light:#eae6d2; --sq-dark:#7b9784; --sq-sel:#d9c46a; --sq-last:rgba(217,196,106,.5); --sq-hl:rgba(31,90,70,.45);
-  --arrow:#a8432c; --oro:#1f5a46;
+  --bg:#141614; --surface:#1b1e1b; --surface-2:#252925; --fg:#ebe7dc; --muted:#a4a798; --line:rgba(235,231,220,.12);
+  --accent:#a5cdb0; --accent-fg:#121512; --accent-soft:rgba(165,205,176,.12);
+  --ok:#8fc79a; --ok-soft:rgba(143,199,154,.13); --bad:#e59078; --bad-soft:rgba(229,144,120,.13); --warn:#d9a857;
+  --sq-light:#e6e2cf; --sq-dark:#6f8f7b; --sq-sel:#e2c75f; --sq-last:rgba(226,199,95,.5); --sq-hl:rgba(226,199,95,.55);
+  --arrow:#d9744f; --oro:#a5cdb0;
+  --pri:#ebe7dc; --pri-fg:#141614; --pri-h:#fffbf0;
   --radius:8px; --r-md:6px; --r-sm:4px;
-  --ombra-0:none; --ombra-1:0 1px 2px rgba(28,29,26,.08); --ombra-2:0 6px 20px rgba(28,29,26,.14); --ombra-3:0 14px 40px rgba(28,29,26,.18);
+  --ombra-0:none; --ombra-1:none; --ombra-2:0 8px 24px rgba(0,0,0,.45); --ombra-3:0 16px 48px rgba(0,0,0,.55);
   --sollevo:none;
-  --font-display:"Source Serif 4 Variable","Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  color-scheme:light;
+  --font-display:"Newsreader Variable","Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --dur-1:140ms; --dur-2:220ms; --ease:cubic-bezier(.23,1,.32,1);
+  color-scheme:dark;
 }
-body[data-area]{--accent:#1f5a46;--accent-soft:rgba(31,90,70,.09);--sq-hl:rgba(31,90,70,.45)}
+body[data-area]{--accent:#a5cdb0;--accent-soft:rgba(165,205,176,.12);--sq-hl:rgba(226,199,95,.55)}
 body{background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 .content h1{font-weight:600}
 .content{padding-top:40px}
 .btn{border-radius:6px;font-weight:500}
-.btn.pri{background:var(--accent);color:var(--accent-fg)}
-.btn.pri:hover{filter:none;background:#18493a}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-fg);font-weight:600}
+.btn.pri:hover{filter:none;background:var(--pri-h)}
 .btn.big{border-radius:6px}
 .card,.panel,.pill{box-shadow:none}
-::selection{background:rgba(31,90,70,.2)}
+::selection{background:rgba(165,205,176,.3);color:var(--fg)}
 
 /* scacchiera: stesso disegno ovunque, cornice sottile */
-.boardbox{box-shadow:0 0 0 1px rgba(28,29,26,.35);border-radius:2px}
-.bk-fb{box-shadow:0 0 0 1px rgba(28,29,26,.35)}
+.boardbox{box-shadow:0 0 0 1px rgba(0,0,0,.5);border-radius:2px}
+.bk-fb{box-shadow:0 0 0 1px rgba(0,0,0,.5)}
 .pc{filter:drop-shadow(0 .2cqw .25cqw rgba(0,0,0,.28))}
-.sq.tgt::after{background:rgba(28,29,26,.22)}
+.sq.tgt::after{background:rgba(20,22,20,.28)}
 
 /* ---------- Navigazione ---------- */
 .sidebar{background:var(--bg);border-right:1px solid var(--line);padding:28px 16px 20px;gap:28px}
@@ -108,7 +110,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 .bk-indice .bk-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .ix-conta{margin:0;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
 .ix-ev{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:20px 0;border-top:2px solid var(--fg);border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);margin-bottom:8px}
-.ix-evb{line-height:0;box-shadow:0 0 0 1px rgba(28,29,26,.35)}
+.ix-evb{line-height:0;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
 .ix-evb .mini{width:100%}
 .ix-evb .cds{display:none}
 .ix-k{margin:0 0 4px;color:var(--muted);font-size:var(--fs-s)}
@@ -150,7 +152,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 .bk-read h2.bk-sh{font-size:calc(26px*var(--k));margin:1.6em 0 .5em;font-weight:600}
 .bk-read h2.bk-sh::before{display:none}
 .bk-sq{font-family:var(--font-body);font-size:.86em;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:0 3px;margin:0}
-.bk-sq:hover{background:rgba(31,90,70,.2)}
+.bk-sq:hover{background:rgba(165,205,176,.24)}
 .bk-link{color:var(--accent)}
 .bk-toc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0 0 0 16px;margin:0 0 28px;border:0;border-left:2px solid var(--line);border-radius:0;background:none;font-family:var(--font-body)}
 .bk-toc b{font-weight:600;margin-bottom:6px;font-size:var(--fs-s)}

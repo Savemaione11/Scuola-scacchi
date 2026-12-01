@@ -1,7 +1,8 @@
 /* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
 import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as home from "./areas/home/index.js";
