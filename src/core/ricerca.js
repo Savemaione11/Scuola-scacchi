@@ -8,7 +8,7 @@ import {disponibile} from "../areas/scuola/lessons/index.js";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
 /* testo lungo senza i segni di formattazione (grassetto, titoletti, riquadri) e senza i diagrammi */
-const pulito=s=>String(s??"").split(/\n\s*\n/).filter(p=>!p.trim().startsWith("@ ")).join(" ").replace(/(^|\n)\s*(!?>|##|-)\s/g," ").replace(/\[([^\]]+)\]\([a-z0-9_-]+\)/g,"$1").replace(/[*_`]+/g,"").replace(/\s+/g," ").trim();
+const pulito=s=>String(s??"").split(/\n\s*\n/).filter(p=>!p.trim().startsWith("@ ")).join(" ").replace(/(^|\n)\s*(!?>|##|-)\s/g," ").replace(/\[([^\]]+)\]\((?:p:)?[a-z0-9_-]+\)/g,"$1").replace(/[*_`]+/g,"").replace(/\s+/g," ").trim();
 const LENTE=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const SPUNTI=["inchiodatura","siciliana","Morphy","Lucena","pedone isolato","gambetto di Re"];
 
