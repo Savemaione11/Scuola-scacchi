@@ -565,3 +565,31 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .bk-read h2.bk-sh{counter-increment:bk-sez;scroll-margin-top:16px}
 .bk-read:has(.bk-toc) h2.bk-sh::before{display:inline!important;width:auto;height:auto;background:none;content:counter(bk-sez) ".";margin:0 -4px 0 0;color:var(--accent)}
 @media (max-width:1099px){.bk-toc ol{columns:1}}
+
+/* icone di sezione: misura di base ovunque (prima nei temi dei Puzzle restavano a tutta larghezza) */
+.al-ic{flex:none;display:block;width:40px;height:40px}
+.al-ic .ic-sez{width:100%;height:100%}
+.pz-gr summary .al-ic{width:40px;height:40px}
+@media (max-width:600px){
+  /* telefono: riquadri dell'Allenamento uno per riga, icona più piccola, testo a tutta larghezza */
+  :has(>a.al-tile){grid-template-columns:1fr!important}
+  a.al-tile{grid-template-columns:44px 1fr!important;column-gap:12px}
+  a.al-tile .al-ic,a.al-tile .al-ic .ic-sez{width:44px!important;height:44px!important}
+}
+
+/* telefono stretto e testo grande: niente che esca dallo schermo */
+.al-seg{max-width:100%}
+.al-seg button{min-width:0}
+@media (max-width:520px){
+  .al-seg{display:flex!important;width:100%}
+  .al-seg button{flex:1 1 0;white-space:normal;line-height:1.15;padding:4px 8px!important;text-align:center}
+  .og-ciao h1{font-size:calc(24px*var(--k))!important;line-height:1.15}
+  .og-serie{gap:4px 8px;padding:8px 10px;min-width:0}
+  .og-sett{gap:2px;min-width:0;justify-content:space-between!important}
+  .og-sett i{width:auto;flex:1 1 0;min-width:0}
+  .og-sett i::before{width:13px;height:13px}
+  .og-sett i .fiamma{width:15px;height:15px}
+  .bk-card.big .bk-lv{flex-wrap:wrap;row-gap:2px}
+  .bk-card .bk-lv{min-width:0}
+  .pf-tabs{overflow-x:auto;scrollbar-width:none}
+}
