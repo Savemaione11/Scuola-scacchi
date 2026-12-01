@@ -411,3 +411,71 @@ details.cap[open]{border-color:var(--line)}
 .al-tile,.al-riga>*,.al-rip,.al-v{animation:none!important}
 /* Biblioteca e altri elenchi: nessuna entrata a scaglioni, solo la dissolvenza della pagina */
 .ix-lista .ix-r,.ix-r,.bk-tiles a,.bk-tiles>*,.caps>*,.hm-lista>*,.hm-griglia>*{animation:none!important}
+
+/* ================= Chesso: apertura, colore delle aree, percorso della Scuola ================= */
+:root{--a-home:#b8862b;--a-gioca:#4f8a3c;--a-scuola:#1c5c9c;--a-allenamento:#b5523b;--a-puzzle:#c9692c;--a-biblioteca:#7a4f86;--a-profilo:#4d6b7a}
+/* ogni area ha il suo colore, solo sull'icona: nel menu, nella barra e nel foglio «Altro» */
+[data-area=home] .ni{color:var(--a-home)!important}[data-area=gioca] .ni{color:var(--a-gioca)!important}
+[data-area=scuola] .ni{color:var(--a-scuola)!important}[data-area=allenamento] .ni{color:var(--a-allenamento)!important}
+[data-area=puzzle] .ni{color:var(--a-puzzle)!important}[data-area=biblioteca] .ni{color:var(--a-biblioteca)!important}
+[data-area=profilo] .ni{color:var(--a-profilo)!important}
+
+/* apertura */
+.ap{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .25s ease-out}
+.ap.via{opacity:0}
+.ap-c{display:grid;justify-items:center;gap:18px}
+.ap-sq{position:relative;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px #5e3b22,0 10px 26px rgba(39,35,29,.3);animation:ap-sq .35s cubic-bezier(.23,1,.32,1) backwards}
+.ap-sq .ch{background:var(--sq-light)}.ap-sq .sc{background:var(--sq-dark)}
+.ap-n{position:absolute;width:44px;height:44px;left:0;top:88px;animation:ap-salto .55s .3s cubic-bezier(.5,0,.25,1) forwards}
+.ap-t{font:700 34px/1 var(--font-display);color:var(--fg);letter-spacing:.01em;animation:ap-t .4s .75s ease-out backwards}
+@keyframes ap-sq{from{opacity:0;transform:scale(.9)}}
+@keyframes ap-salto{0%{transform:translate(0,0)}55%{transform:translate(22px,-62px) scale(1.12)}100%{transform:translate(44px,-88px)}}
+@keyframes ap-t{from{opacity:0;transform:translateY(6px)}}
+
+/* percorso della Scuola */
+.caps.percorso{gap:22px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pc-h{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;background:var(--pc);color:#fffdf7}
+.pc-n{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:rgba(255,253,247,.18);font:700 18px/1 var(--font-display)}
+.pc-n svg{width:18px;height:18px}
+.pc-tt small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.pc-tt h3{margin:0;font-size:calc(19px*var(--k)*var(--tk));color:inherit}
+.pc-tt p{margin:2px 0 0;font-size:14px;opacity:.9}
+.pc-c{font-variant-numeric:tabular-nums;font-size:15px}
+.pc.bloccato .pc-h{background:#8a8273}
+.pt{--pp:max(8px,calc(50% - 300px));position:relative;padding:12px var(--pp);background:repeating-conic-gradient(var(--surface) 0 25%,color-mix(in srgb,var(--surface-2) 45%,var(--surface)) 0 50%) 0 0/56px 56px}
+.pt-l{position:absolute;left:var(--pp);top:12px;width:calc(100% - 2*var(--pp));height:calc(100% - 24px);overflow:visible}
+.pt-l polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.pl-tutta{stroke:color-mix(in srgb,var(--pc) 40%,transparent);stroke-width:5;stroke-dasharray:1 10}
+.pl-fatta{stroke:var(--pc);stroke-width:5}
+.pc.bloccato .pl-fatta{display:none}
+.pt ol{position:relative;list-style:none;margin:0;padding:0}
+.pt li{height:78px;display:flex;align-items:center;padding-left:calc(var(--x)*1% - 28px)}
+.pt li.dx{flex-direction:row-reverse;padding-left:0;padding-right:calc((100 - var(--x))*1% - 28px)}
+.nd{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg);max-width:calc(50% + 120px)}
+.pt li.dx .nd{flex-direction:row-reverse;text-align:right}
+.nd-c{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font:700 18px/1 var(--font-body);background:var(--tasto);border:3px solid var(--pc);color:var(--pc);box-shadow:0 3px 0 color-mix(in srgb,var(--pc) 55%,#000)}
+.nd-t{display:grid;gap:1px;min-width:0}
+.nd-t b{font-size:15px;line-height:1.2}
+.nd-t small{font-size:12px;font-weight:700;color:var(--pc)}
+.nd.fatta .nd-c{background:var(--pc);color:#fffdf7;border-color:var(--pc)}
+.nd.fatta .nd-t b{font-weight:400;color:var(--muted)}
+.nd.next .nd-c{width:66px;height:66px;font-size:22px;background:var(--pc);color:#fffdf7;box-shadow:0 0 0 5px color-mix(in srgb,var(--pc) 25%,transparent),0 4px 0 color-mix(in srgb,var(--pc) 55%,#000)}
+.nd.next .nd-t b{font-size:16px}
+.nd.chiusa .nd-c,.nd.presto .nd-c{border-color:var(--line);color:var(--muted);background:var(--surface-2);box-shadow:none}
+.nd.presto .nd-c{border-style:dashed}
+.nd.chiusa .nd-t b,.nd.presto .nd-t b{color:var(--muted);font-weight:400}
+.nd.chiusa .nd-c svg{width:20px;height:20px}
+a.nd:hover .nd-c{filter:brightness(1.06)}
+.pc .vf{margin:0 16px!important}
+@media (prefers-reduced-motion:no-preference){
+  a.nd .nd-c{transition:transform .12s ease-out}
+  a.nd:active .nd-c{transform:translateY(2px)}
+  .nd.next .nd-c{animation:nd-pulsa 2.2s ease-in-out infinite}
+}
+@keyframes nd-pulsa{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--pc) 12%,transparent),0 4px 0 color-mix(in srgb,var(--pc) 55%,#000)}}
+@media (max-width:900px){
+  .pt li{height:74px}
+  .nd-t b{font-size:14px}
+  .pc-tt p{display:none}
+}
