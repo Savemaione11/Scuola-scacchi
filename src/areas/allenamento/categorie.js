@@ -27,8 +27,10 @@ export const CATEGORIE = [
   { id: 'finali', emoji: '🏁', nome: 'Finali', colore: '#7eb3e0', fase: 'finale',
     breve: 'Finali teorici contro la difesa perfetta e puzzle di finale',
     temi: [
-      ['Puzzle di finale', ['pawnEndgame', 'rookEndgame', 'bishopEndgame', 'knightEndgame', 'queenEndgame', 'endgame']],
-      ['Pedoni che corrono', ['advancedPawn', 'promotion']],
+      ['Pedoni e promozione', ['pawnEndgame', 'advancedPawn', 'promotion']],
+      ['Pezzi leggeri', ['bishopEndgame', 'knightEndgame']],
+      ['Torre e Donna', ['rookEndgame', 'queenEndgame']],
+      ['Finali misti', ['endgame']],
     ] },
   { id: 'calcolo', emoji: '🧠', nome: 'Calcolo', colore: '#a3c862', fase: 'base',
     breve: 'Scacchiera a mente e combinazioni lunghe',

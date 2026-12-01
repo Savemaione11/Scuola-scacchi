@@ -12,7 +12,7 @@
 
 export const TIENI = 12;
 
-export const GRUPPI = ['Matti con due pezzi', 'Finali di pedoni', 'Finali di Torre', 'Pezzi leggeri', 'Finali di Donna'];
+export const GRUPPI = ['Matti con due pezzi', 'Finali di pedoni', 'Pezzi leggeri', 'Finali di Torre', 'Finali di Donna'];
 
 export const FINALI = [
   {
@@ -98,6 +98,28 @@ export const FINALI = [
     teoria: { nome: 'Regola del quadrato', href: '#scuola/quadrato' },
   },
   {
+    id: 'alfiere-sbagliato', gruppo: 'Pezzi leggeri', livello: 3,
+    titolo: 'L’Alfiere sbagliato', fen: '8/4k3/8/8/P1K5/4B3/8/8 b - - 0 1',
+    obiettivo: 'patta', fine: 'tieni', compito: 'Pareggia col Nero',
+    breve: 'Il pedone di Torre con l’Alfiere che non controlla la casa di promozione è patta, se il Re arriva nell’angolo.',
+    idea: [
+      'La casa di promozione a8 è chiara, l’Alfiere bianco va su case scure. Se il Re nero si piazza in a8 o in b7, nessuno può più cacciarlo: è patta.',
+      'Il problema è arrivarci. L’Alfiere può chiudere alcune case scure lungo la strada (per esempio c7 e b8): scegli un percorso su cui non ti fermi in tempo.',
+      'Conta le mosse: il pedone ne fa quattro per promuovere. Muovi subito verso l’angolo, senza giri inutili.',
+    ],
+  },
+  {
+    id: 'cavallo-pedone', gruppo: 'Pezzi leggeri', livello: 4,
+    titolo: 'Il Cavallo ferma il pedone', fen: '8/8/8/5N2/8/1pk5/8/7K w - - 0 1',
+    obiettivo: 'patta', fine: 'tieni', compito: 'Ferma il pedone',
+    breve: 'Il tuo Re è troppo lontano: il pedone lo deve fermare il Cavallo, da solo.',
+    idea: [
+      'Un Cavallo ferma un pedone se raggiunge in tempo una casa da cui controlla la casa davanti a lui o quella di promozione: qui servono b2 e b1.',
+      'Le case buone sono poche (d1, d3, a4, c4 per b2; a3, c3, d2 per b1) e il Re nero proverà a togliertele. Cerca la strada più corta che il Re nero non può coprire.',
+      'Una volta davanti al pedone, il Cavallo non deve farsi cacciare: se il Re nero lo attacca, spostalo su un’altra casa che controlla le stesse case.',
+    ],
+  },
+  {
     id: 'lucena', gruppo: 'Finali di Torre', livello: 3,
     titolo: 'Torre e pedone: la posizione di Lucena', fen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
     obiettivo: 'vinci', fine: 'promozione', compito: 'Costruisci il ponte e promuovi',
@@ -165,28 +187,6 @@ export const FINALI = [
       'Torre contro Alfiere è quasi sempre patta: la Torre vince soltanto se riesce a separare il Re debole dal suo Alfiere.',
       'Tieni Re e Alfiere vicini: l’Alfiere ripara il Re dagli scacchi di Torre, il Re protegge l’Alfiere dall’attacco diretto.',
       'Le insidie da vedere sempre sono l’infilata (Re e Alfiere sulla stessa linea della Torre) e il doppio attacco con scacco. Prima di ogni mossa controlla dove può arrivare la Torre.',
-    ],
-  },
-  {
-    id: 'alfiere-sbagliato', gruppo: 'Pezzi leggeri', livello: 3,
-    titolo: 'L’Alfiere sbagliato', fen: '8/4k3/8/8/P1K5/4B3/8/8 b - - 0 1',
-    obiettivo: 'patta', fine: 'tieni', compito: 'Pareggia col Nero',
-    breve: 'Il pedone di Torre con l’Alfiere che non controlla la casa di promozione è patta, se il Re arriva nell’angolo.',
-    idea: [
-      'La casa di promozione a8 è chiara, l’Alfiere bianco va su case scure. Se il Re nero si piazza in a8 o in b7, nessuno può più cacciarlo: è patta.',
-      'Il problema è arrivarci. L’Alfiere può chiudere alcune case scure lungo la strada (per esempio c7 e b8): scegli un percorso su cui non ti fermi in tempo.',
-      'Conta le mosse: il pedone ne fa quattro per promuovere. Muovi subito verso l’angolo, senza giri inutili.',
-    ],
-  },
-  {
-    id: 'cavallo-pedone', gruppo: 'Pezzi leggeri', livello: 4,
-    titolo: 'Il Cavallo ferma il pedone', fen: '8/8/8/5N2/8/1pk5/8/7K w - - 0 1',
-    obiettivo: 'patta', fine: 'tieni', compito: 'Ferma il pedone',
-    breve: 'Il tuo Re è troppo lontano: il pedone lo deve fermare il Cavallo, da solo.',
-    idea: [
-      'Un Cavallo ferma un pedone se raggiunge in tempo una casa da cui controlla la casa davanti a lui o quella di promozione: qui servono b2 e b1.',
-      'Le case buone sono poche (d1, d3, a4, c4 per b2; a3, c3, d2 per b1) e il Re nero proverà a togliertele. Cerca la strada più corta che il Re nero non può coprire.',
-      'Una volta davanti al pedone, il Cavallo non deve farsi cacciare: se il Re nero lo attacca, spostalo su un’altra casa che controlla le stesse case.',
     ],
   },
   {
