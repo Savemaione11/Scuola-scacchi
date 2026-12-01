@@ -2,12 +2,7 @@
 import "@fontsource/lato/400.css";
 import "@fontsource/lato/400-italic.css";
 import "@fontsource/lato/700.css";
-import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/700.css";
-/* prova caratteri dei titoli: ?titoli=marcellus|baskerville */
-import "@fontsource/marcellus/400.css";
 import "@fontsource/libre-baskerville/700.css";
-{const q=new URLSearchParams(location.search).get("titoli");if(q)document.documentElement.dataset.titoli=q}
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as home from "./areas/home/index.js";

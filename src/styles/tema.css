@@ -1,13 +1,13 @@
 /* Identità «Circolo»: il tavolo di un circolo di scacchi.
    Sabbia calda (mai bianco), scacchiera in legno, un blu che lavora sui comandi.
-   Compatta, a riquadri, la scacchiera al centro. Titoli in Cormorant Garamond, testo in Lato.
+   Compatta, a riquadri, la scacchiera al centro. Titoli in Libre Baskerville, testo in Lato.
    Importato per ultimo: ridefinisce i token di tokens.css. */
 :root{
   --radius:6px; --r-md:5px; --r-sm:3px; --sollevo:none;
   --ombra-0:none; --ombra-1:none;
   --font-body:"Lato","Gill Sans","Trebuchet MS",system-ui,sans-serif;
-  --font-display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --tw:700; --tk:1.22; /* --tk: i titoli in Cormorant hanno l'occhio piccolo, salgono di un passo */
+  --font-display:"Libre Baskerville","Baskerville","Iowan Old Style",Georgia,serif;
+  --tw:700; --tk:.92; /* --tk: Baskerville è largo, i titoli scendono di un filo */
   --k:1;
   --bg:#e2dbcc; --surface:#efe9dc; --surface-2:#d6cebd; --fg:#27231d; --muted:#665e50; --line:rgba(39,35,29,.17);
   --barra:#d6cebd;
@@ -20,8 +20,6 @@
 }
 :root[data-testo="grande"]{--k:1.12}
 :root[data-testo="molto"]{--k:1.25}
-:root[data-titoli="marcellus"]{--font-display:"Marcellus",Georgia,serif;--tw:400;--tk:1.02}
-:root[data-titoli="baskerville"]{--font-display:"Libre Baskerville",Georgia,serif;--tw:700;--tk:.92}
 body[data-area]{--accent:#1c5c9c;--accent-soft:rgba(28,92,156,.12);--sq-hl:rgba(28,92,156,.5)}
 body{background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
