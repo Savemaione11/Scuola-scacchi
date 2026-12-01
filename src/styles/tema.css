@@ -753,15 +753,12 @@ a.al-tile>.al-chips:empty{display:none}
 .bk-read h2.bk-sh{margin:32px 0 10px}
 .ap-seg button{border-radius:8px!important}
 
-/* Scorrimento naturale (Saverio 01/12): sulle pagine con scacchiera la colonna di destra non ha più una sua barra di
-   scorrimento né parti bloccate in alto; scorre la pagina intera e la scacchiera a sinistra resta in vista. */
+/* Pagine con scacchiera su PC: la colonna di destra scorre da sola, ma tutta insieme (Saverio 01/12):
+   niente parte alta bloccata nelle schede delle aperture. */
 @media (min-width:901px){
-  .lesson>:last-child,.lesson>:last-child.fade{max-height:none!important;overflow:visible!important;overscroll-behavior:auto;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important}
-  .lesson>:first-child{position:sticky;top:24px;align-self:start}
   .ap-top{position:static!important;padding-bottom:0}
 }
 @media (min-width:901px){
-  .lesson>.panel:last-child{padding:20px 22px!important}
   /* nelle schermate con scacchiera dell'Allenamento il menu laterale si riduceva a una colonna di riquadri vuoti
      (le icone erano emoji, ora nascoste): c'è già «Indietro», quindi il menu lì non serve */
   .al-shell:has(.lesson){grid-template-columns:minmax(0,1fr)!important}
