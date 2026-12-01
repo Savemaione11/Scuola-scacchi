@@ -30,7 +30,7 @@ export function apriAzzera() {
     if (d.returnValue !== 'si' || !sel.size) return;
     salvaCopia();
     const p = leggiProfilo();
-    if (sel.has('livello')) { p.gen = { r: 1000, n: 0 }; p.storia = []; archivio.set('ingresso', null); }
+    if (sel.has('livello')) { p.gen = { r: 1000, n: 0 }; p.storia = []; archivio.set('ingresso', null); archivio.set('ingressoInCorso', null); }
     if (sel.has('temi')) p.temi = {};
     salvaProfilo(p);
     if (sel.has('visti')) salvaVisti([]);

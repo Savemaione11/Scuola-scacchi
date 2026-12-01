@@ -629,3 +629,28 @@ body .hm .hm-lez{background:color-mix(in srgb,var(--accent) 9%,var(--surface))!i
 .hm-trag .hm-pross .hm-med{width:32px;height:32px;font-size:calc(17px*var(--k))}
 body .hm-med:not(.muto){background:color-mix(in srgb,var(--accent) 26%,var(--surface-2))}
 @media (max-width:900px){.hm-trag .hm-pross+.hm-pross{display:none}}
+/* Telefono, lezioni ed esercizi: scacchiera, domanda, esito e pulsanti nello stesso schermo (390×800) senza scorrere.
+   Titolo su una riga accanto a «←», niente etichetta del passo (c'è già sopra il pannello), scacchiera che cede
+   un poco in altezza sugli schermi bassi. */
+@media (max-width:900px){
+  .lhead:has(+.lesson),.fn-gioco>.lhead{flex-wrap:nowrap;margin-bottom:10px;gap:10px}
+  .lhead:has(+.lesson)>div{min-width:0}
+  .lhead:has(+.lesson) .eyebrow{display:none}
+  .lhead:has(+.lesson) h1,.fn-gioco>.lhead h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-l);margin:0}
+  .lhead:has(+.lesson) .back,.fn-gioco>.lhead .back{flex:none}
+  .fn-gioco .al-prog{margin:0 0 12px}
+  .lesson{gap:10px}
+  .lesson .boardbox{max-width:min(100%,max(270px,calc(100dvh - 470px)))}
+  .lesson .underboard{margin-top:8px}
+  .sidecol .panel>.kind{display:none}
+  .lesson .panel{padding:12px 16px}
+  .lesson .panel .kind{padding:2px 8px}
+  .lesson .panel h2{font-size:var(--fs-l);margin:4px 0 6px}
+  .lesson .panel p{margin-bottom:6px}
+  .lesson .fb{margin-top:8px;padding:10px 14px}
+  .lesson .actions{margin-top:10px}
+  .lesson .stp-mini{margin-bottom:8px}
+  .lesson .vprog{margin:2px 0 8px}
+  .lesson .vprog+.src{display:none}
+  .lesson .underboard .btn,.lesson .underboard .mnu-b,.lesson .stp-row .mnu-b{min-height:36px}
+}

@@ -371,10 +371,15 @@ async function ingressoUI(el) {
   if (!vivo(el)) return;
   const temi = ing.TEMI_TEST.filter(t => indice[t]);
   if (!temi.length) { el.innerHTML = `<section class="al-wrap"><h1>Test d’ingresso</h1><div class="al-vuoto">Servono i puzzle: non sono ancora stati caricati.</div><a class="btn" href="#puzzle">&larr; Puzzle</a></section>`; return; }
-  const t = ing.nuovoTest(); const visti = new Set(); const esiti = [];
+  /* il test si salva a ogni risposta: se si esce (o il telefono ricarica la pagina) riparte dalla domanda in corso */
+  const salvato = archivio.get('ingressoInCorso', null);
+  const ripresa = salvato && salvato.t && salvato.t.fatte > 0 && salvato.t.fatte < ing.DOMANDE;
+  const t = ripresa ? salvato.t : ing.nuovoTest(); const visti = new Set(ripresa ? salvato.visti : []); const esiti = ripresa ? salvato.esiti.slice() : [];
+  const salvaInCorso = () => archivio.set('ingressoInCorso', { t, visti: [...visti], esiti });
   el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#puzzle">&larr; Puzzle</a><h1>Test d’ingresso</h1></div>
-    <div class="al-prog" data-prog></div><div data-area></div></section>`;
+    <div class="al-prog" data-prog></div>${ripresa ? `<p class="al-note">Riprendi dalla domanda ${t.fatte + 1}. <a href="#puzzle/ingresso" data-da-capo>Ricomincia da capo</a></p>` : ''}<div data-area></div></section>`;
   const area = el.querySelector('[data-area]'), prog = el.querySelector('[data-prog]');
+  const dc = el.querySelector('[data-da-capo]'); if (dc) dc.onclick = e => { e.preventDefault(); archivio.set('ingressoInCorso', null); mountPuzzle(radice, { sub: 'ingresso' }); };
   const barra = () => { prog.innerHTML = Array.from({ length: ing.DOMANDE }, (_, i) => `<span class="${i < esiti.length ? (esiti[i] ? 'ok' : 'bad') : i === esiti.length ? 'cur' : ''}"></span>`).join(''); };
   async function prossima() {
     barra();
@@ -386,7 +391,7 @@ async function ingressoUI(el) {
     visti.add(pz.id);
     ferma = giocaPuzzle(area, pz, {
       etichetta: `Domanda ${t.fatte + 1} di ${ing.DOMANDE}`, senzaAiuti: true, mostraTemi: false,
-      fine: r => { esiti.push(r.giusto); ing.rispondi(t, { esito: r.giusto ? 1 : 0, rating: pz.r, tema }); barra();
+      fine: r => { esiti.push(r.giusto); ing.rispondi(t, { esito: r.giusto ? 1 : 0, rating: pz.r, tema }); salvaInCorso(); barra();
         const n = r.prossimo('<button class="btn pri">Avanti &rarr;</button>'); n.querySelector('button').onclick = prossima; },
     });
   }
@@ -396,7 +401,7 @@ async function ingressoUI(el) {
     p.gen = { r: Math.round(t.r), n: Math.max(p.gen.n, 6) };
     for (const e of t.esiti) { if (!p.temi[e.tema]) p.temi[e.tema] = { r: p.gen.r, n: 0 }; }
     for (const e of t.esiti) registra(p, { temi: [e.tema], rating: e.rating, esito: e.esito });
-    p.gen.r = Math.round(t.r); salvaProfilo(p); archivio.set('ingresso', { quando: Date.now(), r: Math.round(t.r) });
+    p.gen.r = Math.round(t.r); salvaProfilo(p); archivio.set('ingresso', { quando: Date.now(), r: Math.round(t.r) }); archivio.set('ingressoInCorso', null);
     const liv = ing.livelloPercorso(t.r);
     prog.innerHTML = '';
     area.innerHTML = `<div class="al-card"><h2>Il tuo punto di partenza</h2><div class="al-big">${pips(liv)} ${esc(nomeLivello(liv))}</div>

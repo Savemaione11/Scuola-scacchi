@@ -4,6 +4,7 @@ import { Chess } from 'chess.js';
 import { Board } from '../../core/board.js';
 import { it } from '../../core/notation.js';
 import { TEMI } from './profilo.js';
+import { seguiEsito } from '../../core/esito.js';
 
 const PAUSA = 600;
 
@@ -19,6 +20,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     <div class="actions"><button class="btn" data-hint ${senzaAiuti ? 'hidden' : ''}>Suggerimento</button>
     <button class="btn" data-sol>${senzaAiuti ? 'Non lo so' : 'Mostra soluzione'}</button><span data-next></span></div></div></div>`;
   const q = s => el.querySelector(s);
+  seguiEsito(q('.panel'));
   const fb = (c, t) => { q('[data-fb]').innerHTML = `<div class="fb ${c}">${t}</div>`; };
   const board = new Board(q('[data-b]'), {
     fen: pz.fen, orient: lato,

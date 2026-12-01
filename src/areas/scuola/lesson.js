@@ -7,6 +7,7 @@ import {Sound} from "../../core/sound.js";
 import {store} from "../../core/store.js";
 import {it} from "../../core/notation.js";
 import {img3d} from "../../core/icons.js";
+import {seguiEsito} from "../../core/esito.js";
 import {registraUnita} from "../allenamento/api.js";
 import {menu as tendina} from '../../core/menu.js';
 import {registra as registraVerifica,SOGLIA,capitolo} from "./verifiche.js";
@@ -30,6 +31,7 @@ export function startLesson(el,unit,ctx={}){
    <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
   $('#snd').onclick=e=>{Sound.on=!Sound.on;store.set('scuola.suoni',Sound.on);e.target.textContent=Sound.on?'Suoni attivi':'Suoni spenti';e.target.setAttribute('aria-pressed',Sound.on);if(Sound.on)Sound.play('move')};
+  seguiEsito($('#panel'));
   showStep(0);
 }
 function stepNav(){
