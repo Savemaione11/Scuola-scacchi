@@ -286,3 +286,21 @@
 .bk-lab,.bk-lab.bk-inline,.bk-fig{background:none;border:0;box-shadow:none;padding:0}
 .bk-tg.con-lab .bk-lab{padding:0}
 @media (max-width:640px){.bk-lab{padding:0;margin:0}.bk-fig{padding:0;margin-inline:0}}
+
+/* Tasti avanti/indietro vicini alla posizione e centrati; niente sottotitoli */
+.bk-ctl{justify-content:center;gap:6px}
+.bk-ctl .bk-mv{flex:0 1 auto;min-width:90px}
+.bk-fig figcaption .bk-fn{text-align:center}
+.bk-lab .bk-xt{text-align:center}
+/* Diagramma nel testo: scacchiera, tasti vicini sotto, poi descrizione della mossa e didascalia, tutto centrato */
+.bk-fig,.bk-read .bk-fig{grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;margin-inline:0}
+.bk-fig .bk-fb{width:100%;max-width:340px}
+.bk-fig figcaption{width:100%;max-width:560px}
+.bk-fig .bk-fc{order:3;text-align:center;color:var(--muted)}
+.bk-fig .bk-ctl{order:1;margin-top:0}
+.bk-fig .bk-fn{order:2}
+
+/* Scacchiera laterale: i tasti stanno subito sotto la posizione */
+.bk-lab #lx{display:flex;flex-direction:column}
+.bk-lab #lx .bk-ctl:first-of-type,.bk-lab #lx>.bk-ctl:has(#ind){order:-1;margin:8px 0 6px}
+.bk-lab #lx .bk-xt{margin:6px 0 0}

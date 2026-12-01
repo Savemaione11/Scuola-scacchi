@@ -44,12 +44,6 @@ function htmlTesto(B){
   });
   return out.join("");
 }
-/* Spiega al lettore perché un esempio compare accanto al testo. */
-function perche(x){
-  if(x.tipo==="par"){const p=x.p,i=String(p.intro||"").trim();
-    return (i||`Una partita di ${p.bianco} contro ${p.nero} (${p.anno}) in cui si vede all'opera l'idea di questa voce.`)+" Leggi le mosse una alla volta e fermati dove il tema entra in gioco."}
-  if(x.tipo==="pos")return `Una posizione per metterti alla prova${x.titolo?" su «"+x.titolo+"»":""}: applica l'idea di questa voce, cerca la mossa migliore e solo dopo guarda la soluzione.`;
-  return "Una posizione dimostrativa: guarda le mosse in sequenza per vedere in azione l'idea spiegata nel testo."}
 /* Descrizione breve di una mossa, per il riquadro sotto i tasti: «Il Bianco muove il Cavallo in f3.» */
 const NOME_PEZZO={K:"il Re",Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo",P:"il pedone"},PROMO={Q:"la Donna",R:"la Torre",B:"l'Alfiere",N:"il Cavallo"};
 function descrivi(san,prima){
@@ -68,7 +62,7 @@ function diagramma(fig,d){
   const s=leggiDiagramma(d),box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn"),n=s.pos.length;
   let i=0,t=null,visibile=false,auto=false,rif=null,tRif=null;
   const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif);
-    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"Posizione di partenza: usa le frecce per vedere le mosse.");fn.hidden=!fn.textContent;
+    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"");fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
       }};
   const ferma=()=>{clearTimeout(t);t=null};
@@ -145,13 +139,13 @@ export async function paginaArgomento(el,a,D){
   if(!esempi.length||(dia.length&&!esempi.some(x=>x.tipo!=="demo"))){lab.hidden=true;el.querySelector(".bk-tg").classList.add("solo")}
   else{
     const etichetta=(x,i)=>x.tipo==="par"?`📜 ${esc(x.p.bianco.split(" ").pop())} ${x.p.anno}`:x.tipo==="demo"?"♟️ Esempio":`🧩 ${esempi.slice(0,i+1).filter(y=>y.tipo==="pos").length}`;
-    lab.innerHTML=`${esempi.every(x=>x.tipo==="demo")?"":`<div class="bk-lh"><h2>${esempi.some(x=>x.tipo==="pos")?"🧩 Esercizi":"📜 Partita d'esempio"}</h2></div>`}
+    lab.innerHTML=`
       ${esempi.length>1?`<div class="bk-tabs" role="tablist">${esempi.map((x,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${etichetta(x,i)}</button>`).join("")}</div>`:""}
-      ${esempi.every(x=>x.tipo==="demo")?"":`<p class="bk-why" id="lw"></p>`}<div class="boardbox" id="lb"></div><div id="lx"></div>`;
+      <div class="boardbox" id="lb"></div><div id="lx"></div>`;
     let ferma=null;
     const apri=i=>{if(ferma)ferma();ferma=null;
       lab.querySelectorAll(".bk-tabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.i===i)));
-      const x=esempi[i];const lw=lab.querySelector("#lw");if(lw)lw.innerHTML="<b>Perché questo esempio</b>"+esc(perche(x));ferma=x.tipo==="pos"?problema(lab,x):x.tipo==="par"?partita(lab,x.p):demo(lab,x.p)};
+      const x=esempi[i];ferma=x.tipo==="pos"?problema(lab,x):x.tipo==="par"?partita(lab,x.p):demo(lab,x.p)};
     lab.querySelector(".bk-tabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){apri(+b.dataset.i);b.scrollIntoView({inline:"nearest",block:"nearest"})}});
     apri(0);pul.push(()=>ferma&&ferma());
     /* un'anteprima dimostrativa sta dentro il testo (dopo il primo paragrafo); la scacchiera laterale resta solo dove ci sono esercizi o partite da giocare */
@@ -187,7 +181,7 @@ function problema(lab,x){
   const board=new Board(box,{fen:x.fen,orient:lato});board.interactive=true;
   let i=0,fatto=false,timer=null;
   const msg=(cl,t)=>{info.querySelector(".fb").className="fb "+cl;info.querySelector(".fb").innerHTML=t};
-  info.innerHTML=`<p class="bk-xt"><b>${esc(x.titolo||"Trova la mossa migliore")}</b></p><div class="fb info">Muove ${chi}. Trova la mossa migliore${x.esito==="patta"?" per salvare la partita":""}.</div>
+  info.innerHTML=`<p class="bk-xt"><b>${esc(x.titolo||"Trova la mossa migliore")}</b></p><div class="fb info">Tocca ${chi}${x.esito==="patta"?": salva la partita":""}.</div>
     <div class="bk-ctl"><button class="btn" id="aiuto">💡 Aiuto</button><button class="btn" id="sol">👁️ Soluzione</button><button class="btn" id="ric">↺ Da capo</button><button class="btn" id="gioca">⚔️ Gioca da qui</button></div><div class="bk-sp" id="sp"></div>`;
   const fine=()=>{fatto=true;board.interactive=false;board.render();msg("ok","✓ Risolto!");if(x.spieg)info.querySelector("#sp").innerHTML=`<p>${esc(x.spieg)}</p>`};
   const risposta=()=>{if(i>=x.sol.length){fine();return}timer=setTimeout(()=>{board.play(x.sol[i]);i++;if(i>=x.sol.length)fine();else msg("info","Bene! Continua.")},450)};
@@ -203,7 +197,7 @@ function problema(lab,x){
   info.querySelector("#aiuto").onclick=()=>{if(fatto||!x.sol[i])return;board.hl=[x.sol[i].slice(0,2)];board.render();msg("info","Il pezzo da muovere è evidenziato.")};
   info.querySelector("#sol").onclick=()=>{if(fatto)return;clearTimeout(timer);board.interactive=false;
     const passo=()=>{if(i>=x.sol.length){fine();msg("info","Ecco la soluzione.");return}board.play(x.sol[i]);i++;timer=setTimeout(passo,700)};passo()};
-  info.querySelector("#ric").onclick=()=>{clearTimeout(timer);i=0;fatto=false;board.setFen(x.fen);board.hl=[];board.interactive=true;board.render();msg("info",`Muove ${chi}. Trova la mossa migliore.`);info.querySelector("#sp").innerHTML=""};
+  info.querySelector("#ric").onclick=()=>{clearTimeout(timer);i=0;fatto=false;board.setFen(x.fen);board.hl=[];board.interactive=true;board.render();msg("info",`Tocca ${chi}.`);info.querySelector("#sp").innerHTML=""};
   info.querySelector("#gioca").onclick=()=>giocaPosizione(board.game.fen());
   return ()=>clearTimeout(timer);
 }
