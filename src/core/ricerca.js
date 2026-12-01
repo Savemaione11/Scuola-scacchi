@@ -5,12 +5,16 @@
 import {TUTTE,CAPITOLI} from "../areas/scuola/curriculum.js";
 import {disponibile} from "../areas/scuola/lessons/index.js";
 import {LENTE} from "./icons.js";
+import {trovaDubbio,SICURA,domanda} from "./dubbi.js";
+import {vuota,radice} from "./parole.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
 /* testo lungo senza i segni di formattazione (grassetto, titoletti, riquadri) e senza i diagrammi */
 const pulito=s=>String(s??"").split(/\n\s*\n/).filter(p=>!p.trim().startsWith("@ ")).join(" ").replace(/(^|\n)\s*(!?>|##|-)\s/g," ").replace(/\[([^\]]+)\]\((?:p:)?[a-z0-9_-]+\)/g,"$1").replace(/[*_`]+/g,"").replace(/\s+/g," ").trim();
-const SPUNTI=["inchiodatura","siciliana","Morphy","Lucena","pedone isolato","gambetto di Re"];
+const SPUNTI=["Quando sacrifico la Torre?","Come si para un'inchiodatura?","siciliana","Morphy","Lucena","pedone isolato"];
+/* sotto questa somiglianza la domanda più vicina non si mostra nemmeno come «la più vicina» */
+const VICINA=.58;
 
 /* Gruppi nell'ordine in cui compaiono i risultati */
 const GRUPPI=[["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Aperture"],["partite","Partite dei maestri"]];
@@ -112,7 +116,7 @@ function pannello(){
   ov=document.createElement("div");
   ov.className="rc-ov";ov.hidden=true;
   ov.innerHTML=`<div class="rc-pan" role="dialog" aria-modal="true" aria-label="Cerca">
-    <div class="rc-top"><label class="rc-campo">${LENTE}<input id="rc-q" type="search" placeholder="Cerca lezioni, argomenti, aperture, partite…" autocomplete="off" enterkeyhint="search" aria-controls="rc-ris"></label>
+    <div class="rc-top"><label class="rc-campo">${LENTE}<input id="rc-q" type="search" placeholder="Cerca o fai una domanda: quando sacrifico la Torre?" autocomplete="off" enterkeyhint="search" aria-controls="rc-ris"></label>
     <button type="button" class="rc-chiudi" aria-label="Chiudi la ricerca">Chiudi</button></div>
     <div class="rc-ris" id="rc-ris" aria-live="polite"></div></div>`;
   document.body.appendChild(ov);
@@ -157,14 +161,18 @@ function chiudi(navigando){
 async function cerca(testo){
   ultimo=testo;
   const box=ov.querySelector("#rc-ris");
-  const q=norm(testo).trim().split(/\s+/).filter(Boolean);
+  /* per una domanda («quando sacrifico la Torre?») si cercano solo le parole che contano, ridotte alla radice */
+  const tutte=norm(testo).replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
+  const piene=tutte.filter(w=>w.length>1&&!vuota(w)).map(w=>w.length>5?radice(w):w);
+  const q=domanda(testo)&&piene.length?piene:norm(testo).trim().split(/\s+/).filter(Boolean);
   if(!q.length){
-    box.innerHTML=`<div class="rc-vuoto"><p>Scrivi una parola: cerco nelle lezioni, nella Biblioteca, nelle aperture e nelle partite dei maestri.</p>
+    box.innerHTML=`<div class="rc-vuoto"><p>Scrivi una parola o fai una domanda: rispondo in breve e ti indico dove approfondire nelle lezioni, nella Biblioteca, nelle aperture e nelle partite dei maestri.</p>
       <p class="rc-spunti">${SPUNTI.map(s=>`<button type="button" class="rc-sp" data-spunto="${esc(s)}">${esc(s)}</button>`).join("")}</p></div>`;
     return;
   }
   let V;
   try{V=await costruisciIndice()}catch(e){if(ultimo===testo)box.innerHTML=`<p class="rc-vuoto">Non riesco a caricare i dati per la ricerca. Controlla la connessione e riprova.</p>`;return}
+  let dub=null;try{dub=await trovaDubbio(testo)}catch(e){}
   let varianti=[];
   if(q.join("").length>=3){try{const {m,cat}=await caricaVarianti();varianti=m.cerca(cat,testo,40)}catch(e){}}
   if(ultimo!==testo)return;
@@ -176,13 +184,29 @@ async function cerca(testo){
   const extra=varianti.filter(x=>!nomiSchede.has(norm(x.it))).map(x=>[0,{g:"aperture",emoji:"🌳",t:x.it,s:`${x.codice} · ${x.mosse.length} semimosse · in Esplora`,href:"#aperture/esplora/"+x.mosse.join(",")}]);
   if(extra.length)per.aperture=[...(per.aperture||[]),...extra];
   const tot=GRUPPI.reduce((n,[g])=>n+(per[g]?.length||0),0);
-  if(!tot){box.innerHTML=`<p class="rc-vuoto">Nessun risultato per «${esc(testo.trim())}». Prova con una parola sola o con un sinonimo.</p>`;return}
-  box.innerHTML=GRUPPI.filter(([g])=>per[g]).map(([g,nome])=>{
+  const titoli=new Map(V.filter(v=>v.g==="biblioteca").map(v=>[v.href,v.t]));
+  const risp=risposta(dub,testo,titoli);
+  if(!tot){box.innerHTML=risp+(risp&&dub?.punti>=VICINA?"":`<p class="rc-vuoto">Nessun risultato per «${esc(testo.trim())}». Prova con una parola sola o con un sinonimo.</p>`);return}
+  box.innerHTML=risp+GRUPPI.filter(([g])=>per[g]).map(([g,nome])=>{
     const l=per[g],vis=aperti.has(g)?l:l.slice(0,PER_GRUPPO);
     return `<section class="rc-g"><h2>${nome} <small>${l.length}</small></h2>
       ${vis.map(([,v])=>{const d=estratto(v,q);return `<a class="rc-v" href="${esc(v.href)}"><i aria-hidden="true">${v.emoji}</i><span><b>${evidenzia(v.t,q)}</b>${v.s?`<small>${esc(v.s)}</small>`:""}${d?`<em>${evidenzia(d,q)}</em>`:""}</span></a>`}).join("")}
       ${l.length>vis.length?`<button type="button" class="rc-piu" data-piu="${g}">Mostra tutti (${l.length})</button>`:""}</section>`;
   }).join("");
+}
+
+/* La risposta breve in cima ai risultati: scritta apposta per quella domanda (raccolta in core/dubbi.js), con i rimandi alle voci.
+   Se la ricerca è una domanda ma nella raccolta non c'è nulla di abbastanza vicino, lo dice e propone domande simili. */
+function risposta(dub,testo,titoli){
+  const chip=l=>l.length?`<p class="rc-simili"><span>${dub&&dub.punti>=VICINA?"Altre domande":"Forse cercavi"}</span>${l.map(d=>`<button type="button" class="rc-sp" data-spunto="${esc(d)}">${esc(d.charAt(0).toUpperCase()+d.slice(1))}</button>`).join("")}</p>`:"";
+  if(dub&&dub.migliore&&dub.punti>=VICINA){
+    const x=dub.migliore,vicina=dub.punti<SICURA;
+    const link=x.v.map(id=>"#biblioteca/a/"+id).filter(h=>titoli.has(h)).slice(0,3);
+    return `<section class="rc-risp"><p class="rc-k">${vicina?`Risposta alla domanda più vicina: «${esc(x.d[0])}»`:"Risposta breve"}</p><p class="rc-rt">${esc(x.r)}</p>
+      ${link.length?`<p class="rc-vai"><span>Approfondisci</span>${link.map(h=>`<a href="${h}">${esc(titoli.get(h))}</a>`).join("")}</p>`:""}${chip(dub.simili)}</section>`;
+  }
+  if(!domanda(testo))return "";
+  return `<section class="rc-risp vuota"><p class="rc-rt">Non ho una risposta precisa a questa domanda: ecco dove guardare.</p>${chip(dub?dub.simili:[])}</section>`;
 }
 
 /* Pulsanti: casella nella barra laterale (PC) e lente in alto a destra (telefono). */
