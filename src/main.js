@@ -133,7 +133,9 @@ function route(){
   document.body.dataset.area=key;
   posizionaIndicatori();
   /* in lezione (o altra pagina a tutto schermo) si nasconde la barra in basso su telefono */
-  document.body.classList.toggle("focus",key==="scuola"&&sub!=="");
+  /* anche puzzle ed esercizi: si esce col pulsante in alto e la scacchiera resta in vista insieme al testo */
+  const esercizio=(key==="puzzle"&&sub!=="")||(key==="allenamento"&&/^(tema|mix|ripasso\/puzzle|finali\/|cieca\/)/.test(sub));
+  document.body.classList.toggle("focus",(key==="scuola"&&sub!=="")||esercizio);
   if(current&&current.unmount)current.unmount();
   current=AREAS[key];
   app.innerHTML="";
