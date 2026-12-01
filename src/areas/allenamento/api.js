@@ -92,3 +92,7 @@ export async function puzzleDelGiorno() {
   const f = store.get('scuola.puzzleGiorno', null);
   return { pz, nome: x.titolo || 'Trova la mossa', data: oggi(), fatto: f && f.giorno === oggi() ? f : null, href: '#puzzle/giorno' };
 }
+
+/* Per il piano personale di Oggi e per la pagina del ripasso: profilo, carte e temi deboli. */
+export { leggiProfilo, leggiCarte } from './archivio.js';
+export { debolezze, TEMI } from './profilo.js';

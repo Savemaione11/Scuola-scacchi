@@ -9,18 +9,18 @@
   --font-display:"Libre Baskerville","Baskerville","Iowan Old Style",Georgia,serif;
   --tw:700; --tk:.92; /* --tk: Baskerville è largo, i titoli scendono di un filo */
   --k:1;
-  --bg:#e2dbcc; --surface:#efe9dc; --surface-2:#d6cebd; --fg:#27231d; --muted:#665e50; --line:rgba(39,35,29,.17);
+  --bg:#e2dbcc; --surface:#efe9dc; --surface-2:#d6cebd; --fg:#27231d; --muted:#595245; --line:rgba(39,35,29,.17);
   --barra:#d6cebd;
-  --accent:#1c5c9c; --accent-fg:#fff; --accent-soft:rgba(28,92,156,.12); --accent-giu:#154a80;
-  --ok:#3a7527; --ok-soft:rgba(58,117,39,.13); --bad:#b23f29; --bad-soft:rgba(178,63,41,.12); --warn:#8f5d12;
-  --sq-light:#f0d9b5; --sq-dark:#b58863; --sq-sel:#e8c95a; --sq-last:rgba(205,210,106,.6); --sq-hl:rgba(28,92,156,.5);
-  --arrow:#b23f29; --oro:#1c5c9c;
+  --accent:#18528d; --accent-fg:#fff; --accent-soft:rgba(24,82,141,.12); --accent-giu:#113d6b;
+  --ok:#2f6020; --ok-soft:rgba(58,117,39,.13); --bad:#973522; --bad-soft:rgba(178,63,41,.12); --warn:#7d510f;
+  --sq-light:#f0d9b5; --sq-dark:#b58863; --sq-sel:#e8c95a; --sq-last:rgba(205,210,106,.6); --sq-hl:rgba(24,82,141,.5);
+  --arrow:#b23f29; --oro:#18528d;
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(39,35,29,.2); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(39,35,29,.26);
   color-scheme:light;
 }
 :root[data-testo="grande"]{--k:1.12}
 :root[data-testo="molto"]{--k:1.25}
-body[data-area]{--accent:#1c5c9c;--accent-soft:rgba(28,92,156,.12);--sq-hl:rgba(28,92,156,.5)}
+body[data-area]{--accent:#18528d;--accent-soft:rgba(24,82,141,.12);--sq-hl:rgba(24,82,141,.5)}
 body{background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .content h1{font-weight:var(--tw)}
@@ -278,7 +278,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 }
 
 /* ---------- coerenza: un solo colore, niente icone illustrate ---------- */
-[style*="--accent"]{--accent:#1c5c9c!important;--accent-soft:rgba(28,92,156,.12)!important}
+[style*="--accent"]{--accent:#18528d!important;--accent-soft:rgba(24,82,141,.12)!important}
 /* secondo tono: il legno della scacchiera, per i segni di sezione; il blu resta ai comandi */
 :root{--legno:#76573a}
 [style*="--sc"],.bib,.bk-topic,.bk-sec{--sc:var(--legno)!important}
@@ -413,7 +413,7 @@ details.cap[open]{border-color:var(--line)}
 .ix-lista .ix-r,.ix-r,.bk-tiles a,.bk-tiles>*,.caps>*,.hm-lista>*,.hm-griglia>*{animation:none!important}
 
 /* ================= Chesso: apertura, colore delle aree, percorso della Scuola ================= */
-:root{--a-home:#b8862b;--a-gioca:#4f8a3c;--a-scuola:#1c5c9c;--a-allenamento:#b5523b;--a-puzzle:#c9692c;--a-biblioteca:#7a4f86;--a-profilo:#4d6b7a}
+:root{--a-home:#b8862b;--a-gioca:#4f8a3c;--a-scuola:#18528d;--a-allenamento:#b5523b;--a-puzzle:#c9692c;--a-biblioteca:#7a4f86;--a-profilo:#4d6b7a}
 /* icone neutre; solo la voce dove ti trovi prende il colore della sua area */
 .sidenav a .ni,.bottomnav a .ni,.bn-foglio a .ni{color:var(--muted)!important}
 .on[data-area=home] .ni{color:var(--a-home)!important}.on[data-area=gioca] .ni{color:var(--a-gioca)!important}
@@ -438,13 +438,13 @@ details.cap[open]{border-color:var(--line)}
 .caps.percorso{gap:22px}
 .tp{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .pc-h{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;background:var(--pc);color:#fffdf7}
-.pc-n{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:rgba(255,253,247,.18);font:700 18px/1 var(--font-display)}
+.pc-n{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:rgba(0,0,0,.16);font:700 18px/1 var(--font-display)}
 .pc-n svg{width:18px;height:18px}
-.pc-tt small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.pc-tt small{display:block;font-size:12px;font-weight:700}
 .pc-tt h3{margin:0;font-size:calc(19px*var(--k)*var(--tk));color:inherit}
-.pc-tt p{margin:2px 0 0;font-size:14px;opacity:.9}
+.pc-tt p{margin:2px 0 0;font-size:14px}
 .pc-c{font-variant-numeric:tabular-nums;font-size:15px}
-.tp.bloccato .pc-h{background:#8a8273}
+.tp.bloccato .pc-h{background:#6e675b}
 .sc-pt{--pp:max(8px,calc(50% - 300px));position:relative;padding:12px var(--pp);background:repeating-conic-gradient(var(--surface) 0 25%,color-mix(in srgb,var(--surface-2) 45%,var(--surface)) 0 50%) 0 0/56px 56px}
 .pt-l{position:absolute;left:var(--pp);top:12px;width:calc(100% - 2*var(--pp));height:calc(100% - 24px);overflow:visible}
 .pt-l polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}

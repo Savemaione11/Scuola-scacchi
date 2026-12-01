@@ -120,3 +120,27 @@
 .hm-primo-t .muted{font-size:var(--fs-s)}
 @keyframes hm-entra{from{opacity:0;transform:translateY(8px)}}
 @media (max-width:700px){.hm-primo{flex-wrap:wrap}.hm-primo .btn{width:100%;justify-content:center}}
+
+/* Il tuo piano personale: tre punti deboli, tre passi ciascuno. Riquadri fermi; i passi sono righe-link come il piano di oggi. */
+.og-pp{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.og-pp>h2{font-size:calc(22px*var(--k));margin:0}
+.og-pp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.og-pp-c{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.og-pp-c .og-k{margin:0}
+.og-pp-c h3{font-size:calc(18px*var(--k));margin:0;line-height:1.25}
+.og-pp-p{margin:2px 0 6px;font-size:var(--fs-s);color:var(--muted);line-height:1.45}
+.og-pp-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.og-pp-l li{border-bottom:1px solid var(--line)}
+.og-pp-l li:last-child{border-bottom:0}
+.og-pp-l a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:9px 0;text-decoration:none;color:var(--fg)}
+.og-pp-l .tx{display:flex;flex-direction:column}
+.og-pp-l .tx b{font-weight:700;color:var(--accent)}
+.og-pp-l .tx span{font-size:var(--fs-s);color:var(--muted)}
+.og-pp-l a:hover .tx b{text-decoration:underline}
+.og-pp-n{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.og-pp-l a.fatto .og-pp-n{color:var(--ok)}
+.og-pp-l a.fatto .tx b{color:var(--fg)}
+.og-pp-vuoto{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--muted)}
+.og-pp-vuoto a{color:var(--accent)}
+@media (max-width:1100px){.og-pp-g{grid-template-columns:minmax(0,1fr)}}
+.og-pp-c .og-k{font-weight:400}
