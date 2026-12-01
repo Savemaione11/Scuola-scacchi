@@ -65,7 +65,7 @@ export function mount(el){
       <p class="og-k">${unita&&passo>0?"Dove eri rimasto":"La prossima lezione"}</p>
       <h2 id="ogT">${esc(titolo)}</h2>
       <p class="og-dove">${esc(dove)}</p>
-      ${cap?`<div class="og-cap" title="Lezioni del capitolo completate"><span class="bar"><i style="width:${capFatte/cap.u.length*100}%"></i></span><span>${capFatte} di ${cap.u.length}</span></div>`:""}
+      ${cap?`<div class="og-cap" title="Lezioni del capitolo completate"><span class="og-case" aria-hidden="true">${cap.u.map((_,i)=>`<i${i<capFatte?' class="on"':""}></i>`).join("")}</span><span>${capFatte} di ${cap.u.length}</span></div>`:""}
       <a class="btn pri big" href="${href}">${azione}</a>
      </section>
      <section class="og-piano" aria-labelledby="ogP">

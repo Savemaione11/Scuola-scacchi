@@ -1,7 +1,6 @@
 /* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
-import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "@fontsource-variable/besley/wght.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as home from "./areas/home/index.js";
@@ -11,7 +10,7 @@ import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as puzzle from "./areas/puzzle/index.js";
 import * as profilo from "./areas/profilo/index.js";
-import "./styles/carta.css";
+import "./styles/sera.css";
 import {img3d,ICONE_3D,icoLinea} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {avviaOffline} from "./core/offline.js";

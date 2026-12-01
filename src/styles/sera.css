@@ -1,35 +1,38 @@
-/* Identità «Carta»: sala di lettura e tavolo da gioco.
-   Carta chiara, inchiostro quasi nero, verde pino come unico accento.
-   Serif per titoli e lettura, sans per navigazione e comandi. Importato per ultimo: ridefinisce i token. */
+/* Identità «Sera»: sala da torneo dopo cena.
+   Grafite caldo e neutro, testo avorio, un solo accento verde preso dalla scacchiera da torneo.
+   La scacchiera è l'unico punto di colore pieno; il resto resta quieto.
+   Titoli in Besley (un Clarendon, come le vecchie rubriche di scacchi), testo in Schibsted Grotesk.
+   Importato per ultimo: ridefinisce i token. */
 :root{
-  --bg:#f5f2ea; --surface:#fbf9f4; --surface-2:#ece8dc; --fg:#1c1d1a; --muted:#5c5e56; --line:rgba(28,29,26,.13);
-  --accent:#1f5a46; --accent-fg:#fbf9f4; --accent-soft:rgba(31,90,70,.09);
-  --ok:#2c7a4b; --ok-soft:rgba(44,122,75,.10); --bad:#a8432c; --bad-soft:rgba(168,67,44,.10); --warn:#a8641c;
-  --sq-light:#eae6d2; --sq-dark:#7b9784; --sq-sel:#d9c46a; --sq-last:rgba(217,196,106,.5); --sq-hl:rgba(31,90,70,.45);
-  --arrow:#a8432c; --oro:#1f5a46;
+  --bg:#151513; --surface:#1d1c1a; --surface-2:#292825; --fg:#ebe7dd; --muted:#a6a194; --line:rgba(235,231,221,.11);
+  --accent:#9fca9c; --accent-fg:#131512; --accent-soft:rgba(159,202,156,.13);
+  --ok:#8fc98a; --ok-soft:rgba(143,201,138,.14); --bad:#e58a72; --bad-soft:rgba(229,138,114,.14); --warn:#dcb866;
+  --sq-light:#e4e0cc; --sq-dark:#6c8d70; --sq-sel:#d8c463; --sq-last:rgba(216,196,99,.5); --sq-hl:rgba(159,202,156,.6);
+  --arrow:#e58a72; --oro:#9fca9c;
   --radius:8px; --r-md:6px; --r-sm:4px;
-  --ombra-0:none; --ombra-1:0 1px 2px rgba(28,29,26,.08); --ombra-2:0 6px 20px rgba(28,29,26,.14); --ombra-3:0 14px 40px rgba(28,29,26,.18);
+  --ombra-0:none; --ombra-1:none; --ombra-2:0 0 0 1px var(--line),0 10px 28px rgba(0,0,0,.5); --ombra-3:0 0 0 1px var(--line),0 18px 48px rgba(0,0,0,.6);
   --sollevo:none;
-  --font-display:"Source Serif 4 Variable","Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  color-scheme:light;
+  --font-display:"Besley Variable","Besley","Clarendon","Rockwell",Georgia,serif;
+  --font-body:"Schibsted Grotesk Variable","Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
 }
-body[data-area]{--accent:#1f5a46;--accent-soft:rgba(31,90,70,.09);--sq-hl:rgba(31,90,70,.45)}
+body[data-area]{--accent:var(--accent);--accent-soft:var(--accent-soft);--sq-hl:rgba(159,202,156,.6)}
 body{background:var(--bg);color:var(--fg)}
-h1,h2,h3{font-weight:600;letter-spacing:-.005em}
-.content h1{font-weight:600}
+h1,h2,h3{font-weight:500;letter-spacing:0}
+.content h1{font-weight:500}
 .content{padding-top:40px}
 .btn{border-radius:6px;font-weight:500}
-.btn.pri{background:var(--accent);color:var(--accent-fg)}
-.btn.pri:hover{filter:none;background:#18493a}
+.btn.pri{background:var(--fg);color:var(--bg)}
+.btn.pri:hover{filter:none;background:#fff}
 .btn.big{border-radius:6px}
 .card,.panel,.pill{box-shadow:none}
-::selection{background:rgba(31,90,70,.2)}
+::selection{background:rgba(159,202,156,.24)}
 
 /* scacchiera: stesso disegno ovunque, cornice sottile */
-.boardbox{box-shadow:0 0 0 1px rgba(28,29,26,.35);border-radius:2px}
-.bk-fb{box-shadow:0 0 0 1px rgba(28,29,26,.35)}
+.boardbox{box-shadow:0 0 0 1px rgba(0,0,0,.6);border-radius:2px}
+.bk-fb{box-shadow:0 0 0 1px rgba(0,0,0,.6)}
 .pc{filter:drop-shadow(0 .2cqw .25cqw rgba(0,0,0,.28))}
-.sq.tgt::after{background:rgba(28,29,26,.22)}
+.sq.tgt::after{background:rgba(20,21,19,.3)}
 
 /* ---------- Navigazione ---------- */
 .sidebar{background:var(--bg);border-right:1px solid var(--line);padding:28px 16px 20px;gap:28px}
@@ -108,7 +111,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 .bk-indice .bk-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .ix-conta{margin:0;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
 .ix-ev{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:20px 0;border-top:2px solid var(--fg);border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg);margin-bottom:8px}
-.ix-evb{line-height:0;box-shadow:0 0 0 1px rgba(28,29,26,.35)}
+.ix-evb{line-height:0;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
 .ix-evb .mini{width:100%}
 .ix-evb .cds{display:none}
 .ix-k{margin:0 0 4px;color:var(--muted);font-size:var(--fs-s)}
@@ -138,19 +141,19 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 .bk-tg{grid-template-columns:minmax(0,1fr);max-width:1080px;margin-inline:auto}
 .bk-th1{border-left:0;padding-left:0}
 .bk-th1 h1{font-size:clamp(30px,3.6vw,42px);max-width:22ch}
-.bk-lead{font-family:var(--font-display);font-weight:400;font-size:calc(20px*var(--k));color:var(--muted);line-height:1.5}
+.bk-lead{font-family:var(--font-body);font-weight:400;font-size:calc(20px*var(--k));color:var(--muted);line-height:1.5}
 .bk-tog{border-radius:6px;font-weight:500}
 .bk-meta{gap:8px 14px}
-.bk-read{font-family:var(--font-display);max-width:none}
+.bk-read{font-family:var(--font-body);max-width:none}
 .bk-read.a-lato{display:grid;grid-template-columns:minmax(0,38rem) minmax(300px,1fr);column-gap:56px;align-items:start}
 .bk-read.a-lato>*{min-width:0}
-.bk-read p,.bk-read .bk-ul{font-size:calc(19px*var(--k));line-height:1.7}
+.bk-read p,.bk-read .bk-ul{font-size:calc(18px*var(--k));line-height:1.7}
 .bk-read p.first::first-letter{all:unset}
 .bk-read .bk-ul li{margin-bottom:.3em}
 .bk-read h2.bk-sh{font-size:calc(26px*var(--k));margin:1.6em 0 .5em;font-weight:600}
 .bk-read h2.bk-sh::before{display:none}
 .bk-sq{font-family:var(--font-body);font-size:.86em;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:0 3px;margin:0}
-.bk-sq:hover{background:rgba(31,90,70,.2)}
+.bk-sq:hover{background:rgba(159,202,156,.24)}
 .bk-link{color:var(--accent)}
 .bk-toc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0 0 0 16px;margin:0 0 28px;border:0;border-left:2px solid var(--line);border-radius:0;background:none;font-family:var(--font-body)}
 .bk-toc b{font-weight:600;margin-bottom:6px;font-size:var(--fs-s)}
@@ -190,3 +193,24 @@ h1,h2,h3{font-weight:600;letter-spacing:-.005em}
 .og-puz .boardbox{max-width:min(440px,calc(100vh - 330px))}
 .hm-festa-e{display:none}
 .hm-festa-box{border-radius:8px!important;background:var(--surface)!important;border:1px solid var(--line)!important;padding:16px 22px!important}
+
+/* ---------- Sera: ritocchi propri ---------- */
+body{font-feature-settings:"ss01"}
+.brand{font-weight:500}
+.ix-t,.og-primo b,.bk-read h2.bk-sh{font-weight:500}
+.og-ora{border-top-color:var(--fg)}
+.ix-ev{border-top-color:var(--fg)}
+/* avanzamento a case: una casa per lezione del capitolo */
+.og-case{display:flex;gap:3px;flex-wrap:wrap}
+.og-case i{width:12px;height:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.og-case i.on{background:var(--accent);box-shadow:none}
+.og-cap{max-width:none}
+.brand{font-size:17px;white-space:nowrap}
+.brand .mk{font-size:26px}
+/* articolo con scacchiera interattiva a destra: i diagrammi restano nel testo */
+.bk-tg.con-lab .bk-read.a-lato{display:block}
+.bk-tg.con-lab .bk-fig{position:static}
+.bk-tg.con-lab .bk-fig .bk-fb{max-width:340px}
+.bk-lab{border-top:1px solid var(--line)!important;background:none}
+.bk-tabs button{border-radius:6px;font-weight:500}
+.bk-tabs button[aria-selected="true"]{background:var(--surface-2);border-color:var(--accent);color:var(--fg)}
