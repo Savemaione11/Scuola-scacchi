@@ -10908,5 +10908,37 @@
   "spiegazione": "Non cambiare. Con il Re in g2, un tempo più lontano dal pedone a nero, il finale di pedoni dopo Txd8 Rxd8 è perso: il Nero promuove con il pedone a. Qualunque ritirata della Torre mantiene la patta.",
   "gemello": "cambio-torri-c",
   "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 24-34) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "pedone-torre-difesa",
+  "fen": "R7/P7/6k1/8/8/4K3/8/r7 b - - 0 1",
+  "titolo": "Pedone di Torre: dove va il Re?",
+  "tema": "rookEndgame",
+  "livello": 4,
+  "esito": "patta",
+  "mosse_giuste": [
+   "g6g7",
+   "g6h7",
+   "a1a3"
+  ],
+  "soluzione": "g6g7",
+  "spiegazione": "Re in g7 (o h7, oppure uno scacco in a3 per aspettare). Da g7 il Re guarda h8 e la Torre bianca non può più liberarsi: patta. Rf7? perde per Th8!, che risponde a Txa7 con Th7+ e infilata. Anche le mosse di Torre lungo la colonna a perdono, per esempio Ta2? Tg8+! Rxg8 a8=D+.",
+  "gemello": "pedone-torre-attacco",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 22-75) e controllato con chess.js. Spiegazione scritta per il progetto."
+ },
+ {
+  "id": "pedone-torre-attacco",
+  "fen": "R7/P4k2/8/8/8/4K3/8/r7 w - - 0 1",
+  "titolo": "Pedone di Torre: il Re nero in f7",
+  "tema": "rookEndgame",
+  "livello": 4,
+  "esito": "vince",
+  "mosse_giuste": [
+   "a8h8"
+  ],
+  "soluzione": "a8h8",
+  "spiegazione": "Th8! Il Bianco abbandona il pedone, ma se Txa7 segue Th7+ e la Torre in a7 cade per infilata. Il Nero deve lasciar stare il pedone, e il Bianco vince portando il Re verso b7. Ogni altra mossa fa solo patta: con il Re nero in g7 la manovra non esisterebbe.",
+  "gemello": "pedone-torre-difesa",
+  "fonte": "Posizione costruita per il progetto; esito verificato con Stockfish (profondità 22-75) e controllato con chess.js. Spiegazione scritta per il progetto."
  }
 ]
