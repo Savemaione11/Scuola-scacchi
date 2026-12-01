@@ -17,7 +17,7 @@ async function caricaPosizioni() {
           if (!x.fen || !x.soluzione || !x.tema) continue;
           (per[x.tema] ||= []).push({
             id: 'pos-' + x.id, fen: x.fen, mosse: x.soluzione.split(' '), r: PUNTEGGIO_LIVELLO[x.livello] ?? 1350, temi: [x.tema],
-            subito: true, titolo: x.titolo, spiegazione: x.spiegazione, giuste: x.mosse_giuste, esito: x.esito,
+            subito: true, titolo: x.titolo, spiegazione: x.spiegazione, giuste: x.mosse_giuste, esito: x.esito, gemello: x.gemello ? 'pos-' + x.gemello : undefined,
           });
         }
         return per;

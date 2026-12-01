@@ -446,7 +446,13 @@ async function sessioneUI(el, { temi = null, titolo: tit = 'Puzzle', soloRipasso
     const carte = leggiCarte(), visti = leggiVisti(); const p = leggiProfilo();
     let pz = null, ripasso = false;
     const dovuti = ripassiScaduti(carte).filter(id => carte['p:' + id].pz);
-    if (dovuti.length && !scelti) { pz = { ...carte['p:' + dovuti[0]].pz }; ripasso = true; }
+    if (dovuti.length && !scelti) {
+      pz = { ...carte['p:' + dovuti[0]].pz }; ripasso = true;
+      /* un caso gemello (stessa struttura, un Re spostato) torna al posto dell'originale: il ripasso verifica il criterio, non la posizione */
+      if (pz.gemello) {
+        try { const g2 = (await caricaTema((pz.temi || [])[0])).find(x => x.id === pz.gemello); if (g2) pz = { ...g2, id: pz.id }; } catch (e) { /* si ripassa l'originale */ }
+      }
+    }
     if (!pz && !soloRipasso) {
       const lista = scelti || disponibili;
       const tema = lista.length === 1 ? lista[0] : scegliTema(p, lista) || lista[0];
@@ -464,7 +470,7 @@ async function sessioneUI(el, { temi = null, titolo: tit = 'Puzzle', soloRipasso
         const pr = leggiProfilo(); const ts = pz.temi.filter(t => TEMI[t]);
         registra(pr, { temi: ts, rating: pz.r, esito: r.giusto ? (r.aiuti ? 0.5 : 1) : 0 }); salvaProfilo(pr);
         const cs = leggiCarte(), chiave = 'p:' + pz.id;
-        if (cs[chiave] || voto <= 2) { cs[chiave] = { ...ripassa(cs[chiave] || null, voto), pz: { id: pz.id, fen: pz.fen, mosse: pz.mosse, r: pz.r, temi: pz.temi, ...(pz.subito ? { subito: true, titolo: pz.titolo, spiegazione: pz.spiegazione, giuste: pz.giuste } : {}) } }; }
+        if (cs[chiave] || voto <= 2) { cs[chiave] = { ...ripassa(cs[chiave] || null, voto), pz: { id: pz.id, fen: pz.fen, mosse: pz.mosse, r: pz.r, temi: pz.temi, ...(pz.subito ? { subito: true, titolo: pz.titolo, spiegazione: pz.spiegazione, giuste: pz.giuste, gemello: pz.gemello } : {}) } }; }
         salvaCarte(cs); const vs = leggiVisti(); vs.push(pz.id); salvaVisti(vs);
         const quando = cs[chiave] ? `<span class="al-note"> Tornerà tra ${Math.max(1, Math.round((cs[chiave].scad - Date.now()) / 86400000))} g.</span>` : '';
         const n = r.prossimo(`<button class="btn pri">Prossimo &rarr;</button>${voto <= 2 ? quando : ''}`); n.querySelector('button').onclick = prossima;
