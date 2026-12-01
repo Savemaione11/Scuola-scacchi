@@ -589,3 +589,43 @@ body .hm .hm-lez{background:color-mix(in srgb,var(--accent) 9%,var(--surface))!i
   .sidenav a:hover{color:var(--fg)}
   .sidenav a:hover:not(.on){background:color-mix(in srgb,var(--accent) 14%,var(--surface-2))}
 }
+
+/* ---------- Movimento, seconda passata (01/12) ----------
+   Scacchiera: casa del Re sotto scacco, pezzo preso che svanisce (in core/board.js).
+   Interfaccia: menu a tendina che si aprono dal pulsante, ricerca che compare, «Come funziona» e capitoli
+   che si aprono con una dissolvenza, esito degli esercizi che entra (e un piccolo «no» quando è sbagliato).
+   Con «riduci movimento» restano solo le dissolvenze; i cambi si leggono sempre anche da colore e testo. */
+.sq.scacco::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(230,58,40,1) 0%,rgba(230,58,40,.8) 40%,rgba(230,58,40,0) 78%);pointer-events:none}
+.pc.preso{position:absolute;inset:0;z-index:1}
+.mnu-c,details.info>summary::after,details.cap>summary::after{transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.mnu-l{transform-origin:top left}
+.mnu.dx .mnu-l{transform-origin:top right}
+.mnu.up .mnu-l{transform-origin:bottom left}
+.mnu.up.dx .mnu-l{transform-origin:bottom right}
+@media (prefers-reduced-motion:no-preference){
+  .mnu.open .mnu-l{animation:mv-tendina .18s cubic-bezier(.23,1,.32,1)}
+  .mnu.up.open .mnu-l{animation-name:mv-tendina-su}
+  .rc-ov:not([hidden]){animation:mv-svela .16s ease-out}
+  .rc-ov:not([hidden]) .rc-pan{animation:mv-finestra .22s cubic-bezier(.23,1,.32,1)}
+  details.info[open]>div,details.cap[open]>:not(summary),details.panel[open]>:not(summary){animation:mv-apri .22s cubic-bezier(.23,1,.32,1)}
+  .fb{animation:mv-apri .2s cubic-bezier(.23,1,.32,1)}
+  .fb.bad{animation:mv-apri .2s cubic-bezier(.23,1,.32,1),mv-no .32s ease-in-out .05s}
+  .sq.scacco::after{animation:mv-svela .2s ease-out}
+}
+@media (prefers-reduced-motion:reduce){
+  .mnu-c,details.info>summary::after,details.cap>summary::after{transition:none}
+  .mnu.open .mnu-l,.rc-ov:not([hidden]),.fb{animation:mv-svela .15s ease-out}
+}
+@keyframes mv-tendina{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+@keyframes mv-tendina-su{from{opacity:0;transform:translateY(4px) scale(.97)}}
+@keyframes mv-svela{from{opacity:0}}
+@keyframes mv-finestra{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+@keyframes mv-apri{from{opacity:0;transform:translateY(-4px)}}
+@keyframes mv-no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* lente disegnata nelle caselle di ricerca della Biblioteca e delle Partite (prima era un'emoji) */
+.bk-search>svg{flex:none;color:var(--muted)}
+.bk-search:focus-within>svg{color:var(--accent)}
+/* Traguardi di Oggi: su PC i prossimi tre (lezioni, giorni, capitoli) riempiono la scheda; su telefono solo il primo */
+.hm-trag .hm-pross .hm-med{width:32px;height:32px;font-size:calc(17px*var(--k))}
+body .hm-med:not(.muto){background:color-mix(in srgb,var(--accent) 26%,var(--surface-2))}
+@media (max-width:900px){.hm-trag .hm-pross+.hm-pross{display:none}}

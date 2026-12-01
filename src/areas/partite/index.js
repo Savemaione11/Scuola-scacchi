@@ -4,6 +4,7 @@
    #biblioteca/partite/temi         partite modello per tema · /tema/<argomento>
    #biblioteca/partite/p/<id>       una partita da sfogliare, con commenti, «Perché questa mossa», «Indovina le mosse», analisi e «Gioca da qui»
    I vecchi indirizzi #partite/... portano qui (main.js). */
+import {LENTE} from "../../core/icons.js";
 import {Chess} from "chess.js";
 import {Board} from "../../core/board.js";
 import {Sound} from "../../core/sound.js";
@@ -54,7 +55,7 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
 function panoramica(el,D){
   const main=guscio(el,D,"",`
    <header class="bk-hero"><h1><span class="h1i" aria-hidden="true">📜</span>Partite dei maestri</h1>
-    <label class="bk-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Cerca un giocatore, un luogo o un anno" autocomplete="off"></label></header>
+    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un giocatore, un luogo o un anno" autocomplete="off"></label></header>
    <div id="ris"></div>
    <div class="bk-tiles big" id="epoche">${EPOCHE.map(e=>{const a=D.per[e.arg],n=dellEpoca(D,e).length;
      return `<a href="#biblioteca/partite/${e.id}" style="--sc:var(--c-oro)"><i aria-hidden="true">${e.emoji}</i><b>${esc(e.nome)} <em class="pt-anni">${anni(e)}</em></b><span>${esc(a?a.descrizione:"")}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`);
@@ -81,7 +82,7 @@ function temi(el,D){
   const ordine=["Strategia","Finali","Calcolo","Tattica","Aperture"].filter(g=>gruppi[g]).concat(Object.keys(gruppi).filter(g=>!["Strategia","Finali","Calcolo","Tattica","Aperture"].includes(g)));
   const main=guscio(el,D,"temi",`
    <header class="bk-hero"><h1>Partite per tema</h1>
-    <label class="bk-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Cerca un tema, per esempio «pedone isolato»" autocomplete="off"></label></header>
+    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un tema, per esempio «pedone isolato»" autocomplete="off"></label></header>
    <p class="muted">Partite modello, antiche e moderne, scelte per mostrare un'idea. Aprine una e prova a <b>indovinare le mosse</b>.</p>
    <div id="elenco">${ordine.map(g=>`<h2 class="bk-rt">${esc(g)} <small>${gruppi[g].length}</small></h2><div class="bk-tiles big" data-g>${gruppi[g].map(a=>{const n=diTema(D,a).length;
      return `<a href="#biblioteca/partite/tema/${a.id}" style="--sc:var(--c-oro)" data-t="${esc(norm(a.titolo))}"><i aria-hidden="true">${emojiTema(a)}</i><b>${esc(a.titolo)}</b><span>${esc((a.descrizione||"").split(/(?<=\.)\s/)[0])}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`).join("")}</div>`,{striscia:true});

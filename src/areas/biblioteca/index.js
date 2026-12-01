@@ -4,6 +4,7 @@
    #biblioteca/a/<id>     pagina di un argomento
    #biblioteca/salvati    argomenti salvati, visti e studiati
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
+import {LENTE} from "../../core/icons.js";
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
@@ -62,7 +63,7 @@ function panoramica(el,D){
   const main=guscio(el,D,"home",`
    <header class="bk-hero"><h1>Biblioteca</h1>
     ${novita(D)}
-    <label class="bk-search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Cerca un argomento: inchiodatura, Lucena, pedone isolato…" autocomplete="off"></label>
+    <label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un argomento: inchiodatura, Lucena, pedone isolato…" autocomplete="off"></label>
     <div class="bk-meter"><span><b>${st.length}</b> di ${D.A.length} argomenti studiati</span><i style="--p:${Math.round(st.length/D.A.length*100)}%"></i></div>
    </header>
    <div id="ris"></div>
@@ -88,7 +89,7 @@ function panoramica(el,D){
 function novita(D){
   const viste=novitaViste(),v=(D.nuove||[]).filter(a=>!viste.includes(a.id));
   if(!v.length)return "";
-  return `<aside class="bk-news" aria-label="Novità della biblioteca"><div class="bk-news-h"><b>🆕 Novità</b><button type="button" class="bk-news-x" aria-label="Segna le novità come viste" title="Segna come viste">×</button></div>
+  return `<aside class="bk-news" aria-label="Novità della biblioteca"><div class="bk-news-h"><b>Novità</b><button type="button" class="bk-news-x" aria-label="Segna le novità come viste" title="Segna come viste">×</button></div>
    <ul>${v.slice(0,3).map(a=>{const s=trovaSezione(a.sez);return `<li><a href="#biblioteca/a/${a.id}" title="${esc(a.titolo)}${s?" · "+esc(s.nome):""}"><span>${esc(a.titolo)}</span></a></li>`}).join("")}</ul>
    ${v.length>3?`<p class="bk-news-m">e altre ${v.length-3}</p>`:""}</aside>`;
 }
