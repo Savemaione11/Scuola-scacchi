@@ -132,7 +132,7 @@ function partiteRiga(){
   if(!a.length)return "";
   const u=a[a.length-1],prima=a.slice(0,-1),m=prima.length?Math.round(prima.reduce((s,x)=>s+x.precisione,0)/prima.length):null;
   const conf=m==null?"":u.precisione>m+2?` (meglio della tua media, ${m}%)`:u.precisione<m-2?` (sotto la tua media, ${m}%)`:"";
-  return `<br>Ultima partita: <a href="#gioca/rivedi/${encodeURIComponent(u.id)}">${u.precisione}% di precisione</a>${conf}`;
+  return `<br>Ultima partita: <a href="#revisione/partita/${encodeURIComponent(u.id)}">${u.precisione}% di precisione</a>${conf}`;
 }
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));

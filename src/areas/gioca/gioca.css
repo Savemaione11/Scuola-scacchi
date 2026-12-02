@@ -6,7 +6,7 @@
 .gioca .grid2 .panel+.panel{margin-top:0}
 .gioca h2{font-size:var(--fs-l);margin:0 0 10px}
 .gioca .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.gioca .etich{font-size:var(--fs-s);color:var(--muted);margin:14px 0 4px;font-weight:600}
+.gioca .etich{font-size:var(--fs-s);color:var(--muted);margin:14px 0 4px;font-weight:700}
 .gioca .chip{cursor:pointer;font:inherit;font-size:var(--fs-s);padding:6px 12px}
 .gioca .chip.on{background:var(--sec);color:var(--accent-fg);border-color:var(--sec)}
 .gioca .btn.pri{background:var(--sec);border-color:var(--sec)}
@@ -16,7 +16,7 @@
 .gioca .lista{display:grid;gap:8px;margin-top:8px}
 .gioca .voce{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px;background:var(--surface)}
 .gioca .voce small{color:var(--muted);display:block}
-.gioca .voce b{font-weight:600}
+.gioca .voce b{font-weight:700}
 .gioca .gwrap{display:flex;gap:10px;align-items:stretch;max-width:560px}
 .gioca .gwrap .boardbox{flex:1;min-width:0}
 .gioca .evalbar{width:14px;border-radius:var(--r-sm);overflow:hidden;background:#1b1d1c;position:relative;flex:none;border:1px solid var(--line)}
@@ -182,3 +182,14 @@
 .gioca .g-tuetesta h2{margin:0}
 .gioca .g-sinc{margin:0 0 10px}
 .gioca .g-sinc:empty{display:none}
+
+/* ---- Revisione (voce del menu sotto Gioca): le tue partite a sinistra, importazione, errori e studi a destra ---- */
+.gioca.rev .rev-col{display:grid;gap:16px;align-content:start;min-width:0}
+.gioca.rev .rev-col .panel{margin:0}
+.gioca.rev #importa .grid2{grid-template-columns:1fr;gap:4px}
+.gioca.rev #importa .riga input{flex:1}
+@media (min-width:861px){
+  .gioca.rev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .gioca.rev>h1{grid-column:1/-1;margin-bottom:0}
+}
+@media (max-width:860px){.gioca.rev .rev-col+.rev-col{margin-top:16px}}

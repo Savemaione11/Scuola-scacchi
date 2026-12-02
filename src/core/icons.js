@@ -23,6 +23,7 @@ const L=d=>`<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="no
 export const ICONE_LINEA={
   home:L('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'),
   gioca:L('<path d="M8 20h8M9 20l.6-3h4.8l.6 3M10 17c0-3-2-4-2-7a4 4 0 0 1 8 0c0 3-2 4-2 7M9 6.5 7.5 4M15 6.5 16.5 4"/>'),
+  revisione:L('<path d="M4 4v16h16"/><path d="m7 15 3.5-4 3 2.5L19 7"/><circle cx="19" cy="7" r=".6"/>'),
   scuola:L('<path d="M3 7.5 12 4l9 3.5-9 3.5z"/><path d="M7 10v5c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-5M21 8v5"/>'),
   allenamento:L('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'),
   biblioteca:L('<path d="M5 4v16M9.5 4v16M14 6l4.5-1.5 2.5 14.5-4.5 1.5z"/>'),

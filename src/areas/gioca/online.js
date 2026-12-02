@@ -45,11 +45,11 @@ export function chiudiOnline() {
 }
 
 /* ===================== pannello nel menu di Gioca ===================== */
-export function htmlSfida(TEMPI) {
+export function htmlSfida(TEMPI, aperto = false) {
   const tempo = store.get("gioca.tempoAmico", "10+0");
   const tm = TEMPI.some((x) => x.v === tempo) ? tempo : "10+0";
   const aperte = Object.entries(archivio()).filter(([, d]) => !d.fine && Date.now() - d.t < 14 * 86400000).sort((a, b) => b[1].t - a[1].t);
-  return `<details class="panel" id="amico"${aperte.length ? " open" : ""}>
+  return `<details class="panel" id="amico"${aperto || aperte.length ? " open" : ""}>
     <summary>Gioca online con un amico</summary>
     ${aperte.length ? `<div class="etich" style="margin-top:0">Partite aperte</div><div class="lista">${aperte.map(([id, d]) => `<div class="voce"><div><b>${esc(d.vs ? `Contro ${d.vs}` : "In attesa di un amico")}</b><small>${esc(d.tm || "")}</small></div><button class="btn" data-onl="${esc(id)}">Riprendi</button></div>`).join("")}</div>` : ""}
     <p class="nota" style="margin-top:0">Crei la partita, mandi il link al tuo amico e giocate in diretta, ciascuno dal suo telefono o computer. Nessun account.</p>

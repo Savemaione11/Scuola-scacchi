@@ -71,3 +71,13 @@ export function erroriDaRipassare() {
   }
   return out;
 }
+
+/** Le tue partite per la ricerca unica: si trovano per nome dei giocatori, sito, data e risultato. */
+export function perRicerca() {
+  const rv = revisioni();
+  return partite().map((p) => {
+    const chi = `${p.bianco || 'Bianco'} – ${p.nero || 'Nero'}`;
+    const s = [p.origine, p.data, p.risultato, rv[p.id] ? 'rivista' : ''].filter(Boolean).join(' · ');
+    return { t: chi, s, href: '#revisione/partita/' + encodeURIComponent(p.id), testo: [chi, p.origine, p.data, p.risultato, 'partita'].filter(Boolean).join(' ') };
+  });
+}

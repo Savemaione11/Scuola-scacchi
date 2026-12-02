@@ -49,17 +49,20 @@ function aggiornaProssima(key){
 }
 
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
-const AREAS={home,scuola,allenamento,gioca,biblioteca,puzzle,profilo};
+/* Revisione: pagina propria nel menu, codice di Gioca (stesso motore e stesse partite salvate) */
+const revisione={mount:gioca.mountRevisione,unmount:gioca.unmount};
+const AREAS={home,scuola,allenamento,gioca,revisione,biblioteca,puzzle,profilo};
 const app=document.querySelector("#app");
 let current=null;
 
 /* Voci del menu: barra laterale su PC, barra in basso su telefono. Ogni voce ha un ruolo solo:
-   Oggi = cosa fare adesso · Gioca = partite contro il computer e analisi · Scuola = il percorso a lezioni ·
+   Oggi = cosa fare adesso · Gioca = partite contro il computer e con gli amici · Revisione = le tue partite, analisi e importazione · Scuola = il percorso a lezioni ·
    Allenamento = esercizi per argomento e ripasso · Biblioteca = consultare un argomento (in fondo le partite dei maestri) ·
    Puzzle = puzzle su misura, del giorno e test d'ingresso · Profilo = progressi e impostazioni */
 const NAV=[
   {id:"home",label:"Oggi",short:"Oggi"},
   {id:"gioca",label:"Gioca",short:"Gioca"},
+  {id:"revisione",label:"Revisione",short:"Revisione"},
   {id:"scuola",label:"Scuola",short:"Scuola"},
   {id:"allenamento",label:"Allenamento",short:"Allenati"},
   {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
@@ -153,6 +156,11 @@ function route(){
   if(name==="allenamento"&&["puzzle","allenati","ingresso","giorno"].includes(rest[0])){
     if(rest[0]==="puzzle")rest=rest.slice(1);
     name="puzzle";history.replaceState(null,"","#puzzle"+(rest.length?"/"+rest.join("/"):""));
+  }
+  /* revisione delle partite e posizioni da studiare: ora stanno in Revisione */
+  if(name==="gioca"&&["rivedi","studio"].includes(rest[0])&&rest[1]){
+    rest=[rest[0]==="rivedi"?"partita":"studio",...rest.slice(1)];name="revisione";
+    history.replaceState(null,"","#revisione/"+rest.join("/"));
   }
   /* la mappa della Scuola ora è la pagina della Scuola */
   if(name==="scuola"&&rest[0]==="mappa"){history.replaceState(null,"","#scuola");rest=[]}
