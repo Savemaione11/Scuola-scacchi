@@ -22,6 +22,7 @@
   --ok:#256b1c; --ok-soft:rgba(58,117,39,.13); --bad:#a8321c; --bad-soft:rgba(178,63,41,.12); --warn:#7d5200; --serie:#b85a12;
   --sq-light:#f0d9b5; --sq-dark:#b58863; --sq-sel:#e8c95a; --sq-last:rgba(205,210,106,.6); --sq-hl:rgba(31,102,204,.5); --arrow:#b23f29;
   --oro:var(--blu); --legno:#76573a;
+  --cornice-vetro:#7d8d98; --cornice-metallo:#4f3a24; /* cornice delle scacchiere a lastra (Cristallo, Argento e bronzo) */
   --a-home:#8f6a1c; --a-gioca:#377d35; --a-revisione:#17807c; --a-scuola:#1f66cc; --a-allenamento:#c2513a; --a-puzzle:#b05a20; --a-biblioteca:#7f52a0; --a-profilo:#56707f; --a-impostazioni:#5f6670;
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(39,35,29,.2); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(39,35,29,.26);
   --velo:rgba(23,20,16,.55); /* dietro le finestre in sovraimpressione */

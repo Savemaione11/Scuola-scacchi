@@ -121,37 +121,48 @@ def carta(seme, base, inchiostro=None, passo=8, spessore=.34):
     return a
 
 
-def piastrelle(a, smusso=3, luce=.3, ombra=.22, fuga_=.3):
-    """case come piastrelle separate: smusso fine chiaro in alto a sinistra, scuro in basso a destra, fuga a filo"""
-    q = N // 8
-    u = (np.arange(N) % q)[None, :].repeat(N, 0).astype(np.float32)
-    v = (np.arange(N) % q)[:, None].repeat(N, 1).astype(np.float32)
-    alto = np.clip(1 - np.minimum(u, v) / smusso, 0, 1)
-    basso = np.clip(1 - np.minimum(q - 1 - u, q - 1 - v) / smusso, 0, 1)
-    a = mescola(a, np.array([255, 255, 255], np.float32), alto * luce)
-    a = mescola(a, np.array([0, 0, 0], np.float32), basso * ombra)
-    fuga = (u < 1) | (v < 1) | (u > q - 2) | (v > q - 2)
-    return mescola(a, np.array([0, 0, 0], np.float32), fuga * fuga_)
+def schiarisci(a, k):
+    """luce che si posa sopra la tinta (come «schiarisci» nei programmi di grafica): uguale su case chiare e scure"""
+    return a + (255 - a) * np.clip(k, 0, 1)[..., None]
 
 
-def vetro(seme, base, riflesso, fondo):
-    """vetro: tinta, un velo più chiaro in diagonale (il riflesso), lieve brina"""
-    cb, cr, cf = colore(base), colore(riflesso), colore(fondo)
-    d = (X - Y) * .7 + (fbm(seme, base=2, ottave=3) - .5) * .25
-    banda = np.exp(-((d - .05) / .12) ** 2) + .6 * np.exp(-((d + .45) / .07) ** 2)
-    a = mescola(cb, cf, np.clip((X + Y) / 2, 0, 1) * .35)
-    a = mescola(a, cr, banda * .55)
-    a = a * (1 + (fbm(seme + 3, base=90, ottave=2) - .5) * .03)[..., None]
-    return piastrelle(a, smusso=3, luce=.35, ombra=.25, fuga_=.25)
+# Vetro e metallo (Saverio 02/12: «sembrano tanti cubetti messi vicino»): niente più piastrelle con smusso e fuga
+# per casa. Riflessi, spazzolatura e luce sono disegnati UNA volta per tutta la lastra e uguali nelle due trame
+# (stesso seme, stessa geometria): le case cambiano solo di tinta, la luce passa da una casa all'altra senza salti.
+def lastra_vetro(seme=33):
+    """luce di una lastra di vetro: velo largo in diagonale, una riga sottile parallela, lieve brina; 0..1"""
+    d = (X - Y) * .72 + (fbm(seme, base=2, ottave=3) - .5) * .12
+    largo = np.exp(-((d - .02) / .2) ** 2)
+    riga = np.exp(-((d + .38) / .035) ** 2)
+    alone = np.exp(-(((X - .18) ** 2 + (Y - .12) ** 2) / .09))
+    brina = fbm(seme + 3, base=96, ottave=2) - .5
+    return largo, riga, alone, brina
 
 
-def spazzolato(seme, base, lucido):
-    cb, cl = colore(base), colore(lucido)
-    righe = fbm(seme, base=3, ottave=6, sx=.02, sy=12)
+def vetro(base, profondo, luce=1.):
+    """vetro: tinta che si fa più profonda verso il basso a destra + la luce della lastra (uguale per chiare e scure)"""
+    largo, riga, alone, brina = lastra_vetro()
+    a = mescola(colore(base), colore(profondo), np.clip((X + Y) / 2, 0, 1) ** 1.3)
+    a = schiarisci(a, (largo * .3 + riga * .38 + alone * .12) * luce)
+    return a * (1 + brina * .025)[..., None]
+
+
+def lastra_metallo(seme=35):
+    """luce di una lastra di metallo spazzolato: righe orizzontali lunghe, un riflesso largo in diagonale; 0..1"""
+    righe = fbm(seme, base=3, ottave=6, sx=.02, sy=12) - .5
+    fini = fbm(seme + 9, base=64, ottave=2, sx=.03, sy=4) - .5
     d = (X + Y) * .5
-    riflesso = np.exp(-((d - .35) / .18) ** 2) + .5 * np.exp(-((d - .8) / .1) ** 2)
-    a = mescola(cb, cl, riflesso * .6 + (righe - .5) * .5)
-    return piastrelle(a, smusso=2, luce=.25, ombra=.25, fuga_=.3)
+    riflesso = np.exp(-((d - .34) / .2) ** 2) + .45 * np.exp(-((d - .82) / .09) ** 2)
+    ombra = np.exp(-((d - .6) / .14) ** 2)
+    return righe + fini * .5, riflesso, ombra
+
+
+def spazzolato(base, scuro, luce=1.):
+    cb, cs = colore(base), colore(scuro)
+    righe, riflesso, ombra = lastra_metallo()
+    a = mescola(cb, cs, ombra * .35)
+    a = a * (1 + righe * .16)[..., None]
+    return schiarisci(a, riflesso * .42 * luce)
 
 
 def maglia(seme, base, forza=.05):
@@ -197,6 +208,9 @@ EBANO = lambda s: legno(s, "#6e4c34", "#1c120c", anelli=30, forza=.62, fibra=.3)
 CARRARA = lambda s: marmo(s, "#f1efe9", "#8f8c86", "#dcd9d2")
 MARQUINA = lambda s: marmo(s, "#2c2c2f", "#d9d6cf", "#1b1b1d", sottili=.4)
 
+# scacchiere fatte come una lastra unica (vetro, metallo): anche la miniatura è la lastra intera
+LASTRE = {"cristallo", "metallo"}
+
 TEMI = {
     # legni
     "acero":      (lambda: legno(1, "#f1d9ae", "#c99c62", anelli=22, forza=.45), lambda: legno(2, "#9a6a40", "#5c3a20", anelli=18)),
@@ -217,8 +231,8 @@ TEMI = {
     "panno":      (lambda: panno(25, "#dfe6ea", .07), lambda: panno(26, "#4c7aa2", .09)),
     "biliardo":   (lambda: panno(27, "#dfe8d6", .07), lambda: panno(28, "#2f6b45", .1)),
     # vetro e metallo
-    "cristallo":  (lambda: vetro(33, "#dfe9ee", "#ffffff", "#bfd0da"), lambda: vetro(34, "#22303a", "#5d7282", "#0e161c")),
-    "metallo":    (lambda: spazzolato(35, "#aab1b8", "#f2f5f7"), lambda: spazzolato(36, "#5e3e1d", "#c99a5c")),
+    "cristallo":  (lambda: vetro("#e8f0f4", "#b7c9d4"), lambda: vetro("#36525f", "#16232b", .75)),
+    "metallo":    (lambda: spazzolato("#b3bac0", "#8d959c"), lambda: spazzolato("#6e4820", "#432a12", .6)),
     # calcio: i colori veri delle maglie, su tessuto da maglia (solo colori, nessuno stemma)
     "napoli":     (lambda: campo(41, "#f7fafc"), lambda: campo(42, "#12a0d7")),
     "roma":       (lambda: campo(43, "#f0bc42"), lambda: campo(44, "#8e1f2f")),
@@ -244,9 +258,14 @@ if __name__ == "__main__":
         # miniatura 4x4 per la scelta in Profilo › Aspetto
         m = np.zeros((N // 2, N // 2, 3), dtype=np.float32)
         q = N // 8
-        for r in range(4):
-            for c in range(4):
-                src = a if (r + c) % 2 == 0 else b
-                m[r * q:(r + 1) * q, c * q:(c + 1) * q] = src[r * q * 2:r * q * 2 + q, c * q * 2:c * q * 2 + q]
+        if id_ in LASTRE:
+            # lastra intera rimpicciolita, 4 x 4 case: la luce resta continua come sulla scacchiera grande
+            casa = ((np.arange(N) // (N // 4))[:, None] + (np.arange(N) // (N // 4))[None, :]) % 2
+            m = np.where(casa[..., None] == 0, a, b)
+        else:
+            for r in range(4):
+                for c in range(4):
+                    src = a if (r + c) % 2 == 0 else b
+                    m[r * q:(r + 1) * q, c * q:(c + 1) * q] = src[r * q * 2:r * q * 2 + q, c * q * 2:c * q * 2 + q]
         Image.fromarray(np.clip(m, 0, 255).astype(np.uint8)).resize((160, 160), Image.LANCZOS).save(os.path.join(OUT, f"{id_}-m.jpg"), quality=82, optimize=True)
         print(id_, "#%02x%02x%02x" % tuple(int(v) for v in a.reshape(-1, 3).mean(0)), "#%02x%02x%02x" % tuple(int(v) for v in b.reshape(-1, 3).mean(0)))
