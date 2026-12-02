@@ -1,0 +1,47 @@
+/* Caratteri: una sola scala di titoli per tutta l'app (Saverio 02/12).
+   Caricato per ultimo: vince le misure sparse nei fogli delle aree.
+                                   PC      telefono (≤640px)
+   1 titolo di pagina              30      24
+   2 titolo del blocco blu         24      19    (l'azione del momento: Oggi, Allenati, Scuola)
+   3 titolo di sezione             20      19    (fuori dai riquadri: «Il piano di oggi», «Consulta», «Aspetto»…)
+   4 titolo di riquadro / voce     17      16,5  (dentro un riquadro, nomi delle schede, gruppi di schede)
+   Tasti a scelta (segmenti): 14px, 700, mai a filo del bordo.
+   Tutto segue «Dimensione testo» (--k). Nuovi titoli: usare --c-pag/--c-blu/--c-sez/--c-riq. */
+:root{--c-pag:calc(30px*var(--k)*var(--tk));--c-blu:calc(24px*var(--k));--c-sez:calc(20px*var(--k));--c-riq:calc(17px*var(--k))}
+@media (max-width:640px){
+  :root{--c-pag:calc(24px*var(--k)*var(--tk));--c-blu:calc(19px*var(--k));--c-sez:calc(19px*var(--k));--c-riq:calc(16.5px*var(--k));
+    --m-h1:var(--c-pag);--m-h2:var(--c-sez);--m-h3:var(--c-riq)}
+}
+@media (min-width:641px){:root{--p-h1:var(--c-pag);--p-h2:var(--c-sez);--p-h3:var(--c-riq)}}
+
+/* 1 · titolo di pagina: --p-h1/--m-h1 qui sopra (nella lezione sul telefono resta piccolo nella barra in alto) */
+
+/* 2 · titolo del blocco blu */
+html body #app .og-ora h2,html body #app .al-big-c>h2,html body #app .sc-next .sc-tt,html body #app .al-consiglio>div>b{font-size:var(--c-blu)!important;line-height:1.2}
+
+/* 3 · titolo di sezione */
+html body #app :is(.al-h2,.ix-h2,.pr-col>h2,.pf-sez h2,.im-corpo>h2,.pf-nome,.bk-read h2.bk-sh,.bk-h2,.rp-sez>h2,h2.sez){font-size:var(--c-sez)!important;line-height:1.25}
+
+/* 4 · titolo di riquadro, nomi delle schede e dei gruppi di schede */
+html body #app :is(.og-ph h2,.og-pp>h2,.og-pzh h2,.og-pp-c h3,.panel h2,.panel>summary,.g-tuetesta h2,.at-testa h2,a.al-card>h2,.al-card:not(.al-big-c)>h2,.al-consiglio h2,.pf-box h2,.pf-box h3,.im-r h3,.pc-tt h3,.ix-evt h2,.ix-t,.al-tile b,.al-tema b,.fn-tx b,.fn-gr h3,.pz-gr>summary b,.pf-box>summary b,.al-fase,.bk-cb b,.bk-tiles a>b){font-size:var(--c-riq)!important;line-height:1.25}
+/* «Le fasi della partita», «In ogni fase»: stesso colore dei titoli, non grigio */
+html body #app .al-fase{color:var(--fg)!important;font-weight:700!important}
+
+/* Tasti a scelta (segmenti): 14px, spazio interno sempre, a capo invece di toccare il bordo */
+html body #app :is(.pf-seg,.im-corpo .pf-seg) button,html body #app .pf-seg button:nth-child(n){font-size:var(--fs-s)!important;padding:4px 10px!important;line-height:1.2;white-space:normal;text-align:center}
+@media (max-width:400px){
+  html body #app .al-seg button{white-space:normal!important;line-height:1.15!important;padding:2px 8px!important;font-size:var(--fs-s)!important}
+}
+
+/* Tasti: tutti i tasti pieni (blu) e grandi a 16px, come gli altri tasti */
+html body #app :is(.btn.pri,.btn.big){font-size:var(--fs-m)!important}
+/* Scelte a pillola (colore in Gioca): stesso peso dei segmenti */
+html body #app .riga button.chip{font-weight:700}
+/* Coordinate sotto la scacchiera d'esempio (telefono): scacchiera e tasti un po' più larghi, così «Nascoste» sta dentro */
+@media (max-width:520px){
+  html body #app .im .as-b{max-width:272px}
+  html body #app .im .as-prev .pf-seg{max-width:272px}
+  html body #app .im .as-prev .pf-seg button{padding:4px 6px!important}
+}
+/* Pieghe chiuse (details): niente spazio sotto il titolo, così la scritta sta al centro del riquadro */
+html body #app details:not([open]){row-gap:0!important}
