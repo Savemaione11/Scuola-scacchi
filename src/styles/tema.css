@@ -982,7 +982,6 @@ a.al-tile>.al-chips:empty{display:none}
 .bk-flags em.bk-n,.bk-side a.on small{color:var(--fg)}
 .bk-flags em.bk-n{background:color-mix(in srgb,var(--sc) 22%,var(--surface))}
 :root[data-scuro] .nd.aperta .nd-c{color:color-mix(in srgb,var(--pc) 45%,#fff)}
-=======
 /* ================= Allenati e Revisione più compatti (Saverio 02/12) ================= */
 /* Allenati: il pannellino sotto la scheda si apre solo se ha qualcosa da mostrare.
    Prima «I tuoi errori» (che non ha argomenti) al passaggio perdeva il bordo sotto e gli angoli, come se si aprisse un pannello vuoto. */
@@ -1028,7 +1027,7 @@ a.al-tile>.al-chips:empty{display:none}
 @media (min-width:641px){
   :root{--p-pad:14px;--p-padx:18px;--p-gap:12px;--p-sez:22px;--p-tap:38px;--p-ic:42px;
     --p-h1:calc(30px*var(--k)*var(--tk));--p-h2:calc(20px*var(--k));--p-h3:calc(17px*var(--k))}
-  #app.content{padding-top:26px}
+  #app.content{padding-top:26px;padding-bottom:4px}
 
   /* titoli */
   .content h1,.og-testa h1,.ix-testa h1,.bk-th1 h1,.area h1,.sc-top h1,.dhead h1,.hero h1,.og-ciao h1{font-size:var(--p-h1)!important;line-height:1.15}
@@ -1147,3 +1146,8 @@ a.btn,a.btn:hover{text-decoration:none}
   .bn-foglio .imp-l{margin-top:4px}
 }
 .sidebar .imp-l.on{color:var(--segno);background:var(--barra-on)}
+
+/* Sezioni di Allenati: la difficoltà sta nel riquadro «Puzzle di …», subito prima di Inizia */
+.al-consiglio .al-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0}
+.al-consiglio .al-seg button{min-height:34px;padding:0 12px}
+@media (max-width:640px){.al-consiglio .al-actions{width:100%}.al-consiglio .al-actions .al-seg{flex:1 1 100%}.al-consiglio .al-actions .btn.pri{flex:1 1 100%}}
