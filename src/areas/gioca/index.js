@@ -8,11 +8,13 @@ import { Motore, winProb } from "./engine.js";
 import { caricaPesi, probabilita } from "./maia.js";
 import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
 import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
-import { rivedi, temiRicorrenti, CLASSI, classifica } from "./review.js";
+import { rivedi, temiRicorrenti, CLASSI, classifica, comprimi } from "./review.js";
+import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { leggiPgn, leggiPgnMulti, daLichess, daChessCom, esportaPgn, scaricaFile } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
+import { avviso } from "../../core/avviso.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { interroga as interrogaTb, inverti as invertiTb, tablebaseAccesa, accendiTablebase } from "./tablebase.js";
 import { finaliDaGiocare, apertureDaGiocare, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
@@ -54,7 +56,7 @@ const TEMPI = [
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ---------- stato dell'area (azzerato a ogni ingresso) ---------- */
-let el = null, motore = null, vivo = false, token = 0;
+let el = null, motore = null, vivo = false, token = 0, togliSinc = null;
 const reti = {};
 let imp = [];           // partite importate in attesa di scelta
 
@@ -80,8 +82,8 @@ export function mount(root, ctx) {
   if (a === "rivedi" && id) { const p = partite().find((x) => x.id === decodeURIComponent(id)); if (p) { history.replaceState(null, "", "#gioca"); return apriRevisione(p); } }
   menu();
 }
-const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", [p, ...partite()].slice(0, 40)), indietro: () => { location.hash = "#gioca"; } });
-export function unmount() { chiudiFine(); chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
+export function unmount() { togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
@@ -104,7 +106,6 @@ function menu(rich = null) {
   ];
   let partenze = BASE_PART;
   if (!partenze.some((x) => x.v === sc.partenza) && !sc.partenza.startsWith("ap:")) sc.partenza = "inizio";
-  const salvate = partite();
   const deboli = puntiDeboli();
   el.innerHTML = `<div class="gioca">
     <h1>Gioca e analizza</h1>
@@ -129,11 +130,7 @@ function menu(rich = null) {
         ${scelta("tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), sc.tempo)}
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
-      <div class="panel">
-        <h2>Le tue partite</h2>
-        ${salvate.length ? `<div class="lista" id="tue">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>
-        <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte (${salvate.length})</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`}
-      </div>
+      <div class="panel" id="tuePanel">${tuePartiteHtml()}</div>
     </div>
     ${studi().length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista">${studi().map((x) => rigaStudio(x)).join("")}</div></div>` : ""}
     ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
@@ -212,11 +209,17 @@ function menu(rich = null) {
     const b = e.target.closest("[data-riv]"); if (b) { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); return; }
     const st = e.target.closest("[data-studio]"); if (st) { const s = studi().find((x) => x.id === st.dataset.studio); if (s) studia(s); }
   });
-  $("#tutte")?.addEventListener("click", (e) => { $("#tue").innerHTML = partite().map((p) => voce(p)).join(""); e.currentTarget.remove(); });
-  $("#pgn-tutte")?.addEventListener("click", () => {
-    const rv = revisioni();
-    scaricaFile(`chess-o-partite-${new Date().toISOString().slice(0, 10)}.pgn`, partite().map((p) => esportaPgn(p, p.risultato, rv[p.id] || null)).join("\n"));
+  legaTuePartite();
+  const t0 = token;
+  const via = ascoltaSinc(() => {
+    if (!vivi(t0) || !$("#tuePanel")) { via(); return; }
+    const st = $("#tueStato");
+    if (st) { st.textContent = statoTesto(); $("#sincOra").disabled = infoSinc().inCorso; }
+    // a fine scaricamento o analisi si ridisegna l'elenco (se non si sta guardando «Mostra tutte»)
+    const firma = partite().map((p) => p.id).join() + Object.keys(revisioni()).length;
+    if (firma !== $("#tuePanel").dataset.firma && !$("#tue")?.dataset.tutte) { $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); }
   });
+  togliSinc?.(); togliSinc = via;
   $("#f-pgn").addEventListener("change", async (e) => {
     const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
     if (f.size > 5e6) { $("#err").textContent = "Il file è troppo grande: dividilo in file più piccoli."; return; }
@@ -243,7 +246,7 @@ function mostraPgn(testo) {
   $("#salva-imp").onclick = (e) => {
     const gia = new Set(partite().map((p) => p.bianco + "|" + p.nero + "|" + p.mosse.join("")));
     const nuove = imp.slice(0, MAXP).filter((p) => !gia.has(p.bianco + "|" + p.nero + "|" + p.mosse.join(""))).map((p) => ({ ...p, mio: indovinaColore(p) || undefined }));
-    store.set("gioca.partite", [...nuove, ...partite()].slice(0, MAXP));
+    store.set("gioca.partite", tieni([...nuove, ...partite()]));
     e.currentTarget.disabled = true;
     e.currentTarget.textContent = nuove.length ? `Salvate ${nuove.length === 1 ? "una partita" : nuove.length + " partite"}` : "Erano già tutte salvate";
     if (nuove.length && partite().length >= MAXP) out.insertAdjacentHTML("afterbegin", `<p class="nota">Si tengono le ultime ${MAXP} partite: le più vecchie sono uscite dall'elenco.</p>`);
@@ -267,6 +270,28 @@ function corsoHtml() {
   if (!o || !Array.isArray(c.mosse) || !c.mosse.length) return "";
   return `<div class="panel" id="corso"><h2>Partita in corso</h2><p class="nota">Contro ${esc(o.nome)}, ${Math.ceil(c.mosse.length / 2) === 1 ? "una mossa giocata" : Math.ceil(c.mosse.length / 2) + " mosse giocate"}. Puoi riprenderla da dove eri.</p>
     <div class="actions"><button class="btn pri" id="riprendi">Riprendi la partita</button><button class="btn" id="scarta">Scarta</button></div></div>`;
+}
+/* «Le tue partite»: le ultime otto, il tasto «Sincronizza» per scaricare subito le partite dai siti e lo stato. */
+function tuePartiteHtml() {
+  const salvate = partite();
+  const nomiOk = haNomi();
+  const testa = `<div class="g-tuetesta"><h2>Le tue partite</h2>${nomiOk ? `<button class="btn" id="sincOra"${infoSinc().inCorso ? " disabled" : ""}>Sincronizza</button>` : ""}</div>
+    ${nomiOk ? `<p class="nota g-sinc" id="tueStato" aria-live="polite">${esc(statoTesto())}</p>` : `<p class="nota g-sinc">Scrivi il tuo nome su Lichess o Chess.com in <a class="lnk" href="#profilo/impostazioni/partite">Impostazioni › Partite</a>: le tue partite arriveranno da sole e le analizzo io.</p>`}`;
+  return testa + (salvate.length ? `<div class="lista" id="tue">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>
+    <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte (${salvate.length})</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`);
+}
+function legaTuePartite() {
+  const box = $("#tuePanel"); if (!box) return;
+  box.dataset.firma = partite().map((p) => p.id).join() + Object.keys(revisioni()).length;
+  $("#tutte")?.addEventListener("click", (e) => { $("#tue").innerHTML = partite().map((p) => voce(p)).join(""); $("#tue").dataset.tutte = "1"; e.currentTarget.remove(); });
+  $("#pgn-tutte")?.addEventListener("click", () => {
+    const rv = revisioni();
+    scaricaFile(`chess-o-partite-${new Date().toISOString().slice(0, 10)}.pgn`, partite().map((p) => esportaPgn(p, p.risultato, rv[p.id] || null)).join("\n"));
+  });
+  $("#sincOra")?.addEventListener("click", (e) => {
+    e.currentTarget.disabled = true;
+    sincronizzaOra().then(({ nuove, errore }) => { if (!errore && !nuove) avviso("Nessuna partita nuova.", null, null, 4000); });
+  });
 }
 function voce(p) {
   const rev = revisioni()[p.id];
@@ -721,7 +746,7 @@ function finePartita(G, risultato, testo, t) {
   const bianco = G.colore === "w" ? "Tu" : G.opp.nome, nero = G.colore === "w" ? G.opp.nome : "Tu";
   const p = { id: "p-" + Date.now(), bianco, nero, mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio, risultato, data: new Date().toISOString().slice(0, 10), origine: "Partita", mio: G.colore, tempi: G.tempi.map((ms) => Math.round(ms / 1000)), cadenza: G.cadenza, perTempo: /tempo/i.test(testo) && risultato !== "1/2-1/2" };
   G.salvata = p;
-  store.set("gioca.partite", [p, ...partite()].slice(0, 40));
+  store.set("gioca.partite", tieni([p, ...partite()]));
   pannelloPartita(G, t);
   mostraFine({ risultato, mio: G.colore, motivo: motivoDaTesto(testo), bianco, nero, nota: G.titolo ? `Partenza: ${G.titolo}` : "",
     azioni: [
@@ -761,8 +786,8 @@ async function apriRevisione(partita) {
   if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Non sono riuscito ad avviare Stockfish. Ricarica la pagina e riprova.</p>`; return; }
   rev.mio = mio;
   R.rev = rev;
-  store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).slice(-19)), [partita.id]: comprimi(rev) });
-  if (!partite().some((p) => p.id === partita.id)) store.set("gioca.partite", [{ ...partita, mio }, ...partite()].slice(0, 40));
+  store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).slice(-(MAX_REVISIONI - 1))), [partita.id]: comprimi(rev) });
+  if (!partite().some((p) => p.id === partita.id)) store.set("gioca.partite", tieni([{ ...partita, mio }, ...partite()]));
   mostraRevisione(R, t);
 }
 
@@ -773,13 +798,6 @@ function indovinaColore(p) {
   return p.bianco === "Tu" ? "w" : p.nero === "Tu" ? "b" : null;
 }
 
-// Salvataggio compatto: le FEN si ricostruiscono rigiocando la partita
-function comprimi(rev) {
-  return {
-    mio: rev.mio, fenIniziale: rev.fenIniziale, valori: rev.valori.map((v) => +v.toFixed(3)), bianco: rev.bianco, nero: rev.nero,
-    plies: rev.plies.map((p) => ({ i: p.i, col: p.col, uci: p.uci, san: p.san, migliore: p.migliore, lineaMigliore: p.lineaMigliore.slice(0, 6), cpPrima: p.cpPrima, mattoPrima: p.mattoPrima, pPrima: +p.pPrima.toFixed(3), pDopo: +p.pDopo.toFixed(3), perdita: +p.perdita.toFixed(3), replica: p.replica, lineaDopo: p.lineaDopo.slice(0, 6), valBianco: +p.valBianco.toFixed(3), tb: p.tb, classe: p.classe, tema: p.tema, precisione: +p.precisione.toFixed(1) })),
-  };
-}
 function espandi(c, partita) {
   const g = new Chess(c.fenIniziale); const out = { ...c, plies: [] };
   for (const p of c.plies) { const fenPrima = g.fen(); giocaUci(g, p.uci); out.plies.push({ ...p, fenPrima, fenDopo: g.fen() }); }

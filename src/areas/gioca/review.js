@@ -110,4 +110,12 @@ export function temiRicorrenti(revisioni, colore) {
   return [...m].sort((a, b) => b[1] - a[1]).map(([tema, n]) => ({ tema, n }));
 }
 
+// Salvataggio compatto: le FEN si ricostruiscono rigiocando la partita
+export function comprimi(rev) {
+  return {
+    mio: rev.mio, fenIniziale: rev.fenIniziale, valori: rev.valori.map((v) => +v.toFixed(3)), bianco: rev.bianco, nero: rev.nero,
+    plies: rev.plies.map((p) => ({ i: p.i, col: p.col, uci: p.uci, san: p.san, migliore: p.migliore, lineaMigliore: p.lineaMigliore.slice(0, 6), cpPrima: p.cpPrima, mattoPrima: p.mattoPrima, pPrima: +p.pPrima.toFixed(3), pDopo: +p.pDopo.toFixed(3), perdita: +p.perdita.toFixed(3), replica: p.replica, lineaDopo: p.lineaDopo.slice(0, 6), valBianco: +p.valBianco.toFixed(3), tb: p.tb, classe: p.classe, tema: p.tema, precisione: +p.precisione.toFixed(1) })),
+  };
+}
+
 export { PAROLA_TB };

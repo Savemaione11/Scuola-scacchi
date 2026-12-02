@@ -28,6 +28,7 @@ import {applicaAspetto} from "./core/aspetto.js";
 import {applicaScuro,scambiaTema,tastoHtml} from "./core/scuro.js";
 import {avviaRicerca} from "./core/ricerca.js";
 import {avviaMovimento} from "./core/movimento.js";
+import {avviaSincPartite} from "./areas/gioca/sincpartite.js";
 
 applicaTesto();
 applicaScuro();
@@ -186,3 +187,5 @@ window.addEventListener("hashchange",route);
 apertura();
 route();
 benvenuto();
+/* partite da Lichess e Chess.com: all'apertura si scaricano le nuove e Stockfish le analizza quando l'app è ferma */
+avviaSincPartite();

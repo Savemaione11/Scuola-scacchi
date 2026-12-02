@@ -1,0 +1,250 @@
+/* Partite da Lichess e Chess.com scaricate da sole.
+   L'utente scrive i suoi nomi una volta (Impostazioni › Partite). All'apertura dell'app (al massimo ogni 20 minuti)
+   e con il tasto «Sincronizza» si chiedono alle API pubbliche dei due siti solo le partite nuove: niente chiavi,
+   niente server nostro, tutto dal browser. Un sito statico non può lavorare quando l'app è chiusa: si aggiorna all'apertura.
+
+   Le partite finiscono in «gioca.partite» (quindi nell'elenco di Gioca, nei salvataggi e nella sincronizzazione)
+   e Stockfish, quando l'app è ferma, le analizza una alla volta: gli errori diventano esercizi
+   (Allenamento › I tuoi errori), i temi ricorrenti entrano nel piano di Oggi.
+
+   Stato in «gioca.sincPartite»: { lichess: { utente, ultimo }, chesscom: { utente, ultimo }, quando, nuove, errore }
+   «ultimo» = ora (ms) dell'ultima partita già presa: la volta dopo si chiede solo da lì in avanti. */
+import { store } from '../../core/store.js';
+import { avviso } from '../../core/avviso.js';
+import { leggiPgn } from './importa.js';
+import { Motore } from './engine.js';
+import { rivedi, comprimi } from './review.js';
+
+const K = 'gioca.sincPartite';
+const K_AUTO = 'gioca.sincAuto';
+const OGNI = 20 * 60_000;          // all'apertura: non più spesso di così
+const PRIMA_VOLTA = 20;            // la prima volta si prendono le ultime 20 partite per sito
+const PER_VOLTA = 30;              // poi al massimo 30 nuove per sito a ogni aggiornamento
+export const MAX_MIE = 40;         // partite giocate qui, PGN, importate a mano
+export const MAX_SCARICATE = 30;   // partite scaricate da sole
+export const MAX_REVISIONI = 30;
+const PER_SESSIONE = 6;            // analisi automatiche per ogni apertura dell'app
+const MIN_MOSSE = 10;              // semimosse: le partite più corte non si analizzano
+
+const SITI = {
+  lichess: { nome: 'Lichess', chiave: 'gioca.utente.lichess', pre: 'li-' },
+  chesscom: { nome: 'Chess.com', chiave: 'gioca.utente.chesscom', pre: 'cc-' },
+};
+const leggi = () => store.get(K, {}) || {};
+export const statoSinc = leggi;
+export const autoAccesa = () => store.get(K_AUTO, true) !== false;
+export const accendiAuto = (on) => store.set(K_AUTO, !!on);
+export const nomi = () => Object.fromEntries(Object.entries(SITI).map(([s, x]) => [s, String(store.get(x.chiave, '') || '').trim()]));
+export const haNomi = () => Object.values(nomi()).some(Boolean);
+export const scaricata = (p) => !!p && p.auto === true;
+
+/* Quante partite tenere: le scaricate da sole non devono spingere fuori quelle giocate qui. L'ordine resta quello dato. */
+export function tieni(lista) {
+  let a = 0, m = 0;
+  return lista.filter((p) => (scaricata(p) ? a++ < MAX_SCARICATE : m++ < MAX_MIE));
+}
+
+/* ---------- ascolto: le pagine aperte (Gioca, Impostazioni) si aggiornano ---------- */
+const ascolti = new Set();
+export function ascolta(fn) { ascolti.add(fn); return () => ascolti.delete(fn); }
+const avvisa = () => [...ascolti].forEach((f) => { try { f(info()); } catch (e) { /* ignora */ } });
+
+let inCorso = null;
+const coda = { attiva: false, partita: null, fatte: 0, annulla: null };
+/** Stato da mostrare: { inCorso, quando, nuove, errore, daAnalizzare, analizzando } */
+export function info() {
+  const s = leggi();
+  return { inCorso: !!inCorso, quando: s.quando || 0, nuove: s.nuove || 0, errore: s.errore || '', daAnalizzare: daAnalizzare().length, analizzando: !!coda.partita };
+}
+
+/* ---------- richieste ai due siti ---------- */
+class ErroreSito extends Error {}
+async function chiedi(url, sito, opz) {
+  let r;
+  try { r = await fetch(url, opz); } catch (e) { throw new ErroreSito(navigator.onLine === false ? 'Sei senza Internet: riprovo alla prossima apertura.' : `${sito} non risponde: riprova tra poco.`); }
+  if (r.status === 404) throw new ErroreSito(`Su ${sito} non esiste questo nome utente: controllalo in Impostazioni › Partite.`);
+  if (r.status === 429) throw new ErroreSito(`${sito} chiede di aspettare un minuto prima di scaricare ancora.`);
+  if (!r.ok) throw new ErroreSito(`${sito} non risponde: riprova tra poco.`);
+  return r;
+}
+
+const momento = (p) => p.quando || +((/^[a-z]+-(\d{12,})/.exec(p.id || '') || [])[1] || 0) || Date.parse(p.data || '') || 0;
+const vale = (p) => p && p.mosse.length >= 2;
+const ridotta = (p, extra) => ({
+  id: extra.id, origine: extra.origine, auto: true, bianco: p.bianco, nero: p.nero, risultato: p.risultato, data: p.data,
+  mosse: p.mosse, fenIniziale: p.fenIniziale, mio: extra.mio, quando: extra.quando, cadenza: extra.cadenza,
+  intestazioni: { Event: p.intestazioni.Event || '', Site: p.intestazioni.Site || '' },
+});
+const colore = (p, u) => (String(p.bianco).toLowerCase() === u.toLowerCase() ? 'w' : String(p.nero).toLowerCase() === u.toLowerCase() ? 'b' : undefined);
+/* «600+5» (secondi) -> «10+5» (minuti), come le partite giocate qui */
+const cadenzaDa = (tc) => { const m = /^(\d+)(?:\+(\d+))?$/.exec(tc || ''); return m && +m[1] % 60 === 0 ? `${+m[1] / 60}+${+m[2] || 0}` : undefined; };
+
+async function daLichess(u, ultimo) {
+  const q = new URLSearchParams({ max: String(ultimo ? PER_VOLTA : PRIMA_VOLTA), pgnInJson: 'true', opening: 'false', clocks: 'false', evals: 'false', finished: 'true' });
+  if (ultimo) q.set('since', String(ultimo + 1));
+  const r = await chiedi(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?${q}`, 'Lichess', { headers: { Accept: 'application/x-ndjson' } });
+  const out = [];
+  for (const riga of (await r.text()).split('\n')) {
+    if (!riga.trim()) continue;
+    let j; try { j = JSON.parse(riga); } catch { continue; }
+    if (!['standard', 'fromPosition'].includes(j.variant) || ['aborted', 'noStart', 'created', 'started'].includes(j.status)) continue;
+    const p = leggiPgn(j.pgn); if (!vale(p)) continue;
+    const quando = j.createdAt || Date.parse(p.data) || 0;
+    out.push(ridotta(p, { id: 'li-' + j.id, origine: 'Lichess', mio: colore(p, u), quando, cadenza: j.clock ? cadenzaDa(`${j.clock.initial}+${j.clock.increment}`) : undefined }));
+  }
+  return out;
+}
+
+async function daChessCom(u, ultimo) {
+  const utente = u.toLowerCase();
+  const ra = await chiedi(`https://api.chess.com/pub/player/${encodeURIComponent(utente)}/games/archives`, 'Chess.com');
+  const archivi = ((await ra.json()).archives || []).slice().reverse();
+  const max = ultimo ? PER_VOLTA : PRIMA_VOLTA;
+  const out = [];
+  // dal mese più recente all'indietro, finché si trovano partite già prese (al massimo tre mesi la prima volta)
+  for (const url of archivi.slice(0, ultimo ? 12 : 3)) {
+    const r = await chiedi(url, 'Chess.com');
+    const mese = ((await r.json()).games || []).slice().sort((a, b) => (b.end_time || 0) - (a.end_time || 0));
+    let vecchie = false;
+    for (const gm of mese) {
+      const quando = (gm.end_time || 0) * 1000;
+      if (ultimo && quando <= ultimo) { vecchie = true; break; }
+      if (!gm.pgn || gm.rules !== 'chess') continue;
+      const p = leggiPgn(gm.pgn); if (!vale(p)) continue;
+      out.push(ridotta(p, { id: 'cc-' + (gm.uuid || gm.url), origine: 'Chess.com', mio: colore(p, utente), quando, cadenza: cadenzaDa(gm.time_control) }));
+      if (out.length >= max) return out;
+    }
+    if (vecchie) break;
+  }
+  return out;
+}
+
+/**
+ * Scarica le partite nuove dai siti con un nome utente. forza = true (tasto «Sincronizza») ignora l'attesa di 20 minuti.
+ * Restituisce { nuove, errore }.
+ */
+export function sincronizza({ forza = false } = {}) {
+  if (inCorso) return inCorso;
+  const s = leggi();
+  const n = nomi();
+  if (!Object.values(n).some(Boolean)) return Promise.resolve({ nuove: 0, errore: '' });
+  if (!forza && s.quando && Date.now() - s.quando < OGNI) return Promise.resolve({ nuove: 0, errore: '' });
+  if (!forza && navigator.onLine === false) return Promise.resolve({ nuove: 0, errore: '' });
+  inCorso = (async () => {
+    const stato = { ...leggi() };
+    const prese = []; const errori = [];
+    for (const [sito, u] of Object.entries(n)) {
+      if (!u) continue;
+      const prima = stato[sito] && stato[sito].utente && stato[sito].utente.toLowerCase() === u.toLowerCase() ? stato[sito] : { utente: u, ultimo: 0 };
+      try {
+        const L = await (sito === 'lichess' ? daLichess(u, prima.ultimo) : daChessCom(u, prima.ultimo));
+        prese.push(...L);
+        stato[sito] = { utente: u, ultimo: Math.max(prima.ultimo || 0, ...L.map((p) => p.quando || 0)) };
+      } catch (e) {
+        errori.push(e instanceof ErroreSito ? e.message : `${SITI[sito].nome} non risponde: riprova tra poco.`);
+      }
+    }
+    const gia = new Set(store.get('gioca.partite', []).map((p) => p.id));
+    const nuove = prese.filter((p) => !gia.has(p.id)).sort((a, b) => (b.quando || 0) - (a.quando || 0));
+    if (nuove.length) {
+      // tutto in ordine di tempo, dalla più recente: le partite giocate qui hanno l'ora nell'id («p-<ms>»)
+      const ord = [...nuove, ...store.get('gioca.partite', [])].map((p, i) => ({ p, i, t: momento(p) })).sort((a, b) => b.t - a.t || a.i - b.i).map((x) => x.p);
+      store.set('gioca.partite', tieni(ord));
+    }
+    stato.quando = Date.now(); stato.nuove = nuove.length; stato.errore = errori.join(' ');
+    store.set(K, stato);
+    return { nuove: nuove.length, errore: stato.errore };
+  })().finally(() => { inCorso = null; avvisa(); });
+  avvisa();
+  return inCorso;
+}
+
+/** Il nome è cambiato: la volta dopo si riparte da capo per quel sito. */
+export function nomeCambiato() {
+  const s = leggi(); const n = nomi();
+  for (const sito of Object.keys(SITI)) if (s[sito] && (s[sito].utente || '').toLowerCase() !== n[sito].toLowerCase()) delete s[sito];
+  s.quando = 0; s.errore = '';
+  store.set(K, s); avvisa();
+}
+
+/* ---------- analisi con Stockfish, una partita alla volta, quando l'app è ferma ---------- */
+function daAnalizzare() {
+  const rv = store.get('gioca.revisioni', {});
+  return store.get('gioca.partite', []).filter((p) => scaricata(p) && p.mio && !rv[p.id] && (p.mosse || []).length >= MIN_MOSSE);
+}
+// mentre si gioca o si analizza in Gioca il motore serve lì: si aspetta
+const libero = () => document.visibilityState === 'visible' && document.body.dataset.area !== 'gioca';
+let motore = null, fatteOra = 0, nuoviErrori = 0;
+
+export async function analizzaInAttesa() {
+  if (coda.attiva) return;
+  coda.attiva = true;
+  try {
+    while (fatteOra < PER_SESSIONE) {
+      const p = daAnalizzare()[0];
+      if (!p) break;
+      if (!libero()) { await new Promise((ok) => setTimeout(ok, 5000)); continue; }
+      coda.partita = p; coda.annulla = { v: false }; avvisa();
+      if (!motore) motore = new Motore();
+      const ferma = () => { if (!libero()) coda.annulla.v = true; };
+      const t = setInterval(ferma, 1000);
+      let rev = null;
+      try { rev = await rivedi(motore, p, { depth: 11, annulla: coda.annulla }); } catch (e) { rev = null; }
+      clearInterval(t);
+      if (coda.annulla.v) { motore.chiudi(); motore = null; coda.partita = null; avvisa(); continue; }   // interrotta: si riprende dopo
+      if (!rev) break;
+      rev.mio = p.mio;
+      const c = comprimi(rev);
+      const rv = store.get('gioca.revisioni', {});
+      if (!rv[p.id]) store.set('gioca.revisioni', { ...Object.fromEntries(Object.entries(rv).slice(-(MAX_REVISIONI - 1))), [p.id]: c });
+      nuoviErrori += c.plies.filter((x) => x.col === p.mio && ['errore', 'grave'].includes(x.classe)).length;
+      fatteOra++; coda.fatte++; coda.partita = null; avvisa();
+    }
+  } finally {
+    coda.attiva = false; coda.partita = null;
+    motore?.chiudi(); motore = null;
+    if (coda.fatte) {
+      const n = coda.fatte, e = nuoviErrori; coda.fatte = 0; nuoviErrori = 0;
+      avviso(`${n === 1 ? 'Ho analizzato una tua partita' : `Ho analizzato ${n} tue partite`}${e ? `: ${e === 1 ? 'un errore da rifare' : e + ' errori da rifare'} negli esercizi.` : '.'}`,
+        e ? 'Vedi' : null, e ? () => { location.hash = '#allenamento/errori'; } : null, 9000);
+    }
+    avvisa();
+  }
+}
+
+/** All'apertura dell'app: scarica (se acceso e se è passato abbastanza tempo), poi analizza. */
+export function avviaSincPartite() {
+  const via = () => {
+    if (!autoAccesa() || !haNomi()) return;
+    sincronizza().then(({ nuove }) => {
+      if (nuove) avviso(nuove === 1 ? 'Una partita nuova dai tuoi siti: la analizzo io.' : `${nuove} partite nuove dai tuoi siti: le analizzo io.`, null, null, 6000);
+      analizzaInAttesa();
+    });
+  };
+  // dopo l'animazione di apertura e il primo disegno
+  setTimeout(via, 4000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') via(); });
+}
+
+/** Tasto «Sincronizza»: scarica subito e poi analizza. */
+export async function sincronizzaOra() {
+  fatteOra = 0;
+  const r = await sincronizza({ forza: true });
+  analizzaInAttesa();
+  return r;
+}
+
+/* Testo breve sullo stato, per Gioca e per le Impostazioni. */
+export function statoTesto(i = info()) {
+  if (i.inCorso) return 'Cerco partite nuove…';
+  const parti = [];
+  if (i.errore) parti.push(i.errore);
+  else if (i.quando) {
+    const d = new Date(i.quando), oggi = new Date().toDateString() === d.toDateString();
+    const ora = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    parti.push(`Aggiornate ${oggi ? 'alle ' + ora : 'il ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + ' alle ' + ora}${i.nuove ? ` · ${i.nuove === 1 ? 'una nuova' : i.nuove + ' nuove'}` : ''}.`);
+  }
+  if (i.analizzando) parti.push(i.daAnalizzare > 1 ? `Analizzo con Stockfish, ne restano ${i.daAnalizzare}.` : 'Analizzo l\'ultima con Stockfish.');
+  else if (i.daAnalizzare && !i.errore) parti.push(i.daAnalizzare === 1 ? 'Una da analizzare.' : `${i.daAnalizzare} da analizzare.`);
+  return parti.join(' ');
+}
