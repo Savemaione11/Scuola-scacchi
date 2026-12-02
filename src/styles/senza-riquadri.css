@@ -80,3 +80,29 @@ html body .og-col{gap:24px!important}
 html body .gpartita .lesson>#pannello{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 6px 0 0!important}
 /* Oggi su PC: più spazio fra la colonna del piano e il puzzle, ora che non ci sono riquadri a separarli */
 @media (min-width:901px){html body .og-griglia{column-gap:40px!important}}
+
+/* ---------- Oggi senza linee divisorie (Saverio 02/12: «togliamo quelle linee che fanno da divisore»):
+   niente righe sotto i titoli, fra i passi del piano e dentro i punti deboli; separa lo spazio ---------- */
+html body .og-puz>.og-pzh{border-bottom:0!important;padding-bottom:0!important}
+html body .og-lista,html body .og-lista li{border:0!important}
+html body .og-lista a{padding:9px 0!important}
+html body .og-lista li:first-child a{padding-top:4px!important}
+html body .og-pp-l,html body .og-pp-l li{border:0!important}
+html body .og-pp-l a{padding:5px 0}
+html body .og-pp-c{gap:6px}
+
+/* ---------- Puzzle del giorno: accanto alla scacchiera stato, nome, difficoltà e (dopo averlo giocato) la spiegazione;
+   la colonna di testo è alta come la scacchiera e il tasto sta in fondo ---------- */
+html body .og-pzc{align-items:stretch}
+html body .og-pzt{gap:8px!important;min-height:0;overflow:hidden;contain:size}
+html body .og-pzn{margin:0;font-weight:700;color:var(--fg);line-height:1.3}
+html body .og-pzl{margin:2px 0 4px}
+html body .og-pzx{margin:0;color:var(--muted);font-size:var(--fs-s,14px);line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+html body .og-pzt .btn{flex:0 0 auto}
+@media (min-width:641px){html body .og-puz .og-pzb{width:min(calc(100cqh - 52px),calc(100cqw - 220px))!important}}
+/* tablet (una colonna sola): il blocco non ha un'altezza da cui prendere la misura, quindi niente contain:size
+   (prima il puzzle spariva) e scacchiera di misura fissa */
+@media (min-width:641px) and (max-width:900px){
+  html body .og-puz{contain:none!important;container-type:inline-size!important;overflow:visible!important}
+  html body .og-puz .og-pzb{width:min(300px,calc(100cqw - 220px))!important}
+}

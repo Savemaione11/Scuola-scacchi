@@ -122,6 +122,8 @@ function pianoHtml(){
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));
 export function unmount(){vivo=false}
+/* punteggi dei sette livelli dei puzzle di posizione (allenamento/api.js) */
+const LIVELLI=[600,900,1100,1350,1650,1950,2250];
 
 /* Puzzle del giorno: in Oggi solo l'anteprima con lo stato e il tasto; si gioca in una finestra sopra la pagina
    (allenamento/giorno.js), con suoni, spiegazione a fine puzzle e lo stesso segno di «fatto» della pagina Allenati. */
@@ -131,11 +133,16 @@ async function puzzleDelGiorno(box){
   if(!vivo||!box.isConnected)return;
   if(!g){box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><p class="muted">Non disponibile. <a href="#allenamento">Puzzle</a></p>`;return}
   const turno=new Chess(g.pz.fen).turn();
+  /* difficoltà come caselline (le stesse del capitolo nel blocco blu): il livello viene dal punteggio del puzzle */
+  const liv=LIVELLI.indexOf(g.pz.r);
   box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2></div>
    <div class="og-pzc">
     <div class="og-pzb" aria-hidden="true"><div class="boardbox" id="hmPb"></div></div>
     <div class="og-pzt">
      <p id="hmPm"></p>
+     <p class="og-pzn">${esc(g.nome)}</p>
+     ${liv>=0?`<span class="og-case og-pzl" title="Difficoltà ${liv+1} di ${LIVELLI.length}" role="img" aria-label="Difficoltà ${liv+1} di ${LIVELLI.length}">${LIVELLI.map((_,i)=>`<i${i<=liv?' class="on"':""}></i>`).join("")}</span>`:""}
+     <p class="og-pzx" id="hmPx" hidden></p>
      <button type="button" class="btn pri" id="hmPg" aria-describedby="hmPm"></button>
     </div>
    </div>`;
@@ -152,7 +159,21 @@ async function puzzleDelGiorno(box){
     const f=g.fatto;box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
     msg.innerHTML=!f?`Muove il <b>${turno==="w"?"Bianco":"Nero"}</b>`:f.ok?`<b>Risolto</b>`:`<b>Da rivedere</b>`;
     tasto.textContent=f?"Rigioca":"Gioca";
+    /* dopo averlo giocato, accanto alla scacchiera c'è la spiegazione: prende lo spazio fino al tasto */
+    spieg.hidden=!(f&&g.pz.spiegazione);
+    if(!spieg.hidden){spieg.textContent=g.pz.spiegazione;spieg.title=g.pz.spiegazione;taglia()}
   };
+  const spieg=box.querySelector("#hmPx");
+  /* tante righe quante ne stanno nello spazio libero, poi i puntini */
+  const taglia=()=>{
+    if(spieg.hidden)return;
+    spieg.style.webkitLineClamp="";spieg.style.maxHeight="none";spieg.style.display="";
+    const h=spieg.parentElement.clientHeight,usato=[...spieg.parentElement.children].filter(x=>x!==spieg&&!x.hidden).reduce((a,x)=>a+x.offsetHeight,0);
+    const gap=parseFloat(getComputedStyle(spieg.parentElement).rowGap)||0,righe=Math.floor((h-usato-gap*4)/parseFloat(getComputedStyle(spieg).lineHeight));
+    /* se non ci stanno almeno due righe (telefoni stretti) la spiegazione resta solo nella finestra del puzzle */
+    spieg.style.webkitLineClamp=String(Math.max(2,righe));spieg.style.maxHeight="";spieg.style.display=righe<2?"none":"";
+  };
+  if(typeof ResizeObserver==="function")new ResizeObserver(taglia).observe(box);
   stato();
   const apri=()=>apriGiorno(g,{chiuso:()=>{if(box.isConnected){disegna();stato()}}});
   /* si gioca solo dal tasto: la scacchiera è un'anteprima e non si clicca */
