@@ -60,7 +60,7 @@ Board.prototype.render=function(){
     if(row===7)inner+=`<span class="coord f">${sq[0]}</span>`;
     if(col===0)inner+=`<span class="coord r">${sq[1]}</span>`;
     const label=p?`${sq}, ${p.color==='w'?'bianco':'nero'} ${({k:'Re',q:'Donna',r:'Torre',b:'Alfiere',n:'Cavallo',p:'pedone'})[p.type]}`:sq;
-    h+=`<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${label}" tabindex="${canAct?0:-1}">${inner}</button>`;
+    h+=`<button class="${cls.join(' ')}" style="--x:${col};--y:${row}" data-sq="${sq}" aria-label="${label}" tabindex="${canAct?0:-1}">${inner}</button>`;
   });
   h+='</div>';
   if(this.arrows.length||(this.pre&&pm)){

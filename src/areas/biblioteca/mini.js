@@ -19,7 +19,8 @@ export function svgPosizione(fen,ultima,orient="w",evid=null){
     const b=`M${c} ${r}h1v1h-1z`,scura=(r+c)%2===1;
     if(scura)D+=b;else L+=b;
     if(ultima&&(ultima[0]===sq||ultima[1]===sq))E+=b}
-  const q=`<path d="${L}" fill="var(--sq-light)"/><path d="${D}" fill="var(--sq-dark)"/>`+(E?`<path d="${E}" fill="var(--sq-last)"/>`:"");
+  const tr=typeof document!=="undefined"&&document.documentElement.dataset.trama;
+  const q=`<path d="${L}" fill="var(--sq-light)"/><path d="${D}" fill="var(--sq-dark)"/>`+(tr?`<path d="${L}" fill="url(#sqi-l)"/><path d="${D}" fill="url(#sqi-d)"/>`:"")+(E?`<path d="${E}" fill="var(--sq-last)"/>`:"");
   /* lettere e numeri nell'angolo delle case, come sulla scacchiera interattiva (si vedono nei diagrammi, non nelle miniature) */
   let cd="";for(let i=0;i<8;i++){
     const fl=F[orient==="w"?i:7-i],rk=orient==="w"?8-i:i+1;

@@ -5,37 +5,51 @@
 import {store} from "./store.js";
 import {pezzoUrl,rileggiPezzi,SET_PEZZI} from "./pezzi.js";
 
-/* venature leggere per le scacchiere di legno */
-const VENE="repeating-linear-gradient(96deg,rgba(60,30,0,.07) 0 1px,transparent 1px 5px,rgba(255,240,220,.06) 5px 6px,transparent 6px 11px)";
-/* [id, nome, casa chiara, casa scura, venature?] */
+/* Scacchiere. Quelle «di materiale» hanno una trama vera (public/scacchiere/<id>-l.jpg e -d.jpg,
+   disegnate da strumenti/scacchiere.py): ogni casa ne mostra un pezzo diverso, come su una scacchiera vera.
+   I due colori sono la tinta media della trama: servono per coordinate, miniature e mentre la trama si carica.
+   [id, nome, casa chiara, casa scura, gruppo, trama?] */
 export const SCACCHIERE=[
-  ["legno","Legno","#f0d9b5","#b58863"],
-  ["venato","Venato","#ecd2a6","#a8774c",1],
-  ["noce","Noce","#dcbd95","#86583a",1],
-  ["ciliegio","Ciliegio","#f0d7c2","#a65e47"],
-  ["cioccolato","Cioccolato","#dfc4a3","#6f4a30"],
-  ["sabbia","Sabbia","#f2e8d2","#c6a777"],
-  ["torneo","Torneo","#eeeed2","#769656"],
-  ["oliva","Oliva","#e8e5c6","#9a955a"],
-  ["acqua","Acqua","#ddefe9","#5c9d92"],
-  ["blu","Blu","#dee3e6","#8ca2ad"],
-  ["mare","Mare","#dbe7f2","#4f7ea7"],
-  ["notte","Notte","#a7b2c0","#4b5668"],
-  ["ardesia","Ardesia","#cfd3d7","#6b7782"],
-  ["pietra","Pietra","#e6e3de","#a29b91"],
-  ["viola","Viola","#eae2f3","#8e75af"],
-  ["corallo","Corallo","#f6ded6","#cb8975"],
-  ["libro","Libro","#ffffff","#c3beb4"],
-  ["contrasto","Alto contrasto","#f7f7f7","#4f4f4f"],
+  ["acero","Acero e noce","#e8cc9e","#8c5f39","Legno",1],
+  ["ciliegio","Ciliegio","#e9c8a0","#954b33","Legno",1],
+  ["rovere","Rovere","#d7b985","#966e3f","Legno",1],
+  ["palissandro","Palissandro","#e5c596","#68301f","Legno",1],
+  ["ebano","Bosso ed ebano","#ecd69a","#3f2c22","Legno",1],
+  ["marmo","Marmo bianco e nero","#e7e5df","#313133","Marmo",1],
+  ["marmoverde","Marmo verde","#e4e2d9","#315848","Marmo",1],
+  ["marmorosa","Marmo rosso","#ebd3c7","#7e3e36","Marmo",1],
+  ["ardesia","Ardesia","#b5bbbf","#48515a","Pietra",1],
+  ["granito","Granito","#d1cdc8","#64605d","Pietra",1],
+  ["travertino","Travertino","#e6dabf","#b39a75","Pietra",1],
+  ["torneo","Vinile da torneo","#ededd1","#759555","Panno e vinile",1],
+  ["biliardo","Panno verde","#dee7d5","#2e6a44","Panno e vinile",1],
+  ["panno","Panno blu","#dfe6ea","#4b79a1","Panno e vinile",1],
+  ["libro","Libro","#fbfaf6","#b3b2b0","Carta",1],
+  ["pergamena","Pergamena","#eee0c0","#bba88a","Carta",1],
+  ["legno","Classica","#f0d9b5","#b58863","Tinta unita"],
+  ["blu","Blu","#dee3e6","#8ca2ad","Tinta unita"],
+  ["notte","Notte","#a7b2c0","#4b5668","Tinta unita"],
+  ["viola","Viola","#eae2f3","#8e75af","Tinta unita"],
+  ["corallo","Corallo","#f6ded6","#cb8975","Tinta unita"],
+  ["contrasto","Alto contrasto","#f7f7f7","#4f4f4f","Tinta unita"],
 ];
 const SC=Object.fromEntries(SCACCHIERE.map(s=>[s[0],s]));
-export const scacchiera=()=>SC[store.get("profilo.scacchiera","legno")]?store.get("profilo.scacchiera","legno"):"legno";
+/* nomi della prima versione che non ci sono più */
+const VECCHIE={venato:"acero",noce:"palissandro",cioccolato:"palissandro",sabbia:"travertino",oliva:"torneo",acqua:"panno",mare:"panno",pietra:"granito"};
+export const PREDEFINITA="acero";
+export const scacchiera=()=>{const v=store.get("profilo.scacchiera",PREDEFINITA);return SC[v]?v:SC[VECCHIE[v]]?VECCHIE[v]:PREDEFINITA};
+export const tramaUrl=(id,q)=>new URL(`scacchiere/${id}-${q}.jpg`,document.baseURI).href;
 
 export function applicaAspetto(){
-  const s=SC[scacchiera()],r=document.documentElement.style;
-  if(s[0]==="legno"){r.removeProperty("--sq-light");r.removeProperty("--sq-dark")}
-  else{r.setProperty("--sq-light",s[2]);r.setProperty("--sq-dark",s[3])}
-  if(s[4])r.setProperty("--sq-tex",VENE);else r.removeProperty("--sq-tex");
+  const s=SC[scacchiera()],h=document.documentElement,r=h.style;
+  r.setProperty("--sq-light",s[2]);r.setProperty("--sq-dark",s[3]);
+  if(s[5]){
+    r.setProperty("--sq-img-l",`url("${tramaUrl(s[0],"l")}")`);r.setProperty("--sq-img-d",`url("${tramaUrl(s[0],"d")}")`);h.dataset.trama=s[0];
+  }else{r.removeProperty("--sq-img-l");r.removeProperty("--sq-img-d");delete h.dataset.trama}
+  /* trame anche per i diagrammi in SVG (biblioteca/mini.js): due motivi condivisi da tutta la pagina */
+  let d=document.getElementById("sq-trame");
+  if(!d&&document.body){d=document.createElementNS("http://www.w3.org/2000/svg","svg");d.id="sq-trame";d.setAttribute("width","0");d.setAttribute("height","0");d.setAttribute("aria-hidden","true");d.style.position="absolute";document.body.appendChild(d)}
+  if(d)d.innerHTML=s[5]?["l","d"].map(q=>`<defs><pattern id="sqi-${q}" patternUnits="userSpaceOnUse" width="8" height="8"><image href="${tramaUrl(s[0],q)}" width="8" height="8" preserveAspectRatio="none"/></pattern></defs>`).join(""):"";
   rileggiPezzi();
 }
 export function impostaScacchiera(id){if(!SC[id])return;store.set("profilo.scacchiera",id);applicaAspetto()}

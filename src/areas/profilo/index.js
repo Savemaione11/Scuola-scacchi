@@ -6,6 +6,7 @@ import {menu} from "../../core/menu.js";
 import {pezzoUrl,SET_PEZZI,setPezzi} from "../../core/pezzi.js";
 import {Board} from "../../core/board.js";
 import * as A from "../../core/aspetto.js";
+import * as Z from "../../core/scuro.js";
 import {Sound} from "../../core/sound.js";
 import {DIMENSIONI,dimensioneTesto,impostaTesto} from "../../core/testo.js";
 import {avviso} from "../../core/avviso.js";
@@ -57,7 +58,7 @@ export function mount(e,ctx){
   disegna(scheda);
   try{if(sessionStorage.getItem("profilo.caricato")){sessionStorage.removeItem("profilo.caricato");avviso("Progressi caricati su questo dispositivo.")}}catch(x){}
 }
-export function unmount(){vivo=false;el=null;if(togliSinc){togliSinc();togliSinc=null}if(togliAscolto){togliAscolto();togliAscolto=null}}
+export function unmount(){vivo=false;el=null;anteprima=null;if(togliSinc){togliSinc();togliSinc=null}if(togliAscolto){togliAscolto();togliAscolto=null}}
 
 function testa(){
   const p=leggiProfilo(),pr=store.get("scuola.progress",{done:[]}),s=serie();
@@ -160,20 +161,24 @@ function partiteHtml(){
 
 /* ---------------- Aspetto: scacchiera, pezzi, immagine del profilo ---------------- */
 let anteprima=null;
+/* il tema si può cambiare anche dal tasto nella barra: qui si aggiorna la scelta mostrata */
+document.addEventListener("tema-cambiato",()=>{if(el)el.querySelectorAll("[data-tema]").forEach(x=>x.setAttribute("aria-checked",x.dataset.tema===Z.temaScelto()))});
 const FEN_PROVA="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4";
 function aspetto(){
   const sc=A.scacchiera(),pz=setPezzi(),av=A.avatar(),sf=A.sfondo()[0],ft=A.foto();
   const radio=(gruppo,etichetta,voci)=>`<div class="as-grid as-${gruppo}" role="radiogroup" aria-label="${etichetta}">${voci}</div>`;
-  const quadri=(l,d,v)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/>${v?`<rect width="4" height="4" fill="url(#asVene)"/>`:""}</svg>`;
-  const scac=A.SCACCHIERE.map(([id,nome,l,d,v])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${quadri(l,d,v)}<span>${esc(nome)}</span></button>`).join("");
-  const pezzi=SET_PEZZI.map(([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`).join("");
+  const quadri=(l,d)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/></svg>`;
+  const gruppi=(voci,g,html)=>{let cur=null;return voci.map(x=>{const t=x[g]!==cur?`<span class="as-gr">${esc(x[g])}</span>`:"";cur=x[g];return t+html(x)}).join("")};
+  const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${tr?`<img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">`:quadri(l,d)}<span>${esc(nome)}</span></button>`);
+  const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
   const figure=(ft?`<button type="button" role="radio" class="as-a" data-av="foto" aria-checked="${av==="foto"}" aria-label="La tua foto"><span class="av av-foto"><img src="${ft}" alt=""></span></button>`:"")
     +A.AVATAR.map(a=>`<button type="button" role="radio" class="as-a" data-av="${a}" aria-checked="${a===av}" aria-label="Figurina"><span class="av" style="--avb:${A.sfondo()[2]}"><img src="${A.figuraUrl(a)}" alt="" loading="lazy"></span></button>`).join("");
   const sfondi=A.SFONDI.map(([id,nome,c])=>`<button type="button" role="radio" class="as-s" data-sf="${id}" aria-checked="${id===sf}" aria-label="${esc(nome)}" title="${esc(nome)}" style="--c0:${c}"></button>`).join("");
-  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="asVene" width=".5" height="4" patternUnits="userSpaceOnUse"><rect width=".08" height="4" fill="rgba(60,30,0,.12)"/></pattern></defs></svg>
-  <div class="as">
+  return `<div class="as">
    <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div><p class="muted pf-small">Colori e pezzi valgono per tutte le scacchiere: lezioni, puzzle, partite e diagrammi.</p></div>
    <div class="as-opz">
+    <h2>Tema</h2>
+    <div class="pf-seg as-tema" role="radiogroup" aria-label="Tema dell'app">${Z.TEMI.map(([v,n])=>`<button type="button" role="radio" data-tema="${v}" aria-checked="${v===Z.temaScelto()}">${n}</button>`).join("")}</div>
     <h2>Scacchiera</h2>
     ${radio("sc","Colori della scacchiera",scac)}
     <h2>Pezzi</h2>
@@ -184,7 +189,7 @@ function aspetto(){
     <div class="as-sf" role="radiogroup" aria-label="Sfondo della figurina">${sfondi}</div>
     <div class="pf-row"><label class="btn pf-file">${ft?"Cambia la foto":"Usa una tua foto"}<input type="file" id="asFoto" accept="image/*"></label>${ft?`<button type="button" class="btn" id="asNoFoto">Togli la foto</button>`:""}</div>
     <p class="muted pf-small">La foto resta solo su questo dispositivo: non va online e non entra nei salvataggi.</p>
-    <details class="info"><summary>Autori dei pezzi</summary><div><p>Tutti i set hanno una licenza libera.</p><ul>${SET_PEZZI.map(([,n,a,l])=>`<li><b>${esc(n)}</b>: ${esc(a)} (${esc(l)})</li>`).join("")}</ul></div></details>
+    <details class="info"><summary>Autori dei pezzi</summary><div><p>Tutti i set hanno una licenza libera. Le trame delle scacchiere e dei pezzi di materiale sono disegnate apposta per Chess.o.</p><ul>${SET_PEZZI.map(([,n,a,l])=>`<li><b>${esc(n)}</b>: ${esc(a)} (${esc(l)})</li>`).join("")}</ul></div></details>
    </div>
   </div>`;
 }
@@ -193,6 +198,7 @@ function legaAspetto(){
   anteprima=new Board(box,{fen:FEN_PROVA});anteprima.last=["f1","b5"];anteprima.render();
   const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
   const testaNuova=()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")};
+  el.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>Z.impostaTema(b.dataset.tema));
   el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render()});
   el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");anteprima.render()});
   el.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{store.set("profilo.avatar",b.dataset.av);segna("[data-av]",b.dataset.av,"av");testaNuova()});
