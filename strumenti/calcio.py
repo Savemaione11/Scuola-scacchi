@@ -46,7 +46,7 @@ def classico(t, kit, col):
     fondo, righe, lr, rif, lin = kit
     testa = TESTE[col]
     svg = open(os.path.join(SRC, f"w{t}.svg")).read()
-    corpo = re.sub(r"^<svg[^>]*>|</svg>$", "", svg.strip()).replace('stroke-width="1.5"', 'stroke-width="1.8"')
+    corpo = re.sub(r"^<svg[^>]*>|</svg>$", "", svg.strip()).replace('stroke-width="1.5"', 'stroke-width="1.6"')
     # 1) sagoma piena per la maschera, 2) solo colore, 3) solo linee (le linee interne con il colore delle rifiniture)
     sagoma = corpo.replace('fill="#fff"', 'fill="#fff"').replace('fill="#000"', 'fill="#fff"').replace('stroke="#000"', 'stroke="#fff"')
     pieno = corpo.replace('fill="#fff"', f'fill="{fondo}"').replace('stroke="#000"', 'stroke="none"').replace('fill="#000"', 'fill="none"')
@@ -150,10 +150,10 @@ def figura(t, kit, col):
          '<linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>'
          '<stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>']
     # base: anello e zoccolo
-    h.append(f'<path d="M{cx - W - 1.6} {H - .4}h{2 * W + 3.2}l.9 2.2H{cx - W - 2.5}z" fill="{c}" stroke="{lin}" stroke-width="1.4" stroke-linejoin="round"/>')
-    h.append(f'<path d="M11.4 39.4h22.2q1.9 0 1.9 1.7v1.5H9.5v-1.5q0-1.7 1.9-1.7z" fill="{c}" stroke="{lin}" stroke-width="1.5" stroke-linejoin="round"/>')
+    h.append(f'<path d="M{cx - W - 1.6} {H - .4}h{2 * W + 3.2}l.9 2.2H{cx - W - 2.5}z" fill="{c}" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"/>')
+    h.append(f'<path d="M11.4 39.4h22.2q1.9 0 1.9 1.7v1.5H9.5v-1.5q0-1.7 1.9-1.7z" fill="{c}" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"/>')
     # collo
-    h.append(f'<rect x="{cx - 2.3}" y="{T - 3}" width="4.6" height="4.4" fill="{c}" stroke="{lin}" stroke-width="1.3"/>')
+    h.append(f'<rect x="{cx - 2.3}" y="{T - 3}" width="4.6" height="4.4" fill="{c}" stroke="{lin}" stroke-width="1.6"/>')
     # busto: maglia
     h.append(f'<path d="{busto}" fill="{fondo}"/>')
     if righe:
@@ -182,7 +182,7 @@ def figura(t, kit, col):
     h.append(f'<path d="M{cx - 2.8} {T + .1}L{cx} {T + 3.6}L{cx + 2.8} {T + .1}z" fill="{c}"/>'
              f'<path d="M{cx - 3.3} {T}L{cx} {T + 4}L{cx + 3.3} {T}" fill="none" stroke="{rif}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>')
     if t == "K":  # fascia da capitano a tracolla sul petto, come quella del sindaco, con la C
-        h.append(f'<g clip-path="url(#m)"><path d="M{cx - S - 1:.2f} {T + 1.4:.2f}L{cx - S + 1.8:.2f} {T - .6:.2f}L{cx + W + 2.2:.2f} {H - 1.2:.2f}L{cx + W - .6:.2f} {H + .8:.2f}z" fill="{rif}" stroke="{lin}" stroke-width=".8" stroke-linejoin="round"/></g>'
+        h.append(f'<g clip-path="url(#m)"><path d="M{cx - S - 1:.2f} {T + 1.4:.2f}L{cx - S + 1.8:.2f} {T - .6:.2f}L{cx + W + 2.2:.2f} {H - 1.2:.2f}L{cx + W - .6:.2f} {H + .8:.2f}z" fill="{fondo if righe else rif}" stroke="{lin}" stroke-width=".8" stroke-linejoin="round"/></g>'
                  f'<circle cx="{cx + 1.6:.2f}" cy="{T + 8.6:.2f}" r="2" fill="{fondo if fondo != rif else "#ffffff"}" stroke="{lin}" stroke-width=".7"/>'
                  f'<text x="{cx + 1.6:.2f}" y="{T + 9.55:.2f}" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="2.7" text-anchor="middle" fill="{lin if fondo != "#151515" else rif}">C</text>')
     if t == "R" and not righe:  # la Torre è una porta: rete leggera sulla maglia (non sulle righe)
