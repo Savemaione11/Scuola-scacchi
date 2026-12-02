@@ -9,11 +9,11 @@
      (pianoApertura, «Il piano giusto», con --piani: provato e lasciato fuori, distrattori troppo artificiali)
 
    Uso: node tools/aperture/puzzle-aperture.mjs   (serve stockfish: /usr/games/stockfish o SF=percorso)
-   Scrive public/dati/allenamento/aperture.json */
+   Scrive public/dati/allenamento/puzzle/<tema>.json (oggetti, non righe Lichess) e aggiorna puzzle/indice.json */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 import { pool } from './motore.mjs';
-import { it, tattica, fraseColpo, fraseGuadagno, fraseBilancio, materiale, scacchiera, attaccanti, VALORE } from './descrivi.mjs';
+import { it, descriviMossa, tattica, fraseColpo, fraseGuadagno, fraseBilancio, materiale, scacchiera, attaccanti, VALORE } from './descrivi.mjs';
 
 const RADICE = new URL('../../', import.meta.url).pathname;
 const { schede } = JSON.parse(readFileSync(RADICE + 'public/dati/aperture/schede.json', 'utf8'));
@@ -69,10 +69,30 @@ for (const l of linee) {
   l.p = g.mosse; l.fine = g.fine; l.san = g.mosse.map(x => x.san);
 }
 const valide = linee.filter(l => !l.no);
+
+/* le varianti con nome dell'albero (eco.json), dentro le famiglie delle voci, con nomi tutti in italiano */
+const INGLESE0 = /\b(Attack|Variation|Gambit|Defen[cs]e|Trap|Line|System|Opening|Countergambit|English|Austrian|Accelerated|Modern|Classical|Exchange|Main|Advance|Closed|Open|Old|New|Improved|Dream|Knight|Bishop|Queen|King|Rook|Pawn|Deferred|Declined|Accepted|Knights|Two|Three|Four|Double|Semi-Slav|Slav|Reversed|Symmetrical|Wing|Fork|Mainline|Hyperaccelerated|Grand Prix|Black|White|American|Argentinian|Australian|Bulgarian|Catalan|Center|Central|Check|Cheese|Chinese|Development|Deviations|Dutch|Early|Edge|Elbow|Endgame|Extension|Finnish|Flank|Flexible|Forgotten|French|Full|Great|Hedgehog|Hillbilly|Horsefly|Hunt|Hybrid|Icelandic|Immediate|Inner|Italian|Kingside|Lesser|Lion|Long|Monster|Move|Norwegian|Offer|Order|Original|Penguin|Pin|Polish|Portuguese|Positional|Potato|Primitive|Provincial|Push|Queenside|Quiet|Rare|Retreat|Russian|Scandinavian|Scotch|Sharp|Short|Shuffle|Sicilian|Sideline|Slow|Snake|Squirrel|Standard|Storm|Swedish|Swiss|Symmetry|The|Toilet|Traditional|Transfer|Ukrainian|Unpin|Valencian|Western|Whip|Wild|Winter|Wolf|Spike|Big|Brick|Break|Doll|Drill|Drunken|Gibbon|Giraffe|Mongoose|Porcupine|Walrus|Bind|Clamp|Cavalry|Banker|Wuss|Dodo|Mafia|Thunderbunny|Fort|Springs|Counterthrust|Pickler|Castling|Compromised|Delayed|Fishing|Forcing|Formation|Invitation|Refutation|Tumbleweed|Ultra-Delayed|Anti-Fried|Liver|Pole|Fried|Simul|Martian|Alien|Amazon|Apocalypse|Arctic|Cow|Monkey|Rat|Elephant|Vulture|Kangaroo|Wing|Gambit|Pseudo-Scandinavian|Anglo-Dutch|Anglo-Scandinavian|Anglo-Lithuanian|Nimzo-Dutch|Nimzo-American|Franco-Sicilian|Venice|Vienna|Brussels|Frankfurt|Prague|Warsaw|Zurich|Moscow|Anti-Moscow|Belgrade|Stockholm|Wimpy|Potter|Chameleon|Mongoose|Scorpion-Grob|Scorpion-Horus|Nightingale|Kingfisher|Cracow|Godiva|Abbazia)\b|'s\b|\b[KQRBN]x?[a-h][1-8]\b/;
+const lineeEco = [];
+{
+  const fam = schede.filter(s => !s.approfondisce).map(s => s.m.split(' '));
+  const pref = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; };
+  const visti = new Set(valide.map(l => l.fine.split(' ').slice(0, 4).join(' ')));
+  for (const v of eco) {
+    const m = v[3].split(' ');
+    if (m.length > 16 || INGLESE0.test(v[2]) || !fam.some(f => pref(m, f) === f.length)) continue;
+    const g = gioca(v[3]); if (!g) continue;
+    const k = g.fine.split(' ').slice(0, 4).join(' '); if (visti.has(k)) continue; visti.add(k);
+    const san = g.mosse.map(x => x.san);
+    /* la voce della Biblioteca più vicina: la linea più lunga che è un prefisso */
+    const voce = valide.filter(l => l.tipo !== 'trappola' && pref(l.san, san) === l.san.length).sort((a, b) => b.san.length - a.san.length)[0]
+      || valide.filter(l => l.tipo !== 'trappola').sort((a, b) => pref(b.san, san) - pref(a.san, san))[0];
+    lineeEco.push({ id: 'eco-' + v[0] + '-' + lineeEco.length, s: voce.s, tipo: 'eco', nome: v[2], m: v[3], p: g.mosse, fine: g.fine, san, d: '' });
+  }
+}
 const prefisso = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; };
 
 /* nomi italiani di eco senza parole inglesi rimaste, per dire «questa mossa porta alla …» */
-const INGLESE = /\b(Attack|Variation|Gambit|Defen[cs]e|Trap|Line|System|Opening|Countergambit|English|Austrian|Accelerated|Modern|Classical|Exchange|Main|Advance|Closed|Open|Old|New|Improved|Dream|Knight|Bishop|Queen|King|Rook|Pawn|Deferred|Declined|Accepted)\b|'s\b/;
+const INGLESE = /\b[KQRBN]x?[a-h][1-8]\b|\b(American|Argentinian|Australian|Bulgarian|Catalan|Center|Central|Check|Cheese|Chinese|Development|Deviations|Dutch|Early|Edge|Elbow|Endgame|Extension|Finnish|Flank|Flexible|Forgotten|French|Full|Great|Hedgehog|Hillbilly|Horsefly|Hunt|Hybrid|Icelandic|Immediate|Inner|Italian|Kingside|Lesser|Lion|Long|Monster|Move|Norwegian|Offer|Order|Original|Penguin|Pin|Polish|Portuguese|Positional|Potato|Primitive|Provincial|Push|Queenside|Quiet|Rare|Retreat|Russian|Scandinavian|Scotch|Sharp|Short|Shuffle|Sicilian|Sideline|Slow|Snake|Squirrel|Standard|Storm|Swedish|Swiss|Symmetry|The|Toilet|Traditional|Transfer|Ukrainian|Unpin|Valencian|Western|Whip|Wild|Winter|Wolf|Spike|Big|Brick|Break|Doll|Drill|Drunken|Gibbon|Giraffe|Mongoose|Porcupine|Walrus|Bind|Clamp|Cavalry|Banker|Wuss|Dodo|Mafia|Thunderbunny|Fort|Springs|Counterthrust|Pickler|Castling|Compromised|Delayed|Fishing|Forcing|Formation|Invitation|Refutation|Tumbleweed|Ultra-Delayed|Anti-Fried|Liver|Pole|Fried|Simul|Martian|Alien|Amazon|Apocalypse|Arctic|Cow|Monkey|Rat|Elephant|Vulture|Kangaroo|Wing|Gambit|Pseudo-Scandinavian|Anglo-Dutch|Anglo-Scandinavian|Anglo-Lithuanian|Nimzo-Dutch|Nimzo-American|Franco-Sicilian|Venice|Vienna|Brussels|Frankfurt|Prague|Warsaw|Zurich|Moscow|Anti-Moscow|Belgrade|Stockholm|Wimpy|Potter|Chameleon|Mongoose|Scorpion-Grob|Scorpion-Horus|Nightingale|Kingfisher|Cracow|Godiva|Abbazia)\b|\b(Knights|Two|Three|Four|Double|Semi-Slav|Slav|Reversed|Symmetrical|Wing|Fork|Black|White|Attack|Variation|Gambit|Defen[cs]e|Trap|Line|System|Opening|Countergambit|English|Austrian|Accelerated|Modern|Classical|Exchange|Main|Advance|Closed|Open|Old|New|Improved|Dream|Knight|Bishop|Queen|King|Rook|Pawn|Deferred|Declined|Accepted)\b|'s\b/;
 const nomeEco = new Map();
 for (const v of eco) {
   const g = gioca(v[3]); if (!g) continue;
@@ -92,7 +112,8 @@ function alternative(fen, giusta, nomeGiusto) {
     g.move(m); const n = nomeDi(g.fen()); g.undo();
     if (n && n !== nomeGiusto) out[u] = n;
   }
-  return Object.keys(out).length ? out : undefined;
+  const k = Object.keys(out).slice(0, 10);
+  return k.length ? Object.fromEntries(k.map(x => [x, out[x]])) : undefined;
 }
 
 const puzzle = [];
@@ -160,6 +181,38 @@ async function teoria() {
       });
     }
   }
+  /* le varianti dell'albero: la mossa che dà il nome, e (se lunga) tutta la variante */
+  for (const l of lineeEco) {
+    const i = l.p.length - 1, x = l.p[i];
+    const padre = nomeDi(x.fen);
+    if (padre === l.nome) continue;
+    if (await perdita(x.fen, x.uci) > 220) { scartate++; continue; }
+    const svela = l.nome.includes(it(x.san).replace(/[+#]/g, ''));
+    const nomeDom = svela ? l.nome.split(':')[0] + ', una variante' : l.nome;
+    aggiungi({
+      id: `ap-m-${l.id}`, tema: 'teoriaMossa', ap: l.s.id, fen: x.fen, mosse: [x.uci], subito: true,
+      r: clamp(520 + 45 * i, 500, 2000),
+      domanda: `<b>${esc(nomeDom)}.</b> ${i ? `Dopo ${testoLinea(l.san, 0, i)}, qual` : 'Qual'} è la mossa ${del(x.c)} che dà il nome a questa linea?`,
+      titolo: `${numMossa(i, x.san)}: ${esc(l.nome)}`,
+      spiegazione: `${descriviMossa(x.fen, x.uci)} La linea: ${testoLinea(l.san)}. ${linkVoce(l.s)}`,
+      alt: alternative(x.fen, x.uci, l.nome),
+    });
+    /* gioca la linea: dal punto in cui lascia la voce della Biblioteca */
+    const base = valide.filter(o => o.s === l.s && o.tipo !== 'trappola').reduce((k, o) => Math.max(k, prefisso(o.san, l.san)), 0);
+    const c = l.p[Math.min(base, i)].c;
+    let da = Math.min(base, i), fino = l.p.length; if (l.p[fino - 1].c !== c) fino--;
+    const conta = () => l.p.slice(da, fino).filter(y => y.c === c).length;
+    if (fino > da && conta() >= 2) {
+      while (conta() > 6) da += 2;
+      aggiungi({
+        id: `ap-l-${l.id}`, tema: 'teoriaLinea', ap: l.s.id, fen: l.p[da].fen, mosse: l.p.slice(da, fino).map(y => y.uci), subito: l.p[da].c === c, orient: c,
+        r: clamp(800 + 35 * fino + 60 * conta(), 900, 2300),
+        domanda: `<b>${esc(l.nome)}.</b> Gioca le ${conta()} mosse ${del(c)} di questa linea${da ? ` (finora ${testoLinea(l.san, 0, da)})` : ''}: l’avversario risponde da solo.`,
+        titolo: esc(l.nome),
+        spiegazione: `La linea: ${testoLinea(l.san, 0, fino)}. ${linkVoce(l.s)}`,
+      });
+    }
+  }
   console.log('teoria:', puzzle.length, 'puzzle,', scartate, 'mosse dubbie saltate');
 }
 
@@ -189,6 +242,24 @@ function riconosci() {
     const scelteV = [...new Map(vicine.map(o => [o.nome, o])).values()];
     fai(mescola(lontane.filter((o, i, a) => a.findIndex(y => y.nome === o.nome) === i)), 'f');
     if (scelteV.length >= 3) fai(scelteV.slice(0, 6).sort(() => caso() - 0.5), 'd');
+  }
+  /* varianti dell'albero: distrattori della stessa famiglia (più difficili) */
+  const posEco = l => new Set([...l.p.map(x => chiave(x.fen)), chiave(l.fine)]);
+  const famDi = n => n.split(':')[0];
+  for (const l of lineeEco) {
+    if (l.san.length < 4 || l.san.length > 14) continue;
+    const pos = posEco(l);
+    const cug = lineeEco.filter(o => o !== l && famDi(o.nome) === famDi(l.nome) && o.nome !== l.nome && !pos.has(chiave(o.fine)) && !posEco(o).has(chiave(l.fine)));
+    const dis = [...new Map(mescola(cug).map(o => [o.nome, o])).values()].slice(0, 3);
+    if (dis.length < 3) continue;
+    const scelte = mescola([l.nome, ...dis.map(o => o.nome)]);
+    aggiungi({
+      id: `ap-r-${l.id}`, tema: 'riconosciApertura', ap: l.s.id, fen: l.fine, mosse: [], subito: true,
+      r: clamp(1150 + 35 * l.san.length, 1200, 2200),
+      domanda: 'Guarda la posizione e scegli il nome della variante.', orient: 'w',
+      scelte, giusta: scelte.indexOf(l.nome), titolo: esc(l.nome),
+      spiegazione: `${testoLinea(l.san)}. ${linkVoce(l.s)}`,
+    });
   }
   console.log('riconosci:', puzzle.filter(p => p.tema === 'riconosciApertura').length);
 }
@@ -299,7 +370,7 @@ async function errori() {
     const san = g.mosse.map(x => x.san);
     g.mosse.forEach((x, i) => {
       segna(x.fen, x.uci);
-      if (i < 3 || i > 14) return;
+      if (i < 3 || i > 18) return;
       const k = chiave(x.fen);
       if (!pos.has(k)) pos.set(k, { fen: x.fen, ply: i, san: san.slice(0, i) });
     });
@@ -350,15 +421,15 @@ async function errori() {
   }));
   /* scelta: le trappole famose, poi per ogni voce i più naturali, senza ripetere la stessa posizione */
   buoni.sort((a, b) => (b.trappola ? 1 : 0) - (a.trappola ? 1 : 0) || b.nat - a.nat || a.P.ply - b.P.ply);
-  const perVoce = {}; const usate = new Set(); let n = 0;
+  const perVoce = {}; const usate = new Set(), perPos = {}; let n = 0;
   for (const B of buoni) {
-    const k = chiave(B.P.fen); if (usate.has(k)) continue;
+    const kp = chiave(B.P.fen), k = kp + B.uci; if (usate.has(k) || (perPos[kp] || 0) >= 2) continue;
     /* la Donna messa dove la si prende subito non è un errore «naturale»: la si lascia fuori */
     if (B.m.piece === 'q' && B.sol.mosse[0].slice(2, 4) === B.m.to && !B.trappola) continue;
     const linea = B.trappola || deLinea(B.P.san);
     const s = linea.s;
-    if ((perVoce[s.id] = (perVoce[s.id] || 0) + 1) > 40) continue;
-    usate.add(k);
+    if ((perVoce[s.id] = (perVoce[s.id] || 0) + 1) > 120) continue;
+    usate.add(k); perPos[kp] = (perPos[kp] || 0) + 1;
     const io = B.m.color === 'w' ? 'b' : 'w';
     const t1 = tattica(B.fenDopo, B.sol.mosse[0]);
     const colpo = fraseColpo(t1);
@@ -407,6 +478,14 @@ sf.chiudi();
 const ordine = ['teoriaMossa', 'teoriaLinea', 'riconosciApertura', 'erroreApertura', 'pianoApertura'];
 puzzle.sort((a, b) => ordine.indexOf(a.tema) - ordine.indexOf(b.tema) || a.r - b.r);
 for (const p of puzzle) for (const k of Object.keys(p)) if (p[k] === undefined) delete p[k];
-writeFileSync(RADICE + 'public/dati/allenamento/aperture.json', JSON.stringify(puzzle));
+/* un file per tema accanto ai puzzle Lichess (stesso caricamento, stessa cache offline), e il conteggio nell'indice */
+const DIR = RADICE + 'public/dati/allenamento/puzzle/';
+const indice = JSON.parse(readFileSync(DIR + 'indice.json', 'utf8'));
+for (const t of ordine) {
+  const v = puzzle.filter(p => p.tema === t);
+  writeFileSync(DIR + t + '.json', JSON.stringify(v));
+  if (v.length) indice[t] = v.length; else delete indice[t];
+}
+writeFileSync(DIR + 'indice.json', JSON.stringify(indice));
 const conta = {}; for (const p of puzzle) conta[p.tema] = (conta[p.tema] || 0) + 1;
 console.log('totale', puzzle.length, conta);
