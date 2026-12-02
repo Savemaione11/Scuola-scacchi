@@ -149,7 +149,7 @@ export function paginaRipasso(main, conta) {
         ${q.temi.length || ripresi.length ? `<ol class="rp-lista">
           ${q.temi.slice(0, 3).map(t => `<li><a href="#allenamento/tema/${encodeURIComponent(t.tema)}"><span class="tx"><b>${esc(t.nome)}</b><span>Puzzle: da ${t.prima} su ${t.np} a ${t.dopo} su 5 giusti</span></span><span class="rp-q rp-su">in crescita</span></a></li>`).join('')}
           ${ripresi.slice(0, Math.max(0, 6 - Math.min(3, q.temi.length))).map(v => { const g = traGiorni(v.scad, adesso); return voce(v, g > 0 ? `lo sbagliavi, ora ${quando(g)}` : 'lo sbagliavi, poi l’hai rifatto bene'); }).join('')}
-        </ol>` : '<p class="rp-vuoto">Ancora presto: servono qualche giorno di esercizi.</p>'}
+        </ol>` : '<p class="rp-vuoto">Ancora presto: serve qualche giorno di esercizi.</p>'}
       </section>
     </div>
   </section>`;

@@ -26,3 +26,4 @@
 .bn-foglio .imp-l+.scuro-t{border-top:1px solid var(--line)}
 .imp-l.on{color:var(--fg);font-weight:700;background:var(--surface-2)}
 .imp-l.on svg{color:var(--accent)}
+:root[data-scuro] .nd:not(.fatta):not(.next):not(.chiusa):not(.presto) .nd-c{color:color-mix(in srgb,var(--pc) 40%,#fff)}

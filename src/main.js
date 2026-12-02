@@ -123,7 +123,7 @@ let osserva=null;
    Oggi ha già il calendarietto accanto al saluto. Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
 function iconaTitolo(key,sub){
   if(osserva){osserva.disconnect();osserva=null}
-  if(key==="home"||!ICONE_LINEA[key]||(sub&&!["profilo","impostazioni"].includes(key)))return;
+  if(key==="home"||!ICONE_LINEA[key]||(sub&&!["profilo","impostazioni"].includes(key)&&!(key==="revisione"&&sub==="importa")))return;
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;

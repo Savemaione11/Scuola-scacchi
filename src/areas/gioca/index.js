@@ -562,9 +562,9 @@ function pannelloPartita(G, t) {
   p.innerHTML = `<span class="kind">${esc(G.opp.nome)}${G.tm.min ? ` · ${esc(G.tm.nome)}` : ""}${G.titolo ? ` · ${esc(G.titolo)}` : ""}</span>
     <p class="stato" id="stato" aria-live="polite">${esc(stato)}</p>
     ${pochi && G.tbOn && !G.finita ? G.tbhtml || `<div class="tbcard vuota">Finale con pochi pezzi: chiedo il risultato esatto alla tablebase…</div>` : ""}
-    ${G.live ? (G.qhtml || `<div class="qcard vuota">Qui vedrai quanto è buona ogni tua mossa, con una breve analisi di Stockfish.</div>`) : ""}
+    ${G.live ? (G.qhtml || "") : ""}
     <div class="moves" id="mv">${listaMosse(G)}</div>
-    <div class="comment" id="com" aria-live="polite">${G.nota || "Muovi trascinando un pezzo o toccandolo e poi toccando la casa di arrivo."}</div>
+    <div class="comment" id="com" aria-live="polite">${G.nota || ""}</div>
     <div class="actions">
       ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tendina("Altro", `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>`, "dx")}` : `
       <button class="btn" id="sugg" ${G.pensa ? "disabled" : ""}>Suggerimento</button>
