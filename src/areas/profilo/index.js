@@ -169,7 +169,7 @@ function aspetto(){
   const radio=(gruppo,etichetta,voci)=>`<div class="as-grid as-${gruppo}" role="radiogroup" aria-label="${etichetta}">${voci}</div>`;
   const quadri=(l,d)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/></svg>`;
   const gruppi=(voci,g,html)=>{let cur=null;return voci.map(x=>{const t=x[g]!==cur?`<span class="as-gr">${esc(x[g])}</span>`:"";cur=x[g];return t+html(x)}).join("")};
-  const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${tr?`<img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">`:quadri(l,d)}<span>${esc(nome)}</span></button>`);
+  const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(nome)}</span></button>`);
   const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
   const figure=(ft?`<button type="button" role="radio" class="as-a" data-av="foto" aria-checked="${av==="foto"}" aria-label="La tua foto"><span class="av av-foto"><img src="${ft}" alt=""></span></button>`:"")
     +A.AVATAR.map(a=>`<button type="button" role="radio" class="as-a" data-av="${a}" aria-checked="${a===av}" aria-label="Figurina"><span class="av" style="--avb:${A.sfondo()[2]}"><img src="${A.figuraUrl(a)}" alt="" loading="lazy"></span></button>`).join("");
@@ -181,7 +181,6 @@ function aspetto(){
     <div class="pf-seg as-tema" role="radiogroup" aria-label="Tema dell'app">${Z.TEMI.map(([v,n])=>`<button type="button" role="radio" data-tema="${v}" aria-checked="${v===Z.temaScelto()}">${n}</button>`).join("")}</div>
     <h2>Scacchiera</h2>
     ${radio("sc","Colori della scacchiera",scac)}
-    <div class="as-st" id="asSt">${stemmaRiga(sc)}</div>
     <h2>Pezzi</h2>
     ${radio("pz","Set di pezzi",pezzi)}
     <h2 id="asAv">Immagine del profilo</h2>
@@ -194,27 +193,13 @@ function aspetto(){
    </div>
   </div>`;
 }
-/* logo in trasparenza sulla scacchiera scelta: resta solo su questo dispositivo */
-function stemmaRiga(sc){
-  const mio=A.stemmaMio(sc);
-  return `<h3>Stemma sulla scacchiera</h3>
-    <div class="pf-row"><label class="btn pf-file">${mio?"Cambia il logo":A.CALCIO.has(sc)?"Metti un altro logo":"Metti il logo della tua squadra"}<input type="file" id="asStF" accept="image/*"></label>${mio?`<button type="button" class="btn" id="asStNo">Togli il logo</button>`:""}</div>
-    <p class="muted pf-small">Compare molto sfumato al centro di questa scacchiera, senza sfondo. ${A.CALCIO.has(sc)?"Di base c'è lo stemma della squadra; puoi metterne un altro: ":""}il logo che carichi resta solo su questo dispositivo.</p>`;
-}
-function legaStemma(){
-  const sc=A.scacchiera(),f=el.querySelector("#asStF"),no=el.querySelector("#asStNo");
-  const rifai=()=>{el.querySelector("#asSt").innerHTML=stemmaRiga(A.scacchiera());legaStemma();anteprima.render()};
-  if(f)f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;A.salvaStemma(file,sc).then(()=>{rifai();avviso("Logo salvato su questo dispositivo.")}).catch(err=>avviso(err.message))};
-  if(no)no.onclick=()=>{A.togliStemma(sc);rifai()};
-}
 function legaAspetto(){
   const box=el.querySelector("#asBoard");
   anteprima=new Board(box,{fen:FEN_PROVA});anteprima.last=["f1","b5"];anteprima.render();
   const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
   const testaNuova=()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")};
   el.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>Z.impostaTema(b.dataset.tema));
-  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");el.querySelector("#asSt").innerHTML=stemmaRiga(b.dataset.sc);legaStemma();anteprima.render()});
-  legaStemma();
+  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render()});
   el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");anteprima.render()});
   el.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{store.set("profilo.avatar",b.dataset.av);segna("[data-av]",b.dataset.av,"av");testaNuova()});
   el.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{
