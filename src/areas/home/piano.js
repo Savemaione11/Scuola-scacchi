@@ -135,16 +135,16 @@ function percorso(tema,adesso=Date.now()){
   const nome=TEMI[tema];
   const passi=[];
   const u=lez&&disponibile(lez)?TUTTE.find(x=>x.id===lez):null;
-  if(u)passi.push({t:`Rivedi «${u.nome}»`,nota:"Lezione della Scuola: idea, esempi, verifica",href:"#scuola/"+u.id,min:8});
-  else if(voce)passi.push({t:`Leggi «${titoloVoce}»`,nota:"Biblioteca: la spiegazione con i diagrammi",href:"#biblioteca/a/"+voce,min:6});
-  passi.push({t:`Sei puzzle di ${nome.toLowerCase()}`,nota:"Scelti alla tua misura",href:"#allenamento/tema/"+encodeURIComponent(tema),min:8});
+  if(u)passi.push({k:"Lezione",t:`Rivedi «${u.nome}»`,nota:"Lezione della Scuola: idea, esempi, verifica",href:"#scuola/"+u.id,min:8});
+  else if(voce)passi.push({k:"Lettura",t:`Leggi «${titoloVoce}»`,nota:"Biblioteca: la spiegazione con i diagrammi",href:"#biblioteca/a/"+voce,min:6});
+  passi.push({k:"6 puzzle",t:`Sei puzzle di ${nome.toLowerCase()}`,nota:"Scelti alla tua misura",href:"#allenamento/tema/"+encodeURIComponent(tema),min:8});
   let mieErrori=0;
   try{mieErrori=erroriDaRipassare().filter(e=>TEMI_PARTITA[e.tema]?.puzzle===tema).length}catch(e){mieErrori=0}
   const carte=leggiCarte();
   const puzzleDovuti=Object.entries(carte).filter(([k,c])=>k.startsWith("p:")&&c.scad<=adesso&&(c.pz?.temi||[]).includes(tema)).length;
-  if(mieErrori)passi.push({t:`Rifai ${mieErrori===1?"la tua posizione":`le tue ${mieErrori} posizioni`}`,nota:"Dalle tue partite: trova la mossa che ti era sfuggita",href:"#allenamento/errori",min:5});
-  else if(puzzleDovuti)passi.push({t:`Ripassa ${puzzleDovuti===1?"il puzzle sbagliato":`i ${puzzleDovuti} puzzle sbagliati`}`,nota:puzzleDovuti===1?"Torna oggi: vedi se ora lo risolvi":"Tornano oggi: vedi se ora li risolvi",href:"#allenamento/ripasso/puzzle",min:4});
-  else passi.push({t:"Mettilo alla prova in partita",nota:"Poi rivedila: se l'errore non torna, il tema è a posto",href:"#gioca",min:15});
+  if(mieErrori)passi.push({k:"I tuoi errori",t:`Rifai ${mieErrori===1?"la tua posizione":`le tue ${mieErrori} posizioni`}`,nota:"Dalle tue partite: trova la mossa che ti era sfuggita",href:"#allenamento/errori",min:5});
+  else if(puzzleDovuti)passi.push({k:"Ripasso",t:`Ripassa ${puzzleDovuti===1?"il puzzle sbagliato":`i ${puzzleDovuti} puzzle sbagliati`}`,nota:puzzleDovuti===1?"Torna oggi: vedi se ora lo risolvi":"Tornano oggi: vedi se ora li risolvi",href:"#allenamento/ripasso/puzzle",min:4});
+  else passi.push({k:"Una partita",t:"Mettilo alla prova in partita",nota:"Poi rivedila: se l'errore non torna, il tema è a posto",href:"#gioca",min:15});
   return passi;
 }
 
