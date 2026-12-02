@@ -1,0 +1,124 @@
+/* ================= Impaginazione 02/12 sera: barra laterale a colonna e pagine più larghe =================
+   Spunto da Chess.com, con la nostra identità: su PC il menu è una colonna stretta di icone grandi con il nome sotto,
+   così le pagine si allargano; in ogni pagina la cosa da fare adesso pesa più del resto.
+   Solo PC (≥901px): il telefono ha la sua barra in basso. Colori solo da colori.css.
+   Il prefisso «html body» serve a vincere le regole con !important di tema.css e identita.css. */
+@media (min-width:901px){
+  :root{--rail:104px;--pagina:1400px}
+
+  /* ---------- la colonna del menu ---------- */
+  html body .sidebar{width:var(--rail)!important;padding:18px 10px 14px!important;gap:14px!important;align-items:stretch}
+  /* marchio: il pedone con «Chess.o» sotto, centrati */
+  html body .sidebar .brand{flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0!important;font-size:17px!important;line-height:20px!important}
+  html body .sidebar .brand .mk,html body .sidebar .brand .mk .logo{width:40px!important;height:40px!important}
+  html body .sidebar .brand .mk{margin:0!important}
+  /* cerca: solo la lente, larga come le voci */
+  html body .sidebar .rc-side{margin:0!important;height:42px;min-height:42px;padding:0!important;justify-content:center;border-radius:8px}
+  html body .sidebar .rc-side :is(span,kbd){display:none}
+  html body .sidebar .rc-side svg{width:22px;height:22px}
+  /* le voci: icona grande, nome sotto */
+  html body .sidebar .sidenav{gap:4px!important}
+  html body .sidebar .sidenav a{flex-direction:column;justify-content:center;align-items:center;gap:5px!important;height:62px;min-height:62px!important;padding:0 2px!important;
+    border-radius:8px!important;font-size:13px!important;line-height:16px;font-weight:700!important;color:var(--fg)!important;text-align:center}
+  html body .sidebar .sidenav a .ni,html body .sidebar .sidenav a .ni svg{width:30px!important;height:30px!important}
+  html body .sidebar .sidenav a>span:last-child{white-space:nowrap}
+  /* Impostazioni e tema in fondo: due icone affiancate, il nome resta per i lettori di schermo e nel suggerimento */
+  html body .sidebar .side-giu{margin-top:auto;display:flex;gap:4px}
+  html body .sidebar .side-giu>*{margin:0!important;flex:1 1 0;min-width:0}
+  html body .sidebar :is(.imp-l,.scuro-t){justify-content:center;width:100%;height:40px;min-height:40px;padding:0!important;border-radius:8px;color:var(--fg)}
+  html body .sidebar :is(.imp-l,.scuro-t) svg{width:22px!important;height:22px!important}
+  html body .sidebar :is(.imp-l,.scuro-t) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* il richiamo «Ora tocca a te» non entra nella colonna: la prossima lezione è già in Oggi e in Scuola */
+  html body .sidebar .side-next{display:none!important}
+  /* senza rete: un pallino con la parola, non la frase intera */
+  html body.senza-rete .sidenav::after,html body .senza-rete .sidenav::after{content:"● Offline";margin:10px 0 0;padding:4px 0;text-align:center;font-size:11.5px}
+}
+
+/* ---------- Allenati: il blocco «Tutti i temi» con la scacchiera, a sinistra; a destra una colonna di riquadri ---------- */
+/* l'anteprima è il primo puzzle che si gioca premendo Inizia */
+.al-eroe-b[hidden]{display:none!important}
+.al-eroe-b{display:block;width:100%;aspect-ratio:1;border-radius:4px;overflow:hidden;cursor:pointer}
+.al-eroe-b .boardbox{width:100%!important;max-width:none!important}
+.al-eroe-t{margin:0;font-size:var(--fs-s)}
+@media (min-width:901px){
+  html body{--eroe:clamp(320px,calc(100vh - 330px),520px)}
+  /* niente secondo menu a sinistra: le sezioni si aprono dai riquadri, si torna con «Allenati» */
+  html body .al-shell{display:block!important}
+  html body .al-shell>.al-side{display:none!important}
+  html body .al-main{width:auto!important;max-width:none!important;margin:0!important}
+  /* senza il menu a sinistra il titolo torna nel flusso: stessa riga e stessa altezza delle altre sezioni (testata.css) */
+  html body .al-shell:has(.al-hero){padding-top:0!important}
+  html body .al-shell .al-hero{position:static!important;width:auto!important}
+  html body .al-wrap>.al-hero{margin-bottom:calc(var(--t-giu) - var(--p-sez,22px))!important}
+  html body .al-eroe{display:grid;grid-template-columns:calc(var(--eroe) + 40px) minmax(0,1fr);gap:16px;align-items:start}
+  html body .al-eroe>.al-big-c{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:20px!important;margin:0!important;height:auto!important}
+  html body .al-eroe>.al-big-c .al-eroe-b{width:var(--eroe)}
+  html body .al-eroe>.al-big-c h2{font-size:24px!important;line-height:1.2!important;margin:4px 0 0!important}
+  html body .al-eroe>.al-big-c .al-big-az{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  html body .al-eroe>.al-big-c .btn.pri{min-height:46px;padding:0 28px!important;font-size:17px!important}
+  /* a destra: errori e ripasso, test e puzzle del giorno a coppie, poi le sezioni; la colonna finisce con il blocco blu */
+  html body .al-dx{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:stretch}
+  html body .al-coppia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  html body .al-coppia>*{margin:0!important;min-height:84px;box-sizing:border-box;padding:14px 16px!important}
+  html body .al-coppia .al-tile b,html body .al-coppia .al-card h2{font-size:18px!important;margin:0!important}
+  html body .al-coppia .al-test{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;flex-wrap:nowrap;gap:12px}
+  html body .al-coppia .al-test>div{min-width:0;flex:1}
+  html body .al-coppia .al-giorno{display:grid!important;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;align-content:center;text-align:left!important}
+  html body .al-coppia .al-giorno-b{grid-row:1/3;width:56px;max-width:56px!important}
+  html body .al-coppia .al-giorno h2{grid-column:2;align-self:end}
+  html body .al-coppia .al-giorno small{grid-column:2;align-self:start}
+  /* le sezioni riempiono il resto della colonna: due righe di riquadri alti uguali */
+  html body .al-dx .al-mappa{flex:1;display:grid!important;grid-template-rows:1fr 1fr;gap:12px!important;margin:0!important}
+  html body .al-dx .al-fasi{display:flex;flex-direction:column;min-height:0}
+  html body .al-dx .al-fase{margin:6px 0 8px!important}
+  html body .al-dx .al-riga{flex:1;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body .al-dx .al-freccia{display:none}
+  /* nei riquadri alti l'icona sta sopra, grande, e il nome sotto */
+  html body .al-dx .al-riga>a.al-tile{grid-template-columns:1fr!important;grid-template-rows:1fr auto auto!important;align-content:stretch!important;justify-items:start;row-gap:8px;padding:16px 18px!important;min-height:0!important}
+  html body .al-dx .al-riga>a.al-tile .al-ic{grid-area:1/1!important;align-self:start}
+  html body .al-dx .al-riga>a.al-tile .al-ic,html body .al-dx .al-riga>a.al-tile .al-ic .ic-sez{width:56px!important;height:56px!important}
+  html body .al-dx .al-riga>a.al-tile>b,html body .al-dx .al-riga>a.al-tile>.st{grid-column:1!important}
+  html body .al-dx .al-riga>a.al-tile>b{grid-area:2/1!important;font-size:19px!important;align-self:end}
+  html body .al-dx .al-riga>a.al-tile>.st{grid-area:3/1!important}
+  html body .al-dx .al-riga>a.al-tile::after{top:auto!important;bottom:18px;right:14px;transform:none!important}
+}
+/* telefono: la scacchiera dentro il blocco blu, a tutta larghezza */
+@media (max-width:900px){
+  .al-eroe{display:flex;flex-direction:column;gap:inherit}
+  .al-dx,.al-coppia{display:contents}
+  .al-eroe>.al-big-c{display:flex;flex-direction:column;gap:12px}
+}
+
+/* ---------- Biblioteca: le due scorciatoie una sopra l'altra, alte come le righe delle sezioni;
+   insieme finiscono alla stessa altezza di «Continua a leggere» accanto, senza vuoti ---------- */
+@media (min-width:901px){
+  html body .ix-top>.ix-rapidi{flex-direction:column;flex-wrap:nowrap;gap:12px;align-self:stretch}
+  html body .ix-top>.ix-rapidi a{flex:1 1 0;min-height:54px;padding:6px 14px 6px 8px;font-size:calc(16px*var(--k))}
+  html body .ix-top>.ix-rapidi a svg{width:40px;height:40px}
+  html body .ix-top>.ix-cont{grid-row:2!important;box-shadow:none!important;border-radius:6px!important}
+}
+
+/* ---------- Revisione grafica 02/12 sera: le stesse regole dappertutto ---------- */
+/* Impostazioni: il menu a sinistra come gli altri riquadri piatti; la voce scelta col velo blu, come le scelte di un elenco */
+html body .im-menu a{box-shadow:none!important;border-radius:6px!important}
+html body .im-menu a.on{background:var(--accent-soft)!important;border-color:transparent!important;box-shadow:none!important;color:var(--accent)!important}
+html body .im-menu a.on :is(b,span){color:var(--accent)!important}
+/* Profilo: le due colonne larghe uguali */
+@media (min-width:901px){html body .pr-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
+html body .al-h1ic .ic-sez{width:100%;height:100%;display:block}
+/* riquadri cliccabili rimasti col bordino sotto: piatti come tutti gli altri (bordo blu al passaggio) */
+html body :is(a.al-tema,a.fn-card,button.as-o){box-shadow:none!important;border-radius:6px!important}
+@media (hover:hover) and (pointer:fine){html body :is(a.al-tema,a.fn-card,button.as-o):hover{border-color:var(--accent)!important}}
+html body button.as-o[aria-checked="true"]{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)!important}
+/* PC stretti (901–1199px): la colonna di destra non ci sta accanto. Il blocco blu prende tutta la riga,
+   con la scacchiera a sinistra e titolo e comandi a destra; sotto, i riquadri come sui PC larghi */
+@media (min-width:901px) and (max-width:1199px){
+  html body{--eroe:clamp(280px,calc(100vh - 420px),380px)}
+  html body .al-eroe{grid-template-columns:minmax(0,1fr)}
+  html body .al-eroe>.al-big-c{display:grid!important;grid-template-columns:var(--eroe) minmax(0,1fr);grid-template-rows:1fr auto 1fr;column-gap:24px!important;row-gap:14px!important}
+  html body .al-eroe>.al-big-c .al-eroe-b{grid-row:1/4;grid-column:1}
+  html body .al-eroe>.al-big-c h2{grid-column:2;grid-row:1;align-self:end}
+  html body .al-eroe>.al-big-c .al-big-az{grid-column:2;grid-row:2}
+  html body .al-dx .al-mappa{grid-template-rows:auto auto}
+  html body .al-dx .al-riga>a.al-tile{min-height:132px!important}
+}

@@ -16,6 +16,7 @@ import "./styles/scuro.css";
 import "./styles/identita.css";
 import "./styles/testata.css";
 import "./styles/stati.css";
+import "./styles/impaginazione.css";
 import "./styles/colori.css";
 import "./styles/moto-icone.css";
 import {img3d,ICONE_3D,icoLinea,ICONE_LINEA,LENTE} from "./core/icons.js";
@@ -87,7 +88,7 @@ bn.innerHTML=IN_BASSO.map(id=>voce(NAV.find(n=>n.id===id),true)).join("")+
 const INGRANAGGIO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
 const tastoImp=`<a href="#impostazioni" class="imp-l" data-v="impostazioni">${INGRANAGGIO}<span>Impostazioni</span></a>`;
 bn.insertAdjacentHTML("afterend",`<div id="bn-foglio" class="bn-foglio" hidden>${IN_ALTRO.map(n=>voce(n,false)).join("")}<button type="button" class="rc-apri">${LENTE}<span>Cerca</span></button>${tastoImp}<button type="button" class="scuro-t">${tastoHtml()}</button></div>`);
-document.querySelector(".sidebar").insertAdjacentHTML("beforeend",`${tastoImp}<button type="button" class="scuro-t">${tastoHtml()}</button>`);
+document.querySelector(".sidebar").insertAdjacentHTML("beforeend",`<div class="side-giu">${tastoImp}<button type="button" class="scuro-t">${tastoHtml()}</button></div>`);
 document.addEventListener("click",e=>{if(e.target.closest(".scuro-t"))scambiaTema()});
 const bnAltro=bn.querySelector(".bn-altro"),bnFoglio=document.querySelector("#bn-foglio");
 const chiudiAltro=()=>{bnFoglio.hidden=true;bnAltro.setAttribute("aria-expanded","false")};
