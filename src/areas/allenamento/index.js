@@ -128,7 +128,7 @@ function pagina(main, sub) {
   }
   if (a === 'mix' && categoria(b)) {
     const cat = categoria(b);
-    return sessioneUI(main, { temi: temiDi(cat), titolo: `${cat.nome}: un po’ di tutto`, esci: '#allenamento/' + cat.id, nomeEsci: cat.nome });
+    return sessioneUI(main, { temi: temiDi(cat), conRipassi: true, titolo: puzzleDi(cat), esci: '#allenamento/' + cat.id, nomeEsci: cat.nome });
   }
   if (a === 'ripasso' && b === 'puzzle') return sessioneUI(main, { soloRipasso: true, titolo: 'Ripasso dei puzzle', esci: '#allenamento/ripasso', nomeEsci: 'Ripasso' });
   if (a === 'ripasso') { paginaRipasso(main, contaRipassi()); collegaFen(main); return; }
@@ -188,11 +188,13 @@ function collegaAnteprime(el) {
   });
 }
 
-function temaCard(t, indice, p) {
+const puzzleDi = cat => `Puzzle di ${cat.nome.toLowerCase()}`;
+
+function temaCard(t, indice, p, consigliato = false) {
   const v = p.temi[t];
   const st = v && v.n >= 3 ? `${pips(livDi(v.r))} ${esc(nomeLivello(livDi(v.r)))}` : v && v.n ? 'Appena cominciato' : 'Da scoprire';
-  return `<a class="al-tema" href="#allenamento/tema/${encodeURIComponent(t)}" data-prev="${t}">
-    <span class="al-prev" aria-hidden="true"></span>
+  return `<a class="al-tema${consigliato ? ' cons' : ''}" href="#allenamento/tema/${encodeURIComponent(t)}" data-prev="${t}">
+    <span class="al-prev" aria-hidden="true"></span>${consigliato ? '<span class="al-tag">Consigliato</span>' : ''}
     <b>${esc(TEMI[t] || t)}</b><span class="d">${esc(SPIEGA[t] || '')}</span>
     <span class="st"><span>${st}</span><small>${(indice[t] || 0).toLocaleString('it')} esercizi</small></span></a>`;
 }
@@ -281,13 +283,14 @@ async function paginaSezione(main, cat) {
   }
   const gruppi = (cat.temi || []).map(([g, ts]) => {
     const v = ts.filter(t => indice[t] && TEMI[t]);
-    return v.length ? `<h2 class="al-h2">${esc(g)}</h2><div class="al-temi">${v.map(t => temaCard(t, indice, p)).join('')}</div>` : '';
+    return v.length ? `<h2 class="al-h2">${esc(g)}</h2><div class="al-temi">${v.map(t => temaCard(t, indice, p, cons && cons.t === t)).join('')}</div>` : '';
   }).join('');
   const nTemi = temiDi(cat).filter(t => indice[t]).length;
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${statoSezione(p, cat)}</b><span>il tuo livello qui</span></div></div></div>
-    ${cons ? `<div class="al-consiglio"><span class="e" aria-hidden="true">♟️</span><div><small>Il consiglio del maestro</small><b>${esc(TEMI[cons.t])}</b><span>${esc(cons.perche)}</span></div>
-      <div class="al-actions"><a class="btn pri" href="#allenamento/tema/${encodeURIComponent(cons.t)}">Allenati</a>${nTemi > 1 ? `<a class="btn" href="#allenamento/mix/${cat.id}">Un po’ di tutto</a>` : ''}</div></div>
+    ${cons ? `<div class="al-consiglio"><div><b>${esc(puzzleDi(cat))}</b><span>${nTemi > 1 ? 'Tutti i temi della sezione, più spesso quelli in cui vai peggio.' : 'Tutti i puzzle della sezione.'}</span>
+        ${nTemi > 1 ? `<span class="al-cons-t">Per un tema solo, comincia da <a href="#allenamento/tema/${encodeURIComponent(cons.t)}">${esc(TEMI[cons.t])}</a>: ${esc(cons.perche.charAt(0).toLowerCase() + cons.perche.slice(1))}</span>` : ''}</div>
+      <div class="al-actions"><a class="btn pri" href="#allenamento/mix/${cat.id}">Inizia</a></div></div>
       <div class="al-diff"><span>Difficoltà dei puzzle</span>${sfidaHtml()}</div>` : ''}
     ${cat.id === 'finali' || cat.id === 'calcolo' ? extra : ''}
     ${gruppi}
@@ -320,9 +323,9 @@ async function paginaPuzzle(main) {
       <div><b>${p.gen.n}</b><span>puzzle fatti</span></div></div></div>
     <div class="al-pz3">
       <div class="al-card al-big-c"><h2><span class="e" aria-hidden="true">🧩</span> Puzzle su misura</h2>
-        <p class="al-note">Ti propongo i temi in cui hai più bisogno, alla tua misura. Gli errori tornano nel ripasso.</p>
+        <p class="al-note">Puzzle su tutti i temi, scelti dove hai più bisogno e alla tua misura. Gli errori tornano nel ripasso.</p>
         ${sfidaHtml()}
-        <div class="al-actions">${fatto ? '<a class="btn pri" href="#puzzle/allenati">Allenati adesso</a>' : '<a class="btn pri" href="#puzzle/ingresso">Comincia dal test</a><a class="btn" href="#puzzle/allenati">Salta il test</a>'}</div></div>
+        <div class="al-actions"><a class="btn pri" href="#puzzle/allenati">Inizia</a></div></div>
       <div class="al-card al-test"><span class="e" aria-hidden="true">🎯</span><div><h2>Test d’ingresso</h2>
         <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle senza aiuti, che si adattano a come rispondi: trovano il tuo livello di partenza.`}</p></div>
         <a class="btn" href="#puzzle/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
@@ -414,7 +417,7 @@ async function giornoUI(el) {
 }
 
 /* ---------- sessione: ripassi scaduti, poi puzzle adattivi ---------- */
-async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzle', soloRipasso = false, esci = '#allenamento', nomeEsci = 'Allenamento' }) {
+async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzle', soloRipasso = false, conRipassi = false, esci = '#allenamento', nomeEsci = 'Allenamento' }) {
   const carica = filtro ? (t, r) => caricaTema(t, r).then(a => a.filter(filtro)) : undefined;
   const indice = await caricaIndice();
   if (!vivo(el)) return;
@@ -428,8 +431,10 @@ async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzl
     if (!vivo(area)) return;
     const carte = leggiCarte(), visti = leggiVisti(); const p = leggiProfilo();
     let pz = null, ripasso = false;
-    const dovuti = ripassiScaduti(carte).filter(id => carte['p:' + id].pz);
-    if (dovuti.length && !scelti) {
+    /* i ripassi scaduti passano prima: tutti nei puzzle su misura, solo quelli dei temi scelti nei puzzle di una sezione */
+    const dovuti = ripassiScaduti(carte).filter(id => carte['p:' + id].pz)
+      .filter(id => !scelti || (conRipassi && (carte['p:' + id].pz.temi || []).some(t => scelti.includes(t))));
+    if (dovuti.length && (!scelti || conRipassi)) {
       pz = { ...carte['p:' + dovuti[0]].pz }; ripasso = true;
       /* un caso gemello (stessa struttura, un Re spostato) torna al posto dell'originale: il ripasso verifica il criterio, non la posizione */
       if (pz.gemello) {
