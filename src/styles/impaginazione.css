@@ -99,7 +99,7 @@ html body .al-wrap .at-az>.btn{flex:1 1 0;min-width:0;min-height:40px;padding:0 
 .at-fin-c{padding:12px 24px 20px;overflow-y:auto;overscroll-behavior:contain}
 @media (max-width:900px){html body .al-wrap .at-temi{display:none}}
 @media (min-width:901px){
-  html body .al-wrap>.al-temi{display:none}
+  html body .al-wrap:not(.al-sez)>.al-temi{display:none}
   html body .al-wrap .al-test{container-type:size}
   @container (max-height:246px){.at-dati>div:nth-child(n+3){display:none}}
   @container (max-height:220px){.at-dati{display:none}}
@@ -207,3 +207,12 @@ html body button.as-o[aria-checked="true"]{border-color:var(--accent)!important;
   html body .al-eroe>.al-big-c .al-big-az{grid-column:2;grid-row:2}
   html body .al-su{flex:none;height:240px}
 }
+/* Oggi › durata: «120 minuti» su una riga anche quando l'elenco è stretto (telefono) */
+#tmenu .mnu-o b{white-space:nowrap}
+/* Gioca: niente riquadro del commento finché non c'è niente da dire (via la spiegazione d'uso, 02/12) */
+#com:empty{display:none}
+/* Telefoni da 320px: «Revisione» intera nella barra in basso, «Chiudi» della ricerca dentro lo schermo */
+@media (max-width:340px){html body .bottomnav :is(a,button) span{font-size:10px!important}}
+html body .rc-campo{min-width:0}
+/* Impostazioni sul telefono: nell'elenco dei gruppi (nessun gruppo aperto) nessuna voce sembra già scelta */
+@media (max-width:900px){html body .im-root .im-menu a.on{background:var(--tasto)!important;border-color:var(--line)!important;color:var(--fg)!important}html body .im-root .im-menu a.on :is(b,span){color:var(--fg)!important}}
