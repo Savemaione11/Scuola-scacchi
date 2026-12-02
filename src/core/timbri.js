@@ -52,37 +52,37 @@ function fischio(a, out, t, dur, g) {
 
 /* rete che si gonfia: colpo morbido del pallone nella rete e fruscio delle maglie che vibrano e si fermano */
 function rete(a, out, t, g) {
-  tonfo(a, out, t, 95, 55, g * 0.55, 0.18);
+  tonfo(a, out, t, 110, 70, g * 0.6, 0.07);
   const s = a.createBufferSource(); s.buffer = rumore(a); s.playbackRate.value = 0.8;
-  const hp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 900;
-  const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
-  bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(1300, t + 0.55);
-  const v = a.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g * 1.25, t + 0.03);
-  v.gain.exponentialRampToValueAtTime(g * 0.5, t + 0.2); v.gain.exponentialRampToValueAtTime(0.0005, t + 0.65);
+  const hp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 600;
+  const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.1;
+  bp.frequency.setValueAtTime(1700, t); bp.frequency.exponentialRampToValueAtTime(900, t + 0.2);
+  const v = a.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + 0.012);
+  v.gain.exponentialRampToValueAtTime(g * 0.25, t + 0.08); v.gain.exponentialRampToValueAtTime(0.0005, t + 0.22);
   /* le maglie che sbattono: il fruscio pulsa veloce e poi più lento */
   const mod = a.createGain(); mod.gain.value = 0.6;
-  const lfo = a.createOscillator(); lfo.type = "triangle"; lfo.frequency.setValueAtTime(34, t); lfo.frequency.exponentialRampToValueAtTime(11, t + 0.6);
+  const lfo = a.createOscillator(); lfo.type = "triangle"; lfo.frequency.setValueAtTime(30, t); lfo.frequency.exponentialRampToValueAtTime(16, t + 0.22);
   const lg = a.createGain(); lg.gain.value = 0.4; lfo.connect(lg).connect(mod.gain);
   s.connect(hp).connect(bp).connect(mod).connect(v).connect(out);
-  s.start(t, Math.random() * 0.3); s.stop(t + 0.7); lfo.start(t); lfo.stop(t + 0.7);
+  s.start(t, Math.random() * 0.3); s.stop(t + 0.25); lfo.start(t); lfo.stop(t + 0.25);
 }
 
 const r = (x, p = 0.04) => x * (1 + (Math.random() * 2 - 1) * p); // piccola variazione, così due mosse non suonano identiche
 
 export const TIMBRI = {
-  /* marmo e pietra: colpo secco e duro, poca coda */
+  /* marmo e pietra: colpo secco e duro, poca coda. Tutte le mosse sono brevi (≤ 0,1 s) e senza risonanze acute: Saverio le vuole secche */
   pietra: {
     move(a, o, t, g) {
-      soffio(a, o, t, { dur: 0.035, f: r(2400), q: 1.4, g: g * 1.1 });
-      modi(a, o, t, [[r(1750), 0.5, 0.05], [r(3900), 0.3, 0.035], [r(6100), 0.15, 0.025]], g);
-      tonfo(a, o, t, 210, 120, g * 0.5, 0.05);
+      soffio(a, o, t, { dur: 0.025, f: r(1900), q: 1.4, g: g * 0.9, att: 0.003 });
+      modi(a, o, t, [[r(1750), 0.4, 0.035], [r(3900), 0.12, 0.02]], g, { sale: 0.003 });
+      tonfo(a, o, t, 210, 120, g * 0.55, 0.04);
     },
     capture(a, o, t, g) {
       this.move(a, o, t, g * 0.8);
       g *= 0.85;
-      soffio(a, o, t + 0.05, { dur: 0.05, f: r(1700), q: 1.2, g: g * 1.2 });
-      modi(a, o, t + 0.05, [[r(1300), 0.6, 0.08], [r(2950), 0.35, 0.05], [r(4800), 0.2, 0.035]], g);
-      tonfo(a, o, t + 0.05, 170, 90, g * 0.6, 0.07);
+      soffio(a, o, t + 0.035, { dur: 0.035, f: r(1400), q: 1.2, g: g * 1.1, att: 0.003 });
+      modi(a, o, t + 0.035, [[r(1300), 0.5, 0.05], [r(2950), 0.15, 0.03]], g, { sale: 0.003 });
+      tonfo(a, o, t + 0.035, 170, 90, g * 0.65, 0.05);
     },
     fine(a, o, t, g) { // litofono: tre lastre di pietra, l'ultima più grave
       for (const [dt, f, k] of [[0, 523.25, 1], [0.16, 659.25, 1], [0.32, 392, 1.2]])
@@ -92,14 +92,15 @@ export const TIMBRI = {
   /* cristallo: tocco di vetro con un tintinnio breve; in cattura due bicchieri che si toccano */
   vetro: {
     move(a, o, t, g) {
-      soffio(a, o, t, { dur: 0.02, tipo: "highpass", f: 3000, g: g * 0.5 });
-      modi(a, o, t, [[r(2350, 0.03), 0.45, 0.16], [r(5450, 0.03), 0.25, 0.1], [r(9900, 0.03), 0.1, 0.06]], g);
+      soffio(a, o, t, { dur: 0.015, f: 2200, q: 1, g: g * 0.4, att: 0.003 });
+      modi(a, o, t, [[r(2100, 0.03), 0.4, 0.06], [r(4850, 0.03), 0.1, 0.03]], g, { sale: 0.003 });
+      tonfo(a, o, t, 260, 170, g * 0.35, 0.03);
     },
     capture(a, o, t, g) {
       this.move(a, o, t, g * 0.8);
-      const f = r(1900, 0.03);
-      modi(a, o, t + 0.06, [[f, 0.55, 0.7], [f + 3, 0.3, 0.7], [f * 2.32, 0.3, 0.4], [f * 4.25, 0.15, 0.22]], g * 0.8);
-      soffio(a, o, t + 0.06, { dur: 0.02, tipo: "highpass", f: 3500, g: g * 0.5 });
+      const f = r(1700, 0.03);
+      modi(a, o, t + 0.04, [[f, 0.5, 0.16], [f * 2.32, 0.18, 0.07]], g * 0.8, { sale: 0.003 });
+      soffio(a, o, t + 0.04, { dur: 0.015, f: 2400, q: 1, g: g * 0.35, att: 0.003 });
     },
     fine(a, o, t, g) { // tre calici, l'ultimo con il battimento del vetro che vibra
       for (const [dt, f] of [[0, 1046.5], [0.15, 1318.5], [0.3, 1568]])
@@ -109,15 +110,16 @@ export const TIMBRI = {
   /* argento e bronzo: colpo metallico corto; in cattura risuona di più */
   metallo: {
     move(a, o, t, g) {
-      soffio(a, o, t, { dur: 0.025, f: 4200, q: 1.5, g: g * 0.6 });
-      modi(a, o, t, [[r(1520), 0.35, 0.12], [r(3940), 0.28, 0.09], [r(6630), 0.15, 0.06], [r(8270), 0.08, 0.05]], g);
-      tonfo(a, o, t, 240, 160, g * 0.35, 0.04);
+      soffio(a, o, t, { dur: 0.018, f: 2600, q: 1.5, g: g * 0.5, att: 0.003 });
+      modi(a, o, t, [[r(1520), 0.32, 0.06], [r(3940), 0.12, 0.035]], g, { sale: 0.003 });
+      tonfo(a, o, t, 240, 160, g * 0.45, 0.035);
     },
     capture(a, o, t, g) {
       this.move(a, o, t, g * 0.8);
       const f = r(1180, 0.03);
-      modi(a, o, t + 0.05, [[f, 0.45, 0.45], [f * 2.61, 0.35, 0.3], [f * 4.33, 0.2, 0.2], [f * 6.07, 0.1, 0.12]], g);
-      soffio(a, o, t + 0.05, { dur: 0.03, f: 3600, q: 1.5, g: g * 0.6 });
+      modi(a, o, t + 0.04, [[f, 0.4, 0.14], [f * 2.61, 0.15, 0.07]], g, { sale: 0.003 });
+      soffio(a, o, t + 0.04, { dur: 0.02, f: 2400, q: 1.5, g: g * 0.5, att: 0.003 });
+      tonfo(a, o, t + 0.04, 200, 130, g * 0.4, 0.04);
     },
     fine(a, o, t, g) { // campanella: due rintocchi con i parziali di una campana
       for (const [dt, f, k] of [[0, 784, 0.85], [0.42, 523.25, 1]])
@@ -127,13 +129,13 @@ export const TIMBRI = {
   /* panno e vinile: colpi attutiti */
   panno: {
     move(a, o, t, g) {
-      soffio(a, o, t, { dur: 0.06, tipo: "lowpass", f: r(700), q: 0.7, g: g * 1.6, att: 0.004 });
-      tonfo(a, o, t, r(150), 85, g * 0.9, 0.07);
+      soffio(a, o, t, { dur: 0.04, tipo: "lowpass", f: r(800), q: 0.7, g: g * 1.6, att: 0.003 });
+      tonfo(a, o, t, r(170), 100, g * 0.8, 0.045);
     },
     capture(a, o, t, g) {
       this.move(a, o, t, g * 0.9);
-      soffio(a, o, t + 0.06, { dur: 0.08, tipo: "lowpass", f: r(560), q: 0.7, g: g * 1.9, att: 0.004 });
-      tonfo(a, o, t + 0.06, r(125), 70, g * 1.1, 0.09);
+      soffio(a, o, t + 0.04, { dur: 0.05, tipo: "lowpass", f: r(650), q: 0.7, g: g * 1.8, att: 0.003 });
+      tonfo(a, o, t + 0.04, r(140), 80, g * 1, 0.06);
     },
     fine(a, o, t, g) { // tre note smorzate, come un vibrafono con il feltro
       for (const [dt, f] of [[0, 392], [0.14, 493.88], [0.28, 587.33]]) {
@@ -141,14 +143,13 @@ export const TIMBRI = {
       }
     },
   },
-  /* calcio: passo sull'erba per la mossa, pallone calciato per la cattura, triplice fischio a fine partita */
+  /* calcio: tocco di pallone per la mossa, rete che si gonfia per la cattura, triplice fischio a fine partita */
   calcio: {
-    move(a, o, t, g) { // tocco di pallone: schiocco del cuoio, colpo sordo e il «pung» della palla gonfia
-      soffio(a, o, t, { dur: 0.025, f: r(1800), q: 0.8, g: g * 0.9 });
-      tonfo(a, o, t, r(120), 55, g * 0.8, 0.1);
-      tonfo(a, o, t, r(330), 220, g * 0.4, 0.07);
+    move(a, o, t, g) { // tocco di piatto: schiocco corto del cuoio e un colpo sordo, senza il «pung» che risuonava
+      soffio(a, o, t, { dur: 0.022, f: r(1100), q: 1.2, g: g * 1.1, att: 0.003 });
+      tonfo(a, o, t, r(190), 110, g * 0.7, 0.04);
     },
-    capture(a, o, t, g) { rete(a, o, t, g * 1.1); }, // gol: solo la rete che si gonfia
+    capture(a, o, t, g) { rete(a, o, t, g); }, // gol: la rete che si gonfia, breve
     fine(a, o, t, g) { fischio(a, o, t, 0.22, g * 0.4); fischio(a, o, t + 0.36, 0.22, g * 0.4); fischio(a, o, t + 0.74, 0.9, g * 0.4); },
   },
 };

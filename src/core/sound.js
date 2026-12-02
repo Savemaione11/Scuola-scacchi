@@ -45,13 +45,16 @@ export const Sound={ctx:null,on:store.get('scuola.suoni',true),volume:store.get(
       for(const n of nomi)fetch(BASE+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
         .then(ab=>new Promise((ok,ko)=>a.decodeAudioData(ab,ok,ko))).then(b=>{this.buf[k].push(b)}).catch(()=>{})}},
   play(kind){if(!this.on||this.volume<=0)return;const a=this.ac();if(!a)return;
-    const tb=this.timbro();if(tb!=='legno'){TIMBRI[tb][kind==='capture'?'capture':'move'](a,a.destination,a.currentTime+.005,this.volume*.8);return}
+    const tb=this.timbro();if(tb!=='legno'){TIMBRI[tb][kind==='capture'?'capture':'move'](a,a.destination,a.currentTime+.005,this.volume*.5);return}
     this.load(a);
     const lista=this.buf[kind==='capture'?'capture':'move']||[];
     if(lista.length){const s=a.createBufferSource();s.buffer=lista[Math.floor(Math.random()*lista.length)];
       s.playbackRate.value=.97+Math.random()*.06;
-      const g=a.createGain();g.gain.value=this.volume;s.connect(g).connect(a.destination);s.start();return}
-    const t=a.currentTime+.005,v=this.volume;
+      /* più piano e con la coda tagliata: il colpo resta, la risonanza del legno no (cattura ≤ 0,14 s) */
+      const t=a.currentTime+.005,v=this.volume*.6,fine=kind==='capture'?.14:.08;
+      const g=a.createGain();g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+fine*.45);g.gain.exponentialRampToValueAtTime(.0005,t+fine);
+      s.connect(g).connect(a.destination);s.start(t);s.stop(t+fine+.01);return}
+    const t=a.currentTime+.005,v=this.volume*.6;
     if(kind==='capture'){this.knock(t,850,.55*v,.09,190);this.knock(t+.045,1500,.4*v,.06,300)}
     else this.knock(t,1150,.4*v,.07,260)}
 };
