@@ -71,7 +71,7 @@ function panoramica(el,D){
   /* «Continua a leggere»: l'ultima voce aperta; chi non ha ancora letto nulla trova la voce consigliata per iniziare */
   const cont=rec[0]||D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sC=trovaSezione(cont.sez),diaC=(blocchi(cont.spiegazione||"").find(b=>b.t==="dia")||{}).x;
   const nSal=salvati().length,nPref=lineePreferite()||0;
-  const riga=(h,t,d,ic="",cl="")=>`<a class="ix-r${cl}" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span></a>`;
+  const riga=(h,t,d,ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span></a>`;
   const main=guscio(el,D,"home",`
    <div class="ix-top">
    <header class="ix-testa"><h1>Biblioteca</h1>
@@ -88,8 +88,8 @@ function panoramica(el,D){
     <nav class="ix-lista" aria-labelledby="ix-consulta">
      ${SEZIONI.map(s=>riga("#biblioteca/s/"+s.id,s.nome,s.b,iconaSezione(s.id))).join("")}
      ${riga("#biblioteca/partite","Partite dei maestri","Dai romantici a oggi",iconaSezione("maestri"))}
-     ${riga("#biblioteca/salvati","I miei argomenti",nSal?`${nSal} voc${nSal===1?"e salvata":"i salvate"}`:"Le voci che salvi",iconaSezione("salvati")," ix-mio")}
-     ${riga("#biblioteca/preferiti","Aperture preferite",nPref?`${nPref} line${nPref===1?"a salvata":"e salvate"}`:"Le linee che salvi",iconaSezione("preferiti")," ix-mio")}
+     ${riga("#biblioteca/salvati","I miei argomenti",nSal?`${nSal} voc${nSal===1?"e salvata":"i salvate"}`:"Le voci che salvi",iconaSezione("salvati"))}
+     ${riga("#biblioteca/preferiti","Aperture preferite",nPref?`${nPref} line${nPref===1?"a salvata":"e salvate"}`:"Le linee che salvi",iconaSezione("preferiti"))}
     </nav>
    </div>`,{striscia:false,indice:true});
   animaSchede(main,D);
