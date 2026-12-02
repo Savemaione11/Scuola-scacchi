@@ -70,7 +70,7 @@ const CORPI={
       const pos=n=>{const i=ordine.indexOf(n);return i<0?99:i};g.sort((a,b)=>pos(a[0])-pos(b[0]));
       return g.map(([n,xs])=>`<div class="as-g" role="group" aria-label="${esc(n)}" style="--n:${xs.length}"><span class="as-gr" aria-hidden="true">${esc(n)}</span><div class="as-row">${xs.map(html).join("")}</div></div>`).join("")};
     const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}" title="${esc(nome)}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(BREVE[id]||nome)}</span></button>`,["Legno","Marmo","Vetro e metallo","Pietra","Carta","Panno e vinile","Calcio","Tinta unita"]);
-    const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o as-op" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
+    const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o as-op" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp" data-set="${id}"><i><b style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></b></i><i><b style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></b></i></span><span>${esc(nome)}</span></button>`);
     return `<div class="as">
      <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div></div>
      <div class="as-opz">
@@ -153,7 +153,11 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
 
   if(cur==="scacchiera"){
     anteprima=new Board($("#asBoard"),{fen:FEN_PROVA,mostra:true});anteprima.last=["f1","b5"];anteprima.sel="f3";anteprima.render();
-    el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render()});
+    /* miniature dei pezzi: Cavallo bianco su casa chiara, Donna nera su casa scura, col contorno che avrebbero su questa scacchiera */
+    const contorni=()=>el.querySelectorAll(".as-pp[data-set]").forEach(p=>{const a=A.aloni(p.dataset.set),[w,b]=[...p.querySelectorAll("b")];
+      if(a.wl)w.dataset.alone=a.wl;else delete w.dataset.alone;if(a.bd)b.dataset.alone=a.bd;else delete b.dataset.alone});
+    contorni();
+    el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render();contorni()});
     el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");anteprima.render()});
     el.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{A.impostaCoordinate(b.dataset.co);segna("[data-co]",b.dataset.co,"co")});
     $("#asMosse").onclick=e=>{const on=!A.mosseLegali();A.impostaMosseLegali(on);e.currentTarget.setAttribute("aria-checked",on)};

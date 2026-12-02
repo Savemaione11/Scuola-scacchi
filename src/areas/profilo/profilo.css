@@ -129,8 +129,14 @@
 @media (hover:hover) and (pointer:fine){.as-o:hover,.as-a:hover{background:var(--tasto-su);border-color:var(--accent)}}
 .as-pz{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
 .as-pp{display:grid;grid-template-columns:repeat(3,1fr);border-radius:4px;overflow:hidden}
-.as-pp i{aspect-ratio:1;background-size:92%;background-position:center;background-repeat:no-repeat;background-color:var(--sq-light)}
+.as-pp i{aspect-ratio:1;display:grid;background-color:var(--sq-light)}
+.as-pp i>b{background-size:92%;background-position:center;background-repeat:no-repeat}
 .as-pp i:nth-child(2){background-color:var(--sq-dark)}
+/* stesso contorno dei pezzi sulla scacchiera (aloni() in core/aspetto.js, filtri in app.css): la miniatura è un contenitore
+   così max(1px,.22cqw) dà 1px come sulla scacchiera del telefono */
+.as-pp{container-type:inline-size}
+.as-pp b[data-alone="scuro"]{filter:var(--alone-scuro)}
+.as-pp b[data-alone="chiaro"]{filter:var(--alone-chiaro)}
 .as-av{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}
 .as-a{display:grid;place-items:center;padding:4px;aspect-ratio:1;border-radius:50%;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);cursor:pointer}
 .as-a .av{--av:100%}
@@ -241,7 +247,7 @@
 .as-opz .as-o svg,.as-opz .as-o .as-tw,.as-opz .as-o .as-tm{width:36px;height:36px;border-radius:5px;flex:none}
 .as-opz .as-o .as-tm{aspect-ratio:auto}
 .as-opz .as-pp{width:60px;height:30px;grid-template-columns:repeat(2,1fr);border-radius:5px;margin:3px 0;flex:none}
-.as-opz .as-pp i{background-size:90%}
+.as-opz .as-pp i>b{background-size:90%}
 .as-opz .as-o>span:last-child{width:100%;min-height:2.4em;display:flex;align-items:flex-start;justify-content:center;text-align:center;
   font-size:calc(13px*var(--k,1));line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;hyphens:manual}
 /* anteprima grande su PC (02/12): prende tutto lo spazio che avanza (fino a 480px) lasciando alla scelta

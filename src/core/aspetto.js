@@ -57,6 +57,21 @@ export const coordinate=()=>{const v=store.get("profilo.coordinate","dentro");re
 export const mosseLegali=()=>store.get("profilo.mosseLegali",true)!==false;
 export function impostaCoordinate(v){if(!COORDINATE.some(c=>c[0]===v))return;store.set("profilo.coordinate",v);applicaAspetto()}
 export function impostaMosseLegali(on){store.set("profilo.mosseLegali",!!on);applicaAspetto()}
+/* Contorno dei pezzi di un set su una scacchiera: {wl,wd,bl,bd} = "scuro" | "chiaro" | null (w/b = colore del pezzo,
+   l/d = casa chiara/scura). Lo usano la scacchiera vera (applicaAspetto) e le miniature dei pezzi in Impostazioni.
+   Contorno a contrasto per TUTTI i pezzi, uguale su tutte le case (Saverio 02/12): scuro intorno ai pezzi chiari,
+   chiaro intorno a quelli scuri, deciso dalla luminosità media del pezzo (core/pezzi-luce.json). Così lo stesso
+   pezzo ha lo stesso bordo ovunque e i pezzi tinta su tinta restano staccati dalla casa. */
+export function aloni(setId=setPezzi(),scId=scacchiera()){
+  const s=SC[scId]||SC[PREDEFINITA],set=LUCE[setId]||{},Ll=lum(s[2]),Ld=lum(s[3]),r={};
+  const media=g=>g?g.reduce((a,v,i)=>a+v*((i+.5)/16)**2,0):null;
+  for(const c of ["w","b"]){
+    const g=set[c],m=media(g),a=m==null?null:(m>=.2?"scuro":"chiaro");
+    /* se su un tipo di casa quel colore non basta (pezzo e casa a mezza tinta), lì si usa l'altro: lo spessore resta uguale */
+    for(const [q,L] of [["l",Ll],["d",Ld]])r[c+q]=a&&!siVede(g,L,a==="scuro"?0:1)?(contorno(g,L)||a):a;
+  }
+  return r;
+}
 export function applicaAspetto(){
   const s=SC[scacchiera()],h=document.documentElement,r=h.style;
   {const c=coordinate();if(c==="dentro")delete h.dataset.coord;else h.dataset.coord=c}
@@ -76,16 +91,8 @@ export function applicaAspetto(){
   {const tb=TIMBRO_ID[s[0]]||TIMBRO_GRUPPO[s[4]];if(tb)h.dataset.suono=tb;else delete h.dataset.suono}
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
-  const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
-  /* contorno a contrasto per TUTTI i pezzi, uguale su tutte le case (Saverio 02/12): scuro intorno ai pezzi chiari,
-     chiaro intorno a quelli scuri, deciso dalla luminosità media del pezzo (core/pezzi-luce.json). Così lo stesso
-     pezzo ha lo stesso bordo ovunque e i pezzi tinta su tinta restano staccati dalla casa. */
-  const media=g=>g?g.reduce((a,v,i)=>a+v*((i+.5)/16)**2,0):null;
-  for(const c of ["w","b"]){
-    const g=set[c],m=media(g),a=m==null?null:(m>=.2?"scuro":"chiaro");
-    /* se su un tipo di casa quel colore non basta (pezzo e casa a mezza tinta), lì si usa l'altro: lo spessore resta uguale */
-    for(const [q,L] of [["l",Ll],["d",Ld]]){const k="alone"+c.toUpperCase()+q,y=a&&!siVede(g,L,a==="scuro"?0:1)?(contorno(g,L)||a):a;if(y)h.dataset[k]=y;else delete h.dataset[k]}
-  }
+  const al=aloni();
+  for(const k of ["wl","wd","bl","bd"]){const n="alone"+k[0].toUpperCase()+k[1];if(al[k])h.dataset[n]=al[k];else delete h.dataset[n]}
   if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
 }
 /* Stemmi delle squadre (public/scacchiere/stemma-<id>.png, sfondo tolto; marchi delle squadre, messi su scelta
