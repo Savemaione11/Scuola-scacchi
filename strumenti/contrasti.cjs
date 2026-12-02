@@ -31,9 +31,11 @@ const SC=[...fs.readFileSync("src/core/aspetto.js","utf8").matchAll(/^\s*\["([a-
   for(const sc of SC)for(const s of SET)for(const c of ["w","b"]){
     const h=luce[s][c],Ll=lum(sc.l),Ld=lum(sc.d);
     tot++;let ok=true;const an=[];
-    for(const L of [Ll,Ld]){const x=contorno(h,L);an.push(x||"-");if(x)corretti++;if(!siVede(h,L,x==null?null:x==="scuro"?0:1))ok=false}
+    /* come in core/aspetto.js: contorno a contrasto fisso per pezzo (scuro intorno ai chiari, chiaro intorno agli scuri), uguale su tutte le case */
+    const m=h.reduce((a,v,i)=>a+v*((i+.5)/16)**2,0),x=m>=.2?"scuro":"chiaro";
+    for(const L of [Ll,Ld]){const y=siVede(h,L,x==="scuro"?0:1)?x:(contorno(h,L)||x);an.push(y);if(y!==x)corretti++;if(!siVede(h,L,y==="scuro"?0:1))ok=false}
     if(!ok)male.push(`${sc.nome} + ${s} ${c==="w"?"bianchi":"neri"} (contorno chiare/scure ${an.join("/")})`);
   }
-  console.log(`${tot} combinazioni (scacchiera × set × colore): contorno automatico su ${corretti} tipi di casa, illeggibili anche col contorno: ${male.length}`);
+  console.log(`${tot} combinazioni (scacchiera × set × colore): contorno di colore diverso dal solito su ${corretti} tipi di casa, illeggibili anche col contorno: ${male.length}`);
   male.forEach(x=>console.log("  "+x));
 })();
