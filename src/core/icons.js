@@ -30,6 +30,7 @@ export const ICONE_LINEA={
   allenamento:L('<circle class="mi-ro" cx="12" cy="12" r="8.5"/><circle class="mi-ri" cx="12" cy="12" r="4.5"/><circle class="mi-rc" cx="12" cy="12" r=".8"/>'),
   biblioteca:L('<path class="mi-l1" d="M5 4v16"/><path class="mi-l2" d="M9.5 4v16"/><path class="mi-l3" d="M14 6l4.5-1.5 2.5 14.5-4.5 1.5z"/>'),
   puzzle:L('<path class="mi-pz" d="M9 4h4v3a1.5 1.5 0 1 0 3 0V4h4v5h-3a1.5 1.5 0 1 0 0 3h3v8H4v-5h3a1.5 1.5 0 1 0 0-3H4V4z"/>'),
+  impostazioni:L('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
   profilo:L('<circle class="mi-testa" cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/>')
 };
 export const icoLinea=n=>`<span class="ni">${ICONE_LINEA[n]||""}</span>`;

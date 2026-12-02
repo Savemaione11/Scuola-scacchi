@@ -1,0 +1,102 @@
+/* ================= Testata delle sezioni (02/12) =================
+   Saverio: «il nome della sezione sempre in alto a sinistra, tutte nella stessa posizione», all'altezza del calendario di Oggi.
+   Ogni pagina principale (Oggi, Gioca, Revisione, Scuola, Allenati, Biblioteca, Profilo, Impostazioni) ha la stessa riga:
+     [icona della sezione] Titolo ............................ (eventuale riquadretto a destra)
+   alta --t-h, a --t-su dal bordo dell'area e con --t-giu prima del primo blocco. Le cose a destra (serie di giorni,
+   contatori, avanzamento) stanno dentro quella riga, così il primo blocco parte sempre alla stessa altezza.
+   Il prefisso «html body» serve a vincere le regole con !important di tema.css. */
+:root{--t-su:16px;--t-h:48px;--t-giu:20px;--t-ic:40px;--t-gap:12px;--t-fs:30px}
+@media (max-width:640px){:root{--t-su:2px;--t-h:40px;--t-giu:14px;--t-ic:32px;--t-gap:10px;--t-fs:24px}}
+
+/* la riga */
+html body :is(.og-testa,.sc-top,.al-hero,.ix-testa,.pf-tit,.im-tit,.gioca>h1){
+  box-sizing:border-box;height:var(--t-h);min-height:0;margin:var(--t-su) 0 var(--t-giu)!important;padding:0!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:var(--t-gap)!important}
+html body :is(.og-testa,.sc-top,.al-hero,.ix-testa){justify-content:space-between}
+/* il titolo */
+html body :is(.og-testa,.sc-top,.al-hero,.ix-testa) h1,html body .og-ciao h1{margin:0!important}
+html body :is(.og-testa,.sc-top,.al-hero,.ix-testa) h1,html body :is(.pf-tit,.im-tit,.gioca>h1),html body .og-ciao h1{
+  font-size:var(--t-fs)!important;line-height:1.1!important;font-weight:700;letter-spacing:-.01em;
+  display:flex;align-items:center;gap:var(--t-gap);white-space:nowrap}
+html body :is(.og-testa,.sc-top,.al-hero,.ix-testa) h1{flex:0 0 auto}
+/* l'icona accanto al titolo: stessa misura dappertutto */
+html body .h1-ic{width:var(--t-ic)!important;height:var(--t-ic)!important;margin:0!important;flex:0 0 auto;vertical-align:0}
+html body .h1-ic .ico{stroke-width:1.6}
+
+/* Oggi: il calendarietto fa da icona, largo come le altre icone */
+html body .og-testa{display:flex!important}
+html body .og-testa .og-ciao{flex:1 1 auto;min-width:0;margin:0}
+html body .og-cal{flex:0 0 auto;width:var(--t-ic)!important;height:var(--t-h);box-sizing:border-box;display:grid;grid-template-rows:auto 1fr}
+html body .og-cal span{padding:2px 0!important;font-size:10px!important;line-height:1.2!important;letter-spacing:.04em}
+html body .og-cal b{display:grid!important;place-items:center;padding:0!important;font-size:calc(var(--t-ic)*.5)!important;line-height:1!important}
+/* serie di giorni: su una riga sola, alta come la testata */
+html body .og-testa .og-serie{flex:0 0 auto;height:var(--t-h);box-sizing:border-box;padding:0 12px!important;
+  grid-template-columns:auto auto auto!important;grid-template-areas:"n t s"!important;gap:0 10px!important;align-items:center}
+html body .og-testa .og-serie-n b{font-size:24px!important}
+html body .og-testa .og-serie-t{font-size:12px!important}
+
+/* Gioca, Revisione: il titolo è già la riga; nella griglia di Revisione occupa tutta la larghezza */
+html body .gioca.rev>h1{grid-column:1/-1}
+
+/* Scuola: avanzamento a destra, nella riga */
+html body .sc-top .sc-avanz{flex:0 1 240px;min-width:0;width:auto!important;gap:4px}
+
+/* Allenati: il titolo sopra a tutto, allineato a sinistra come le altre sezioni (prima stava a destra del menu di Allenati) */
+html body .al-shell:has(.al-hero){position:relative!important;padding-top:calc(var(--t-su) + var(--t-h) + var(--t-giu))!important}
+html body .al-shell:has(.al-hero) :is(.al-main,.al-wrap){position:static!important}
+html body .al-shell .al-hero{position:absolute!important;top:0;left:0;right:0;margin-top:var(--t-su)!important}
+html body .al-hero .al-numeri{width:auto!important;flex:0 1 auto;flex-wrap:nowrap!important;margin:0!important;gap:8px!important}
+html body .al-hero .al-numeri>*{height:var(--t-h);box-sizing:border-box;padding:0 12px!important;flex:0 0 auto!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important}
+html body .al-hero .al-numeri b{font-size:20px!important;line-height:1!important}
+html body .al-hero .al-numeri span{font-size:13px!important;line-height:1.2!important}
+
+/* Biblioteca: la riga del titolo su tutta la larghezza; sotto, scorciatoie a sinistra e «Continua a leggere» a destra */
+html body .ix-top>.ix-testa{grid-column:1/-1;margin-bottom:0!important}
+html body .ix-top{row-gap:var(--t-giu)!important;margin-top:0}
+@media (min-width:641px){
+  html body .ix-top>.ix-rapidi{grid-column:1;grid-row:2}
+  html body .ix-top>.ix-cont{grid-column:2;grid-row:2/span 2}
+  html body .ix-testa .ix-cerca{flex:0 1 auto}
+}
+@media (max-width:640px){
+  /* sul telefono il tasto Cerca scende sotto il titolo: è il primo blocco */
+  html body .ix-testa:has(.ix-cerca){flex-wrap:wrap!important;height:auto;row-gap:var(--t-giu)!important}
+  html body .ix-testa:has(.ix-cerca) h1{height:var(--t-h)}
+  html body .ix-testa .ix-cerca{flex:1 1 100%;margin:0!important}
+}
+
+/* Profilo: «Profilo» come titolo della sezione; nome, foto e serie diventano il primo blocco */
+html body .pf-nome{margin:0 0 2px;font-size:calc(22px*var(--k,1));line-height:1.2}
+html body .pf-head{margin-top:0!important}
+
+/* sul telefono le cose a destra della testata si stringono */
+@media (max-width:640px){
+  html body .og-testa .og-serie{padding:0 8px!important;gap:0 6px!important}
+  html body .og-testa .og-serie-t{display:none}
+  html body .og-testa .og-sett{gap:1px!important}
+  html body .og-testa .og-sett i{width:16px}
+  html body .og-testa .og-sett i::before{width:11px;height:11px}
+  html body .og-testa .og-sett i .fiamma{width:13px;height:13px}
+  html body .og-testa .og-sett small{font-size:9px}
+  html body .al-hero .al-numeri>*{padding:0 8px!important}
+  html body .al-hero .al-numeri span{font-size:11px!important}
+  html body .al-hero .al-numeri b{font-size:17px!important}
+  html body .sc-top .sc-avanz{flex-basis:130px}
+}
+
+/* la testata sta in contenitori con spazi propri tra i blocchi (gap): qui si toglie quello spazio dal margine sotto,
+   così il primo blocco parte sempre a --t-giu dalla testata */
+html body .og>.og-testa{margin-bottom:calc(var(--t-giu) - 22px)!important}
+html body .gioca>h1{margin-bottom:calc(var(--t-giu) - 16px)!important}
+html body .prog>:is(.pf-tit,.im-tit){margin-bottom:calc(var(--t-giu) - 12px)!important}
+html body .prog>.im-tit+.im-root,html body .prog>.pf-tit+.pf-head{margin-top:0!important}
+@media (max-width:640px){
+  html body .og>.og-testa{margin-bottom:calc(var(--t-giu) - 18px)!important}
+  html body .gioca>h1{margin-bottom:var(--t-giu)!important}
+}
+/* telefoni stretti (≤360px): nella riga resta solo l'essenziale, così il titolo non si sovrappone */
+@media (max-width:360px){
+  html body .og-testa .og-sett{display:none!important}
+  html body .al-hero .al-numeri{display:none!important}
+}

@@ -14,6 +14,8 @@ import * as impostazioni from "./areas/impostazioni/index.js";
 import "./styles/tema.css";
 import "./styles/scuro.css";
 import "./styles/identita.css";
+import "./styles/testata.css";
+import "./styles/stati.css";
 import "./styles/colori.css";
 import "./styles/moto-icone.css";
 import {img3d,ICONE_3D,icoLinea,ICONE_LINEA,LENTE} from "./core/icons.js";
@@ -118,11 +120,11 @@ let osserva=null;
    Oggi ha già il calendarietto accanto al saluto. Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
 function iconaTitolo(key,sub){
   if(osserva){osserva.disconnect();osserva=null}
-  if(key==="home"||!ICONE_LINEA[key]||(sub&&!(key==="profilo"&&sub==="impostazioni")))return;
+  if(key==="home"||!ICONE_LINEA[key]||(sub&&!["profilo","impostazioni"].includes(key)))return;
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
-    if(!h1.closest(".ahead,.lhead,.pf-head")&&!h1.querySelector(".h1-ic"))h1.insertAdjacentHTML("afterbegin",`<span class="h1-ic" data-area="${key}">${ICONE_LINEA[key]}</span>`);
+    if(!h1.closest(".ahead,.lhead")&&!h1.querySelector(".h1-ic"))h1.insertAdjacentHTML("afterbegin",`<span class="h1-ic" data-area="${key}">${ICONE_LINEA[key]}</span>`);
     return true;
   };
   if(metti())return;
