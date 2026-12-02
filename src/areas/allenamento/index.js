@@ -1,6 +1,6 @@
 /* Area «Allenati» (#allenamento): solo pratica (il piano del giorno sta nella pagina Oggi). Gli esercizi sono puzzle, quindi
    Allenamento e Puzzle sono una voce sola: in cima i tuoi errori e il ripasso, poi tutti i temi su misura, puzzle del giorno
-   e test d'ingresso, poi le sei sezioni per argomento. Su PC il sottomenu sta a sinistra, su telefono è una fila di schede in alto.
+   e test d’ingresso, poi le sei sezioni per argomento. Su PC niente sottomenu (le sezioni si aprono dai riquadri), su telefono è una fila di schede in alto.
    Rotte dei vecchi Puzzle: #allenamento/allenati (su misura), /ingresso, /giorno; i vecchi #puzzle/... li reindirizza main.js.
    Progressi nelle chiavi allenamento.* (invariate). */
 import './allenamento.css';
@@ -125,7 +125,8 @@ function pagina(main, sub) {
 }
 
 /* ---------- pezzi comuni ---------- */
-const titolo = (c, testo = c.nome) => `<h1><span class="h1i al-e" aria-hidden="true">${c.emoji}</span>${esc(testo)}</h1>`;
+/* l'icona della sezione accanto al titolo, come nelle altre pagine (stessa figurina dei riquadri di Allenati) */
+const titolo = (c, testo = c.nome) => `<h1><span class="h1-ic al-h1ic" aria-hidden="true">${iconaSezione(IC_AL[c.id] || c.id)}</span>${esc(testo)}</h1>`;
 
 /* Livello medio di una sezione (sui temi provati almeno 3 volte). */
 function livelloSezione(p, cat) {
@@ -147,9 +148,10 @@ function sfidaHtml() {
   const s = +archivio.get('sfida', 0);
   return `<div class="al-seg" role="radiogroup" aria-label="Difficoltà">${SFIDE.map(x => `<button type="button" role="radio" aria-checked="${x.v === s}" data-s="${x.v}" class="${x.v === s ? 'on' : ''}">${x.nome}</button>`).join('')}</div>`;
 }
-function collegaSfida(el) {
+function collegaSfida(el, cambiata) {
   el.querySelectorAll('.al-seg [data-s]').forEach(b => b.onclick = () => {
     archivio.set('sfida', +b.dataset.s);
+    if (cambiata) cambiata();
     el.querySelectorAll('.al-seg [data-s]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
   });
 }
@@ -231,24 +233,31 @@ async function riepilogo(main) {
         <a href="#allenamento/ripasso"><b>${conta.tot}</b><span>da ripassare</span></a>
       </div></div>
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
-    <div class="al-riga due al-prima">${ESERCIZI.map(tile).join('')}</div>
-    <div class="al-pz3">
-      <div class="al-card al-big-c"><h2>Tutti i temi</h2>
+    <div class="al-eroe">
+      <div class="al-card al-big-c">
+        <a class="al-eroe-b" href="#allenamento/allenati" tabindex="-1" aria-hidden="true" hidden><div data-eroe></div></a>
+        <h2>Tutti i temi</h2>
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
-      <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
-        ${fatto ? `<p class="al-note">Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.</p>` : ''}</div>
-        <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
-      <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
-    </div>
-    <div class="al-mappa">
-      <div class="al-fasi"><span class="al-fase">Le fasi della partita</span>
-        <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
-      <div class="al-fasi"><span class="al-fase">In ogni fase</span>
-        <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
+      <div class="al-dx">
+        <div class="al-coppia">${ESERCIZI.map(tile).join('')}</div>
+        <div class="al-coppia">
+          <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
+            ${fatto ? `<p class="al-note">Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.</p>` : ''}</div>
+            <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
+          <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
+        </div>
+        <div class="al-mappa">
+          <div class="al-fasi"><span class="al-fase">Le fasi della partita</span>
+            <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
+          <div class="al-fasi"><span class="al-fase">In ogni fase</span>
+            <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
+        </div>
+      </div>
     </div>
     ${barre ? `<div class="al-card"><h2>I tuoi temi</h2>${barre}</div>` : ''}
   </section>`;
-  collegaSfida(main); collegaFen(main);
+  collegaSfida(main, () => anteprimaEroe(main)); collegaFen(main);
+  anteprimaEroe(main);
   puzzleDelGiorno().then(g => {
     const a = main.querySelector('[data-giorno]');
     if (!a || !vivo(a)) return;
@@ -261,6 +270,32 @@ async function riepilogo(main) {
     });
   });
 }
+
+/* La scacchiera del blocco «Tutti i temi»: è davvero il primo puzzle che parte con «Inizia»
+   (scelto come in sessioneUI e tenuto in «primo»), mostrato dopo la mossa dell'avversario, dal lato di chi risolve. */
+let primo = null;
+async function anteprimaEroe(main) {
+  const a = main.querySelector('.al-eroe-b'), box = a && a.querySelector('[data-eroe]');
+  if (!box) return;
+  const sfida = +archivio.get('sfida', 0), turno = ++anteprimaEroe.n;
+  let pz = null;
+  try {
+    const p = leggiProfilo(), indice = await caricaIndice();
+    const disp = Object.keys(indice).filter(t => TEMI[t]);
+    if (disp.length) pz = await prossimoPuzzle(p, scegliTema(p, disp) || disp[0], leggiVisti(), undefined, sfida);
+  } catch (e) { pz = null; }
+  if (!vivo(box) || turno !== anteprimaEroe.n) return;
+  if (!pz) { primo = null; a.hidden = true; return; }
+  primo = { pz, sfida };
+  const [{ Chess }, { Board }] = await Promise.all([import('chess.js'), import('../../core/board.js')]);
+  if (!vivo(box) || turno !== anteprimaEroe.n) return;
+  const g = new Chess(pz.fen); let last = null;
+  if (!pz.subito) { const m = pz.mosse[0]; const x = g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); if (x) last = [x.from, x.to]; }
+  box.innerHTML = ''; box.className = 'boardbox';
+  const b = new Board(box, { fen: g.fen(), orient: g.turn() }); b.last = last; b.interactive = false; b.render();
+  a.hidden = false;
+}
+anteprimaEroe.n = 0;
 
 /* ---------- pagina di una sezione ---------- */
 async function paginaSezione(main, cat) {
@@ -395,6 +430,9 @@ async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzl
         try { const g2 = (await caricaTema((pz.temi || [])[0], pz.r)).find(x => x.id === pz.gemello); if (g2) pz = { ...g2, id: pz.id }; } catch (e) { /* si ripassa l'originale */ }
       }
     }
+    /* «Tutti i temi» dal riepilogo: si comincia dal puzzle mostrato sulla scacchiera grande */
+    if (!pz && !soloRipasso && !scelti && primo && primo.sfida === +archivio.get('sfida', 0) && !visti.includes(primo.pz.id)) pz = primo.pz;
+    primo = null;
     if (!pz && !soloRipasso) {
       const lista = scelti || disponibili;
       const tema = lista.length === 1 ? lista[0] : scegliTema(p, lista) || lista[0];

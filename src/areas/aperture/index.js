@@ -208,7 +208,7 @@ function vistaRepertorio(box,cat){
 /* ---------- Ripasso mossa per mossa ---------- */
 function vistaRipasso(box,cat,tutto){
   const rep=R.leggi();
-  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto vuoto"><span class="ve" aria-hidden="true">⭐</span><p>Nessuna linea preferita. <a href="#biblioteca/preferiti">Scegli le tue aperture</a>.</p></div>`;return}
+  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto vuoto"><p>Nessuna linea preferita. <a href="#biblioteca/preferiti">Scegli le tue aperture</a>.</p></div>`;return}
   let carte=store.get(KC,{});
   const ora=Date.now();
   const dovuteDi=l=>R.mosseUtente(l).filter(x=>S.scaduta(carte[l.colore+"|"+x.epd],ora)).length;
