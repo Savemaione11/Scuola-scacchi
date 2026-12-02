@@ -69,6 +69,8 @@ export function componiSessione(minuti,{lezioneFinita=false,passo=0,unita={id:'i
   return blocchi;
 }
 
+const STATO="scuola.aperti",PC=matchMedia('(min-width:901px)');
+const FRECCIA=`<svg class="pc-fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+' minuti'}));
 
@@ -114,9 +116,20 @@ function renderMap(app){
     const verifica=!haVerifica(c)?'':bl?`<p class="vf muted">Si sblocca superando la <a href="#scuola/verifica-${prec.n}">verifica del capitolo ${prec.n}</a>.</p>`
       :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} domande dalle lezioni, da ${Math.ceil(QUESTE*SOGLIA)} giuste${succ?` per sbloccare il capitolo ${succ.n}`:' per completare il percorso'}${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
-    return `<section class="tp${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}" style="--pc:${col}" id="cap-${c.n}">
-      <header class="pc-h"><span class="pc-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span><span class="pc-tt"><small>Capitolo ${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></span><b class="pc-c">${ok}/${c.u.length}</b></header>
+    const ap=aperto(c.n,c.n===qui);
+    return `<section class="tp${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}${ap?'':' chiuso'}" style="--pc:${col}" id="cap-${c.n}">
+      <header class="pc-h" data-ap="${c.n}" aria-expanded="${ap}"><span class="pc-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span><span class="pc-tt"><small>Capitolo ${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></span><b class="pc-c">${ok}/${c.u.length}</b>${FRECCIA}</header>
       <div class="sc-pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl,col)).join('')}</ol></div>${verifica}</section>`;
+  };
+  /* Su PC la pagina è compatta: aperto solo il capitolo in corso; fatti e sbloccati chiusi in una riga,
+     quelli ancora bloccati raccolti in un'unica tendina. Le scelte di chi apre e chiude restano salvate. */
+  const qui=prossima?prossima.cap:verificaPronta(progress)?verificaPronta(progress).cap:0;
+  const salvati=store.get(STATO,{}),aperto=(k,d)=>k in salvati?!!salvati[k]:d;
+  const chiusi=CAPITOLI.filter(c=>!sbloccato(c,progress));
+  const gruppo=()=>{
+    const a=chiusi[0].n,z=chiusi[chiusi.length-1].n,lez=chiusi.reduce((t,c)=>t+c.u.length,0),ap=aperto('bloccati',false);
+    return `<div class="tp-gr${ap?'':' chiuso'}"><header class="tp-gh" data-ap="bloccati" aria-expanded="${ap}"><span class="pc-n">${LUCCHETTO}</span><span class="pc-tt"><small>${a===z?'Capitolo '+a:`Capitoli ${a}–${z}`}</small><h3>Da sbloccare</h3></span><b class="pc-c">${lez} lezioni</b>${FRECCIA}</header>
+      <div class="tp-gl">${chiusi.map(capitolo).join('')}</div></div>`;
   };
   app.innerHTML=`<section class="sc-top"><h1>Scuola</h1>
     <div class="sc-avanz"><span class="cap-bar"><i style="width:${done/tot*100}%"></i></span><span><b>${done}/${tot}</b> lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?'o':'i'} oggi</a>`:''}</span></div></section>
@@ -125,8 +138,15 @@ function renderMap(app){
     :verificaPronta(progress)?(v=>`<a class="sc-next" href="#scuola/${v.id}"><span class="sc-k">Capitolo ${v.cap}, ${v.capitolo}</span>
      <span class="sc-tt"><b>${v.titolo}</b></span><span class="btn pri big">Inizia &rarr;</span></a>`)(verificaPronta(progress))
     :`<div class="sc-next fine"><b>Hai completato tutte le lezioni.</b></div>`}
-   <div class="caps percorso">${CAPITOLI.map(capitolo).join('')}</div>`;
+   <div class="caps percorso">${CAPITOLI.filter(c=>sbloccato(c,progress)).map(capitolo).join('')}${chiusi.length?gruppo():''}</div>`;
+  /* su PC i capitoli si aprono e chiudono toccando la testata; sul telefono restano sempre aperti */
+  app.querySelectorAll('[data-ap]').forEach(h=>{
+    h.tabIndex=0;h.setAttribute('role','button');
+    const gira=()=>{if(!PC.matches)return;const box=h.parentElement,ap=box.classList.toggle('chiuso')===false;
+      h.setAttribute('aria-expanded',ap);const st=store.get(STATO,{});st[h.dataset.ap]=ap;store.set(STATO,st)};
+    h.onclick=gira;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gira()}};
+  });
   /* si apre sul punto del percorso dove sei arrivato */
-  const qui=app.querySelector('.nd.next');
-  if(qui&&done>0)requestAnimationFrame(()=>qui.scrollIntoView({block:'center'}));
+  const inCorso=app.querySelector('.nd.next');
+  if(inCorso&&done>0&&!PC.matches)requestAnimationFrame(()=>inCorso.scrollIntoView({block:'center'}));
 }
