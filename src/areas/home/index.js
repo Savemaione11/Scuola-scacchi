@@ -15,7 +15,7 @@ import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
 import {partiteGiocate} from "../gioca/api.js";
 import {testFatto,puzzleDelGiorno as caricaGiorno} from "../allenamento/api.js";
-import {apriGiorno,statoGiorno,seguiGiorno} from "../allenamento/giorno.js";
+import {apriGiorno,statoGiorno,seguiGiorno,turnoHtml} from "../allenamento/giorno.js";
 import {pianoPersonale,segnaPasso} from "./piano.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
@@ -150,12 +150,11 @@ async function puzzleDelGiorno(box){
   const turno=new Chess(g.pz.fen).turn();
   /* difficoltà come caselline (le stesse del capitolo nel blocco blu): il livello viene dal punteggio del puzzle */
   const liv=LIVELLI.indexOf(g.pz.r);
-  box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2></div>
+  /* chi muove (pallino pieno, come in Revisione) sta sulla riga del titolo; il tema del puzzle non si dice prima */
+  box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2><span class="turn og-pzm" id="hmPm"></span></div>
    <div class="og-pzc">
     <div class="og-pzb" aria-hidden="true"><div class="boardbox" id="hmPb"></div></div>
     <div class="og-pzt">
-     <p id="hmPm"></p>
-     <p class="og-pzn">${esc(g.nome)}</p>
      ${liv>=0?`<span class="og-case og-pzl" title="Difficoltà ${liv+1} di ${LIVELLI.length}" role="img" aria-label="Difficoltà ${liv+1} di ${LIVELLI.length}">${LIVELLI.map((_,i)=>`<i${i<=liv?' class="on"':""}></i>`).join("")}</span>`:""}
      <p class="og-pzx" id="hmPx" hidden></p>
      <button type="button" class="btn pri" id="hmPg" aria-describedby="hmPm"></button>
@@ -172,7 +171,7 @@ async function puzzleDelGiorno(box){
   const msg=box.querySelector("#hmPm"),tasto=box.querySelector("#hmPg");
   const stato=()=>{
     const f=g.fatto,s=statoGiorno(g,turno);box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
-    msg.innerHTML=!f?`Muove il <b>${turno==="w"?"Bianco":"Nero"}</b>`:`<b class="pzg-stato ${s.cls}">${s.testo}</b>`;
+    msg.innerHTML=!f?turnoHtml(turno):`<b class="pzg-stato ${s.cls}">${s.testo}</b>`;
     tasto.textContent=f?"Rigioca":"Gioca";
     /* dopo averlo giocato, accanto alla scacchiera c'è la spiegazione: prende lo spazio fino al tasto */
     spieg.hidden=!(f&&g.pz.spiegazione);

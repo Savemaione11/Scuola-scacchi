@@ -27,6 +27,8 @@ export const statoGiorno = (g, turno) => {
   const f = g.fatto;
   return f ? { cls: f.ok ? 'ok' : 'ko', testo: f.ok ? 'Risolto' : 'Da rivedere' } : { cls: '', testo: `Muove il ${turno === 'w' ? 'Bianco' : 'Nero'}` };
 };
+/* chi muove con il pallino pieno del suo colore, come in Revisione (stessi colori fissi in chiaro e in scuro) */
+export const turnoHtml = t => `<i style="background:${t === 'w' ? '#fbfaf6' : '#1b1d1c'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`;
 /* chiama `fn(g)` a ogni cambio di stato finché `el` resta nella pagina */
 export function seguiGiorno(el, g, fn) {
   let visto = JSON.stringify(g.fatto);
@@ -47,7 +49,7 @@ export function apriGiorno(g, { chiuso } = {}) {
   const ov = document.createElement('div');
   ov.className = 'pzg-ov';
   ov.innerHTML = `<div class="pzg-fin" role="dialog" aria-modal="true" aria-labelledby="pzgT">
-    <div class="pzg-testa"><h2 id="pzgT">Puzzle del giorno</h2>
+    <div class="pzg-testa"><h2 id="pzgT">Puzzle del giorno</h2><span class="turn pzg-turno" data-gturno></span>
     <button type="button" class="pzg-x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="pzg-corpo" data-area></div></div>`;
   document.body.appendChild(ov);
@@ -66,7 +68,9 @@ export function apriGiorno(g, { chiuso } = {}) {
   addEventListener('hashchange', chiudi);
   ov.addEventListener('pointerdown', e => { if (e.target === ov) chiudi(); });
   ov.querySelector('.pzg-x').onclick = chiudi;
+  /* chi muove sta accanto al titolo della finestra, al posto di «Tocca a te» e della riga sotto la scacchiera */
   ferma = giocaPuzzle(ov.querySelector('[data-area]'), g.pz, {
+    turno: ov.querySelector('[data-gturno]'),
     etichetta: new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' }),
     fine: r => {
       chiudiGiorno(g, r);

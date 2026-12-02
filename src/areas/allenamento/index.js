@@ -16,7 +16,7 @@ import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
-import { chiudiGiorno, apriGiorno, statoGiorno, seguiGiorno } from './giorno.js';
+import { chiudiGiorno, apriGiorno, statoGiorno, seguiGiorno, turnoHtml } from './giorno.js';
 import { CATEGORIE, ESERCIZI, PUZZLE, indietroHtml, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
 import * as R from '../aperture/repertorio.js';
@@ -315,7 +315,7 @@ async function riepilogo(main) {
         if (u) { const m = b.game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); if (m) b.last = [m.from, m.to]; }
         b.interactive = false; b.render();
         const s = statoGiorno(g, turno);
-        txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls;
+        if (g.fatto) { txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls; } else { txt.innerHTML = turnoHtml(turno); txt.className = 'turn'; }
       };
       disegna();
       seguiGiorno(a, g, disegna);
