@@ -32,7 +32,7 @@ assert.equal(scegliTema(p, ['fork', 'pin'], () => 0.5), 'pin');
 // Test d'ingresso: un giocatore da ~1500 viene stimato entro ±200
 function simula(vero) {
   const t = ing.nuovoTest();
-  while (!ing.finito(t)) { const att = 1 / (1 + 10 ** ((t.r - vero) / 400)); ing.rispondi(t, { esito: Math.random() < att ? 1 : 0, rating: t.r }); }
+  while (!ing.finito(t)) { ing.rispondi(t, { esito: Math.random() < (1 / (1 + 10 ** ((t.chiedi - vero) / 400))) ? 1 : 0, rating: t.chiedi }); }
   return t.r;
 }
 for (const vero of [700, 1200, 1500, 1900]) {
@@ -41,6 +41,13 @@ for (const vero of [700, 1200, 1500, 1900]) {
   console.log('vero', vero, 'stimato', Math.round(m));
 }
 assert.equal(ing.livelloPercorso(1550), 4);
+// partenza dal benvenuto, temi mescolati, un errore iniziale non blocca chi è forte
+assert.equal(ing.nuovoTest('gioco').r, 1300);
+assert.deepEqual([...ing.nuovoTest('regole').ordine].sort(), [...ing.TEMI_TEST].sort());
+{ const t = ing.nuovoTest('regole'); ing.rispondi(t, { esito: 0, rating: t.chiedi });
+  for (let i = 1; i < ing.DOMANDE; i++) ing.rispondi(t, { esito: 1, rating: t.chiedi });
+  assert.ok(t.r >= 1700, `dopo un errore e 11 giuste: ${t.r}`); }
+{ const t = ing.nuovoTest('nuovo'); ing.rispondi(t, { esito: 0, rating: t.chiedi }); assert.ok(ing.TEMI_FACILI.includes(ing.prossimoTema(t))); }
 
 // Selezione e ripassi
 const el = [900, 1000, 1100, 1300].map((r, i) => leggiRiga(['id' + i, 'fen', 'e2e4 e7e5', r, 'fork pin']));

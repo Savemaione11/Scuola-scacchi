@@ -353,7 +353,7 @@ async function ingressoUI(el) {
   /* il test si salva a ogni risposta: se si esce (o il telefono ricarica la pagina) riparte dalla domanda in corso */
   const salvato = archivio.get('ingressoInCorso', null);
   const ripresa = salvato && salvato.t && salvato.t.fatte > 0 && salvato.t.fatte < ing.DOMANDE;
-  const t = ripresa ? salvato.t : ing.nuovoTest(); const visti = new Set(ripresa ? salvato.visti : []); const esiti = ripresa ? salvato.esiti.slice() : [];
+  const t = ripresa ? salvato.t : ing.nuovoTest(store.get('profilo.esperienza', null)); const visti = new Set(ripresa ? salvato.visti : []); const esiti = ripresa ? salvato.esiti.slice() : [];
   const salvaInCorso = () => archivio.set('ingressoInCorso', { t, visti: [...visti], esiti });
   el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#puzzle">&larr; Puzzle</a><h1>Test d’ingresso</h1></div>
     <div class="al-prog" data-prog></div>${ripresa ? `<p class="al-note">Riprendi dalla domanda ${t.fatte + 1}. <a href="#puzzle/ingresso" data-da-capo>Ricomincia da capo</a></p>` : ''}<div data-area></div></section>`;
@@ -363,8 +363,8 @@ async function ingressoUI(el) {
   async function prossima() {
     barra();
     if (ing.finito(t)) return risultato();
-    let tema = temi[t.fatte % temi.length], pz = piuVicino(await caricaTema(tema), t.r, visti);
-    if (!pz) for (const alt of temi) { pz = piuVicino(await caricaTema(alt), t.r, visti); if (pz) { tema = alt; break; } }
+    let tema = ing.prossimoTema(t, temi), pz = piuVicino(await caricaTema(tema), t.chiedi ?? t.r, visti);
+    if (!pz) for (const alt of temi) { pz = piuVicino(await caricaTema(alt), t.chiedi ?? t.r, visti); if (pz) { tema = alt; break; } }
     if (!pz) return risultato();
     if (!vivo(area)) return;
     visti.add(pz.id);
