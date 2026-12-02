@@ -69,13 +69,13 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
 function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   const ev=D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sE=trovaSezione(ev.sez),diaE=(blocchi(ev.spiegazione).find(b=>b.t==="dia")||{}).x;
-  const riga=(h,t,d,n,x="",ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span><span class="ix-n">${n}${x}</span></a>`;
+  const riga=(h,t,d,ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span></a>`;
   const main=guscio(el,D,"home",`
    <header class="ix-testa"><h1>Biblioteca</h1>
     <button type="button" class="rc-apri ix-cerca">${LENTE}<span>Cerca o fai una domanda</span></button>
     <p class="ix-conta">${D.A.length} argomenti in ${SEZIONI.length} sezioni, più ${D.partite.length} partite dei maestri${st.length?` · ${st.length} studiati`:""}</p>
    </header>
-   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/partite">${iconaSezione("maestri")}<span>Partite dei maestri</span></a><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a></nav>
+   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a></nav>
    <div id="scaffali" class="ix">
     <a class="ix-ev" href="#biblioteca/a/${ev.id}">
      ${diaE?`<div class="ix-evb" aria-hidden="true">${svgPosizione(diaE.fen,null,diaE.lato)}</div>`:""}
@@ -83,10 +83,8 @@ function panoramica(el,D){
     </a>
     <p class="ix-k ix-pk">Sezioni</p>
     <nav class="ix-lista" aria-label="Sezioni">
-     ${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return riga("#biblioteca/s/"+s.id,s.nome,s.d,n,f?` <small>${f} studiati</small>`:"",iconaSezione(s.id))}).join("")}
-     ${riga("#biblioteca/partite","Partite dei maestri","Le partite più belle, dai romantici a oggi, per epoca e per tema; puoi anche indovinare le mosse.",D.partite.length," <small>partite</small>",iconaSezione("maestri"))}
-     ${riga("#biblioteca/salvati","I miei argomenti","Salvati, recenti e studiati.",salvati().length||"","",iconaSezione("salvati"))}
-     ${riga("#biblioteca/preferiti","Aperture preferite","Le linee da sapere a memoria.",lineePreferite()||"",lineePreferite()?" <small>linee</small>":"",iconaSezione("preferiti"))}
+     ${SEZIONI.map(s=>riga("#biblioteca/s/"+s.id,s.nome,s.b,iconaSezione(s.id))).join("")}
+     ${riga("#biblioteca/partite","Partite dei maestri","Dai romantici a oggi",iconaSezione("maestri"))}
     </nav>
    </div>`,{striscia:false,indice:true});
   animaSchede(main,D);
