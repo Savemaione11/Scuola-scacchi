@@ -1,4 +1,6 @@
-/* Area «Aperture»: galleria per tipologia, schede dettagliate, explorer, preferiti e ripasso. */
+/* Area «Aperture» dell'Allenamento: solo Esplora (albero completo del catalogo) e il ripasso delle linee preferite.
+   Le spiegazioni delle aperture stanno nelle voci della Biblioteca; l'elenco dei preferiti in #biblioteca/preferiti
+   (montaPreferiti). I vecchi indirizzi #aperture/scheda/<id> e #aperture/preferiti portano lì. */
 import {Chess} from "chess.js";
 import {Board} from "../../core/board.js";
 import {store} from "../../core/store.js";
@@ -52,160 +54,42 @@ async function schede(){
 }
 
 const AIUTO={
-  "":"Scegli con quale colore giochi e apri la scheda di un'apertura: trovi l'idea, perché sceglierla, i punti di forza e deboli e la partita spiegata mossa per mossa. Dal pulsante «Aggiungi ai preferiti» la salvi per ripassarla.",
-  esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo. Con la ricerca vai dritto a una variante. Dal pulsante «Aggiungi ai preferiti» salvi la linea.",
-  preferiti:"I preferiti sono l'elenco delle linee che vuoi sapere a memoria. In ogni posizione tengono una sola mossa tua. Aggiungi linee dalle schede o da Esplora, poi premi «Ripassa ora» per allenarti.",
+  esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo e, lungo la linea principale, ogni mossa ha la sua spiegazione. Con la ricerca vai dritto a una variante. Dal pulsante «Aggiungi ai preferiti» salvi la linea: la ritrovi in Biblioteca › Aperture preferite.",
   ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa dei preferiti. Ogni tanto l'avversario esce dalla tua linea con un'altra mossa nota: allora la risposta la trovi tu e Stockfish la giudica (e puoi aggiungerla ai preferiti). Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
 };
 export function mount(root,ctx){
   el=root;
   const [vista0,arg]=(ctx.sub||"").split("/");
-  const vista=vista0==="repertorio"?"preferiti":vista0;
-  /* dentro una scheda restano solo il titolo dell'apertura e «Indietro»: tab e intestazione tornano nelle liste */
-  el.innerHTML=vista==="scheda"?`<section><div id="ap"><p class="lead carica">Carico l'apertura…</p></div></section>`:`<section><h1>Aperture</h1>
-    <nav class="ap-tabs">${[["","Scopri"],["esplora","Esplora"],["preferiti","Preferiti"]].map(([v,t])=>`<a href="#aperture${v?"/"+v:""}" class="${(vista||"")===v||(v==="preferiti"&&vista==="ripasso")?"on":""}">${t}</a>`).join("")}</nav>
-    ${AIUTO[vista||""]?`<details class="info"><summary>Come funziona</summary><div><p>${AIUTO[vista||""]}</p></div></details>`:""}
+  /* le schede e l'elenco dei preferiti sono passati in Biblioteca */
+  if(vista0==="scheda"){location.replace(arg?"#biblioteca/a/ap-"+encodeURIComponent(arg):"#aperture");return}
+  if(vista0==="preferiti"||vista0==="repertorio"){location.replace("#biblioteca/preferiti");return}
+  const vista=vista0==="ripasso"?"ripasso":"esplora";
+  el.innerHTML=`<section>${vista==="ripasso"?`<div class="ap-barra"><a class="back" href="#biblioteca/preferiti">&larr; Aperture preferite</a><h1 class="ap-mtit">Ripasso delle aperture</h1><span></span></div>`:`<h1>Esplora le aperture</h1>`}
+    ${AIUTO[vista]?`<details class="info"><summary>Come funziona</summary><div><p>${AIUTO[vista]}</p></div></details>`:""}
     <div id="ap"><p class="lead carica">Carico le aperture…</p></div></section>`;
   const box=el.querySelector("#ap");
   Promise.all([caricaCatalogo(),schede()]).then(([cat,sc])=>{
     if(!el)return;
     cat.schede=sc.schede;
-    if(vista==="scheda")vistaScheda(box,cat,sc,arg);
-    else if(vista==="esplora")vistaEsplora(box,cat,arg);
-    else if(vista==="preferiti"||vista==="repertorio")vistaRepertorio(box,cat);
-    else if(vista==="ripasso")vistaRipasso(box,cat,arg==="tutto");
-    else vistaScopri(box,cat,sc);
+    if(vista==="ripasso")vistaRipasso(box,cat,arg==="tutto");
+    else vistaEsplora(box,cat,vista0==="esplora"?arg:"");
   }).catch(e=>{box.innerHTML=`<p class="lead">Non riesco a caricare i dati delle aperture (${esc(e.message)}). Controlla la connessione e ricarica.</p>`});
 }
+/** Elenco dei preferiti dentro un'altra pagina (Biblioteca). Restituisce la funzione di pulizia. */
+export function montaPreferiti(box){
+  el=box;
+  box.innerHTML=`<p class="lead carica">Carico i preferiti…</p>`;
+  Promise.all([caricaCatalogo(),schede()]).then(([cat,sc])=>{if(el!==box)return;cat.schede=sc.schede;vistaRepertorio(box,cat)})
+    .catch(e=>{box.innerHTML=`<p class="lead">Non riesco a caricare i dati delle aperture (${esc(e.message)}). Controlla la connessione e ricarica.</p>`});
+  return unmount;
+}
+/** Aggiunge una linea ai preferiti e scrive l'esito in fb (usato dalle voci della Biblioteca). */
+export function aggiungiPreferito(fb,col,mosse,nome){const rep=R.leggi();const r=R.aggiungi(rep,{colore:col,mosse,nome});esito(fb,r,rep,col,mosse,nome);return r}
 export function unmount(){timers.forEach(clearTimeout);timers=[];if(motore){motore.chiudi();motore=null};if(keyH)window.removeEventListener("keydown",keyH);keyH=null;el=null}
 
-/* ---------- Scopri: due sezioni separate, «Con il Bianco» e «Con il Nero» ---------- */
 /* Aperture che si giocano con il Nero (difese e sistemi da Nero); tutte le altre sono con il Bianco. */
 const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko","najdorf","drago","marshall","berlinese","winawer","indiana_re_classica","leningrado","grunfeld_cambi","nimzo_rubinstein","gdd_accettato","caro_avanzamento"]);
-const colDi=s=>CON_IL_NERO.has(s.id)?"b":"w";
-function vistaScopri(box,cat,sc){
-  const KS="aperture.scopri.colore";
-  let col=store.get(KS,"w")==="b"?"b":"w";
-  box.innerHTML=`<div class="ap-seg" role="tablist" aria-label="Colore">
-      <button type="button" role="tab" data-c="w"><span class="ap-pz w" aria-hidden="true"></span>Con il Bianco<small></small></button>
-      <button type="button" role="tab" data-c="b"><span class="ap-pz b" aria-hidden="true"></span>Con il Nero<small></small></button>
-    </div>
-    <div id="scc"></div>
-    <p class="ap-nota">Non trovi la tua? In <a href="#aperture/esplora">Esplora</a> ci sono tutte le ${cat.voci.length.toLocaleString("it")} varianti del catalogo, con il nome italiano.</p>`;
-  box.querySelectorAll(".ap-seg button").forEach(b=>{b.querySelector("small").textContent=sc.schede.filter(x=>colDi(x)===b.dataset.c).length+" aperture"});
-  const disegna=()=>{
-    box.querySelectorAll(".ap-seg button").forEach(b=>{const on=b.dataset.c===col;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
-    const mie=sc.schede.filter(x=>colDi(x)===col);
-    const cats=Object.entries(sc.categorie).filter(([k])=>mie.some(x=>x.cat===k));
-    const dest=box.querySelector("#scc");
-    dest.innerHTML=`<div class="ap-filtri"><span class="ap-fl">Tipologia</span>${scelta("flt",[["","Tutte le tipologie"],...cats].map(([k,t])=>({v:k,nome:t})),"")}</div>
-    ${cats.map(([k,t])=>{
-      const l=mie.filter(x=>x.cat===k);
-      return `<section class="ap-cat" data-k="${k}"><h2>${t}</h2><p class="ap-catd">${DESCR[k]||""}</p><div class="ap-griglia">${l.map(x=>`
-        <a class="ap-card" href="#aperture/scheda/${x.id}">
-          <div class="ap-mini" data-m="${esc(x.m)}"></div>
-          <div class="ap-cbody"><b>${esc(x.t)}</b>${x.slogan?`<span class="ap-slogan">${esc(x.slogan)}</span>`:""}<span class="ap-cm">${testoMosse(x.m.split(" "))}</span>
-          <span class="ap-tags">${x.approfondisce?`<i class="ap-appr">Approfondimento</i>`:""}${x.stile.map(y=>`<i>${esc(y)}</i>`).join("")}<i class="ap-diff" title="Difficoltà">${"●".repeat(x.diff)}${"○".repeat(3-x.diff)}</i></span></div></a>`).join("")}</div></section>`}).join("")}`;
-    dest.querySelectorAll(".ap-mini").forEach(m=>{const r=replay(m.dataset.m.split(" "));const b=new Board(m,{fen:r.g.fen(),orient:col});b.last=r.last;b.render()});
-    dest.querySelector("#flt").addEventListener("change",e=>{const k=e.currentTarget.dataset.v;
-      dest.querySelectorAll(".ap-cat").forEach(x=>x.hidden=!!k&&x.dataset.k!==k)});
-  };
-  box.querySelector(".ap-seg").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b||b.dataset.c===col)return;col=b.dataset.c;store.set(KS,col);disegna()};
-  disegna();
-}
-const DESCR={
-  aperte:"1.e4 e5: entrambi occupano il centro con il pedone di Re. Partite aperte, sviluppo rapido e tattica.",
-  semiaperte:"1.e4 con una risposta diversa da 1...e5: il Nero crea squilibrio fin dalla prima mossa.",
-  chiuse:"1.d4 d5: lotta lenta per il centro, piani strategici e strutture di pedoni.",
-  indiane:"1.d4 Cf6: il Nero controlla il centro con i pezzi e lo attacca più tardi.",
-  gambetti:"Si offre materiale in cambio di sviluppo, iniziativa e attacco.",
-  fianco:"Il centro si controlla da lontano, con pedoni laterali e fianchetti."
-};
-
-/* ---------- Scheda di un'apertura ---------- */
-function vistaScheda(box,cat,sc,id){
-  const s=sc.schede.find(x=>x.id===id);
-  if(!s){box.innerHTML=`<p class="lead">Scheda non trovata. <a href="#aperture">Torna alle aperture</a>.</p>`;return}
-  const princ=s.m.split(" ");
-  const nomeCat=sc.categorie[s.cat];
-  const fig=sc.schede.filter(x=>x.approfondisce===s.id);
-  const lista=v=>`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  const righe=(a,cl)=>a.map((v,i)=>`<div class="ap-var ${cl}"><b>${esc(v.t)}</b><span class="ap-cm">${testoMosse(v.m.split(" "))}</span><span>${esc(v.d)}</span><button type="button" class="ap-vedi" data-g="${cl?"t":"v"}${i}">Vedi sulla scacchiera</button></div>`).join("");
-  /* se la Biblioteca ha l'articolo completo di questa apertura, si offre il collegamento */
-  const cercaArticolo=()=>fetch(BASE+"dati/biblioteca/argomenti.json").then(r=>r.json()).then(L=>{const a=L.find(x=>x.apertura===s.id);const p=box.querySelector("#apBib");
-    if(a&&p){p.innerHTML=`<a href="#biblioteca/a/${a.id}">Studiala a fondo in Biblioteca: idee, piani, strutture ed errori tipici &rarr;</a>`;p.hidden=false}}).catch(()=>{});
-  box.innerHTML=`<div class="ap-barra"><a class="back" href="#aperture">&larr; Indietro</a><h1 class="ap-mtit">${esc(s.t)}</h1><span></span></div><div class="lesson ap-scheda"><div class="ap-sticky"><div class="boardbox" id="bd"></div>
-     <div class="underboard"><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><button class="btn" id="pp" aria-label="Pausa" hidden>&#10074;&#10074;</button><button class="btn" id="pf" aria-label="Mossa avanti">&rarr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div>
-     <div class="ap-riga2">${scelta("lsel",[{v:"",nome:"Linea principale"},...s.varianti.map((v,i)=>({v:"v"+i,nome:v.t,gruppo:"Varianti"})),...s.trappole.map((v,i)=>({v:"t"+i,nome:v.t,gruppo:"Trappole"}))],"")}
-       <button type="button" class="ap-stella" id="rp" aria-pressed="false" aria-label="Aggiungi ai preferiti" title="Aggiungi ai preferiti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></div></div>
-   <div class="panel ap-idea">
-     <div class="ap-top"><div class="comment ap-spiega" id="sp"></div><div id="fb"></div>
-       <div class="ap-tabs2" role="tablist">${[["pan","Panoramica"],["piani","Piani"],["str","Struttura"],["var","Varianti ("+s.varianti.length+")"],...(s.trappole.length?[["trap","Trappole ("+s.trappole.length+")"]]:[]),...(fig.length?[["app","Approfondimenti ("+fig.length+")"]]:[])].map(([k,t],i)=>`<button type="button" role="tab" data-t="${k}" class="${i?"":"on"}">${t}</button>`).join("")}</div></div>
-     <section class="ap-tp" data-p="pan">
-       <span class="kind">${esc(nomeCat)}</span>
-       ${s.slogan?`<p class="ap-slogan grande">${esc(s.slogan)}</p>`:""}
-       <p class="ap-cm">${testoMosse(princ)}</p>
-       <span class="ap-tags">${s.stile.map(x=>`<i>${esc(x)}</i>`).join("")}<i class="ap-diff">Difficoltà ${"●".repeat(s.diff)}${"○".repeat(3-s.diff)}</i></span>
-       <p class="ap-nota" id="apBib" hidden></p>
-       <h3 class="ap-h">In breve</h3><p>${esc(s.idea)}</p>
-       ${s.perche?`<h3 class="ap-h">Perché sceglierla</h3><p>${esc(s.perche)}</p>`:""}
-       ${s.forza?`<div class="ap-pro"><div class="pro"><h3>Punti di forza</h3>${lista(s.forza)}</div><div class="contro"><h3>Punti deboli</h3>${lista(s.deboli)}</div></div>`:""}
-       <div class="callout"><b>Per chi è.</b> ${esc(s.per)}</div>
-       ${s.celebri?`<p class="ap-nota">${esc(s.celebri)}</p>`:""}
-       ${s.approfondisce?`<p class="ap-nota"><a href="#aperture/scheda/${s.approfondisce}">&larr; Torna alla scheda generale: ${esc((sc.schede.find(x=>x.id===s.approfondisce)||{}).t||"")}</a></p>`:""}
-     </section>
-     <section class="ap-tp" data-p="piani" hidden><div class="ap-due"><div><h3>Con il Bianco</h3>${lista(s.bianco)}</div><div><h3>Con il Nero</h3>${lista(s.nero)}</div></div></section>
-     <section class="ap-tp" data-p="str" hidden><h3 class="ap-h">Struttura tipica</h3><p>${esc(s.strutture)}</p></section>
-     <section class="ap-tp" data-p="var" hidden><div class="ap-righe">${righe(s.varianti,"")}</div></section>
-     ${s.trappole.length?`<section class="ap-tp" data-p="trap" hidden><div class="ap-righe">${righe(s.trappole,"trap")}</div></section>`:""}
-     ${fig.length?`<section class="ap-tp" data-p="app" hidden><div class="ap-righe">${fig.map(x=>`<a class="ap-var" href="#aperture/scheda/${x.id}"><b>${esc(x.t)}</b><span>${esc(x.slogan||"")}</span></a>`).join("")}</div></section>`:""}
-   </div></div>`;
-  const apri=k=>{box.querySelectorAll(".ap-tabs2 button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));box.querySelectorAll(".ap-tp").forEach(x=>x.hidden=x.dataset.p!==k)};
-  box.querySelectorAll(".ap-tabs2 button").forEach(b=>b.onclick=()=>apri(b.dataset.t));
-  cercaArticolo();
-  const board=new Board(box.querySelector("#bd"),{});
-  let linea=princ,ply=s.spiega?0:princ.length,titolo="Linea principale",desc="";
-  const trova=g=>g[0]==="v"?s.varianti[+g.slice(1)]:s.trappole[+g.slice(1)];
-  let draw=function(){
-    const {g,last}=replay(linea,ply);board.setFen(g.fen());board.last=last;board.render();
-    const sp=box.querySelector("#sp");
-    if(linea===princ&&s.spiega)sp.innerHTML=ply?`<b>${Math.ceil(ply/2)}${ply%2?".":"..."} ${it(linea[ply-1])}</b> ${esc(s.spiega[ply-1])}`:`<b>Mossa per mossa.</b> Premi la freccia &rarr; per vedere come nasce la ${esc(s.t)}: ogni mossa ha la sua spiegazione.`;
-    else sp.innerHTML=desc?`<b>${esc(titolo)}.</b> ${esc(desc)} <span class="ap-cm">${testoMosse(linea.slice(0,ply))}</span>`:`<span class="ap-cm">${testoMosse(linea.slice(0,ply))}</span>`;
-  }
-  /* Riproduzione automatica: una mossa ogni 3 secondi, dalla posizione iniziale. */
-  let tim=null;const pp=box.querySelector("#pp");
-  const ferma=()=>{if(tim){clearInterval(tim);tim=null}pp.hidden=true};
-  const avvia=()=>{ferma();if(ply>=linea.length)ply=0;draw();pp.hidden=false;pp.innerHTML="&#10074;&#10074;";pp.setAttribute("aria-label","Pausa");
-    tim=setInterval(()=>{if(ply>=linea.length){ferma();return}ply++;draw();if(ply>=linea.length)ferma()},3000);timers.push(tim)};
-  pp.onclick=()=>{if(tim){clearInterval(tim);tim=null;pp.innerHTML="&#9654;";pp.setAttribute("aria-label","Riprendi")}else{if(ply>=linea.length)ply=0;draw();pp.innerHTML="&#10074;&#10074;";pp.setAttribute("aria-label","Pausa");
-    tim=setInterval(()=>{if(ply>=linea.length){ferma();return}ply++;draw();if(ply>=linea.length)ferma()},3000);timers.push(tim)}};
-  const scegli=g=>{
-    ferma();
-    if(!g){linea=princ;ply=s.spiega?0:princ.length;titolo="Linea principale";desc="";impostaScelta(box.querySelector("#lsel"),"");draw()}
-    else{const v=trova(g);linea=v.m.split(" ");ply=0;titolo=v.t;desc=v.d;impostaScelta(box.querySelector("#lsel"),g);avvia()}
-  };
-  box.querySelector("#lsel").addEventListener("change",e=>scegli(e.currentTarget.dataset.v));
-  box.querySelectorAll(".ap-vedi").forEach(b=>b.onclick=()=>{scegli(b.dataset.g);box.querySelector("#bd").scrollIntoView({behavior:"smooth",block:"center"})});
-  box.querySelector("#pb").onclick=()=>{ferma();ply=Math.max(0,ply-1);draw()};
-  box.querySelector("#pf").onclick=()=>{ferma();ply=Math.min(linea.length,ply+1);draw()};
-  keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"){ferma();ply=Math.max(0,ply-1);draw()}if(e.key==="ArrowRight"){ferma();ply=Math.min(linea.length,ply+1);draw()}};
-  window.addEventListener("keydown",keyH);
-  const col=colDi(s),stella=box.querySelector("#rp");
-  const corr=()=>ply?linea.slice(0,ply):linea;
-  const nei=()=>R.leggi().linee.filter(l=>l.colore===col&&corr().length&&corr().every((m,i)=>l.mosse[i]===m));
-  const aggStella=()=>{const on=nei().length>0;stella.classList.toggle("on",on);stella.setAttribute("aria-pressed",on);const t=on?"Togli dai preferiti":"Aggiungi ai preferiti";stella.setAttribute("aria-label",t);stella.title=t};
-  stella.onclick=()=>{const rep=R.leggi(),mm=corr(),fb=box.querySelector("#fb"),gia=nei();
-    if(gia.length){gia.forEach(l=>R.rimuovi(rep,l.id));R.salva(rep);fb.innerHTML=`<div class="fb info">Tolta dai preferiti.</div>`;aggStella();return}
-    const r=R.aggiungi(rep,{colore:col,mosse:mm,nome:s.t+(titolo!=="Linea principale"?": "+titolo:"")});
-    esito(fb,r,rep,col,mm,s.t);aggStella()};
-  menu(box.querySelector("#mn"),()=>[
-    {t:"Riproduci la linea",f:avvia},{t:"Torna all'inizio",f:()=>{ferma();ply=0;draw()}},{t:"Vai alla fine",f:()=>{ferma();ply=linea.length;draw()}},
-    {t:"Capovolgi la scacchiera",f:()=>{board.orient=board.orient==="w"?"b":"w";draw()}},{sep:true},
-    {t:"Esplora da questa posizione",href:"#aperture/esplora/"+linea.slice(0,ply).join(",")},
-    {t:"Gioca da questa posizione",f:()=>{const {g}=replay(linea,ply||linea.length);giocaPosizione(g.fen(),{titolo:s.t+(titolo!=="Linea principale"?": "+titolo:""),colore:col})}}]);
-  const draw0=draw;draw=function(){draw0();aggStella()};
-  draw();
-}
+export const colDi=s=>CON_IL_NERO.has(s.id)?"b":"w";
 
 /** Messaggio dopo «aggiungi ai preferiti», con la possibilità di sostituire in caso di conflitto. */
 function esito(fb,r,rep,col,mosse,nome){
@@ -221,6 +105,16 @@ function esito(fb,r,rep,col,mosse,nome){
 }
 
 /* ---------- Esplora: albero completo del catalogo ---------- */
+/** Commento della mossa appena giocata se la linea segue la linea principale di una scheda (la più generale tra quelle che la contengono). */
+function mossaSpiegata(cat,mosse){
+  if(!mosse.length)return null;
+  let best=null;
+  for(const x of cat.schede||[]){
+    if(!x.spiega)continue;const k=x.m.split(" ");
+    if(mosse.length<=k.length&&mosse.every((m,i)=>k[i]===m)&&x.spiega[mosse.length-1]&&(!best||k.length<best.k.length))best={k,testo:x.spiega[mosse.length-1]};
+  }
+  return best;
+}
 function vistaEsplora(box,cat,arg){
   const stato=store.get("aperture.esplora",{mosse:[],orient:"w"});
   let mosse=arg?arg.split(",").filter(Boolean):stato.mosse;
@@ -246,10 +140,12 @@ function vistaEsplora(box,cat,arg){
     const v=nomePosizione(cat,mosse,epdDi(g));
     const n=nodo(cat,mosse),fig=seguiti(cat,mosse),idea=ideaPer(cat,mosse),sch=schedaPer(cat,mosse);
     const nomeDi=f=>{const vv=nomePosizione(cat,[...mosse,f.san]);return vv&&(!v||vv.it!==v.it)?vv.it.split(": ").slice(-1)[0]:""};
-    const spiega=idea?`<div class="ap-idea"><div class="ap-sez">L'idea${idea.k.length<mosse.length?` (${esc(idea.t)})`:""}</div><p>${esc(idea.idea)}</p>
+    /* lungo la linea principale di un'apertura spiegata, ogni mossa ha il suo commento */
+    const lm=mossaSpiegata(cat,mosse);
+    const spiega=(lm?`<div class="comment ap-spiega"><b>${Math.ceil(mosse.length/2)}${mosse.length%2?".":"..."} ${it(mosse[mosse.length-1])}</b> ${esc(lm.testo)}</div>`:"")+(idea?`<div class="ap-idea"><div class="ap-sez">L'idea${idea.k.length<mosse.length?` (${esc(idea.t)})`:""}</div><p>${esc(idea.idea)}</p>
         <details class="ap-det" open><summary>Piani</summary><ul>${idea.piani.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
         ${idea.insidie?.length?`<details class="ap-det"><summary>Attenzione</summary><ul>${idea.insidie.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</div>`
-      :sch?`<div class="ap-idea"><div class="ap-sez">${esc(sch.t)}</div><p>${esc(sch.idea)}</p></div>`:"";
+      :sch?`<div class="ap-idea"><div class="ap-sez">${esc(sch.t)}</div><p>${esc(sch.idea)}</p></div>`:"");
     box.querySelector("#info").innerHTML=`
       <div class="ap-nome">${v?esc(v.it):"Posizione iniziale"}</div>
       <p class="ap-eco">${v?`${v.codice}${v.it!==v.en?` · ${esc(v.en)}`:""}`:"Scegli una mossa qui sotto o muovi un pezzo sulla scacchiera."}${mosse.length&&!n?" · fuori dal catalogo: qui la teoria finisce":""}</p>
@@ -257,7 +153,7 @@ function vistaEsplora(box,cat,arg){
       <div class="ap-linea">${mosse.map((x,i)=>`${i%2===0?`<span class="n">${i/2+1}.</span>`:""}<button data-i="${i+1}">${it(x)}</button>`).join("")}</div>
       ${fig.length?`<div class="ap-sez">Continuazioni note</div><div class="ap-next">${fig.slice(0,12).map(f=>`<button data-s="${esc(f.san)}"><b>${it(f.san)}</b><small>${esc(nomeDi(f))||`${f.n} varianti`}</small></button>`).join("")}</div>`:""}
       ${spiega}
-      ${sch&&idea?`<p class="ap-nota"><a href="#aperture/scheda/${sch.id}">Leggi la scheda completa: ${esc(sch.t)} &rarr;</a></p>`:sch?`<p class="ap-nota"><a href="#aperture/scheda/${sch.id}">Perché sceglierla, punti di forza e deboli: scheda completa &rarr;</a></p>`:""}
+      ${sch?`<p class="ap-nota"><a href="#biblioteca/a/ap-${sch.id}">Studiala in Biblioteca: ${esc(sch.t)} &rarr;</a></p>`:""}
       <div class="actions"><span class="ap-host"><button class="btn pri" id="rp"${mosse.length?"":" disabled"}>Aggiungi ai preferiti &#9662;</button></span></div><div id="fb"></div>`;
     box.querySelectorAll("#info .ap-next button").forEach(b=>b.onclick=()=>{mosse=[...mosse,b.dataset.s];draw()});
     box.querySelectorAll("#info .ap-linea button").forEach(b=>b.onclick=()=>{mosse=mosse.slice(0,+b.dataset.i);draw()});
@@ -294,13 +190,13 @@ function vistaRepertorio(box,cat){
   box.innerHTML=`<div class="ap-stat"><div><b>${rep.linee.length}</b><span>linee</span></div><div><b>${tutte.length}</b><span>mosse da sapere</span></div><div><b>${dovute}</b><span>da ripassare oggi</span></div></div>
     <div class="actions"><a class="btn pri" href="#aperture/ripasso">Ripassa ora</a><span class="ap-host"><button class="btn" id="mt" aria-label="Altri modi di ripassare">&#8943;</button></span></div>
     <details class="ap-det ap-gen"${rep.linee.length?"":" open"}><summary>Costruisci i preferiti in un minuto</summary>
-      <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono dalle schede o da Esplora.</p>
+      <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono dalle voci della Biblioteca o da Esplora.</p>
       <div class="ap-form">${scelta("fam",fam.map(f=>({v:f.nome,nome:f.nome})),(fam.find(f=>f.nome==="Partita Italiana")||fam[0]||{}).nome)}
       ${scelta("col",[{v:"w",nome:"con il Bianco"},{v:"b",nome:"con il Nero"}],"w")}
       <button class="btn pri" id="gen">Aggiungi</button></div><div id="fb"></div></details>
     ${sez("w")}${sez("b")}`;
   const sd=store.get("aperture.senzaDeviazioni",false);
-  menu(box.querySelector("#mt"),[{t:"Ripassa tutte le linee, anche quelle non in scadenza",href:"#aperture/ripasso/tutto"},{t:sd?"Riattiva le deviazioni dell'avversario":"Ripassa senza deviazioni dell'avversario",f:()=>{store.set("aperture.senzaDeviazioni",!sd);vistaRepertorio(box,cat)}},{t:"Scopri altre aperture",href:"#aperture"}]);
+  menu(box.querySelector("#mt"),[{t:"Ripassa tutte le linee, anche quelle non in scadenza",href:"#aperture/ripasso/tutto"},{t:sd?"Riattiva le deviazioni dell'avversario":"Ripassa senza deviazioni dell'avversario",f:()=>{store.set("aperture.senzaDeviazioni",!sd);vistaRepertorio(box,cat)}},{t:"Esplora altre aperture",href:"#aperture/esplora"}]);
   box.querySelectorAll(".ap-mn").forEach(b=>{const l=rep.linee.find(x=>x.id===b.dataset.l);
     menu(b,[{t:"Apri in Esplora",href:"#aperture/esplora/"+l.mosse.join(",")},{t:"Elimina dai preferiti",f:()=>{R.rimuovi(rep,l.id);R.salva(rep);vistaRepertorio(box,cat)}}])});
   box.querySelector("#gen").onclick=()=>{
@@ -317,7 +213,7 @@ function vistaRepertorio(box,cat){
 /* ---------- Ripasso mossa per mossa ---------- */
 function vistaRipasso(box,cat,tutto){
   const rep=R.leggi();
-  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto vuoto"><span class="ve" aria-hidden="true">⭐</span><p>Non hai ancora preferiti. Aggiungi qualche linea da <a href="#aperture">Scopri</a> o costruiscili in <a href="#aperture/preferiti">Preferiti</a>, poi torna qui.</p></div>`;return}
+  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto vuoto"><span class="ve" aria-hidden="true">⭐</span><p>Non hai ancora preferiti. Aggiungi qualche linea dalle voci della Biblioteca o da <a href="#aperture/esplora">Esplora</a>, oppure costruiscili in <a href="#biblioteca/preferiti">Aperture preferite</a>, poi torna qui.</p></div>`;return}
   let carte=store.get(KC,{});
   const ora=Date.now();
   const dovuteDi=l=>R.mosseUtente(l).filter(x=>S.scaduta(carte[l.colore+"|"+x.epd],ora)).length;
@@ -423,7 +319,7 @@ function vistaRipasso(box,cat,tutto){
       <div class="ap-stat"><div><b>${tot?Math.round(res.ok/tot*100):0}%</b><span>al primo colpo</span></div><div><b>${res.ok}</b><span>mosse giuste</span></div><div><b>${res.ko}</b><span>da rivedere</span></div>${res.dev?`<div><b>${res.devOk}/${res.dev}</b><span>deviazioni giuste</span></div>`:""}</div>
       <p>${res.ko?"Le mosse sbagliate tornano già nel prossimo ripasso; quelle giuste si allontanano (1, 3, 7, 14, 30 giorni…).":"Le mosse giuste tornano sempre più di rado: 1, 3, 7, 14, 30 giorni e oltre."}
       ${prox&&!tutto?` Prossimo ripasso: ${new Date(prox).toLocaleDateString("it",{weekday:"long",day:"numeric",month:"long"})}.`:""}</p>
-      <div class="actions"><a class="btn pri" href="#aperture/preferiti">Torna ai preferiti</a></div></div>`;
+      <div class="actions"><a class="btn pri" href="#biblioteca/preferiti">Torna ai preferiti</a></div></div>`;
   }
   linea();
 }

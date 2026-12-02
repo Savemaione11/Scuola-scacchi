@@ -62,15 +62,10 @@ function menuLaterale(sez, sub) {
   const rip = contaRipassi().tot;
   const voce = (c, extra = '') => `<a href="#allenamento${c.id ? '/' + c.id : ''}" class="al-v${sez === c.id ? ' on' : ''}" style="--c:${c.colore || 'var(--accent)'}" title="${esc(c.nome)}"${sez === c.id ? ' aria-current="page"' : ''}>
     <span class="e" aria-hidden="true">${c.emoji}</span><span class="t">${esc(c.nome)}</span>${extra}</a>`;
-  const apSub = sez === 'aperture' ? (() => {
-    const v = sub.split('/')[1] || '';
-    const on = x => (x === 'preferiti' ? ['preferiti', 'repertorio', 'ripasso'].includes(v) : x === 'esplora' ? v === 'esplora' : !['esplora', 'preferiti', 'repertorio', 'ripasso'].includes(v));
-    return `<div class="al-subv">${[['', 'Scopri'], ['esplora', 'Esplora'], ['preferiti', 'Preferiti']].map(([x, t]) => `<a href="#aperture${x ? '/' + x : ''}" class="${on(x) ? 'on' : ''}">${t}</a>`).join('')}</div>`;
-  })() : '';
   return `<nav class="al-side" aria-label="Sezioni dell’allenamento">
     ${voce(RIEPILOGO)}
     <div class="al-sep">Per argomento</div>
-    ${CATEGORIE.map(c => voce(c) + (c.id === 'aperture' ? apSub : '')).join('')}
+    ${CATEGORIE.map(c => voce(c)).join('')}
     <div class="al-sep">Esercizi</div>
     ${ESERCIZI.map(c => voce(c, c.id === 'ripasso' && rip ? `<span class="al-badge">${rip}</span>` : '')).join('')}
   </nav>`;
@@ -114,7 +109,7 @@ function pagina(main, sub) {
     ferma = () => aperture.unmount();
     const h = main.querySelector('h1');
     if (h) h.insertAdjacentHTML('afterbegin', '<span class="h1i al-e" aria-hidden="true">📖</span>');
-    if (!b) main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/tema/opening" data-fen="${FEN_ITALIANA}" data-txt="Esempio: punisci l’errore d’apertura"><span class="e" aria-hidden="true">🧩</span>
+    if (b !== 'ripasso') main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/tema/opening" data-fen="${FEN_ITALIANA}" data-txt="Esempio: punisci l’errore d’apertura"><span class="e" aria-hidden="true">🧩</span>
       <span><b>Puzzle d’apertura</b><small>${esc(SPIEGA.opening)}</small></span><i class="vai">›</i></a>`);
     collegaFen(main);
     return;

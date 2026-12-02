@@ -1,5 +1,5 @@
 /* Ricerca unica: un pannello a comparsa che cerca insieme lezioni della Scuola, argomenti della Biblioteca,
-   aperture (schede e varianti del catalogo) e partite dei maestri (anche per epoca e per tema).
+   aperture (varianti del catalogo, in Esplora) e partite dei maestri (anche per epoca e per tema).
    Si apre dalla casella «Cerca» della barra laterale (PC), dalla lente in alto (telefono), con «/» o Ctrl+K.
    Tutto in locale: i dati sono gli stessi file JSON delle aree, già salvati per l'uso senza rete. */
 import {TUTTE,CAPITOLI} from "../areas/scuola/curriculum.js";
@@ -17,7 +17,7 @@ const SPUNTI=["Quando sacrifico la Torre?","Come si para un'inchiodatura?","sici
 const VICINA=.58;
 
 /* Gruppi nell'ordine in cui compaiono i risultati */
-const GRUPPI=[["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Aperture"],["partite","Partite dei maestri"]];
+const GRUPPI=[["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Varianti d’apertura"],["partite","Partite dei maestri"]];
 const PER_GRUPPO=4;
 
 let indice=null,catalogo=null;
@@ -35,11 +35,14 @@ function costruisciIndice(){
     ]);
     if(bib){
       const {m,D}=bib;
+      /* le voci sulle aperture si trovano anche per slogan e stile della loro scheda (gambetto, tattica, solida…) */
+      const sch=new Map((schede?.schede||[]).map(x=>[x.id,x]));
       for(const a of D.A){
         const sez=m.trovaSezione(a.sez);
         const corpo=pulito(a.spiegazione);
         V.push({g:"biblioteca",emoji:sez?.emoji||"📚",t:a.titolo,s:sez?.nome||"",href:"#biblioteca/a/"+a.id,d:a.descrizione,corpo,
-          f:[[norm(a.titolo),10],[norm(a.unita),4],[norm(a.descrizione),3],[norm((a.temi||[]).join(" ")),3],[norm(corpo),1]]});
+          f:[[norm(a.titolo),10],[norm(a.unita),4],[norm(a.descrizione),3],[norm((a.temi||[]).join(" ")),3],[norm(corpo),1],
+            ...(sch.has(a.apertura)?[[norm([sch.get(a.apertura).slogan,...(sch.get(a.apertura).stile||[])].join(" ")),2]]:[])]});
       }
       for(const e of m.EPOCHE){
         const n=D.partite.filter(p=>m.epocaDi(p.anno)===e).length;
@@ -57,10 +60,6 @@ function costruisciIndice(){
         V.push({g:"partite",emoji:"♟️",t:p.titolo,s:[norm(chi)===norm(p.titolo)?"":chi,[p.luogo,p.anno].filter(Boolean).join(" ")].filter(Boolean).join(" · "),href:"#biblioteca/partite/p/"+p.id,d:p.intro,
           f:[[norm(p.titolo),10],[norm(chi),9],[norm(p.luogo+" "+p.anno),5],[norm((p.temi||[]).join(" ")),4],[norm(p.intro),2]]});
       }
-    }
-    if(schede){
-      for(const x of schede.schede)V.push({g:"aperture",emoji:"📖",t:x.t,s:schede.categorie[x.cat]||"",href:"#aperture/scheda/"+x.id,d:x.slogan||x.per,
-        f:[[norm(x.t),10],[norm(x.slogan),3],[norm((x.stile||[]).join(" ")),2],[norm(x.idea),1]]});
     }
     return V;
   })().catch(e=>{indice=null;throw e});
@@ -179,8 +178,8 @@ async function cerca(testo){
   const per={};
   for(const v of V){const s=punteggio(v,q);if(s)(per[v.g]=per[v.g]||[]).push([s,v])}
   for(const g in per)per[g].sort((a,b)=>b[0]-a[0]||a[1].t.localeCompare(b[1].t,"it"));
-  /* varianti del catalogo dopo le schede, senza ripetere quelle che hanno già una scheda con lo stesso nome */
-  const nomiSchede=new Set((per.aperture||[]).map(([,v])=>norm(v.t)));
+  /* varianti del catalogo (in Esplora), senza ripetere quelle che hanno già una voce della Biblioteca con lo stesso nome */
+  const nomiSchede=new Set((per.biblioteca||[]).map(([,v])=>norm(v.t)));
   const extra=varianti.filter(x=>!nomiSchede.has(norm(x.it))).map(x=>[0,{g:"aperture",emoji:"🌳",t:x.it,s:`${x.codice} · ${x.mosse.length} semimosse · in Esplora`,href:"#aperture/esplora/"+x.mosse.join(",")}]);
   if(extra.length)per.aperture=[...(per.aperture||[]),...extra];
   const tot=GRUPPI.reduce((n,[g])=>n+(per[g]?.length||0),0);
