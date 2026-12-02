@@ -15,7 +15,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
   const g = new Chess(pz.fen);
   const lato = pz.orient || (pz.subito ? g.turn() : (g.turn() === 'w' ? 'b' : 'w')); // chi risolve; nei puzzle Lichess muove dopo l'avversario
   const scelta = Array.isArray(pz.scelte) && pz.scelte.length > 1; // domanda a scelta multipla (che apertura è?)
-  el.innerHTML = `<div class="lesson"><div><div class="boardbox" data-b></div>
+  el.innerHTML = `<div class="lesson pz"><div><div class="boardbox" data-b></div>
     <div class="underboard"><span class="turn" data-turno></span></div></div>
     <div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
     ${pz.domanda ? `<p class="pz-dom">${pz.domanda}</p>` : ''}
