@@ -2,11 +2,12 @@
    disegnato come le figurine dei diagrammi di scacchi: bianco pieno con contorno nero, su una casa di legno.
    Tela 45x45 come i pezzi; dove l'oggetto è un pezzo vero si usa direttamente il pezzo. */
 import {pezzoUrl} from "../../core/pezzi.js";
+import {MOTO_SEZIONE} from "../../core/moto-icone.js";
 const spada='<path d="M20.5 28V10l2-4 2 4v18z"/><path d="M16 28h13v3H16z"/><path d="M21 31h3v5.5h-3z"/><circle cx="22.5" cy="38" r="2"/>';
 const FIG={
   fondamenti:'<path d="M22.5 38V20" fill="none"/><path d="M22.5 25c-8 0-13.5-5-13.5-13 8 0 13.5 5 13.5 13z"/><path d="M22.5 20c0-8 5.5-13 13.5-13 0 8-5.5 13-13.5 13z"/><path d="M12 38.500h21" fill="none" stroke-width="2.2"/>',
   aperture:'<path d="M22.5 13C18 10 12 10 7 11.500V34c5-1.5 11-1.5 15.5 1.500C27 32.5 33 32.5 38 34V11.500C33 10 27 10 22.5 13z"/><path d="M22.5 13v22.500M11 16.500c3-.6 5.5-.4 8 .5M11 21.500c3-.6 5.5-.4 8 .5M26 17c2.5-.9 5-1.1 8-.5M26 22c2.5-.9 5-1.1 8-.5" fill="none"/>',
-  tattica:`<g transform="rotate(45 22.5 22.5)">${spada}</g><g transform="rotate(-45 22.5 22.5)">${spada}</g>`,
+  tattica:`<g class="mi-sp1"><g transform="rotate(45 22.5 22.5)">${spada}</g></g><g class="mi-sp2"><g transform="rotate(-45 22.5 22.5)">${spada}</g></g>`,
   matti:'<path d="M9.5 33L7 14.500l8.5 8L22.5 9l7 13.5 8.5-8L35.5 33z"/><path d="M9.5 33h26v5h-26z"/><circle cx="7" cy="13.5" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="38" cy="13.5" r="2"/>',
   calcolo:'<path d="M22.5 9c-3.5-2.5-9-1.5-10 2.5-4 1-6 5.5-4 9-3 3.5-1.5 9 2.5 10.5 1 4.5 6.5 7 11.5 4.5 5 2.5 10.5 0 11.5-4.5 4-1.5 5.5-7 2.5-10.5 2-3.5 0-8-4-9-1-4-6.5-5-10-2.500z"/><path d="M22.5 9v26.500M22.5 16c-3.5 0-5.5-2-6-4M22.5 24c-4.5 0-8.5-2-9.5-5.500M22.5 30.500c-3.5 0-5.5-2-6.5-4M22.5 16c3.5 0 5.5-2 6-4M22.5 24c4.5 0 8.5-2 9.5-5.500M22.5 30.500c3.5 0 5.5-2 6.5-4" fill="none"/>',
   pedoni:"@wp",
@@ -38,5 +39,5 @@ export function iconaSezione(id){
   const col=COLORE[k]||"var(--legno)";
   return `<svg class="ic-sez" viewBox="0 0 45 45" aria-hidden="true"><rect width="45" height="45" rx="7" fill="${col}"/>`+
     `<path d="M0 0h11v11H0zM22 0h11v11H22zM11 11h11v11H11zM33 11h12v11H33zM0 22h11v11H0zM22 22h11v11H22zM11 33h11v12H11zM33 33h12v12H33z" fill="#fff" opacity=".09"/>`+
-    `<g class="ic-fig">${fig}</g></svg>`;
+    `<g class="ic-fig" data-mv="${MOTO_SEZIONE[k]||"pulsa"}">${fig}</g></svg>`;
 }

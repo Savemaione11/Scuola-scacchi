@@ -1,0 +1,116 @@
+/* ---------- Icone che si muovono al passaggio del mouse (Saverio 02/12) ----------
+   Menu a sinistra: ogni icona fa un gesto legato al significato (spade che si incrociano, freccia del grafico che sale,
+   lancetta che gira, cappello che si inclina, bersaglio che pulsa, libri che si inclinano, testa che saluta,
+   ingranaggio che ruota). Biblioteca: le emoji del menu delle sezioni e le figurine dei riquadri, con il movimento
+   scelto in core/moto-icone.js (attributo data-mv).
+   Solo con mouse vero (niente telefoni), una volta per passaggio, 0,35-0,5 s, solo transform/opacity/tratto:
+   niente spostamenti di impaginazione. Con «riduci movimento» non si muove niente. */
+.ico .mi-sp1,.ico .mi-sp2,.ico .mi-min,.ico .mi-ore,.ico .mi-cap,.ico .mi-nap{transform-box:view-box}
+.ico .mi-sp1{transform-origin:17px 17px}.ico .mi-sp2{transform-origin:7px 17px}
+.ico .mi-min,.ico .mi-ore{transform-origin:12px 12px}
+.ico .mi-cap{transform-origin:12px 11px}.ico .mi-nap{transform-origin:21px 8px}
+.ico .mi-ro,.ico .mi-ri,.ico .mi-rc,.ico .mi-testa,.ico .mi-pz{transform-box:fill-box;transform-origin:center}
+.ico .mi-l1,.ico .mi-l2,.ico .mi-l3{transform-box:fill-box;transform-origin:50% 100%}
+.ic-fig .mi-sp1,.ic-fig .mi-sp2{transform-box:view-box}
+.ic-fig .mi-sp1{transform-origin:13px 32px}.ic-fig .mi-sp2{transform-origin:32px 32px}
+g[data-mv]{transform-box:fill-box;transform-origin:center}
+[data-mv=cresce],[data-mv=assesta],[data-mv=fiamma],[data-mv=scrive],[data-mv=dondola],[data-mv=solleva]{transform-origin:50% 100%}
+[data-mv=srotola]{transform-origin:50% 0}
+[data-mv=sventola]{transform-origin:0 50%}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  /* Menu a sinistra */
+  .sidebar a:is(:hover,:focus-visible) .mi-sp1{animation:mi-sx .45s cubic-bezier(.3,.7,.4,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-sp2{animation:mi-dx .45s cubic-bezier(.3,.7,.4,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-min{animation:mi-giro .55s cubic-bezier(.65,0,.35,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-ore{animation:mi-ora .55s cubic-bezier(.65,0,.35,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-lin{stroke-dasharray:1;animation:mi-traccia .42s cubic-bezier(.4,0,.2,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-punta{animation:mi-punta .42s cubic-bezier(.3,.7,.4,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-cap{animation:mi-cappello .48s cubic-bezier(.3,.7,.4,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-nap{animation:mi-nappa .55s ease-out}
+  .sidebar a:is(:hover,:focus-visible) .mi-rc{animation:mi-centro .42s cubic-bezier(.3,.7,.4,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-ri{animation:mi-anello .42s cubic-bezier(.3,.7,.4,1) .06s}
+  .sidebar a:is(:hover,:focus-visible) .mi-ro{animation:mi-anello-f .42s cubic-bezier(.3,.7,.4,1) .12s}
+  .sidebar a:is(:hover,:focus-visible) .mi-l1{animation:mi-libro .45s cubic-bezier(.3,.7,.4,1)}
+  .sidebar a:is(:hover,:focus-visible) .mi-l2{animation:mi-libro .45s cubic-bezier(.3,.7,.4,1) .05s}
+  .sidebar a:is(:hover,:focus-visible) .mi-l3{animation:mi-libro3 .45s cubic-bezier(.3,.7,.4,1) .1s}
+  .sidebar a:is(:hover,:focus-visible) .mi-testa{animation:mi-cenno .5s ease-in-out}
+  .sidebar a:is(:hover,:focus-visible) .mi-pz{animation:mi-incastro .42s cubic-bezier(.3,.7,.4,1)}
+  .sidebar .imp-l svg{transition:transform .45s cubic-bezier(.65,0,.35,1)}
+  .sidebar .imp-l:is(:hover,:focus-visible) svg{transform:rotate(90deg)}
+  .sidebar .rc-side:is(:hover,:focus-visible) svg{animation:mi-lente .5s ease-in-out}
+  .sidebar .scuro-t:is(:hover,:focus-visible) svg{animation:mi-tema .5s cubic-bezier(.3,.7,.4,1)}
+
+  /* Biblioteca (e ovunque ci sono le figurine delle sezioni dentro un collegamento) */
+  :is(a,button):is(:hover,:focus-visible) .ic-fig .mi-sp1{animation:mi-dx .45s cubic-bezier(.3,.7,.4,1)}
+  :is(a,button):is(:hover,:focus-visible) .ic-fig .mi-sp2{animation:mi-sx .45s cubic-bezier(.3,.7,.4,1)}
+  :is(a,button):is(:hover,:focus-visible) [data-mv]{animation:.45s cubic-bezier(.3,.7,.4,1)}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=salta]{animation-name:mvi-salta}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=cade]{animation-name:mvi-cade}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=stella]{animation-name:mvi-stella}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=cresce]{animation-name:mvi-cresce}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=sfoglia]{animation-name:mvi-sfoglia}
+  :is(a,button):is(:hover,:focus-visible) i[data-mv=incrocia]{animation-name:mvi-incrocia}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=solleva]{animation-name:mvi-solleva}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=pulsa]{animation-name:mvi-pulsa}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=avanza]{animation-name:mvi-avanza}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=mira]{animation-name:mvi-mira}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=elle]{animation-name:mvi-elle;animation-duration:.5s}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=assesta]{animation-name:mvi-assesta}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=apre]{animation-name:mvi-apre}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=fiamma]{animation-name:mvi-fiamma;animation-timing-function:ease-in-out}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=sventola]{animation-name:mvi-sventola;animation-timing-function:ease-in-out}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=scrive]{animation-name:mvi-scrive;animation-timing-function:ease-in-out}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=dondola]{animation-name:mvi-dondola;animation-timing-function:ease-in-out}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=respira]{animation-name:mvi-respira;animation-timing-function:ease-in-out}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=srotola]{animation-name:mvi-srotola}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=scossa]{animation-name:mvi-scossa;animation-duration:.35s}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=orbita]{animation-name:mvi-orbita;animation-timing-function:ease-in-out}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=indietro]{animation-name:mvi-indietro}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=scuote]{animation-name:mvi-scossa;animation-duration:.35s}
+  :is(a,button):is(:hover,:focus-visible) [data-mv=gira]{animation-name:mvi-gira;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+}
+
+/* menu: spade (sx = lama verso sinistra, dx = lama verso destra): si allargano, poi si incrociano più strette */
+@keyframes mi-sx{35%{transform:rotate(-16deg)}70%{transform:rotate(7deg)}}
+@keyframes mi-dx{35%{transform:rotate(16deg)}70%{transform:rotate(-7deg)}}
+@keyframes mi-giro{to{transform:rotate(360deg)}}
+@keyframes mi-ora{60%{transform:rotate(30deg)}}
+@keyframes mi-traccia{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mi-punta{0%,55%{opacity:0;transform:translate(-3px,3px)}}
+@keyframes mi-cappello{40%{transform:translateY(-1.5px) rotate(-12deg)}75%{transform:rotate(3deg)}}
+@keyframes mi-nappa{30%{transform:rotate(24deg)}65%{transform:rotate(-14deg)}85%{transform:rotate(5deg)}}
+@keyframes mi-centro{0%{transform:scale(.3)}50%{transform:scale(2.2)}}
+@keyframes mi-anello{45%{transform:scale(1.18)}}
+@keyframes mi-anello-f{45%{transform:scale(1.07)}}
+@keyframes mi-libro{40%{transform:rotate(12deg)}75%{transform:rotate(-3deg)}}
+@keyframes mi-libro3{40%{transform:rotate(7deg)}75%{transform:rotate(-2deg)}}
+@keyframes mi-cenno{30%{transform:translateY(1.4px)}60%{transform:translateY(-.8px)}}
+@keyframes mi-incastro{40%{transform:rotate(-10deg) scale(1.08)}}
+@keyframes mi-lente{25%{transform:translate(-1.5px,-1px) rotate(-8deg)}60%{transform:translate(1.5px,-1px) rotate(6deg)}}
+@keyframes mi-tema{40%{transform:rotate(-25deg) scale(1.08)}75%{transform:rotate(6deg)}}
+
+/* Biblioteca */
+@keyframes mvi-salta{35%{transform:translateY(-3px)}65%{transform:translateY(0)}80%{transform:translateY(-1px)}}
+@keyframes mvi-cade{0%{transform:translateY(-4px);opacity:.3}60%{transform:translateY(1px);opacity:1}}
+@keyframes mvi-stella{60%{transform:rotate(60deg) scale(1.18)}100%{transform:rotate(72deg)}}
+@keyframes mvi-cresce{0%{transform:scaleY(.72)}60%{transform:scaleY(1.1)}}
+@keyframes mvi-sfoglia{40%{transform:scaleX(.55)}75%{transform:scaleX(1.06)}}
+@keyframes mvi-incrocia{30%{transform:rotate(-14deg)}65%{transform:rotate(10deg)}}
+@keyframes mvi-solleva{40%{transform:translateY(-3px) rotate(-8deg)}75%{transform:rotate(3deg)}}
+@keyframes mvi-pulsa{40%{transform:scale(1.16)}70%{transform:scale(.96)}}
+@keyframes mvi-avanza{40%{transform:translateY(-4px)}70%{transform:translateY(.5px)}}
+@keyframes mvi-mira{0%{transform:scale(.84)}55%{transform:scale(1.12)}}
+@keyframes mvi-elle{30%{transform:translateY(-4px)}60%{transform:translate(3px,-4px)}85%{transform:translate(0,0)}}
+@keyframes mvi-assesta{35%{transform:scale(1.1,.84)}70%{transform:scale(.97,1.05)}}
+@keyframes mvi-apre{0%{transform:scaleX(.6)}60%{transform:scaleX(1.08)}}
+@keyframes mvi-fiamma{25%{transform:scaleY(1.14) skewX(4deg)}55%{transform:scaleY(.94) skewX(-4deg)}80%{transform:scaleY(1.05)}}
+@keyframes mvi-sventola{25%{transform:skewY(7deg)}55%{transform:skewY(-5deg)}80%{transform:skewY(2deg)}}
+@keyframes mvi-scrive{25%{transform:rotate(-10deg) translateX(-1px)}55%{transform:rotate(7deg) translateX(1px)}80%{transform:rotate(-3deg)}}
+@keyframes mvi-dondola{25%{transform:rotate(-9deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+@keyframes mvi-respira{50%{transform:scale(1.12)}}
+@keyframes mvi-srotola{0%{transform:scaleY(.55)}60%{transform:scaleY(1.06)}}
+@keyframes mvi-scossa{20%{transform:translateX(-2px)}40%{transform:translateX(2px)}60%{transform:translateX(-1.5px)}80%{transform:translateX(1px)}}
+@keyframes mvi-orbita{35%{transform:rotate(-18deg) translateY(-1px)}70%{transform:rotate(8deg)}}
+@keyframes mvi-indietro{40%{transform:translateX(-4px)}}
+@keyframes mvi-gira{to{transform:rotate(180deg)}}
