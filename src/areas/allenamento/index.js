@@ -176,8 +176,8 @@ function collegaAnteprime(el) {
       if (!box || box.dataset.ok) return;
       box.dataset.ok = '1';
       const t = a.dataset.prev, p = leggiProfilo();
-      const elenco = await caricaTema(t);
-      const pz = piuVicino(elenco, (p.temi[t] || p.gen).r, new Set());
+      const r = (p.temi[t] || p.gen).r, elenco = await caricaTema(t, r);
+      const pz = piuVicino(elenco, r, new Set());
       if (!pz) { box.remove(); return; }
       let fen = pz.fen, lato;
       if (!pz.subito) { const { Chess } = await import('chess.js'); const g = new Chess(pz.fen); const m = pz.mosse[0]; g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = g.fen(); }
@@ -368,8 +368,8 @@ async function ingressoUI(el) {
   async function prossima() {
     barra();
     if (ing.finito(t)) return risultato();
-    let tema = ing.prossimoTema(t, temi), pz = piuVicino(await caricaTema(tema), t.chiedi ?? t.r, visti);
-    if (!pz) for (const alt of temi) { pz = piuVicino(await caricaTema(alt), t.chiedi ?? t.r, visti); if (pz) { tema = alt; break; } }
+    let tema = ing.prossimoTema(t, temi), pz = piuVicino(await caricaTema(tema, t.chiedi ?? t.r), t.chiedi ?? t.r, visti);
+    if (!pz) for (const alt of temi) { pz = piuVicino(await caricaTema(alt, t.chiedi ?? t.r), t.chiedi ?? t.r, visti); if (pz) { tema = alt; break; } }
     if (!pz) return risultato();
     if (!vivo(area)) return;
     visti.add(pz.id);
@@ -415,7 +415,7 @@ async function giornoUI(el) {
 
 /* ---------- sessione: ripassi scaduti, poi puzzle adattivi ---------- */
 async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzle', soloRipasso = false, esci = '#allenamento', nomeEsci = 'Allenamento' }) {
-  const carica = filtro ? t => caricaTema(t).then(a => a.filter(filtro)) : undefined;
+  const carica = filtro ? (t, r) => caricaTema(t, r).then(a => a.filter(filtro)) : undefined;
   const indice = await caricaIndice();
   if (!vivo(el)) return;
   const disponibili = Object.keys(indice).filter(t => TEMI[t]);
@@ -433,7 +433,7 @@ async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzl
       pz = { ...carte['p:' + dovuti[0]].pz }; ripasso = true;
       /* un caso gemello (stessa struttura, un Re spostato) torna al posto dell'originale: il ripasso verifica il criterio, non la posizione */
       if (pz.gemello) {
-        try { const g2 = (await caricaTema((pz.temi || [])[0])).find(x => x.id === pz.gemello); if (g2) pz = { ...g2, id: pz.id }; } catch (e) { /* si ripassa l'originale */ }
+        try { const g2 = (await caricaTema((pz.temi || [])[0], pz.r)).find(x => x.id === pz.gemello); if (g2) pz = { ...g2, id: pz.id }; } catch (e) { /* si ripassa l'originale */ }
       }
     }
     if (!pz && !soloRipasso) {

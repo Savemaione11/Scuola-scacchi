@@ -112,9 +112,10 @@ const perMosse=new Map();G.forEach(g=>{const k=g.mosse.trim();if(!perMosse.has(k
 for(const [,ids] of perMosse)if(ids.length>1)segnala("2. partite duplicate",ids.join(", "));
 /* puzzle duplicati tra i file dei temi: lo stesso puzzle può stare in più temi (va bene), ma non due volte nello stesso */
 const PZ=path.join(R,"public/dati/allenamento/puzzle");
-for(const f of fs.readdirSync(PZ).filter(f=>f.endsWith(".json")&&f!=="indice.json")){
-  const righe=JSON.parse(fs.readFileSync(path.join(PZ,f)));const visti=new Set();
-  for(const r of righe){if(visti.has(r[0]))segnala("2. puzzle ripetuti nello stesso tema",`${f}: ${r[0]}`);visti.add(r[0])}
+const temiPZ=fs.readdirSync(PZ).filter(f=>(f.endsWith(".json")&&f!=="indice.json"&&f!=="fasce.json")||fs.statSync(path.join(PZ,f)).isDirectory());
+for(const f of temiPZ){
+  const dir=path.join(PZ,f),righe=fs.statSync(dir).isDirectory()?fs.readdirSync(dir).flatMap(x=>JSON.parse(fs.readFileSync(path.join(dir,x)))):JSON.parse(fs.readFileSync(dir));const visti=new Set();
+  for(const r of righe){const id=Array.isArray(r)?r[0]:r.id;if(visti.has(id))segnala("2. puzzle ripetuti nello stesso tema",`${f}: ${id}`);visti.add(id)}
 }
 /* lezioni con lo stesso titolo */
 const titLez=new Map();for(const [id,l] of Object.entries(LEZ)){const k=norm(l.titolo||id);if(!titLez.has(k))titLez.set(k,[]);titLez.get(k).push(id)}
