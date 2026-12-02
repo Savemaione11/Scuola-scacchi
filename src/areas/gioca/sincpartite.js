@@ -144,7 +144,8 @@ export function sincronizza({ forza = false } = {}) {
         errori.push(e instanceof ErroreSito ? e.message : `${SITI[sito].nome} non risponde: riprova tra poco.`);
       }
     }
-    const gia = new Set(store.get('gioca.partite', []).map((p) => p.id));
+    // le partite eliminate a mano (gioca.esclusi) non tornano
+    const gia = new Set([...store.get('gioca.partite', []).map((p) => p.id), ...(store.get('gioca.esclusi', []) || [])]);
     const nuove = prese.filter((p) => !gia.has(p.id)).sort((a, b) => (b.quando || 0) - (a.quando || 0));
     if (nuove.length) {
       // tutto in ordine di tempo, dalla più recente: le partite giocate qui hanno l'ora nell'id («p-<ms>»)
@@ -162,7 +163,26 @@ export function sincronizza({ forza = false } = {}) {
 /** Il nome è cambiato: la volta dopo si riparte da capo per quel sito. */
 export function nomeCambiato() {
   const s = leggi(); const n = nomi();
-  for (const sito of Object.keys(SITI)) if (s[sito] && (s[sito].utente || '').toLowerCase() !== n[sito].toLowerCase()) delete s[sito];
+  const via = new Set();
+  for (const sito of Object.keys(SITI)) if (s[sito] && (s[sito].utente || '').toLowerCase() !== n[sito].toLowerCase()) { delete s[sito]; via.add(sito); }
+  /* Le partite scaricate da sole con il nome vecchio (per esempio un nome scritto per sbaglio, o finito qui da una
+     ricerca delle versioni precedenti) se ne vanno: restano solo quelle in cui gioca il nome nuovo. */
+  if (via.size) {
+    const pre = [...via].map((x) => SITI[x].pre);
+    const tutte = store.get('gioca.partite', []);
+    const fuori = tutte.filter((p) => {
+      if (!scaricata(p)) return false;
+      const k = pre.findIndex((x) => String(p.id).startsWith(x)); if (k < 0) return false;
+      const u = n[[...via][k]].toLowerCase();
+      return !u || ![p.bianco, p.nero].some((g) => String(g).toLowerCase() === u);
+    }).map((p) => p.id);
+    if (fuori.length) {
+      const F = new Set(fuori);
+      store.set('gioca.partite', tutte.filter((p) => !F.has(p.id)));
+      const rv = store.get('gioca.revisioni', {});
+      store.set('gioca.revisioni', Object.fromEntries(Object.entries(rv).filter(([id]) => !F.has(id))));
+    }
+  }
   s.quando = 0; s.errore = '';
   store.set(K, s); avvisa();
 }

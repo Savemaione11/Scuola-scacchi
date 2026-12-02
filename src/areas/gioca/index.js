@@ -216,6 +216,7 @@ function menuRevisione(importa = false) {
         <summary>Analizza un'altra partita</summary>
         <form class="riga g-acc" id="f-acc" autocomplete="off"><select id="u-sito" aria-label="Sito"><option value="lichess">Lichess</option><option value="chesscom">Chess.com</option></select><input type="text" id="u-nome" placeholder="nome utente" aria-label="Nome utente" spellcheck="false" autocapitalize="off"><button class="btn" id="b-acc">Cerca</button></form>
         <p class="errore-msg" id="err-acc" role="alert"></p>
+        <div class="g-recenti" id="recenti"></div>
         <div class="etich">Oppure un PGN</div>
         <textarea id="pgn" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
         <div class="actions"><button class="btn" id="b-pgn">Leggi il PGN</button><label class="btn g-file">Apri un file PGN<input type="file" id="f-pgn" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label></div>
@@ -228,6 +229,7 @@ function menuRevisione(importa = false) {
     </div>
   </div>`;
   $(".gioca").addEventListener("click", (e) => {
+    const x = e.target.closest("[data-elimina]"); if (x) { eliminaPartita(x.dataset.elimina); return; }
     const b = e.target.closest("[data-riv]"); if (b) { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); return; }
     const s = e.target.closest("[data-studio]"); if (s) { const x = studi().find((y) => y.id === s.dataset.studio); if (x) studia(x); }
   });
@@ -248,6 +250,13 @@ function menuRevisione(importa = false) {
     mostraPgn(await f.text());
   });
   $("#f-acc").onsubmit = (e) => { e.preventDefault(); cercaAccount($("#u-sito").value, $("#u-nome").value); };
+  disegnaRecenti();
+  $("#recenti").addEventListener("click", (e) => {
+    const x = e.target.closest("[data-togli]");
+    if (x) { store.set("gioca.accountRecenti", recenti().filter((_, i) => i !== +x.dataset.togli)); disegnaRecenti(); return; }
+    const r = recenti()[+e.target.closest("[data-rec]")?.dataset.rec]; if (!r) return;
+    $("#u-sito").value = r.sito; $("#u-nome").value = r.nome; cercaAccount(r.sito, r.nome);
+  });
   $("#b-pgn").onclick = () => mostraPgn($("#pgn").value);
 }
 
@@ -304,7 +313,14 @@ function tuePartiteHtml() {
 function legaTuePartite() {
   const box = $("#tuePanel"); if (!box) return;
   box.dataset.firma = partite().map((p) => p.id).join() + Object.keys(revisioni()).length;
-  $("#tutte")?.addEventListener("click", (e) => { $("#tue").innerHTML = partite().map((p) => voce(p)).join(""); $("#tue").dataset.tutte = "1"; e.currentTarget.remove(); });
+  // «Mostra tutte» e «Mostra meno» con lo stesso tasto
+  $("#tutte")?.addEventListener("click", (e) => {
+    const b = e.currentTarget, L = partite(), tutte = !$("#tue").dataset.tutte;
+    $("#tue").innerHTML = (tutte ? L : L.slice(0, 8)).map((p) => voce(p)).join("");
+    if (tutte) $("#tue").dataset.tutte = "1"; else delete $("#tue").dataset.tutte;
+    b.textContent = tutte ? "Mostra meno" : `Mostra tutte (${L.length})`;
+    if (!tutte) $("#tuePanel").scrollIntoView({ block: "nearest" });
+  });
   $("#pgn-tutte")?.addEventListener("click", () => {
     const rv = revisioni();
     scaricaFile(`chess-o-partite-${new Date().toISOString().slice(0, 10)}.pgn`, partite().map((p) => esportaPgn(p, p.risultato, rv[p.id] || null)).join("\n"));
@@ -316,7 +332,37 @@ function legaTuePartite() {
 }
 function voce(p) {
   const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${logoOrigine(p.origine)}${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">Rivedi</button></div>`;
+  return `<div class="voce"><div><b>${logoOrigine(p.origine)}${chiGioca(p, p.mio || indovinaColore(p))}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+}
+/* Nelle liste prima il giocatore di riferimento (tu o l'account cercato), con il pallino del suo colore;
+   dentro la partita resta Bianco – Nero. */
+function chiGioca(p, mio) {
+  if (mio !== "w" && mio !== "b") return `${esc(p.bianco)} – ${esc(p.nero)}`;
+  const [a, b] = mio === "w" ? [p.bianco, p.nero] : [p.nero, p.bianco];
+  return `<i class="g-pal g-pal-${mio}" title="${mio === "w" ? "Bianco" : "Nero"}" aria-label="${mio === "w" ? "col Bianco" : "col Nero"}" role="img"></i>${esc(a)} – ${esc(b)}`;
+}
+const CESTINO = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
+/* Elimina una partita da Le tue partite, con la sua revisione e gli esercizi nati dai suoi errori.
+   L'id resta in «gioca.esclusi»: Sincronizza non la riscarica. «Annulla» per qualche secondo rimette tutto com'era. */
+function eliminaPartita(id) {
+  const L = partite(), i = L.findIndex((p) => p.id === id); if (i < 0) return;
+  const p = L[i], rv = revisioni(), rev = rv[id];
+  const carte = store.get("allenamento.carte", {}) || {}, pre = "e:" + id + ":";
+  const mieCarte = Object.fromEntries(Object.entries(carte).filter(([k]) => k.startsWith(pre)));
+  store.set("gioca.partite", L.filter((x) => x.id !== id));
+  if (rev) { const r = { ...rv }; delete r[id]; store.set("gioca.revisioni", r); }
+  if (Object.keys(mieCarte).length) store.set("allenamento.carte", Object.fromEntries(Object.entries(carte).filter(([k]) => !k.startsWith(pre))));
+  store.set("gioca.esclusi", [id, ...(store.get("gioca.esclusi", []) || []).filter((x) => x !== id)].slice(0, 300));
+  const ridisegna = () => { if (vivo && area === "revisione" && $("#tuePanel")) { const tutte = $("#tue")?.dataset.tutte; $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); if (tutte) $("#tutte")?.click(); } };
+  ridisegna();
+  avviso("Partita eliminata.", "Annulla", () => {
+    const ora = partite(); if (ora.some((x) => x.id === id)) return;
+    store.set("gioca.partite", [...ora.slice(0, i), p, ...ora.slice(i)]);
+    if (rev) store.set("gioca.revisioni", { ...revisioni(), [id]: rev });
+    if (Object.keys(mieCarte).length) store.set("allenamento.carte", { ...(store.get("allenamento.carte", {}) || {}), ...mieCarte });
+    store.set("gioca.esclusi", (store.get("gioca.esclusi", []) || []).filter((x) => x !== id));
+    ridisegna();
+  }, 5000);
 }
 function rigaTema({ tema, n }, quando = "nelle ultime partite") {
   const l = lezionePerTema(tema);
@@ -351,71 +397,85 @@ function esitoPer(p) {
   if (!p.mio || !["1-0", "0-1"].includes(p.risultato)) return p.risultato;
   return p.risultato === (p.mio === "w" ? "1-0" : "0-1") ? "Vinta" : "Persa";
 }
-async function cercaAccount(sito, nome) {
+/* Account cercati di recente (non sono i nomi delle Impostazioni): al massimo 6, dal più recente, senza doppioni */
+const recenti = () => (store.get("gioca.accountRecenti", []) || []).filter((r) => r && r.nome && SITI_ACC[r.sito]);
+const SITI_ACC = { lichess: "Lichess", chesscom: "Chess.com" };
+function ricordaAccount(sito, nome) {
+  const k = (r) => r.sito + "|" + r.nome.toLowerCase();
+  const n = { sito, nome };
+  store.set("gioca.accountRecenti", [n, ...recenti().filter((r) => k(r) !== k(n))].slice(0, 6));
+  if (vivo && $("#recenti")) disegnaRecenti();
+}
+function disegnaRecenti() {
+  const L = recenti(), box = $("#recenti"); if (!box) return;
+  box.innerHTML = L.length ? `<div class="etich">Cercati di recente</div><div class="g-rec">${L.map((r, i) => `<span class="g-recv"><button type="button" class="g-recb" data-rec="${i}"><small>${SITI_ACC[r.sito]}</small> ${esc(r.nome)}</button><button type="button" class="g-recx" data-togli="${i}" aria-label="Togli ${esc(r.nome)}">✕</button></span>`).join("")}</div>` : "";
+}
+function esitoClasse(p) {
+  if (p.risultato === "1/2-1/2") return "patta";
+  if (!p.mio || !["1-0", "0-1"].includes(p.risultato)) return "";
+  return p.risultato === (p.mio === "w" ? "1-0" : "0-1") ? "vinta" : "persa";
+}
+/* La finestra si apre subito, centrata sopra la pagina: prima «Cerco…», poi le partite (verdi vinte, rosse perse,
+   grigie patte, dal punto di vista dell'account cercato), ognuna con il suo «Importa». */
+function cercaAccount(sito, nome) {
   const err = $("#err-acc"); err.textContent = "";
   nome = String(nome || "").trim().replace(/^@/, "");
   if (!nome) { err.textContent = "Scrivi un nome utente."; $("#u-nome").focus(); return; }
-  const btn = $("#b-acc"); btn.disabled = true; btn.textContent = "Cerco…";
   const t = token, L = lettoreAccount(sito, nome);
-  let prime;
-  try { prime = await L.prossime(); } catch (e) { if (vivi(t)) err.textContent = erroreAccount(e); }
-  if (!vivi(t)) return;
-  btn.disabled = false; btn.textContent = "Cerca";
-  if (!prime) return;
-  if (!prime.length) { err.textContent = `${nome} non ha partite su ${sito === "lichess" ? "Lichess" : "Chess.com"}.`; return; }
-  apriAccount(L, prime, t);
-}
-function apriAccount(L, prime, t) {
   chiudiAccount();
-  const sitoN = L.sito === "lichess" ? "Lichess" : "Chess.com";
-  const tutte = [], scelte = new Set();
+  const sitoN = sito === "lichess" ? "Lichess" : "Chess.com";
+  const tutte = [];
   const d = document.createElement("dialog");
   d.className = "gf ga";
   d.setAttribute("aria-labelledby", "gaT");
   d.innerHTML = `<button class="gf-x" type="button" aria-label="Chiudi">✕</button>
-    <div class="ga-testa"><h2 id="gaT">${esc(prime[0].utente || L.nome)}</h2><span>${sitoN}</span></div>
-    <div class="ga-lista" id="gaL"></div>
+    <div class="ga-testa"><h2 id="gaT">${esc(nome)}</h2><span>${sitoN}</span></div>
+    <div class="ga-lista" id="gaL" aria-live="polite"><p class="nota ga-cerco">Cerco le partite…</p></div>
     <p class="errore-msg ga-err" id="gaE" role="alert"></p>
-    <div class="ga-az"><button type="button" class="btn" id="gaAltre">Altre</button><button type="button" class="btn pri" id="gaOk" disabled>Importa</button></div>`;
-  const lista = d.querySelector("#gaL"), ok = d.querySelector("#gaOk"), altre = d.querySelector("#gaAltre");
-  const conta = () => { ok.disabled = !scelte.size; ok.textContent = scelte.size ? `Importa (${scelte.size})` : "Importa"; };
+    <div class="ga-az" hidden><button type="button" class="btn" id="gaAltre">Altre</button></div>`;
+  const lista = d.querySelector("#gaL"), altre = d.querySelector("#gaAltre"), errE = d.querySelector("#gaE");
+  const aperta = () => finestraAcc === d && vivi(t);
   const aggiungi = (nuove) => {
+    lista.querySelector(".ga-cerco")?.remove();
     const g = giaSalvate();
     lista.insertAdjacentHTML("beforeend", nuove.map((p) => {
-      const i = tutte.push(p) - 1, gia = giaDentro(p, g);
-      const info = [quandoBreve(p), p.modo, esitoPer(p)].filter(Boolean).join(" · ");
-      return `<label class="ga-v${gia ? " gia" : ""}"><input type="checkbox" data-i="${i}"${gia ? " checked disabled" : ""}><span><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(info)}${gia ? " · già importata" : ""}</small></span></label>`;
+      const i = tutte.push(p) - 1, gia = giaDentro(p, g), cl = esitoClasse(p);
+      const info = [quandoBreve(p), p.modo].filter(Boolean).join(" · ");
+      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${chiGioca(p, p.mio)}</b><small><em>${esc(esitoPer(p))}</em>${info ? " · " + esc(info) : ""}</small></span>
+        <button type="button" class="btn" data-i="${i}"${gia ? " disabled" : ""}>${gia ? "Importata" : "Importa"}</button></div>`;
     }).join(""));
-    altre.hidden = L.finito;
+    d.querySelector(".ga-az").hidden = L.finito;
   };
-  lista.addEventListener("change", (e) => { const c = e.target.closest("[data-i]"); if (!c) return; c.checked ? scelte.add(+c.dataset.i) : scelte.delete(+c.dataset.i); conta(); });
-  altre.onclick = async () => {
-    altre.disabled = true; altre.textContent = "Carico…"; d.querySelector("#gaE").textContent = "";
-    try { const n = await L.prossime(); if (finestraAcc !== d) return; aggiungi(n); if (!n.length) altre.hidden = true; }
-    catch (e) { if (finestraAcc === d) d.querySelector("#gaE").textContent = erroreAccount(e); }
+  const carica = async (prima) => {
+    errE.textContent = ""; altre.disabled = true; altre.textContent = "Carico…";
+    try {
+      const n = await L.prossime(); if (!aperta()) return;
+      if (prima && n.length) { d.querySelector("#gaT").textContent = n[0].utente || nome; ricordaAccount(sito, n[0].utente || nome); }
+      if (prima && !n.length) { lista.innerHTML = `<p class="nota">Nessuna partita.</p>`; return; }
+      aggiungi(n); if (!n.length) d.querySelector(".ga-az").hidden = true;
+    } catch (e) { if (!aperta()) return; if (prima) lista.innerHTML = ""; errE.textContent = erroreAccount(e); }
     altre.disabled = false; altre.textContent = "Altre";
   };
-  ok.onclick = () => {
-    const g = giaSalvate();
-    // se l'account è quello delle Impostazioni, le partite contano come tue (errori ricorrenti, esercizi)
-    const mio = String(store.get(L.sito === "lichess" ? "gioca.utente.lichess" : "gioca.utente.chesscom", "") || "").trim().toLowerCase();
-    const nuove = [...scelte].sort((a, b) => a - b).map((i) => tutte[i]).filter((p) => !giaDentro(p, g))
-      .map((p) => (mio && p.utente.toLowerCase() === mio ? { ...p, altro: undefined } : p));
-    chiudiAccount();
-    if (!nuove.length) return;
-    store.set("gioca.partite", tieni([...nuove, ...partite()]));
-    if (vivi(t) && $("#tuePanel")) { $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); }
-    avviso(nuove.length === 1 ? "Partita importata nelle tue partite." : `${nuove.length} partite importate nelle tue partite.`, null, null, 4000);
-  };
+  lista.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-i]"); if (!b || b.disabled) return;
+    const p = tutte[+b.dataset.i];
+    b.disabled = true; b.textContent = "Importata";
+    if (giaDentro(p, giaSalvate())) return;
+    // se l'account è quello delle Impostazioni, la partita conta come tua (errori ricorrenti, esercizi)
+    const mio = String(store.get(sito === "lichess" ? "gioca.utente.lichess" : "gioca.utente.chesscom", "") || "").trim().toLowerCase();
+    store.set("gioca.partite", tieni([mio && p.utente.toLowerCase() === mio ? { ...p, altro: undefined } : p, ...partite()]));
+    if (vivi(t) && $("#tuePanel") && !$("#tue")?.dataset.tutte) { $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); }
+  });
+  altre.onclick = () => carica(false);
   d.querySelector(".gf-x").onclick = chiudiAccount;
   d.addEventListener("click", (e) => { if (e.target === d) chiudiAccount(); });
   d.addEventListener("cancel", (e) => { e.preventDefault(); chiudiAccount(); });
-  aggiungi(prime);
   document.body.append(d);
   finestraAcc = d;
   try { d.showModal(); } catch { d.setAttribute("open", ""); }
   const via = () => { chiudiAccount(); removeEventListener("hashchange", via); };
   addEventListener("hashchange", via);
+  carica(true);
 }
 
 /* ---------- partita ---------- */

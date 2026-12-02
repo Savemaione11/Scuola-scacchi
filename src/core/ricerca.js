@@ -156,6 +156,8 @@ function pannello(){
     if(sp){q.value=sp.dataset.spunto;cerca(q.value);q.focus();return}
     const piu=e.target.closest("[data-piu]");
     if(piu){aperti.add(piu.dataset.piu);cerca(q.value);return}
+    const meno=e.target.closest("[data-meno]");
+    if(meno){aperti.delete(meno.dataset.meno);cerca(q.value);return}
     if(e.target.closest("a[href]"))chiudi(true);
   });
   ov.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();chiudi()}});
@@ -209,7 +211,7 @@ async function cerca(testo){
     const l=per[g],vis=aperti.has(g)?l:l.slice(0,PER_GRUPPO);
     return `<section class="rc-g"><h2>${nome} <small>${l.length}</small></h2>
       ${vis.map(([,v])=>{const d=estratto(v,q);return `<a class="rc-v" href="${esc(v.href)}"><i aria-hidden="true">${v.emoji}</i><span><b>${evidenzia(v.t,q)}</b>${v.s?`<small>${esc(v.s)}</small>`:""}${d?`<em>${evidenzia(d,q)}</em>`:""}</span></a>`}).join("")}
-      ${l.length>vis.length?`<button type="button" class="rc-piu" data-piu="${g}">Mostra tutti (${l.length})</button>`:""}</section>`;
+      ${l.length>vis.length?`<button type="button" class="rc-piu" data-piu="${g}">Mostra tutti (${l.length})</button>`:l.length>PER_GRUPPO?`<button type="button" class="rc-piu" data-meno="${g}">Mostra meno</button>`:""}</section>`;
   }).join("");
 }
 
