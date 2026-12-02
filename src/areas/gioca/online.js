@@ -9,6 +9,7 @@
 import { Chess } from "chess.js";
 import { Board } from "../../core/board.js";
 import { store } from "../../core/store.js";
+import { PUNTINI, tastoDoc, apriDocumento, chiudiDocumento } from "./documento.js";
 import { it } from "../../core/notation.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { server } from "../../core/sinc.js";
@@ -67,7 +68,7 @@ let el = null, vivo = false, gen = 0, G = null;
 const $ = (s) => el?.querySelector(s);
 
 export function chiudiOnline() {
-  vivo = false; gen++; chiudiAttesa();
+  vivo = false; gen++; chiudiAttesa(); chiudiDocumento();
   if (G) {
     clearTimeout(G.poll); clearInterval(G.orologio); document.removeEventListener("visibilitychange", G.vis); removeEventListener("online", G.vis);
     removeEventListener("pagehide", G.esci); removeEventListener("beforeunload", G.avvisa); libera(G.custode);
@@ -433,7 +434,7 @@ function pannello(S) {
   let stato, corpo = "", azioni = "";
   if (S.finita) {
     stato = S.esito;
-    azioni = `${S.salvata ? `<button class="btn pri" id="riv">Analizza la partita</button>` : ""}<button class="btn${S.salvata ? "" : " pri"}" id="torna">Torna a Gioca</button>`;
+    azioni = `${S.salvata ? `<button class="btn pri" id="riv">Analizza la partita</button>` : ""}<button class="btn${S.salvata ? "" : " pri"}" id="torna">Torna a Gioca</button>${tastoDoc()}`;
   } else if (!st.completa) {
     stato = "In attesa del tuo amico…";
     corpo = `<p class="nota">Codice <b class="gl-mini">${esc(codiceLeggibile(S.id))}</b> · <button type="button" class="gl-link" id="rimanda">${navigator.share ? "Rimandalo" : "Copia il link"}</button></p>`;
@@ -442,21 +443,22 @@ function pannello(S) {
     stato = "Pronti a giocare?";
     azioni = `<button class="btn" id="annulla">Annulla</button>`;
   } else {
-    stato = mioTurno ? "Tocca a te." : `Muove ${altro}…`;
+    stato = mioTurno ? "Tocca a te" : `Tocca a ${altro}`;
     if (st.patta && st.patta !== S.tu && !S.offertaVista) { S.offertaVista = true; setTimeout(() => $("#p-si")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 50); }
     if (!st.patta) S.offertaVista = false;
     if (st.patta && st.patta !== S.tu) corpo += `<div class="offerta"><b>${esc(altro)} propone la patta.</b><div class="riga"><button class="btn pri" id="p-si">Accetta</button><button class="btn" id="p-no">Rifiuta</button></div></div>`;
     else if (st.patta === S.tu) corpo += `<div class="offerta"><span>Hai proposto la patta: aspetto la risposta.</span><button class="btn" id="p-ritira">Ritira</button></div>`;
     if (!st.presenti[S.tu === "w" ? "b" : "w"]) corpo += `<p class="nota">${esc(altro)} non risulta connesso.</p>`;
-    azioni = tendina("Altro", `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx");
+    azioni = tastoDoc() + tendina(PUNTINI, `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx ico", "Altro");
   }
   p.innerHTML = `<span class="kind">Con un amico · ${esc(parole(st))}</span>
-    <p class="stato" id="stato" aria-live="polite">${esc(stato)}</p>
+    <p class="stato" id="stato" aria-live="polite">${via(S) && !S.finita ? `<i class="pal pal-${st.turno}" aria-hidden="true"></i>` : ""}${esc(stato)}</p>
     ${S.avviso ? `<p class="errore-msg" role="alert">${esc(S.avviso)}</p>` : ""}
     ${corpo}
     <div class="moves" id="mv">${elencoMosse(S)}</div>
     <div class="actions">${azioni}</div>`;
   const mv = $("#mv"); if (mv) { mv.scrollTop = mv.scrollHeight; mv.scrollLeft = mv.scrollWidth; }
+  $("#gdoc")?.addEventListener("click", () => apriDocumento(`<div class="gq-testa"><h2>Mosse</h2></div><div class="gq-corpo"><div class="moves gq-mosse">${elencoMosse(S)}</div></div>`));
   $("#rimanda")?.addEventListener("click", (e) => condividi(S, e.currentTarget));
   $("#annulla")?.addEventListener("click", S.dep.indietro);   // uscire annulla la partita (nessuno ha ancora mosso)
   $("#patta")?.addEventListener("click", () => azione(S, { az: "patta", mossa: "offri" }, () => { S.offerta = true; S.avviso = ""; }));

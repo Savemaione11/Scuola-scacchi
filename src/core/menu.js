@@ -3,8 +3,9 @@
    scelta(): sceglie una voce da un elenco (con una riga di spiegazione per voce) e lancia l'evento "change". */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-export function menu(etichetta, voci, cls = "") {
-  return `<div class="mnu ${cls}"><button type="button" class="btn mnu-b" aria-haspopup="true" aria-expanded="false">${etichetta}<i class="mnu-c" aria-hidden="true"></i></button><div class="mnu-l" role="menu">${voci}</div></div>`;
+/* aria: nome del tasto quando l'etichetta è solo un'icona */
+export function menu(etichetta, voci, cls = "", aria = "") {
+  return `<div class="mnu ${cls}"><button type="button" class="btn mnu-b" aria-haspopup="true" aria-expanded="false"${aria ? ` aria-label="${esc(aria)}" title="${esc(aria)}"` : ""}>${etichetta}<i class="mnu-c" aria-hidden="true"></i></button><div class="mnu-l" role="menu">${voci}</div></div>`;
 }
 
 /* voci: [{v, nome, d?, gruppo?}] */
