@@ -12,7 +12,7 @@ import {prossimaUnita,componiSessione,verificaPronta} from "../scuola/index.js";
 import {disponibile} from "../scuola/lessons/index.js";
 import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
-import {andamento,partiteGiocate} from "../gioca/api.js";
+import {partiteGiocate} from "../gioca/api.js";
 import {testFatto,puzzleDelGiorno as caricaGiorno} from "../allenamento/api.js";
 import {apriGiorno} from "../allenamento/giorno.js";
 import {pianoPersonale,segnaPasso} from "./piano.js";
@@ -41,7 +41,6 @@ let vivo=false;
 export function mount(el){
   vivo=true;
   const progress=store.get("scuola.progress",{done:[],reviews:{}});
-  const due=Object.values(progress.reviews).filter(r=>r<=Date.now()).length;
   let data=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});data=data[0].toUpperCase()+data.slice(1);
   const mese=new Date().toLocaleDateString("it-IT",{month:"short"}).replace(".","");
   const {n:giorni,giorni:elenco}=serie();
@@ -53,10 +52,10 @@ export function mount(el){
   const cap=unita?CAPITOLI.find(c=>c.n===unita.cap):null;
   const capFatte=cap?cap.u.filter(([,id])=>progress.done.includes(id)).length:0;
   const tr=traguardi({lezioni:fatte,giorni,capitoli:CAPITOLI.filter(c=>c.u.every(([,id])=>progress.done.includes(id))).length});
-  const azione=unita?(passo>0?"Riprendi la lezione":"Inizia la lezione"):vf?"Inizia la verifica":"Vai all'Allenamento";
+  const azione=unita?(passo>0?"Riprendi":"Inizia"):vf?"Inizia la verifica":"Allenati";
   const href=unita?"#scuola/"+unita.id:vf?"#scuola/"+vf.id:"#allenamento";
   const titolo=unita?unita.nome:vf?vf.titolo:"Hai finito tutte le lezioni";
-  const dove=unita?`Lezione ${unita.num} · ${unita.capitolo}`:vf?`Capitolo ${vf.cap} · ${vf.capitolo}`:"Ripassa e allenati per non perdere la mano";
+  const dove=unita?`Lezione ${unita.num} · ${unita.capitolo}`:vf?`Verifica · ${vf.capitolo}`:"Scuola finita";
   el.innerHTML=`<div class="og">
    <header class="og-testa">
     <div class="og-cal" title="${data}"><span>${mese}</span><b>${new Date().getDate()}</b></div>
@@ -70,16 +69,16 @@ export function mount(el){
    <div class="og-griglia">
     <div class="og-col">
      <section class="og-ora" aria-labelledby="ogT">
-      <p class="og-k">${unita&&passo>0?"Dove eri rimasto":"La prossima lezione"}</p>
+      <p class="og-k">${esc(dove)}</p>
       <h2 id="ogT">${esc(titolo)}</h2>
-      <p class="og-dove">${esc(dove)}</p>
-      ${cap?`<div class="og-cap" title="Lezioni del capitolo completate"><span class="og-case" aria-hidden="true">${cap.u.map((_,i)=>`<i${i<capFatte?' class="on"':""}></i>`).join("")}</span><span>${capFatte} di ${cap.u.length}</span></div>`:""}
-      <a class="btn pri big" href="${href}">${azione}</a>
+      <div class="og-ora-giu">
+       <a class="btn pri big" href="${href}">${azione}</a>
+       ${cap?`<span class="og-case" title="${capFatte} di ${cap.u.length} lezioni del capitolo" role="img" aria-label="${capFatte} di ${cap.u.length} lezioni del capitolo">${cap.u.map((_,i)=>`<i${i<capFatte?' class="on"':""}></i>`).join("")}</span>`:""}
+      </div>
      </section>
      <section class="og-piano" aria-labelledby="ogP">
       <div class="og-ph"><h2 id="ogP">Il piano di oggi</h2>${scelta("tmenu",vociTempo(store.get("scuola.minuti",30)),String(store.get("scuola.minuti",30)))}</div>
       <ol class="og-lista" id="piano"></ol>
-      ${(n=>n?`<p class="og-nota muted">${n}</p>`:"")([due?`<a href="#allenamento/ripasso">${due} ripass${due===1?"o":"i"} da fare</a>`:"",partiteRiga()].filter(Boolean).join("<br>"))}
      </section>
     </div>
     <section class="og-puz" id="hmPuz"><p class="muted carica">Carico il puzzle del giorno…</p></section>
@@ -103,33 +102,22 @@ function primoPasso(fatte){
   const e=store.get("profilo.esperienza","");
   let x=null;
   try{
-    if(e==="regole"&&!testFatto())x={em:"🎯",t:"Il test d'ingresso",n:"12 puzzle senza aiuti trovano il tuo punto di partenza. Poi lezioni ed esercizi si adattano a te.",h:"#allenamento/ingresso",b:"Fai il test"};
-    else if(e==="gioco"&&!partiteGiocate()&&!fatte)x={em:"⚔️",t:"Una partita contro il computer",n:"Dalla revisione capisco i tuoi punti deboli e ti propongo le lezioni giuste.",h:"#gioca",b:"Gioca"};
+    if(e==="regole"&&!testFatto())x={t:"Il test d'ingresso",h:"#allenamento/ingresso",b:"Fai il test"};
+    else if(e==="gioco"&&!partiteGiocate()&&!fatte)x={t:"Una partita contro il computer",h:"#gioca",b:"Gioca"};
   }catch(err){x=null}
-  return x?`<a class="og-primo" href="${x.h}"><span class="hm-primo-t"><small>Il tuo primo passo</small><b>${x.t}</b><span class="muted">${x.n}</span></span><span class="btn pri">${x.b}</span></a>`:"";
+  return x?`<a class="og-primo" href="${x.h}"><span class="hm-primo-t"><small>Il tuo primo passo</small><b>${x.t}</b></span><span class="btn pri">${x.b}</span></a>`:"";
 }
-/* Il piano personale: i tre punti deboli del momento e, per ciascuno, tre passi brevi (vedi piano.js). */
+/* I punti deboli: per ciascuno il nome e tre passi brevi (lezione, puzzle, prova), senza frasi di spiegazione.
+   Da dove viene il punto debole resta nel suggerimento al passaggio del mouse. */
 function pianoHtml(){
   let lista=[];try{lista=pianoPersonale(3)}catch(e){lista=[]}
-  const testa=`<h2 id="ogPP">Il tuo piano personale</h2>`;
-  if(!lista.length)return `<section class="og-pp" aria-labelledby="ogPP">${testa}
-   <p class="og-pp-vuoto">Qui arrivano i tuoi tre punti deboli, dai puzzle e dalle <a href="#gioca">partite</a>.</p></section>`;
-  const passo=(x,p,i)=>`<li><a href="${p.href}" data-k="${esc(x.tema+":"+i)}"${p.fatto?' class="fatto"':""}><span class="og-pp-n" aria-hidden="true">${p.fatto?"✓":i+1}</span><span class="tx"><b>${esc(p.t)}</b><span>${esc(p.nota)}</span></span><span class="og-min">${p.fatto?"fatto":p.min+" min"}</span></a></li>`;
-  return `<section class="og-pp" aria-labelledby="ogPP">${testa}
-   <div class="og-pp-g">${lista.map((x,n)=>`<article class="og-pp-c">
-    <p class="og-k">Punto debole ${n+1}</p>
-    <h3>${esc(x.nome)}</h3>
-    <p class="og-pp-p">${x.perche.map(esc).join("<br>")}</p>
+  if(!lista.length)return "";
+  const passo=(x,p,i)=>`<li><a href="${p.href}" data-k="${esc(x.tema+":"+i)}" title="${esc(p.t)}"${p.fatto?' class="fatto"':""}><b>${esc(p.k)}</b><span class="og-min">${p.fatto?"✓":p.min+" min"}</span></a></li>`;
+  return `<section class="og-pp" aria-labelledby="ogPP"><h2 id="ogPP">Punti deboli</h2>
+   <div class="og-pp-g">${lista.map(x=>`<article class="og-pp-c">
+    <h3 title="${esc(x.perche.join(" · "))}">${esc(x.nome)}</h3>
     <ol class="og-pp-l">${x.passi.map((p,i)=>passo(x,p,i)).join("")}</ol>
    </article>`).join("")}</div></section>`;
-}
-/* una riga sulle partite rivedute: la precisione dell'ultima e il confronto con la media */
-function partiteRiga(){
-  let a=[];try{a=andamento(6).filter(x=>x.precisione!=null)}catch(e){a=[]}
-  if(!a.length)return "";
-  const u=a[a.length-1],prima=a.slice(0,-1),m=prima.length?Math.round(prima.reduce((s,x)=>s+x.precisione,0)/prima.length):null;
-  const conf=m==null?"":u.precisione>m+2?` (meglio della tua media, ${m}%)`:u.precisione<m-2?` (sotto la tua media, ${m}%)`:"";
-  return `Ultima partita: <a href="#revisione/partita/${encodeURIComponent(u.id)}">${u.precisione}% di precisione</a>${conf}`;
 }
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));
@@ -141,9 +129,9 @@ async function puzzleDelGiorno(box){
   let g=null;
   try{g=await caricaGiorno()}catch(e){g=null}
   if(!vivo||!box.isConnected)return;
-  if(!g){box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><p class="muted">Non riesco a caricarlo adesso. <a href="#allenamento">Vai ai puzzle</a>.</p>`;return}
+  if(!g){box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><p class="muted">Non disponibile. <a href="#allenamento">Puzzle</a></p>`;return}
   const turno=new Chess(g.pz.fen).turn();
-  box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2><a class="og-altri" href="#allenamento/allenati">Altri puzzle</a></div>
+  box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2></div>
    <div class="og-pzc">
     <div class="og-pzb" aria-hidden="true"><div class="boardbox" id="hmPb"></div></div>
     <div class="og-pzt">
@@ -162,8 +150,7 @@ async function puzzleDelGiorno(box){
   const msg=box.querySelector("#hmPm"),tasto=box.querySelector("#hmPg");
   const stato=()=>{
     const f=g.fatto;box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
-    msg.innerHTML=!f?`Muove il <b>${turno==="w"?"Bianco":"Nero"}</b>. Trova la mossa migliore.`
-      :f.ok?`<b>Risolto.</b> Domani ne arriva un altro.`:`<b>Da rivedere.</b> Riprova a mente fresca.`;
+    msg.innerHTML=!f?`Muove il <b>${turno==="w"?"Bianco":"Nero"}</b>`:f.ok?`<b>Risolto</b>`:`<b>Da rivedere</b>`;
     tasto.textContent=f?"Rigioca":"Gioca";
   };
   stato();
