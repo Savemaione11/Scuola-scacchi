@@ -2,6 +2,7 @@
 import {Chess} from "chess.js";
 import {Sound} from "./sound.js";
 import {pezzoUrl} from "./pezzi.js";
+import {abbina,scarto,calmo,DURATA,CURVA,CURVA_VIA} from "./scivolo.js";
 export const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 export const FILES='abcdefgh';
 export function Board(el,opts){
@@ -39,11 +40,12 @@ Board.prototype.render=function(){
   if(this.sel&&(this.interactive||pm||this.opts.mostra)){targets=g.moves({square:this.sel,verbose:true}).map(m=>m.to)}
   let h=`<div class="board${(this.interactive||pm)?' jouable':''}" role="grid" aria-label="Scacchiera">`;
   const sqs=this.squares();
+  const vista={};
   /* Re sotto scacco: la sua casa si accende di rosso (anche in modalità «riduci movimento») */
   let scacco=null;
   if(!pm&&typeof g.in_check==='function'&&g.in_check()){const t=g.turn();scacco=sqs.find(s=>{const q=g.get(s);return q&&q.type==='k'&&q.color===t})||null}
   sqs.forEach((sq,i)=>{
-    const f=FILES.indexOf(sq[0]),r=+sq[1];const light=(f+r)%2===1;const p=g.get(sq);
+    const f=FILES.indexOf(sq[0]),r=+sq[1];const light=(f+r)%2===1;const p=g.get(sq);if(p)vista[sq]=p.color+p.type;
     const cls=['sq',light?'l':'d'];
     if(this.last&&(this.last[0]===sq||this.last[1]===sq))cls.push('last');
     if(this.hl.includes(sq))cls.push('hl');
@@ -72,7 +74,10 @@ Board.prototype.render=function(){
     h+='</svg>';
   }
   this.el.innerHTML=h;
-  if(this.anim){scivola(this.el,this.anim,this.orient);this.anim=null}
+  /* i pezzi scivolano dalla posizione disegnata prima a questa (mosse, arrocco, prese, salti nella partita) */
+  const prima=this._vista&&this._vista.el===this.el&&this._vista.orient===this.orient?this._vista.pos:null;
+  this._vista={el:this.el,orient:this.orient,pos:vista};
+  if(prima&&!this.dragging)scivola(this,prima,vista);
   this.el.querySelectorAll('.sq').forEach(b=>{b.addEventListener('click',()=>self.click(b.dataset.sq));b.addEventListener('pointerdown',e=>self.down(e,b.dataset.sq));
     /* toccare un proprio pezzo ferma subito lo scorrimento, già in questo stesso gesto */
     b.addEventListener('touchstart',e=>{if(self.mioPezzo(b.dataset.sq)){self.blocca();if(e.cancelable)e.preventDefault()}},{passive:false})});
@@ -115,7 +120,7 @@ Board.prototype.down=function(e,sq){
     if(self.interactive)self.blocca();
     const s=sqAt(ev.clientX,ev.clientY);const to=s&&s.dataset.sq;
     if(to&&to!==sq){const mv=self.src().moves({square:sq,verbose:true}).find(m=>m.to===to);
-      if(mv){self.sel=null;self.commit(sq,to,mv);return}
+      if(mv){self.sel=null;self._mano=[sq,to,performance.now()];self.commit(sq,to,mv);return}
       self.render();return}
     if(!d.moved&&wasSel)self.sel=null;
     self.render();
@@ -136,27 +141,28 @@ Board.prototype.click=function(sq){
   if(pm&&this.pre)this.pre=null;   // un tocco altrove annulla la mossa anticipata
   this.sel=(p&&p.color===g.turn()&&this.sel!==sq)?sq:null;this.render();
 };
-Board.prototype.play=function(uci){const m=this.game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:'q'});if(m){this.last=[m.from,m.to];const pz=m.captured&&m.flags.indexOf('e')<0;this.anim=this.suppress?(pz?[m.from,m.to,(m.color==='w'?'b':'w')+m.captured,true]:null):[m.from,m.to,pz?(m.color==='w'?'b':'w')+m.captured:null];Sound.play(m.captured?'capture':'move')}this.render();return m};
+Board.prototype.play=function(uci){const m=this.game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:'q'});if(m){this.last=[m.from,m.to];if(this.suppress)this._mano=[m.from,m.to,performance.now()];Sound.play(m.captured?'capture':'move')}this.render();return m};
 Board.prototype.flashSq=function(sq,cls){this.flash=[sq,cls];this.render();setTimeout(()=>{this.flash=null;this.render()},600)};
 
 
 /* Il pezzo mosso scivola dalla casa di partenza (non dopo un trascinamento: lì è già in mano).
-   Il pezzo preso resta un attimo sotto e svanisce mentre l'altro arriva. */
-const calmo=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function scivola(el,[from,to,preso,soloPresa],orient){
+   Il pezzo preso resta un attimo sotto e svanisce mentre l'altro arriva. Regole comuni in core/scivolo.js. */
+function scivola(b,prima,dopo){
   if(calmo())return;
-  const sq=el.querySelector(`.sq[data-sq="${to}"]`),pc=sq&&sq.querySelector('.pc');
-  if(!pc||!pc.animate)return;
-  const s=orient==='w'?1:-1;
-  const dx=(FILES.indexOf(from[0])-FILES.indexOf(to[0]))*s,dy=(+to[1]-+from[1])*s;
-  const dur=soloPresa?180:Math.min(260,150+Math.hypot(dx,dy)*18);
-  if(preso){
-    const v=document.createElement('span');v.className='pc preso';v.style.backgroundImage=`url("${pezzoUrl(preso[0],preso[1])}")`;
-    sq.insertBefore(v,pc);
-    v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}],{duration:dur,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'}).onfinish=()=>v.remove();
-  }
-  if(soloPresa)return;
-  sq.style.zIndex=3;
-  const a=pc.animate([{transform:`translate(${dx*100}%,${dy*100}%)`},{transform:'none'}],{duration:dur,easing:'cubic-bezier(.25,.8,.35,1)'});
-  a.onfinish=a.oncancel=()=>{sq.style.zIndex=''};
+  const ab=abbina(prima,dopo);if(!ab)return;
+  const el=b.el,casa=s=>el.querySelector(`.sq[data-sq="${s}"]`);
+  /* mossa appena trascinata a mano: il pezzo è già arrivato */
+  const m=b._mano&&performance.now()-b._mano[2]<1500?b._mano:null;b._mano=null;
+  let lunga=0;
+  const mosse=ab.mosse.map(([da,a])=>{const[dx,dy]=scarto(da,a,b.orient);const l=Math.hypot(dx,dy);if(!(m&&m[0]===da&&m[1]===a))lunga=Math.max(lunga,l);return[da,a,dx,dy,m&&m[0]===da&&m[1]===a]});
+  const dur=DURATA(lunga);
+  ab.via.forEach(s=>{const q=casa(s);if(!q)return;
+    const v=document.createElement('span');v.className='pc preso';v.style.backgroundImage=`url("${pezzoUrl(prima[s][0],prima[s][1])}")`;
+    const pc=q.querySelector('.pc:not(.preso)');if(pc)q.insertBefore(v,pc);else q.prepend(v);
+    v.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.9)'}],{duration:dur,easing:CURVA_VIA,fill:'forwards'}).onfinish=()=>v.remove()});
+  ab.nuovi.forEach(s=>{const pc=casa(s)?.querySelector('.pc');if(pc&&pc.animate)pc.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:dur,easing:CURVA_VIA})});
+  mosse.forEach(([da,a,dx,dy,mano])=>{if(mano)return;const q=casa(a),pc=q&&q.querySelector('.pc:not(.preso)');if(!pc||!pc.animate)return;
+    q.style.zIndex=3;
+    const an=pc.animate([{transform:`translate(${dx*100}%,${dy*100}%)`},{transform:'none'}],{duration:dur,easing:CURVA});
+    an.onfinish=an.oncancel=()=>{q.style.zIndex=''}});
 }
