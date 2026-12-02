@@ -56,37 +56,77 @@
   html body .al-eroe>.al-big-c h2{font-size:24px!important;line-height:1.2!important;margin:4px 0 0!important}
   html body .al-eroe>.al-big-c .al-big-az{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
   html body .al-eroe>.al-big-c .btn.pri{min-height:46px;padding:0 28px!important;font-size:17px!important}
-  /* a destra: errori e ripasso, test e puzzle del giorno a coppie, poi le sezioni; la colonna finisce con il blocco blu */
+  /* a destra, dall'alto: test d'ingresso e puzzle del giorno (prendono lo spazio che resta, così la colonna
+     finisce col blocco blu), le sei sezioni in riquadri bassi tutti uguali, in fondo errori e ripasso */
   html body .al-dx{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:stretch}
   html body .al-coppia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  html body .al-coppia>*{margin:0!important;min-height:84px;box-sizing:border-box;padding:14px 16px!important}
-  html body .al-coppia .al-tile b,html body .al-coppia .al-card h2{font-size:18px!important;margin:0!important}
-  html body .al-coppia .al-test{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;flex-wrap:nowrap;gap:12px}
-  html body .al-coppia .al-test>div{min-width:0;flex:1}
-  html body .al-coppia .al-giorno{display:grid!important;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;align-content:center;text-align:left!important}
-  html body .al-coppia .al-giorno-b{grid-row:1/3;width:56px;max-width:56px!important}
-  html body .al-coppia .al-giorno h2{grid-column:2;align-self:end}
-  html body .al-coppia .al-giorno small{grid-column:2;align-self:start}
-  /* le sezioni riempiono il resto della colonna: due righe di riquadri alti uguali */
-  html body .al-dx .al-mappa{flex:1;display:grid!important;grid-template-rows:1fr 1fr;gap:12px!important;margin:0!important}
-  html body .al-dx .al-fasi{display:flex;flex-direction:column;min-height:0}
-  html body .al-dx .al-fase{margin:6px 0 8px!important}
-  html body .al-dx .al-riga{flex:1;grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  html body .al-dx .al-freccia{display:none}
-  /* nei riquadri alti l'icona sta sopra, grande, e il nome sotto */
-  html body .al-dx .al-riga>a.al-tile{grid-template-columns:1fr!important;grid-template-rows:1fr auto auto!important;align-content:stretch!important;justify-items:start;row-gap:8px;padding:16px 18px!important;min-height:0!important}
-  html body .al-dx .al-riga>a.al-tile .al-ic{grid-area:1/1!important;align-self:start}
-  html body .al-dx .al-riga>a.al-tile .al-ic,html body .al-dx .al-riga>a.al-tile .al-ic .ic-sez{width:56px!important;height:56px!important}
-  html body .al-dx .al-riga>a.al-tile>b,html body .al-dx .al-riga>a.al-tile>.st{grid-column:1!important}
-  html body .al-dx .al-riga>a.al-tile>b{grid-area:2/1!important;font-size:19px!important;align-self:end}
-  html body .al-dx .al-riga>a.al-tile>.st{grid-area:3/1!important}
-  html body .al-dx .al-riga>a.al-tile::after{top:auto!important;bottom:18px;right:14px;transform:none!important}
+  html body .al-coppia>*{margin:0!important;box-sizing:border-box}
+  html body .al-su{flex:1 1 auto;min-height:200px}
+  html body .al-su>.al-card{padding:16px 18px!important;min-height:0}
+  html body .al-su h2{font-size:18px!important;line-height:1.25!important;margin:0!important}
+  html body .al-dx .al-mappa{display:grid!important;gap:12px!important;margin:0!important}
+  html body .al-dx .al-fase{margin:0 0 8px!important}
+  html body .al-dx .al-riga{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
 }
-/* telefono: la scacchiera dentro il blocco blu, a tutta larghezza */
+/* test d'ingresso: titolo, livello attuale, data del test; il tasto in fondo */
+html body .al-wrap .al-test{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important}
+html body .al-wrap .al-test>div{flex:none!important}
+html body .al-wrap .al-test .btn{margin-top:auto!important}
+html body .al-wrap .al-test .al-note{margin:0;color:var(--muted);font-size:var(--fs-s)}
+.al-liv{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:auto 0;color:var(--muted);font-size:var(--fs-s)}
+.al-liv b{display:block;font-family:var(--font-display);font-size:26px;line-height:1.15;color:var(--fg)}
+.al-liv .pips i{width:12px;height:12px}
+@media (max-width:900px){.al-liv{margin:0;gap:4px}.al-liv b{font-size:20px}.al-liv .pips i{width:10px;height:10px}}
+.al-liv .pips i.on{background:var(--accent)}
+/* puzzle del giorno: titolo e chi muove su una riga, sotto la scacchiera grande quanto lo spazio che resta */
+html body .al-wrap .al-giorno{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto minmax(0,1fr)!important;column-gap:10px;row-gap:10px!important;align-items:baseline!important;align-content:stretch!important;container-type:size}
+html body .al-wrap .al-giorno h2{grid-column:1!important;grid-row:1!important;align-self:baseline}
+html body .al-wrap .al-giorno small{grid-column:2!important;grid-row:1!important;align-self:baseline;white-space:nowrap}
+html body .al-wrap .al-giorno-b{grid-column:1/3!important;grid-row:2!important;align-self:start;justify-self:center;width:min(100cqw,calc(100cqh - 36px))!important;max-width:none!important;border-radius:4px}
+/* sezioni, errori e ripasso: otto riquadri bassi identici, icona 40, nome accanto */
+html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile{min-height:64px!important;padding:10px 34px 10px 12px!important;grid-template-columns:40px minmax(0,1fr)!important;column-gap:12px!important}
+html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile .al-ic,html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile .al-ic .ic-sez{width:40px!important;height:40px!important}
+html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>b{font-size:17px!important;line-height:1.2!important}
+html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.st{font-size:13px!important;line-height:1.2!important;padding:0!important;margin-top:2px!important}
+@media (min-width:901px){html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile{height:64px}}
+html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{padding-left:64px}
+/* in fondo alla pagina il pannellino di errori e ripasso si apre sopra il riquadro, così resta nella finestra */
+@media (hover:hover) and (pointer:fine){
+  html body .al-wrap .al-giu>a.al-tile>.al-chips{top:auto!important;bottom:100%;padding-top:12px;padding-bottom:0!important;border-radius:6px 6px 0 0}
+  html body .al-wrap .al-giu>a.al-tile:has(>.al-chips:not(:empty)):hover{border-radius:0 0 6px 6px!important;border-bottom-color:var(--line)!important;border-top-color:transparent!important}
+}
+/* telefono: la scacchiera dentro il blocco blu, a tutta larghezza; sotto test e puzzle del giorno affiancati,
+   le sezioni tre per riga con l'icona sopra il nome, in fondo errori e ripasso affiancati */
 @media (max-width:900px){
   .al-eroe{display:flex;flex-direction:column;gap:inherit}
-  .al-dx,.al-coppia{display:contents}
+  .al-dx{display:contents}
   .al-eroe>.al-big-c{display:flex;flex-direction:column;gap:12px}
+  html body .al-wrap .al-coppia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+  html body .al-wrap .al-coppia>*{margin:0!important;min-width:0}
+  html body .al-wrap .al-su>.al-card{padding:12px!important}
+  html body .al-wrap .al-giorno{container-type:inline-size;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;row-gap:6px!important}
+  html body .al-wrap .al-giorno small{grid-column:1!important;grid-row:2!important}
+  html body .al-wrap .al-giorno-b{grid-column:1!important;grid-row:3!important;width:100%!important;justify-self:stretch}
+  html body .al-wrap .al-mappa{display:grid;gap:10px!important}
+  html body .al-wrap .al-fase{margin:0 0 6px!important}
+  html body .al-wrap :is(.al-riga,.al-giu){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+  html body .al-wrap .al-giu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0!important;padding:12px 6px!important;text-align:center}
+  html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile::after{display:none}
+  html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile{grid-column:auto!important}
+  html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>b{font-size:15px!important;align-self:center;line-height:1.2}
+  html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.st{align-self:center;margin:0;font-size:12px}
+  html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{display:none}
+  /* errori e ripasso: due per riga, icona accanto al nome (il ripasso ha anche lo stato sotto) */
+  html body .al-wrap .al-giu>a.al-tile{display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:10px!important;align-content:center!important;justify-items:start;text-align:left;min-height:60px!important;padding:8px 10px!important}
+  html body .al-wrap .al-giu>a.al-tile .al-ic,html body .al-wrap .al-giu>a.al-tile .al-ic .ic-sez{width:36px!important;height:36px!important}
+  html body .al-wrap .al-giu>a.al-tile>:is(b,.st){align-self:auto;grid-column:2}
+}
+@media (max-width:360px){
+  html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>b{font-size:13px!important}
+  html body .al-wrap .al-test .btn{padding:0 10px!important;white-space:nowrap}
+  /* la scelta della difficoltà restava più larga del blocco blu */
+  html body .al-big-c .al-seg button{padding:0 6px!important;font-size:13px!important}
 }
 
 /* ---------- Biblioteca: le due scorciatoie una sopra l'altra, alte come le righe delle sezioni;
@@ -119,6 +159,5 @@ html body button.as-o[aria-checked="true"]{border-color:var(--accent)!important;
   html body .al-eroe>.al-big-c .al-eroe-b{grid-row:1/4;grid-column:1}
   html body .al-eroe>.al-big-c h2{grid-column:2;grid-row:1;align-self:end}
   html body .al-eroe>.al-big-c .al-big-az{grid-column:2;grid-row:2}
-  html body .al-dx .al-mappa{grid-template-rows:auto auto}
-  html body .al-dx .al-riga>a.al-tile{min-height:132px!important}
+  html body .al-su{flex:none;height:240px}
 }
