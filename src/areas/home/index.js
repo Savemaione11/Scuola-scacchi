@@ -138,7 +138,7 @@ function scalaOggi(og){
   fai();addEventListener("resize",fai);
 }
 
-/* Puzzle del giorno: in Oggi solo l'anteprima con lo stato e il tasto; si gioca in una finestra sopra la pagina
+/* Puzzle del giorno: in Oggi solo l'anteprima con lo stato, tutto il riquadro si tocca; si gioca in una finestra sopra la pagina
    (allenamento/giorno.js), con suoni, spiegazione a fine puzzle e lo stesso segno di «fatto» della pagina Allenati. */
 async function puzzleDelGiorno(box){
   let g=null;
@@ -150,10 +150,6 @@ async function puzzleDelGiorno(box){
   box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2><span class="turn og-pzm" id="hmPm"></span></div>
    <div class="og-pzc">
     <div class="og-pzb" aria-hidden="true"><div class="boardbox" id="hmPb"></div></div>
-    <div class="og-pzt">
-     <p class="og-pzx" id="hmPx" hidden></p>
-     <button type="button" class="btn pri" id="hmPg" aria-describedby="hmPm"></button>
-    </div>
    </div>`;
   const pb=box.querySelector("#hmPb");
   /* risolto (o visto) oggi: l'anteprima mostra la posizione dopo la mossa giusta */
@@ -163,30 +159,17 @@ async function puzzleDelGiorno(box){
     b.interactive=false;b.render();
   };
   disegna();
-  const msg=box.querySelector("#hmPm"),tasto=box.querySelector("#hmPg");
+  const msg=box.querySelector("#hmPm");
   const stato=()=>{
     const f=g.fatto,s=statoGiorno(g,turno);box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
     msg.innerHTML=!f?turnoHtml(turno):`<b class="pzg-stato ${s.cls}">${s.testo}</b>`;
-    tasto.textContent=f?"Mostra":"Gioca";
-    /* dopo averlo giocato, accanto alla scacchiera c'è la spiegazione: prende lo spazio fino al tasto */
-    spieg.hidden=!(f&&g.pz.spiegazione);
-    if(!spieg.hidden){spieg.textContent=g.pz.spiegazione;spieg.title=g.pz.spiegazione;taglia()}
+    box.setAttribute("aria-label",`Puzzle del giorno: ${f?s.testo+", vedi la soluzione":"gioca"}`);
   };
-  const spieg=box.querySelector("#hmPx");
-  /* tante righe quante ne stanno nello spazio libero, poi i puntini */
-  const taglia=()=>{
-    if(spieg.hidden)return;
-    spieg.style.webkitLineClamp="";spieg.style.maxHeight="none";spieg.style.display="";
-    const h=spieg.parentElement.clientHeight,usato=[...spieg.parentElement.children].filter(x=>x!==spieg&&!x.hidden).reduce((a,x)=>a+x.offsetHeight,0);
-    const gap=parseFloat(getComputedStyle(spieg.parentElement).rowGap)||0,righe=Math.floor((h-usato-gap*4)/parseFloat(getComputedStyle(spieg).lineHeight));
-    /* se non ci stanno almeno due righe (telefoni stretti) la spiegazione resta solo nella finestra del puzzle */
-    spieg.style.webkitLineClamp=String(Math.max(2,righe));spieg.style.maxHeight="";spieg.style.display=righe<2?"none":"";
-  };
-  if(typeof ResizeObserver==="function")new ResizeObserver(taglia).observe(box);
   stato();
   /* stesso stato di Allenati: si aggiorna appena cambia, anche da un'altra scheda */
   seguiGiorno(box,g,()=>{disegna();stato()});
-  const apri=()=>apriGiorno(g);
-  /* si gioca solo dal tasto: la scacchiera è un'anteprima e non si clicca */
-  tasto.addEventListener("click",apri);
+  /* tutto il riquadro si tocca: apre il puzzle (o, se già giocato, la soluzione con la spiegazione) */
+  box.classList.add("og-puz-c");box.tabIndex=0;box.setAttribute("role","button");
+  box.addEventListener("click",()=>apriGiorno(g));
+  box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();apriGiorno(g)}});
 }

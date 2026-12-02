@@ -45,6 +45,22 @@ export function seguiGiorno(el, g, fn) {
   addEventListener(EVENTO, su); addEventListener('storage', st);
 }
 
+/* Le finestre sovrapposte aggiungono un passo alla cronologia: il gesto «indietro» del telefono (o il tasto del browser)
+   chiude la finestra e resta nella pagina, invece di tornare alla pagina visitata prima.
+   `chiudi` viene chiamata al passo indietro; la funzione restituita va chiamata quando la finestra si chiude in altro modo. */
+export function chiudiConIndietro(chiudi) {
+  const id = Math.random().toString(36).slice(2);
+  history.pushState({ finestra: id }, '');
+  let fatto = false;
+  const pop = () => { if (fatto) return; fatto = true; removeEventListener('popstate', pop); chiudi(); };
+  addEventListener('popstate', pop);
+  return () => {
+    if (fatto) return; fatto = true; removeEventListener('popstate', pop);
+    /* chiusa con X, Esc o tocco fuori: si toglie il passo aggiunto (se è ancora l'ultimo, cioè non si è cambiata pagina) */
+    if (history.state && history.state.finestra === id) history.back();
+  };
+}
+
 /* Apre il puzzle in una finestra sopra la pagina (a schermo intero sul telefono).
    Si chiude con la X, con Esc, toccando fuori o cambiando pagina. `chiuso()` viene chiamata alla chiusura. */
 export function apriGiorno(g, { chiuso } = {}) {
@@ -57,9 +73,10 @@ export function apriGiorno(g, { chiuso } = {}) {
     <div class="pzg-corpo" data-area></div></div>`;
   document.body.appendChild(ov);
   document.documentElement.classList.add('pzg-aperta');
-  let ferma = null, via = false;
+  let ferma = null, via = false, storia = null;
   const chiudi = () => {
     if (via) return; via = true;
+    if (storia) storia();
     if (ferma) ferma();
     ov.remove(); document.documentElement.classList.remove('pzg-aperta');
     removeEventListener('hashchange', chiudi); removeEventListener('keydown', tasto, true);
@@ -69,12 +86,15 @@ export function apriGiorno(g, { chiuso } = {}) {
   const tasto = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); chiudi(); } };
   addEventListener('keydown', tasto, true);
   addEventListener('hashchange', chiudi);
+  storia = chiudiConIndietro(chiudi);
   ov.addEventListener('pointerdown', e => { if (e.target === ov) chiudi(); });
   ov.querySelector('.pzg-x').onclick = chiudi;
   /* già giocato oggi: non si rifà (niente punti né statistiche), si guarda la soluzione con la spiegazione intera */
   if (g.fatto) {
-    ov.querySelector('[data-gturno]').remove();
-    ferma = mostraGiorno(ov.querySelector('[data-area]'), g, chiudi);
+    /* l'esito sta accanto al titolo della finestra, come «Muove il…» prima di giocarlo */
+    const s = statoGiorno(g);
+    ov.querySelector('[data-gturno]').innerHTML = `<b class="pzg-stato ${s.cls}">${s.testo}</b>`;
+    ferma = mostraGiorno(ov.querySelector('[data-area]'), g, { stato: false });
     ov.querySelector('.pzg-x').focus({ preventScroll: true });
     return chiudi;
   }
@@ -95,8 +115,8 @@ export function apriGiorno(g, { chiuso } = {}) {
 
 /* Puzzle del giorno già giocato: la scacchiera parte dalla posizione finale, le mosse della soluzione si sfogliano
    (frecce, tasti ← → o tocco sulla mossa) e sotto c'è la spiegazione completa. Nulla viene registrato.
-   `chiudi` (facoltativa) aggiunge il tasto Chiudi. Restituisce la funzione che ferma i tasti freccia. */
-export function mostraGiorno(el, g, chiudi) {
+   Tutto in una schermata, niente tasti in più (si chiude con la X). Restituisce la funzione che ferma i tasti freccia. */
+export function mostraGiorno(el, g, { stato = true } = {}) {
   const pz = g.pz, f = g.fatto || {};
   const c = new Chess(pz.fen);
   const lato = pz.orient || (pz.subito ? c.turn() : (c.turn() === 'w' ? 'b' : 'w'));
@@ -116,12 +136,8 @@ export function mostraGiorno(el, g, chiudi) {
      <button type="button" class="btn" data-v="-1" aria-label="Mossa precedente"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
      <button type="button" class="btn" data-v="1" aria-label="Mossa successiva"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
      <button type="button" class="btn" data-v="9" aria-label="Posizione finale"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7M17 5v14"/></svg></button></div></div>
-    <div class="panel"><span class="kind">${new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' })}</span>
-    <h2 class="pzg-stato ${f.ok ? 'ok' : 'ko'}">${f.ok ? 'Risolto' : 'Da rivedere'}</h2>
-    <p class="pzg-sol"><b>Soluzione</b> ${mosse.map((m, i) => `<button type="button" class="pzg-mv${m.tua ? ' tua' : ''}" data-i="${i + 1}">${m.num ? `<span>${m.num}</span>` : ''}${m.san}</button>`).join(' ')}</p>
-    ${pz.spiegazione ? `<div class="fb info"><b>${pz.titolo || 'Perché'}</b><br>${pz.spiegazione}</div>` : ''}
-    <p class="pzg-nota">Il puzzle di oggi l'hai già giocato: domani ne arriva un altro.</p>
-    <div class="actions"><a class="btn pri" href="#allenamento/allenati">Altri puzzle &rarr;</a>${chiudi ? '<button type="button" class="btn" data-chiudi>Chiudi</button>' : ''}</div></div></div>`;
+    <div class="panel"><p class="pzg-sol">${stato ? `<b class="pzg-stato ${f.ok ? 'ok' : 'ko'}">${f.ok ? 'Risolto' : 'Da rivedere'}</b> ` : ''}${mosse.map((m, i) => `<button type="button" class="pzg-mv${m.tua ? ' tua' : ''}" data-i="${i + 1}">${m.num ? `<span>${m.num}</span>` : ''}${m.san}</button>`).join(' ')}</p>
+    ${pz.spiegazione ? `<p class="pzg-sp">${pz.spiegazione}</p>` : ''}</div></div></div>`;
   const q = s => el.querySelector(s);
   const board = new Board(q('[data-b]'), { fen: pz.fen, orient: lato });
   board.interactive = false;
@@ -136,7 +152,6 @@ export function mostraGiorno(el, g, chiudi) {
   };
   el.querySelectorAll('.pzg-nav [data-v]').forEach(x => x.onclick = () => { const v = +x.dataset.v; vai(v === 0 ? 0 : v === 9 ? fine : k + v); });
   el.querySelectorAll('.pzg-mv').forEach(x => x.onclick = () => vai(+x.dataset.i));
-  if (chiudi) q('[data-chiudi]').onclick = chiudi;
   const tasto = e => {
     if (!el.isConnected) { removeEventListener('keydown', tasto); return; }
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
