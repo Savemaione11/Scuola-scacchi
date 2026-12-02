@@ -61,43 +61,15 @@
   .al-barra .mnu.sel{width:210px}
 }
 
-/* ---------- guscio: sottomenu a sinistra (PC) o fila di schede (telefono) ---------- */
-.al-shell{display:grid;grid-template-columns:212px minmax(0,1fr);gap:32px;align-items:start}
-.al-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:2px;max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:none}
-.al-v{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:var(--r-md);color:var(--muted);text-decoration:none;font-weight:700;position:relative}
-.al-v .e{font-size:calc(20px*var(--k));line-height:1;width:24px;text-align:center;flex:none}
-.al-v .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.al-v:hover{background:var(--surface);color:var(--fg)}
-.al-v.on{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--fg)}
-.al-v.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--c)}
-.al-sep{font-size:calc(13px*var(--k));font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);padding:16px 12px 6px}
-.al-badge{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--warn);color:var(--accent-fg);font-size:calc(12px*var(--k));font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
-.al-subv{display:flex;flex-direction:column;margin:2px 0 6px 34px;border-left:1px solid var(--line)}
-.al-subv a{padding:7px 12px;color:var(--muted);text-decoration:none;font-size:var(--fs-s);font-weight:700;border-radius:0 var(--r-sm) var(--r-sm) 0}
-.al-subv a:hover{color:var(--fg)}
-.al-subv a.on{color:#46bfa5;background:rgba(70,191,165,.1)}
+/* ---------- guscio: una sola colonna, niente menu delle sezioni (si entra dai riquadri di Allenati) ---------- */
+.al-shell{display:block}
 .al-main{min-width:0}
 .al-main h1 .al-e{font-size:.9em;margin-right:12px;vertical-align:-2px}
-/* con la scacchiera il sottomenu si stringe a sole icone, per lasciarle spazio */
-@media (min-width:901px){
-  .al-shell:has(.lesson){grid-template-columns:56px minmax(0,1fr);gap:24px}
-  .al-shell:has(.lesson) .al-v{padding:0;justify-content:center}
-  .al-shell:has(.lesson) .al-v .t,.al-shell:has(.lesson) .al-sep,.al-shell:has(.lesson) .al-subv{display:none}
-  .al-shell:has(.lesson) .al-badge{position:absolute;top:0;right:0;min-width:18px;height:18px;font-size:calc(11px*var(--k))}
-  .al-shell:has(.lesson) .al-v.on::before{left:-4px}
-  .al-shell[data-sez="aperture"] .ap-tabs{display:none}
-}
-@media (max-width:900px){
-  .al-shell{display:block}
-  .al-side{position:sticky;top:0;z-index:5;flex-direction:row;gap:6px;overflow-x:auto;max-height:none;margin:-20px -16px 16px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-  .al-side .al-sep,.al-side .al-subv{display:none}
-  .al-v{flex:none;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:0 14px 0 10px;background:var(--surface)}
-  .al-v.on{border-color:var(--c)}
-  .al-v.on::before{display:none}
-  .al-v .e{font-size:calc(18px*var(--k));width:auto}
-  /* durante un esercizio con la scacchiera la fila sparisce: si torna indietro col pulsante in alto */
-  .al-shell:has(.lesson) .al-side{display:none}
-}
+/* tasto per tornare ad Allenati, a sinistra del titolo di ogni sezione: alto come l'icona del titolo;
+   sul telefono solo la freccia, così il titolo resta su una riga anche a 320px */
+html body .al-hero .al-indietro{flex:0 0 auto;height:var(--t-ic);min-height:0;gap:6px;padding:0 12px;font-size:var(--fs-s);margin-right:calc(var(--t-gap) * -.25)}
+html body .al-hero .al-indietro+h1{margin-right:auto!important}
+@media (max-width:640px){html body .al-hero .al-indietro{width:var(--t-ic);padding:0;justify-content:center;font-size:18px}html body .al-hero .al-indietro .t{display:none}}
 
 /* ---------- intestazione e numeri ---------- */
 .al-hero h1{margin:0}
@@ -310,3 +282,12 @@ a.al-bar:hover span:first-child{color:var(--accent)}
 .al-tile .st .al-n{display:block;margin-top:2px;color:var(--muted);font-weight:400}
 .al-wrap>.al-pz3{margin-bottom:var(--sp-4,20px)}
 .al-giorno-b .boardbox{max-width:none}
+
+/* sezioni sul telefono: con la freccia accanto al titolo resta a destra solo il primo numero (prima uscivano dallo schermo) */
+@media (max-width:640px){
+  html body .al-hero:has(.al-indietro) .al-numeri{min-width:0;flex:0 1 auto!important;overflow:hidden}
+  html body .al-hero:has(.al-indietro) .al-numeri>*+*{display:none!important}
+  html body .al-hero:has(.al-indietro) .al-numeri>*{flex:0 1 auto!important;min-width:0;padding:0 0 0 8px!important}
+  html body .al-hero:has(.al-indietro) .al-numeri span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body .al-hero:has(.al-indietro) h1{min-width:0;flex:0 1 auto!important}
+}

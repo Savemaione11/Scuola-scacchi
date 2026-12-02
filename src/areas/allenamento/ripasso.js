@@ -4,7 +4,7 @@
 import { Chess } from 'chess.js';
 import { leggiCarte, leggiProfilo, archivio } from './archivio.js';
 import { TEMI } from './profilo.js';
-import { categoria } from './categorie.js';
+import { categoria, indietroHtml } from './categorie.js';
 import { mini } from './finali.js';
 import { trova as trovaFinale } from './finali-dati.js';
 import { erroriDaRipassare } from '../gioca/api.js';
@@ -126,7 +126,7 @@ export function paginaRipasso(main, conta) {
   const nomiTemi = new Set(q.temi.slice(0, 3).map(t => t.nome));
   const ripresi = raggruppa(q.ripresi).filter(v => !nomiTemi.has(v.nome));
   main.innerHTML = `<section class="al-wrap al-sez rp" style="--c:${cat.colore}">
-    <div class="al-hero"><h1>${esc(cat.nome)}</h1>
+    <div class="al-hero">${indietroHtml()}<h1>${esc(cat.nome)}</h1>
       <div class="al-numeri"><div><b>${c.tot}</b><span>da ripassare oggi</span></div><div><b>${sbagliati.reduce((s, v) => s + v.n, 0)}</b><span>sbagliati di recente</span></div><div><b>${q.consolidati}</b><span>ormai li sai</span></div></div></div>
 
     <section class="rp-sez" aria-labelledby="rpOggi"><h2 id="rpOggi">Torna oggi</h2>

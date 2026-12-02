@@ -55,6 +55,10 @@ export const ESERCIZI = [
 ];
 
 export const RIEPILOGO = { id: '', emoji: '🏠', nome: 'Riepilogo' };
+/* Niente fila di schede delle sezioni (Saverio 02/12): si entra dai riquadri di Allenati e da ogni sezione si torna
+   col tasto a sinistra del titolo (sul telefono solo la freccia). */
+export const indietroHtml = (href = '#allenamento', nome = 'Allenati') =>
+  `<a class="back al-indietro" href="${href}" aria-label="Torna a ${nome}" title="Torna a ${nome}"><span aria-hidden="true">&larr;</span><span class="t">${nome}</span></a>`;
 
 export const categoria = id => CATEGORIE.find(c => c.id === id) || ESERCIZI.find(c => c.id === id) || (id === 'puzzle' ? PUZZLE : null);
 export const temiDi = c => (c && c.temi ? c.temi.flatMap(([, t]) => t) : []);

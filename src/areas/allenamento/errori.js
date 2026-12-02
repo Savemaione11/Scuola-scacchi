@@ -4,7 +4,7 @@
 import { giocaPuzzle } from './sessione.js';
 import { ripassa } from './fsrs.js';
 import { leggiCarte, salvaCarte } from './archivio.js';
-import { categoria } from './categorie.js';
+import { categoria, indietroHtml } from './categorie.js';
 import { erroriDaRipassare } from '../gioca/api.js';
 import { it } from '../../core/notation.js';
 import { collegaFen } from '../../core/anteprima.js';
@@ -36,7 +36,7 @@ export function paginaErrori(main, sub, vivo, setFerma) {
   const riga = e => `<a class="al-rip" href="#allenamento/errori/${encodeURIComponent(e.id)}" data-fen="${esc(e.fen)}" data-txt="${esc(`Mossa ${e.mossa} · che cosa era meglio?`)}"><span class="e" aria-hidden="true">♟️</span>
     <span><b>${esc(quando(e))}</b><small>Alla mossa ${esc(e.mossa)} hai giocato ${esc(it(e.sanGiocata))}</small></span><i class="vai">›</i></a>`;
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
-    <div class="al-hero"><h1><span class="h1i al-e" aria-hidden="true">${cat.emoji}</span>${esc(cat.nome)}</h1>
+    <div class="al-hero">${indietroHtml()}<h1><span class="h1i al-e" aria-hidden="true">${cat.emoji}</span>${esc(cat.nome)}</h1>
       <div class="al-numeri"><div><b>${dovuti.length}</b><span>da rifare oggi</span></div><div><b>${tutti.length}</b><span>posizioni in tutto</span></div></div></div>
     ${tutti.length ? `${dovuti.length ? `<a class="btn pri big" href="#allenamento/errori/via">Rifai ${Math.min(MAX, dovuti.length)} ${Math.min(MAX, dovuti.length) === 1 ? 'posizione' : 'posizioni'}</a>` : '<p class="al-note">Per oggi hai rifatto tutto.</p>'}
       <div class="al-rips">${(dovuti.length ? dovuti : tutti).slice(0, 12).map(riga).join('')}</div>`

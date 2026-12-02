@@ -19,8 +19,6 @@ html body .nd-c{box-shadow:none!important}
 html body .al-tile small{display:none!important}
 
 /* niente emoji nel menu di Allenati: bastano le parole */
-html body .al-side .e{display:none!important}
-html body .al-side a.al-v{padding-left:12px!important}
 
 /* il blocco blu della pagina */
 html body :is(.og-ora,.al-big-c,.sc-next){background:var(--accent-pieno)!important;color:var(--accent-fg)!important;border-color:transparent!important}
@@ -37,7 +35,6 @@ html body .og-cal span{background:var(--accent-pieno)!important;color:var(--acce
 /* dove sei: voce del menu piena di blu */
 html body .sidebar a.on,html body .sidebar a[aria-current="page"]{background:var(--accent-pieno)!important;color:var(--accent-fg)!important}
 html body .sidebar a.on *,html body .sidebar a[aria-current="page"] *{color:var(--accent-fg)!important}
-html body .al-side a.al-v.on{background:var(--accent-soft)!important;color:var(--accent)!important}
 
 /* marchio della barra laterale più grande (02/12): pedone e scritta ingranditi in proporzione,
    il centro del pedone resta sulla colonna delle icone del menu e «Chess.o» sulla colonna delle voci;
