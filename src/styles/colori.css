@@ -22,6 +22,7 @@
   --ok:#256b1c; --ok-soft:rgba(58,117,39,.13); --bad:#a8321c; --bad-soft:rgba(178,63,41,.12); --warn:#7d5200; --serie:#b85a12;
   --sq-light:#f0d9b5; --sq-dark:#b58863; --sq-sel:#e8c95a; --sq-last:rgba(205,210,106,.6); --sq-hl:rgba(31,102,204,.5); --arrow:#b23f29;
   --oro:var(--blu); --legno:#76573a;
+  --eval-bianco:#fbfaf6; --eval-nero:#2b2824; /* barra di valutazione e grafico della partita: parte del Bianco e del Nero (anche testo l'uno sull'altro) */
   --cornice-vetro:#7d8d98; --cornice-metallo:#4f3a24; /* cornice delle scacchiere a lastra (Cristallo, Argento e bronzo) */
   --a-home:#8f6a1c; --a-gioca:#377d35; --a-revisione:#17807c; --a-scuola:#1f66cc; --a-allenamento:#c2513a; --a-puzzle:#b05a20; --a-biblioteca:#7f52a0; --a-profilo:#56707f; --a-impostazioni:#5f6670;
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(39,35,29,.2); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(39,35,29,.26);
@@ -36,6 +37,7 @@
   --accent-pieno:#2a6fd0; --accent-su:#2463bd; --accent-fg:#fff; --accent-giu:#1a4c96;
   --ok:#93d17e; --ok-soft:rgba(147,209,126,.14); --bad:#f2957f; --bad-soft:rgba(242,149,127,.14); --warn:#e8b860; --serie:#f0a070;
   --sq-hl:rgba(88,150,235,.55); --arrow:#e8735a; --legno:#cfa77c;
+  --eval-bianco:#ece5d8; --eval-nero:#0e0d0b;
   --a-home:#d9a845; --a-gioca:#6fbf6a; --a-revisione:#3fb3ad; --a-scuola:#4f8fe6; --a-allenamento:#e7795f; --a-puzzle:#e48a4c; --a-biblioteca:#b08ad0; --a-profilo:#8fa9b8; --a-impostazioni:#a8a29a;
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(0,0,0,.45); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(0,0,0,.55);
   --velo:rgba(0,0,0,.68);
