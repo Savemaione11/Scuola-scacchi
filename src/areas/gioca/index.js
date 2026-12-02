@@ -447,8 +447,7 @@ function cercaAccount(sito, nome) {
   const d = document.createElement("dialog");
   d.className = "gf ga";
   d.setAttribute("aria-labelledby", "gaT");
-  d.innerHTML = `<button class="gf-x" type="button" aria-label="Chiudi">✕</button>
-    <div class="ga-testa"><h2 id="gaT">${esc(nome)}</h2><span>${sitoN}</span></div>
+  d.innerHTML = `<div class="ga-testa"><h2 id="gaT">${esc(nome)}</h2><span>${sitoN}</span><button class="gf-x" type="button" aria-label="Chiudi">✕</button></div>
     <div class="ga-lista" id="gaL" aria-live="polite"><p class="nota ga-cerco">Cerco le partite…</p></div>
     <p class="errore-msg ga-err" id="gaE" role="alert"></p>
     <div class="ga-az" hidden><button type="button" class="btn" id="gaAltre">Altre</button></div>`;

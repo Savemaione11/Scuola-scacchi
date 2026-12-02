@@ -86,7 +86,7 @@ export function seguireMosse(el) {
   const s0 = leggi();
   el.innerHTML = `<section class="fn-gioco">
     <div class="lhead"><a class="back" href="#allenamento/calcolo">&larr; Calcolo</a><h1>Seguire le mosse</h1></div>
-    <div class="lesson"><div><div class="boardbox" data-b></div><div class="underboard"><span class="turn" data-turno></span><span data-n></span></div></div>
+    <div class="lesson pz"><div><div class="boardbox" data-b></div><div class="underboard"><span class="turn" data-turno></span><span data-n></span></div></div>
     <div class="sidecol"><div class="panel"><span class="kind" data-kind>Guarda</span><h2 data-titolo>Cerco una partita…</h2>
       <div data-corpo></div>
     </div></div></div></section>`;

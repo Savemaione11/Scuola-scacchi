@@ -291,3 +291,27 @@ a.al-bar:hover span:first-child{color:var(--accent)}
   html body .al-hero:has(.al-indietro) .al-numeri span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html body .al-hero:has(.al-indietro) h1{min-width:0;flex:0 1 auto!important}
 }
+
+/* Telefono: nei puzzle (sessioni, puzzle del giorno, finali, alla cieca) la scacchiera prende tutta la larghezza
+   dello schermo, come la partita con un amico in Gioca. Niente cornice, niente riquadro attorno al testo:
+   titolo sopra, turno, domanda, esito e pulsanti sotto, nello stesso schermo. Cede un poco solo sugli schermi bassi. */
+@media (max-width:900px){
+  .lesson.pz{--pzb:min(100vw,max(240px,calc(100dvh - 262px)));gap:6px}
+  .lesson.pz>div:first-child{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+  .pzg-corpo .lesson.pz>div:first-child{margin-inline:-12px}
+  html body .lesson.pz .boardbox{width:var(--pzb);max-width:none;margin-inline:auto;box-shadow:none;border-radius:0}
+  .lesson.pz .underboard{max-width:none;margin:6px max(16px,env(safe-area-inset-left,0px)) 0}
+  .pzg-corpo .lesson.pz .underboard{margin-inline:12px}
+  html body :is(.lesson.pz>.panel,.lesson.pz>.sidecol>.panel){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 2px!important}
+  html body :is(.lesson.pz>.panel,.lesson.pz>.sidecol>.panel)>.kind{display:none}
+  .lesson.pz .panel h2{margin:0 0 4px}
+  .lesson.pz .fb{margin-top:6px;padding:8px 12px;font-size:var(--fs-s)}
+  .lesson.pz .actions{margin-top:8px;flex-wrap:nowrap;gap:8px}
+  .lesson.pz .actions>.btn{flex:1 1 0;min-width:0;justify-content:center;padding-inline:8px;white-space:nowrap}
+  .lesson.pz .actions>[data-next]:empty{display:none}
+  .lesson.pz .actions:has(>[data-next]:not(:empty))>.btn{display:none}   /* a puzzle finito restano solo «Prossimo» e simili */
+  .lesson.pz .actions>[data-next]{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;flex:1 1 auto;min-width:0}
+  .content:has(.lesson.pz){padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .fn-gioco:has(.lesson.pz)>.lhead{margin-bottom:8px}
+  .pzg-corpo:has(.lesson.pz){padding-top:0}
+}

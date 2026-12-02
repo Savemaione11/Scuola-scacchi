@@ -17,6 +17,15 @@ g[data-mv]{transform-box:fill-box;transform-origin:center}
 [data-mv=cresce],[data-mv=assesta],[data-mv=fiamma],[data-mv=scrive],[data-mv=dondola],[data-mv=solleva]{transform-origin:50% 100%}
 [data-mv=srotola]{transform-origin:50% 0}
 [data-mv=sventola]{transform-origin:0 50%}
+/* Figurine delle sezioni: il passaggio del mouse sui riquadri (tema.css, a.al-tile .ic-fig) mette il perno in basso
+   per il piccolo sollevamento; qui i movimenti che girano o pulsano tornano a ruotare attorno al proprio centro,
+   altrimenti la figurina (es. le frecce del Ripasso) gira attorno al bordo e esce dalla casa colorata. */
+.ic-sez .ic-fig[data-mv]{transform-box:fill-box;transform-origin:center}
+.ic-sez .ic-fig:is([data-mv=gira],[data-mv=stella],[data-mv=pulsa],[data-mv=respira],[data-mv=mira]){transform-box:view-box;transform-origin:22.5px 22.5px}
+.ic-sez .ic-fig:is([data-mv=cresce],[data-mv=assesta],[data-mv=fiamma],[data-mv=scrive],[data-mv=dondola],[data-mv=solleva]){transform-origin:50% 100%}
+.ic-sez .ic-fig[data-mv=srotola]{transform-origin:50% 0}
+.ic-sez .ic-fig[data-mv=sventola]{transform-origin:0 50%}
+.ic-sez{overflow:hidden}
 
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   /* Menu a sinistra */
