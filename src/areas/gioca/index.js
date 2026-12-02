@@ -877,8 +877,8 @@ function mostraRevisione(R, t) {
   };
   document.addEventListener("keydown", tasti);
   togliTasti = () => document.removeEventListener("keydown", tasti);
-  rev.plies.length && vai(R, primoErrore(R), t);
-  if (!rev.plies.length) vai(R, -1, t);
+  // si parte sempre dalla posizione iniziale della partita (mossa 0)
+  vai(R, -1, t);
   disegnaMosse(R, t);
 }
 
@@ -1007,7 +1007,12 @@ function aggiornaMosse(R) {
 
 function dettaglio(R, t) {
   const d = $("#dett"); if (!d) return; const p = R.rev.plies[R.idx];
-  if (!p) { d.innerHTML = `<p class="nota">Scegli una mossa dall'elenco o dal grafico. Parto dal primo errore.</p>`; return; }
+  if (!p) {
+    const e = primoErrore(R);
+    d.innerHTML = `<p class="nota">Posizione iniziale. Vai avanti con ›, con la barra o scegliendo una mossa dall'elenco.</p>${e >= 0 ? `<div class="actions"><button type="button" class="btn" id="primo">Vai al primo errore</button></div>` : ""}`;
+    const b = $("#primo"); if (b) b.onclick = () => { vai(R, e, t); vediDettaglio(); };
+    return;
+  }
   const c = CLASSI[p.classe]; const num = `${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}`;
   const miglioreSan = p.migliore ? sanDa(p.fenPrima, p.migliore) : null;
   const tbTesto = p.tb && p.tb.prima !== p.tb.dopo ? ` Con le tablebase: la posizione era ${paroleTb(p.tb.prima)}, ora è ${paroleTb(p.tb.dopo)}.` : p.tb ? " (Finale con tablebase: la valutazione è esatta.)" : "";
