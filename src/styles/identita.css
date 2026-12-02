@@ -42,6 +42,6 @@ html body .al-side a.al-v.on{background:var(--accent-soft)!important;color:var(-
 /* marchio della barra laterale più grande (02/12): pedone e scritta ingranditi in proporzione,
    il centro del pedone resta sulla colonna delle icone del menu e «Chess.o» sulla colonna delle voci;
    margini negativi = l'altezza del marchio non cambia, quindi sotto non si sposta niente */
-html body .sidebar .brand{padding:0 8px 0 3px;gap:5px;font-size:22px;letter-spacing:-.01em}
-html body .sidebar .brand .mk{width:44px;height:44px;margin-block:-5px}
-html body .sidebar .brand .mk .logo{width:44px;height:44px}
+html body .sidebar .brand{padding:0 8px 0 0;gap:0;font-size:27px;line-height:34px;letter-spacing:-.01em}
+html body .sidebar .brand .mk{width:54px;height:54px;margin:-10px 0 -10px -2px}
+html body .sidebar .brand .mk .logo{width:54px;height:54px}
