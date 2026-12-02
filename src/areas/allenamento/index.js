@@ -209,9 +209,7 @@ async function riepilogo(main) {
   const fatto = archivio.get('ingresso', null), conta = contaRipassi();
   const r = Math.round(p.gen.r), haDati = fatto || p.gen.n;
   const oggiN = p.storia.filter(([t]) => new Date(t).toDateString() === new Date().toDateString()).length;
-  const nPuzzle = c => temiDi(c).reduce((n, t) => n + (TEMI[t] ? indice[t] || 0 : 0), 0);
   const tile = c => {
-    const n = c.temi ? nPuzzle(c) : 0;
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b>
       ${(st => st ? `<span class="st">${st}</span>` : '')(statoSezione(p, c))}
