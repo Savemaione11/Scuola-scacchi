@@ -29,6 +29,7 @@ import {applicaScuro,scambiaTema,tastoHtml} from "./core/scuro.js";
 import {avviaRicerca} from "./core/ricerca.js";
 import {avviaMovimento} from "./core/movimento.js";
 import {avviaSincPartite} from "./areas/gioca/sincpartite.js";
+import {puoUscire} from "./core/uscita.js";
 
 applicaTesto();
 applicaScuro();
@@ -48,6 +49,7 @@ function aggiornaProssima(key){
   sideNext.innerHTML=`<span class="sn-k">${avviata?"Riprendi":"Ora tocca a te"}</span><b>${p.titolo.replace(/[&<>]/g,"")}</b><span class="sn-n">Lezione ${p.num} <span aria-hidden="true">→</span></span>`;
 }
 
+let ultimoHash=null;
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 /* Revisione: pagina propria nel menu, codice di Gioca (stesso motore e stesse partite salvate) */
 const revisione={mount:gioca.mountRevisione,unmount:gioca.unmount};
@@ -148,6 +150,9 @@ new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true,att
 window.addEventListener("resize",misuraLezione);
 
 function route(){
+  /* pagina che chiede conferma prima di uscire (partita online in corso): se si resta, si rimette l'indirizzo */
+  if(location.hash!==ultimoHash&&!puoUscire()){history.replaceState(null,"",ultimoHash||"#home");return}
+  ultimoHash=location.hash;
   let [name,...rest]=(location.hash||"#home").slice(1).split("/");
   /* le Aperture sono una sezione dell'Allenamento: i vecchi indirizzi #aperture/... restano validi */
   if(name==="aperture"){rest=["aperture",...rest];name="allenamento"}
@@ -183,6 +188,7 @@ function route(){
   iconaTitolo(key,sub);
   aggiornaProssima(key);
   window.scrollTo(0,0);
+  ultimoHash=location.hash;
 }
 initMenu();
 avviaRicerca();
