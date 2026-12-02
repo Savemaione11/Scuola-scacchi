@@ -163,6 +163,15 @@ def maglia(seme, base, forza=.05):
     return cb * (1 - fori * forza + g * forza * .8)[..., None]
 
 
+def campo(seme, base, forza=.05):
+    """erba da campo di calcio, leggera: fili verticali finissimi e strisce di taglio larghe due traverse"""
+    cb = colore(base)
+    fili = fbm(seme, base=6, ottave=4, sx=.05, sy=4) - .5
+    zolle = fbm(seme + 7, base=3, ottave=3) - .5
+    taglio = np.tanh(3 * np.sin(2 * np.pi * 4 * Y))
+    return cb * (1 + fili * forza * 1.6 + zolle * forza * .6 + taglio * forza * .55)[..., None]
+
+
 def tenue(a, k=.5):
     """venature più leggere: ogni punto si avvicina alla tinta media (k = quanto resta del disegno)"""
     m = a.reshape(-1, 3).mean(0)
@@ -203,18 +212,22 @@ TEMI = {
     "cristallo":  (lambda: vetro(33, "#dfe9ee", "#ffffff", "#bfd0da"), lambda: vetro(34, "#22303a", "#5d7282", "#0e161c")),
     "metallo":    (lambda: spazzolato(35, "#aab1b8", "#f2f5f7"), lambda: spazzolato(36, "#5e3e1d", "#c99a5c")),
     # calcio: i colori veri delle maglie, su tessuto da maglia (solo colori, nessuno stemma)
-    "napoli":     (lambda: maglia(41, "#f7fafc"), lambda: maglia(42, "#12a0d7")),
-    "roma":       (lambda: maglia(43, "#f0bc42"), lambda: maglia(44, "#8e1f2f")),
-    "juve":       (lambda: maglia(45, "#f2f2f2"), lambda: maglia(46, "#1a1a1a")),
-    "milan":      (lambda: maglia(47, "#e2231a"), lambda: maglia(48, "#161616")),
-    "inter":      (lambda: maglia(49, "#0a6fb5"), lambda: maglia(50, "#151515")),
+    "napoli":     (lambda: campo(41, "#f7fafc"), lambda: campo(42, "#12a0d7")),
+    "roma":       (lambda: campo(43, "#f0bc42"), lambda: campo(44, "#8e1f2f")),
+    "juve":       (lambda: campo(45, "#f2f2f2"), lambda: campo(46, "#1a1a1a")),
+    "milan":      (lambda: campo(47, "#e2231a"), lambda: campo(48, "#161616")),
+    "inter":      (lambda: campo(49, "#0a6fb5"), lambda: campo(50, "#151515")),
     # carta
     "libro":      (lambda: carta(29, "#fbfaf6"), lambda: carta(30, "#fbfaf6", "#2a2a2a")),
     "pergamena":  (lambda: carta(31, "#efe1c1"), lambda: carta(32, "#efe1c1", "#5a3d22")),
 }
 
 if __name__ == "__main__":
+    import sys
+    solo = sys.argv[1:]
     for id_, (l, d) in TEMI.items():
+        if solo and id_ not in solo:
+            continue
         k = TENUE.get(id_, .5)
         a, b = tenue(l(), k), tenue(d(), k)
         salva(a, f"{id_}-l.jpg")

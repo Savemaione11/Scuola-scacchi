@@ -62,6 +62,7 @@ export function applicaAspetto(){
   /* stemma molto sfumato al centro (solo scacchiere Calcio, o qualunque scacchiera se l'utente ha caricato un logo) */
   const st=stemma(s[0]);
   if(st){r.setProperty("--stemma",`url("${st}")`);h.dataset.stemma=stemmaMio(s[0])?"mio":s[0]}else{r.removeProperty("--stemma");delete h.dataset.stemma}
+  if(s[4]==="Calcio")h.dataset.campo="";else delete h.dataset.campo;
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
