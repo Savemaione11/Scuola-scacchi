@@ -164,12 +164,20 @@ def maglia(seme, base, forza=.05):
 
 
 def campo(seme, base, forza=.05):
-    """erba da campo di calcio, leggera: fili verticali finissimi e strisce di taglio larghe due traverse"""
+    """erba da campo di calcio: fili fitti (rumore finissimo allungato in verticale), ciuffi più chiari e più scuri,
+    strisce di taglio larghe due traverse; le tinte restano quelle della squadra"""
     cb = colore(base)
-    fili = fbm(seme, base=6, ottave=4, sx=.05, sy=4) - .5
-    zolle = fbm(seme + 7, base=3, ottave=3) - .5
-    taglio = np.tanh(3 * np.sin(2 * np.pi * 4 * Y))
-    return cb * (1 + fili * forza * 1.6 + zolle * forza * .6 + taglio * forza * .55)[..., None]
+    rng = np.random.default_rng(seme)
+    fini = rng.random((N, N)).astype(np.float32)
+    # fili: rumore bianco sfumato lungo la verticale (ogni filo è alto ~6 px, largo 1)
+    k = 7
+    fili = sum(np.roll(fini, d, axis=0) for d in range(-k // 2, k // 2 + 1)) / k - .5
+    ciuffi = fbm(seme + 7, base=10, ottave=4) - .5
+    taglio = np.tanh(2.5 * np.sin(2 * np.pi * 4 * Y))
+    # sulle tinte molto scure la luce si vede poco: sulle case nere l'erba schiarisce un po' di più
+    scuro = 1 + 2.2 * (cb.mean() < 60)
+    f = 1 + (fili * .34 + ciuffi * .1 + taglio * .07) * scuro
+    return cb * f[..., None]
 
 
 def tenue(a, k=.5):
