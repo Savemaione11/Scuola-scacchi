@@ -181,7 +181,7 @@ function route(){
     const [p,...r]=rest;let nuovo=null;
     if(p==="impostazioni")nuovo=r[0]==="profilo"?"profilo/nome":["impostazioni",...r].join("/");
     else if(p==="salvataggi"||p==="salva")nuovo="impostazioni/salvataggi";
-    else if(p==="aspetto")nuovo="impostazioni/scacchiera";
+    else if(p==="aspetto")nuovo="impostazioni/aspetto";
     else if(p==="ricevi"||p==="sinc")nuovo=["impostazioni",...rest].join("/");
     if(nuovo){history.replaceState(null,"","#"+nuovo);[name,...rest]=nuovo.split("/")}
   }

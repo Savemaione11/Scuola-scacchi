@@ -21,10 +21,10 @@ const VICINA=.58;
 const GRUPPI=[["revisione","Le tue partite"],["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Varianti d’apertura"],["partite","Partite dei maestri"],["impostazioni","Impostazioni"]];
 const PER_GRUPPO=4;
 const IMPOSTAZIONI=[
-  ["scacchiera","Scacchiera e pezzi","scacchiera colori case pezzi set coordinate lettere numeri mosse possibili puntini aiuti legno marmo cristallo calcio"],
+  ["aspetto","Aspetto","aspetto scacchiera colori case pezzi set coordinate lettere numeri legno marmo cristallo calcio"],
   ["schermo","Schermo e testo","tema scuro chiaro notte modalità testo grande caratteri dimensione"],
   ["suoni","Suoni","suoni suono volume audio silenzio musica"],
-  ["partite","Partite","mossa anticipata premove barra valutazione analisi tablebase nome utente lichess chess.com amici"],
+  ["partite","Partite","mosse possibili puntini aiuti mossa anticipata premove barra valutazione analisi tablebase nome utente lichess chess.com amici"],
   ["allenamento","Allenamento","minuti tempo piano di oggi ripasso aperture deviazioni"],
   ["profilo","Nome e immagine","nome immagine avatar foto figurina profilo"],
   ["salvataggi","Salvataggi","salva salvataggio automatico trasferisci progressi altro dispositivo codice file link carica azzera statistiche livello ricomincia reset"],

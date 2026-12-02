@@ -34,10 +34,10 @@ const leggiSw=id=>{const [k,d,,inv]=INTERRUTTORI[id];const v=store.get(k,d)!==fa
 
 const nomeDi=(elenco,id)=>(elenco.find(x=>x[0]===id)||[,id])[1];
 export const GRUPPI=[
-  ["scacchiera","Scacchiera e pezzi",()=>`${nomeDi(A.SCACCHIERE,A.scacchiera())} · ${nomeDi(SET_PEZZI,setPezzi())}`],
+  ["aspetto","Aspetto",()=>`${nomeDi(A.SCACCHIERE,A.scacchiera())} · ${nomeDi(SET_PEZZI,setPezzi())}`],
   ["schermo","Schermo e testo",()=>`Tema ${nomeDi(Z.TEMI,Z.temaScelto()).toLowerCase()} · testo ${nomeDi(DIMENSIONI,dimensioneTesto()).toLowerCase()}`],
   ["suoni","Suoni",()=>Sound.on||Sound.esiti?`Accesi · volume ${Math.round(Sound.volume*100)}%`:"Spenti"],
-  ["partite","Partite",()=>[leggiSw("live")&&"analisi",leggiSw("premove")&&"mossa anticipata",leggiSw("valuta")&&"barra"].filter(Boolean).join(", ").replace(/^./,c=>c.toUpperCase())||"Senza aiuti"],
+  ["partite","Partite",()=>[A.mosseLegali()&&"mosse possibili",leggiSw("live")&&"analisi",leggiSw("premove")&&"mossa anticipata",leggiSw("valuta")&&"barra"].filter(Boolean).join(", ").replace(/^./,c=>c.toUpperCase())||"Senza aiuti"],
   ["allenamento","Allenamento",()=>`${store.get("scuola.minuti",30)} minuti al giorno`],
   ["app","App e Internet",()=>O.installata()?"App installata":"Uso senza Internet, installazione"],
   ["salvataggi","Salvataggi",statoSalvataggi],
@@ -61,7 +61,7 @@ export function impostazioniHtml(g){
 const BREVE={marmo:"Bianco e nero",marmoverde:"Verde",marmorosa:"Rosso",torneo:"Da torneo",biliardo:"Verde",panno:"Blu"};
 const FEN_PROVA="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4";
 const CORPI={
-  scacchiera(){
+  aspetto(){
     const sc=A.scacchiera(),pz=setPezzi();
     const quadri=(l,d)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/></svg>`;
     /* una riga per gruppo: nome del gruppo a sinistra, miniature piccole tutte della stessa misura col nome intero sotto */
@@ -72,13 +72,10 @@ const CORPI={
     const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}" title="${esc(nome)}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(BREVE[id]||nome)}</span></button>`,["Legno","Marmo","Vetro e metallo","Pietra","Carta","Panno e vinile","Calcio","Tinta unita"]);
     const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o as-op" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp" data-set="${id}"><i><b style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></b></i><i><b style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></b></i></span><span>${esc(nome)}</span></button>`);
     return `<div class="as">
-     <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div></div>
+     <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div>${seg("co","Coordinate",A.COORDINATE,A.coordinate())}</div>
      <div class="as-opz">
       ${riga("Scacchiera",`<div class="as-grid as-sc" role="radiogroup" aria-label="Scacchiera">${scac}</div>`)}
       ${riga("Pezzi",`<div class="as-grid as-pz" role="radiogroup" aria-label="Pezzi">${pezzi}</div>`)}
-      ${riga("Coordinate",seg("co","Coordinate",A.COORDINATE,A.coordinate()))}
-      ${riga("Aiuti",sw("asMosse","Mostra le mosse possibili quando tocchi un pezzo",A.mosseLegali()))}
-      <details class="info"><summary>Autori dei pezzi</summary><div><p>Tutti i set hanno una licenza libera. Le trame delle scacchiere e i pezzi 3D di materiale sono disegnati apposta per Chess.o.</p><ul>${SET_PEZZI.map(([,n,a,l])=>`<li><b>${esc(n)}</b>: ${esc(a)} (${esc(l)})</li>`).join("")}</ul></div></details>
      </div></div>`;
   },
   schermo(){
@@ -96,7 +93,8 @@ const CORPI={
      </div>`;
   },
   partite(){
-    return `${riga("Contro il computer",`<div class="pf-box">${sw("swlive",INTERRUTTORI.live[2],leggiSw("live"),' data-sw="live"')}${sw("swvaluta",INTERRUTTORI.valuta[2],leggiSw("valuta"),' data-sw="valuta"')}${sw("swpremove",INTERRUTTORI.premove[2],leggiSw("premove"),' data-sw="premove"')}${sw("swtb","Risultato della tablebase nei finali con pochi pezzi",tablebaseAccesa())}</div>`)}
+    return `${riga("Aiuti",`<div class="pf-box">${sw("asMosse","Mosse possibili quando tocchi un pezzo",A.mosseLegali())}</div>`)}
+     ${riga("Contro il computer",`<div class="pf-box">${sw("swlive",INTERRUTTORI.live[2],leggiSw("live"),' data-sw="live"')}${sw("swvaluta",INTERRUTTORI.valuta[2],leggiSw("valuta"),' data-sw="valuta"')}${sw("swpremove",INTERRUTTORI.premove[2],leggiSw("premove"),' data-sw="premove"')}${sw("swtb","Risultato della tablebase nei finali con pochi pezzi",tablebaseAccesa())}</div>`)}
      ${riga("I tuoi nomi",`<div class="pf-box im-nomi">
        <label class="im-campo"><span>Nome nelle partite con gli amici</span><input class="pf-in" data-nome="gioca.nomeOnline" maxlength="20" autocomplete="nickname" value="${esc(store.get("gioca.nomeOnline",""))}" placeholder="Come ti vedono gli altri"></label>
        <label class="im-campo"><span>${logoOrigine("Lichess")}Nome utente su Lichess</span><input class="pf-in" data-nome="gioca.utente.lichess" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.lichess",""))}" placeholder="per importare le tue partite"></label>
@@ -151,7 +149,7 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
   const $=s=>el.querySelector(s);
   const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
 
-  if(cur==="scacchiera"){
+  if(cur==="aspetto"){
     anteprima=new Board($("#asBoard"),{fen:FEN_PROVA,mostra:true});anteprima.last=["f1","b5"];anteprima.sel="f3";anteprima.render();
     /* miniature dei pezzi: Cavallo bianco su casa chiara, Donna nera su casa scura, col contorno che avrebbero su questa scacchiera */
     const contorni=()=>el.querySelectorAll(".as-pp[data-set]").forEach(p=>{const a=A.aloni(p.dataset.set),[w,b]=[...p.querySelectorAll("b")];
@@ -160,7 +158,6 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
     el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render();contorni()});
     el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");anteprima.render()});
     el.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{A.impostaCoordinate(b.dataset.co);segna("[data-co]",b.dataset.co,"co")});
-    $("#asMosse").onclick=e=>{const on=!A.mosseLegali();A.impostaMosseLegali(on);e.currentTarget.setAttribute("aria-checked",on)};
   }
   if(cur==="schermo"){
     el.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>Z.impostaTema(b.dataset.tema));
@@ -178,6 +175,7 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
   el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{
     const [k,,,inv]=INTERRUTTORI[b.dataset.sw],on=!leggiSw(b.dataset.sw);
     store.set(k,inv?!on:on);b.setAttribute("aria-checked",on)});
+  if($("#asMosse"))$("#asMosse").onclick=e=>{const on=!A.mosseLegali();A.impostaMosseLegali(on);e.currentTarget.setAttribute("aria-checked",on)};
   if($("#swtb"))$("#swtb").onclick=e=>{const on=!tablebaseAccesa();accendiTablebase(on);e.currentTarget.setAttribute("aria-checked",on)};
   el.querySelectorAll("[data-nome]").forEach(i=>i.onchange=()=>{store.set(i.dataset.nome,i.value.trim());
     if(i.dataset.nome.startsWith("gioca.utente.")){SP.nomeCambiato();aggSinc();if(i.value.trim()){SP.sincronizzaOra();return}}
