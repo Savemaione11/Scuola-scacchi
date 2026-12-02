@@ -155,6 +155,6 @@ async function puzzleDelGiorno(box){
   };
   stato();
   const apri=()=>apriGiorno(g,{chiuso:()=>{if(box.isConnected){disegna();stato()}}});
+  /* si gioca solo dal tasto: la scacchiera è un'anteprima e non si clicca */
   tasto.addEventListener("click",apri);
-  box.querySelector(".og-pzb").addEventListener("click",apri);
 }

@@ -37,7 +37,7 @@
 /* ---------- Allenati: il blocco «Tutti i temi» con la scacchiera, a sinistra; a destra una colonna di riquadri ---------- */
 /* l'anteprima è il primo puzzle che si gioca premendo Inizia */
 .al-eroe-b[hidden]{display:none!important}
-.al-eroe-b{display:block;width:100%;aspect-ratio:1;border-radius:4px;overflow:hidden;cursor:pointer}
+.al-eroe-b{display:block;width:100%;aspect-ratio:1;border-radius:4px;overflow:hidden}
 .al-eroe-b .boardbox{width:100%!important;max-width:none!important}
 .al-eroe-t{margin:0;font-size:var(--fs-s)}
 @media (min-width:901px){
