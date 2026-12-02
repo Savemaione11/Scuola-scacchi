@@ -11,12 +11,12 @@ const PAUSA = 600;
 
 /* Restituisce una funzione per interrompere. `fine({giusto, aiuti, secondi})` viene chiamata una volta sola
    quando la soluzione è completata o l'utente la rivela. */
-export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, senzaAiuti = false }) {
+export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, senzaAiuti = false, turno = null }) {
   const g = new Chess(pz.fen);
   const lato = pz.orient || (pz.subito ? g.turn() : (g.turn() === 'w' ? 'b' : 'w')); // chi risolve; nei puzzle Lichess muove dopo l'avversario
   const scelta = Array.isArray(pz.scelte) && pz.scelte.length > 1; // domanda a scelta multipla (che apertura è?)
   el.innerHTML = `<div class="lesson pz"><div><div class="boardbox" data-b></div>
-    <div class="underboard"><span class="turn" data-turno></span></div></div>
+    ${turno ? '' : '<div class="underboard"><span class="turn" data-turno></span></div>'}</div>
     <div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
     ${pz.domanda ? `<p class="pz-dom">${pz.domanda}</p>` : ''}
     ${scelta ? `<div class="mc pz-scelte" role="group" aria-label="Risposte">${pz.scelte.map((t, i) => `<button type="button" class="pz-sc" data-i="${i}">${t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</button>`).join('')}</div>` : ''}
@@ -24,19 +24,22 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     <div class="actions"><button class="btn" data-hint ${senzaAiuti ? 'hidden' : ''}>Suggerimento</button>
     <button class="btn" data-sol>${senzaAiuti ? 'Non lo so' : 'Mostra soluzione'}</button><span data-next></span></div></div></div>`;
   const q = s => el.querySelector(s);
+  /* con `turno` (puzzle del giorno) chi muove è già scritto accanto al titolo: niente «Tocca a te», resta solo l'esito */
+  const titolo = t => { const h = q('[data-titolo]'); h.textContent = t; h.hidden = !!turno && !chiuso; };
   seguiEsito(q('.panel'));
   const fb = (c, t) => { q('[data-fb]').innerHTML = `<div class="fb ${c}">${t}</div>`; };
+  const t0 = Date.now(); let k = 0, aiuti = 0, sbagliato = false, chiuso = false, timer = null, vivo = true;
   const board = new Board(q('[data-b]'), {
     fen: pz.fen, orient: lato,
-    onRender: b => { if (!q('[data-turno]')) return; const t = b.game.turn(); q('[data-turno]').innerHTML = `<i style="background:${t === 'w' ? 'var(--fg)' : 'var(--bg)'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`; },
+    /* pallino pieno del colore di chi muove, come in Revisione: bianco o nero anche nel tema scuro */
+    onRender: b => { const el = turno || q('[data-turno]'); if (!el) return; if (turno && chiuso) { el.innerHTML = ''; return; } const t = b.game.turn(); el.innerHTML = `<i style="background:${t === 'w' ? '#fbfaf6' : '#1b1d1c'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`; },
   });
-  const t0 = Date.now(); let k = 0, aiuti = 0, sbagliato = false, chiuso = false, timer = null, vivo = true;
 
   const termina = giusto => {
     if (chiuso) return; chiuso = true; board.interactive = false;
     if (giusto) Sound.esito('giusto', 0.12); board.hl = []; board.render();
     const temi = mostraTemi && !pz.ap ? pz.temi.filter(t => TEMI[t]).map(t => TEMI[t]) : [];
-    q('[data-titolo]').textContent = giusto ? (aiuti || sbagliato ? 'Risolto, con qualche aiuto' : 'Risolto!') : 'Questa era da rivedere';
+    titolo(giusto ? (aiuti || sbagliato ? 'Risolto, con qualche aiuto' : 'Risolto!') : 'Questa era da rivedere');
     q('[data-fb]').innerHTML = '';
     if (temi.length) fb(giusto ? 'ok' : 'info', `${giusto ? 'Il tema era' : 'Il tema è'}: ${temi.join(', ')}. Livello del puzzle: ${pz.r}.`);
     if (pz.spiegazione) q('[data-fb]').insertAdjacentHTML('beforeend', `<div class="fb info"><b>${pz.titolo || 'Perché'}</b><br>${pz.spiegazione}</div>`);
@@ -48,7 +51,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
       if (!vivo) return;
       const m = mossa(pz.mosse[k]); k++;
       if (k >= pz.mosse.length) { termina(true); return; }
-      q('[data-titolo]').textContent = 'Tocca a te';
+      titolo('Tocca a te');
       fb('info', `${lato === 'w' ? 'Il Nero' : 'Il Bianco'} ha giocato ${it(m.san)}. ${pz.teoria ? 'Continua la linea.' : 'Trova la mossa migliore.'}`);
       board.interactive = true; board.render();
     }, PAUSA);
@@ -113,8 +116,8 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     board.interactive = false; board.arrows = [[pz.mosse[k].slice(0, 2), pz.mosse[k].slice(2, 4)]]; board.render();
     fb('info', `La mossa giusta era ${it(sanDi(board.game.fen(), pz.mosse[k]))}.`); termina(false);
   };
-  q('[data-titolo]').textContent = 'Guarda la posizione…';
-  if (pz.subito) { q('[data-titolo]').textContent = 'Tocca a te'; board.interactive = true; board.render(); } else rispostaAvversario();
+  titolo('Guarda la posizione…');
+  if (pz.subito) { titolo('Tocca a te'); board.interactive = true; board.render(); } else rispostaAvversario();
   return () => { vivo = false; clearTimeout(timer); };
 }
 
