@@ -275,3 +275,8 @@
 .gioca.rev .g-recx{font:inherit;color:var(--muted);background:none;border:0;padding:0 10px;cursor:pointer;font-size:var(--fs-s)}
 .gioca.rev .g-recv:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 .gioca.rev .g-recx:hover,.gioca.rev .g-recx:focus-visible{color:var(--fg);background:var(--surface-2)}
+/* Le tue partite: «Rivedi» e cestino rosso */
+.gioca .g-vaz{display:flex;gap:6px;flex:none}
+.gioca .g-cest{color:var(--bad);padding:0;width:40px;min-width:40px;min-height:40px;justify-content:center}
+.gioca .g-cest:hover,.gioca .g-cest:focus-visible{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.gioca .g-cest svg{display:block}

@@ -233,6 +233,7 @@ function menuRevisione(importa = false) {
     </div>
   </div>`;
   $(".gioca").addEventListener("click", (e) => {
+    const x = e.target.closest("[data-elimina]"); if (x) { eliminaPartita(x.dataset.elimina); return; }
     const b = e.target.closest("[data-riv]"); if (b) { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); return; }
     const s = e.target.closest("[data-studio]"); if (s) { const x = studi().find((y) => y.id === s.dataset.studio); if (x) studia(x); }
   });
@@ -335,7 +336,30 @@ function legaTuePartite() {
 }
 function voce(p) {
   const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">Rivedi</button></div>`;
+  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+}
+const CESTINO = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
+/* Elimina una partita da Le tue partite, con la sua revisione e gli esercizi nati dai suoi errori.
+   L'id resta in «gioca.esclusi»: Sincronizza non la riscarica. «Annulla» per qualche secondo rimette tutto com'era. */
+function eliminaPartita(id) {
+  const L = partite(), i = L.findIndex((p) => p.id === id); if (i < 0) return;
+  const p = L[i], rv = revisioni(), rev = rv[id];
+  const carte = store.get("allenamento.carte", {}) || {}, pre = "e:" + id + ":";
+  const mieCarte = Object.fromEntries(Object.entries(carte).filter(([k]) => k.startsWith(pre)));
+  store.set("gioca.partite", L.filter((x) => x.id !== id));
+  if (rev) { const r = { ...rv }; delete r[id]; store.set("gioca.revisioni", r); }
+  if (Object.keys(mieCarte).length) store.set("allenamento.carte", Object.fromEntries(Object.entries(carte).filter(([k]) => !k.startsWith(pre))));
+  store.set("gioca.esclusi", [id, ...(store.get("gioca.esclusi", []) || []).filter((x) => x !== id)].slice(0, 300));
+  const ridisegna = () => { if (vivo && area === "revisione" && $("#tuePanel")) { const tutte = $("#tue")?.dataset.tutte; $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); if (tutte) $("#tutte")?.click(); } };
+  ridisegna();
+  avviso("Partita eliminata.", "Annulla", () => {
+    const ora = partite(); if (ora.some((x) => x.id === id)) return;
+    store.set("gioca.partite", [...ora.slice(0, i), p, ...ora.slice(i)]);
+    if (rev) store.set("gioca.revisioni", { ...revisioni(), [id]: rev });
+    if (Object.keys(mieCarte).length) store.set("allenamento.carte", { ...(store.get("allenamento.carte", {}) || {}), ...mieCarte });
+    store.set("gioca.esclusi", (store.get("gioca.esclusi", []) || []).filter((x) => x !== id));
+    ridisegna();
+  }, 5000);
 }
 function rigaTema({ tema, n }, quando = "nelle ultime partite") {
   const l = lezionePerTema(tema);

@@ -144,7 +144,8 @@ export function sincronizza({ forza = false } = {}) {
         errori.push(e instanceof ErroreSito ? e.message : `${SITI[sito].nome} non risponde: riprova tra poco.`);
       }
     }
-    const gia = new Set(store.get('gioca.partite', []).map((p) => p.id));
+    // le partite eliminate a mano (gioca.esclusi) non tornano
+    const gia = new Set([...store.get('gioca.partite', []).map((p) => p.id), ...(store.get('gioca.esclusi', []) || [])]);
     const nuove = prese.filter((p) => !gia.has(p.id)).sort((a, b) => (b.quando || 0) - (a.quando || 0));
     if (nuove.length) {
       // tutto in ordine di tempo, dalla più recente: le partite giocate qui hanno l'ora nell'id («p-<ms>»)
