@@ -355,71 +355,72 @@ function esitoPer(p) {
   if (!p.mio || !["1-0", "0-1"].includes(p.risultato)) return p.risultato;
   return p.risultato === (p.mio === "w" ? "1-0" : "0-1") ? "Vinta" : "Persa";
 }
-async function cercaAccount(sito, nome) {
+function esitoClasse(p) {
+  if (p.risultato === "1/2-1/2") return "patta";
+  if (!p.mio || !["1-0", "0-1"].includes(p.risultato)) return "";
+  return p.risultato === (p.mio === "w" ? "1-0" : "0-1") ? "vinta" : "persa";
+}
+/* La finestra si apre subito, centrata sopra la pagina: prima «Cerco…», poi le partite (verdi vinte, rosse perse,
+   grigie patte, dal punto di vista dell'account cercato), ognuna con il suo «Importa». */
+function cercaAccount(sito, nome) {
   const err = $("#err-acc"); err.textContent = "";
   nome = String(nome || "").trim().replace(/^@/, "");
   if (!nome) { err.textContent = "Scrivi un nome utente."; $("#u-nome").focus(); return; }
-  const btn = $("#b-acc"); btn.disabled = true; btn.textContent = "Cerco…";
   const t = token, L = lettoreAccount(sito, nome);
-  let prime;
-  try { prime = await L.prossime(); } catch (e) { if (vivi(t)) err.textContent = erroreAccount(e); }
-  if (!vivi(t)) return;
-  btn.disabled = false; btn.textContent = "Cerca";
-  if (!prime) return;
-  if (!prime.length) { err.textContent = `${nome} non ha partite su ${sito === "lichess" ? "Lichess" : "Chess.com"}.`; return; }
-  apriAccount(L, prime, t);
-}
-function apriAccount(L, prime, t) {
   chiudiAccount();
-  const sitoN = L.sito === "lichess" ? "Lichess" : "Chess.com";
-  const tutte = [], scelte = new Set();
+  const sitoN = sito === "lichess" ? "Lichess" : "Chess.com";
+  const tutte = [];
   const d = document.createElement("dialog");
   d.className = "gf ga";
   d.setAttribute("aria-labelledby", "gaT");
   d.innerHTML = `<button class="gf-x" type="button" aria-label="Chiudi">✕</button>
-    <div class="ga-testa"><h2 id="gaT">${esc(prime[0].utente || L.nome)}</h2><span>${sitoN}</span></div>
-    <div class="ga-lista" id="gaL"></div>
+    <div class="ga-testa"><h2 id="gaT">${esc(nome)}</h2><span>${sitoN}</span></div>
+    <div class="ga-lista" id="gaL" aria-live="polite"><p class="nota ga-cerco">Cerco le partite…</p></div>
     <p class="errore-msg ga-err" id="gaE" role="alert"></p>
-    <div class="ga-az"><button type="button" class="btn" id="gaAltre">Altre</button><button type="button" class="btn pri" id="gaOk" disabled>Importa</button></div>`;
-  const lista = d.querySelector("#gaL"), ok = d.querySelector("#gaOk"), altre = d.querySelector("#gaAltre");
-  const conta = () => { ok.disabled = !scelte.size; ok.textContent = scelte.size ? `Importa (${scelte.size})` : "Importa"; };
+    <div class="ga-az" hidden><button type="button" class="btn" id="gaAltre">Altre</button></div>`;
+  const lista = d.querySelector("#gaL"), altre = d.querySelector("#gaAltre"), errE = d.querySelector("#gaE");
+  const aperta = () => finestraAcc === d && vivi(t);
   const aggiungi = (nuove) => {
+    lista.querySelector(".ga-cerco")?.remove();
     const g = giaSalvate();
     lista.insertAdjacentHTML("beforeend", nuove.map((p) => {
-      const i = tutte.push(p) - 1, gia = giaDentro(p, g);
-      const info = [quandoBreve(p), p.modo, esitoPer(p)].filter(Boolean).join(" · ");
-      return `<label class="ga-v${gia ? " gia" : ""}"><input type="checkbox" data-i="${i}"${gia ? " checked disabled" : ""}><span><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(info)}${gia ? " · già importata" : ""}</small></span></label>`;
+      const i = tutte.push(p) - 1, gia = giaDentro(p, g), cl = esitoClasse(p);
+      const info = [quandoBreve(p), p.modo].filter(Boolean).join(" · ");
+      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small><em>${esc(esitoPer(p))}</em>${info ? " · " + esc(info) : ""}</small></span>
+        <button type="button" class="btn" data-i="${i}"${gia ? " disabled" : ""}>${gia ? "Importata" : "Importa"}</button></div>`;
     }).join(""));
-    altre.hidden = L.finito;
+    d.querySelector(".ga-az").hidden = L.finito;
   };
-  lista.addEventListener("change", (e) => { const c = e.target.closest("[data-i]"); if (!c) return; c.checked ? scelte.add(+c.dataset.i) : scelte.delete(+c.dataset.i); conta(); });
-  altre.onclick = async () => {
-    altre.disabled = true; altre.textContent = "Carico…"; d.querySelector("#gaE").textContent = "";
-    try { const n = await L.prossime(); if (finestraAcc !== d) return; aggiungi(n); if (!n.length) altre.hidden = true; }
-    catch (e) { if (finestraAcc === d) d.querySelector("#gaE").textContent = erroreAccount(e); }
+  const carica = async (prima) => {
+    errE.textContent = ""; altre.disabled = true; altre.textContent = "Carico…";
+    try {
+      const n = await L.prossime(); if (!aperta()) return;
+      if (prima && n.length) d.querySelector("#gaT").textContent = n[0].utente || nome;
+      if (prima && !n.length) { lista.innerHTML = `<p class="nota">Nessuna partita.</p>`; return; }
+      aggiungi(n); if (!n.length) d.querySelector(".ga-az").hidden = true;
+    } catch (e) { if (!aperta()) return; if (prima) lista.innerHTML = ""; errE.textContent = erroreAccount(e); }
     altre.disabled = false; altre.textContent = "Altre";
   };
-  ok.onclick = () => {
-    const g = giaSalvate();
-    // se l'account è quello delle Impostazioni, le partite contano come tue (errori ricorrenti, esercizi)
-    const mio = String(store.get(L.sito === "lichess" ? "gioca.utente.lichess" : "gioca.utente.chesscom", "") || "").trim().toLowerCase();
-    const nuove = [...scelte].sort((a, b) => a - b).map((i) => tutte[i]).filter((p) => !giaDentro(p, g))
-      .map((p) => (mio && p.utente.toLowerCase() === mio ? { ...p, altro: undefined } : p));
-    chiudiAccount();
-    if (!nuove.length) return;
-    store.set("gioca.partite", tieni([...nuove, ...partite()]));
-    if (vivi(t) && $("#tuePanel")) { $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); }
-    avviso(nuove.length === 1 ? "Partita importata nelle tue partite." : `${nuove.length} partite importate nelle tue partite.`, null, null, 4000);
-  };
+  lista.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-i]"); if (!b || b.disabled) return;
+    const p = tutte[+b.dataset.i];
+    b.disabled = true; b.textContent = "Importata";
+    if (giaDentro(p, giaSalvate())) return;
+    // se l'account è quello delle Impostazioni, la partita conta come tua (errori ricorrenti, esercizi)
+    const mio = String(store.get(sito === "lichess" ? "gioca.utente.lichess" : "gioca.utente.chesscom", "") || "").trim().toLowerCase();
+    store.set("gioca.partite", tieni([mio && p.utente.toLowerCase() === mio ? { ...p, altro: undefined } : p, ...partite()]));
+    if (vivi(t) && $("#tuePanel") && !$("#tue")?.dataset.tutte) { $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); }
+  });
+  altre.onclick = () => carica(false);
   d.querySelector(".gf-x").onclick = chiudiAccount;
   d.addEventListener("click", (e) => { if (e.target === d) chiudiAccount(); });
   d.addEventListener("cancel", (e) => { e.preventDefault(); chiudiAccount(); });
-  aggiungi(prime);
   document.body.append(d);
   finestraAcc = d;
   try { d.showModal(); } catch { d.setAttribute("open", ""); }
   const via = () => { chiudiAccount(); removeEventListener("hashchange", via); };
   addEventListener("hashchange", via);
+  carica(true);
 }
 
 /* ---------- partita ---------- */
