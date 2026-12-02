@@ -2,6 +2,7 @@
    poi tocca a chi risolve. Vale anche ogni matto in una mossa, anche se diverso da quello previsto. */
 import { Chess } from 'chess.js';
 import { Board } from '../../core/board.js';
+import { Sound } from '../../core/sound.js';
 import { it } from '../../core/notation.js';
 import { TEMI } from './profilo.js';
 import { seguiEsito } from '../../core/esito.js';
@@ -32,7 +33,8 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
   const t0 = Date.now(); let k = 0, aiuti = 0, sbagliato = false, chiuso = false, timer = null, vivo = true;
 
   const termina = giusto => {
-    if (chiuso) return; chiuso = true; board.interactive = false; board.hl = []; board.render();
+    if (chiuso) return; chiuso = true; board.interactive = false;
+    if (giusto) Sound.esito('giusto', 0.12); board.hl = []; board.render();
     const temi = mostraTemi && !pz.ap ? pz.temi.filter(t => TEMI[t]).map(t => TEMI[t]) : [];
     q('[data-titolo]').textContent = giusto ? (aiuti || sbagliato ? 'Risolto, con qualche aiuto' : 'Risolto!') : 'Questa era da rivedere';
     q('[data-fb]').innerHTML = '';
@@ -64,7 +66,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
       board.interactive = false; board.render(); fb('ok', 'Esatto, continua…'); rispostaAvversario();
       // la risposta avversaria avanza k da sola
     } else {
-      sbagliato = true; board.flashSq(to, 'flashbad');
+      sbagliato = true; board.flashSq(to, 'flashbad'); Sound.esito('sbagliato');
       const san = it(m ? m.san : 'Questa mossa'), dopo = senzaAiuti ? '.' : ', oppure chiedi un suggerimento.';
       if (pz.teoria) {
         /* nei puzzle di teoria si cerca la mossa della linea: dire dove porta l'altra mossa, o che arriva troppo presto */
@@ -84,7 +86,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     };
     tasti.forEach((b, i) => b.onclick = () => {
       if (chiuso) return;
-      if (i !== pz.giusta) { sbagliato = true; chiudiScelta(i); termina(false); return; }
+      if (i !== pz.giusta) { sbagliato = true; Sound.esito('sbagliato'); chiudiScelta(i); termina(false); return; }
       chiudiScelta(i); termina(true);
     });
     q('[data-hint]').onclick = () => {
