@@ -11,6 +11,7 @@ import scacchiere as T
 OUT = os.path.join(QUI, "trame")
 os.makedirs(OUT, exist_ok=True)
 def salva(arr, nome, ruota=True):
+    arr = T.tenue(arr, .6)  # come sulle scacchiere, venature leggere
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     if ruota: im = im.rotate(90)
     im.save(os.path.join(OUT, nome), quality=88)

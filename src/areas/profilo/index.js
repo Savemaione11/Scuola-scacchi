@@ -170,7 +170,6 @@ function aspetto(){
   const quadri=(l,d)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/></svg>`;
   const gruppi=(voci,g,html)=>{let cur=null;return voci.map(x=>{const t=x[g]!==cur?`<span class="as-gr">${esc(x[g])}</span>`:"";cur=x[g];return t+html(x)}).join("")};
   const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${tr?`<img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">`:quadri(l,d)}<span>${esc(nome)}</span></button>`);
-  const abb=A.ABBINATI.map(([id,nome,s2,p2])=>`<button type="button" role="radio" class="as-o as-ab" data-ab="${id}" aria-checked="${s2===sc&&p2===pz}"><span class="as-abi"><img src="scacchiere/${s2}-m.jpg" alt="" loading="lazy"><i style="background-image:url(&quot;${pezzoUrl("w","k",p2)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","n",p2)}&quot;)"></i></span><span>${esc(nome)}</span></button>`).join("");
   const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
   const figure=(ft?`<button type="button" role="radio" class="as-a" data-av="foto" aria-checked="${av==="foto"}" aria-label="La tua foto"><span class="av av-foto"><img src="${ft}" alt=""></span></button>`:"")
     +A.AVATAR.map(a=>`<button type="button" role="radio" class="as-a" data-av="${a}" aria-checked="${a===av}" aria-label="Figurina"><span class="av" style="--avb:${A.sfondo()[2]}"><img src="${A.figuraUrl(a)}" alt="" loading="lazy"></span></button>`).join("");
@@ -180,8 +179,6 @@ function aspetto(){
    <div class="as-opz">
     <h2>Tema</h2>
     <div class="pf-seg as-tema" role="radiogroup" aria-label="Tema dell'app">${Z.TEMI.map(([v,n])=>`<button type="button" role="radio" data-tema="${v}" aria-checked="${v===Z.temaScelto()}">${n}</button>`).join("")}</div>
-    <h2>Scacchiera e pezzi abbinati</h2>
-    ${radio("ab","Scacchiera e pezzi dello stesso materiale",abb)}
     <h2>Scacchiera</h2>
     ${radio("sc","Colori della scacchiera",scac)}
     <h2>Pezzi</h2>
@@ -202,10 +199,8 @@ function legaAspetto(){
   const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
   const testaNuova=()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")};
   el.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>Z.impostaTema(b.dataset.tema));
-  const abbinati=()=>{const sc=A.scacchiera(),pz=setPezzi();el.querySelectorAll("[data-ab]").forEach(b=>{const x=A.ABBINATI.find(a=>a[0]===b.dataset.ab);b.setAttribute("aria-checked",x[2]===sc&&x[3]===pz)})};
-  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");abbinati();anteprima.render()});
-  el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");abbinati();anteprima.render()});
-  el.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{const x=A.ABBINATI.find(a=>a[0]===b.dataset.ab);A.impostaScacchiera(x[2]);A.impostaPezzi(x[3]);segna("[data-sc]",x[2],"sc");segna("[data-pz]",x[3],"pz");abbinati();anteprima.render()});
+  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render()});
+  el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");anteprima.render()});
   el.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{store.set("profilo.avatar",b.dataset.av);segna("[data-av]",b.dataset.av,"av");testaNuova()});
   el.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{
     store.set("profilo.avatarSfondo",b.dataset.sf);segna("[data-sf]",b.dataset.sf,"sf");
