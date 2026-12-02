@@ -131,7 +131,7 @@ html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{padding-left:64px}
 
 /* ---------- Biblioteca (02/12): «Continua a leggere» sotto il titolo, a sinistra, largo come due colonne della griglia;
    «I miei argomenti» e «Aperture preferite» in fondo alla griglia, accanto a «Partite dei maestri»,
-   con fondo trasparente, bordo tratteggiato e il numero al posto della freccia: sono raccolte tue, non sezioni ---------- */
+   con un velo di blu come fondo: sono raccolte tue, non sezioni ---------- */
 @media (min-width:901px){
   html body .ix-top{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   html body .ix-top>.ix-cont{grid-column:1!important;grid-row:2!important;box-shadow:none!important;border-radius:6px!important}
@@ -140,11 +140,9 @@ html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{padding-left:64px}
   html body .ix-top{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:12px!important}
   html body .ix-top>.ix-cont{grid-column:1/span 2!important}
 }
-html body .ix-lista .ix-r.ix-mio{background:transparent!important;border:1px dashed var(--muted)!important}
-html body .ix-lista .ix-r.ix-mio::after{content:none}
-html body .ix-lista .ix-r.ix-mio .ix-d{color:var(--muted)}
+html body .ix-lista .ix-r.ix-mio{background:var(--accent-soft)!important}
 @media (hover:hover) and (pointer:fine){
-  html body .ix-lista .ix-r.ix-mio:hover{background:var(--surface)!important;border-color:var(--accent)!important;border-style:solid!important}
+  html body .ix-lista .ix-r.ix-mio:hover{background:var(--accent-soft)!important;border-color:var(--accent)!important}
 }
 
 /* ---------- Revisione grafica 02/12 sera: le stesse regole dappertutto ---------- */
