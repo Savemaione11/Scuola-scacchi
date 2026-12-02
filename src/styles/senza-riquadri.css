@@ -9,8 +9,6 @@
 
 /* ---------- regola comune: il blocco perde fondo, bordo e margine interno ---------- */
 html body .gioca>.grid2>.panel{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
-html body .og-piano{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
-html body .og-puz{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 html body .pr-card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 html body .pr-lvls{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 
@@ -40,9 +38,9 @@ html body .gioca>.grid2>.panel>h2{margin-bottom:14px!important}
 }
 
 
-/* ---------- Oggi: il piano e il puzzle del giorno senza riquadro; resta solo il blocco blu ---------- */
+/* ---------- Oggi: titoli del piano e del puzzle del giorno (i due riquadri sono tornati, vedi in fondo) ---------- */
 html body .og-piano>.og-ph{margin-bottom:8px}
-html body .og-puz{border-top:0!important;gap:12px!important}
+html body .og-puz{gap:12px!important}
 html body .og-puz>.og-pzh{min-height:40px;align-items:center;padding-bottom:0;border-bottom:1px solid var(--line);padding-bottom:12px}
 html body .og-piano>.og-ph{min-height:40px;padding-bottom:0}
 /* la serie di giorni: solo fiamma, numero e settimana, senza riquadro */
@@ -96,4 +94,31 @@ html body .og-pzt .btn{flex:0 0 auto}
 @media (min-width:641px) and (max-width:900px){
   html body .og-puz{contain:none!important;container-type:inline-size!important;overflow:visible!important}
   html body .og-puz .og-pzb{width:min(300px,calc(100cqw - 220px))!important}
+}
+
+/* ---------- Oggi su PC: di nuovo i riquadri e tutto in una schermata (Saverio 02/12 sera) ----------
+   «mettiamo di nuovo il riquadro al puzzle del giorno e nel piano di oggi, e allunghiamo i punti deboli
+   senza finire sotto abilitando lo scorrimento. Tutto in una pagina».
+   Il piano e il puzzle tornano riquadri fermi (fondo --surface, bordo --line, angoli 10px come i punti deboli);
+   le linee divisorie dentro restano tolte. Su PC la pagina è alta quanto la finestra: la parte alta (lezione,
+   piano, puzzle) e i punti deboli si dividono lo spazio che avanza, così non resta vuoto in fondo e non si scorre.
+   È un'altezza minima: se la finestra è troppo bassa la pagina scorre come prima, senza tagliare nulla. */
+html body .og-piano,html body .og-puz{border-radius:10px!important}
+@media (min-width:901px){
+  /* 26px sopra (spazio della pagina) e 30px sotto: l'ultima riga di riquadri non tocca il bordo */
+  /* solo quando ci sono i punti deboli: senza, la parte alta resta della sua misura (niente righe sparse) */
+  html body .og:has(>.og-pp){min-height:calc(100dvh - 56px);box-sizing:border-box}
+  html body .og:has(>.og-pp)>.og-griglia{flex:3 1 auto}
+  /* il piano arriva in fondo alla colonna, alla stessa altezza del puzzle accanto */
+  html body .og-piano{flex:1 1 auto}
+  html body .og-pp{flex:2 1 auto;margin-top:0!important}
+  html body .og-pp-g{flex:1 1 auto}
+  /* nel piano e nei punti deboli le righe si dividono l'altezza del riquadro: ogni riga è una fascia
+     cliccabile con il testo al centro, così il riquadro più alto non lascia un vuoto in fondo */
+  html body .og-lista,html body .og-pp-l{flex:1 1 auto;display:flex;flex-direction:column}
+  html body .og-lista li,html body .og-pp-l li{flex:1 1 auto;display:flex}
+  html body .og-lista li>a,html body .og-pp-l li>a{flex:1 1 auto;align-items:center}
+  html body .og-lista li:first-child a{padding-top:9px!important}
+  /* puzzle del giorno: la colonna di testo accanto alla scacchiera si stringe un po', la scacchiera cresce */
+  html body .og-puz .og-pzb{width:min(calc(100cqh - 52px),calc(100cqw - 170px))!important}
 }
