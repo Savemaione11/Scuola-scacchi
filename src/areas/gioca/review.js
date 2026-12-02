@@ -16,7 +16,8 @@ export const CLASSI = {
 
 /* Regole uniche del giudizio, uguali in partita (analisi live) e in Revisione.
    Misurate su 803 mosse contro Stockfish a profondità 20: profondità 14, «Migliore» solo per la prima scelta.
-   In partita 3 linee (c'è il tempo mentre pensi), in Revisione 1 linea per non far aspettare minuti. */
+   In partita 3 linee (c'è il tempo mentre pensi), in Revisione 1 linea per non far aspettare minuti;
+   la Revisione poi ripassa tutta la partita a profondità 18 in sottofondo e aggiorna i giudizi. */
 export const PROFONDITA = 14;
 export const LINEE = 3;
 // revisioni salvate con regole vecchie (prima del 02/12/2026) si rifanno quando si riaprono
@@ -148,7 +149,7 @@ export async function rivedi(motore, partita, opz = {}) {
       conteggio: Object.fromEntries(Object.keys(CLASSI).map((k) => [k, l.filter((p) => p.classe === k).length])),
     };
   };
-  return { fenIniziale: start, plies, bianco: per('w'), nero: per('b'), valori: [valBianco(0), ...plies.map((p) => p.valBianco)] };
+  return { prof: depth, fenIniziale: start, plies, bianco: per('w'), nero: per('b'), valori: [valBianco(0), ...plies.map((p) => p.valBianco)] };
 }
 
 // Errori ricorrenti per tema (errori e errori gravi), per un colore o per tutti
@@ -164,7 +165,7 @@ export function temiRicorrenti(revisioni, colore) {
 // Salvataggio compatto: le FEN si ricostruiscono rigiocando la partita
 export function comprimi(rev) {
   return {
-    v: VERSIONE, mio: rev.mio, fenIniziale: rev.fenIniziale, valori: rev.valori.map((v) => +v.toFixed(3)), bianco: rev.bianco, nero: rev.nero,
+    v: VERSIONE, prof: rev.prof, mio: rev.mio, fenIniziale: rev.fenIniziale, valori: rev.valori.map((v) => +v.toFixed(3)), bianco: rev.bianco, nero: rev.nero,
     plies: rev.plies.map((p) => ({ i: p.i, col: p.col, uci: p.uci, san: p.san, migliore: p.migliore, lineaMigliore: p.lineaMigliore.slice(0, 6), cpPrima: p.cpPrima, mattoPrima: p.mattoPrima, pPrima: +p.pPrima.toFixed(3), pDopo: +p.pDopo.toFixed(3), perdita: +p.perdita.toFixed(3), replica: p.replica, lineaDopo: p.lineaDopo.slice(0, 6), valBianco: +p.valBianco.toFixed(3), tb: p.tb, classe: p.classe, tema: p.tema, precisione: +p.precisione.toFixed(1) })),
   };
 }

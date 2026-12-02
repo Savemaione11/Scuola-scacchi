@@ -982,7 +982,7 @@ async function apriRevisione(partita, sostituisci = false) {
   const salvata = revisioni()[partita.id]?.v === VERSIONE_REV ? revisioni()[partita.id] : null;
   const mio = partita.mio || indovinaColore(partita);
   layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, false, "grev");
-  $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; indietroPasso(); };
+  $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; if (R.annulla2) R.annulla2.v = true; indietroPasso(); };
   const orient = mio === "b" ? "b" : "w";
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
@@ -990,7 +990,7 @@ async function apriRevisione(partita, sostituisci = false) {
   $("#eb").hidden = false;
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
-  if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); return; }
+  if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); approfondisci(R, t); return; }
   $("#pannello").innerHTML = `<h2>Analisi in corso…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p>`;
   /* comandi e grafico hanno già il loro posto (spenti) mentre l'analisi lavora: finita, niente si sposta */
   $("#turn").innerHTML = navRv().replace(/<button /g, "<button disabled ");
@@ -1006,6 +1006,25 @@ async function apriRevisione(partita, sostituisci = false) {
   store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).slice(-(MAX_REVISIONI - 1))), [partita.id]: comprimi(rev) });
   if (!partite().some((p) => p.id === partita.id)) store.set("gioca.partite", tieni([{ ...partita, mio }, ...partite()]));
   mostraRevisione(R, t);
+  approfondisci(R, t);
+}
+
+/* Prima passata a profondità 14 (pronta in poco), poi la partita si ripassa a profondità 18 in sottofondo
+   con il secondo Stockfish: intanto si può già sfogliare, alla fine i giudizi si aggiornano e si salvano. */
+const PROF_REV = 18;
+async function approfondisci(R, t) {
+  if ((R.rev.prof || 0) >= PROF_REV) return;
+  const ann = { v: false }; R.annulla2 = ann;
+  const nota = (x) => { const e = $("#rvprof"); if (e) e.textContent = x; };
+  const rev = await rivedi(getAnalista(), R.partita, {
+    depth: PROF_REV, annulla: ann,
+    onProgress: (i, n) => { if (!vivi(t)) { ann.v = true; return; } nota(`Analisi approfondita in corso: ${i + 1} / ${n + 1}`); },
+  }).catch((e) => { console.error(e); return null; });
+  if (!vivi(t) || ann.v) return;
+  if (!rev) { nota(""); return; }
+  rev.mio = R.mio; R.rev = rev;
+  store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).filter(([k]) => k !== R.partita.id).slice(-(MAX_REVISIONI - 1))), [R.partita.id]: comprimi(rev) });
+  mostraRevisione(R, t, { idx: R.idx });
 }
 
 function indovinaColore(p) {
@@ -1025,7 +1044,7 @@ function espandi(c, partita) {
 /* Pannello della revisione: in vista solo il riepilogo in una riga, la mossa scelta con il suo giudizio e l'elenco
    delle mosse; parere del maestro, tempo, errori ricorrenti e livello di confronto sono pannelli a comparsa chiusi,
    PGN nel menu «Altro». Su PC il pannello scorre tutto insieme accanto alla scacchiera. */
-function mostraRevisione(R, t) {
+function mostraRevisione(R, t, { idx = -1 } = {}) {
   const { rev } = R; const p = $("#pannello"); if (!p) return;
   const nome = (c) => (c === "w" ? R.partita.bianco : R.partita.nero);
   const cnt = (c) => rev[c === "w" ? "bianco" : "nero"];
@@ -1035,6 +1054,7 @@ function mostraRevisione(R, t) {
   p.innerHTML = `<div class="rv-testa">
       <p class="rv-sum" aria-label="Precisione">${pz("w")}${pz("b")}<span class="${nErr ? "rv-err" : "rv-zero"}"><b>${nErr}</b>${nErr === 1 ? "errore" : "errori"}</span></p>
       ${tendina("Altro", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il PGN</button>`, "dx")}</div>
+    ${(rev.prof || 0) < PROF_REV ? `<p class="nota rv-prof" id="rvprof">Analisi approfondita in corso…</p>` : ""}
     <div id="dett"></div>
     <div class="moves" id="mv"></div>
     <div class="rv-pieghe">
@@ -1067,8 +1087,8 @@ function mostraRevisione(R, t) {
   };
   document.addEventListener("keydown", tasti);
   togliTasti = () => document.removeEventListener("keydown", tasti);
-  // si parte sempre dalla posizione iniziale della partita (mossa 0)
-  vai(R, -1, t);
+  // si parte dalla posizione iniziale (mossa 0); dopo l'analisi approfondita si resta sulla mossa che si guardava
+  vai(R, Math.min(idx, rev.plies.length - 1), t);
   disegnaMosse(R, t);
 }
 
