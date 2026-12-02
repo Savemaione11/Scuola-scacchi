@@ -32,7 +32,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
   const board = new Board(q('[data-b]'), {
     fen: pz.fen, orient: lato,
     /* pallino pieno del colore di chi muove, come in Revisione: bianco o nero anche nel tema scuro */
-    onRender: b => { const el = turno || q('[data-turno]'); if (!el) return; if (turno && chiuso) { el.innerHTML = ''; return; } const t = b.game.turn(); el.innerHTML = `<i style="background:${t === 'w' ? '#fbfaf6' : '#1b1d1c'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`; },
+    onRender: b => { const el = turno || q('[data-turno]'); if (!el) return; if (turno && chiuso) { el.innerHTML = ''; return; } const t = b.game.turn(); el.innerHTML = `<i class="pal pal-${t === 'w' ? 'w' : 'b'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`; },
   });
 
   const termina = giusto => {

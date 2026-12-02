@@ -326,7 +326,7 @@
 .gioca .g-cest:hover,.gioca .g-cest:focus-visible{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 .gioca .g-cest svg{display:block}
 .g-pal{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);margin-right:6px;vertical-align:1px}
-.g-pal-w{background:#fbfaf6} .g-pal-b{background:#1b1d1c}
+.g-pal-w{background:var(--pal-w);border:1.5px solid var(--pal-w-bordo)} .g-pal-b{background:var(--pal-b);border:1.5px solid var(--pal-b-bordo)}
 
 /* ---- Con un amico: pre-lobby col codice, finestra «Gioca», scacchiera a tutto schermo sul telefono ---- */
 .gioca .gl-inv{display:none}

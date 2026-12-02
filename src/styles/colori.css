@@ -27,6 +27,9 @@
   --a-home:#8f6a1c; --a-gioca:#377d35; --a-revisione:#17807c; --a-scuola:#1f66cc; --a-allenamento:#c2513a; --a-puzzle:#b05a20; --a-biblioteca:#7f52a0; --a-profilo:#56707f; --a-impostazioni:#5f6670;
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(39,35,29,.2); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(39,35,29,.26);
   --velo:rgba(23,20,16,.55); /* dietro le finestre in sovraimpressione */
+  /* pallini di chi muove: pedine piene con un filo di luce, così non sembrano vuote quando hanno il colore dello sfondo */
+  --pal-w:radial-gradient(circle at 35% 30%,#fff 0,#ebe6db 40%,#a9a192 100%); --pal-w-bordo:#4a453d;
+  --pal-b:radial-gradient(circle at 35% 30%,#8a8e8c 0,#33302c 38%,#0c0b0a 100%); --pal-b-bordo:#0c0b0a; --pal-ombra:0 1px 2px rgba(0,0,0,.4);
   color-scheme:light;
 }
 /* Tema scuro: lo stesso circolo, di sera. Stessi ruoli, tasti blu pieni con testo bianco. */
@@ -38,6 +41,7 @@
   --ok:#93d17e; --ok-soft:rgba(147,209,126,.14); --bad:#f2957f; --bad-soft:rgba(242,149,127,.14); --warn:#e8b860; --serie:#f0a070;
   --sq-hl:rgba(88,150,235,.55); --arrow:#e8735a; --legno:#cfa77c;
   --eval-bianco:#ece5d8; --eval-nero:#0e0d0b;
+  --pal-w-bordo:#fbfaf6; --pal-b-bordo:#8f897f; --pal-ombra:0 1px 3px rgba(0,0,0,.9);
   --a-home:#d9a845; --a-gioca:#6fbf6a; --a-revisione:#3fb3ad; --a-scuola:#4f8fe6; --a-allenamento:#e7795f; --a-puzzle:#e48a4c; --a-biblioteca:#b08ad0; --a-profilo:#8fa9b8; --a-impostazioni:#a8a29a;
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(0,0,0,.45); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(0,0,0,.55);
   --velo:rgba(0,0,0,.68);

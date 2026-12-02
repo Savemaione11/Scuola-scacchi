@@ -85,6 +85,9 @@ svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .underboard{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:var(--fs-s);color:var(--muted);max-width:520px;flex-wrap:wrap}
 .turn{display:flex;align-items:center;gap:7px}
 .turn i{width:12px;height:12px;border-radius:50%;border:1px solid var(--muted);display:inline-block}
+.pal{flex:none;box-sizing:border-box;width:13px!important;height:13px!important;border-radius:50%;display:inline-block;box-shadow:var(--pal-ombra)}
+.pal-w{background:var(--pal-w)!important;border:1px solid var(--pal-w-bordo)!important}
+.pal-b{background:var(--pal-b)!important;border:1px solid var(--pal-b-bordo)!important}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
 .panel .kind{display:inline-block;font-size:calc(13px*var(--k));font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent);background:var(--accent-soft);border-radius:var(--r-sm);padding:4px 10px}
 .panel h2{font-size:var(--fs-xl);margin:12px 0 10px}
