@@ -3,7 +3,9 @@
 import "./profilo.css";
 import {store} from "../../core/store.js";
 import {menu} from "../../core/menu.js";
-import {pezzoUrl} from "../../core/pezzi.js";
+import {pezzoUrl,SET_PEZZI,setPezzi} from "../../core/pezzi.js";
+import {Board} from "../../core/board.js";
+import * as A from "../../core/aspetto.js";
 import {Sound} from "../../core/sound.js";
 import {DIMENSIONI,dimensioneTesto,impostaTesto} from "../../core/testo.js";
 import {avviso} from "../../core/avviso.js";
@@ -22,8 +24,7 @@ const giorni=ms=>{const d=Math.ceil((ms-Date.now())/864e5);return d<=0?"da ripas
 const fa=ms=>{const d=Math.floor((Date.now()-ms)/864e5);return d<=0?"oggi":d===1?"ieri":`${d} giorni fa`};
 const dataIt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
 const mb=b=>(b/1048576).toLocaleString("it-IT",{maximumFractionDigits:1})+" MB";
-const AVATAR=["n","q","k","r","b","p"];
-const SCHEDE=[["","Progressi"],["salva","Salva e trasferisci"],["impostazioni","Impostazioni"]];
+const SCHEDE=[["","Progressi"],["aspetto","Aspetto"],["salva","Salva e trasferisci","Salva"],["impostazioni","Impostazioni"]];
 
 let el=null,vivo=false,ricevuto=null,codiceLink=null,togliSinc=null;
 
@@ -61,12 +62,11 @@ export function unmount(){vivo=false;el=null;if(togliSinc){togliSinc();togliSinc
 function testa(){
   const p=leggiProfilo(),pr=store.get("scuola.progress",{done:[]}),s=serie();
   const nome=store.get("profilo.nome","");
-  const av=store.get("profilo.avatar","n");
   const bits=[];
   if(s.n)bits.push(`<span class="pf-fire"><span data-conta>${s.n}</span> ${s.n===1?"giorno":"giorni"} di fila</span>`);
   if(s.dal)bits.push(`con noi dal ${dataIt(new Date(s.dal))}`);
   return `<div class="pf-head">
-    ${menu(`<img class="pf-av" src="${pezzoUrl("w",av)}" alt="">`,`<div class="pf-avs">${AVATAR.map(t=>`<button type="button" data-av="${t}" aria-label="Scegli questo pezzo"${t===av?' class="on"':""}><img src="${pezzoUrl("w",t)}" alt=""></button>`).join("")}</div>`,"pf-avm")}
+    <a class="pf-avl" href="#profilo/aspetto" aria-label="Cambia l'immagine del profilo" id="pfAv">${A.avatarHtml("pf-av")}</a>
     <div class="pf-who">
       <h1 id="pfNome">${nome?esc(nome):"Il tuo profilo"}</h1>
       ${bits.length?`<p class="pf-meta">${bits.join(" · ")}</p>`:""}
@@ -75,21 +75,22 @@ function testa(){
 }
 
 function schede(cur){
-  return `<nav class="pf-tabs" role="tablist" aria-label="Sezioni del profilo">${SCHEDE.map(([s,t])=>`<a role="tab" href="#profilo${s?"/"+s:""}" aria-selected="${s===cur}"${s===cur?' class="on"':""}>${t}</a>`).join("")}</nav>`;
+  return `<nav class="pf-tabs" role="tablist" aria-label="Sezioni del profilo">${SCHEDE.map(([s,t,c])=>`<a role="tab" href="#profilo${s?"/"+s:""}" aria-selected="${s===cur}"${s===cur?' class="on"':""}>${c?`<span class="pf-tl">${t}</span><span class="pf-tc">${c}</span>`:t}</a>`).join("")}</nav>`;
 }
 
 function disegna(scheda){
   if(!el)return;
-  const corpo=scheda==="salva"?salva():scheda==="impostazioni"?impostazioni():progressi();
+  const corpo=scheda==="salva"?salva():scheda==="impostazioni"?impostazioni():scheda==="aspetto"?aspetto():progressi();
   el.innerHTML=`<section class="area prog${scheda==="salva"||scheda==="impostazioni"?"":" pr-larga"}">${testa()}${schede(scheda)}${corpo}</section>`;
   legaTesta(scheda);
   if(scheda==="salva")legaSalva();
   if(scheda==="impostazioni")legaImpostazioni();
+  if(scheda==="aspetto")legaAspetto();
   const az=el.querySelector("#pfAzz");if(az)az.onclick=()=>apriAzzera();
 }
 
 function legaTesta(scheda){
-  el.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{store.set("profilo.avatar",b.dataset.av);disegna(scheda)});
+  if(scheda==="aspetto")el.querySelector("#pfAv").onclick=e=>{e.preventDefault();const t=el.querySelector("#asAv");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};
   el.querySelector("#pfEdit").onclick=()=>{
     const h=el.querySelector("#pfNome"),vecchio=store.get("profilo.nome","");
     h.innerHTML=`<form class="pf-nf"><input id="pfIn" maxlength="30" autocomplete="nickname" placeholder="Come ti chiami?" value="${esc(vecchio)}" aria-label="Il tuo nome"><button class="btn pri">Salva</button></form>`;
@@ -155,6 +156,54 @@ function partiteHtml(){
    </div>
    ${temi.length?`<div class="pr-chips">${temi.map(t=>`<a class="pr-chip" href="${t.puzzle?"#allenamento/tema/"+t.puzzle:"#allenamento/errori"}">${esc(t.nome)} <em>${t.n}</em></a>`).join("")}</div>`:""}
    <ul class="pr-rip">${and.slice(-5).reverse().map(x=>`<li><a href="#gioca/rivedi/${encodeURIComponent(x.id)}">Contro ${esc(x.avversario)}</a><span>${esc(esito(x))}${x.precisione!=null?` · ${x.precisione}%`:""}</span></li>`).join("")}</ul>`;
+}
+
+/* ---------------- Aspetto: scacchiera, pezzi, immagine del profilo ---------------- */
+let anteprima=null;
+const FEN_PROVA="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4";
+function aspetto(){
+  const sc=A.scacchiera(),pz=setPezzi(),av=A.avatar(),sf=A.sfondo()[0],ft=A.foto();
+  const radio=(gruppo,etichetta,voci)=>`<div class="as-grid as-${gruppo}" role="radiogroup" aria-label="${etichetta}">${voci}</div>`;
+  const quadri=(l,d,v)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/>${v?`<rect width="4" height="4" fill="url(#asVene)"/>`:""}</svg>`;
+  const scac=A.SCACCHIERE.map(([id,nome,l,d,v])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${quadri(l,d,v)}<span>${esc(nome)}</span></button>`).join("");
+  const pezzi=SET_PEZZI.map(([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`).join("");
+  const figure=(ft?`<button type="button" role="radio" class="as-a" data-av="foto" aria-checked="${av==="foto"}" aria-label="La tua foto"><span class="av av-foto"><img src="${ft}" alt=""></span></button>`:"")
+    +A.AVATAR.map(a=>`<button type="button" role="radio" class="as-a" data-av="${a}" aria-checked="${a===av}" aria-label="Figurina"><span class="av" style="--avb:${A.sfondo()[2]}"><img src="${A.figuraUrl(a)}" alt="" loading="lazy"></span></button>`).join("");
+  const sfondi=A.SFONDI.map(([id,nome,c])=>`<button type="button" role="radio" class="as-s" data-sf="${id}" aria-checked="${id===sf}" aria-label="${esc(nome)}" title="${esc(nome)}" style="--c0:${c}"></button>`).join("");
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="asVene" width=".5" height="4" patternUnits="userSpaceOnUse"><rect width=".08" height="4" fill="rgba(60,30,0,.12)"/></pattern></defs></svg>
+  <div class="as">
+   <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div><p class="muted pf-small">Colori e pezzi valgono per tutte le scacchiere: lezioni, puzzle, partite e diagrammi.</p></div>
+   <div class="as-opz">
+    <h2>Scacchiera</h2>
+    ${radio("sc","Colori della scacchiera",scac)}
+    <h2>Pezzi</h2>
+    ${radio("pz","Set di pezzi",pezzi)}
+    <h2 id="asAv">Immagine del profilo</h2>
+    ${radio("av","Immagine del profilo",figure)}
+    <h3>Sfondo della figurina</h3>
+    <div class="as-sf" role="radiogroup" aria-label="Sfondo della figurina">${sfondi}</div>
+    <div class="pf-row"><label class="btn pf-file">${ft?"Cambia la foto":"Usa una tua foto"}<input type="file" id="asFoto" accept="image/*"></label>${ft?`<button type="button" class="btn" id="asNoFoto">Togli la foto</button>`:""}</div>
+    <p class="muted pf-small">La foto resta solo su questo dispositivo: non va online e non entra nei salvataggi.</p>
+    <details class="info"><summary>Autori dei pezzi</summary><div><p>Tutti i set hanno una licenza libera.</p><ul>${SET_PEZZI.map(([,n,a,l])=>`<li><b>${esc(n)}</b>: ${esc(a)} (${esc(l)})</li>`).join("")}</ul></div></details>
+   </div>
+  </div>`;
+}
+function legaAspetto(){
+  const box=el.querySelector("#asBoard");
+  anteprima=new Board(box,{fen:FEN_PROVA});anteprima.last=["f1","b5"];anteprima.render();
+  const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
+  const testaNuova=()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")};
+  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render()});
+  el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");anteprima.render()});
+  el.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{store.set("profilo.avatar",b.dataset.av);segna("[data-av]",b.dataset.av,"av");testaNuova()});
+  el.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{
+    store.set("profilo.avatarSfondo",b.dataset.sf);segna("[data-sf]",b.dataset.sf,"sf");
+    el.querySelectorAll(".as-a .av:not(.av-foto)").forEach(x=>x.style.setProperty("--avb",A.sfondo()[2]));
+    if(A.avatar()==="foto"){const p=el.querySelector('.as-a[data-av]:not([data-av="foto"])');if(p)p.click()}
+    testaNuova()});
+  const f=el.querySelector("#asFoto");
+  if(f)f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;A.salvaFoto(file).then(()=>{disegna("aspetto");avviso("Foto salvata su questo dispositivo.")}).catch(err=>avviso(err.message))};
+  const nf=el.querySelector("#asNoFoto");if(nf)nf.onclick=()=>{A.togliFoto();disegna("aspetto")};
 }
 
 /* ---------------- Salva e trasferisci ---------------- */

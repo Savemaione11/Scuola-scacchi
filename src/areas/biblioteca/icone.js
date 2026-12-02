@@ -32,7 +32,7 @@ export const COLORE={fondamenti:"#4f8a3c",aperture:"#1c5c9c",tattica:"#b5523b",m
   storia:"#9a6a2e",mente:"#3d6f8f",salvati:"#76573a",preferiti:"#1c5c9c",maestri:"#b8862b",errori:"#c9692c",ripasso:"#4d6b7a"};
 export function iconaSezione(id){
   const k=FIG[id]?id:"fondamenti",f=FIG[k];
-  const fig=f[0]==="@"?`<image href="${pezzoUrl(f[1],f[2])}" x="1.5" y="1.5" width="42" height="42"/>`
+  const fig=f[0]==="@"?`<image href="${pezzoUrl(f[1],f[2],"cburnett")}" x="1.5" y="1.5" width="42" height="42"/>`
     :`<g fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${f}</g>`;
   /* casa colorata con una leggera scacchiera in trasparenza: resta «da scacchi» ma ogni argomento ha il suo colore */
   const col=COLORE[k]||"var(--legno)";
