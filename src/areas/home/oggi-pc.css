@@ -37,9 +37,9 @@
   html body .og.og-pc .og-pp-l .og-min{display:inline!important;font-size:13px!important}
   html body .og.og-pc .og-puz{display:flex;flex-direction:column;gap:12px!important;padding:18px 20px!important}
   html body .og.og-pc .og-pzc{display:flex!important;flex-direction:column;gap:12px;width:min-content}
-  html body .og.og-pc .og-puz .og-pzb{width:min(calc(var(--og-h,100dvh) - 320px),calc(var(--og-w,1080px)*.44 - 40px),500px)!important}
+  html body .og.og-pc .og-puz .og-pzb{width:min(calc(var(--og-h,100dvh) - 264px),calc(var(--og-w,1080px)*.44 - 40px),500px)!important}
   /* con «Il tuo primo passo» in cima la scacchiera lascia posto alla fascia */
-  html body .og.og-pc:has(>.og-primo) .og-puz .og-pzb{width:min(calc(var(--og-h,100dvh) - 420px),calc(var(--og-w,1080px)*.44 - 40px),500px)!important}
+  html body .og.og-pc:has(>.og-primo) .og-puz .og-pzb{width:min(calc(var(--og-h,100dvh) - 364px),calc(var(--og-w,1080px)*.44 - 40px),500px)!important}
   /* sotto la scacchiera, larga quanto lei: stato, nome, difficoltà e tasto; su finestre strette va a capo */
   html body .og.og-pc .og-pzt{display:flex!important;flex-flow:row wrap;align-items:center;gap:6px 14px!important;overflow:visible!important}
   html body .og.og-pc .og-pzt>#hmPm,html body .og.og-pc .og-pzt>.og-pzn{margin:0}

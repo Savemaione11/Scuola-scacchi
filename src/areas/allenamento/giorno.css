@@ -32,9 +32,8 @@ html.pzg-aperta{overflow:hidden}
 .pzg-nav{display:flex;justify-content:center;gap:8px;margin-top:10px}
 .pzg-nav .btn{min-width:56px;min-height:44px;padding-inline:12px;line-height:1;display:inline-grid;place-items:center}
 .pzg-nav .btn:disabled{opacity:.45;cursor:default}
-.pzg-mostra h2.pzg-stato{margin:4px 0 10px}
 .pzg-sol{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0 0 12px}
-.pzg-sol>b{margin-right:4px}
+.pzg-sol>b{margin-right:6px}
 .pzg-mv{font:inherit;font-weight:700;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:3px 9px;cursor:pointer}
 .pzg-mv span{font-weight:400;color:var(--muted);margin-right:3px}
 .pzg-mv.tua{color:var(--accent)}
@@ -42,4 +41,10 @@ html.pzg-aperta{overflow:hidden}
 .pzg-mv.on{background:var(--accent-pieno);border-color:var(--accent-pieno);color:var(--accent-fg)}
 .pzg-mv.on span{color:inherit}
 .pzg-mv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.pzg-nota{color:var(--muted);margin:12px 0}
+.pzg-sp{margin:0;line-height:1.5}
+/* telefono: scacchiera, frecce, soluzione e spiegazione in una schermata senza scorrere */
+@media (max-width:900px){
+  html body .lesson.pz.pzg-mostra{--pzb:min(100vw,calc(100dvh - 310px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
+  .pzg-mostra .pzg-nav{margin-top:8px}
+  .pzg-mostra .pzg-sol{margin-bottom:8px}
+}

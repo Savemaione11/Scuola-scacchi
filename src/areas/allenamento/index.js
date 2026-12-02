@@ -16,7 +16,7 @@ import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
-import { chiudiGiorno, apriGiorno, mostraGiorno, statoGiorno, seguiGiorno, turnoHtml } from './giorno.js';
+import { chiudiGiorno, apriGiorno, mostraGiorno, chiudiConIndietro, statoGiorno, seguiGiorno, turnoHtml } from './giorno.js';
 import { CATEGORIE, ESERCIZI, PUZZLE, indietroHtml, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
 import * as R from '../aperture/repertorio.js';
@@ -231,12 +231,15 @@ function apriTemi(barre) {
     <button type="button" class="pzg-x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="at-fin-c">${barre}</div></div>`;
   document.body.appendChild(ov);
+  let via = false;
   const chiudi = () => {
+    if (via) return; via = true; storia();
     ov.remove(); removeEventListener('hashchange', chiudi); removeEventListener('keydown', tasto, true);
     if (prima && prima.isConnected) prima.focus({ preventScroll: true });
   };
   const tasto = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); chiudi(); } };
   addEventListener('keydown', tasto, true); addEventListener('hashchange', chiudi);
+  const storia = chiudiConIndietro(chiudi);
   ov.addEventListener('pointerdown', e => { if (e.target === ov) chiudi(); });
   ov.querySelector('.pzg-x').onclick = chiudi;
   ov.querySelector('.pzg-x').focus({ preventScroll: true });

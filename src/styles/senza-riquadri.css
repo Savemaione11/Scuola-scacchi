@@ -281,3 +281,10 @@ html body .og-pzh{flex-wrap:wrap;align-items:center!important;row-gap:2px}
 html body .og-pzh .og-pzm{white-space:nowrap;font-size:calc(15px*var(--k,1));color:var(--fg);margin:0}
 html body .pzg-testa .pzg-turno{white-space:nowrap;font-size:calc(15px*var(--k,1))}
 html body .al-giorno small.turn{display:flex;gap:7px;align-items:center}
+
+/* Oggi: il riquadro del puzzle del giorno è tutto cliccabile (niente tasto Gioca/Mostra) */
+html body .og-puz.og-puz-c{cursor:pointer;transition:background-color .15s,border-color .15s}
+html body .og-puz.og-puz-c:hover{border-color:var(--accent)!important}
+html body .og-puz.og-puz-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body .og-puz.og-puz-c:active{background:var(--surface-2)}
+html body .og-puz.og-puz-c .og-pzb{pointer-events:none}
