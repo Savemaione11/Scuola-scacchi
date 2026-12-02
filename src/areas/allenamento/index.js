@@ -263,8 +263,7 @@ async function riepilogo(main) {
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b>
       ${(st => st ? `<span class="st">${st}</span>` : '')(statoSezione(p, c))}
-      <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => CHIP[t] || TEMI[t])
-        : c.id === 'ripasso' ? [['Puzzle', conta.puzzle], ['Finali', conta.finali], ['Aperture', conta.aperture], ['Lezioni', conta.unita]].filter(([, n]) => n).map(([t, n]) => `${t}: ${n}`) : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
+      ${c.temi ? `<span class="al-chips">${temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => `<i>${esc(CHIP[t] || TEMI[t])}</i>`).join('')}</span>` : ''}</a>`;
   };
   const fase = id => tile(categoria(id));
   const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n > 0);
@@ -301,6 +300,15 @@ async function riepilogo(main) {
     ${barre ? `<div class="al-card al-temi"><h2>I tuoi temi</h2>${barre}</div>` : ''}
   </section>`;
   collegaSfida(main, () => anteprimaEroe(main)); collegaFen(main);
+  /* il pannellino dei temi si apre sotto la scheda; se lì uscirebbe dalla finestra (1280x720) si apre sopra.
+     Si misura prima che compaia, nello stesso istante: niente sfarfallio e niente pagina che si allunga. */
+  main.querySelectorAll('a.al-tile').forEach(t => t.addEventListener('pointerenter', () => {
+    const c = t.querySelector('.al-chips'); if (!c) return;
+    const d = c.style.display; c.style.display = 'flex';
+    const h = c.offsetHeight; c.style.display = d;
+    const r = t.getBoundingClientRect();
+    t.toggleAttribute('data-su', r.bottom + h > innerHeight - 8 && r.top - h > 8);
+  }));
   const bt = main.querySelector('[data-temi]'); if (bt) bt.onclick = () => apriTemi(barre);
   anteprimaEroe(main);
   puzzleDelGiorno().then(g => {

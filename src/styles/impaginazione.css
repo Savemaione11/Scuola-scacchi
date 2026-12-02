@@ -126,10 +126,11 @@ html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>b{font-size:17px!important;li
 html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.st{font-size:13px!important;line-height:1.2!important;padding:0!important;margin-top:2px!important}
 @media (min-width:901px){html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile{height:64px}}
 html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{padding-left:64px}
-/* in fondo alla pagina il pannellino di errori e ripasso si apre sopra il riquadro, così resta nella finestra */
+/* se sotto non c'è spazio nella finestra il pannellino si apre sopra la scheda (data-su, misurato in allenamento/index.js):
+   bordo blu sopra il pannello, scheda chiusa sotto, nessuna riga tra i due */
 @media (hover:hover) and (pointer:fine){
-  html body .al-wrap .al-giu>a.al-tile>.al-chips{top:auto!important;bottom:100%;padding-top:12px;padding-bottom:0!important;border-radius:6px 6px 0 0}
-  html body .al-wrap .al-giu>a.al-tile:has(>.al-chips:not(:empty)):hover{border-radius:0 0 6px 6px!important;border-bottom-color:var(--line)!important;border-top-color:transparent!important}
+  html body .al-wrap a.al-tile[data-su]>.al-chips{top:auto!important;bottom:100%;padding-top:14px;padding-bottom:4px!important;border-top:1px solid var(--accent);border-bottom:0;border-radius:6px 6px 0 0;box-shadow:none}
+  html body .al-wrap a.al-tile[data-su]:hover{border-radius:0 0 6px 6px!important;border-bottom-color:var(--accent)!important;border-top-color:transparent!important}
 }
 /* telefono: la scacchiera dentro il blocco blu, a tutta larghezza; sotto test e puzzle del giorno affiancati,
    le sezioni tre per riga con l'icona sopra il nome, in fondo errori e ripasso affiancati */
