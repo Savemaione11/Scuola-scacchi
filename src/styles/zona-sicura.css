@@ -1,0 +1,22 @@
+/* Parte alta dello schermo sul telefono (02/12/2026).
+   Con viewport-fit=cover (e la barra di stato trasparente della PWA) iPhone disegna la pagina anche sotto
+   l'ora e la batteria: il titolo «Oggi», il calendarietto e la serie finivano lì dietro, come se la pagina
+   non partisse dall'inizio. La pagina scende di quanto è alta quella zona (env(safe-area-inset-top), 0 dove
+   non c'è), su tutte le pagine insieme: lo spazio va sul contenitore .shell e non su .content, che ogni area
+   regola a modo suo. Una striscia fissa del colore della pagina copre la zona mentre si scorre, così il
+   testo non passa sotto l'ora. PC invariato. */
+@media (max-width:900px){
+  .shell{padding-top:env(safe-area-inset-top,0px)}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:55;pointer-events:none}
+  /* elementi che restano attaccati in alto: si fermano sotto la striscia */
+  .ap-top{top:env(safe-area-inset-top,0px)}
+  /* pagine che riempiono esattamente lo schermo: tolgono anche la zona alta, così restano in una schermata */
+  .lesson.pz{--pzb:min(100vw,max(240px,calc(100dvh - 262px - env(safe-area-inset-top,0px))))}
+}
+@media (max-width:900px){
+  /* benvenuto a tutto schermo: la scheda non sale sotto l'ora sugli schermi bassi */
+  .bv{padding-top:max(16px,env(safe-area-inset-top,0px))}
+}
+@media (max-width:640px){
+  html body .content>.og{min-height:calc(100dvh - 92px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}
+}
