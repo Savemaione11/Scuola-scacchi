@@ -297,12 +297,10 @@ async function paginaSezione(main, cat) {
     const v = ts.filter(t => indice[t] && TEMI[t]);
     return v.length ? `<h2 class="al-h2">${esc(g)}</h2><div class="al-temi">${v.map(t => temaCard(t, indice, p, cons && cons.t === t)).join('')}</div>` : '';
   }).join('');
-  const nTemi = temiDi(cat).filter(t => indice[t]).length;
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero">${titolo(cat)}${(st => st ? `<div class="al-numeri"><div><b>${st}</b><span>livello</span></div></div>` : '')(statoSezione(p, cat))}</div>
-    ${cons ? `<div class="al-consiglio"><div><b>${esc(puzzleDi(cat))}</b><span>${nTemi > 1 ? `${nTemi} temi` : ''}</span></div>
-      <div class="al-actions"><a class="btn pri" href="#allenamento/mix/${cat.id}">Inizia</a></div></div>
-      <div class="al-diff"><span>Difficoltà dei puzzle</span>${sfidaHtml()}</div>` : ''}
+    ${cons ? `<div class="al-consiglio"><div><b>${esc(puzzleDi(cat))}</b></div>
+      <div class="al-actions">${sfidaHtml()}<a class="btn pri" href="#allenamento/mix/${cat.id}">Inizia</a></div></div>` : ''}
     ${cat.id === 'finali' || cat.id === 'calcolo' ? extra : ''}
     ${gruppi}
     ${cat.id === 'aperture' ? extra : ''}

@@ -468,26 +468,23 @@ a.nd:hover .nd-c{filter:brightness(1.06)}
   a.nd:active .nd-c{transform:translateY(2px)}
   .nd.next .nd-c{animation:nd-pulsa 2.2s ease-in-out infinite}
 }
-/* Scuola su PC: capitoli a tendina (testata = interruttore), bloccati raccolti in un solo riquadro.
-   Sul telefono tutto resta aperto: il gruppo sparisce (display:contents) e la freccia non c'è. */
+/* Scuola su PC: ogni capitolo è una tendina (testata = interruttore); chiusi diventano una riga sottile.
+   Sul telefono tutto resta aperto e la freccia non c'è. */
 .pc-fr{display:none}
-.tp-gh{display:none}
-.tp-gr,.tp-gl{display:contents}
 @media (min-width:901px){
-  .pc-h,.tp-gh{grid-template-columns:auto 1fr auto auto;cursor:pointer;user-select:none}
-  .pc-h:hover,.tp-gh:hover{filter:brightness(1.07)}
-  .pc-h:focus-visible,.tp-gh:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  div.caps.percorso{gap:8px!important}
+  .caps.percorso>.tp:not(.chiuso){margin-block:12px}
+  .caps.percorso>.tp:not(.chiuso):first-child{margin-top:0}
+  .pc-h{grid-template-columns:auto 1fr auto auto;cursor:pointer;user-select:none}
+  .pc-h:hover{filter:brightness(1.07)}
+  .pc-h:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
   .pc-fr{display:block;width:22px;height:22px;transition:transform .18s ease-out}
   .chiuso>header .pc-fr{transform:rotate(-90deg)}
-  .tp.chiuso>:not(header),.tp-gr.chiuso>.tp-gl{display:none}
-  .tp.chiuso .pc-h{padding-block:10px}
+  .tp.chiuso>:not(header){display:none}
+  .tp.chiuso .pc-h{padding-block:7px}
+  .tp.chiuso .pc-n{width:32px;height:32px;font-size:16px}
   .tp.chiuso .pc-tt p{display:none}
   .tp.chiuso .pc-tt{display:flex;align-items:baseline;gap:10px}
-  .tp.chiuso .pc-tt small{order:0}
-  .tp-gr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .tp-gh{display:grid;gap:14px;align-items:center;padding:10px 16px;background:#6e675b;color:#fffdf7}
-  .tp-gh .pc-tt{display:flex;align-items:baseline;gap:10px}
-  .tp-gl{display:grid;gap:var(--p-gap);padding:var(--p-gap)}
 }
 @keyframes nd-pulsa{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--pc) 12%,transparent),0 4px 0 color-mix(in srgb,var(--pc) 55%,#000)}}
 @media (max-width:900px){
@@ -986,7 +983,6 @@ a.al-tile>.al-chips:empty{display:none}
 .bk-flags em.bk-n,.bk-side a.on small{color:var(--fg)}
 .bk-flags em.bk-n{background:color-mix(in srgb,var(--sc) 22%,var(--surface))}
 :root[data-scuro] .nd.aperta .nd-c{color:color-mix(in srgb,var(--pc) 45%,#fff)}
-=======
 /* ================= Allenati e Revisione più compatti (Saverio 02/12) ================= */
 /* Allenati: il pannellino sotto la scheda si apre solo se ha qualcosa da mostrare.
    Prima «I tuoi errori» (che non ha argomenti) al passaggio perdeva il bordo sotto e gli angoli, come se si aprisse un pannello vuoto. */
@@ -1032,7 +1028,7 @@ a.al-tile>.al-chips:empty{display:none}
 @media (min-width:641px){
   :root{--p-pad:14px;--p-padx:18px;--p-gap:12px;--p-sez:22px;--p-tap:38px;--p-ic:42px;
     --p-h1:calc(30px*var(--k)*var(--tk));--p-h2:calc(20px*var(--k));--p-h3:calc(17px*var(--k))}
-  #app.content{padding-top:26px}
+  #app.content{padding-top:26px;padding-bottom:4px}
 
   /* titoli */
   .content h1,.og-testa h1,.ix-testa h1,.bk-th1 h1,.area h1,.sc-top h1,.dhead h1,.hero h1,.og-ciao h1{font-size:var(--p-h1)!important;line-height:1.15}
@@ -1153,3 +1149,8 @@ a.btn,a.btn:hover{text-decoration:none}
 .sidebar .imp-l.on{color:var(--segno);background:var(--barra-on)}
 /* Biblioteca: sul telefono stretto i titoli dei riquadri restano su una riga */
 @media (max-width:360px){.ix-r .ix-t{font-size:calc(var(--m-h3) - 2px)!important}}
+
+/* Sezioni di Allenati: la difficoltà sta nel riquadro «Puzzle di …», subito prima di Inizia */
+.al-consiglio .al-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0}
+.al-consiglio .al-seg button{min-height:34px;padding:0 12px}
+@media (max-width:640px){.al-consiglio .al-actions{width:100%}.al-consiglio .al-actions .al-seg{flex:1 1 100%}.al-consiglio .al-actions .btn.pri{flex:1 1 100%}}
