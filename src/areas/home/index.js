@@ -148,7 +148,7 @@ async function puzzleDelGiorno(box){
   const fatto=store.get("scuola.puzzleGiorno",null);
   const g0=new Chess(p.fen),turno=g0.turn()==="w"?"Bianco":"Nero";
   const giuste=[p.soluzione.slice(0,4),...(p.mosse_giuste||[]).map(m=>String(m).slice(0,4))];
-  box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2><span class="og-tema">${esc(p.titolo||"Trova la mossa")}</span></div><div class="boardbox" id="hmPb"></div>
+  box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><div class="boardbox" id="hmPb"></div>
    <p id="hmPm">Muove il <b>${turno}</b>. Trova la mossa migliore.</p><a class="og-altri" href="#allenamento">Altri puzzle</a>`;
   const b=new Board(box.querySelector("#hmPb"),{fen:p.fen,orient:g0.turn()});
   const msg=box.querySelector("#hmPm");

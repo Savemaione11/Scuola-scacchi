@@ -223,8 +223,8 @@ function menuRevisione(importa = false) {
         <p class="errore-msg" id="err" role="alert"></p>
         <div class="lista" id="trovate"></div>
       </details>
-      <div class="panel" id="ricorrenti"><h2>I tuoi errori ricorrenti</h2>${deboli.length ? `<div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div>
-        <div class="actions"><a class="btn" href="#allenamento/errori">Ripassa i tuoi errori</a></div>` : `<p class="nota">Rivedi qualche partita: qui compariranno i temi in cui sbagli più spesso, con la lezione e gli esercizi giusti.</p>`}</div>
+      ${deboli.length ? `<details class="panel" id="ricorrenti"><summary>I tuoi errori ricorrenti</summary><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div>
+        <div class="actions"><a class="btn" href="#allenamento/errori">Ripassa i tuoi errori</a></div></details>` : ""}
       ${st.length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista">${st.map((x) => rigaStudio(x)).join("")}</div></div>` : ""}
     </div>
   </div>`;
@@ -331,8 +331,9 @@ function legaTuePartite() {
   });
 }
 function voce(p) {
-  const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${logoOrigine(p.origine)}${chiGioca(p, p.mio || indovinaColore(p))}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+  const rev = revisioni()[p.id], mio = p.mio || indovinaColore(p), cl = esitoClasse({ ...p, mio });
+  // riga verde, rossa o grigia secondo il risultato per te (o per l'account cercato): allora il punteggio non serve
+  return `<div class="voce${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
 }
 /* Nelle liste prima il giocatore di riferimento (tu o l'account cercato), con il pallino del suo colore;
    dentro la partita resta Bianco – Nero. */
@@ -441,7 +442,7 @@ function cercaAccount(sito, nome) {
     lista.insertAdjacentHTML("beforeend", nuove.map((p) => {
       const i = tutte.push(p) - 1, gia = giaDentro(p, g), cl = esitoClasse(p);
       const info = [quandoBreve(p), p.modo].filter(Boolean).join(" · ");
-      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${chiGioca(p, p.mio)}</b><small><em>${esc(esitoPer(p))}</em>${info ? " · " + esc(info) : ""}</small></span>
+      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${chiGioca(p, p.mio)}</b><small>${cl ? esc(info) : [esitoPer(p), info].filter(Boolean).map(esc).join(" · ")}</small></span>
         <button type="button" class="btn" data-i="${i}"${gia ? " disabled" : ""}>${gia ? "Importata" : "Importa"}</button></div>`;
     }).join(""));
     d.querySelector(".ga-az").hidden = L.finito;
