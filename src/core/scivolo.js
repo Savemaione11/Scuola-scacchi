@@ -3,12 +3,12 @@
    Confronta la posizione disegnata prima con quella nuova: i pezzi spostati scivolano,
    quelli presi svaniscono, quelli nuovi (promozione senza pedone vicino) compaiono.
    Vale per una mossa, per l'arrocco (Re e Torre insieme), per la presa al varco e per i salti
-   di più mosse: tutto dura al massimo ~200 ms, e un nuovo disegno interrompe il precedente.
+   di più mosse: tutto dura al massimo ~380 ms, e un nuovo disegno interrompe il precedente.
    Se le posizioni sono troppo diverse (nuovo esercizio, scacchiera girata) il cambio è immediato.
    Con «riduci movimento» non si muove niente. */
 export const calmo=()=>typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-export const DURATA=d=>Math.round(Math.min(200,130+d*12));
-export const CURVA="cubic-bezier(.25,.8,.35,1)";
+export const DURATA=d=>Math.round(Math.min(380,260+d*20));
+export const CURVA="cubic-bezier(.45,.05,.25,1)";   /* parte piano, accelera, si posa morbido */
 export const CURVA_VIA="cubic-bezier(.23,1,.32,1)";
 
 /* prima/dopo: {casa:"wq"} (colore+tipo). Restituisce {mosse:[[da,a]],via:[casa],nuovi:[casa]} o null se non conviene animare. */

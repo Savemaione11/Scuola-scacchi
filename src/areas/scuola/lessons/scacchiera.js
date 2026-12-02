@@ -34,7 +34,7 @@ export default {id:'scacchiera',livello:0,titolo:'La scacchiera',temi:['opening'
   meta:'Apertura italiana: una delle aperture più antiche, già studiata nel Cinquecento.',
   moves:['e4','e5','Nf3','Nc6','Bc4','Bc5'],
   comments:['Prima mossa: il pedone va in e4. Per i pedoni si scrive solo la casa d\'arrivo.','Il Nero risponde allo stesso modo. Il numero indica la mossa: ogni numero ha una mossa del Bianco e una del Nero.','Per gli altri pezzi si scrive la lettera: C è il Cavallo (Cf3 = il Cavallo va in f3).','Il Cavallo nero difende il pedone e5.','A è l\'Alfiere: Ac4 punta verso f7, il punto debole del Nero.','Il Nero porta l\'Alfiere in c5: la posizione è simmetrica. Hai letto sei mosse in notazione.'],
-  html:`<p>Impariamo a leggere la notazione. D'ora in avanti le mosse si scrivono con la <b>lettera del pezzo</b> (R Re, D Donna, T Torre, A Alfiere, C Cavallo; nessuna lettera per il pedone) seguita dalla casa d'arrivo. Premi «Mossa successiva» e leggi i commenti.</p>`},
+  html:`<p>Impariamo a leggere la notazione. D'ora in avanti le mosse si scrivono con la <b>lettera del pezzo</b> (R Re, D Donna, T Torre, A Alfiere, C Cavallo; nessuna lettera per il pedone) seguita dalla casa d'arrivo. Premi la freccia → sotto la scacchiera e leggi i commenti.</p>`},
  {kind:'Giocala tu',title:'Le sei mosse a memoria',type:'play',fen:INIZIO,line:['e2e4','e7e5','g1f3','b8c6','f1c4'],libera:true,skill:'muovere un pezzo',
   html:`<p>Rigioca le prime mosse della partita come Bianco: <b>1.e4, 2.Cf3, 3.Ac4</b>. Il Nero risponderà da solo.</p>`,
   replies:{'e7e5':'1…e5 Il Nero occupa il centro.','b8c6':'2…Cc6 Il Nero difende il pedone.'},

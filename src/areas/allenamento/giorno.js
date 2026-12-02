@@ -7,6 +7,7 @@ import { store } from '../../core/store.js';
 import { Chess } from 'chess.js';
 import { Board } from '../../core/board.js';
 import { it } from '../../core/notation.js';
+import { frecce } from '../../core/frecce.js';
 import './giorno.css';
 
 /* da chiamare nel `fine` di giocaPuzzle: il profilo conta solo il primo tentativo del giorno */
@@ -131,11 +132,7 @@ export function mostraGiorno(el, g, { stato = true } = {}) {
   }
   const fine = mosse.length;
   el.innerHTML = `<div class="lesson pz pzg-mostra"><div><div class="boardbox" data-b></div>
-    <div class="pzg-nav" role="group" aria-label="Sfoglia la soluzione">
-     <button type="button" class="btn" data-v="0" aria-label="Posizione iniziale"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-7 7 7 7M7 5v14"/></svg></button>
-     <button type="button" class="btn" data-v="-1" aria-label="Mossa precedente"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-     <button type="button" class="btn" data-v="1" aria-label="Mossa successiva"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-     <button type="button" class="btn" data-v="9" aria-label="Posizione finale"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7M17 5v14"/></svg></button></div></div>
+    ${frecce({ cls: 'pzg-nav', attr: { ini: 'data-v="0"', ind: 'data-v="-1"', av: 'data-v="1"', fine: 'data-v="9"' } })}</div>
     <div class="panel"><p class="pzg-sol">${stato ? `<b class="pzg-stato ${f.ok ? 'ok' : 'ko'}">${f.ok ? 'Risolto' : 'Da rivedere'}</b> ` : ''}${mosse.map((m, i) => `<button type="button" class="pzg-mv${m.tua ? ' tua' : ''}" data-i="${i + 1}">${m.num ? `<span>${m.num}</span>` : ''}${m.san}</button>`).join(' ')}</p>
     ${pz.spiegazione ? `<p class="pzg-sp">${pz.spiegazione}</p>` : ''}</div></div></div>`;
   const q = s => el.querySelector(s);

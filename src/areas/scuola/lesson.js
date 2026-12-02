@@ -13,6 +13,7 @@ import {menu as tendina} from '../../core/menu.js';
 import {registra as registraVerifica,SOGLIA,capitolo} from "./verifiche.js";
 import {TUTTE} from "./curriculum.js";
 import {disponibile} from "./lessons/index.js";
+import {frecce} from "../../core/frecce.js";
 const $=s=>document.querySelector(s);
 const INIZIO='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 let app=null;
@@ -51,7 +52,7 @@ function resetBoard(fen,orient){const b=L.board;b.orient=orient||'w';b.arrows=[]
 function nextBtn(label){return `<button class="btn pri" id="next">${label||'Avanti'} &rarr;</button>`}
 function bindNext(){const n=$('#next');if(n)n.onclick=()=>showStep(L.i+1)}
 function showStep(i){
-  L.i=i;store.set('scuola.passo.'+U.id,i);if(!U.verifica)store.set('scuola.ris.'+U.id,{results:L.results,verify:L.verify||null});const s=STEPS[i];stepNav();$('#bmeta').textContent='';
+  L.i=i;store.set('scuola.passo.'+U.id,i);if(!U.verifica)store.set('scuola.ris.'+U.id,{results:L.results,verify:L.verify||null});const s=STEPS[i];stepNav();$('#bmeta').textContent='';app.querySelectorAll('.underboard>.frecce').forEach(x=>x.remove());
   const P=$('#panel');const head=`<span class="kind">${s.kind}</span><h2>${s.title}</h2>`;
   if(s.type==='theory'){
     resetBoard(s.fen,s.orient);L.board.arrows=s.arrows||[];L.board.hl=s.hl||[];L.board.render();
@@ -162,8 +163,9 @@ function replay(s,P,head){
   const testo=n=>note[n]??(s.comments?s.comments[n-1]:'')??'';
   let pos=0;
   P.innerHTML=head+(s.meta?`<p class="src">${s.meta}</p>`:'')+s.html+`<div class="moves" id="mv"></div><div class="comment" id="cm"></div>
-   <div class="actions"><button class="btn" id="first" aria-label="Inizio">&#8676;</button><button class="btn" id="bk" aria-label="Indietro">&larr;</button><button class="btn pri" id="fw">Mossa successiva &rarr;</button><button class="btn" id="last" aria-label="Fine">&#8677;</button></div>
    <div class="actions" id="nx"></div>`;
+  /* frecce sotto la scacchiera, come in tutte le altre scacchiere dell'app (src/core/frecce.js) */
+  $('#turn').parentElement.insertAdjacentHTML('afterbegin',frecce({attr:{ini:'id="first"',ind:'id="bk"',av:'id="fw"',fine:'id="last"'}}));
   $('#bmeta').textContent=s.etichetta||'';
   const off=sans.length>0?(new Chess(inizio).turn()==='b'?1:0):0;
   function draw(){
@@ -173,8 +175,8 @@ function replay(s,P,head){
       if(i===0&&off===1)h+=`<span class="n">${num}…</span>`;else if((i+off)%2===0)h+=`<span class="n">${num}.</span>`;
       h+=`<button class="${i+1===pos?'on':''}" data-p="${i+1}">${it(m.san)}${segni[i+1]||''}</button>`});
     $('#mv').innerHTML=h;$('#mv').querySelectorAll('button').forEach(x=>x.onclick=()=>{pos=+x.dataset.p;draw()});
-    $('#cm').textContent=pos?testo(pos):'Premi «Mossa successiva» per seguire la partita.';
-    $('#fw').disabled=pos>=sans.length;$('#bk').disabled=pos===0;
+    $('#cm').textContent=pos?testo(pos):'Premi la freccia → sotto la scacchiera per seguire la partita.';
+    $('#fw').disabled=$('#last').disabled=pos>=sans.length;$('#bk').disabled=$('#first').disabled=pos===0;
     if(pos>=sans.length&&!$('#next')){L.results[L.i]=true;stepNav();$('#nx').innerHTML=nextBtn(s.avanti||'Avanti');bindNext()}
   }
   $('#first').onclick=()=>{pos=0;draw()};$('#bk').onclick=()=>{pos=Math.max(0,pos-1);draw()};

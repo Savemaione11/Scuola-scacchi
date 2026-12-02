@@ -60,8 +60,6 @@
 .ap-nota{color:var(--muted);font-size:var(--fs-s);margin-top:22px}
 .ap-scheda{margin-top:14px}
 .ap-sticky{position:sticky;top:76px;align-self:start}
-.ap-nav{display:flex;gap:4px}
-.ap-nav .btn{padding:5px 10px}
 .ap-due{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ap-var{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:var(--r-md);padding:10px 14px;font-size:var(--fs-s)}
 .ap-var:hover,.ap-var.on{border-color:var(--accent)}
@@ -133,12 +131,10 @@
 .ap-var .ap-vedi{align-self:flex-start}
 .ap-gen p{color:var(--muted);max-width:70ch}
 .ap-mn{min-width:var(--tap);padding:0 12px;font-size:calc(20px*var(--k));line-height:1}
-.ap-nav .btn{min-width:var(--tap);padding:0 12px}
 .ap-next{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
 .ap-next small{max-width:none}
 .ap-tags i.ap-appr{background:var(--accent-soft);color:var(--accent)}
 a.ap-var{text-decoration:none}
-.ap-nav .btn[hidden]{display:none}
 /* Scheda: scacchiera + comando a sinistra, spiegazione a schede a destra */
 .ap-riga2{display:flex;gap:8px;align-items:center;margin-top:10px;max-width:520px}
 .ap-riga2 .ap-select{flex:1;min-width:0;min-height:var(--tap)}

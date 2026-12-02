@@ -14,6 +14,7 @@ import {studiato,salvato,alterna,visto} from "./dati.js";
 import {anima,svgPosizione,posa} from "./mini.js";
 import {blocchi,leggiDiagramma} from "./testo.js";
 import {schedaDi,htmlInPratica,collegaInPratica,linkEsplora} from "./apertura.js";
+import {frecce} from "../../core/frecce.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const unitaDi=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita||x.nome===a.titolo);return u&&disponibile(u.id)?u:null};
@@ -40,7 +41,7 @@ function htmlTesto(B){
     else if(b.t==="warn"&&b.li)out.push(`<aside class="bk-box warn"><b>${esc(b.x)}</b><ul class="bk-ul">${b.li.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul></aside>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
       out.push(`<aside class="bk-box ${b.t}"><b>${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
-    else if(b.t==="dia"){const d=b.x,ctl=d.mosse.length?`<div class="bk-ctl"><button class="btn" data-k="-1" aria-label="Mossa precedente">←</button><span class="bk-mv"></span><button class="btn" data-k="1" aria-label="Mossa successiva">→</button></div><p class="bk-fn"></p>`:"";
+    else if(b.t==="dia"){const d=b.x,ctl=d.mosse.length?`${frecce({attr:{ini:'data-k="-999"',ind:'data-k="-1"',av:'data-k="1"',fine:'data-k="999"'},mezzo:'<span class="frc-pos bk-mv"></span>'})}<p class="bk-fn"></p>`:"";
       const tab=d.varianti?`<div class="bk-var" role="tablist" aria-label="Varianti a confronto">${d.varianti.map((v,k)=>`<button class="btn${k?"":" pri"}" role="tab" aria-selected="${!k}" data-v="${k}">${esc(v.length?it(v[0].san):"Variante "+(k+1))}</button>`).join("")}</div>`:"";
       const sol=`${tab}<p class="bk-fc">${conCase(d.didascalia)}</p>${ctl}`;
       out.push(`<div class="bk-figw"><figure class="bk-fig${d.domanda?" domanda":""}" data-d="${nd++}"><div class="bk-fb"></div><figcaption>${d.domanda?`<p class="bk-q"><b>Tocca ${d.lato==="w"?"al Bianco":"al Nero"}.</b> Qual è la mossa giusta? Pensaci prima di guardare.</p><button class="btn bk-sol" type="button">Mostra la soluzione</button><div class="bk-solw" hidden>${sol}</div>`:sol}</figcaption></figure></div>`)}
@@ -66,8 +67,8 @@ function diagramma(fig,d){
   const box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn");
   let i=0,t=null,visibile=false,auto=false,rif=null,tRif=null;
   const draw=()=>{posa(box,svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif),d.lato);
-    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione iniziale";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"");fn.hidden=!fn.textContent;
-      fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
+    if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Inizio";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"");fn.hidden=!fn.textContent;
+      fig.querySelectorAll('[data-k]').forEach(x=>{x.disabled=+x.dataset.k<0?!i:i>=n-1});
       }};
   const ferma=()=>{clearTimeout(t);t=null};
   const passo=()=>{ferma();if(!auto||!visibile)return;
@@ -208,15 +209,17 @@ function partita(lab,p){
   let pos=note.find(n=>n>=8)??0;
   const board=new Board(box,{fen:fens[pos]});
   info.innerHTML=`<p class="bk-xt"><b>${esc(p.titolo)}</b><br><small class="muted">${p.titolo.includes(p.bianco.split(" ").pop())?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</small></p>
-    <div class="bk-ctl"><button class="btn" id="ind" aria-label="Mossa precedente">←</button><span class="bk-mv" id="mv"></span><button class="btn" id="av" aria-label="Mossa successiva">→</button>${note.length>1?`<button class="btn" id="nota">Prossimo commento →</button>`:""}</div>
+    ${frecce({attr:{ini:'id="ini"',ind:'id="ind"',av:'id="av"',fine:'id="fine"'},mezzo:'<span class="frc-pos bk-mv" id="mv"></span>'})}
     <div class="comment" id="cm"></div>
-    <div class="bk-ctl"><a class="btn" href="#biblioteca/partite/p/${p.id}">Partita completa</a></div>`;
+    <div class="bk-ctl">${note.length>1?`<button class="btn" id="nota">Prossimo commento →</button>`:""}<a class="btn" href="#biblioteca/partite/p/${p.id}">Partita completa</a></div>`;
   const disegna=suono=>{board.game=new Chess(fens[pos]);board.last=pos?[ucis[pos-1].slice(0,2),ucis[pos-1].slice(2,4)]:null;board.render();
     if(suono&&pos)Sound.play("move");
-    info.querySelector("#mv").textContent=pos?`${Math.ceil(pos/2)}.${pos%2?"":".."} ${it(sans[pos-1])}`:"Posizione iniziale";
+    info.querySelector("#mv").textContent=pos?`${Math.ceil(pos/2)}.${pos%2?"":".."} ${it(sans[pos-1])}`:"Inizio";
+    info.querySelector("#ind").disabled=info.querySelector("#ini").disabled=!pos;info.querySelector("#av").disabled=info.querySelector("#fine").disabled=pos>=sans.length;
     const c=info.querySelector("#cm");c.textContent=p.note?.[pos]||(pos?"":p.intro);c.hidden=!c.textContent};
   info.querySelector("#ind").onclick=()=>{pos=Math.max(0,pos-1);disegna()};
   info.querySelector("#av").onclick=()=>{pos=Math.min(sans.length,pos+1);disegna(true)};
+  info.querySelector("#ini").onclick=()=>{pos=0;disegna()};info.querySelector("#fine").onclick=()=>{pos=sans.length;disegna()};
   const n=info.querySelector("#nota");if(n)n.onclick=()=>{pos=note.find(x=>x>pos)??note[0];disegna(true)};
   disegna();return ()=>{};
 }

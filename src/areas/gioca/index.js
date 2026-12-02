@@ -25,6 +25,7 @@ import { analisiTempo, durata } from "./tempo.js";
 import { disponibile } from "../scuola/lessons/index.js";
 import { htmlSfida, attivaSfida, apriOnline, chiudiOnline } from "./online.js";
 import { mostraFine, chiudiFine, motivoDaTesto } from "./fine.js";
+import { frecce } from "../../core/frecce.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -947,7 +948,7 @@ async function apriRevisione(partita) {
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); return; }
   $("#pannello").innerHTML = `<h2>Analisi in corso…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p>`;
   /* comandi e grafico hanno già il loro posto (spenti) mentre l'analisi lavora: finita, niente si sposta */
-  $("#turn").innerHTML = NAV_RV.replace(/<button /g, "<button disabled ");
+  $("#turn").innerHTML = navRv().replace(/<button /g, "<button disabled ");
   $("#sotto").innerHTML = `<div class="rv-scrub" aria-hidden="true"><svg class="grafico" viewBox="0 0 600 84" preserveAspectRatio="none"><rect width="600" height="84" fill="var(--eval-nero)" opacity=".85"/></svg></div>`;
   const rev = await rivedi(getMotore(), partita, {
     depth: 12, annulla: R.annulla,
@@ -1006,7 +1007,7 @@ function mostraRevisione(R, t) {
   $("#pgn-f").onclick = () => scaricaFile(`${[R.partita.bianco, R.partita.nero].join("-").replace(/[^\wÀ-ÿ-]+/g, "_")}${R.partita.data ? "-" + R.partita.data : ""}.pgn`, testoPgn());
   // barra sotto la scacchiera: andamento della partita da trascinare
   $("#sotto").innerHTML = grafico(rev);
-  $("#turn").innerHTML = NAV_RV;
+  $("#turn").innerHTML = navRv();
   $("#rv-ind").onclick = () => vai(R, Math.max(-1, R.idx - 1), t);
   $("#rv-av").onclick = () => vai(R, Math.min(rev.plies.length - 1, R.idx + 1), t);
   scorrimento(R, t);
@@ -1097,7 +1098,7 @@ function primoErrore(R) {
   return e ? e.i : -1;
 }
 
-const NAV_RV = `<button type="button" class="btn rv-nav" id="rv-ind" aria-label="Mossa precedente"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="rv-pos" aria-live="polite"></span><button type="button" class="btn rv-nav" id="rv-av" aria-label="Mossa successiva"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+const navRv = () => frecce({ tasti: ["ind", "av"], attr: { ind: 'id="rv-ind"', av: 'id="rv-av"' }, mezzo: '<span id="rv-pos" class="frc-pos" aria-live="polite"></span>' });
 function grafico(rev) {
   const n = rev.valori.length, W = 600, H = 84;
   const x = (i) => (n > 1 ? (i / (n - 1)) * W : 0), y = (v) => (1 - v) * H;

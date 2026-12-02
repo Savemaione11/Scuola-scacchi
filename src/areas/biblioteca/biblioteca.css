@@ -162,7 +162,6 @@
 .bk-tema{font-size:var(--fs-m)!important}
 
 /* ---------- Partita ---------- */
-.game .ctrl{display:flex;gap:6px}
 .game .moves{max-height:220px;overflow-y:auto}
 .game .btn.why{display:inline-flex;align-items:center;gap:8px}
 .game .btn.why b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-pieno);color:var(--accent-fg);font-size:var(--fs-s)}
@@ -299,11 +298,12 @@
 .bk-fig figcaption{width:100%;max-width:560px}
 .bk-fig .bk-fc{order:3;text-align:center;color:var(--muted)}
 .bk-fig .bk-ctl{order:1;margin-top:0}
+.bk-fig figcaption>.frecce,.bk-fig .bk-solw>.frecce{order:1;margin-top:-2px}
 .bk-fig .bk-fn{order:2}
 
 /* Scacchiera laterale: i tasti stanno subito sotto la posizione */
 .bk-lab #lx{display:flex;flex-direction:column}
-.bk-lab #lx .bk-ctl:first-of-type,.bk-lab #lx>.bk-ctl:has(#ind){order:-1;margin:8px 0 6px}
+.bk-lab #lx>.frecce{order:-1;margin:-2px auto 6px}
 .bk-lab #lx .bk-xt{margin:6px 0 0}
 .bk-lab .fb:empty{display:none}
 
