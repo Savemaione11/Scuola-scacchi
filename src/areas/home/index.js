@@ -42,9 +42,6 @@ export function mount(el){
   vivo=true;
   const progress=store.get("scuola.progress",{done:[],reviews:{}});
   const due=Object.values(progress.reviews).filter(r=>r<=Date.now()).length;
-  const h=new Date().getHours();
-  const saluto=h<5?"Buonanotte":h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
-  const nome=store.get("profilo.nome","");
   let data=new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});data=data[0].toUpperCase()+data.slice(1);
   const mese=new Date().toLocaleDateString("it-IT",{month:"short"}).replace(".","");
   const {n:giorni,giorni:elenco}=serie();
@@ -63,7 +60,7 @@ export function mount(el){
   el.innerHTML=`<div class="og">
    <header class="og-testa">
     <div class="og-cal" title="${data}"><span>${mese}</span><b>${new Date().getDate()}</b></div>
-    <div class="og-ciao"><h1>${saluto}${nome?`, ${esc(nome)}`:""}</h1></div>
+    <div class="og-ciao"><h1>Oggi</h1></div>
     <div class="og-serie${giorni>1?" accesa":""}" title="Giorni consecutivi in cui hai aperto l'app">
      <span class="og-serie-n">${FIAMMA}<b data-conta>${giorni}</b></span><span class="og-serie-t">${giorni===1?"giorno":"giorni"}<br>di fila</span>
      <span class="og-sett" aria-hidden="true">${settimana(elenco).map(x=>`<i class="${x.on?"on":""}${x.oggi?" oggi":""}">${x.on?FIAMMA:""}<small>${x.l}</small></i>`).join("")}</span>
