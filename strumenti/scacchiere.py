@@ -121,15 +121,56 @@ def carta(seme, base, inchiostro=None, passo=8, spessore=.34):
     return a
 
 
+def piastrelle(a, smusso=5, luce=.55, ombra=.45):
+    """case come piastrelle separate: smusso chiaro in alto a sinistra, scuro in basso a destra, fuga sottile"""
+    q = N // 8
+    u = (np.arange(N) % q)[None, :].repeat(N, 0).astype(np.float32)
+    v = (np.arange(N) % q)[:, None].repeat(N, 1).astype(np.float32)
+    alto = np.clip(1 - np.minimum(u, v) / smusso, 0, 1)
+    basso = np.clip(1 - np.minimum(q - 1 - u, q - 1 - v) / smusso, 0, 1)
+    a = mescola(a, np.array([255, 255, 255], np.float32), alto * luce)
+    a = mescola(a, np.array([0, 0, 0], np.float32), basso * ombra)
+    fuga = (u < 1) | (v < 1) | (u > q - 2) | (v > q - 2)
+    return mescola(a, np.array([0, 0, 0], np.float32), fuga * .55)
+
+
+def vetro(seme, base, riflesso, fondo):
+    """vetro: tinta, un velo più chiaro in diagonale (il riflesso), lieve brina"""
+    cb, cr, cf = colore(base), colore(riflesso), colore(fondo)
+    d = (X - Y) * .7 + (fbm(seme, base=2, ottave=3) - .5) * .25
+    banda = np.exp(-((d - .05) / .12) ** 2) + .6 * np.exp(-((d + .45) / .07) ** 2)
+    a = mescola(cb, cf, np.clip((X + Y) / 2, 0, 1) * .35)
+    a = mescola(a, cr, banda * .55)
+    a = a * (1 + (fbm(seme + 3, base=90, ottave=2) - .5) * .03)[..., None]
+    return piastrelle(a, smusso=6, luce=.6, ombra=.5)
+
+
+def spazzolato(seme, base, lucido):
+    cb, cl = colore(base), colore(lucido)
+    righe = fbm(seme, base=3, ottave=6, sx=.02, sy=12)
+    d = (X + Y) * .5
+    riflesso = np.exp(-((d - .35) / .18) ** 2) + .5 * np.exp(-((d - .8) / .1) ** 2)
+    a = mescola(cb, cl, riflesso * .6 + (righe - .5) * .5)
+    return piastrelle(a, smusso=4, luce=.45, ombra=.55)
+
+
+# materiali condivisi con i pezzi 3D (strumenti/pezzi3d/trame.py): stessa scacchiera, stessi pezzi
+BOSSO = lambda s: legno(s, "#ecd2a0", "#c3955c", anelli=20, forza=.45, fibra=.22)
+PALISSANDRO = lambda s: legno(s, "#7a3a26", "#3d1a10", anelli=26, forza=.65)
+AVORIO = lambda s: legno(s, "#f4ead3", "#e0cda6", anelli=36, forza=.2, fibra=.08)
+EBANO = lambda s: legno(s, "#3a2a22", "#120c09", anelli=30, forza=.45, fibra=.25)
+CARRARA = lambda s: marmo(s, "#f1efe9", "#8f8c86", "#dcd9d2")
+MARQUINA = lambda s: marmo(s, "#2c2c2f", "#d9d6cf", "#1b1b1d", sottili=.4)
+
 TEMI = {
     # legni
     "acero":      (lambda: legno(1, "#f1d9ae", "#c99c62", anelli=22, forza=.45), lambda: legno(2, "#9a6a40", "#5c3a20", anelli=18)),
     "ciliegio":   (lambda: legno(3, "#f0d3ad", "#cf9d70", anelli=24, forza=.4),  lambda: legno(4, "#a4553a", "#61291b", anelli=20)),
-    "ebano":      (lambda: legno(5, "#f2dea4", "#d0b26a", anelli=30, forza=.35, fibra=.18), lambda: legno(6, "#4a3428", "#1c130f", anelli=34, forza=.5)),
+    "ebano":      (lambda: AVORIO(5), lambda: EBANO(6)),
     "rovere":     (lambda: legno(7, "#e4c894", "#b08a54", anelli=14, forza=.6, fibra=.35), lambda: legno(8, "#a47a48", "#684622", anelli=12, forza=.6, fibra=.35)),
-    "palissandro":(lambda: legno(9, "#ecd0a2", "#c89a66", anelli=20, forza=.4), lambda: legno(10, "#7a3a26", "#3d1a10", anelli=26, forza=.65)),
+    "palissandro":(lambda: BOSSO(9), lambda: PALISSANDRO(10)),
     # marmi
-    "marmo":      (lambda: marmo(11, "#f1efe9", "#8f8c86", "#dcd9d2"), lambda: marmo(12, "#2c2c2f", "#d9d6cf", "#1b1b1d", sottili=.4)),
+    "marmo":      (lambda: CARRARA(11), lambda: MARQUINA(12)),
     "marmoverde": (lambda: marmo(13, "#eeece4", "#9a968c", "#d9d6cc"), lambda: marmo(14, "#2d5847", "#d3e0d6", "#1d3c30")),
     "marmorosa":  (lambda: marmo(15, "#f1dcd2", "#c49a8c", "#e6c9bc"), lambda: marmo(16, "#7f3b33", "#e2c2b6", "#5e2721")),
     # pietre
@@ -140,6 +181,9 @@ TEMI = {
     "torneo":     (lambda: panno(23, "#eeeed2", .03), lambda: panno(24, "#769656", .035)),
     "panno":      (lambda: panno(25, "#dfe6ea", .07), lambda: panno(26, "#4c7aa2", .09)),
     "biliardo":   (lambda: panno(27, "#dfe8d6", .07), lambda: panno(28, "#2f6b45", .1)),
+    # vetro e metallo
+    "cristallo":  (lambda: vetro(33, "#dfe9ee", "#ffffff", "#bfd0da"), lambda: vetro(34, "#22303a", "#5d7282", "#0e161c")),
+    "metallo":    (lambda: spazzolato(35, "#aab1b8", "#f2f5f7"), lambda: spazzolato(36, "#5e3e1d", "#c99a5c")),
     # carta
     "libro":      (lambda: carta(29, "#fbfaf6"), lambda: carta(30, "#fbfaf6", "#2a2a2a")),
     "pergamena":  (lambda: carta(31, "#efe1c1"), lambda: carta(32, "#efe1c1", "#5a3d22")),

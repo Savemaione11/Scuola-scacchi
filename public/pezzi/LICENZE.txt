@@ -14,8 +14,8 @@ firi            Oro e argento      James Faure                              CC B
 pixel           Pixel           therealqtpi                              AGPL v3 o successiva
 letter          Lettere         usolando                                 AGPL v3 o successiva
 
-legno, avorio, marmo, metallo, vetro: sagome del set Classico (Colin M.L. Burnett, GPL v2+)
-riempite con trame generate da strumenti/pezzi-materiali.py; opera derivata, GPL v2 o successiva.
+legno, avorio, marmo, metallo, vetro: pezzi Staunton modellati in 3D e resi in immagini .webp
+da strumenti/pezzi3d/ (three.js, MIT); modelli, trame e immagini fatti per Chess.o, GPL v3 come il progetto.
 Le trame delle scacchiere (public/scacchiere/) sono generate da strumenti/scacchiere.py (GPL v3 come il progetto).
 
 Testi delle licenze: https://www.gnu.org/licenses/ , https://www.apache.org/licenses/LICENSE-2.0 ,
