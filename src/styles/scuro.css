@@ -13,6 +13,10 @@
   color-scheme:dark;
 }
 :root[data-scuro] body[data-area]{--accent:#8db8e8;--accent-soft:rgba(141,184,232,.16);--sq-hl:rgba(141,184,232,.5)}
+/* le sezioni che passano --accent in linea (Allenamento, Puzzle, Aperture) vengono riportate al blu da tema.css: di sera serve lo stesso blu chiaro degli altri tasti */
+:root[data-scuro] [style*="--accent"]{--accent:#8db8e8!important;--accent-soft:rgba(141,184,232,.16)!important}
+/* l'icona attiva della Scuola nel menu usa lo stesso blu: di sera quello chiaro */
+:root[data-scuro]{--a-scuola:#8db8e8}
 :root[data-scuro] .bk-tn{color:var(--accent-fg)}
 :root[data-scuro] .og-serie-n b{color:#f0a070}
 :root[data-scuro] .boardbox,:root[data-scuro] .bk-fb{box-shadow:0 0 0 1px rgba(0,0,0,.8),0 10px 28px rgba(0,0,0,.45)}
