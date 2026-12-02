@@ -76,7 +76,7 @@ const revisioni = () => store.get("gioca.revisioni", {});
 export function mount(root, ctx) {
   el = root; vivo = true; token++; imp = []; area = "gioca";
   const rich = leggiRichiesta();
-  if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }); }
+  if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }, true); }
   if (rich?.tipo === "gioca") return menu(rich);
   const [a, id] = String(ctx?.sub || "").split("/");
   // #gioca/online/<codice>: partita con un amico (il link che si manda)
@@ -89,16 +89,32 @@ export function mount(root, ctx) {
 export function mountRevisione(root, ctx) {
   el = root; vivo = true; token++; imp = []; area = "revisione";
   const rich = leggiRichiesta();
-  if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }); }
+  if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }, true); }
   const [a, id] = String(ctx?.sub || "").split("/");
-  if (a === "studio" && id) { const s = studi().find((x) => x.id === decodeURIComponent(id)); if (s) { history.replaceState(null, "", "#revisione"); return studia(s); } }
-  if (a === "partita" && id) { const p = partite().find((x) => x.id === decodeURIComponent(id)); if (p) { history.replaceState(null, "", "#revisione"); return apriRevisione(p); } }
+  if (a === "studio" && id) { const k = decodeURIComponent(id), s = studi().find((x) => x.id === k) || aperte.get("s:" + k); if (s) return studia(s, aperte.get("sp:" + k) || null); }
+  if (a === "partita" && id) { const k = decodeURIComponent(id), p = partite().find((x) => x.id === k) || aperte.get("p:" + k); if (p) return apriRevisione(p); }
   if (a) history.replaceState(null, "", "#revisione");
   menuRevisione(a === "importa");
 }
 /* «Indietro» da una revisione o da una posizione da studiare: si torna alla pagina da cui si è partiti */
 const tornaMenu = () => (area === "revisione" ? menuRevisione() : menu());
-const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
+/* Schermate dentro Gioca e Revisione (revisione di una partita, posizione da studiare, partita in corso): ognuna è un passo
+   della cronologia sopra la pagina da cui si arriva, così il gesto «indietro» del telefono (e il tasto del browser) torna
+   alla lista e non a Oggi (Saverio 02/12). Le partite non salvate (PGN incollato, Biblioteca) si ricordano qui per l'«avanti». */
+const aperte = new Map();
+function passo(hash, sostituisci = false) {
+  if (location.hash === hash) return;
+  if (sostituisci) history.replaceState({ passo: hash }, "", hash);
+  else history.pushState({ passo: hash }, "", hash);
+}
+/* «← Indietro» in pagina: se si è arrivati da una lista dell'app si torna indietro nella cronologia (come il gesto),
+   altrimenti (indirizzo aperto da un link, pagina ricaricata) si mostra la lista senza lasciare un passo in più. */
+function indietroPasso(altrimenti = tornaMenu) {
+  if (history.state?.passo && history.state.passo === location.hash) { history.back(); return; }
+  history.replaceState(null, "", "#" + area);
+  altrimenti();
+}
+const depOnline = () => ({ layout: layoutPartita, apriRevisione: (p) => apriRevisione(p, true), partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
 export function unmount() { togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
@@ -305,10 +321,12 @@ function mostraPgn(testo) {
 /* Posizione da studiare: si torna alla revisione da cui si è arrivati, oppure al menu. */
 function studia(s, partita = null) {
   const t = ++token;
+  aperte.set("s:" + s.id, s); if (partita) aperte.set("sp:" + s.id, partita);
+  passo("#revisione/studio/" + encodeURIComponent(s.id));
   apriStudio(s, {
     el, layout: (tit) => layoutPartita(tit), motore: getMotore, vivo: () => vivi(t),
     maia: (fen) => rete(livelloUtente()).then((n) => probabilita(n, new Chess(fen), null)),
-    indietro: () => (partita ? apriRevisione(partita) : tornaMenu()),
+    indietro: () => indietroPasso(partita ? () => apriRevisione(partita) : tornaMenu),
     giocaDa: (fen, colore) => nuovaPartita({ colore, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen, titolo: "Posizione da studiare", tempo: "inf" }),
   });
 }
@@ -534,6 +552,7 @@ async function nuovaPartita(sc, ripresa = null) {
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
   layoutPartita(`Partita contro ${esc(opp.nome)}`, true);
+  passo("#gioca/partita");
   const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: tablebaseAccesa(), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i class="pal pal-${tt === "w" ? "w" : "b"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
@@ -547,7 +566,7 @@ async function nuovaPartita(sc, ripresa = null) {
   board.premoveColor = store.get("gioca.premove", true) ? colore : null;
   $("#ck-opp .cn").textContent = opp.nome;
   avviaOrologio(G, t);
-  $("#indietro").onclick = () => { if (!G.finita) salvaCorso(G); menu(); };   // la partita resta salvata: dal menu si riprende
+  $("#indietro").onclick = () => { if (!G.finita) salvaCorso(G); indietroPasso(menu); };   // la partita resta salvata: dal menu si riprende
   board.onMove = (f, to) => muoviUtente(G, f, to, t);
   if (liv) rete(liv).catch(() => {});   // scarica i pesi mentre si guarda la scacchiera
   getMotore().avvia().catch(() => {});
@@ -581,9 +600,9 @@ function pannelloPartita(G, t) {
   $("#eb").hidden = !G.valuta;
   $("#qperche")?.addEventListener("click", () => qPerche(G, t));
   if (G.finita) {
-    $("#riv").onclick = () => apriRevisione(G.salvata);
+    $("#riv").onclick = () => apriRevisione(G.salvata, true);
     $("#rivi").onclick = () => rivincita(G);
-    $("#nuovap").onclick = () => menu();
+    $("#nuovap").onclick = () => indietroPasso(menu);
   } else {
     $("#sugg").onclick = () => suggerimento(G, t);
     $("#annulla").onclick = () => annulla(G, t);
@@ -916,9 +935,9 @@ function finePartita(G, risultato, testo, t) {
   pannelloPartita(G, t);
   mostraFine({ risultato, mio: G.colore, motivo: motivoDaTesto(testo), bianco, nero, nota: G.titolo ? `Partenza: ${G.titolo}` : "",
     azioni: [
-      { t: "Analizza la partita", pri: true, fn: () => apriRevisione(p) },
+      { t: "Analizza la partita", pri: true, fn: () => apriRevisione(p, true) },
       { t: "Rivincita", fn: () => rivincita(G) },
-      { t: "Nuova partita", fn: () => menu() },
+      { t: "Nuova partita", fn: () => indietroPasso(menu) },
     ] });
 }
 
@@ -930,12 +949,14 @@ function rivincita(G) {
 }
 
 /* ---------- revisione ---------- */
-async function apriRevisione(partita) {
+async function apriRevisione(partita, sostituisci = false) {
   const t = ++token;
+  aperte.set("p:" + partita.id, partita);
+  passo("#revisione/partita/" + encodeURIComponent(partita.id), sostituisci);
   const salvata = revisioni()[partita.id];
   const mio = partita.mio || indovinaColore(partita);
   layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, false, "grev");
-  $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; tornaMenu(); };
+  $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; indietroPasso(); };
   const orient = mio === "b" ? "b" : "w";
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
