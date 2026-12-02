@@ -1,6 +1,6 @@
 """Set di pezzi «Calcio»: i pezzi classici (disegno Classico di Colin M.L. Burnett, GPL v2+) ridisegnati a fumetto
 con i due colori delle squadre, invertiti tra Bianchi e Neri (colore principale e rifiniture; righe sottili solo sul corpo per Juve, Milan e Inter), contorno marcato e un po' di volume, e dettagli da calcio:
-testa del Pedone e palline della Donna e dell'Alfiere a pallone, rete da porta sulla Torre, sciarpa al Cavallo,
+teste bianche per i Bianchi e nere per i Neri con occhietti e sorriso, rete da porta sulla Torre, sciarpa al Cavallo,
 fascia da capitano al Re. Gli stemmi delle squadre (public/scacchiere/stemma-<squadra>.png) sono a parte, vedi public/pezzi/LICENZE.txt.
 Uscita: public/pezzi/<squadra>/{w,b}{K,Q,R,B,N,P}.svg
 Uso: python3 strumenti/calcio.py"""
@@ -20,25 +20,24 @@ SQUADRE = {
 }
 
 
-# dove stanno le righe (fascia verticale del corpo, in coordinate del disegno 45x45); testa sempre a tinta unita (vedi TESTA)
-FASCIA = {"K": (17, 29.6), "Q": (26, 38), "R": (16.5, 29.5), "B": (26, 33.5), "N": (25, 39), "P": (27.4, 39)}
-# la «testa» di ogni pezzo, a tinta unita nel secondo colore della squadra (così il pezzo ha testa e maglietta):
-# fascia orizzontale in coordinate 45x45; il Re ha la sua parte centrale, il Pedone il pallone
-TESTA = {"Q": (0, 25.8), "R": (0, 16.8), "B": (0, 26)}
-TESTA_CAVALLO = "M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"
-# teste: bianche per tutti i Bianchi, nere per tutti i Neri (Saverio 02/12); il corpo è la maglietta della squadra
+# dove stanno le righe (fascia verticale del corpo = maglietta, coordinate del disegno 45x45)
+FASCIA = {"K": (29.6, 38), "Q": (30, 38), "R": (20.5, 29.5), "B": (26, 33.5), "N": (31.5, 39), "P": (16.2, 39.5)}
+# la «testa» di ogni pezzo: bianca per tutti i Bianchi, nera per tutti i Neri (Saverio 02/12); sotto parte la maglietta.
+# Re: parte alta con le linguette laterali; Donna: corona fin sotto il bordo; Cavallo: fino alla sciarpa
+TESTA = {"K": (0, 29.6), "Q": (0, 30), "R": (0, 20.5), "B": (0, 26), "N": (0, 30.5), "P": (0, 16.2)}
 TESTE = {"w": "#ffffff", "b": "#151515"}
-TESTA_RE = "M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"
+# faccine (centro tra gli occhi, grandezza); il Cavallo ha solo l'occhio
+FACCE = {"K": (22.5, 18.2, 1.05), "Q": (22.5, 27.7, 1.25), "R": (22.5, 17.6, 1.35), "B": (22.5, 22.4, 1.05), "P": (22.5, 12.5, 1.1)}
+NO_OCCHIO_CAVALLO = ("m5.433-9.75a.5 1.5 30 1 1-.866-.5.5 1.5 30 1 1 .866.5", "")
 
 
-def pallone(cx, cy, r, linea, sw=1.2, nero=False):
-    """pallone: bianco con le pezze nere, oppure (per i Neri) nero con le pezze bianche"""
-    fondo, pezza = ("#151515", "#ffffff") if nero else ("#fff", linea)
-    pent = [(cx + r * .38 * math.sin(a), cy - r * .38 * math.cos(a)) for a in [i * 2 * math.pi / 5 for i in range(5)]]
-    fuori = [(cx + r * .95 * math.sin(a), cy - r * .95 * math.cos(a)) for a in [i * 2 * math.pi / 5 for i in range(5)]]
-    return (f'<g stroke="{linea}" stroke-linejoin="round"><circle cx="{cx}" cy="{cy}" r="{r}" fill="{fondo}" stroke-width="{sw}"/>'
-            f'<polygon points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in pent)}" fill="{pezza}" stroke="{pezza}" stroke-width="{r * .12:.2f}"/>'
-            + "".join(f'<path d="M{a[0]:.2f} {a[1]:.2f}L{b[0]:.2f} {b[1]:.2f}" stroke="{pezza}" stroke-width="{r * .14:.2f}"/>' for a, b in zip(pent, fuori)) + "</g>")
+def faccia(cx, cy, k, scura, lin):
+    """occhietti tondi con la pupilla che guarda in alto a sinistra e un sorrisetto: pezzi un po' buffi"""
+    tratto = "#ffffff" if scura else lin
+    dx = 1.55 * k
+    return (f'<g stroke="{lin}" stroke-width="{.45 * k:.2f}">' + "".join(f'<circle cx="{cx + s * dx:.2f}" cy="{cy}" r="{1.05 * k:.2f}" fill="#fff"/>' for s in (-1, 1)) + "</g>"
+            + f'<g fill="#151515">' + "".join(f'<circle cx="{cx + s * dx - .3 * k:.2f}" cy="{cy - .25 * k:.2f}" r="{.55 * k:.2f}"/>' for s in (-1, 1)) + "</g>"
+            + f'<path d="M{cx - 1.2 * k:.2f} {cy + 1.75 * k:.2f}q{1.2 * k:.2f} {1.05 * k:.2f} {2.4 * k:.2f} 0" fill="none" stroke="{tratto}" stroke-width="{.7 * k:.2f}" stroke-linecap="round"/>')
 
 
 def classico(t, kit, col):
@@ -63,15 +62,10 @@ def classico(t, kit, col):
         if righe:
             h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".5" opacity=".9">' + "".join(f'<path d="M{x} 9V14"/>' for x in (12.5, 14.5, 17, 19.5, 22.5, 25.5, 28, 30.5, 32.5)) + '<path d="M11 12.5H34"/></g>')
         else:
-            h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".55" opacity=".9">' + "".join(f'<path d="M{x} 16.5V29.5"/>' for x in (16.4, 18.8, 21.2, 23.6, 26, 28.4))
-                     + "".join(f'<path d="M14 {y}H31"/>' for y in (19, 21.5, 24, 26.5)) + "</g>")
-    if t in TESTA:
-        y0, y1 = TESTA[t]
-        h.append(f'<g mask="url(#s)"><rect x="0" y="{y0}" width="45" height="{y1 - y0}" fill="{testa}"/></g>')
-    if t == "K":
-        h.append(f'<path d="{TESTA_RE}" fill="{testa}"/>')
-    if t == "N":
-        h.append(f'<path d="{TESTA_CAVALLO}" fill="{testa}"/>')
+            h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".55" opacity=".9">' + "".join(f'<path d="M{x} 20.5V29.5"/>' for x in (16.4, 18.8, 21.2, 23.6, 26, 28.4))
+                     + "".join(f'<path d="M14 {y}H31"/>' for y in (22.8, 25.1, 27.4)) + "</g>")
+    y0, y1 = TESTA[t]
+    h.append(f'<g mask="url(#s)"><rect x="0" y="{y0}" width="45" height="{y1 - y0}" fill="{testa}"/></g>')
     if t == "N":  # sciarpa della squadra al collo
         h.append(f'<path d="M15.6 30.2q10.5-3.4 21.6-2.3l.3 3.3q-11-.8-21.9 2.6z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
                  f'<path d="M19.6 31.6l-1.4 6.2 2.9.5 1.3-6.9z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
@@ -79,18 +73,21 @@ def classico(t, kit, col):
     h.append('<rect width="45" height="45" fill="url(#v)" mask="url(#s)"/>')
     if t == "Q" and righe:  # Donna a righe: via le fasce orizzontali, se no viene un quadrettato
         linee = re.sub(r'<path fill="none"[^>]*d="M11.5 30c3.5-1[^"]*"/>', "", linee)
+    if t == "K" and righe:  # Re a righe: via le fasce
+        linee = linee.replace('d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"', 'd="M11.5 30c5.5-3 15.5-3 21 0"')
+    if t == "N":
+        linee = linee.replace(*NO_OCCHIO_CAVALLO)
     if t == "B" and righe:  # Alfiere a righe: via le due fasce, resta la croce
         linee = linee.replace('d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5"', 'd="M22.5 15.5v5M20 18h5"')
     if t == "B":  # croce e fasce dell'Alfiere nel colore delle rifiniture
         linee = linee.replace(f'<path stroke-linejoin="miter" d="M17.5 26h10', f'<path stroke-linejoin="miter" stroke="{rif}" d="M17.5 26h10')
     h.append(linee)
     if t == "P":  # colletto della maglia
-        h.append(f'<path d="M17.6 26.6q4.9 1.6 9.8 0" fill="none" stroke="{rif}" stroke-width="1.6" stroke-linecap="round"/>')
-        h.append(pallone(22.5, 13, 4.3, lin, 1.6, col == "b"))
-    if t == "B":
-        h.append(pallone(22.5, 8, 2.7, lin, 1.2, col == "b"))
-    if t == "Q":
-        h.append("".join(pallone(x, y, 2.3, lin, 1.1, col == "b") for x, y in ((6, 12), (14, 8.5), (22.5, 7.5), (31, 9), (39, 12))))
+        h.append(f'<path d="M19.2 16.6q3.3 1.3 6.6 0" fill="none" stroke="{rif}" stroke-width="1.5" stroke-linecap="round"/>')
+    if t in FACCE:
+        h.append(faccia(*FACCE[t], col == "b", lin))
+    if t == "N":  # occhio da cartone
+        h.append(f'<circle cx="14.4" cy="15.9" r="1.45" fill="#fff" stroke="{lin}" stroke-width=".6"/><circle cx="14" cy="15.6" r=".75" fill="#151515"/>')
     if t == "K":  # fascia da capitano
         h.append(f'<circle cx="22.5" cy="33.3" r="2.6" fill="{rif}" stroke="{lin}" stroke-width=".9"/>'
                  f'<text x="22.5" y="34.75" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="4" text-anchor="middle" fill="{fondo if fondo != rif else lin}">C</text>')
