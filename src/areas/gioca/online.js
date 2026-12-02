@@ -1,5 +1,6 @@
 /* Partite online con un amico, con un link. Nessun account: ogni browser ha un codice segreto per ogni partita
-   (salvato in «gioca.online»), quindi ricaricando la pagina si riprende dallo stesso posto.
+   (salvato in «gioca.online»). Una partita vive solo finché si resta sulla sua schermata: uscendo (menu, Indietro,
+   chiusura della pagina) si abbandona, o si annulla se nessuno ha ancora mosso. Niente partite lasciate in sospeso.
    Le mosse passano dal server (server/sinc-worker.js, rotta /partita) con un controllo periodico:
    piano gratuito, nessun servizio in più. L'orologio lo tiene il server. */
 import { Chess } from "chess.js";
@@ -10,6 +11,7 @@ import { menu as tendina, scelta } from "../../core/menu.js";
 import { server } from "../../core/sinc.js";
 import { giocaUci } from "./motivi.js";
 import { mostraFine } from "./fine.js";
+import { custodisci, libera } from "../../core/uscita.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOME_COL = { w: "Bianco", b: "Nero" };
@@ -21,6 +23,16 @@ async function chiama(corpo) {
   let j = null; try { j = await r.json(); } catch { /* risposta non valida */ }
   if (!r.ok) { const e = new Error(j?.errore === "non trovato" ? "Il server delle partite online non è ancora aggiornato." : j?.errore || "Il server non risponde."); e.stato = r.status; e.assente = !!j?.assente; throw e; }
   return j;
+}
+/* Uscita dalla schermata: abbandono (o annullamento) mandato anche se la pagina si sta chiudendo */
+function lascia(id, tok) {
+  if (!id || !tok) return;
+  ricorda(id, { fine: true });
+  try { fetch(`${server()}/partita`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ az: "abbandona", id, tok }), keepalive: true, cache: "no-store" }).catch(() => {}); } catch { /* niente rete */ }
+}
+// partite rimaste aperte (pagina chiusa di colpo, versioni vecchie dell'app): si chiudono appena si torna in Gioca
+function chiudiSospese() {
+  for (const [id, d] of Object.entries(archivio())) if (!d.fine && d.tok) lascia(id, d.tok);
 }
 const nuovoToken = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
 const linkPartita = (id) => `${location.origin}${location.pathname}#gioca/online/${id}`;
@@ -40,7 +52,11 @@ const $ = (s) => el?.querySelector(s);
 
 export function chiudiOnline() {
   vivo = false; gen++;
-  if (G) { clearTimeout(G.poll); clearInterval(G.orologio); document.removeEventListener("visibilitychange", G.vis); removeEventListener("online", G.vis); }
+  if (G) {
+    clearTimeout(G.poll); clearInterval(G.orologio); document.removeEventListener("visibilitychange", G.vis); removeEventListener("online", G.vis);
+    removeEventListener("pagehide", G.esci); removeEventListener("beforeunload", G.avvisa); libera(G.custode);
+    if (!G.finita && !G.lasciata) lascia(G.id, G.tok);
+  }
   G = null; el = null;
 }
 
@@ -48,10 +64,8 @@ export function chiudiOnline() {
 export function htmlSfida(TEMPI, aperto = false) {
   const tempo = store.get("gioca.tempoAmico", "10+0");
   const tm = TEMPI.some((x) => x.v === tempo) ? tempo : "10+0";
-  const aperte = Object.entries(archivio()).filter(([, d]) => !d.fine && Date.now() - d.t < 14 * 86400000).sort((a, b) => b[1].t - a[1].t);
-  return `<details class="panel" id="amico"${aperto || aperte.length ? " open" : ""}>
+  return `<details class="panel" id="amico"${aperto ? " open" : ""}>
     <summary>Gioca online con un amico</summary>
-    ${aperte.length ? `<div class="etich" style="margin-top:0">Partite aperte</div><div class="lista">${aperte.map(([id, d]) => `<div class="voce"><div><b>${esc(d.vs ? `Contro ${d.vs}` : "In attesa di un amico")}</b><small>${esc(d.tm || "")}</small></div><button class="btn" data-onl="${esc(id)}">Riprendi</button></div>`).join("")}</div>` : ""}
     <p class="nota" style="margin-top:0">Crei la partita, mandi il link al tuo amico e giocate in diretta, ciascuno dal suo telefono o computer. Nessun account.</p>
     <div class="etich">Il tuo nome</div>
     <input type="text" id="a-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
@@ -71,7 +85,7 @@ export function attivaSfida(root, TEMPI) {
     const b = e.target.closest(".chip"); if (!b) return;
     colore = b.dataset.v; q("#a-col").querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
   });
-  root.querySelectorAll("[data-onl]").forEach((b) => b.onclick = () => { location.hash = `#gioca/online/${b.dataset.onl}`; });
+  chiudiSospese();
   q("#a-crea")?.addEventListener("click", async () => {
     const btn = q("#a-crea"), err = q("#a-err"); err.textContent = "";
     const nome = q("#a-nome").value.trim().slice(0, 20);
@@ -168,6 +182,12 @@ function gioca(id, st, dep, mio) {
   S.vis = () => { if (!S.finita && document.visibilityState !== "hidden") sonda(S, 0); };
   document.addEventListener("visibilitychange", S.vis); addEventListener("online", S.vis);
   S.orologio = setInterval(() => disegnaOrologi(S), 200);
+  // uscire dalla schermata chiude la partita: con mosse già giocate si chiede prima conferma
+  const giocata = () => !S.finita && S.st.completa && S.mosse.length >= 2;
+  S.custode = () => !giocata() || confirm(`Se esci dalla partita, abbandoni e vince ${avversario(S)}. Vuoi uscire?`);
+  S.esci = () => { if (G === S && !S.finita && !S.lasciata) { S.lasciata = true; lascia(S.id, S.tok); } };
+  S.avvisa = (e) => { if (giocata()) { e.preventDefault(); e.returnValue = ""; } };
+  custodisci(S.custode); addEventListener("pagehide", S.esci); addEventListener("beforeunload", S.avvisa);
   applica(S, st, true);
   sonda(S, st.completa && !st.ris ? 1500 : 2000);
 }
@@ -311,7 +331,7 @@ function testoEsito(S) {
   const { ris, motivo } = S.st, tu = S.tu, altro = avversario(S);
   const vinto = ris === (tu === "w" ? "1-0" : "0-1");
   switch (motivo) {
-    case "annullata": return "Partita annullata: nessuna mossa è stata giocata.";
+    case "annullata": return "Partita annullata prima di cominciare.";
     case "matto": return vinto ? "Scacco matto: hai vinto!" : `Scacco matto: ha vinto ${altro}.`;
     case "tempo": return vinto ? `${altro} ha finito il tempo: hai vinto!` : "Hai finito il tempo.";
     case "abbandono": return vinto ? `${altro} ha abbandonato: hai vinto!` : "Hai abbandonato.";
@@ -381,7 +401,7 @@ function pannello(S) {
     corpo = `<p class="nota">Manda questo link: appena lo apre, la partita parte. Giocherà con il ${NOME_COL[S.tu === "w" ? "b" : "w"]}.</p>
       <input type="text" id="lnk" class="g-fen" readonly value="${esc(url)}" aria-label="Link della partita">
       <div class="riga"><button class="btn pri" id="copia">Copia il link</button>${navigator.share ? `<button class="btn" id="cond">Condividi…</button>` : ""}</div>
-      <p class="nota">Puoi anche chiudere la pagina: la partita resta aperta e la ritrovi in Gioca › Gioca con un amico.</p>`;
+      <p class="nota">Resta su questa pagina finché non entra: se esci, la partita si annulla.</p>`;
     azioni = `<button class="btn" id="annulla">Annulla la partita</button>`;
   } else {
     stato = mioTurno ? "Tocca a te." : `Muove ${altro}…`;
@@ -389,7 +409,7 @@ function pannello(S) {
     if (!st.patta) S.offertaVista = false;
     if (st.patta && st.patta !== S.tu) corpo += `<div class="offerta"><b>${esc(altro)} propone la patta.</b><div class="riga"><button class="btn pri" id="p-si">Accetta</button><button class="btn" id="p-no">Rifiuta</button></div></div>`;
     else if (st.patta === S.tu) corpo += `<div class="offerta"><span>Hai proposto la patta: aspetto la risposta.</span><button class="btn" id="p-ritira">Ritira</button></div>`;
-    if (!st.presenti[S.tu === "w" ? "b" : "w"]) corpo += `<p class="nota">${esc(altro)} non risulta connesso: se ha chiuso la pagina, ritroverà la partita aperta dal link.</p>`;
+    if (!st.presenti[S.tu === "w" ? "b" : "w"]) corpo += `<p class="nota">${esc(altro)} non risulta connesso.</p>`;
     corpo += `<div class="riga opz"><label><input type="checkbox" id="prem" ${S.board.premoveColor ? "checked" : ""}> Mossa anticipata</label></div>`;
     azioni = tendina("Altro", `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx");
   }
