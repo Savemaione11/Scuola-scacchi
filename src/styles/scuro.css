@@ -1,24 +1,7 @@
 /* Modalità scura (Profilo › Aspetto, tasto nella barra laterale e in «Altro»): html[data-scuro].
    Stesso «Circolo», ma di sera: legno scuro al posto della sabbia, testo avorio, il blu schiarito.
-   Si ridefiniscono solo i gettoni; sotto, le poche eccezioni con colori scritti a mano. Importato per ultimo. */
-:root[data-scuro]{
-  --bg:#1d1a16; --surface:#27231e; --surface-2:#353029; --fg:#ece5d8; --muted:#b9ae9c; --line:rgba(236,229,216,.15);
-  --barra:#27231e;
-  --accent:#8db8e8; --accent-fg:#0f1d2c; --accent-soft:rgba(141,184,232,.16); --accent-giu:#5a86b8;
-  --ok:#93d17e; --ok-soft:rgba(147,209,126,.14); --bad:#f2957f; --bad-soft:rgba(242,149,127,.14); --warn:#e8b860;
-  --sq-hl:rgba(141,184,232,.5); --arrow:#e8735a; --oro:#8db8e8;
-  --tasto:#2f2a24; --tasto-su:#3a342d; --bordo-giu:rgba(0,0,0,.5);
-  --legno:#cfa77c;
-  --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(0,0,0,.45); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(0,0,0,.55);
-  color-scheme:dark;
-}
-:root[data-scuro] body[data-area]{--accent:#8db8e8;--accent-soft:rgba(141,184,232,.16);--sq-hl:rgba(141,184,232,.5)}
-/* le sezioni che passano --accent in linea (Allenamento, Puzzle, Aperture) vengono riportate al blu da tema.css: di sera serve lo stesso blu chiaro degli altri tasti */
-:root[data-scuro] [style*="--accent"]{--accent:#8db8e8!important;--accent-soft:rgba(141,184,232,.16)!important}
-/* l'icona attiva della Scuola nel menu usa lo stesso blu: di sera quello chiaro */
-:root[data-scuro]{--a-scuola:#8db8e8}
+   I colori del tema scuro stanno in colori.css; qui solo le poche eccezioni e il tasto del tema. */
 :root[data-scuro] .bk-tn{color:var(--accent-fg)}
-:root[data-scuro] .og-serie-n b{color:#f0a070}
 :root[data-scuro] .boardbox,:root[data-scuro] .bk-fb{box-shadow:0 0 0 1px rgba(0,0,0,.8),0 10px 28px rgba(0,0,0,.45)}
 :root[data-scuro] .rc-pan{box-shadow:0 18px 50px rgba(0,0,0,.6),0 2px 0 var(--bordo-giu)!important}
 :root[data-scuro] .bottomnav{box-shadow:0 8px 24px rgba(0,0,0,.5),0 2px 0 var(--bordo-giu)!important}

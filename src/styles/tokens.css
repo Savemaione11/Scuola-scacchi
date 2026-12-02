@@ -1,5 +1,4 @@
-/* Identità visiva «Notte»: scura, font leggibile, un colore per sezione.
-   Si cambia solo qui. Ogni area imposta body[data-area] e prende il proprio colore. */
+/* Scala di raggi, spazi, testi e ombre. I COLORI stanno in colori.css (quelli qui sotto sono solo riserva e vengono ridefiniti). */
 :root{
   --bg:#17120e; --surface:#211a14; --surface-2:#2c231a; --fg:#f4ead8; --muted:#b8a890; --line:#3b2f23;
   --accent:#e9b04a; --accent-fg:#1a1208; --accent-soft:rgba(233,176,74,.16);
@@ -23,12 +22,3 @@
 }
 :root[data-testo="grande"]{--k:1.12}
 :root[data-testo="molto"]{--k:1.25}
-/* Colore di ogni sezione (preso dalle icone della barra) */
-body[data-area="scuola"]{--accent:#e9b04a;--accent-soft:rgba(233,176,74,.16);--sq-hl:rgba(233,176,74,.6)}
-body[data-area="allenamento"]{--accent:#ec6b57;--accent-soft:rgba(236,107,87,.16);--sq-hl:rgba(236,107,87,.6)}
-body[data-area="aperture"]{--accent:#46bfa5;--accent-soft:rgba(70,191,165,.16);--sq-hl:rgba(70,191,165,.6)}
-body[data-area="gioca"]{--accent:#c79ae0;--accent-soft:rgba(199,154,224,.16);--sq-hl:rgba(199,154,224,.6)}
-body[data-area="biblioteca"]{--accent:#a3c862;--accent-soft:rgba(163,200,98,.16);--sq-hl:rgba(163,200,98,.6)}
-body[data-area="partite"]{--accent:#de8f52;--accent-soft:rgba(222,143,82,.16);--sq-hl:rgba(222,143,82,.6)}
-body[data-area="profilo"],body[data-area="impostazioni"]{--accent:#7eb3e0;--accent-soft:rgba(126,179,224,.16);--sq-hl:rgba(126,179,224,.6)}
-body[data-area="home"]{--accent:#f0c06a;--accent-soft:rgba(240,192,106,.16);--sq-hl:rgba(240,192,106,.6)}
