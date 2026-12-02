@@ -16,7 +16,7 @@ import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
-import { chiudiGiorno, apriGiorno, statoGiorno, seguiGiorno, turnoHtml } from './giorno.js';
+import { chiudiGiorno, apriGiorno, mostraGiorno, statoGiorno, seguiGiorno, turnoHtml } from './giorno.js';
 import { CATEGORIE, ESERCIZI, PUZZLE, indietroHtml, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
 import * as R from '../aperture/repertorio.js';
@@ -453,6 +453,8 @@ async function giornoUI(el) {
   if (!g) { el.innerHTML = `<section class="al-wrap"><h1>Puzzle del giorno</h1><div class="al-vuoto">I puzzle non sono ancora stati caricati.</div></section>`; return; }
   el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento">&larr; Allenati</a><h1>Puzzle del giorno</h1></div><div data-area></div></section>`;
   const area = el.querySelector('[data-area]');
+  /* già giocato oggi: niente seconda partita, solo la soluzione con la spiegazione */
+  if (g.fatto) { ferma = mostraGiorno(area, g); return; }
   ferma = giocaPuzzle(area, g.pz, {
     etichetta: new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' }),
     fine: r => {
