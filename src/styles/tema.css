@@ -983,3 +983,68 @@ a.al-tile>.al-chips:empty{display:none}
 .h1-ic .ico{width:100%;height:100%;stroke-width:1.7}
 .h1-ic[data-area=gioca]{color:var(--a-gioca)}.h1-ic[data-area=revisione]{color:var(--a-revisione)}.h1-ic[data-area=scuola]{color:var(--a-scuola)}
 .h1-ic[data-area=allenamento]{color:var(--a-allenamento)}.h1-ic[data-area=biblioteca]{color:var(--a-biblioteca)}.h1-ic[data-area=profilo]{color:var(--a-profilo)}
+
+/* ================= Revisione del telefono (02/12): pagine uniformi a 390, 360 e 320px =================
+   Solo ≤640px, sopra la scala del «Telefono compatto». Regole comuni a tutte le aree:
+   - un titolo di sezione ha sempre più spazio sopra (18px) che sotto (8px), anche quando sta fuori dai riquadri;
+   - testate di pagina senza riquadro: il titolo parte subito sotto la barra delle schede;
+   - nessun testo di scelta tagliato con «…»: va a capo;
+   - tutto ciò che si tocca è alto almeno 36px (pulsanti e righe 42px). */
+/* briciole della voce: allineate al testo (prima finivano centrate perché il contenitore si stringeva) */
+.bk-topic>.bk-crumb{width:100%;box-sizing:border-box}
+/* un pulsante-collegamento non è mai sottolineato («Ripassa ora») */
+a.btn,a.btn:hover{text-decoration:none}
+@media (max-width:640px){
+  /* testate senza riquadro (sezioni della Biblioteca, Partite dei maestri, Aperture preferite) */
+  .bk-sec.ahead{padding:0!important;margin-bottom:0!important}
+  .bk-main .ap-stat:first-child{margin-top:0}
+  .bk-main>details.info,.bk-main>.pt-cerca{margin:0!important}
+  /* voce della Biblioteca: livello su una riga, i due pulsanti affiancati sotto */
+  .bk-crumb a{display:inline-flex;align-items:center;min-height:32px}
+  .bk-topic>.bk-crumb{margin-top:-6px!important;margin-bottom:-6px!important}
+  .bk-th1 .bk-meta{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;margin:8px 0 10px}
+  .bk-th1 .bk-meta .bk-lv{grid-column:1/-1}
+  .bk-th1 .bk-tog{width:100%;padding:0 8px;font-size:var(--fs-s)}
+  /* Profilo: titoli di sezione con lo stesso ritmo (prima 0, 20 o 32px sopra e 28 sotto) */
+  .pr-cols{margin-top:6px}
+  .pr-col>h2,.pr-col>h2:first-child{margin:12px 0 -4px!important}
+  .pr-col>h2+p{margin:0}
+  /* Impostazioni: titoli dei riquadri come negli altri gruppi (App e Salvataggi erano a 18px) */
+  .pf-box h3{font-size:var(--m-h3)!important;margin-top:0!important}
+  /* scacchiere e pezzi: il nome va a capo invece di tagliarsi («Acero e n…») */
+  .as-o span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;hyphens:auto}
+  .as-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+  /* partita: le opzioni sotto la scacchiera si toccano bene (caselle 18px, riga 36px) */
+  .gioca .opz label{display:inline-flex;align-items:center;gap:8px;min-height:36px}
+  .gioca .opz input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--accent)}
+  /* ricerca: «Mostra tutti» alto come una riga toccabile */
+  .rc-piu{min-height:36px;padding:0}
+  /* sezioni della Biblioteca: filtro dei livelli su una riga che scorre (prima tre righe di pillole) */
+  .bk-bar #lv{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px}
+  .bk-bar #lv::-webkit-scrollbar{display:none}
+  .bk-bar #lv button{flex:none;white-space:nowrap}
+  /* titoli di sezione fuori dai riquadri (Biblioteca «I miei argomenti», Preferiti…): 24 sopra, 8 sotto (prima 42 e 42) */
+  .bk-main>.bk-rt,.bk-main>.bk-rt:first-of-type,.ahead+.bk-rt{margin:6px 0 -10px!important}
+  .bk-main>.bk-rt+p{margin:0!important}
+  /* Revisione: in una riga stretta i tasti «Rivedi» e cestino vanno sotto i nomi invece di schiacciarli su quattro righe */
+  .gioca .voce{flex-wrap:wrap}
+  .gioca .voce>div{flex:1 1 150px;min-width:0}
+  .gioca .voce>.g-vaz{margin-left:auto}
+  /* Allenati: i due numeri in una riga sotto il titolo, cifra e parola affiancate (prima due riquadri alti a destra) */
+  .al-hero{flex-direction:column;align-items:stretch!important;gap:8px!important}
+  .al-hero .al-numeri{width:100%;flex-wrap:nowrap}
+  .al-hero .al-numeri>*{flex:1 1 0;min-width:0;flex-direction:row;align-items:baseline;gap:6px;padding:6px 12px}
+  .al-hero .al-numeri b{font-size:calc(18px*var(--k))}
+  /* difficoltà: le tre scelte restano su una riga anche a 320px */
+  .al-seg{display:flex!important}
+  .al-seg button,.al-big-c .al-seg button{flex:1 1 0;white-space:nowrap!important;padding:0 6px!important;min-height:40px}
+  /* Test d'ingresso: titolo, riga e pulsante vicini (prima 147px di riquadro per tre righe) */
+  .al-test{justify-content:flex-start!important;gap:8px!important}
+  .al-test p{margin:0}
+  .al-pz3{margin-bottom:0!important}
+  /* Altro: una sola linea, tra le pagine e le impostazioni; angoli come le altre finestre */
+  .bn-foglio:not([hidden]){border-radius:10px}
+  .bn-foglio .rc-apri,.bn-foglio .imp-l+.scuro-t{border-top:0!important}
+  .bn-foglio .rc-apri{border-radius:6px!important}
+  .bn-foglio .imp-l{margin-top:4px}
+}
