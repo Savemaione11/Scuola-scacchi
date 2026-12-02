@@ -200,7 +200,9 @@ function consiglio(p, cat, indice) {
 /* ---------- pagina «Allenati»: Allenamento e Puzzle insieme ----------
    in cima i tuoi errori e il ripasso, poi tutti i temi su misura (con puzzle del giorno e test d'ingresso),
    poi le sei sezioni per argomento con il numero di puzzle di ognuna, infine i tuoi temi. */
-const IC_AL={strategia:'piani'}; /* icona della Biblioteca usata per ogni sezione dell'Allenamento */
+const IC_AL={strategia:'piani'};
+/* nel pannellino al passaggio del mouse i nomi lunghi dei temi del Calcolo, accorciati: il titolo «Calcolo» sopra dice già di che si tratta */
+const CHIP={short:'Brevi',long:'Lunghe',veryLong:'Molto lunghe',master:'Da maestri',superGM:'Da campioni'}; /* icona della Biblioteca usata per ogni sezione dell'Allenamento */
 async function riepilogo(main) {
   const p = leggiProfilo(), indice = await caricaIndice();
   if (!vivo(main)) return;
@@ -213,7 +215,7 @@ async function riepilogo(main) {
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
       ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it', { useGrouping: 'always' })} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
-      <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
+      <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => CHIP[t] || TEMI[t])
         : c.id === 'ripasso' ? [['Puzzle', conta.puzzle], ['Finali', conta.finali], ['Aperture', conta.aperture], ['Lezioni', conta.unita]].filter(([, n]) => n).map(([t, n]) => `${t}: ${n}`) : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
   };
   const fase = id => tile(categoria(id));
