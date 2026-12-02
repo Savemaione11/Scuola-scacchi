@@ -25,3 +25,6 @@ html.pzg-aperta{overflow:hidden}
   .pzg-ov{animation:mv-svela .16s ease-out}
   .pzg-fin{animation:mv-finestra .22s cubic-bezier(.23,1,.32,1)}
 }
+/* stato del puzzle del giorno, uguale in Oggi e in Allenati */
+.pzg-stato.ok,html body .al-wrap .al-giorno small.pzg-stato.ok{color:var(--ok);font-weight:700}
+.pzg-stato.ko,html body .al-wrap .al-giorno small.pzg-stato.ko{color:var(--bad);font-weight:700}
