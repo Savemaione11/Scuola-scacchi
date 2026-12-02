@@ -1,8 +1,7 @@
 /* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
-import "@fontsource/lato/400.css";
-import "@fontsource/lato/400-italic.css";
-import "@fontsource/lato/700.css";
-import "@fontsource/libre-baskerville/700.css";
+import "@fontsource/noto-sans/400.css";
+import "@fontsource/noto-sans/400-italic.css";
+import "@fontsource/noto-sans/700.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import * as home from "./areas/home/index.js";
@@ -14,6 +13,7 @@ import * as profilo from "./areas/profilo/index.js";
 import * as impostazioni from "./areas/impostazioni/index.js";
 import "./styles/tema.css";
 import "./styles/scuro.css";
+import "./styles/identita.css";
 import "./styles/colori.css";
 import {img3d,ICONE_3D,icoLinea,ICONE_LINEA,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";

@@ -1,0 +1,40 @@
+/* ================= Identità 02/12: «tavolo da gioco» con un colore forte =================
+   Un solo carattere (Noto Sans), riquadri piatti, le nostre icone colorate.
+   Il colore non è sparso: in ogni pagina un solo blocco blu pieno, la cosa da fare adesso
+   (prossima lezione in Oggi e in Scuola, «Tutti i temi» in Allenati), e la voce del menu dove sei.
+   Solo variabili di colori.css. Il prefisso «html body» serve a vincere le regole con !important di tema.css. */
+
+/* titoli: grandezza e peso, niente serif */
+html body .content h1,html body .og-testa h1,html body .ix-testa h1,html body .al-hero h1,html body .bk-th1 h1{font-size:calc(28px*var(--k));letter-spacing:-.01em;line-height:1.15}
+html body h2,html body .ix-t,html body .al-tile b,html body .bk-tiles a>b,html body .og-ph h2,html body .og-pzh h2,html body .pc-tt h3,html body .al-card h2{font-size:calc(16px*var(--k));line-height:1.25}
+html body .og-ora h2{font-size:calc(21px*var(--k))}
+
+/* riquadri piatti: niente bordino sotto, angoli piccoli; cliccabile = fondo più chiaro, al passaggio bordo blu */
+html body :is(.ix-r,.ix-ev,.al-tile,.al-rip,.bk-tiles a,.bk-card,.bk-act,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,.btn:not(.pri),.bk-tog,.sch,.ix-rapidi a,.ix-passo,.rc-vai a,.mnu-b,a.ap-card,.og-cal,.og-serie,details.panel:not([open]),details.info:not([open])){box-shadow:none!important;border-radius:6px!important}
+html body :is(.al-card,.og-ora,.og-piano,.og-puz,.tp,.sc-next,.al-numeri>*){box-shadow:none!important;border-radius:6px!important}
+html body .btn.pri{box-shadow:none!important;border-radius:6px!important}
+html body :is(.ix-r,.ix-ev,.al-tile,.bk-tiles a,.bk-card,a.lz:not(.next),a.atile,.og-primo,.ix-rapidi a,.ix-passo,a.ap-card,.pz-temi a):hover{border-color:var(--accent)!important}
+html body a.al-tile:not(:has(>.al-chips:not(:empty))):hover{box-shadow:none!important}
+html body .nd-c{box-shadow:none!important}
+html body .al-tile small{display:none!important}
+
+/* niente emoji nel menu di Allenati: bastano le parole */
+html body .al-side .e{display:none!important}
+html body .al-side a.al-v{padding-left:12px!important}
+
+/* il blocco blu della pagina */
+html body :is(.og-ora,.al-big-c,.sc-next){background:var(--accent-pieno)!important;color:var(--accent-fg)!important;border-color:transparent!important}
+html body :is(.og-ora,.al-big-c,.sc-next) :is(h2,p,span,small,b,a:not(.btn),.muted){color:var(--accent-fg)!important}
+html body :is(.og-ora,.al-big-c,.sc-next) .btn.pri{background:var(--accent-fg)!important;color:var(--accent-pieno)!important}
+html body .og-ora .og-case i{background:color-mix(in srgb,var(--accent-fg) 30%,transparent)!important}
+html body .og-ora .og-case i.on,html body .og-ora .og-case i.fatta{background:var(--accent-fg)!important}
+html body .al-big-c .al-seg{background:color-mix(in srgb,#000 18%,transparent)!important;border-color:transparent!important}
+html body .al-big-c .al-seg button{color:var(--accent-fg)!important}
+html body .al-big-c .al-seg button.on{background:var(--accent-fg)!important;color:var(--accent-pieno)!important}
+html:root body .sc-next .lz-n,html:root body .sc-next .lz-n *{background:var(--accent-fg)!important;color:var(--accent-pieno)!important}
+html body .og-cal span{background:var(--accent-pieno)!important;color:var(--accent-fg)!important}
+
+/* dove sei: voce del menu piena di blu */
+html body .sidebar a.on,html body .sidebar a[aria-current="page"]{background:var(--accent-pieno)!important;color:var(--accent-fg)!important}
+html body .sidebar a.on *,html body .sidebar a[aria-current="page"] *{color:var(--accent-fg)!important}
+html body .al-side a.al-v.on{background:var(--accent-soft)!important;color:var(--accent)!important}
