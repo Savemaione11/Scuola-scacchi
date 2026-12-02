@@ -14,7 +14,7 @@ import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
 import {partiteGiocate} from "../gioca/api.js";
 import {testFatto,puzzleDelGiorno as caricaGiorno} from "../allenamento/api.js";
-import {apriGiorno} from "../allenamento/giorno.js";
+import {apriGiorno,statoGiorno,seguiGiorno} from "../allenamento/giorno.js";
 import {pianoPersonale,segnaPasso} from "./piano.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
@@ -149,12 +149,14 @@ async function puzzleDelGiorno(box){
   disegna();
   const msg=box.querySelector("#hmPm"),tasto=box.querySelector("#hmPg");
   const stato=()=>{
-    const f=g.fatto;box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
-    msg.innerHTML=!f?`Muove il <b>${turno==="w"?"Bianco":"Nero"}</b>`:f.ok?`<b>Risolto</b>`:`<b>Da rivedere</b>`;
+    const f=g.fatto,s=statoGiorno(g,turno);box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
+    msg.innerHTML=!f?`Muove il <b>${turno==="w"?"Bianco":"Nero"}</b>`:`<b class="pzg-stato ${s.cls}">${s.testo}</b>`;
     tasto.textContent=f?"Rigioca":"Gioca";
   };
   stato();
-  const apri=()=>apriGiorno(g,{chiuso:()=>{if(box.isConnected){disegna();stato()}}});
+  /* stesso stato di Allenati: si aggiorna appena cambia, anche da un'altra scheda */
+  seguiGiorno(box,g,()=>{disegna();stato()});
+  const apri=()=>apriGiorno(g);
   /* si gioca solo dal tasto: la scacchiera è un'anteprima e non si clicca */
   tasto.addEventListener("click",apri);
 }

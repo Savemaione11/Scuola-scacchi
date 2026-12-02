@@ -16,7 +16,7 @@ import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
-import { chiudiGiorno } from './giorno.js';
+import { chiudiGiorno, apriGiorno, statoGiorno, seguiGiorno } from './giorno.js';
 import { CATEGORIE, ESERCIZI, PUZZLE, RIEPILOGO, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
 import * as R from '../aperture/repertorio.js';
@@ -263,10 +263,24 @@ async function riepilogo(main) {
     if (!a || !vivo(a)) return;
     if (!g) { a.remove(); return; }
     import('chess.js').then(({ Chess }) => {
-      let fen = g.pz.fen;
-      if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
-      a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
-      a.querySelector('[data-gtxt]').textContent = g.fatto ? (g.fatto.ok ? 'Risolto' : 'Da rivedere') : `Muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
+      if (!a.isConnected) return;
+      const turno = g.pz.fen.split(' ')[1], txt = a.querySelector('[data-gtxt]');
+      /* come in Oggi: risolto (o visto) oggi, l'anteprima mostra la posizione dopo la mossa giusta */
+      const disegna = () => {
+        let fen = g.pz.fen;
+        const m = !g.pz.subito || g.fatto ? g.pz.mosse[0] : null;
+        if (m) { const c = new Chess(fen); c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] || 'q' }); fen = c.fen(); }
+        a.querySelector('.al-giorno-b').innerHTML = mini(fen, turno);
+        const s = statoGiorno(g, turno);
+        txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls;
+      };
+      disegna();
+      seguiGiorno(a, g, disegna);
+      /* si gioca nella stessa finestra di Oggi: chiusa, il riquadro è già aggiornato */
+      a.addEventListener('click', e => {
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); apriGiorno(g);
+      });
     });
   });
 }

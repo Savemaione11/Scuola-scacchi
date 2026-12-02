@@ -13,7 +13,31 @@ export function chiudiGiorno(g, r) {
     registra(pr, { temi: g.pz.temi.filter(t => TEMI[t]), rating: g.pz.r, esito: r.giusto ? 1 : r.aiuti ? 0.5 : 0 }); salvaProfilo(pr);
     g.fatto = { giorno: g.data, ok: !!r.giusto };
     store.set('scuola.puzzleGiorno', g.fatto);
+    dispatchEvent(new CustomEvent(EVENTO, { detail: g.fatto }));
   }
+}
+
+/* Lo stato del puzzle del giorno è uno solo (chiave scuola.puzzleGiorno, inclusa nei salvataggi):
+   Oggi e Allenati lo leggono da lì e si aggiornano subito quando cambia, qui o in un'altra scheda. */
+const EVENTO = 'puzzlegiorno';
+const K = 'scuola.puzzleGiorno';
+export const fattoOggi = g => { const f = store.get(K, null); return f && f.giorno === g.data ? f : null; };
+/* testo ed esito comuni: «Risolto» (verde), «Da rivedere» (rosso) o chi muove */
+export const statoGiorno = (g, turno) => {
+  const f = g.fatto;
+  return f ? { cls: f.ok ? 'ok' : 'ko', testo: f.ok ? 'Risolto' : 'Da rivedere' } : { cls: '', testo: `Muove il ${turno === 'w' ? 'Bianco' : 'Nero'}` };
+};
+/* chiama `fn(g)` a ogni cambio di stato finché `el` resta nella pagina */
+export function seguiGiorno(el, g, fn) {
+  let visto = JSON.stringify(g.fatto);
+  const su = () => {
+    if (!el.isConnected) { removeEventListener(EVENTO, su); removeEventListener('storage', st); return; }
+    const f = fattoOggi(g), j = JSON.stringify(f);
+    if (j === visto) return;
+    visto = j; g.fatto = f; fn(g);
+  };
+  const st = e => { if (e.key === K || e.key === null) su(); };
+  addEventListener(EVENTO, su); addEventListener('storage', st);
 }
 
 /* Apre il puzzle in una finestra sopra la pagina (a schermo intero sul telefono).
