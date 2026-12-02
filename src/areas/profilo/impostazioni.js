@@ -3,6 +3,7 @@
    che apre una pagina per gruppo (#profilo/impostazioni/<gruppo>), con «‹ Impostazioni» per tornare.
    Le chiavi salvate sono quelle di sempre (profilo.*, scuola.suoni*, gioca.*, aperture.*): niente da migrare.
    Le caselle in partita (Gioca) e il tasto del tema nella barra cambiano le stesse chiavi: sono scorciatoie. */
+import {logoOrigine} from "../../core/loghi.js";
 import {store} from "../../core/store.js";
 import {pezzoUrl,SET_PEZZI,setPezzi} from "../../core/pezzi.js";
 import {Board} from "../../core/board.js";
@@ -90,8 +91,8 @@ const CORPI={
     return `${riga("Contro il computer",`<div class="pf-box">${sw("swlive",INTERRUTTORI.live[2],leggiSw("live"),' data-sw="live"')}${sw("swvaluta",INTERRUTTORI.valuta[2],leggiSw("valuta"),' data-sw="valuta"')}${sw("swpremove",INTERRUTTORI.premove[2],leggiSw("premove"),' data-sw="premove"')}${sw("swtb","Risultato della tablebase nei finali con pochi pezzi",tablebaseAccesa())}</div>`)}
      ${riga("I tuoi nomi",`<div class="pf-box im-nomi">
        <label class="im-campo"><span>Nome nelle partite con gli amici</span><input class="pf-in" data-nome="gioca.nomeOnline" maxlength="20" autocomplete="nickname" value="${esc(store.get("gioca.nomeOnline",""))}" placeholder="Come ti vedono gli altri"></label>
-       <label class="im-campo"><span>Nome utente su Lichess</span><input class="pf-in" data-nome="gioca.utente.lichess" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.lichess",""))}" placeholder="per importare le tue partite"></label>
-       <label class="im-campo"><span>Nome utente su Chess.com</span><input class="pf-in" data-nome="gioca.utente.chesscom" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.chesscom",""))}" placeholder="per importare le tue partite"></label>
+       <label class="im-campo"><span>${logoOrigine("Lichess")}Nome utente su Lichess</span><input class="pf-in" data-nome="gioca.utente.lichess" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.lichess",""))}" placeholder="per importare le tue partite"></label>
+       <label class="im-campo"><span>${logoOrigine("Chess.com")}Nome utente su Chess.com</span><input class="pf-in" data-nome="gioca.utente.chesscom" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.chesscom",""))}" placeholder="per importare le tue partite"></label>
      </div>`)}
      ${riga("Le tue partite da Lichess e Chess.com",`<div class="pf-box">${sw("swsincp","Scaricale da sole quando apri l'app",SP.autoAccesa())}
        <div class="pf-row im-sinc"><button type="button" class="btn" id="imSincOra"${SP.haNomi()?"":" disabled"}>Sincronizza ora</button><span class="muted pf-small" id="imSincSt" aria-live="polite">${esc(SP.haNomi()?SP.statoTesto():"Scrivi qui sopra almeno un nome utente.")}</span></div>

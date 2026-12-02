@@ -13,7 +13,6 @@ import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {blocchi} from "./testo.js";
-import {PERCORSI} from "./percorsi.js";
 import {svgPosizione} from "./mini.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
@@ -82,17 +81,12 @@ function panoramica(el,D){
      ${diaE?`<div class="ix-evb" aria-hidden="true">${svgPosizione(diaE.fen,null,diaE.lato)}</div>`:""}
      <div class="ix-evt"><p class="ix-k">In evidenza${sE?" · "+esc(sE.nome):""}</p><h2>${esc(ev.titolo)}</h2><p>${esc(ev.descrizione)}</p><span class="ix-vai">Leggi la voce</span></div>
     </a>
-    <p class="ix-k ix-pk">Percorsi brevi</p>
-    <nav class="ix-lista ix-perc" aria-label="Percorsi brevi">
-     ${PERCORSI.map(p=>{const f=p.voci.filter(v=>st.includes(v)).length,dopo=p.voci.find(v=>!st.includes(v))||p.voci[0];
-       return riga("#biblioteca/a/"+dopo,p.titolo,p.d,p.voci.length,f?` <small>voci · ${f} studiate</small>`:" <small>voci</small>",`<b class="ix-pn">${PERCORSI.indexOf(p)+1}</b>`)}).join("")}
-    </nav>
     <p class="ix-k ix-pk">Sezioni</p>
     <nav class="ix-lista" aria-label="Sezioni">
      ${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return riga("#biblioteca/s/"+s.id,s.nome,s.d,n,f?` <small>${f} studiati</small>`:"",iconaSezione(s.id))}).join("")}
      ${riga("#biblioteca/partite","Partite dei maestri","Le partite più belle, dai romantici a oggi, per epoca e per tema; puoi anche indovinare le mosse.",D.partite.length," <small>partite</small>",iconaSezione("maestri"))}
-     ${riga("#biblioteca/salvati","I miei argomenti","Quelli salvati, visti di recente e studiati.",salvati().length||"","",iconaSezione("salvati"))}
-     ${riga("#biblioteca/preferiti","Aperture preferite","Le linee che vuoi sapere a memoria, con il ripasso mossa per mossa.",lineePreferite()||"",lineePreferite()?" <small>linee</small>":"",iconaSezione("preferiti"))}
+     ${riga("#biblioteca/salvati","I miei argomenti","Salvati, recenti e studiati.",salvati().length||"","",iconaSezione("salvati"))}
+     ${riga("#biblioteca/preferiti","Aperture preferite","Le linee da sapere a memoria.",lineePreferite()||"",lineePreferite()?" <small>linee</small>":"",iconaSezione("preferiti"))}
     </nav>
    </div>`,{striscia:false,indice:true});
   animaSchede(main,D);
@@ -129,7 +123,7 @@ function sezione(el,D,s){
 function lineePreferite(){try{return (store.get("aperture.repertorio",{linee:[]}).linee||[]).length}catch(e){return 0}}
 function preferiti(el,D){
   const main=guscio(el,D,"preferiti",`<header class="ahead bk-sec" style="--sc:var(--c-acqua)"><i class="bk-ico" aria-hidden="true">${iconaSezione("preferiti")}</i><div><h1>Aperture preferite</h1>
-    <p>Le linee che vuoi sapere a memoria: in ogni posizione una sola mossa tua. Le aggiungi con la stella nelle voci sulle aperture o da <a href="#aperture/esplora">Esplora</a>, poi le ripassi mossa per mossa.</p></div></header>
+    <p>Le linee da sapere a memoria, una mossa tua per posizione.</p></div></header>
    <div id="apPref"></div>`);
   pulisci(montaPreferiti(main.querySelector("#apPref")));
 }
@@ -139,8 +133,8 @@ function miei(el,D){
   const sal=salvati().map(id=>D.per[id]).filter(Boolean),st=studiati().map(id=>D.per[id]).filter(Boolean),rec=recenti().map(id=>D.per[id]).filter(Boolean);
   const blocco=(em,t,v,vuoto)=>`<h2 class="bk-rt">${t} <small>${v.length}</small></h2>${v.length?`<div class="bk-grid">${v.map(a=>scheda(a,D,{grande:true})).join("")}</div>`:`<p class="muted">${vuoto}</p>`}`;
   const main=guscio(el,D,"salvati",`<header class="ahead bk-sec" style="--sc:var(--c-oliva)"><i class="bk-ico" aria-hidden="true">${iconaSezione("salvati")}</i><div><h1>I miei argomenti</h1></div></header>
-   ${blocco("🔖","Salvati per dopo",sal,"Nessun argomento salvato. Dentro ogni argomento c'è il pulsante «Salva».")}
-   ${blocco("⏯️","Visti di recente",rec,"Non hai ancora aperto nessun argomento.")}
-   ${blocco("✓","Studiati",st,"Quando finisci un argomento, segnalo come studiato: lo ritrovi qui.")}`);
+   ${blocco("🔖","Salvati per dopo",sal,"Nessuno, per ora.")}
+   ${blocco("⏯️","Visti di recente",rec,"Nessuno, per ora.")}
+   ${blocco("✓","Studiati",st,"Nessuno, per ora.")}`);
   animaSchede(main,D);
 }

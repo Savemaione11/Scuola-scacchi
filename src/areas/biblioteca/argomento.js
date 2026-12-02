@@ -13,7 +13,6 @@ import {trovaSezione} from "./sezioni.js";
 import {studiato,salvato,alterna,visto} from "./dati.js";
 import {anima,svgPosizione} from "./mini.js";
 import {blocchi,leggiDiagramma} from "./testo.js";
-import {percorsiDi} from "./percorsi.js";
 import {schedaDi,htmlInPratica,collegaInPratica,linkEsplora} from "./apertura.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -132,7 +131,6 @@ export async function paginaArgomento(el,a,D,dove){
       ${ap.s?htmlInPratica(ap.s,ap.tutte):""}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esercizi ed esempi"></aside>
-    ${percorsiDi(a.id).map(p=>{const k=p.voci.indexOf(a.id),nx=D.per[p.voci[k+1]];return `<div class="bk-links bk-perc"><h2 class="bk-h2">Percorso «${esc(p.titolo)}»</h2><div class="bk-go">${nx?`<a class="bk-act" href="#biblioteca/a/${nx.id}"><i aria-hidden="true">›</i><b>Prossima: ${esc(nx.titolo)}</b><small>Voce ${k+2} di ${p.voci.length}</small></a>`:`<p class="muted">Ultima voce del percorso: l'hai completato.</p>`}</div></div>`}).join("")}
     ${u||tema||ap.s?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
        ${ap.s?`<a class="bk-act" href="${linkEsplora(ap.s.m)}"><i aria-hidden="true">🌳</i><b>Esplora l'apertura</b><small>Mossa per mossa sulla scacchiera, nell'Allenamento</small></a><a class="bk-act" href="#allenamento/aperture/puzzle/${encodeURIComponent(ap.s.id)}"><i aria-hidden="true">🧩</i><b>Puzzle su questa apertura</b><small>Mosse di teoria, linee da giocare e trappole</small></a><a class="bk-act" href="#biblioteca/preferiti"><i aria-hidden="true">⭐</i><b>Le tue aperture preferite</b><small>Le linee salvate e il ripasso</small></a>`:""}
        ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">🎓</i><b>Fai la lezione</b><small>Dieci passi guidati nella Scuola</small></a>`:""}

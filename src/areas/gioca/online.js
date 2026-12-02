@@ -66,7 +66,7 @@ export function htmlSfida(TEMPI, aperto = false) {
   const tm = TEMPI.some((x) => x.v === tempo) ? tempo : "10+0";
   return `<details class="panel" id="amico"${aperto ? " open" : ""}>
     <summary>Gioca online con un amico</summary>
-    <p class="nota" style="margin-top:0">Crei la partita, mandi il link al tuo amico e giocate in diretta, ciascuno dal suo telefono o computer. Nessun account.</p>
+    <p class="nota" style="margin-top:0">Un link da mandare all’amico, e si gioca.</p>
     <div class="etich">Il tuo nome</div>
     <input type="text" id="a-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
     <div class="etich">Il tuo colore</div>

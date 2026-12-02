@@ -116,7 +116,7 @@ function pianoHtml(){
   let lista=[];try{lista=pianoPersonale(3)}catch(e){lista=[]}
   const testa=`<h2 id="ogPP">Il tuo piano personale</h2>`;
   if(!lista.length)return `<section class="og-pp" aria-labelledby="ogPP">${testa}
-   <p class="og-pp-vuoto">Il piano nasce dai tuoi errori: risolvi qualche puzzle o <a href="#gioca">gioca una partita</a> e rivedila, e qui troverai i tuoi tre punti deboli con un percorso breve per ciascuno. <a href="#allenamento/allenati">Puzzle su misura</a></p></section>`;
+   <p class="og-pp-vuoto">Qui arrivano i tuoi tre punti deboli, dai puzzle e dalle <a href="#gioca">partite</a>.</p></section>`;
   const passo=(x,p,i)=>`<li><a href="${p.href}" data-k="${esc(x.tema+":"+i)}"${p.fatto?' class="fatto"':""}><span class="og-pp-n" aria-hidden="true">${p.fatto?"✓":i+1}</span><span class="tx"><b>${esc(p.t)}</b><span>${esc(p.nota)}</span></span><span class="og-min">${p.fatto?"fatto":p.min+" min"}</span></a></li>`;
   return `<section class="og-pp" aria-labelledby="ogPP">${testa}
    <div class="og-pp-g">${lista.map((x,n)=>`<article class="og-pp-c">

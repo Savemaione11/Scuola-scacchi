@@ -89,7 +89,6 @@ export function seguireMosse(el) {
     <div class="lesson"><div><div class="boardbox" data-b></div><div class="underboard"><span class="turn" data-turno></span><span data-n></span></div></div>
     <div class="sidecol"><div class="panel"><span class="kind" data-kind>Guarda</span><h2 data-titolo>Cerco una partita…</h2>
       <div data-corpo></div>
-      <details class="info"><summary>Come funziona</summary><div><p>Guarda la posizione quanto vuoi, poi premi «La scacchiera sparisce». Ti leggo le mosse una alla volta: tienile a mente.</p><p>Nella modalità difficile vedi solo l’ultima mossa letta.</p></div></details>
     </div></div></div></section>`;
   const q = s => el.querySelector(s);
   const board = new Board(q('[data-b]'), { fen: VUOTA, orient: 'w', onRender: b => { const t = q('[data-turno]'); if (t) t.textContent = ''; } });
@@ -178,7 +177,7 @@ export function coloriCase(el) {
       <div class="fn-casa" data-casa></div><h2>Di che colore è questa casa?</h2>
       <div class="actions fn-due"><button class="btn" data-c="l">Chiara</button><button class="btn" data-c="d">Scura</button></div>
       <div data-fb aria-live="polite"></div>
-      <details class="info"><summary>Come funziona</summary><div><p>Ti dico il nome di una casa e tu rispondi senza scacchiera. Un trucco: a1 è scura; se la somma di colonna (a=1, b=2…) e traversa è pari la casa è scura, dispari chiara.</p><p>Dieci domande: conta quante ne indovini.</p></div></details></div></section>`;
+      <details class="info"><summary>Il trucco</summary><div><p>a1 è scura. Somma colonna (a=1, b=2…) e traversa: pari = scura, dispari = chiara.</p></div></details></div></section>`;
   const q = s => el.querySelector(s);
   const esiti = [];
   const barra = () => { q('[data-prog]').innerHTML = Array.from({ length: NQ }, (_, j) => `<span class="${j < esiti.length ? (esiti[j] ? 'ok' : 'bad') : j === esiti.length ? 'cur' : ''}"></span>`).join(''); };

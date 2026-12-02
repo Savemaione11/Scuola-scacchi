@@ -53,10 +53,6 @@ async function schede(){
   return schedeCache;
 }
 
-const AIUTO={
-  esplora:"Muovi i pezzi sulla scacchiera o tocca una continuazione: il nome dell'apertura si aggiorna da solo e, lungo la linea principale, ogni mossa ha la sua spiegazione. Con la ricerca vai dritto a una variante. Dal pulsante «Aggiungi ai preferiti» salvi la linea: la ritrovi in Biblioteca › Aperture preferite.",
-  ripasso:"Rigiochi le tue linee mossa per mossa: l'avversario risponde da solo, tu trovi la mossa dei preferiti. Ogni tanto l'avversario esce dalla tua linea con un'altra mossa nota: allora la risposta la trovi tu e Stockfish la giudica (e puoi aggiungerla ai preferiti). Le mosse che sai tornano sempre più di rado, quelle sbagliate già al prossimo ripasso."
-};
 export function mount(root,ctx){
   el=root;
   const [vista0,arg]=(ctx.sub||"").split("/");
@@ -64,8 +60,7 @@ export function mount(root,ctx){
   if(vista0==="scheda"){location.replace(arg?"#biblioteca/a/ap-"+encodeURIComponent(arg):"#aperture");return}
   if(vista0==="preferiti"||vista0==="repertorio"){location.replace("#biblioteca/preferiti");return}
   const vista=vista0==="ripasso"?"ripasso":"esplora";
-  el.innerHTML=`<section>${vista==="ripasso"?`<div class="ap-barra"><a class="back" href="#biblioteca/preferiti">&larr; Aperture preferite</a><h1 class="ap-mtit">Ripasso delle aperture</h1><span></span></div>`:`<h1>Esplora le aperture</h1>`}
-    ${AIUTO[vista]?`<details class="info"><summary>Come funziona</summary><div><p>${AIUTO[vista]}</p></div></details>`:""}
+  el.innerHTML=`<section>${vista==="ripasso"?`<div class="lhead"><a class="back" href="#biblioteca/preferiti">&larr; Preferite</a><h1>Ripasso delle aperture</h1></div>`:`<h1>Esplora le aperture</h1>`}
     <div id="ap"><p class="lead carica">Carico le aperture…</p></div></section>`;
   const box=el.querySelector("#ap");
   Promise.all([caricaCatalogo(),schede()]).then(([cat,sc])=>{
@@ -148,7 +143,7 @@ function vistaEsplora(box,cat,arg){
       :sch?`<div class="ap-idea"><div class="ap-sez">${esc(sch.t)}</div><p>${esc(sch.idea)}</p></div>`:"");
     box.querySelector("#info").innerHTML=`
       <div class="ap-nome">${v?esc(v.it):"Posizione iniziale"}</div>
-      <p class="ap-eco">${v?`${v.codice}${v.it!==v.en?` · ${esc(v.en)}`:""}`:"Scegli una mossa qui sotto o muovi un pezzo sulla scacchiera."}${mosse.length&&!n?" · fuori dal catalogo: qui la teoria finisce":""}</p>
+      <p class="ap-eco">${v?`${v.codice}${v.it!==v.en?` · ${esc(v.en)}`:""}`:""}${mosse.length&&!n?(v?" · ":"")+"Fuori dal catalogo: qui la teoria finisce":""}</p>
       ${v&&ECO[v.codice[0]]?`<p class="ap-eco">${esc(ECO[v.codice[0]])}</p>`:""}
       <div class="ap-linea">${mosse.map((x,i)=>`${i%2===0?`<span class="n">${i/2+1}.</span>`:""}<button data-i="${i+1}">${it(x)}</button>`).join("")}</div>
       ${fig.length?`<div class="ap-sez">Continuazioni note</div><div class="ap-next">${fig.slice(0,12).map(f=>`<button data-s="${esc(f.san)}"><b>${it(f.san)}</b><small>${esc(nomeDi(f))||`${f.n} varianti`}</small></button>`).join("")}</div>`:""}
@@ -190,7 +185,7 @@ function vistaRepertorio(box,cat){
   box.innerHTML=`<div class="ap-stat"><div><b>${rep.linee.length}</b><span>linee</span></div><div><b>${tutte.length}</b><span>mosse da sapere</span></div><div><b>${dovute}</b><span>da ripassare oggi</span></div></div>
     <div class="actions"><a class="btn pri" href="#aperture/ripasso">Ripassa ora</a><span class="ap-host"><button class="btn" id="mt" aria-label="Altri modi di ripassare">&#8943;</button></span></div>
     <details class="ap-det ap-gen"${rep.linee.length?"":" open"}><summary>Costruisci i preferiti in un minuto</summary>
-      <p>Scegli un'apertura e un colore: prendo dal catalogo le linee principali fino alla decima semimossa, con una sola mossa tua in ogni posizione e le risposte più frequenti dell'avversario. Le linee singole si aggiungono dalle voci della Biblioteca o da Esplora.</p>
+      <p>Le linee principali fino alla decima semimossa, con le risposte più frequenti dell'avversario.</p>
       <div class="ap-form">${scelta("fam",fam.map(f=>({v:f.nome,nome:f.nome})),(fam.find(f=>f.nome==="Partita Italiana")||fam[0]||{}).nome)}
       ${scelta("col",[{v:"w",nome:"con il Bianco"},{v:"b",nome:"con il Nero"}],"w")}
       <button class="btn pri" id="gen">Aggiungi</button></div><div id="fb"></div></details>
@@ -213,7 +208,7 @@ function vistaRepertorio(box,cat){
 /* ---------- Ripasso mossa per mossa ---------- */
 function vistaRipasso(box,cat,tutto){
   const rep=R.leggi();
-  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto vuoto"><span class="ve" aria-hidden="true">⭐</span><p>Non hai ancora preferiti. Aggiungi qualche linea dalle voci della Biblioteca o da <a href="#aperture/esplora">Esplora</a>, oppure costruiscili in <a href="#biblioteca/preferiti">Aperture preferite</a>, poi torna qui.</p></div>`;return}
+  if(!rep.linee.length){box.innerHTML=`<div class="ap-vuoto vuoto"><span class="ve" aria-hidden="true">⭐</span><p>Nessuna linea preferita. <a href="#biblioteca/preferiti">Scegli le tue aperture</a>.</p></div>`;return}
   let carte=store.get(KC,{});
   const ora=Date.now();
   const dovuteDi=l=>R.mosseUtente(l).filter(x=>S.scaduta(carte[l.colore+"|"+x.epd],ora)).length;
