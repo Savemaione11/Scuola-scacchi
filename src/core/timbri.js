@@ -143,16 +143,12 @@ export const TIMBRI = {
   },
   /* calcio: passo sull'erba per la mossa, pallone calciato per la cattura, triplice fischio a fine partita */
   calcio: {
-    move(a, o, t, g) {
-      soffio(a, o, t, { dur: 0.05, tipo: "bandpass", f: r(1300), q: 0.6, g: g * 0.9, att: 0.006 });
-      tonfo(a, o, t, r(140), 90, g * 0.6, 0.05);
+    move(a, o, t, g) { // tocco di pallone: schiocco del cuoio, colpo sordo e il «pung» della palla gonfia
+      soffio(a, o, t, { dur: 0.025, f: r(1800), q: 0.8, g: g * 0.9 });
+      tonfo(a, o, t, r(120), 55, g * 0.8, 0.1);
+      tonfo(a, o, t, r(330), 220, g * 0.4, 0.07);
     },
-    capture(a, o, t, g) { // gol: tiro di collo, poi il pallone che gonfia la rete
-      soffio(a, o, t, { dur: 0.03, f: 1800, q: 0.8, g: g * 1.2 });
-      tonfo(a, o, t, r(115), 48, g * 0.9, 0.12);
-      tonfo(a, o, t, r(330), 210, g * 0.45, 0.08);
-      rete(a, o, t + 0.16, g);
-    },
+    capture(a, o, t, g) { rete(a, o, t, g * 1.1); }, // gol: solo la rete che si gonfia
     fine(a, o, t, g) { fischio(a, o, t, 0.22, g * 0.4); fischio(a, o, t + 0.36, 0.22, g * 0.4); fischio(a, o, t + 0.74, 0.9, g * 0.4); },
   },
 };
