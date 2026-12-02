@@ -235,7 +235,7 @@ async function riepilogo(main) {
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
     <div class="al-eroe">
       <div class="al-card al-big-c">
-        <a class="al-eroe-b" href="#allenamento/allenati" tabindex="-1" aria-hidden="true" hidden><div data-eroe></div></a>
+        <div class="al-eroe-b" aria-hidden="true" hidden><div data-eroe></div></div>
         <h2>Tutti i temi</h2>
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-dx">
