@@ -15,14 +15,15 @@ OUT_SC = os.path.join(QUI, "..", "public", "scacchiere")
 SQUADRE = {
     "napoli": (("#ffffff", None, 0, "#12a0d7", "#0b3a5c"), ("#12a0d7", None, 0, "#ffffff", "#082c47")),
     "roma":   (("#f0bc42", None, 0, "#8e1f2f", "#4a0b16"), ("#8e1f2f", None, 0, "#f0bc42", "#2a050b")),
-    "juve":   (("#ffffff", "#151515", 1.4, "#151515", "#000000"), ("#151515", "#ffffff", 1.4, "#ffffff", "#000000")),
-    "milan":  (("#e2231a", "#151515", 1.6, "#151515", "#151515"), ("#151515", "#e2231a", 1.4, "#e2231a", "#000000")),
-    "inter":  (("#0a6fb5", "#151515", 1.6, "#151515", "#03203a"), ("#151515", "#0a6fb5", 1.4, "#0a6fb5", "#000000")),
+    # Neri di Juve, Milan e Inter in maglia da trasferta: nera tinta unita con i dettagli nel colore della squadra (Saverio 02/12)
+    "juve":   (("#ffffff", "#151515", 1.4, "#151515", "#000000"), ("#151515", None, 0, "#ffffff", "#000000")),
+    "milan":  (("#e2231a", "#151515", 1.6, "#151515", "#151515"), ("#151515", None, 0, "#e2231a", "#000000")),
+    "inter":  (("#0a6fb5", "#151515", 1.6, "#151515", "#03203a"), ("#151515", None, 0, "#0a6fb5", "#000000")),
 }
 
 
 # dove stanno le righe (fascia verticale del corpo = maglietta, coordinate del disegno 45x45)
-FASCIA = {"K": (29.6, 38), "Q": (30, 38), "R": (20.5, 29.5), "B": (26, 33.5), "N": (31.5, 39), "P": (16.2, 39.5)}
+FASCIA = {"K": (29.6, 38), "Q": (30, 38), "R": (20.5, 29.5), "B": (26, 33.5), "N": (27.2, 39), "P": (16.2, 39.5)}
 # la «testa» di ogni pezzo: bianca per tutti i Bianchi, nera per tutti i Neri (Saverio 02/12); sotto parte la maglietta.
 # Re: parte alta con le linguette laterali; Donna: corona fin sotto il bordo; Cavallo: fino alla sciarpa
 TESTA = {"K": (0, 29.6), "Q": (0, 30), "R": (0, 20.5), "B": (0, 26), "N": (0, 30.5), "P": (0, 16.2)}
@@ -67,10 +68,6 @@ def classico(t, kit, col):
                      + "".join(f'<path d="M14 {y}H31"/>' for y in (22.8, 25.1, 27.4)) + "</g>")
     y0, y1 = TESTA[t]
     h.append(f'<g mask="url(#s)"><rect x="0" y="{y0}" width="45" height="{y1 - y0}" fill="{testa}"/></g>')
-    if t == "N":  # sciarpa della squadra al collo
-        h.append(f'<path d="M15.6 30.2q10.5-3.4 21.6-2.3l.3 3.3q-11-.8-21.9 2.6z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
-                 f'<path d="M19.6 31.6l-1.4 6.2 2.9.5 1.3-6.9z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
-                 f'<path d="M18.9 36.2l2.8.5" stroke="{fondo}" stroke-width=".9"/>')
     h.append('<rect width="45" height="45" fill="url(#v)" mask="url(#s)"/>')
     if t == "Q" and righe:  # Donna a righe: via le fasce orizzontali, se no viene un quadrettato
         linee = re.sub(r'<path fill="none"[^>]*d="M11.5 30c3.5-1[^"]*"/>', "", linee)
@@ -83,6 +80,18 @@ def classico(t, kit, col):
     if t == "B":  # croce e fasce dell'Alfiere nel colore delle rifiniture
         linee = linee.replace(f'<path stroke-linejoin="miter" d="M17.5 26h10', f'<path stroke-linejoin="miter" stroke="{rif}" d="M17.5 26h10')
     h.append(linee)
+    if t == "N":  # sopra a tutto il resto, così non finisce sotto le linee del cavallo: sciarpa della squadra: giro intorno al collo (stretto alla sagoma), nodo davanti, due capi con le frange
+        h.append(f'<g mask="url(#s)"><path d="M14.6 30.4Q24 26.9 40 27.6V31.4Q24 30.6 14.6 34.2z" fill="{rif}"/>'
+                 f'<path d="M14.6 30.4Q24 26.9 40 27.6M14.6 34.2Q24 30.6 40 31.4" fill="none" stroke="{lin}" stroke-width=".9"/>'
+                 f'<path d="M24 29.3l.4 3M29 28.5l.3 3.1M34 28.2l.2 3.2" stroke="{fondo if fondo != rif else lin}" stroke-width=".7" opacity=".8"/></g>')
+        # il contorno del cavallo resta sopra i bordi della sciarpa
+        h.append(f'<defs><clipPath id="sc"><path d="M14.6 30.4Q24 26.9 40 27.6V31.4Q24 30.6 14.6 34.2z"/></clipPath></defs><g clip-path="url(#sc)">{linee}</g>')
+        cf = fondo if fondo != rif else lin
+        for d in (f"M17.6 33.2Q16.6 35.8 15.4 38.6L18 39.2Q18.6 36.2 19.6 33.6z", f"M19.4 33.4Q20.6 36 20.6 38.9L23.2 38.6Q22.6 35.4 21.2 33z"):
+            h.append(f'<path d="{d}" fill="{rif}" stroke="{lin}" stroke-width=".9" stroke-linejoin="round"/>')
+        h.append(f'<path d="M15.9 37.4l2.5.5M20.7 37.6l2.4-.3" stroke="{cf}" stroke-width=".8"/>'
+                 f'<path d="M15.6 38.9v1M16.5 39.1v1M17.4 39.2v1M20.9 38.9v1M21.8 38.8v1M22.7 38.7v1" stroke="{rif}" stroke-width=".55" stroke-linecap="round"/>')
+        h.append(f'<ellipse cx="19.3" cy="32.9" rx="2" ry="1.7" fill="{rif}" stroke="{lin}" stroke-width=".9"/>')
     if t == "P":  # colletto della maglia
         h.append(f'<path d="M19.2 16.6q3.3 1.3 6.6 0" fill="none" stroke="{rif}" stroke-width="1.5" stroke-linecap="round"/>')
     if t in FACCE:
@@ -149,6 +158,11 @@ def figura(t, kit, col):
     h.append(f'<path d="{busto}" fill="{fondo}"/>')
     if righe:
         h.append(f'<g clip-path="url(#m)" fill="{righe}" opacity=".92">' + "".join(f'<rect x="{cx + k * 4.2 - lr / 2:.2f}" y="{T}" width="{lr}" height="{H - T}"/>' for k in range(-3, 4)) + "</g>")
+    if fondo == "#151515" and not righe and rif != "#ffffff" or (fondo == "#151515" and lin == "#000000" and not righe):
+        # maglia da trasferta: profili nel colore della squadra su spalle e fianchi
+        h.append(f'<g clip-path="url(#m)" fill="none" stroke="{rif}" stroke-width=".9" stroke-linecap="round">'
+                 f'<path d="M{cx - 3.4} {T + .3}Q{cx - S + 2} {T + .6} {cx - S - .2} {T + 4.2}M{cx + 3.4} {T + .3}Q{cx + S - 2} {T + .6} {cx + S + .2} {T + 4.2}"/>'
+                 f'<path d="M{cx - S + 3.2} {T + 7}Q{cx - W + 1.6} {H - 4} {cx - W + .4} {H}M{cx + S - 3.2} {T + 7}Q{cx + W - 1.6} {H - 4} {cx + W - .4} {H}"/></g>')
     # pieghe leggere della stoffa
     h.append(f'<g clip-path="url(#m)" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".7" stroke-linecap="round">'
              f'<path d="M{cx - W + 1.4} {H - 1}q1.6-3 1-6.4M{cx + W - 1.4} {H - 1}q-1.6-3-1-6.4M{cx - 1.6} {H - .6}q.6-2 1.8-2.8"/></g>')
