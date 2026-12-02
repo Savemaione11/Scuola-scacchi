@@ -121,16 +121,10 @@ function renderMap(app){
       <header class="pc-h" data-ap="${c.n}" aria-expanded="${ap}"><span class="pc-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span><span class="pc-tt"><small>Capitolo ${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></span><b class="pc-c">${ok}/${c.u.length}</b>${FRECCIA}</header>
       <div class="sc-pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl,col)).join('')}</ol></div>${verifica}</section>`;
   };
-  /* Su PC la pagina è compatta: aperto solo il capitolo in corso; fatti e sbloccati chiusi in una riga,
-     quelli ancora bloccati raccolti in un'unica tendina. Le scelte di chi apre e chiude restano salvate. */
+  /* Su PC la pagina è compatta: aperto solo il capitolo in corso; tutti gli altri (fatti, sbloccati e bloccati)
+     chiusi in una riga ciascuno. Le scelte di chi apre e chiude restano salvate. */
   const qui=prossima?prossima.cap:verificaPronta(progress)?verificaPronta(progress).cap:0;
   const salvati=store.get(STATO,{}),aperto=(k,d)=>k in salvati?!!salvati[k]:d;
-  const chiusi=CAPITOLI.filter(c=>!sbloccato(c,progress));
-  const gruppo=()=>{
-    const a=chiusi[0].n,z=chiusi[chiusi.length-1].n,lez=chiusi.reduce((t,c)=>t+c.u.length,0),ap=aperto('bloccati',false);
-    return `<div class="tp-gr${ap?'':' chiuso'}"><header class="tp-gh" data-ap="bloccati" aria-expanded="${ap}"><span class="pc-n">${LUCCHETTO}</span><span class="pc-tt"><small>${a===z?'Capitolo '+a:`Capitoli ${a}–${z}`}</small><h3>Da sbloccare</h3></span><b class="pc-c">${lez} lezioni</b>${FRECCIA}</header>
-      <div class="tp-gl">${chiusi.map(capitolo).join('')}</div></div>`;
-  };
   app.innerHTML=`<section class="sc-top"><h1>Scuola</h1>
     <div class="sc-avanz"><span class="cap-bar"><i style="width:${done/tot*100}%"></i></span><span><b>${done}/${tot}</b> lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?'o':'i'} oggi</a>`:''}</span></div></section>
    ${prossima?`<a class="sc-next" href="#scuola/${prossima.id}"><span class="sc-k">${passo>0?'Riprendi':'Prossima lezione'} · Capitolo ${prossima.cap}, ${prossima.capitolo}</span>
@@ -138,7 +132,7 @@ function renderMap(app){
     :verificaPronta(progress)?(v=>`<a class="sc-next" href="#scuola/${v.id}"><span class="sc-k">Capitolo ${v.cap}, ${v.capitolo}</span>
      <span class="sc-tt"><b>${v.titolo}</b></span><span class="btn pri big">Inizia &rarr;</span></a>`)(verificaPronta(progress))
     :`<div class="sc-next fine"><b>Hai completato tutte le lezioni.</b></div>`}
-   <div class="caps percorso">${CAPITOLI.filter(c=>sbloccato(c,progress)).map(capitolo).join('')}${chiusi.length?gruppo():''}</div>`;
+   <div class="caps percorso">${CAPITOLI.map(capitolo).join('')}</div>`;
   /* su PC i capitoli si aprono e chiudono toccando la testata; sul telefono restano sempre aperti */
   app.querySelectorAll('[data-ap]').forEach(h=>{
     h.tabIndex=0;h.setAttribute('role','button');
