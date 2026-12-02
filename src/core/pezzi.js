@@ -7,15 +7,16 @@ import bK from "../assets/pezzi/bK.svg";import bQ from "../assets/pezzi/bQ.svg";
 import bB from "../assets/pezzi/bB.svg";import bN from "../assets/pezzi/bN.svg";import bP from "../assets/pezzi/bP.svg";
 const CLASSICO={wK,wQ,wR,wB,wN,wP,bK,bQ,bR,bB,bN,bP};
 
-/* [id, nome nell'app, autore, licenza, gruppo]. I set «di materiale» sono le sagome del Classico riempite
-   con trame di legno, avorio, marmo, metallo e vetro (strumenti/pezzi-materiali.py). */
-const SAGOME="Colin M.L. Burnett (sagome), trame disegnate per Chess.o";
+/* [id, nome nell'app, autore, licenza, gruppo]. I set «di materiale» sono pezzi Staunton modellati in 3D
+   e fotografati con luci e materiali veri (strumenti/pezzi3d/): immagini .webp invece che disegni .svg. */
+const TREDI="modelli 3D e trame disegnati per Chess.o";
+export const MATERIALI=new Set(["legno","avorio","marmo","metallo","vetro"]);
 export const SET_PEZZI=[
-  ["legno","Legno","Bosso e palissandro: "+SAGOME,"GPL v2+","Materiali"],
-  ["avorio","Avorio ed ebano",SAGOME,"GPL v2+","Materiali"],
-  ["marmo","Marmo",SAGOME,"GPL v2+","Materiali"],
-  ["metallo","Argento e bronzo",SAGOME,"GPL v2+","Materiali"],
-  ["vetro","Vetro",SAGOME,"GPL v2+","Materiali"],
+  ["legno","Bosso e palissandro",TREDI,"GPL v3+","Materiali"],
+  ["avorio","Avorio ed ebano",TREDI,"GPL v3+","Materiali"],
+  ["marmo","Marmo",TREDI,"GPL v3+","Materiali"],
+  ["metallo","Argento e bronzo",TREDI,"GPL v3+","Materiali"],
+  ["vetro","Vetro",TREDI,"GPL v3+","Materiali"],
   ["rhosgfx","Terracotta","RhosGFX","CC0","Materiali"],
   ["firi","Oro e argento","James Faure","CC BY 4.0","Materiali"],
   ["cburnett","Classico","Colin M.L. Burnett","GPL v2+","Disegnati"],
@@ -41,5 +42,5 @@ export function rileggiPezzi(){corrente=null;return setPezzi()}
     Senza «set» usa quello scelto in Profilo › Aspetto. */
 export const pezzoUrl=(colore,tipo,set=setPezzi())=>{
   const k=colore+tipo.toUpperCase();
-  return set==="cburnett"||!ESISTE.has(set)?CLASSICO[k]:`pezzi/${set}/${k}.svg`;
+  return set==="cburnett"||!ESISTE.has(set)?CLASSICO[k]:`pezzi/${set}/${k}.${MATERIALI.has(set)?"webp":"svg"}`;
 };

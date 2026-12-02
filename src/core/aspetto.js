@@ -13,14 +13,16 @@ export const SCACCHIERE=[
   ["acero","Acero e noce","#e8cc9e","#8c5f39","Legno",1],
   ["ciliegio","Ciliegio","#e9c8a0","#954b33","Legno",1],
   ["rovere","Rovere","#d7b985","#966e3f","Legno",1],
-  ["palissandro","Palissandro","#e5c596","#68301f","Legno",1],
-  ["ebano","Bosso ed ebano","#ecd69a","#3f2c22","Legno",1],
+  ["palissandro","Bosso e palissandro","#e3c592","#68301f","Legno",1],
+  ["ebano","Avorio ed ebano","#f1e6cd","#31231c","Legno",1],
   ["marmo","Marmo bianco e nero","#e7e5df","#313133","Marmo",1],
   ["marmoverde","Marmo verde","#e4e2d9","#315848","Marmo",1],
   ["marmorosa","Marmo rosso","#ebd3c7","#7e3e36","Marmo",1],
   ["ardesia","Ardesia","#b5bbbf","#48515a","Pietra",1],
   ["granito","Granito","#d1cdc8","#64605d","Pietra",1],
   ["travertino","Travertino","#e6dabf","#b39a75","Pietra",1],
+  ["cristallo","Cristallo","#cfd7db","#2f3b44","Vetro e metallo",1],
+  ["metallo","Argento e bronzo","#b3b8bd","#775631","Vetro e metallo",1],
   ["torneo","Vinile da torneo","#ededd1","#759555","Panno e vinile",1],
   ["biliardo","Panno verde","#dee7d5","#2e6a44","Panno e vinile",1],
   ["panno","Panno blu","#dfe6ea","#4b79a1","Panno e vinile",1],
@@ -52,6 +54,11 @@ export function applicaAspetto(){
   if(d)d.innerHTML=s[5]?["l","d"].map(q=>`<defs><pattern id="sqi-${q}" patternUnits="userSpaceOnUse" width="8" height="8"><image href="${tramaUrl(s[0],q)}" width="8" height="8" preserveAspectRatio="none"/></pattern></defs>`).join(""):"";
   rileggiPezzi();
 }
+/* scacchiera e pezzi dello stesso materiale: [id, nome, scacchiera, pezzi] */
+export const ABBINATI=[
+  ["legno","Legno","palissandro","legno"],["avorio","Avorio ed ebano","ebano","avorio"],["marmo","Marmo","marmo","marmo"],
+  ["metallo","Argento e bronzo","metallo","metallo"],["vetro","Cristallo","cristallo","vetro"],
+];
 export function impostaScacchiera(id){if(!SC[id])return;store.set("profilo.scacchiera",id);applicaAspetto()}
 export function impostaPezzi(id){if(!SET_PEZZI.some(s=>s[0]===id))return;store.set("profilo.pezzi",id);applicaAspetto()}
 
@@ -64,6 +71,7 @@ export const SFONDI=[
 ];
 /* figurine: «set:pezzo» */
 export const AVATAR=[
+  "legno:wN","marmo:wK","metallo:wQ","avorio:bN","vetro:wK","legno:bK",
   "cburnett:wN","cburnett:wQ","cburnett:wK","cburnett:wR","cburnett:wB","cburnett:wP",
   "cburnett:bN","merida:wQ","merida:bN","mpchess:wK","mpchess:bR","chessnut:wB","chessnut:bQ",
   "celtic:wN","celtic:bK","fantasy:wK","fantasy:bN","spatial:wN","spatial:bQ","pirouetti:wQ","pirouetti:bN",
