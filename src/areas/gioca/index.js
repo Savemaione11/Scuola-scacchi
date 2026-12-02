@@ -999,7 +999,7 @@ function mostraRevisione(R, t) {
   $("#pgn-f").onclick = () => scaricaFile(`${[R.partita.bianco, R.partita.nero].join("-").replace(/[^\wÀ-ÿ-]+/g, "_")}${R.partita.data ? "-" + R.partita.data : ""}.pgn`, testoPgn());
   // barra sotto la scacchiera: andamento della partita da trascinare
   $("#sotto").innerHTML = grafico(rev);
-  $("#turn").innerHTML = `<button type="button" class="btn rv-nav" id="rv-ind" aria-label="Mossa precedente">‹</button><span id="rv-pos" aria-live="polite"></span><button type="button" class="btn rv-nav" id="rv-av" aria-label="Mossa successiva">›</button>`;
+  $("#turn").innerHTML = `<button type="button" class="btn rv-nav" id="rv-ind" aria-label="Mossa precedente"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="rv-pos" aria-live="polite"></span><button type="button" class="btn rv-nav" id="rv-av" aria-label="Mossa successiva"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
   $("#rv-ind").onclick = () => vai(R, Math.max(-1, R.idx - 1), t);
   $("#rv-av").onclick = () => vai(R, Math.min(rev.plies.length - 1, R.idx + 1), t);
   scorrimento(R, t);
