@@ -3,12 +3,17 @@
    Se i file non si caricano si usano suoni sintetizzati nel browser.
    Suoni d'esito (puzzle risolto, mossa sbagliata, fine partita): note sintetizzate qui, nessun file. */
 import {store} from "./store.js";
+import {TIMBRI} from "./timbri.js";
 const BASE=(import.meta.env?.BASE_URL??"/")+"suoni/";
 const FILE={move:["mossa-1","mossa-2","mossa-3"],capture:["cattura-1","cattura-2"]};
 export const Sound={ctx:null,on:store.get('scuola.suoni',true),volume:store.get('suoni.volume',0.8),
   ac(){if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{this.ctx=new C()}catch(e){return null}}
     if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return this.ctx},
   esiti:store.get('scuola.suoniEsito',true),
+  /* suoni come la scacchiera: il timbro lo decide core/aspetto.js (html data-suono); spento = sempre legno */
+  materiale:store.get('scuola.suoniScacchiera',true),
+  attivaMateriale(on){this.materiale=on;store.set('scuola.suoniScacchiera',on)},
+  timbro(){const t=this.materiale&&document.documentElement.dataset.suono;return t&&TIMBRI[t]?t:'legno'},
   attivaEsiti(on){this.esiti=on;store.set('scuola.suoniEsito',on)},
   /* una nota «a campanella»: fondamentale + armonico leggero, attacco rapido e coda morbida */
   nota(t,f,g,dur,tipo='sine'){const a=this.ctx;
@@ -20,6 +25,7 @@ export const Sound={ctx:null,on:store.get('scuola.suoni',true),volume:store.get(
     const t=a.currentTime+.01+ritardo,v=this.volume*.32;
     if(kind==='giusto'){this.nota(t,880,v,.35);this.nota(t+.09,1318.5,v,.6)}
     else if(kind==='sbagliato'){this.nota(t,311,v*.9,.22,'triangle');this.nota(t+.1,233,v*.9,.32,'triangle')}
+    else if(kind==='fine'&&this.timbro()!=='legno')TIMBRI[this.timbro()].fine(a,a.destination,t,this.volume*.6);
     else if(kind==='fine'){this.nota(t,523.25,v,.5);this.nota(t+.13,659.25,v,.5);this.nota(t+.26,783.99,v,.9);this.nota(t+.26,392,v*.5,.9)}},
   attiva(on){this.on=on;store.set('scuola.suoni',on)},
   regola(v){this.volume=Math.max(0,Math.min(1,v));store.set('suoni.volume',this.volume)},
@@ -38,7 +44,9 @@ export const Sound={ctx:null,on:store.get('scuola.suoni',true),volume:store.get(
     for(const [k,nomi] of Object.entries(FILE)){this.buf[k]=[];
       for(const n of nomi)fetch(BASE+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
         .then(ab=>new Promise((ok,ko)=>a.decodeAudioData(ab,ok,ko))).then(b=>{this.buf[k].push(b)}).catch(()=>{})}},
-  play(kind){if(!this.on||this.volume<=0)return;const a=this.ac();if(!a)return;this.load(a);
+  play(kind){if(!this.on||this.volume<=0)return;const a=this.ac();if(!a)return;
+    const tb=this.timbro();if(tb!=='legno'){TIMBRI[tb][kind==='capture'?'capture':'move'](a,a.destination,a.currentTime+.005,this.volume*.8);return}
+    this.load(a);
     const lista=this.buf[kind==='capture'?'capture':'move']||[];
     if(lista.length){const s=a.createBufferSource();s.buffer=lista[Math.floor(Math.random()*lista.length)];
       s.playbackRate.value=.97+Math.random()*.06;
