@@ -16,9 +16,9 @@ let el=null,vivo=()=>false,ridisegna=()=>{},ricevuto=null,codiceLink=null,togliS
 /* riassunto nel menu dei gruppi */
 export function statoSalvataggi(){
   const i=S.disponibile()&&S.info();
-  if(i)return "Salvataggio automatico acceso";
+  if(i)return i.ultima?`Salvato ${S.quando(i.ultima)}`:"Salvataggio automatico acceso";
   const ult=B.ultimoSalvataggio();
-  return ult?`Ultimo salvataggio ${fa(ult)}`:"Salva, trasferisci o azzera";
+  return ult?`Ultimo file ${fa(ult)}`:"Progressi non salvati";
 }
 /* link di trasferimento o di collegamento aperti su questo dispositivo */
 export function riceviCodice(codice){
@@ -44,52 +44,39 @@ export function salvataggiHtml(){
      <div class="pf-row"><button type="button" class="btn pri" id="pfSi">Carica questi progressi</button><button type="button" class="btn" id="pfNo">Lascia stare</button></div></div>`})():"";
   const voci=`${B.puoCondividereFile()?`<button type="button" data-az="condividi"><b>Invia il file</b></button>`:""}
     <button type="button" data-az="file"><b>Scarica il file</b></button>
-    <button type="button" data-az="link"><b>Copia il link di trasferimento</b></button>`;
+    <button type="button" data-az="link"><b>Copia il link</b></button>`;
   return `<div class="im-sv">${conferma}
   <div class="pf-box" id="pfSinc">${sincHtml()}</div>
-  <details class="info"><summary>Come funziona</summary><div>
-    <p>Senza il salvataggio automatico non serve nessun account: i progressi stanno solo su questo dispositivo, nel browser. Con il <b>salvataggio automatico</b> (facoltativo) si copiano da soli online e si uniscono fra i dispositivi; il file e il link qui sotto restano sempre utili come copia di sicurezza.</p>
-    <p><b>Per passarli su un altro dispositivo</b>: qui premi <b>Salva i progressi</b> e mandati il file o il link (WhatsApp, mail, Drive...). Sull'altro dispositivo apri la Scuola, vai in <b>Impostazioni › Salvataggi</b> e premi <b>Carica i progressi</b>. Se apri direttamente il link, la Scuola ti chiede solo di confermare.</p>
-    <p><b>Su iPhone</b> l'app aggiunta alla schermata Home ha un archivio suo, separato da Safari: lì usa <b>Incolla link o codice</b> oppure il file.</p>
-    <p>Caricare un salvataggio <b>sostituisce</b> i progressi presenti, non li somma. La copia di prima resta qui sotto finché non ne carichi un altro.</p>
-  </div></details>
-  <div class="pf-box">
-    <h3>Salva i progressi</h3>
-    <p class="muted">Su questo dispositivo: ${righe(qui)}. ${ult?`Ultimo salvataggio ${fa(ult)}.`:"Non li hai ancora salvati."}</p>
-    <div class="pf-row">${menu("Salva i progressi",voci,"pf-save")}</div>
-    <div class="pf-link" id="pfLink" hidden><p class="muted">Il link è copiato: incollalo dove vuoi e aprilo sull'altro dispositivo.</p><textarea readonly rows="3" aria-label="Link di trasferimento"></textarea></div>
-  </div>
-  <div class="pf-box">
-    <h3>Carica i progressi</h3>
-    <p class="muted">Da un file salvato o da un link o codice copiato su un altro dispositivo.</p>
-    <div class="pf-row"><label class="btn pri pf-file">Scegli il file<input type="file" id="pfFile" accept=".json,application/json"></label><button type="button" class="btn" id="pfIncolla">Incolla link o codice</button></div>
+  <details class="pf-box pf-alt"${ricevuto?" open":""}><summary><b>File o link</b></summary>
+    <p class="muted">Una copia da tenere o da aprire su un altro dispositivo. ${ult?`Ultimo file ${fa(ult)}.`:""}</p>
+    <div class="pf-row">${menu("Salva",voci,"pf-save")}<label class="btn pf-file">Carica un file<input type="file" id="pfFile" accept=".json,application/json"></label><button type="button" class="btn" id="pfIncolla">Incolla un link</button></div>
+    <div class="pf-link" id="pfLink" hidden><p class="muted">Link copiato.</p><textarea readonly rows="3" aria-label="Link di trasferimento"></textarea></div>
     <form class="pf-paste" id="pfPaste" hidden><textarea rows="3" placeholder="Incolla qui il link o il codice" aria-label="Link o codice"></textarea><button class="btn pri">Leggi</button></form>
-  </div>
+  </details>
   ${copia?`<div class="pf-box"><h3>Tornare a prima?</h3><p class="muted">Prima dell'ultimo caricamento qui c'erano: ${righe(B.riassunto(copia))}.</p><div class="pf-row"><button type="button" class="btn" id="pfUndo">Ripristina i progressi di prima</button></div></div>`:""}
-   <div class="pf-box pf-azz"><div><h3>Ricominciare da zero</h3><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div></div>`;
+   <div class="pf-box pf-azz"><div><h3>Ricominciare da zero</h3><p class="muted">Livello, statistiche, ripassi: scegli tu cosa. Le lezioni restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera</button></div></div>`;
 }
 
 /* ---- salvataggio automatico ---- */
+const ora=ms=>new Date(ms).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 function sincHtml(){
-  if(!S.disponibile())return `<h3>Salvataggio automatico</h3><p class="muted">Non ancora disponibile: serve collegare il server gratuito (vedi server/LEGGIMI.md nel progetto). Intanto puoi salvare i progressi con il file o il link qui sotto.</p>`;
+  if(!S.disponibile())return `<h3>Salvataggio automatico</h3><p class="muted">Non disponibile su questo browser: usa il file o il link.</p>`;
   const i=S.info();
+  const sw=`<div class="pf-set"><span id="pfSwL"><b>Salvataggio automatico</b></span><button type="button" class="pf-sw" id="pfSw" role="switch" aria-labelledby="pfSwL" aria-checked="${!!i}"><i></i></button></div>`;
   if(!i){
-    const prop=codiceLink?`<div class="pf-conf-i"><p><b>Collegare questo dispositivo?</b> Il codice nel link è <b class="pf-cod">${esc(codiceLink)}</b>. I progressi di qui e quelli già salvati si uniscono: per ogni cosa vale la modifica più recente.</p><div class="pf-row"><button type="button" class="btn pri" id="pfCollegaLink">Collega</button><button type="button" class="btn" id="pfNoLink">Non ora</button></div></div>`:"";
-    return `<h3>Salvataggio automatico</h3>
-      <p class="muted">Facoltativo e gratuito. I progressi si copiano da soli su un archivio online protetto da un codice segreto e si uniscono fra telefono e computer. Se il browser cancella i dati del sito, li ritrovi.</p>
-      ${prop}
-      <div class="pf-row"><button type="button" class="btn pri" id="pfSincOn">Attiva il salvataggio automatico</button><button type="button" class="btn" id="pfSincHave">Ho già un codice</button></div>
-      <form class="pf-paste" id="pfSincForm" hidden><input id="pfSincIn" class="pf-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKMN-PQRS" aria-label="Codice di salvataggio"><button class="btn pri">Collega questo dispositivo</button></form>`;
+    const prop=codiceLink?`<div class="pf-conf-i"><p><b>Collegare questo dispositivo al codice ${esc(codiceLink)}?</b> I progressi si uniscono, per ogni cosa vale il più recente.</p><div class="pf-row"><button type="button" class="btn pri" id="pfCollegaLink">Collega</button><button type="button" class="btn" id="pfNoLink">Non ora</button></div></div>`:"";
+    return `${sw}${prop}
+      <p class="muted">Spento: i progressi restano solo qui. <button type="button" class="pf-lk" id="pfSincHave">Ho già un codice</button></p>
+      <form class="pf-paste" id="pfSincForm" hidden><input id="pfSincIn" class="pf-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKMN-PQRS" aria-label="Codice di salvataggio"><button class="btn pri">Collega</button></form>`;
   }
-  const stato=i.errore?`<p class="pf-st"><i class="wait"></i>${esc(i.errore)}</p>`
-    :i.inCorso?`<p class="pf-st"><i class="wait"></i>Salvataggio in corso…</p>`
-    :i.ultima?`<p class="pf-st"><i class="ok"></i>Salvato ${i.inAttesa?"(ci sono modifiche in attesa)":"e aggiornato"} · ${esc(fa(i.ultima))}, alle ${new Date(i.ultima).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}</p>`
-    :`<p class="pf-st"><i class="wait"></i>Primo salvataggio in corso…</p>`;
-  return `<h3>Salvataggio automatico: acceso</h3>
-    ${stato}
-    <p class="muted">Il tuo codice è <b class="pf-cod" id="pfCod">${esc(i.codice)}</b>. È la chiave dei tuoi progressi: chi lo conosce può leggerli, quindi tienilo per te. Per collegare un altro dispositivo apri lì <b>Impostazioni › Salvataggi</b> e scrivi il codice, oppure apri il link.</p>
-    <div class="pf-row"><button type="button" class="btn" id="pfCopCod">Copia il codice</button><button type="button" class="btn" id="pfCopLink">Copia il link di collegamento</button><button type="button" class="btn" id="pfOra">Sincronizza ora</button></div>
-    <details class="pf-small"><summary>Spegni o cancella</summary><div class="pf-row"><button type="button" class="btn" id="pfOff1">Scollega questo dispositivo</button><button type="button" class="btn" id="pfDel">Cancella i dati online</button></div><p class="muted pf-small">Scollegare lascia i progressi qui e online. Cancellare toglie quelli online per tutti i dispositivi collegati (restano su ciascuno).</p></details>`;
+  const st=i.inCorso?`<p class="pf-st"><i class="wait"></i>Salvataggio…</p>`
+    :i.offline?`<p class="pf-st"><i class="wait"></i>Senza connessione: salvo appena torna.</p>`
+    :i.errore?`<p class="pf-st"><i class="wait"></i>${esc(i.errore)} Riprovo da solo.</p>`
+    :i.ultima?`<p class="pf-st"><i class="ok"></i>Salvato ${S.quando(i.ultima)}</p>`
+    :`<p class="pf-st"><i class="wait"></i>Primo salvataggio…</p>`;
+  return `${sw}${st}
+    <p class="muted">Codice <b class="pf-cod" id="pfCod">${esc(i.codice)}</b>: scrivilo su un altro dispositivo per ritrovare tutto. Tienilo per te.</p>
+    <div class="pf-row"><button type="button" class="btn" id="pfCopCod">Copia il codice</button><button type="button" class="btn" id="pfCopLink">Copia il link</button><button type="button" class="pf-lk pf-lk-m" id="pfDel">Cancella i dati online</button></div>`;
 }
 function legaSinc(){
   const box=el&&el.querySelector("#pfSinc");if(!box)return;
@@ -97,7 +84,7 @@ function legaSinc(){
   const $=s=>box.querySelector(s);
   const fai=async(f)=>{try{await f()}catch(err){avviso(err.message)}rifai()};
   if(!togliSinc)togliSinc=S.ascolta(()=>{if(vivo()&&el&&!el.querySelector("#pfSincIn:focus"))rifai()});
-  if($("#pfSincOn"))$("#pfSincOn").onclick=()=>fai(async()=>{await S.attiva();avviso("Salvataggio automatico acceso. Scrivi il codice da qualche parte al sicuro.")});
+  if($("#pfSw"))$("#pfSw").onclick=()=>{if(S.attivo()){S.scollega();rifai()}else fai(()=>S.accendi())};
   if($("#pfSincHave"))$("#pfSincHave").onclick=()=>{const f=$("#pfSincForm");f.hidden=!f.hidden;if(!f.hidden)f.querySelector("input").focus()};
   if($("#pfSincForm"))$("#pfSincForm").onsubmit=e=>{e.preventDefault();const v=$("#pfSincIn").value;fai(async()=>{await S.collega(v);vaiOggi()})};
   if($("#pfCollegaLink"))$("#pfCollegaLink").onclick=()=>{const c=codiceLink;codiceLink=null;fai(async()=>{await S.collega(c);vaiOggi()})};
@@ -105,9 +92,7 @@ function legaSinc(){
   const copia=async(t,ok)=>{try{await navigator.clipboard.writeText(t);avviso(ok)}catch(x){avviso("Non riesco a copiare: selezionalo a mano.")}};
   if($("#pfCopCod"))$("#pfCopCod").onclick=()=>copia(S.info().codice,"Codice copiato.");
   if($("#pfCopLink"))$("#pfCopLink").onclick=()=>copia(S.link(),"Link copiato: aprilo sull'altro dispositivo.");
-  if($("#pfOra"))$("#pfOra").onclick=()=>fai(async()=>{const ok=await S.sincronizza("manuale");if(ok)avviso("Tutto aggiornato.")});
-  if($("#pfOff1"))$("#pfOff1").onclick=()=>{S.scollega();avviso("Dispositivo scollegato.");rifai()};
-  if($("#pfDel"))$("#pfDel").onclick=()=>{if(confirm("Cancellare i progressi online? Resteranno su ogni dispositivo, ma non si uniranno più."))fai(()=>S.eliminaOnline())};
+  if($("#pfDel"))$("#pfDel").onclick=()=>{if(confirm("Cancellare i progressi online? Restano su ogni dispositivo, ma non si uniscono più."))fai(()=>S.eliminaOnline())};
 }
 
 /* dopo il collegamento con un codice si riparte da Oggi, con i progressi uniti */
@@ -127,7 +112,7 @@ export function legaSalvataggi(box,{attivo,disegna}){
       const link=await B.creaLink();
       const box=$("#pfLink");box.hidden=false;const t=box.querySelector("textarea");t.value=link;
       let ok=false;try{await navigator.clipboard.writeText(link);ok=true}catch(x){t.focus();t.select()}
-      box.querySelector("p").textContent=ok?"Il link è copiato: incollalo dove vuoi e aprilo sull'altro dispositivo.":"Copia il link qui sotto e aprilo sull'altro dispositivo.";
+      box.querySelector("p").textContent=ok?"Link copiato: aprilo sull'altro dispositivo.":"Copia il link e aprilo sull'altro dispositivo.";
       if(link.length>60000)box.querySelector("p").textContent+=" È molto lungo: se l'app di messaggi lo taglia, usa il file.";
       B.segnaLinkCopiato();
     }

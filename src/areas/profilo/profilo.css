@@ -210,3 +210,9 @@
   .im-menu a{padding:9px 14px;gap:2px}
 }
 .im-sinc{align-items:center;margin:10px 0 6px}
+/* Salvataggi: tasti a forma di link, «File o link» a scomparsa, avviso breve in Profilo */
+.pf-lk{background:none;border:0;padding:0;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pf-lk-m{color:var(--muted);font-size:var(--fs-s);margin-left:auto}
+.pf-alt>summary{cursor:pointer;list-style-position:inside}
+.pf-alt[open]>summary{margin-bottom:8px}
+.pf-nudge.pf-corto{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px}
