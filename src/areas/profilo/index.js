@@ -5,7 +5,7 @@ import {store} from "../../core/store.js";
 import * as A from "../../core/aspetto.js";
 import {nomeImmagineHtml,legaNomeImmagine} from "../impostazioni/gruppi.js";
 import {avviso} from "../../core/avviso.js";
-import * as B from "../../core/backup.js";
+import * as S from "../../core/sinc.js";
 import {TEMI,debolezze} from "../allenamento/profilo.js";
 import {leggiProfilo,leggiCarte} from "../allenamento/archivio.js";
 import {TUTTE,CAPITOLI} from "../scuola/curriculum.js";
@@ -14,7 +14,6 @@ import {andamento,temiDeboli} from "../gioca/api.js";
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const giorni=ms=>{const d=Math.ceil((ms-Date.now())/864e5);return d<=0?"da ripassare ora":d===1?"domani":`tra ${d} giorni`};
-const fa=ms=>{const d=Math.floor((Date.now()-ms)/864e5);return d<=0?"oggi":d===1?"ieri":`${d} giorni fa`};
 const dataIt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
 let el=null,vivo=false,schedaOra="";
 
@@ -53,6 +52,8 @@ function disegna(scheda=schedaOra){
     ?`<div class="im-corpo pf-nome"><a class="im-su pf-su" href="#profilo">‹ Profilo</a><h2>Nome e immagine</h2>${nomeImmagineHtml()}</div>`
     :progressi();
   el.innerHTML=`<section class="area prog pr-larga${scheda==="nome"?" pf-imp":""}">${testa()}${corpo}</section>`;
+  const at=el.querySelector("#pfAttiva");
+  if(at)at.onclick=async()=>{at.disabled=true;await S.accendi();avviso("Salvataggio automatico attivo. Il codice è in Impostazioni › Salvataggi.");if(vivo)disegna()};
   if(scheda==="nome")legaNomeImmagine(el,{disegna:()=>disegna(),testaNuova:()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")}});
 }
 
@@ -70,9 +71,9 @@ function progressi(){
   const spark=()=>{if(storia.length<2)return"";const mn=Math.min(...storia),mx=Math.max(...storia),h=mx-mn||1;
     const pts=storia.map((v,i)=>`${(i/(storia.length-1)*200).toFixed(1)},${(36-(v-mn)/h*32).toFixed(1)}`).join(" ");
     return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Andamento del punteggio"><polyline points="${pts}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`};
-  const ult=B.ultimoSalvataggio();
-  const ricorda=fatte.length+p.gen.n>0&&(!ult||Date.now()-ult>14*864e5)
-    ?`<a class="pf-nudge" href="#impostazioni/salvataggi"><b>${ult?`Ultimo salvataggio ${fa(ult)}`:"Non hai ancora salvato i progressi"}</b><span>Salvali in un file o in un link: servono per passare dal telefono al computer o per non perderli.</span></a>`:"";
+  /* con il salvataggio automatico acceso non serve nessun avviso; spento, una riga e un tocco per accenderlo */
+  const ricorda=fatte.length+p.gen.n>0&&S.disponibile()&&!S.attivo()
+    ?`<div class="pf-nudge pf-corto"><b>Progressi non salvati</b><button type="button" class="btn pri" id="pfAttiva">Attiva</button></div>`:"";
   return `${ricorda}
    <div class="pr-grid">
     <div class="pr-card"><b${p.gen.n?" data-conta":""}>${p.gen.n?Math.round(p.gen.r):"–"}</b><span>${p.gen.n?`punteggio generale · ${p.gen.n} esercizi`:"punteggio"}</span>${spark()}</div>
