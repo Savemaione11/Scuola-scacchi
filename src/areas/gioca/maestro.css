@@ -20,3 +20,4 @@
 .ms-mom span{font-size:var(--fs-s);color:var(--muted)}
 .ms-cons{border-top:1px solid var(--line);padding-top:10px}
 .ms-cons a.lnk{white-space:nowrap}
+.ms .ms-verd{font-family:var(--font-display);font-weight:700;font-size:var(--fs-l);margin:4px 0 8px}

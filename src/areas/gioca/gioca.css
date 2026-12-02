@@ -202,14 +202,21 @@
 .gioca .rv-scrub.tira .rv-cur{transition:none}
 .gioca .rv-tip{position:absolute;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:var(--fg);color:var(--bg);font-size:var(--fs-s);font-weight:700;border-radius:var(--r-sm);padding:2px 8px}
 .gioca .rv-tip[hidden]{display:none}
-.gpartita.grev .underboard{justify-content:flex-start}
-.gpartita.grev .turn{display:flex;align-items:center;gap:8px;width:100%}
-.gioca .rv-nav{min-height:36px;min-width:44px;padding:0 10px;font-size:var(--fs-l);line-height:1}
-.gioca #rv-pos{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+/* comandi sotto la scacchiera: gruppo ‹ Mossa N › al centro, stessa larghezza della scacchiera e della barra */
+.gpartita.grev .underboard{justify-content:center}
+.gpartita.grev #bmeta:empty{display:none}
+.gpartita.grev .turn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.gioca .rv-nav{min-height:40px;min-width:56px;padding:0 12px;font-size:var(--fs-l);line-height:1}
+.gioca #rv-pos{flex:0 0 7.5em;text-align:center;font-variant-numeric:tabular-nums}
 .gioca .rv-testa{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gioca .rv-testa .mnu-b{min-height:36px;padding:0 12px;font-size:var(--fs-s)}
-.gioca .rv-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:var(--fs-s);color:var(--muted)}
-.gioca .rv-sum b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.gioca .rv-testa{align-items:flex-start}
+.gioca .rv-sum{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;font-size:var(--fs-s);color:var(--muted);min-width:0}
+.gioca .rv-sum>span{display:flex;flex-direction:column;line-height:1.25;min-width:0;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gioca .rv-sum b{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;line-height:1.2}
+.gioca .rv-sum .rv-err b{color:var(--bad)}
+.gioca .rv-sum .rv-zero b{color:var(--ok)}
+.gioca .rv-liv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 0}
 .grev #dett .callout{margin-top:12px}
 .grev #dett .callout p{margin:6px 0 0}
 .grev .moves{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}

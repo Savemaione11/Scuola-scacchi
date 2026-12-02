@@ -323,12 +323,12 @@ function legaTuePartite() {
 }
 function voce(p) {
   const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">${rev ? "Riapri" : "Rivedi"}</button></div>`;
+  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">Rivedi</button></div>`;
 }
 function rigaTema({ tema, n }, quando = "nelle ultime partite") {
   const l = lezionePerTema(tema);
   const link = l ? [l.href && `<a class="lnk" href="${l.href}">Lezione: ${esc(l.titolo)}</a>`, l.puzzle && `<a class="lnk" href="${l.puzzle}">Esercizi</a>`].filter(Boolean).join(" · ") : "";
-  return `<div class="voce"><div><b>${esc(ETICHETTE_TEMI[tema] || tema)}</b><small>${n} ${n === 1 ? "volta" : "volte"} ${quando}</small></div><span>${link}</span></div>`;
+  return `<div class="voce"><div><b>${esc(ETICHETTE_TEMI[tema] || tema)}</b><small>${n} ${n === 1 ? "volta" : "volte"}${quando ? " " + quando : ""}</small></div><span>${link}</span></div>`;
 }
 
 // Errori ricorrenti nelle partite già riviste in cui si conosce il colore dell'utente
@@ -805,13 +805,13 @@ async function apriRevisione(partita) {
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); return; }
-  $("#pannello").innerHTML = `<span class="kind">Revisione</span><h2>Sto analizzando la partita…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt">Stockfish valuta ogni posizione, nel tuo browser.</p>`;
+  $("#pannello").innerHTML = `<h2>Analisi in corso…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p>`;
   const rev = await rivedi(getMotore(), partita, {
     depth: 12, annulla: R.annulla,
-    onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; const tt = $("#progt"); if (tt) tt.textContent = `Posizione ${i + 1} di ${n + 1}`; },
+    onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; const tt = $("#progt"); if (tt) tt.textContent = `${i + 1} / ${n + 1}`; },
   }).catch((e) => { console.error(e); return null; });
   if (!vivi(t)) return;
-  if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Non sono riuscito ad avviare Stockfish. Ricarica la pagina e riprova.</p>`; return; }
+  if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Ricarica la pagina e riprova.</p>`; return; }
   rev.mio = mio;
   R.rev = rev;
   store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).slice(-(MAX_REVISIONI - 1))), [partita.id]: comprimi(rev) });
@@ -841,20 +841,19 @@ function mostraRevisione(R, t) {
   const cnt = (c) => rev[c === "w" ? "bianco" : "nero"];
   const ric = temiRicorrenti([rev], R.mio).filter((x) => x.tema !== "generico");
   const nErr = rev.plies.filter((x) => ["errore", "grave"].includes(x.classe) && (!R.mio || x.col === R.mio)).length;
-  const pz = (c) => `<span><b>${cnt(c).precisione ?? "–"}%</b> ${esc(nome(c))}</span>`;
-  p.innerHTML = `<div class="rv-testa"><span class="kind">Revisione</span>
-      ${tendina("Altro", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il file PGN</button>`, "dx")}</div>
-    <p class="rv-sum" aria-label="Precisione">${pz("w")}${pz("b")}<span><b>${nErr}</b> ${R.mio ? (nErr === 1 ? "tuo errore" : "tuoi errori") : nErr === 1 ? "errore" : "errori"}</span></p>
+  const pz = (c) => `<span><b>${cnt(c).precisione ?? "–"}%</b>${esc(nome(c))}</span>`;
+  p.innerHTML = `<div class="rv-testa">
+      <p class="rv-sum" aria-label="Precisione">${pz("w")}${pz("b")}<span class="${nErr ? "rv-err" : "rv-zero"}"><b>${nErr}</b>${nErr === 1 ? "errore" : "errori"}</span></p>
+      ${tendina("Altro", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il PGN</button>`, "dx")}</div>
     <div id="dett"></div>
     <div class="moves" id="mv"></div>
     <div class="rv-pieghe">
       ${parereHtml(parere(rev, R.mio, R.partita.risultato), esc, disponibile).replace('<details class="ms" open>', '<details class="ms rv-p">')}
       ${tempoHtml(R)}
-      ${ric.length ? `<details class="ms rv-p"><summary>Errori ricorrenti</summary><div class="lista">${ric.map((x) => rigaTema(x, "in questa partita")).join("")}</div></details>` : ""}
-      <details class="ms rv-p"><summary>Spiegazioni su misura</summary>
-        <p class="nota">Le spiegazioni dicono anche quale mossa sceglierebbe di solito un giocatore del livello indicato.</p>
-        <label class="nota">Confronta con un giocatore di circa
-        <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select> punti</label></details>
+      ${ric.length ? `<details class="ms rv-p"><summary>Errori ricorrenti</summary><div class="lista">${ric.map((x) => rigaTema(x, "")).join("")}</div></details>` : ""}
+      <details class="ms rv-p"><summary>Il tuo livello</summary>
+        <label class="rv-liv">Confronta con un giocatore da
+        <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select></label></details>
     </div>`;
   $("#liv").onchange = (e) => { R.liv = +e.target.value; store.set("gioca.livello", R.liv); };
   p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); vediDettaglio(); });
@@ -935,17 +934,14 @@ function tempoHtml(R) {
   const max = Math.max(...a.mie.map((p) => p.sec), 1), cap = Math.max(20, a.medio * 4);
   const barre = a.mie.map((p) => `<button type="button" class="tm-b ${["errore", "grave"].includes(p.classe) ? "bad" : p.classe === "imprecisione" ? "warn" : "ok"}" data-vai="${p.i}" style="height:${Math.max(6, Math.round(Math.min(p.sec, cap) / Math.min(max, cap) * 100))}%" title="${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}${esc(it(p.san))}: ${durata(p.sec)}" aria-label="Mossa ${Math.floor(p.i / 2) + 1}: ${durata(p.sec)}"></button>`).join("");
   const info = [], righe = [];
-  if (a.perTempo) info.push("La partita è finita per il tempo.");
-  if (a.usoPerc != null) info.push(`Hai usato circa il ${Math.min(a.usoPerc, 100)}% del tempo a disposizione.`);
-  if (a.lenteSbagliate.length) righe.push(`Hai pensato a lungo e sbagliato lo stesso: ${a.lenteSbagliate.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}.`);
-  if (a.fretta.length) righe.push(`Hai giocato in fretta e sbagliato: ${a.fretta.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}. Erano momenti in cui valeva la pena fermarsi.`);
-  if (a.aperturaPerc >= 40 && a.prime >= 6 && a.mie.length >= a.prime + 4) righe.push(`Nelle prime ${a.prime} mosse hai speso il ${a.aperturaPerc}% del tempo: nelle posizioni note si può andare più veloci e tenere tempo per dopo.`);
-  if (!righe.length) righe.push("Nessuna mossa lunga finita male e nessun errore di fretta: il tempo è stato ben distribuito.");
-  const n = a.lenteSbagliate.length + a.fretta.length;
-  return `<details class="tm"><summary>Il tuo tempo <small>· ${durata(a.tot)}${n ? ` · ${n} ${n === 1 ? "mossa da rivedere" : "mosse da rivedere"}` : ""}</small></summary>
-    <div class="summary"><div><b>${durata(a.tot)}</b><span>tempo usato</span></div><div><b>${durata(a.medio)}</b><span>a mossa, in media</span></div><div><b>${durata(a.piuLunga.sec)}</b><span>la più lunga</span></div></div>
+  if (a.perTempo) info.push("Finita per il tempo.");
+  if (a.lenteSbagliate.length) righe.push(`<b>Tanto tempo, mossa sbagliata:</b> ${a.lenteSbagliate.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}`);
+  if (a.fretta.length) righe.push(`<b>Troppa fretta:</b> ${a.fretta.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}`);
+  if (a.aperturaPerc >= 40 && a.prime >= 6 && a.mie.length >= a.prime + 4) righe.push(`<b>Apertura lenta:</b> ${a.aperturaPerc}% del tempo nelle prime ${a.prime} mosse`);
+  if (!righe.length) righe.push("Tempo ben gestito.");
+  return `<details class="tm"><summary>Il tuo tempo</summary>
+    <div class="summary"><div><b>${durata(a.tot)}</b><span>usato</span></div><div><b>${durata(a.medio)}</b><span>a mossa</span></div><div><b>${durata(a.piuLunga.sec)}</b><span>la più lunga</span></div></div>
     <div class="tm-barre" role="group" aria-label="Tempo speso per ogni tua mossa: tocca una barra per vedere la mossa">${barre}</div>
-    <p class="nota tm-leg">Ogni barra è una tua mossa; più è alta, più hai pensato. In rosso gli errori.</p>
     ${[...info, ...righe].map((r) => `<p class="tm-r">${r}</p>`).join("")}</details>`;
 }
 
@@ -1006,7 +1002,7 @@ function vai(R, i, t, { veloce = false } = {}) {
   const n = R.rev.plies.length;
   const box = document.getElementById("scrub");
   if (box && !box.classList.contains("tira")) box.querySelector(".rv-cur").style.left = `${((i + 1) / Math.max(1, n)) * 100}%`;
-  const pos = document.getElementById("rv-pos"); if (pos) pos.textContent = p ? `Mossa ${Math.floor(p.i / 2) + 1}${p.col === "b" ? " del Nero" : ""}` : "Posizione iniziale";
+  const pos = document.getElementById("rv-pos"); if (pos) pos.textContent = p ? `Mossa ${Math.floor(p.i / 2) + 1}` : "Inizio";
   const ind = document.getElementById("rv-ind"), av = document.getElementById("rv-av");
   if (ind) ind.disabled = i < 0; if (av) av.disabled = i >= n - 1;
   aggiornaMosse(R);
@@ -1024,22 +1020,22 @@ function dettaglio(R, t) {
   const d = $("#dett"); if (!d) return; const p = R.rev.plies[R.idx];
   if (!p) {
     const e = primoErrore(R);
-    d.innerHTML = `<p class="nota">Posizione iniziale. Vai avanti con ›, con la barra o scegliendo una mossa dall'elenco.</p>${e >= 0 ? `<div class="actions"><button type="button" class="btn" id="primo">Vai al primo errore</button></div>` : ""}`;
+    d.innerHTML = e >= 0 ? `<div class="actions"><button type="button" class="btn" id="primo">Vai al primo errore</button></div>` : "";
     const b = $("#primo"); if (b) b.onclick = () => { vai(R, e, t); vediDettaglio(); };
     return;
   }
   const c = CLASSI[p.classe]; const num = `${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}`;
   const miglioreSan = p.migliore ? sanDa(p.fenPrima, p.migliore) : null;
-  const tbTesto = p.tb && p.tb.prima !== p.tb.dopo ? ` Con le tablebase: la posizione era ${paroleTb(p.tb.prima)}, ora è ${paroleTb(p.tb.dopo)}.` : p.tb ? " (Finale con tablebase: la valutazione è esatta.)" : "";
+  const tbTesto = p.tb && p.tb.prima !== p.tb.dopo ? `Tablebase: da ${paroleTb(p.tb.prima)} a ${paroleTb(p.tb.dopo)}.` : "";
   const eq = p.migliore === p.uci;
   d.innerHTML = `<div class="callout" style="margin-top:14px">
       <span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${c.nome}</span>
       <b>${num} ${esc(it(p.san))}</b>
-      ${eq ? "<p>È la mossa che consiglia Stockfish.</p>" : miglioreSan ? `<p>Stockfish preferisce <b>${esc(it(miglioreSan))}</b>. Valutazione prima della mossa: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}.${esc(tbTesto)}</p>` : ""}
+      ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b> · prima: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}</p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
     </div>
     <div class="actions">
-      ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))} è meglio?</button>` : `<button class="btn" id="perche">Perché è una buona mossa?</button>`}
-      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la mossa migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="studia">Salva questa posizione da studiare</button><button type="button" id="daqui">Gioca da qui contro il computer</button>`, "dx")}
+      ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))}?</button>` : `<button class="btn" id="perche">Perché funziona?</button>`}
+      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="studia">Salva da studiare</button><button type="button" id="daqui">Gioca da qui</button>`, "dx")}
     </div>
     <div class="spiega" id="spiega" aria-live="polite"></div>`;
   $("#perche").onclick = () => chiediPerche(R, p, t);
@@ -1050,7 +1046,7 @@ function dettaglio(R, t) {
     $("#spiega").scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   $("#daqui").onclick = () => { if (R.annulla) R.annulla.v = true; nuovaPartita({ colore: p.col, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen: p.fenPrima, titolo: "Dalla tua partita", tempo: "inf" }); };
-  $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">La scacchiera mostra la posizione prima della mossa. Gioca la mossa che ti interessa: ti spiego come si confronta con quella di Stockfish.</p>`; };
+  $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">Tocca a te: gioca la tua mossa.</p>`; };
 }
 
 const paroleTb = (c) => ({ win: "vinta", "cursed-win": "vinta ma patta per la regola delle 50 mosse", draw: "patta", "blessed-loss": "persa ma patta per la regola delle 50 mosse", loss: "persa" }[c] || c);
@@ -1059,7 +1055,7 @@ function sanDa(fen, uci) { const g = new Chess(fen); const m = giocaUci(g, uci);
 function maiaPer(R) { return (fen) => rete(R.liv).then((n) => probabilita(n, new Chess(fen), null)); }
 
 async function chiediPerche(R, p, t) {
-  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Sto confrontando le due mosse…</p>`;
+  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
   const a = p.migliore, b = p.uci;
   try {
     if (p.migliore === p.uci) {
@@ -1076,7 +1072,7 @@ async function chiediPerche(R, p, t) {
     const sp = await spiega(getMotore(), p.fenPrima, a, b, { maia: maiaPer(R), livelloMaia: R.liv });
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
-  } catch (e) { console.error(e); if (vivi(t)) box.innerHTML = `<p class="errore-msg">Non sono riuscito a completare il confronto. Riprova.</p>`; }
+  } catch (e) { console.error(e); if (vivi(t)) box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
 }
 
 function mostraSpiegazione(box, sp, aggiungi = false) {
@@ -1092,15 +1088,15 @@ async function provaMossa(R, da, a, t) {
   const g = R.board.game; const mv = g.moves({ square: da, verbose: true }).find((m) => m.to === a); if (!mv) return;
   const uci = da + a + (mv.promotion ? "q" : "");
   R.board.interactive = false;
-  const box = $("#spiega"); box.innerHTML = `<p class="nota">Confronto la tua mossa con quella di Stockfish…</p>`;
+  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
   R.board.play(uci); R.board.arrows = [];
   const ref = p.migliore || p.uci;
-  if (uci === ref) { box.innerHTML = `<p>È proprio la mossa che consiglia Stockfish.</p>`; R.board.interactive = false; return; }
+  if (uci === ref) { box.innerHTML = `<p><b>Esatto:</b> è la mossa migliore.</p>`; R.board.interactive = false; return; }
   try {
     const sp = await spiega(getMotore(), p.fenPrima, ref, uci, { maia: maiaPer(R), livelloMaia: R.liv });
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
     box.insertAdjacentHTML("beforeend", `<div class="actions"><button class="btn" id="ancora">Prova un'altra mossa</button></div>`);
     $("#ancora").onclick = () => { R.board.setFen(p.fenPrima); R.board.last = null; R.board.interactive = true; R.board.render(); box.innerHTML = ""; };
-  } catch (e) { console.error(e); box.innerHTML = `<p class="errore-msg">Non sono riuscito a completare il confronto.</p>`; }
+  } catch (e) { console.error(e); box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
 }
