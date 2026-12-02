@@ -18,61 +18,63 @@ const ambiente=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 const V=(x,y)=>new THREE.Vector2(x,y);
 const arco=(cx,cy,r,a0,a1,n=12)=>Array.from({length:n+1},(_,i)=>{const a=(a0+(a1-a0)*i/n)*Math.PI/180;return V(cx+Math.cos(a)*r,cy+Math.sin(a)*r)});
 const liscia=(pts,n=6)=>new THREE.SplineCurve(pts).getPoints(pts.length*n);
-/* base comune: zoccolo con due anelli */
-function base(r){
-  return [V(0,0),V(r,0),V(r,.03),...arco(r-.012,.042,.014,-20,80,5),V(r-.02,.058),...arco(r-.03,.072,.016,-80,90,6),V(r*.86,.095),V(r*.78,.11)];
+/* Forme slanciate, da set da torneo «di lusso»: zoccolo basso e fine, fusto sottile e incavato,
+   collarini sottili e netti, teste piccole. Altezza: Re 1, Donna .9, Alfiere .78, Cavallo .7, Torre .6, Pedone .48 */
+function base(r){ /* zoccolo: filo in basso, gola, tondino, poi il fusto parte stretto */
+  return [V(0,0),V(r,0),V(r,.014),...arco(r-.01,.026,.012,-30,90,6),V(r*.9,.04),...liscia([V(r*.88,.045),V(r*.8,.056),V(r*.79,.064)],4),...arco(r*.8,.07,.008,-90,90,5),V(r*.7,.08)];
 }
-function tornio(pts,seg=96){
+function collare(r,y,t=.009){ /* collarino sottile: due tondini */
+  return [V(r*.7,y-t),...arco(r-t,y,t,-90,90,6),V(r*.82,y+t+.002),...arco(r*.86-t*.7,y+2*t+.004,t*.7,-90,90,5),V(r*.6,y+3*t+.008)];
+}
+function tornio(pts,seg=128){
   const g=new THREE.LatheGeometry(pts.map(p=>V(Math.max(0,p.x),p.y)),seg);g.computeVertexNormals();return g;
 }
 function pedone(){
-  return tornio([...base(.29),...liscia([V(.2,.12),V(.15,.16),V(.12,.22),V(.105,.29)]),V(.16,.30),...arco(.16,.315,.015,-90,90,6),V(.14,.33),V(.09,.34),V(.075,.355),...arco(0,.45,.11,-48,90,18)]);
+  return tornio([...base(.19),...liscia([V(.128,.085),V(.09,.13),V(.066,.2),V(.06,.24)]),...collare(.11,.255),V(.05,.29),...arco(0,.365,.082,-62,90,20)]);
 }
 function torre(){
-  const g=tornio([...base(.32),...liscia([V(.22,.12),V(.2,.17),V(.185,.3),V(.185,.42),V(.2,.48)]),V(.25,.51),V(.26,.525),V(.26,.66),V(.2,.66),V(.2,.6),V(0,.6)]);
+  const g=tornio([...base(.215),...liscia([V(.145,.085),V(.122,.14),V(.108,.26),V(.112,.36),V(.13,.405)]),...collare(.16,.42,.008),V(.15,.455),...liscia([V(.15,.46),V(.158,.52),V(.165,.6)]),V(.165,.61),V(.125,.61),V(.125,.565),V(0,.565)]);
   let b=new Brush(g);const ev=new Evaluator();
-  for(let i=0;i<4;i++){const t=new Brush(new THREE.BoxGeometry(.07,.08,.7));t.position.y=.64;t.rotation.y=i*Math.PI/4+Math.PI/8;t.updateMatrixWorld();b=ev.evaluate(b,t,SUBTRACTION)}
+  for(let i=0;i<3;i++){const t=new Brush(new THREE.BoxGeometry(.045,.06,.5));t.position.y=.6;t.rotation.y=i*Math.PI/3+Math.PI/6;t.updateMatrixWorld();b=ev.evaluate(b,t,SUBTRACTION)}
   return b.geometry;
 }
 function alfiere(){
-  const mitra=[];for(let i=0;i<=20;i++){const t=i/20;const y=.5+t*.25;const r=.145*Math.sin(Math.PI*Math.pow(t,.8))*(t<.15?1:1)+(t<.05?.05*(1-t/.05):0);mitra.push(V(Math.max(r,t>.97?.02:.01),y))}
-  const g=tornio([...base(.31),...liscia([V(.2,.12),V(.15,.17),V(.12,.28),V(.105,.4)]),V(.16,.42),...arco(.165,.435,.014,-90,90,6),V(.12,.45),V(.15,.465),V(.145,.48),V(.09,.49),...mitra,V(.03,.755),...arco(0,.785,.035,-60,90,10)]);
+  const mitra=[];for(let i=0;i<=24;i++){const t=i/24;const y=.47+t*.24;const r=.098*Math.sin(Math.PI*Math.pow(t,.72));mitra.push(V(Math.max(r,.012),y))}
+  const g=tornio([...base(.2),...liscia([V(.135,.085),V(.095,.14),V(.068,.28),V(.058,.4)]),...collare(.115,.415),V(.055,.455),...mitra,V(.018,.715),...arco(0,.742,.026,-55,90,10)]);
   const ev=new Evaluator();
-  const t=new Brush(new THREE.BoxGeometry(.025,.16,.5));t.position.set(.06,.66,0);t.rotation.z=-.75;t.updateMatrixWorld();
+  const t=new Brush(new THREE.BoxGeometry(.016,.13,.4));t.position.set(.045,.63,0);t.rotation.z=-.7;t.updateMatrixWorld();
   return ev.evaluate(new Brush(g),t,SUBTRACTION).geometry;
 }
-function corona(r,y){ /* coppa della Donna e del Re */
-  return [V(.12,y-.2),...liscia([V(.115,y-.18),V(.15,y-.08),V(r,y)]),V(r+.012,y+.012),V(r-.01,y+.025),V(r-.05,y+.03)];
+function coppa(r,y0,y1){ /* coppa che si apre verso l'alto (Donna e Re) */
+  return [V(.06,y0),...liscia([V(.065,y0+.01),V(.085,y0+(y1-y0)*.45),V(r,y1)],8),V(r+.008,y1+.008),V(r-.004,y1+.018),V(r-.03,y1+.02)];
 }
 function donna(){
-  const g=tornio([...base(.34),...liscia([V(.23,.12),V(.17,.17),V(.13,.32),V(.11,.48)]),V(.18,.5),...arco(.18,.515,.015,-90,90,6),V(.13,.53),V(.165,.545),V(.155,.56),V(.11,.57),...corona(.2,.79),...liscia([V(.14,.82),V(.11,.835),V(.06,.85)]),V(.03,.855),...arco(0,.89,.042,-50,90,10)]);
+  const g=tornio([...base(.235),...liscia([V(.158,.085),V(.105,.15),V(.074,.32),V(.064,.5)]),...collare(.125,.52),V(.06,.56),...coppa(.135,.57,.775),...liscia([V(.1,.8),V(.075,.815),V(.035,.83)]),V(.022,.835),...arco(0,.862,.03,-50,90,10)]);
   let b=new Brush(g);const ev=new Evaluator();
-  for(let i=0;i<10;i++){const s=new Brush(new THREE.SphereGeometry(.03,16,12));const a=i/10*Math.PI*2;s.position.set(Math.cos(a)*.19,.815,Math.sin(a)*.19);s.updateMatrixWorld();b=ev.evaluate(b,s,ADDITION)}
+  for(let i=0;i<12;i++){const s=new Brush(new THREE.SphereGeometry(.018,14,10));const a=i/12*Math.PI*2;s.position.set(Math.cos(a)*.128,.8,Math.sin(a)*.128);s.updateMatrixWorld();b=ev.evaluate(b,s,ADDITION)}
   return b.geometry;
 }
 function re(){
-  const g=tornio([...base(.35),...liscia([V(.24,.12),V(.17,.17),V(.135,.34),V(.115,.5)]),V(.185,.52),...arco(.185,.535,.015,-90,90,6),V(.135,.55),V(.17,.565),V(.16,.58),V(.115,.59),...corona(.195,.8),...liscia([V(.15,.83),V(.14,.86),V(.07,.885)]),V(0,.89)]);
+  const g=tornio([...base(.245),...liscia([V(.165,.085),V(.11,.15),V(.078,.34),V(.068,.53)]),...collare(.13,.55),V(.064,.59),...coppa(.13,.6,.79),...liscia([V(.11,.81),V(.1,.835),V(.05,.858)]),V(0,.862)]);
   let b=new Brush(g);const ev=new Evaluator();
-  const c1=new Brush(new THREE.BoxGeometry(.05,.15,.05));c1.position.y=.95;c1.updateMatrixWorld();
-  const c2=new Brush(new THREE.BoxGeometry(.13,.045,.05));c2.position.y=.96;c2.updateMatrixWorld();
+  const c1=new Brush(new THREE.BoxGeometry(.03,.12,.03));c1.position.y=.915;c1.updateMatrixWorld();
+  const c2=new Brush(new THREE.BoxGeometry(.085,.028,.03));c2.position.y=.93;c2.updateMatrixWorld();
   b=ev.evaluate(b,c1,ADDITION);b=ev.evaluate(b,c2,ADDITION);
   return b.geometry;
 }
 function cavallo(){
-  const piede=tornio([...base(.32),...liscia([V(.22,.12),V(.2,.15),V(.21,.17)]),V(.21,.18),V(0,.18)]);
-  /* profilo della testa: guarda a sinistra (x negative) */
+  const piede=tornio([...base(.215),...liscia([V(.145,.085),V(.13,.11),V(.135,.13)]),V(.135,.14),V(0,.14)]);
+  /* testa di profilo, slanciata: guarda a sinistra (x negative) */
   const s=new THREE.Shape();
-  const P=[[.19,.16],[.23,.26],[.235,.36],[.215,.46],[.17,.56],[.12,.64],[.10,.70],[.095,.77],[.06,.73],[.035,.75],[.0,.785],[-.015,.71],[-.06,.68],[-.13,.6],[-.2,.52],[-.245,.47],[-.255,.43],[-.235,.405],[-.17,.415],[-.13,.40],[-.09,.385],[-.05,.37],[-.02,.33],[-.06,.26],[-.12,.2],[-.16,.16]];
+  const P=[[.13,.12],[.165,.22],[.172,.32],[.158,.42],[.125,.52],[.09,.6],[.078,.66],[.075,.72],[.05,.685],[.03,.705],[.005,.74],[-.012,.67],[-.05,.64],[-.105,.57],[-.16,.5],[-.198,.455],[-.208,.42],[-.19,.398],[-.14,.405],[-.105,.392],[-.07,.378],[-.04,.36],[-.022,.32],[-.05,.25],[-.09,.18],[-.115,.12]];
   s.moveTo(P[0][0],P[0][1]);s.splineThru(P.slice(1).map(([x,y])=>V(x,y)));s.lineTo(P[0][0],P[0][1]);
-  const testa=new THREE.ExtrudeGeometry(s,{depth:.13,bevelEnabled:true,bevelThickness:.045,bevelSize:.035,bevelSegments:6,curveSegments:40});
-  testa.translate(0,0,-.065);
+  const testa=new THREE.ExtrudeGeometry(s,{depth:.08,bevelEnabled:true,bevelThickness:.035,bevelSize:.025,bevelSegments:8,curveSegments:48});
+  testa.translate(0,0,-.04);
   const ev=new Evaluator();
   let b=ev.evaluate(new Brush(piede),new Brush(testa),ADDITION);
-  /* occhi e narici: piccoli incavi */
-  for(const z of [.11,-.11]){const o=new Brush(new THREE.SphereGeometry(.022,12,10));o.position.set(-.08,.6,z);o.updateMatrixWorld();b=ev.evaluate(b,o,SUBTRACTION)}
-  const n=new Brush(new THREE.SphereGeometry(.02,12,10));n.position.set(-.255,.45,.04);n.updateMatrixWorld();b=ev.evaluate(b,n,SUBTRACTION);
-  /* criniera: solchi sul collo */
-  for(let i=0;i<5;i++){const m=new Brush(new THREE.BoxGeometry(.02,.06,.35));m.position.set(.2-i*.015,.3+i*.075,0);m.rotation.z=.5+i*.08;m.updateMatrixWorld();b=ev.evaluate(b,m,SUBTRACTION)}
+  for(const z of [.075,-.075]){const o=new Brush(new THREE.SphereGeometry(.016,12,10));o.position.set(-.065,.57,z);o.updateMatrixWorld();b=ev.evaluate(b,o,SUBTRACTION)}
+  const n=new Brush(new THREE.SphereGeometry(.014,12,10));n.position.set(-.205,.43,.03);n.updateMatrixWorld();b=ev.evaluate(b,n,SUBTRACTION);
+  for(let i=0;i<6;i++){const m=new Brush(new THREE.BoxGeometry(.012,.05,.3));m.position.set(.15-i*.012,.27+i*.065,0);m.rotation.z=.5+i*.07;m.updateMatrixWorld();b=ev.evaluate(b,m,SUBTRACTION)}
   return b.geometry;
 }
 const FORME={p:pedone,r:torre,b:alfiere,q:donna,k:re,n:cavallo};
@@ -94,22 +96,26 @@ function materiale(set,col){
                            :new P({color:"#5c3d1b",metalness:1,roughness:.36});
     /* vetro vero (trasmissione): rifrange lo «studio» dietro (vedi fondale), così i bordi e gli spessori
        diventano scuri come nel cristallo e il pezzo bianco si stacca anche da una casa chiara */
-    case "vetro":return w?new P({color:"#ffffff",metalness:0,roughness:.04,transmission:1,thickness:.9,ior:1.52,attenuationColor:new THREE.Color("#b9d3e3"),attenuationDistance:.9,clearcoat:1,envMapIntensity:1.3})
-                         :new P({color:"#ffffff",metalness:0,roughness:.06,transmission:1,thickness:.9,ior:1.52,attenuationColor:new THREE.Color("#2a3a46"),attenuationDistance:.18,clearcoat:1,envMapIntensity:1.2});
+    case "vetro":return w?new P({color:"#ffffff",metalness:0,roughness:.02,transmission:1,thickness:.7,ior:1.5,attenuationColor:new THREE.Color("#dcebf4"),attenuationDistance:1.6,clearcoat:1,envMapIntensity:1.4,specularIntensity:1})
+                         :new P({color:"#ffffff",metalness:0,roughness:.03,transmission:1,thickness:.7,ior:1.5,attenuationColor:new THREE.Color("#46535f"),attenuationDistance:.55,clearcoat:1,envMapIntensity:1.3,specularIntensity:1});
   }
 }
 
 /* ---------- scena ---------- */
 const cam=new THREE.OrthographicCamera(-.535,.535,.535,-.535,.1,20);
 /* come nei set da torneo dipinti: i pezzi piccoli un po' più grandi del vero, così si leggono bene sulla casa */
-const SCALA={p:1.28,n:1.08,b:1.1,r:1.2,q:1,k:.98};
+const SCALA={p:1.42,n:1.18,b:1.16,r:1.3,q:1.06,k:1.02};
 {const el=14*Math.PI/180,d=5;cam.position.set(0,.44+Math.sin(el)*d,Math.cos(el)*d);cam.lookAt(0,.44,0)}
 let _fondale=null;
 function fondale(){ /* studio grigio-azzurro scuro con una striscia di luce: è ciò che il vetro rifrange */
   if(_fondale)return _fondale;
   const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,"#3a434c");g.addColorStop(.35,"#6f7c88");g.addColorStop(.5,"#c9d5de");g.addColorStop(.62,"#6f7c88");g.addColorStop(1,"#2e353c");
-  x.fillStyle=g;x.fillRect(0,0,256,256);
+  /* studio fotografico: fondo grigio scuro con tre pannelli di luce verticali (danno al vetro i riflessi
+     netti e i bordi scuri che lo fanno sembrare vetro e non plastica) */
+  const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,"#3b444c");g.addColorStop(1,"#262c31");x.fillStyle=g;x.fillRect(0,0,256,256);
+  for(const [cx,w,a] of [[.16,.07,.9],[.5,.16,1],[.86,.05,.75]]){const h=x.createLinearGradient((cx-w)*256,0,(cx+w)*256,0);
+    h.addColorStop(0,"rgba(240,246,250,0)");h.addColorStop(.25,`rgba(240,246,250,${a})`);h.addColorStop(.75,`rgba(240,246,250,${a})`);h.addColorStop(1,"rgba(240,246,250,0)");
+    x.fillStyle=h;x.fillRect((cx-w)*256,0,w*512,256)}
   _fondale=new THREE.CanvasTexture(c);_fondale.colorSpace=THREE.SRGBColorSpace;return _fondale;
 }
 window.rendi=async function(set,col,tipo){
