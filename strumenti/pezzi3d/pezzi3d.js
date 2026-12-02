@@ -92,8 +92,10 @@ function materiale(set,col){
     case "marmo":return new P({map:w?T.carrara:T.marquina,roughness:.18,clearcoat:1,clearcoatRoughness:.08});
     case "metallo":return w?new P({color:"#d9dde2",metalness:1,roughness:.22})
                            :new P({color:"#5c3d1b",metalness:1,roughness:.36});
-    case "vetro":return w?new P({color:"#eaf3f9",metalness:0,roughness:.08,transparent:true,opacity:.86,clearcoat:1,specularIntensity:1,ior:1.5,envMapIntensity:1.5,sheen:.3,sheenColor:new THREE.Color("#9fc3d8")})
-                         :new P({color:"#1c2731",metalness:0,roughness:.05,transparent:true,opacity:.86,clearcoat:1,ior:1.5,envMapIntensity:1.5});
+    /* vetro vero (trasmissione): rifrange lo «studio» dietro (vedi fondale), così i bordi e gli spessori
+       diventano scuri come nel cristallo e il pezzo bianco si stacca anche da una casa chiara */
+    case "vetro":return w?new P({color:"#ffffff",metalness:0,roughness:.04,transmission:1,thickness:.9,ior:1.52,attenuationColor:new THREE.Color("#b9d3e3"),attenuationDistance:.9,clearcoat:1,envMapIntensity:1.3})
+                         :new P({color:"#ffffff",metalness:0,roughness:.06,transmission:1,thickness:.9,ior:1.52,attenuationColor:new THREE.Color("#2a3a46"),attenuationDistance:.18,clearcoat:1,envMapIntensity:1.2});
   }
 }
 
@@ -102,6 +104,14 @@ const cam=new THREE.OrthographicCamera(-.535,.535,.535,-.535,.1,20);
 /* come nei set da torneo dipinti: i pezzi piccoli un po' più grandi del vero, così si leggono bene sulla casa */
 const SCALA={p:1.28,n:1.08,b:1.1,r:1.2,q:1,k:.98};
 {const el=14*Math.PI/180,d=5;cam.position.set(0,.44+Math.sin(el)*d,Math.cos(el)*d);cam.lookAt(0,.44,0)}
+let _fondale=null;
+function fondale(){ /* studio grigio-azzurro scuro con una striscia di luce: è ciò che il vetro rifrange */
+  if(_fondale)return _fondale;
+  const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,"#3a434c");g.addColorStop(.35,"#6f7c88");g.addColorStop(.5,"#c9d5de");g.addColorStop(.62,"#6f7c88");g.addColorStop(1,"#2e353c");
+  x.fillStyle=g;x.fillRect(0,0,256,256);
+  _fondale=new THREE.CanvasTexture(c);_fondale.colorSpace=THREE.SRGBColorSpace;return _fondale;
+}
 window.rendi=async function(set,col,tipo){
   if(!T.bosso)await trame();
   const sc=new THREE.Scene();sc.environment=ambiente;
@@ -113,8 +123,18 @@ window.rendi=async function(set,col,tipo){
   else m.rotation.y=.6;
   m.scale.setScalar(SCALA[tipo]);
   sc.add(m);
-  if(set==="vetro"){const dietro=m.clone();dietro.material=m.material.clone();dietro.material.side=THREE.BackSide;sc.add(dietro)}
+  if(set!=="vetro"){renderer.render(sc,cam);return renderer.domElement.toDataURL("image/webp",.9)}
+  /* vetro: 1) colore con il fondale dello studio (serve alla rifrazione), 2) sagoma per la trasparenza */
+  sc.background=fondale();
   renderer.render(sc,cam);
-  return renderer.domElement.toDataURL("image/webp",.9);
+  const colore=document.createElement("canvas");colore.width=colore.height=LATO;colore.getContext("2d").drawImage(renderer.domElement,0,0);
+  const sag=new THREE.Scene();sag.background=new THREE.Color("#000");
+  const ms=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({color:"#fff"}));ms.rotation.copy(m.rotation);ms.scale.copy(m.scale);sag.add(ms);
+  renderer.render(sag,cam);
+  const c2=document.createElement("canvas");c2.width=c2.height=LATO;c2.getContext("2d").drawImage(renderer.domElement,0,0);
+  const a=colore.getContext("2d").getImageData(0,0,LATO,LATO),b=c2.getContext("2d").getImageData(0,0,LATO,LATO);
+  for(let i=0;i<a.data.length;i+=4)a.data[i+3]=b.data[i];
+  colore.getContext("2d").putImageData(a,0,0);
+  return colore.toDataURL("image/webp",.9);
 };
 window.pronto=true;

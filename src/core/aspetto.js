@@ -57,8 +57,8 @@ export function applicaAspetto(){
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
-  for(const c of ["w","b"]){const a=contorno(set[c],Ll,Ld),k=c==="w"?"aloneW":"aloneB";if(a)h.dataset[k]=a;else delete h.dataset[k]}
-  if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".035" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
+  for(const c of ["w","b"])for(const [q,L] of [["l",Ll],["d",Ld]]){const a=contorno(set[c],L),k="alone"+c.toUpperCase()+q;if(a)h.dataset[k]=a;else delete h.dataset[k]}
+  if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
 }
 export function impostaScacchiera(id){if(!SC[id])return;store.set("profilo.scacchiera",id);applicaAspetto()}
 export function impostaPezzi(id){if(!SET_PEZZI.some(s=>s[0]===id))return;store.set("profilo.pezzi",id);applicaAspetto()}

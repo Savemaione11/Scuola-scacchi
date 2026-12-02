@@ -12,7 +12,7 @@ export function svgPosizione(fen,ultima,orient="w",evid=null){
   const righe=fen.split(" ")[0].split("/");let h="";
   for(let r=0;r<8;r++){let c=0;for(const ch of righe[r]){if(/\d/.test(ch)){c+=+ch;continue}
     const x=orient==="w"?c:7-c,y=orient==="w"?r:7-r;
-    const col=ch===ch.toUpperCase()?"w":"b",al=typeof document!=="undefined"&&document.documentElement.dataset[col==="w"?"aloneW":"aloneB"];
+    const col=ch===ch.toUpperCase()?"w":"b",al=typeof document!=="undefined"&&document.documentElement.dataset["alone"+col.toUpperCase()+((x+y)%2?"d":"l")];
     h+=`<image href="${pezzoUrl(col,ch.toLowerCase())}" x="${x}" y="${y}" width="1" height="1"${al?` filter="url(#alone-${al})"`:""}/>`;c++}}
   /* stesse case lisce dell'altra scacchiera */
   let L="",D="",E="";

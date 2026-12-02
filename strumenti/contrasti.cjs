@@ -30,11 +30,10 @@ const SC=[...fs.readFileSync("src/core/aspetto.js","utf8").matchAll(/^\s*\["([a-
   let male=[],tot=0,corretti=0;
   for(const sc of SC)for(const s of SET)for(const c of ["w","b"]){
     const h=luce[s][c],Ll=lum(sc.l),Ld=lum(sc.d);
-    const an=contorno(h,Ll,Ld);const a=an==null?null:an==="scuro"?0:1;
-    tot++;if(an)corretti++;
-    const ok=siVede(h,Ll,a)&&siVede(h,Ld,a);
-    if(!ok)male.push(`${sc.nome} + ${s} ${c==="w"?"bianchi":"neri"} (contorno ${an})`);
+    tot++;let ok=true;const an=[];
+    for(const L of [Ll,Ld]){const x=contorno(h,L);an.push(x||"-");if(x)corretti++;if(!siVede(h,L,x==null?null:x==="scuro"?0:1))ok=false}
+    if(!ok)male.push(`${sc.nome} + ${s} ${c==="w"?"bianchi":"neri"} (contorno chiare/scure ${an.join("/")})`);
   }
-  console.log(`${tot} combinazioni (scacchiera × set × colore): contorno automatico su ${corretti}, illeggibili anche col contorno: ${male.length}`);
+  console.log(`${tot} combinazioni (scacchiera × set × colore): contorno automatico su ${corretti} tipi di casa, illeggibili anche col contorno: ${male.length}`);
   male.forEach(x=>console.log("  "+x));
 })();
