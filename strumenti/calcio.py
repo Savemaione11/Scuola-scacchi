@@ -167,10 +167,18 @@ def figura(t, kit, col):
     # scollo a V con il bordino
     h.append(f'<path d="M{cx - 2.8} {T + .1}L{cx} {T + 3.6}L{cx + 2.8} {T + .1}z" fill="{c}"/>'
              f'<path d="M{cx - 3.3} {T}L{cx} {T + 4}L{cx + 3.3} {T}" fill="none" stroke="{rif}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>')
+    if t == "K":  # fascia da capitano sul braccio sinistro, con la C
+        xa = cx - S + .1
+        h.append(f'<path d="M{xa - 1.1:.2f} {T + 7.4:.2f}L{xa + 3.1:.2f} {T + 7.9:.2f}L{xa + 2.9:.2f} {T + 11.1:.2f}L{xa - .6:.2f} {T + 10.6:.2f}z" fill="{rif}" stroke="{lin}" stroke-width=".8" stroke-linejoin="round"/>'
+                 f'<text x="{xa + 1:.2f}" y="{T + 10.2:.2f}" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="2.6" text-anchor="middle" fill="{fondo if fondo != rif else lin}">C</text>')
     if t == "R" and not righe:  # la Torre è una porta: rete leggera sulla maglia (non sulle righe)
         h.append(f'<g clip-path="url(#m)" stroke="{rif}" stroke-width=".45" opacity=".7">' + "".join(f'<path d="M{x} {T + 4}V{H}"/>' for x in (19.3, 22.5, 25.7))
                  + "".join(f'<path d="M15 {y}H30"/>' for y in (29.5, 32.5)) + "</g>")
     h.append(testa(t, c, lin))
+    if col == "b" and t != "P":  # teste nere: filo chiaro sui contorni e sulle linee interne, se no non si leggono (Saverio 02/12)
+        filo = testa(t, "none", "#d6d6d6").replace('stroke="none"', 'stroke="#d6d6d6"')
+        filo = re.sub(r'stroke-width="[0-9.]+"', 'stroke-width=".6"', filo)
+        h.append(f'<g opacity=".9">{filo}</g>')
     h.append("</svg>")
     return "".join(h)
 
