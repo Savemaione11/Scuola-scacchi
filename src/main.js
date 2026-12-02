@@ -120,7 +120,7 @@ function iconaTitolo(key,sub){
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
-    if(!h1.closest(".ahead,.lhead")&&!h1.querySelector(".h1-ic"))h1.insertAdjacentHTML("afterbegin",`<span class="h1-ic" data-area="${key}">${ICONE_LINEA[key]}</span>`);
+    if(!h1.closest(".ahead,.lhead,.pf-head")&&!h1.querySelector(".h1-ic"))h1.insertAdjacentHTML("afterbegin",`<span class="h1-ic" data-area="${key}">${ICONE_LINEA[key]}</span>`);
     return true;
   };
   if(metti())return;
