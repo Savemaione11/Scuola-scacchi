@@ -137,8 +137,6 @@ function scalaOggi(og){
   };
   fai();addEventListener("resize",fai);
 }
-/* punteggi dei sette livelli dei puzzle di posizione (allenamento/api.js) */
-const LIVELLI=[600,900,1100,1350,1650,1950,2250];
 
 /* Puzzle del giorno: in Oggi solo l'anteprima con lo stato e il tasto; si gioca in una finestra sopra la pagina
    (allenamento/giorno.js), con suoni, spiegazione a fine puzzle e lo stesso segno di «fatto» della pagina Allenati. */
@@ -148,14 +146,11 @@ async function puzzleDelGiorno(box){
   if(!vivo||!box.isConnected)return;
   if(!g){box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><p class="muted">Non disponibile. <a href="#allenamento">Puzzle</a></p>`;return}
   const turno=new Chess(g.pz.fen).turn();
-  /* difficoltà come caselline (le stesse del capitolo nel blocco blu): il livello viene dal punteggio del puzzle */
-  const liv=LIVELLI.indexOf(g.pz.r);
   /* chi muove (pallino pieno, come in Revisione) sta sulla riga del titolo; il tema del puzzle non si dice prima */
   box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2><span class="turn og-pzm" id="hmPm"></span></div>
    <div class="og-pzc">
     <div class="og-pzb" aria-hidden="true"><div class="boardbox" id="hmPb"></div></div>
     <div class="og-pzt">
-     ${liv>=0?`<span class="og-case og-pzl" title="Difficoltà ${liv+1} di ${LIVELLI.length}" role="img" aria-label="Difficoltà ${liv+1} di ${LIVELLI.length}">${LIVELLI.map((_,i)=>`<i${i<=liv?' class="on"':""}></i>`).join("")}</span>`:""}
      <p class="og-pzx" id="hmPx" hidden></p>
      <button type="button" class="btn pri" id="hmPg" aria-describedby="hmPm"></button>
     </div>
@@ -172,7 +167,7 @@ async function puzzleDelGiorno(box){
   const stato=()=>{
     const f=g.fatto,s=statoGiorno(g,turno);box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
     msg.innerHTML=!f?turnoHtml(turno):`<b class="pzg-stato ${s.cls}">${s.testo}</b>`;
-    tasto.textContent=f?"Rigioca":"Gioca";
+    tasto.textContent=f?"Mostra":"Gioca";
     /* dopo averlo giocato, accanto alla scacchiera c'è la spiegazione: prende lo spazio fino al tasto */
     spieg.hidden=!(f&&g.pz.spiegazione);
     if(!spieg.hidden){spieg.textContent=g.pz.spiegazione;spieg.title=g.pz.spiegazione;taglia()}

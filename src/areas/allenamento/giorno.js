@@ -4,6 +4,9 @@ import { giocaPuzzle } from './sessione.js';
 import { registra, TEMI } from './profilo.js';
 import { leggiProfilo, salvaProfilo } from './archivio.js';
 import { store } from '../../core/store.js';
+import { Chess } from 'chess.js';
+import { Board } from '../../core/board.js';
+import { it } from '../../core/notation.js';
 import './giorno.css';
 
 /* da chiamare nel `fine` di giocaPuzzle: il profilo conta solo il primo tentativo del giorno */
@@ -68,6 +71,13 @@ export function apriGiorno(g, { chiuso } = {}) {
   addEventListener('hashchange', chiudi);
   ov.addEventListener('pointerdown', e => { if (e.target === ov) chiudi(); });
   ov.querySelector('.pzg-x').onclick = chiudi;
+  /* già giocato oggi: non si rifà (niente punti né statistiche), si guarda la soluzione con la spiegazione intera */
+  if (g.fatto) {
+    ov.querySelector('[data-gturno]').remove();
+    ferma = mostraGiorno(ov.querySelector('[data-area]'), g, chiudi);
+    ov.querySelector('.pzg-x').focus({ preventScroll: true });
+    return chiudi;
+  }
   /* chi muove sta accanto al titolo della finestra, al posto di «Tocca a te» e della riga sotto la scacchiera */
   ferma = giocaPuzzle(ov.querySelector('[data-area]'), g.pz, {
     turno: ov.querySelector('[data-gturno]'),
@@ -81,4 +91,58 @@ export function apriGiorno(g, { chiuso } = {}) {
   });
   ov.querySelector('.pzg-x').focus({ preventScroll: true });
   return chiudi;
+}
+
+/* Puzzle del giorno già giocato: la scacchiera parte dalla posizione finale, le mosse della soluzione si sfogliano
+   (frecce, tasti ← → o tocco sulla mossa) e sotto c'è la spiegazione completa. Nulla viene registrato.
+   `chiudi` (facoltativa) aggiunge il tasto Chiudi. Restituisce la funzione che ferma i tasti freccia. */
+export function mostraGiorno(el, g, chiudi) {
+  const pz = g.pz, f = g.fatto || {};
+  const c = new Chess(pz.fen);
+  const lato = pz.orient || (pz.subito ? c.turn() : (c.turn() === 'w' ? 'b' : 'w'));
+  /* mosse in notazione italiana con il numero: «23… Dg3#» se la prima è del Nero */
+  let n = +pz.fen.split(' ')[5] || 1;
+  const mosse = [];
+  for (const u of pz.mosse) {
+    const t = c.turn(), m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
+    if (!m) break;
+    mosse.push({ san: it(m.san), num: t === 'w' ? `${n}.` : (mosse.length ? '' : `${n}…`), tua: t === lato });
+    if (t === 'b') n++;
+  }
+  const fine = mosse.length;
+  el.innerHTML = `<div class="lesson pz pzg-mostra"><div><div class="boardbox" data-b></div>
+    <div class="pzg-nav" role="group" aria-label="Sfoglia la soluzione">
+     <button type="button" class="btn" data-v="0" aria-label="Posizione iniziale">&#8676;</button>
+     <button type="button" class="btn" data-v="-1" aria-label="Mossa precedente">&larr;</button>
+     <button type="button" class="btn" data-v="1" aria-label="Mossa successiva">&rarr;</button>
+     <button type="button" class="btn" data-v="9" aria-label="Posizione finale">&#8677;</button></div></div>
+    <div class="panel"><span class="kind">${new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' })}</span>
+    <h2 class="pzg-stato ${f.ok ? 'ok' : 'ko'}">${f.ok ? 'Risolto' : 'Da rivedere'}</h2>
+    <p class="pzg-sol"><b>Soluzione</b> ${mosse.map((m, i) => `<button type="button" class="pzg-mv${m.tua ? ' tua' : ''}" data-i="${i + 1}">${m.num ? `<span>${m.num}</span>` : ''}${m.san}</button>`).join(' ')}</p>
+    ${pz.spiegazione ? `<div class="fb info"><b>${pz.titolo || 'Perché'}</b><br>${pz.spiegazione}</div>` : ''}
+    <p class="pzg-nota">Il puzzle di oggi l'hai già giocato: domani ne arriva un altro.</p>
+    <div class="actions"><a class="btn pri" href="#allenamento/allenati">Altri puzzle &rarr;</a>${chiudi ? '<button type="button" class="btn" data-chiudi>Chiudi</button>' : ''}</div></div></div>`;
+  const q = s => el.querySelector(s);
+  const board = new Board(q('[data-b]'), { fen: pz.fen, orient: lato });
+  board.interactive = false;
+  let k = -1;
+  const vai = i => {
+    i = Math.max(0, Math.min(fine, i)); if (i === k) return; k = i;
+    const b = new Chess(pz.fen); let m = null;
+    for (let j = 0; j < i; j++) { const u = pz.mosse[j]; m = b.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); }
+    board.game = b; board.last = m ? [m.from, m.to] : null; board.render();
+    el.querySelectorAll('.pzg-mv').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+    el.querySelectorAll('.pzg-nav [data-v]').forEach(x => { const v = +x.dataset.v; x.disabled = v <= 0 ? i === 0 : i === fine; });
+  };
+  el.querySelectorAll('.pzg-nav [data-v]').forEach(x => x.onclick = () => { const v = +x.dataset.v; vai(v === 0 ? 0 : v === 9 ? fine : k + v); });
+  el.querySelectorAll('.pzg-mv').forEach(x => x.onclick = () => vai(+x.dataset.i));
+  if (chiudi) q('[data-chiudi]').onclick = chiudi;
+  const tasto = e => {
+    if (!el.isConnected) { removeEventListener('keydown', tasto); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); vai(k - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); vai(k + 1); }
+  };
+  addEventListener('keydown', tasto);
+  vai(fine);
+  return () => removeEventListener('keydown', tasto);
 }
