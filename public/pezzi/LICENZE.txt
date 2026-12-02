@@ -16,12 +16,14 @@ letter          Lettere         usolando                                 AGPL v3
 
 legno, avorio, marmo, metallo, vetro: pezzi Staunton modellati in 3D e resi in immagini .webp
 da strumenti/pezzi3d/ (three.js, MIT); modelli, trame e immagini fatti per Chess.o, GPL v3 come il progetto.
-napoli, roma, juve, milan, inter: campioncini disegnati per Chess.o da strumenti/calcio.py; il copricapo del Cavallo
-è la testa del Cavallo Classico di Colin M.L. Burnett (GPL v2 o successiva), quindi i set restano GPL v2 o successiva.
-Solo colori ispirati alle squadre: nessuno stemma, logo o marchio.
+napoli, roma, juve, milan, inter: i pezzi Classico di Colin M.L. Burnett (GPL v2 o successiva) ridisegnati a fumetto
+con i colori delle squadre da strumenti/calcio.py; restano GPL v2 o successiva.
+Gli stemmi in public/scacchiere/stemma-*.png sono marchi delle rispettive squadre (SSC Napoli, AS Roma,
+Juventus FC, AC Milan, FC Internazionale Milano): NON sono coperti da licenza libera, sono usati solo come
+decorazione in un'app personale e gratuita, senza alcun legame con le squadre.
 Le trame delle scacchiere (public/scacchiere/) sono generate da strumenti/scacchiere.py (GPL v3 come il progetto).
 
 Testi delle licenze: https://www.gnu.org/licenses/ , https://www.apache.org/licenses/LICENSE-2.0 ,
 https://opensource.org/license/mit , https://creativecommons.org/publicdomain/zero/1.0/ ,
 https://creativecommons.org/licenses/by/4.0/
-I file dei set presi da lichess non sono stati modificati (nei set «calcio» si usa una parte modificata del Cavallo Classico).
+I file dei set presi da lichess non sono stati modificati (i set «calcio» sono versioni ridisegnate del Classico).

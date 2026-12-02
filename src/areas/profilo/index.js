@@ -198,8 +198,8 @@ function aspetto(){
 function stemmaRiga(sc){
   const mio=A.stemmaMio(sc);
   return `<h3>Stemma sulla scacchiera</h3>
-    <div class="pf-row"><label class="btn pf-file">${mio?"Cambia il logo":"Metti il logo della tua squadra"}<input type="file" id="asStF" accept="image/*"></label>${mio?`<button type="button" class="btn" id="asStNo">Togli il logo</button>`:""}</div>
-    <p class="muted pf-small">Compare molto sfumato al centro di questa scacchiera, senza sfondo. Resta solo su questo dispositivo: gli stemmi veri sono marchi delle squadre e non possono stare nell'app pubblica${A.CALCIO.has(sc)?", per questo di base c'è un nostro scudo con il pallone":""}.</p>`;
+    <div class="pf-row"><label class="btn pf-file">${mio?"Cambia il logo":A.CALCIO.has(sc)?"Metti un altro logo":"Metti il logo della tua squadra"}<input type="file" id="asStF" accept="image/*"></label>${mio?`<button type="button" class="btn" id="asStNo">Togli il logo</button>`:""}</div>
+    <p class="muted pf-small">Compare molto sfumato al centro di questa scacchiera, senza sfondo. ${A.CALCIO.has(sc)?"Di base c'è lo stemma della squadra; puoi metterne un altro: ":""}il logo che carichi resta solo su questo dispositivo.</p>`;
 }
 function legaStemma(){
   const sc=A.scacchiera(),f=el.querySelector("#asStF"),no=el.querySelector("#asStNo");

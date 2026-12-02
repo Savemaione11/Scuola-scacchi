@@ -68,12 +68,12 @@ export function applicaAspetto(){
   for(const c of ["w","b"])for(const [q,L] of [["l",Ll],["d",Ld]]){const a=contorno(set[c],L),k="alone"+c.toUpperCase()+q;if(a)h.dataset[k]=a;else delete h.dataset[k]}
   if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
 }
-/* Stemmi: per le scacchiere Calcio c'è un simbolo nostro (scudo con pallone, public/scacchiere/stemma-<id>.svg).
-   Gli stemmi veri delle squadre sono marchi e non possono stare nel repository pubblico: ognuno può caricare
-   il suo logo, che resta SOLO su questo dispositivo (chiave «dispositivo.stemma.<scacchiera>»), con lo sfondo tolto. */
+/* Stemmi: le scacchiere Calcio mostrano lo stemma della squadra (public/scacchiere/stemma-<id>.png, sfondo tolto;
+   sono marchi delle squadre, messi su scelta di Saverio). Su qualunque scacchiera si può caricare un logo proprio,
+   che resta SOLO su questo dispositivo (chiave «dispositivo.stemma.<scacchiera>»), con lo sfondo tolto. */
 export const CALCIO=new Set(SCACCHIERE.filter(s=>s[4]==="Calcio").map(s=>s[0]));
 export const stemmaMio=id=>{try{return localStorage.getItem("dispositivo.stemma."+id)||""}catch(e){return ""}};
-export function stemma(id){const m=stemmaMio(id);if(m)return m;return CALCIO.has(id)?new URL(`scacchiere/stemma-${id}.svg`,document.baseURI).href:""}
+export function stemma(id){const m=stemmaMio(id);if(m)return m;return CALCIO.has(id)?new URL(`scacchiere/stemma-${id}.png`,document.baseURI).href:""}
 export function togliStemma(id){try{localStorage.removeItem("dispositivo.stemma."+id)}catch(e){}applicaAspetto()}
 export function salvaStemma(file,id){
   return new Promise((ok,no)=>{
