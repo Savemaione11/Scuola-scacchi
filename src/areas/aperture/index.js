@@ -12,6 +12,7 @@ import {scelta,impostaScelta} from "../../core/menu.js";
 import * as R from "./repertorio.js";
 import * as S from "./srs.js";
 import {giocaPosizione,Motore} from "../gioca/api.js";
+import {frecce} from "../../core/frecce.js";
 
 const BASE=import.meta.env.BASE_URL;
 let el=null,timers=[],keyH=null,schedeCache=null,motore=null;
@@ -118,7 +119,7 @@ function vistaEsplora(box,cat,arg){
   }
   let orient=stato.orient;
   box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div>
-     <div class="underboard"><span class="turn" id="turn"></span><span class="ap-nav"><button class="btn" id="pb" aria-label="Mossa indietro">&larr;</button><span class="ap-host"><button class="btn" id="mn" aria-label="Altre azioni">&#8943;</button></span></span></div></div>
+     <div class="underboard">${frecce({attr:{ini:'id="pi"',ind:'id="pb"',av:'id="pa"',fine:'id="pf"'}})}<span class="turn" id="turn"></span><span class="ap-host"><button class="btn ap-mn" id="mn" aria-label="Altre azioni">&#8943;</button></span></div></div>
    <div class="panel">
      <input class="ap-cerca" id="q" type="search" placeholder="Cerca un'apertura: siciliana, najdorf, B90, gambetto…" autocomplete="off">
      <div class="ap-ris" id="ris"></div>
@@ -127,8 +128,13 @@ function vistaEsplora(box,cat,arg){
   const board=new Board(box.querySelector("#bd"),{orient});
   board.interactive=true;
   board.onMove=(from,to)=>{const g=replay(mosse).g;const m=g.move({from,to,promotion:"q"});if(m){mosse=[...mosse,m.san];draw()}};
+  /* la linea più lunga vista: le frecce → e ⇥ rimettono le mosse tolte con ← e ⇤ */
+  let lunga=[...mosse];
   function draw(){
     store.set("aperture.esplora",{mosse,orient});
+    if(mosse.some((x,i)=>x!==lunga[i]))lunga=[...mosse];
+    box.querySelector("#pi").disabled=box.querySelector("#pb").disabled=!mosse.length;
+    box.querySelector("#pa").disabled=box.querySelector("#pf").disabled=mosse.length>=lunga.length;
     const {g,last}=replay(mosse);
     board.orient=orient;board.setFen(g.fen());board.last=last;board.render();
     box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> Tocca al ${g.turn()==="w"?"Bianco":"Nero"}`;
@@ -155,9 +161,12 @@ function vistaEsplora(box,cat,arg){
     const add=col=>{const rep=R.leggi();const r=R.aggiungi(rep,{colore:col,mosse,nome:v?v.it:""});esito(box.querySelector("#fb"),r,rep,col,mosse,v?v.it:"")};
     menu(box.querySelector("#rp"),[{t:"Nei preferiti del Bianco",f:()=>add("w")},{t:"Nei preferiti del Nero",f:()=>add("b")}]);
   }
+  box.querySelector("#pi").onclick=()=>{mosse=[];draw()};
   box.querySelector("#pb").onclick=()=>{mosse=mosse.slice(0,-1);draw()};
-  menu(box.querySelector("#mn"),[{t:"Torna all'inizio",f:()=>{mosse=[];draw()}},{t:"Capovolgi la scacchiera",f:()=>{orient=orient==="w"?"b":"w";draw()}}]);
-  keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"&&mosse.length){mosse=mosse.slice(0,-1);draw()}};
+  box.querySelector("#pa").onclick=()=>{mosse=lunga.slice(0,mosse.length+1);draw()};
+  box.querySelector("#pf").onclick=()=>{mosse=[...lunga];draw()};
+  menu(box.querySelector("#mn"),[{t:"Capovolgi la scacchiera",f:()=>{orient=orient==="w"?"b":"w";draw()}}]);
+  keyH=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"&&mosse.length){mosse=mosse.slice(0,-1);draw()}else if(e.key==="ArrowRight"&&mosse.length<lunga.length){mosse=lunga.slice(0,mosse.length+1);draw()}};
   window.addEventListener("keydown",keyH);
   const q=box.querySelector("#q"),ris=box.querySelector("#ris");
   q.oninput=()=>{const l=cerca(cat,q.value,10);

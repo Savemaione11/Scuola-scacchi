@@ -29,9 +29,6 @@ html.pzg-aperta{overflow:hidden}
 .pzg-stato.ok,html body .al-wrap .al-giorno small.pzg-stato.ok{color:var(--ok);font-weight:700}
 .pzg-stato.ko,html body .al-wrap .al-giorno small.pzg-stato.ko{color:var(--bad);font-weight:700}
 /* puzzle già giocato: soluzione da sfogliare e spiegazione intera (mostraGiorno) */
-.pzg-nav{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.pzg-nav .btn{min-width:56px;min-height:44px;padding-inline:12px;line-height:1;display:inline-grid;place-items:center}
-.pzg-nav .btn:disabled{opacity:.45;cursor:default}
 .pzg-sol{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0 0 12px}
 .pzg-sol>b{margin-right:6px}
 .pzg-mv{font:inherit;font-weight:700;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:3px 9px;cursor:pointer}
@@ -45,6 +42,5 @@ html.pzg-aperta{overflow:hidden}
 /* telefono: scacchiera, frecce, soluzione e spiegazione in una schermata senza scorrere */
 @media (max-width:900px){
   html body .lesson.pz.pzg-mostra{--pzb:min(100vw,calc(100dvh - 310px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
-  .pzg-mostra .pzg-nav{margin-top:8px}
   .pzg-mostra .pzg-sol{margin-bottom:8px}
 }
