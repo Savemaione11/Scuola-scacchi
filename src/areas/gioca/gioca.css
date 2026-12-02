@@ -221,8 +221,8 @@
 /* ---- Revisione partita: barra da trascinare, pannello ridotto con le parti secondarie a comparsa ---- */
 .gioca .rv-scrub{position:relative;max-width:560px;margin-top:10px;touch-action:pan-y;overscroll-behavior-x:contain;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .gioca .rv-scrub .grafico{margin:0;cursor:inherit;pointer-events:none}
-/* area di tocco più larga della barra: il pallino fermo all'inizio (o alla fine) si prende anche toccando poco fuori */
-.gioca .rv-scrub::before{content:"";position:absolute;top:-6px;bottom:-6px;left:-22px;right:-14px}
+/* presa più larga della barra: un tocco poco a sinistra del pallino fermo all'inizio (o a destra della fine) lo prende lo stesso */
+.gioca .rv-scrub::before{content:"";position:absolute;inset:-4px -14px -10px -28px} /* a destra solo 14px: di più allargava la pagina sul telefono */
 .gioca .rv-cur{position:absolute;top:1px;bottom:1px;left:0;width:3px;margin-left:-1.5px;background:var(--sec,var(--accent));border-radius:2px;pointer-events:none;transition:left .22s cubic-bezier(.23,1,.32,1)}
 .gioca .rv-cur::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--sec,var(--accent));box-shadow:0 0 0 2px var(--surface)}
 .gioca .rv-scrub.tira .rv-cur{transition:none}
