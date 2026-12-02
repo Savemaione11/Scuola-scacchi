@@ -191,6 +191,13 @@
 @media (min-width:861px){
   .gioca.rev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   .gioca.rev>h1{grid-column:1/-1;margin-bottom:0}
+  /* «Le tue partite» finisce sempre alla stessa altezza della colonna di destra: l'elenco non spinge
+     la riga (contain:size), riempie lo spazio rimasto e, se le partite sono tante, scorre dentro il riquadro */
+  .gioca.rev{align-items:stretch}
+  .gioca.rev .rev-col:first-of-type{display:flex;flex-direction:column}
+  .gioca.rev #tuePanel{flex:1;display:flex;flex-direction:column;min-height:0}
+  .gioca.rev #tue{flex:1 1 0;min-height:250px;contain:size;overflow-y:auto;align-content:start;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin-right:-6px;padding-right:6px}
+  .gioca.rev #tuePanel>.actions{margin-top:auto;padding-top:12px}
 }
 @media (max-width:860px){.gioca.rev .rev-col+.rev-col{margin-top:16px}}
 
