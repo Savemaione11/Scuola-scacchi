@@ -65,7 +65,13 @@ export async function caricaTema(tema, vicino = 1500, base = BASE()) {
 }
 
 /* Indice dei temi effettivamente presenti: { tema: quantità } */
-export async function caricaIndice(base = BASE()) {
+/* Si scarica una volta sola per sessione: aprendo di nuovo Allenati la pagina si disegna subito, senza attese. */
+const indici = new Map();
+export function caricaIndice(base = BASE()) {
+  if (!indici.has(base)) indici.set(base, leggiIndice(base).then(i => { if (!Object.keys(i).length) indici.delete(base); return i; }));
+  return indici.get(base).then(i => ({ ...i }));
+}
+async function leggiIndice(base) {
   let idx = {};
   try { const r = await fetch(base + 'indice.json'); idx = r.ok ? await r.json() : {}; } catch (e) { idx = {}; }
   try { const p = await caricaPosizioni(); for (const [t, a] of Object.entries(p)) idx[t] = (idx[t] || 0) + a.length; } catch (e) { /* solo i puzzle */ }

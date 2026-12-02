@@ -16,6 +16,9 @@ import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
+import { Chess } from 'chess.js';
+import { Board } from '../../core/board.js';
+import { pezzoUrl } from '../../core/pezzi.js';
 import { chiudiGiorno, apriGiorno, mostraGiorno, chiudiConIndietro, statoGiorno, seguiGiorno, turnoHtml } from './giorno.js';
 import { CATEGORIE, ESERCIZI, PUZZLE, indietroHtml, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
@@ -68,7 +71,7 @@ export function mount(el, ctx) {
   el.innerHTML = `<div class="al-shell" data-sez="${sez || 'riepilogo'}"><div class="al-main"${col ? ` style="--accent:${col};--accent-soft:color-mix(in srgb,${col} 16%,transparent);--sq-hl:color-mix(in srgb,${col} 60%,transparent)"` : ''}></div></div>`;
   pagina(el.querySelector('.al-main'), sub);
 }
-export function unmount() { stop(); radice = null; }
+export function unmount() { stop(); radice = null; setTimeout(prepara, 300); }
 
 function pagina(main, sub) {
   const [a, b, c] = sub.split('/');
@@ -245,8 +248,11 @@ function apriTemi(barre) {
   ov.querySelector('.pzg-x').focus({ preventScroll: true });
 }
 async function riepilogo(main) {
-  const p = leggiProfilo(), indice = await caricaIndice();
+  /* la pagina si disegna tutta insieme, scacchiere comprese: i dati sono quasi sempre già pronti (prepara());
+     se la rete è lenta si aspetta poco e poi si disegna lo stesso, con la scacchiera vuota al suo posto */
+  const [indice, pz, g] = await Promise.all([caricaIndice(), entro(calcolaPrimo()), entro(puzzleDelGiorno())]);
   if (!vivo(main)) return;
+  const p = leggiProfilo();
   const fatto = archivio.get('ingresso', null), conta = contaRipassi();
   const oggiN = p.storia.filter(([t]) => new Date(t).toDateString() === new Date().toDateString()).length;
   const tile = c => {
@@ -270,7 +276,7 @@ async function riepilogo(main) {
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
     <div class="al-eroe">
       <div class="al-card al-big-c">
-        <div class="al-eroe-b" aria-hidden="true" hidden><div data-eroe></div></div>
+        <div class="al-eroe-b" aria-hidden="true"${pz ? '' : ' hidden'}><div data-eroe></div></div>
         <h2>Tutti i temi</h2>
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-dx">
@@ -300,60 +306,86 @@ async function riepilogo(main) {
     t.toggleAttribute('data-su', r.bottom + h > innerHeight - 8 && r.top - h > 8);
   }));
   const bt = main.querySelector('[data-temi]'); if (bt) bt.onclick = () => apriTemi(barre);
-  anteprimaEroe(main);
-  puzzleDelGiorno().then(g => {
-    const a = main.querySelector('[data-giorno]');
-    if (!a || !vivo(a)) return;
-    if (!g) { a.remove(); return; }
-    import('../../core/board.js').then(({ Board }) => {
-      if (!a.isConnected) return;
-      const turno = g.pz.fen.split(' ')[1], txt = a.querySelector('[data-gtxt]');
-      /* come in Oggi: stessa scacchiera vera (pezzi, scacchiera, campo e contorni scelti in Impostazioni);
-         risolto (o visto) oggi, l'anteprima mostra la posizione dopo la mossa giusta */
-      const disegna = () => {
-        const box = a.querySelector('.al-giorno-b');
-        box.innerHTML = '<div class="boardbox"></div>';
-        const b = new Board(box.firstChild, { fen: g.pz.fen, orient: turno });
-        const u = !g.pz.subito || g.fatto ? g.pz.mosse[0] : null;
-        if (u) { const m = b.game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); if (m) b.last = [m.from, m.to]; }
-        b.interactive = false; b.render();
-        const s = statoGiorno(g, turno);
-        if (g.fatto) { txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls; } else { txt.innerHTML = turnoHtml(turno); txt.className = 'turn'; }
-      };
-      disegna();
-      seguiGiorno(a, g, disegna);
-      /* si gioca nella stessa finestra di Oggi: chiusa, il riquadro è già aggiornato */
-      a.addEventListener('click', e => {
-        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); apriGiorno(g);
-      });
-    });
+  disegnaEroe(main, pz === ASPETTA ? null : pz);
+  if (pz === ASPETTA) anteprimaEroe(main);
+  if (g === ASPETTA) puzzleDelGiorno().then(x => vivo(main) && mettiGiorno(main, x)); else mettiGiorno(main, g);
+}
+
+/* Riquadro del Puzzle del giorno, come in Oggi: stessa scacchiera vera (pezzi, scacchiera, campo e contorni scelti
+   in Impostazioni); risolto (o visto) oggi, l'anteprima mostra la posizione dopo la mossa giusta. */
+function mettiGiorno(main, g) {
+  const a = main.querySelector('[data-giorno]');
+  if (!a || !vivo(a)) return;
+  if (!g) { a.remove(); return; }
+  const turno = g.pz.fen.split(' ')[1], txt = a.querySelector('[data-gtxt]');
+  const disegna = () => {
+    const box = a.querySelector('.al-giorno-b');
+    box.innerHTML = '<div class="boardbox"></div>';
+    const b = new Board(box.firstChild, { fen: g.pz.fen, orient: turno });
+    const u = !g.pz.subito || g.fatto ? g.pz.mosse[0] : null;
+    if (u) { const m = b.game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); if (m) b.last = [m.from, m.to]; }
+    b.interactive = false; b.render();
+    const s = statoGiorno(g, turno);
+    if (g.fatto) { txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls; } else { txt.innerHTML = turnoHtml(turno); txt.className = 'turn'; }
+  };
+  disegna();
+  seguiGiorno(a, g, disegna);
+  /* si gioca nella stessa finestra di Oggi: chiusa, il riquadro è già aggiornato */
+  a.addEventListener('click', e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); apriGiorno(g);
   });
 }
 
 /* La scacchiera del blocco «Tutti i temi»: è davvero il primo puzzle che parte con «Inizia»
-   (scelto come in sessioneUI e tenuto in «primo»), mostrato dopo la mossa dell'avversario, dal lato di chi risolve. */
-let primo = null;
-async function anteprimaEroe(main) {
+   (scelto come in sessioneUI e tenuto in «primo»), mostrato dopo la mossa dell'avversario, dal lato di chi risolve.
+   La scelta si fa una volta sola per stato del giocatore (difficoltà, puzzle visti, partite): così si può preparare
+   in anticipo (prepara(), all'avvio dell'app e uscendo da Allenati) e la pagina la trova già pronta. */
+let primo = null, scelta = null;
+function calcolaPrimo() {
+  const sfida = +archivio.get('sfida', 0), visti = leggiVisti(), p = leggiProfilo();
+  const k = `${sfida}|${visti.length}|${visti[visti.length - 1] || ''}|${p.storia.length}`;
+  if (!scelta || scelta.k !== k) {
+    const pr = (async () => {
+      const indice = await caricaIndice();
+      const disp = Object.keys(indice).filter(t => TEMI[t]);
+      return disp.length ? await prossimoPuzzle(p, scegliTema(p, disp) || disp[0], visti, undefined, sfida) : null;
+    })().catch(() => null);
+    scelta = { k, pr: pr.then(pz => (pz ? { pz, sfida } : null)) };
+    pr.catch(() => { if (scelta && scelta.k === k) scelta = null; });
+  }
+  return scelta.pr;
+}
+/* attesa massima per i dati prima di disegnare comunque la pagina */
+const ASPETTA = Symbol('aspetta');
+const entro = (pr, ms = 600) => Promise.race([pr, new Promise(r => setTimeout(() => r(ASPETTA), ms))]);
+
+/* Prepara i dati della pagina Allenati prima che la si apra: primo puzzle, puzzle del giorno, immagini dei pezzi. */
+export function prepara() {
+  calcolaPrimo().catch(() => {});
+  puzzleDelGiorno().catch(() => {});
+  try { for (const c of 'wb') for (const t of 'kqrbnp') { const u = pezzoUrl(c, t); if (!u.startsWith('data:')) new Image().src = u; } } catch (e) { /* solo un aiuto */ }
+}
+
+/* disegna la scacchiera del blocco: con x = null la scacchiera vuota (lo spazio resta lo stesso, niente salti) */
+function disegnaEroe(main, x) {
   const a = main.querySelector('.al-eroe-b'), box = a && a.querySelector('[data-eroe]');
   if (!box) return;
-  const sfida = +archivio.get('sfida', 0), turno = ++anteprimaEroe.n;
-  let pz = null;
-  try {
-    const p = leggiProfilo(), indice = await caricaIndice();
-    const disp = Object.keys(indice).filter(t => TEMI[t]);
-    if (disp.length) pz = await prossimoPuzzle(p, scegliTema(p, disp) || disp[0], leggiVisti(), undefined, sfida);
-  } catch (e) { pz = null; }
-  if (!vivo(box) || turno !== anteprimaEroe.n) return;
-  if (!pz) { primo = null; a.hidden = true; return; }
-  primo = { pz, sfida };
-  const [{ Chess }, { Board }] = await Promise.all([import('chess.js'), import('../../core/board.js')]);
-  if (!vivo(box) || turno !== anteprimaEroe.n) return;
-  const g = new Chess(pz.fen); let last = null;
-  if (!pz.subito) { const m = pz.mosse[0]; const x = g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); if (x) last = [x.from, x.to]; }
+  primo = x;
+  if (x === null && !a.hidden) { box.innerHTML = ''; box.className = 'boardbox'; const b = new Board(box, { fen: '8/8/8/8/8/8/8/8 w - - 0 1' }); b.interactive = false; b.render(); return; }
+  if (!x) { a.hidden = true; return; }
+  const { pz } = x, g = new Chess(pz.fen); let last = null;
+  if (!pz.subito) { const m = pz.mosse[0]; const y = g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); if (y) last = [y.from, y.to]; }
   box.innerHTML = ''; box.className = 'boardbox';
   const b = new Board(box, { fen: g.fen(), orient: g.turn() }); b.last = last; b.interactive = false; b.render();
   a.hidden = false;
+}
+/* al cambio di difficoltà (o se i dati arrivano tardi) */
+async function anteprimaEroe(main) {
+  const turno = ++anteprimaEroe.n;
+  const x = await calcolaPrimo();
+  if (!vivo(main) || turno !== anteprimaEroe.n) return;
+  disegnaEroe(main, x || false);
 }
 anteprimaEroe.n = 0;
 
