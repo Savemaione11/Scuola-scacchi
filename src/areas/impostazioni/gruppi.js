@@ -57,14 +57,20 @@ export function impostazioniHtml(g){
    <div class="im-corpo"><a class="im-su" href="#impostazioni">‹ Impostazioni</a><h2>${titolo}</h2>${CORPI[cur]()}</div></div>`;
 }
 
+/* nome sotto la miniatura senza ripetere il gruppo («Marmo › Verde», non «Marmo › Marmo verde») */
+const BREVE={marmo:"Bianco e nero",marmoverde:"Verde",marmorosa:"Rosso",torneo:"Da torneo",biliardo:"Verde",panno:"Blu"};
 const FEN_PROVA="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4";
 const CORPI={
   scacchiera(){
     const sc=A.scacchiera(),pz=setPezzi();
     const quadri=(l,d)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/></svg>`;
-    const gruppi=(voci,gi,html)=>{let c=null;return voci.map(x=>{const t=x[gi]!==c?`<span class="as-gr">${esc(x[gi])}</span>`:"";c=x[gi];return t+html(x)}).join("")};
-    const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(nome)}</span></button>`);
-    const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
+    /* una riga per gruppo: nome del gruppo a sinistra, miniature piccole tutte della stessa misura col nome intero sotto */
+    /* i gruppi corti stanno affiancati sulla stessa riga (stesse colonne): l'ordine mette vicini quelli che insieme fanno una riga piena */
+    const gruppi=(voci,gi,html,ordine=[])=>{const g=[];for(const x of voci){if(!g.length||g[g.length-1][0]!==x[gi])g.push([x[gi],[]]);g[g.length-1][1].push(x)}
+      const pos=n=>{const i=ordine.indexOf(n);return i<0?99:i};g.sort((a,b)=>pos(a[0])-pos(b[0]));
+      return g.map(([n,xs])=>`<div class="as-g" role="group" aria-label="${esc(n)}" style="--n:${xs.length}"><span class="as-gr" aria-hidden="true">${esc(n)}</span><div class="as-row">${xs.map(html).join("")}</div></div>`).join("")};
+    const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}" title="${esc(nome)}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(BREVE[id]||nome)}</span></button>`,["Legno","Marmo","Vetro e metallo","Pietra","Carta","Panno e vinile","Calcio","Tinta unita"]);
+    const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o as-op" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
     return `<div class="as">
      <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div></div>
      <div class="as-opz">

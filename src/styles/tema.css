@@ -1138,7 +1138,7 @@ a.btn,a.btn:hover{text-decoration:none}
   .pf-box h3{font-size:var(--m-h3)!important;margin-top:0!important}
   /* scacchiere e pezzi: il nome va a capo invece di tagliarsi («Acero e n…») */
   .as-o span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;hyphens:auto}
-  .as-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+  .as-av.as-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
   /* partita: le opzioni sotto la scacchiera si toccano bene (caselle 18px, riga 36px) */
   .gioca .opz label{display:inline-flex;align-items:center;gap:8px;min-height:36px}
   .gioca .opz input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--accent)}

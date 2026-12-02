@@ -216,3 +216,26 @@
 .pf-alt>summary{cursor:pointer;list-style-position:inside}
 .pf-alt[open]>summary{margin-bottom:8px}
 .pf-nudge.pf-corto{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px}
+
+/* Scacchiera e pezzi compatti (02/12): miniature piccole tutte larghe e alte uguali, col nome intero sotto (fino a due righe).
+   Le colonne sono le stesse per tutta la scelta (--col per riga, larghezza --t): i gruppi corti si affiancano sulla stessa
+   riga restando incolonnati, quelli lunghi vanno a capo. Nome del gruppo sopra le sue miniature. */
+.as-opz{container-type:inline-size}
+.as-opz .as-grid.as-sc,.as-opz .as-grid.as-pz{--col:4;--gap:8px;--t:calc((100cqw - (var(--col) - 1)*var(--gap))/var(--col));display:flex;flex-wrap:wrap;gap:10px var(--gap)}
+@container (min-width:400px){.as-opz .as-grid.as-sc,.as-opz .as-grid.as-pz{--col:5}}
+.as-g{--k1:min(var(--n),var(--col));width:calc(var(--k1)*var(--t) + (var(--k1) - 1)*var(--gap));display:flex;flex-direction:column;gap:5px;min-width:0}
+.as-g .as-gr{grid-column:auto;margin:0;font-size:var(--fs-s);font-weight:700;color:var(--muted);line-height:1.2;white-space:nowrap}
+.as-row{display:grid;grid-template-columns:repeat(var(--k1),var(--t));gap:var(--gap)}
+.as-opz .as-o{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px 4px;border-radius:8px;min-width:0}
+.as-opz .as-o svg,.as-opz .as-o .as-tw,.as-opz .as-o .as-tm{width:36px;height:36px;border-radius:5px;flex:none}
+.as-opz .as-o .as-tm{aspect-ratio:auto}
+.as-opz .as-pp{width:60px;height:30px;grid-template-columns:repeat(2,1fr);border-radius:5px;margin:3px 0;flex:none}
+.as-opz .as-pp i{background-size:90%}
+.as-opz .as-o>span:last-child{width:100%;min-height:2.4em;display:flex;align-items:flex-start;justify-content:center;text-align:center;
+  font-size:calc(13px*var(--k,1));line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;hyphens:manual}
+/* anteprima più piccola su PC: la scelta ha più colonne */
+@media (min-width:1100px){.im .as{grid-template-columns:minmax(0,520px) 220px;justify-content:start}.im .as-b{max-width:220px}}
+@media (max-width:520px){.as-b{max-width:240px}}
+/* a 4 colonne (telefono) Vetro e metallo va accanto a Carta: Pietra passa prima */
+@container (max-width:399px){.as-opz .as-sc>.as-g:nth-child(n+3){order:2}.as-opz .as-sc>.as-g:nth-child(4){order:1}}
+@container (max-width:330px){.as-opz .as-o>span:last-child{font-size:calc(12px*var(--k,1));letter-spacing:-.1px}}
