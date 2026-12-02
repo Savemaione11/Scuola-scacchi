@@ -331,6 +331,13 @@
 .gioca .g-cest{color:var(--bad);padding:0;width:40px;min-width:40px;min-height:40px;justify-content:center}
 .gioca .g-cest:hover,.gioca .g-cest:focus-visible{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 .gioca .g-cest svg{display:block}
+/* «Rivedi»: su PC la scritta, sul telefono solo l'occhio (stessa misura del cestino) */
+.gioca .g-riv svg{display:none}
+@media (max-width:640px){
+  .gioca .g-riv{padding:0;width:40px;min-width:40px;min-height:40px;justify-content:center}
+  .gioca .g-riv svg{display:block}
+  .gioca .g-riv>span{display:none}
+}
 .g-pal{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);margin-right:6px;vertical-align:1px}
 .g-pal-w{background:var(--pal-w);border:1.5px solid var(--pal-w-bordo)} .g-pal-b{background:var(--pal-b);border:1.5px solid var(--pal-b-bordo)}
 

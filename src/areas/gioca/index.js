@@ -351,7 +351,7 @@ function legaTuePartite() {
 function voce(p) {
   const rev = revisioni()[p.id], mio = p.mio || indovinaColore(p), cl = esitoClasse({ ...p, mio });
   // riga verde, rossa o grigia secondo il risultato per te (o per l'account cercato): allora il punteggio non serve
-  return `<div class="voce${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+  return `<div class="voce g-pt${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small><span class="g-orig">${esc(p.origine || "")}</span>${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn g-riv" data-riv="${esc(p.id)}" aria-label="Rivedi ${esc(p.bianco)} – ${esc(p.nero)}" title="Rivedi">${OCCHIO}<span>Rivedi</span></button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
 }
 /* Nelle liste prima il giocatore di riferimento (tu o l'account cercato), con il pallino del suo colore;
    dentro la partita resta Bianco – Nero. */
@@ -360,6 +360,8 @@ function chiGioca(p, mio) {
   const [a, b] = mio === "w" ? [p.bianco, p.nero] : [p.nero, p.bianco];
   return `<i class="g-pal g-pal-${mio}" title="${mio === "w" ? "Bianco" : "Nero"}" aria-label="${mio === "w" ? "col Bianco" : "col Nero"}" role="img"></i>${esc(a)} – ${esc(b)}`;
 }
+/* Occhio (Lucide «eye», ISC): sul telefono sostituisce la scritta «Rivedi», così i nomi stanno in una riga */
+const OCCHIO = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>`;
 const CESTINO = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
 /* Elimina una partita da Le tue partite, con la sua revisione e gli esercizi nati dai suoi errori.
    L'id resta in «gioca.esclusi»: Sincronizza non la riscarica. «Annulla» per qualche secondo rimette tutto com'era. */

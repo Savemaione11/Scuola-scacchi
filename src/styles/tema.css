@@ -1155,9 +1155,17 @@ a.btn,a.btn:hover{text-decoration:none}
   .bk-main>.bk-rt,.bk-main>.bk-rt:first-of-type,.ahead+.bk-rt{margin:6px 0 -10px!important}
   .bk-main>.bk-rt+p{margin:0!important}
   /* Revisione: in una riga stretta i tasti «Rivedi» e cestino vanno sotto i nomi invece di schiacciarli su quattro righe */
+  /* Revisione: «Rivedi» è un occhio (gioca.css), nomi e dati su una riga ciascuno; righe più basse */
   .gioca .voce{flex-wrap:wrap}
   .gioca .voce>div{flex:1 1 150px;min-width:0}
   .gioca .voce>.g-vaz{margin-left:auto}
+  .gioca .voce.g-pt{flex-wrap:nowrap;gap:6px;padding:6px 6px 6px 10px!important}
+  .gioca .voce.g-pt>div{flex:1 1 auto}
+  .gioca .voce.g-pt>div>b{font-size:15px;line-height:1.3}
+  .gioca .voce.g-pt>div>small{font-size:13px;line-height:1.35}
+  .gioca .voce.g-pt .g-vaz{gap:4px}
+  /* il logo accanto ai nomi dice già Lichess o Chess.com: la scritta si toglie e i dati stanno in una riga */
+  .gioca .voce.g-pt b:has(.lg-orig)+small .g-orig{display:none}
   /* Allenati: i due numeri in una riga sotto il titolo, cifra e parola affiancate (prima due riquadri alti a destra) */
   .al-hero{flex-direction:column;align-items:stretch!important;gap:8px!important}
   .al-hero .al-numeri{width:100%;flex-wrap:nowrap}
