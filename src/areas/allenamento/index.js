@@ -262,15 +262,18 @@ async function riepilogo(main) {
     const a = main.querySelector('[data-giorno]');
     if (!a || !vivo(a)) return;
     if (!g) { a.remove(); return; }
-    import('chess.js').then(({ Chess }) => {
+    import('../../core/board.js').then(({ Board }) => {
       if (!a.isConnected) return;
       const turno = g.pz.fen.split(' ')[1], txt = a.querySelector('[data-gtxt]');
-      /* come in Oggi: risolto (o visto) oggi, l'anteprima mostra la posizione dopo la mossa giusta */
+      /* come in Oggi: stessa scacchiera vera (pezzi, scacchiera, campo e contorni scelti in Impostazioni);
+         risolto (o visto) oggi, l'anteprima mostra la posizione dopo la mossa giusta */
       const disegna = () => {
-        let fen = g.pz.fen;
-        const m = !g.pz.subito || g.fatto ? g.pz.mosse[0] : null;
-        if (m) { const c = new Chess(fen); c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] || 'q' }); fen = c.fen(); }
-        a.querySelector('.al-giorno-b').innerHTML = mini(fen, turno);
+        const box = a.querySelector('.al-giorno-b');
+        box.innerHTML = '<div class="boardbox"></div>';
+        const b = new Board(box.firstChild, { fen: g.pz.fen, orient: turno });
+        const u = !g.pz.subito || g.fatto ? g.pz.mosse[0] : null;
+        if (u) { const m = b.game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); if (m) b.last = [m.from, m.to]; }
+        b.interactive = false; b.render();
         const s = statoGiorno(g, turno);
         txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls;
       };
