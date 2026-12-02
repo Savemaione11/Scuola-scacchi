@@ -38,3 +38,10 @@ html body .og-cal span{background:var(--accent-pieno)!important;color:var(--acce
 html body .sidebar a.on,html body .sidebar a[aria-current="page"]{background:var(--accent-pieno)!important;color:var(--accent-fg)!important}
 html body .sidebar a.on *,html body .sidebar a[aria-current="page"] *{color:var(--accent-fg)!important}
 html body .al-side a.al-v.on{background:var(--accent-soft)!important;color:var(--accent)!important}
+
+/* marchio della barra laterale più grande (02/12): pedone e scritta ingranditi in proporzione,
+   il centro del pedone resta sulla colonna delle icone del menu e «Chess.o» sulla colonna delle voci;
+   margini negativi = l'altezza del marchio non cambia, quindi sotto non si sposta niente */
+html body .sidebar .brand{padding:0 8px 0 3px;gap:5px;font-size:22px;letter-spacing:-.01em}
+html body .sidebar .brand .mk{width:44px;height:44px;margin-block:-5px}
+html body .sidebar .brand .mk .logo{width:44px;height:44px}
