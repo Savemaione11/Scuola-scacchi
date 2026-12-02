@@ -28,7 +28,7 @@ export const statoGiorno = (g, turno) => {
   return f ? { cls: f.ok ? 'ok' : 'ko', testo: f.ok ? 'Risolto' : 'Da rivedere' } : { cls: '', testo: `Muove il ${turno === 'w' ? 'Bianco' : 'Nero'}` };
 };
 /* chi muove con il pallino pieno del suo colore, come in Revisione (stessi colori fissi in chiaro e in scuro) */
-export const turnoHtml = t => `<i style="background:${t === 'w' ? '#fbfaf6' : '#1b1d1c'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`;
+export const turnoHtml = t => `<i class="pal pal-${t === 'w' ? 'w' : 'b'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`;
 /* chiama `fn(g)` a ogni cambio di stato finché `el` resta nella pagina */
 export function seguiGiorno(el, g, fn) {
   let visto = JSON.stringify(g.fatto);

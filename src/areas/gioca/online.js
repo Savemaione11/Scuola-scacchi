@@ -205,7 +205,7 @@ function gioca(id, st, dep, mio) {
   attivaInvito(S);
   const iniz = st.fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   S.inizio = iniz;
-  S.board = new Board($("#board"), { fen: iniz, orient: tu, onRender: (b) => { const tx = $("#turn"); if (!tx) return; const t = b.game.turn(); tx.innerHTML = `<i style="background:${t === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${NOME_COL[t]}`; } });
+  S.board = new Board($("#board"), { fen: iniz, orient: tu, onRender: (b) => { const tx = $("#turn"); if (!tx) return; const t = b.game.turn(); tx.innerHTML = `<i class="pal pal-${t === "w" ? "w" : "b"}"></i>Muove il ${NOME_COL[t]}`; } });
   S.board.onMove = (da, a) => muoviIo(S, da, a);
   S.board.premoveColor = store.get("gioca.premove", true) ? tu : null;
   $("#indietro").onclick = dep.indietro;

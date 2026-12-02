@@ -140,7 +140,7 @@ function vediPartita(el,p,D){
       <div class="whybox" id="box"></div></div><div id="indov" hidden></div>
      </div></div></div></section>`;
   const $=s=>el.querySelector(s);
-  const board=new Board($("#bb"),{fen:fens[0],onRender:b=>{const t=b.game.turn();$("#turno").innerHTML=`<i style="background:${t==="w"?"#fbfaf6":"#1b1d1c"}"></i>Muove il ${t==="w"?"Bianco":"Nero"}`}});
+  const board=new Board($("#bb"),{fen:fens[0],onRender:b=>{const t=b.game.turn();$("#turno").innerHTML=`<i class="pal pal-${t==="w" ? "w" : "b"}"></i>Muove il ${t==="w"?"Bianco":"Nero"}`}});
   const sp=creaSpiegatore();pulisci(()=>sp.chiudi());
   sp.collega($("#perche"),$("#box"),()=>pos>0?{fen:fens[pos-1],uci:ucis[pos-1]}:null);
   function disegna(suono){

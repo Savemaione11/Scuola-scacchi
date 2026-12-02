@@ -131,7 +131,7 @@ function vistaEsplora(box,cat,arg){
     store.set("aperture.esplora",{mosse,orient});
     const {g,last}=replay(mosse);
     board.orient=orient;board.setFen(g.fen());board.last=last;board.render();
-    box.querySelector("#turn").innerHTML=`<i style="background:${g.turn()==="w"?"var(--sq-light)":"var(--fg)"}"></i> Tocca al ${g.turn()==="w"?"Bianco":"Nero"}`;
+    box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> Tocca al ${g.turn()==="w"?"Bianco":"Nero"}`;
     const v=nomePosizione(cat,mosse,epdDi(g));
     const n=nodo(cat,mosse),fig=seguiti(cat,mosse),idea=ideaPer(cat,mosse),sch=schedaPer(cat,mosse);
     const nomeDi=f=>{const vv=nomePosizione(cat,[...mosse,f.san]);return vv&&(!v||vv.it!==v.it)?vv.it.split(": ").slice(-1)[0]:""};
@@ -238,7 +238,7 @@ function vistaRipasso(box,cat,tutto){
     function devia(l,dev){
       const g=board.game,fen=g.fen(),prima=[...l.mosse.slice(0,dev.ply),dev.san];
       const nome=nomePosizione(cat,prima);
-      box.querySelector("#turn").innerHTML=`<i style="background:${g.turn()==="w"?"var(--sq-light)":"var(--fg)"}"></i> Tocca a te`;
+      box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> Tocca a te`;
       msg(`<b>L'avversario cambia strada</b>: gioca ${it(dev.san)}${nome?` (${esc(nome.it)})`:""}. Non è nella tua linea. Trova la risposta migliore.`);
       const analisi=analizzaDev(fen);
       board.interactive=true;board.arrows=[];board.render();
@@ -277,7 +277,7 @@ function vistaRipasso(box,cat,tutto){
     function passo(){
       if(ply>=l.mosse.length){res.linee++;return finita()}
       const g=board.game;
-      box.querySelector("#turn").innerHTML=`<i style="background:${g.turn()==="w"?"var(--sq-light)":"var(--fg)"}"></i> ${ply%2===mio?"Tocca a te":"Risponde l'avversario"}`;
+      box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> ${ply%2===mio?"Tocca a te":"Risponde l'avversario"}`;
       if(ply%2!==mio){board.interactive=false;
         if(dev&&ply===dev.ply){later(()=>{if(!el)return;const m=g.move(dev.san);g.undo();board.play(m.from+m.to);devia(l,dev)},ply===0?300:550);return}
         later(()=>{if(!el)return;const m=g.move(l.mosse[ply]);g.undo();board.play(m.from+m.to);ply++;passo()},ply===0?300:550);return}

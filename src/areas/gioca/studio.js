@@ -59,7 +59,7 @@ export function apriStudio(s0, dep) {
   dep.layout("Posizione da studiare");
   $("#indietro").onclick = () => dep.indietro();
   const g0 = new Chess(s.fen), col = g0.turn();
-  const board = new Board($("#board"), { fen: s.fen, orient: col, onRender: (b) => { const tx = $("#turn"); if (tx) tx.innerHTML = `<i style="background:${b.game.turn() === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${b.game.turn() === "w" ? "Bianco" : "Nero"}`; } });
+  const board = new Board($("#board"), { fen: s.fen, orient: col, onRender: (b) => { const tx = $("#turn"); if (tx) tx.innerHTML = `<i class="pal pal-${b.game.turn() === "w" ? "w" : "b"}"></i>Muove il ${b.game.turn() === "w" ? "Bianco" : "Nero"}`; } });
   board.interactive = true; board.render();
   const da = s.origine ? `${esc(s.origine.titolo || "")}${s.origine.mossa ? `, prima di ${esc(s.origine.mossa)}` : ""}` : "";
   $("#pannello").innerHTML = `${da ? `<p class="nota st-da">Dalla partita ${da}${s.tema && ETICHETTE_TEMI[s.tema] ? ` · tema: ${esc(ETICHETTE_TEMI[s.tema])}` : ""}</p>` : ""}
