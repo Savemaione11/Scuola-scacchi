@@ -203,7 +203,10 @@
 .gioca .rv-tip{position:absolute;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:var(--fg);color:var(--bg);font-size:var(--fs-s);font-weight:700;border-radius:var(--r-sm);padding:2px 8px}
 .gioca .rv-tip[hidden]{display:none}
 /* comandi sotto la scacchiera: gruppo ‹ Mossa N › al centro, stessa larghezza della scacchiera e della barra */
-.gpartita.grev .underboard{justify-content:center}
+/* stessa larghezza della scacchiera (gwrap ≤ 560px e ≤ --bd su PC): senza questo, su schermi alti la riga era più larga e il gruppo finiva spostato a destra */
+.gpartita.grev .underboard{justify-content:center;max-width:min(var(--bd,560px),560px)}
+.gpartita.grev .rv-scrub{max-width:min(var(--bd,560px),560px)}
+.gioca .rv-nav:focus:not(:focus-visible){outline:none}
 .gpartita.grev #bmeta:empty{display:none}
 .gpartita.grev .turn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
 .gioca .rv-nav{min-height:40px;min-width:56px;padding:0 12px;font-size:var(--fs-l);line-height:1}
