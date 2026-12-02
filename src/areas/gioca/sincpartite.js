@@ -209,7 +209,7 @@ export async function analizzaInAttesa() {
       const ferma = () => { if (!libero()) coda.annulla.v = true; };
       const t = setInterval(ferma, 1000);
       let rev = null;
-      try { rev = await rivedi(motore, p, { depth: 11, annulla: coda.annulla }); } catch (e) { rev = null; }
+      try { rev = await rivedi(motore, p, { annulla: coda.annulla }); } catch (e) { rev = null; }
       clearInterval(t);
       if (coda.annulla.v) { motore.chiudi(); motore = null; coda.partita = null; avvisa(); continue; }   // interrotta: si riprende dopo
       if (!rev) break;

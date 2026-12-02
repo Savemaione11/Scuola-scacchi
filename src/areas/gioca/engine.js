@@ -59,10 +59,11 @@ export class Motore {
 
   // Analisi di una posizione. Restituisce le linee per multipv (cp dal punto di vista di chi muove).
   // limite: { depth } oppure { movetime } (ms)
-  analizza(fen, { depth = 14, movetime = null, multipv = 1, mosse = null, onInfo = null } = {}) {
+  // nuova:false tiene la memoria della ricerca precedente (per approfondire la stessa posizione).
+  analizza(fen, { depth = 14, movetime = null, multipv = 1, mosse = null, onInfo = null, nuova = true } = {}) {
     return this.#serie(async () => {
       await this.imposta({ elo: null, multipv });
-      return this.#cerca(fen, { depth, movetime, mosse, onInfo });
+      return this.#cerca(fen, { depth, movetime, mosse, onInfo, nuova });
     });
   }
 
@@ -93,11 +94,13 @@ export class Motore {
     });
   }
 
-  #cerca(fen, { depth, movetime, mosse, onInfo }) {
+  #cerca(fen, { depth, movetime, mosse, onInfo, nuova = true }) {
     return new Promise((ok) => {
       const linee = new Map();
+      const storia = [];   // prima mossa della linea principale a ogni profondità (per sapere se è stabile)
       const l = (r) => {
-        if (r.startsWith('info') && r.includes(' pv ')) {
+        // le righe «lowerbound/upperbound» sono stime parziali a metà iterazione: non sono valutazioni vere
+        if (r.startsWith('info') && r.includes(' pv ') && !/ (lower|upper)bound /.test(r)) {
           const m = (re) => (r.match(re) || [])[1];
           const pv = parseInt(m(/multipv (\d+)/) || '1', 10);
           const mate = m(/score mate (-?\d+)/);
@@ -110,15 +113,16 @@ export class Motore {
             mosse: r.split(' pv ')[1].trim().split(' '),
           };
           linee.set(pv, linea);
+          if (pv === 1) storia.push({ depth: d, mossa: linea.mosse[0] });
           if (onInfo) onInfo(linea);
         } else if (r.startsWith('bestmove')) {
           this.listeners.delete(l);
           const ord = [...linee.values()].sort((a, b) => a.pv - b.pv);
-          ok({ migliore: r.split(' ')[1], linee: ord });
+          ok({ migliore: r.split(' ')[1], linee: ord, storia });
         }
       };
       this.listeners.add(l);
-      this.#invia('ucinewgame');
+      if (nuova) this.#invia('ucinewgame');
       this.#invia(`position fen ${fen}` + (mosse ? ` moves ${mosse.join(' ')}` : ''));
       this.#invia(movetime ? `go movetime ${movetime}` : `go depth ${depth}`);
     });
