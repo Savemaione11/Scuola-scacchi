@@ -13,7 +13,8 @@ import {disponibile} from "../scuola/lessons/index.js";
 import {scelta} from "../../core/menu.js";
 import {collegaFen} from "../../core/anteprima.js";
 import {andamento,partiteGiocate} from "../gioca/api.js";
-import {testFatto} from "../allenamento/api.js";
+import {testFatto,puzzleDelGiorno as caricaGiorno} from "../allenamento/api.js";
+import {apriGiorno} from "../allenamento/giorno.js";
 import {pianoPersonale,segnaPasso} from "./piano.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
@@ -35,7 +36,6 @@ function settimana(giorni){
 }
 /* la fiamma dei giorni di fila, disegnata come le figurine: contorno scuro, fuoco arancio, cuore giallo */
 const FIAMMA=`<svg class="fiamma" viewBox="0 0 24 24" aria-hidden="true"><path class="f-fuori" d="M12 2.5c.8 3.6 5.8 6 5.8 11.3A5.8 5.8 0 0 1 12 19.6a5.8 5.8 0 0 1-5.8-5.8c0-2.8 1.6-4.6 2.5-6.6 1.1 1.6 1.7 2.3 2.3 2.8.4-2.9-.1-5.5 1-7.5z"/><path class="f-dentro" d="M12 18.2a3 3 0 0 1-3-3c0-2 1.9-2.9 3-4.9 1.1 2 3 2.9 3 4.9a3 3 0 0 1-3 3z"/></svg>`;
-const hashGiorno=()=>{let h=0;for(const c of oggi())h=(h*31+c.charCodeAt(0))>>>0;return h};
 
 let vivo=false;
 export function mount(el){
@@ -135,23 +135,39 @@ const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));
 export function unmount(){vivo=false}
 
+/* Puzzle del giorno: in Oggi solo l'anteprima con lo stato e il tasto; si gioca in una finestra sopra la pagina
+   (allenamento/giorno.js), con suoni, spiegazione a fine puzzle e lo stesso segno di «fatto» della pagina Allenati. */
 async function puzzleDelGiorno(box){
-  let lista=[];
-  try{lista=await (await fetch(import.meta.env.BASE_URL+"dati/biblioteca/posizioni.json")).json()}catch(e){}
+  let g=null;
+  try{g=await caricaGiorno()}catch(e){g=null}
   if(!vivo||!box.isConnected)return;
-  lista=lista.filter(p=>p.soluzione&&p.soluzione.split(" ").length===1);
-  if(!lista.length){box.innerHTML=`<h2>Puzzle del giorno</h2><p class="muted">Non riesco a caricarlo adesso. <a href="#allenamento">Vai ai puzzle</a>.</p>`;return}
-  const p=lista[hashGiorno()%lista.length];
-  const fatto=store.get("scuola.puzzleGiorno",null);
-  const g0=new Chess(p.fen),turno=g0.turn()==="w"?"Bianco":"Nero";
-  const giuste=[p.soluzione.slice(0,4),...(p.mosse_giuste||[]).map(m=>String(m).slice(0,4))];
-  box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><div class="boardbox" id="hmPb"></div>
-   <p id="hmPm">Muove il <b>${turno}</b>.</p><a class="og-altri" href="#allenamento">Altri puzzle</a>`;
-  const b=new Board(box.querySelector("#hmPb"),{fen:p.fen,orient:g0.turn()});
-  const msg=box.querySelector("#hmPm");
-  const chiudi=(ok,ora)=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});box.classList.add(ok?"ok":"ko");if(ora)box.classList.add("ora");msg.innerHTML=(ok?"<b>Giusto.</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+".")};
-  /* già risolto oggi: si mostra la posizione dopo la mossa, in silenzio e senza animazione */
-  if(fatto&&fatto.giorno===oggi()){const u=p.soluzione,m=b.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(m)b.last=[m.from,m.to];b.render();chiudi(fatto.ok);return}
-  b.interactive=true;b.render();
-  b.onMove=(from,to)=>{if(!b.interactive)return;const uci=from+to;b.play(uci+(b.game.get(from)&&b.game.get(from).type==="p"&&(to[1]==="8"||to[1]==="1")?"q":""));chiudi(giuste.includes(uci),true)};
+  if(!g){box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><p class="muted">Non riesco a caricarlo adesso. <a href="#allenamento">Vai ai puzzle</a>.</p>`;return}
+  const turno=new Chess(g.pz.fen).turn();
+  box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2><a class="og-altri" href="#allenamento/allenati">Altri puzzle</a></div>
+   <div class="og-pzc">
+    <div class="og-pzb" aria-hidden="true"><div class="boardbox" id="hmPb"></div></div>
+    <div class="og-pzt">
+     <p id="hmPm"></p>
+     <button type="button" class="btn pri" id="hmPg" aria-describedby="hmPm"></button>
+    </div>
+   </div>`;
+  const pb=box.querySelector("#hmPb");
+  /* risolto (o visto) oggi: l'anteprima mostra la posizione dopo la mossa giusta */
+  const disegna=()=>{
+    const b=new Board(pb,{fen:g.pz.fen,orient:turno});
+    if(g.fatto){const u=g.pz.mosse[0],m=b.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(m)b.last=[m.from,m.to]}
+    b.interactive=false;b.render();
+  };
+  disegna();
+  const msg=box.querySelector("#hmPm"),tasto=box.querySelector("#hmPg");
+  const stato=()=>{
+    const f=g.fatto;box.classList.toggle("ok",!!(f&&f.ok));box.classList.toggle("ko",!!(f&&!f.ok));
+    msg.innerHTML=!f?`Muove il <b>${turno==="w"?"Bianco":"Nero"}</b>. Trova la mossa migliore.`
+      :f.ok?`<b>Risolto.</b> Domani ne arriva un altro.`:`<b>Da rivedere.</b> Riprova a mente fresca.`;
+    tasto.textContent=f?"Rigioca":"Gioca";
+  };
+  stato();
+  const apri=()=>apriGiorno(g,{chiuso:()=>{if(box.isConnected){disegna();stato()}}});
+  tasto.addEventListener("click",apri);
+  box.querySelector(".og-pzb").addEventListener("click",apri);
 }

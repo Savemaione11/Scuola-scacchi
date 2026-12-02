@@ -85,10 +85,15 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .og-pzh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .og-pzh h2{font-size:var(--fs-xl)}
 .og-tema{font-size:var(--fs-s);color:var(--muted)}
-.og-puz .boardbox{max-width:440px}
 .og-puz p{margin:0}
 .og-altri{font-size:var(--fs-s);font-weight:400;color:var(--accent);align-self:flex-start}
 .og-puz.ok #hmPm b{color:var(--ok)} .og-puz.ko #hmPm b{color:var(--bad)}
+/* il puzzle si gioca in una finestra (allenamento/giorno.css): qui anteprima a sinistra, stato e tasto a destra */
+.og-pzc{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:20px;flex:1;min-height:0}
+.og-pzb{width:min(46cqw,240px);cursor:pointer}
+.og-pzb .boardbox{width:100%;max-width:none}
+.og-pzt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;flex:1}
+.og-pzt .btn{margin-top:auto}
 .og-primo{display:flex;align-items:center;gap:20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
 .og-primo .hm-primo-t{display:flex;flex-direction:column;flex:1}
 .og-primo small{color:var(--muted);font-size:var(--fs-s)}
@@ -96,7 +101,6 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 @media (max-width:900px){
   .content{padding-top:24px}
   .og-griglia{grid-template-columns:minmax(0,1fr);gap:32px}
-  .og-puz .boardbox{max-width:none}
   .og-primo{flex-direction:column;align-items:flex-start;gap:10px}
 }
 
@@ -188,7 +192,6 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .og-ora h2{font-size:clamp(26px,2.8vw,34px)}
 .og-ora .btn.big{margin-top:8px;min-height:48px}
 .og-lista a{padding:9px 0}
-.og-puz .boardbox{max-width:min(440px,calc(100vh - 330px))}
 .hm-festa-e{display:none}
 .hm-festa-box{border-radius:8px!important;background:var(--surface)!important;border:1px solid var(--line)!important;padding:16px 22px!important}
 
@@ -232,7 +235,6 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .og-ph h2,.og-pzh h2{font-size:calc(18px*var(--k))}
 .og-lista a{padding:8px 0}
 .og-lista a::before{font-family:var(--font-body);font-weight:700}
-.og-puz .boardbox{max-width:min(420px,calc(100vh - 290px));align-self:center;width:100%}
 .og-altri{color:var(--accent)}
 .og-case i{width:14px;height:14px;background:var(--sq-light);box-shadow:none;border-radius:1px}
 .og-case i:nth-child(even){background:var(--sq-dark)}
@@ -1091,8 +1093,8 @@ a.al-tile>.al-chips:empty{display:none}
      Il riquadro non allunga la riga (contain:size) e la scacchiera prende lo spazio che resta. */
   .og-griglia{align-items:stretch!important}
   .og-puz{contain:size;container-type:size;gap:8px!important;overflow:hidden}
-  .og-puz .boardbox{width:min(100%,calc(100cqh - 100px))!important;max-width:none!important;align-self:center}
-  .og-puz #hmPm{font-size:var(--fs-s)}
+  .og-puz .og-pzb{width:min(calc(100cqh - 44px),calc(100cqw - 150px))}
+  .og-puz #hmPm{font-size:var(--fs-m)}
   .og-cal{width:50px}.og-cal b{font-size:22px}
   .og-lista a{padding:8px 0}
 
@@ -1104,7 +1106,6 @@ a.al-tile>.al-chips:empty{display:none}
 }
 /* telefono e colonna unica: il puzzle di Oggi torna alla sua altezza naturale */
 @media (max-width:900px){
-  .og-puz{contain:none;container-type:normal}
   .og-puz .boardbox{width:100%!important}
 }
 .al-wrap>.al-pz3{margin-bottom:0!important}
