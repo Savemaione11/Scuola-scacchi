@@ -78,3 +78,5 @@ html body .og-col{gap:24px!important}
 /* ---------- Partita e revisione di una partita: la colonna accanto alla scacchiera non è un riquadro
    (dentro ci sono già i suoi riquadri: analisi, suggerimenti, mosse); resta il margine per la barra di scorrimento ---------- */
 html body .gpartita .lesson>#pannello{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 6px 0 0!important}
+/* Oggi su PC: più spazio fra la colonna del piano e il puzzle, ora che non ci sono riquadri a separarli */
+@media (min-width:901px){html body .og-griglia{column-gap:40px!important}}
