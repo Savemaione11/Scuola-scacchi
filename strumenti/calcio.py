@@ -68,10 +68,6 @@ def classico(t, kit, col):
                      + "".join(f'<path d="M14 {y}H31"/>' for y in (22.8, 25.1, 27.4)) + "</g>")
     y0, y1 = TESTA[t]
     h.append(f'<g mask="url(#s)"><rect x="0" y="{y0}" width="45" height="{y1 - y0}" fill="{testa}"/></g>')
-    if t == "N":  # sciarpa della squadra al collo
-        h.append(f'<path d="M15.6 30.2q10.5-3.4 21.6-2.3l.3 3.3q-11-.8-21.9 2.6z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
-                 f'<path d="M19.6 31.6l-1.4 6.2 2.9.5 1.3-6.9z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
-                 f'<path d="M18.9 36.2l2.8.5" stroke="{fondo}" stroke-width=".9"/>')
     h.append('<rect width="45" height="45" fill="url(#v)" mask="url(#s)"/>')
     if t == "Q" and righe:  # Donna a righe: via le fasce orizzontali, se no viene un quadrettato
         linee = re.sub(r'<path fill="none"[^>]*d="M11.5 30c3.5-1[^"]*"/>', "", linee)
@@ -84,6 +80,18 @@ def classico(t, kit, col):
     if t == "B":  # croce e fasce dell'Alfiere nel colore delle rifiniture
         linee = linee.replace(f'<path stroke-linejoin="miter" d="M17.5 26h10', f'<path stroke-linejoin="miter" stroke="{rif}" d="M17.5 26h10')
     h.append(linee)
+    if t == "N":  # sopra a tutto il resto, così non finisce sotto le linee del cavallo: sciarpa della squadra: giro intorno al collo (stretto alla sagoma), nodo davanti, due capi con le frange
+        h.append(f'<g mask="url(#s)"><path d="M14.6 30.4Q24 26.9 40 27.6V31.4Q24 30.6 14.6 34.2z" fill="{rif}"/>'
+                 f'<path d="M14.6 30.4Q24 26.9 40 27.6M14.6 34.2Q24 30.6 40 31.4" fill="none" stroke="{lin}" stroke-width=".9"/>'
+                 f'<path d="M24 29.3l.4 3M29 28.5l.3 3.1M34 28.2l.2 3.2" stroke="{fondo if fondo != rif else lin}" stroke-width=".7" opacity=".8"/></g>')
+        # il contorno del cavallo resta sopra i bordi della sciarpa
+        h.append(f'<defs><clipPath id="sc"><path d="M14.6 30.4Q24 26.9 40 27.6V31.4Q24 30.6 14.6 34.2z"/></clipPath></defs><g clip-path="url(#sc)">{linee}</g>')
+        cf = fondo if fondo != rif else lin
+        for d in (f"M17.6 33.2Q16.6 35.8 15.4 38.6L18 39.2Q18.6 36.2 19.6 33.6z", f"M19.4 33.4Q20.6 36 20.6 38.9L23.2 38.6Q22.6 35.4 21.2 33z"):
+            h.append(f'<path d="{d}" fill="{rif}" stroke="{lin}" stroke-width=".9" stroke-linejoin="round"/>')
+        h.append(f'<path d="M15.9 37.4l2.5.5M20.7 37.6l2.4-.3" stroke="{cf}" stroke-width=".8"/>'
+                 f'<path d="M15.6 38.9v1M16.5 39.1v1M17.4 39.2v1M20.9 38.9v1M21.8 38.8v1M22.7 38.7v1" stroke="{rif}" stroke-width=".55" stroke-linecap="round"/>')
+        h.append(f'<ellipse cx="19.3" cy="32.9" rx="2" ry="1.7" fill="{rif}" stroke="{lin}" stroke-width=".9"/>')
     if t == "P":  # colletto della maglia
         h.append(f'<path d="M19.2 16.6q3.3 1.3 6.6 0" fill="none" stroke="{rif}" stroke-width="1.5" stroke-linecap="round"/>')
     if t in FACCE:
