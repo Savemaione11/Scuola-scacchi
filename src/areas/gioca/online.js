@@ -52,7 +52,7 @@ export function htmlSfida(TEMPI, aperto = false) {
   return `<details class="panel" id="amico"${aperto || aperte.length ? " open" : ""}>
     <summary>Gioca online con un amico</summary>
     ${aperte.length ? `<div class="etich" style="margin-top:0">Partite aperte</div><div class="lista">${aperte.map(([id, d]) => `<div class="voce"><div><b>${esc(d.vs ? `Contro ${d.vs}` : "In attesa di un amico")}</b><small>${esc(d.tm || "")}</small></div><button class="btn" data-onl="${esc(id)}">Riprendi</button></div>`).join("")}</div>` : ""}
-    <p class="nota" style="margin-top:0">Crei la partita, mandi il link al tuo amico e giocate in diretta, ciascuno dal suo telefono o computer. Nessun account.</p>
+    <p class="nota" style="margin-top:0">Un link da mandare all’amico, e si gioca.</p>
     <div class="etich">Il tuo nome</div>
     <input type="text" id="a-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
     <div class="etich">Il tuo colore</div>

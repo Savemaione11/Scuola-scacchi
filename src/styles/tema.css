@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .content h1{font-weight:var(--tw)}
 .content{padding-top:40px}
-.btn{border-radius:6px;font-weight:500}
+.btn{border-radius:6px;font-weight:400}
 .btn.pri{background:var(--accent);color:var(--accent-fg);box-shadow:0 3px 0 var(--accent-giu);font-weight:700}
 .btn.pri:hover{filter:brightness(1.06)}
 .btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-giu)}
@@ -41,13 +41,13 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 
 /* ---------- Navigazione ---------- */
 .sidebar{background:var(--bg);border-right:1px solid var(--line);padding:28px 16px 20px;gap:28px}
-.brand{font-weight:600;font-size:19px;gap:10px}
+.brand{font-weight:700;font-size:19px;gap:10px}
 .brand .mk{width:auto;height:auto;background:none;color:var(--accent);font-size:30px;border-radius:0}
 .sidenav{gap:2px}
-.sidenav a{min-height:36px;border-radius:6px;font-weight:500;font-size:calc(15px*var(--k));gap:12px;padding:0 10px}
+.sidenav a{min-height:36px;border-radius:6px;font-weight:400;font-size:calc(15px*var(--k));gap:12px;padding:0 10px}
 .sidenav a:hover{background:var(--surface-2)}
 .nav-ind{background:var(--surface-2);box-shadow:none;border-radius:6px}
-.sidenav a.on,.bottomnav a.on{color:var(--accent);font-weight:600}
+.sidenav a.on,.bottomnav a.on{color:var(--accent);font-weight:700}
 .ni{width:20px;height:20px;opacity:1;filter:none;display:grid;place-items:center}
 .ni .ico{width:20px;height:20px}
 .sidenav a:hover .ni,.sidenav a.on .ni,.bottomnav a.on .ni,.bottomnav a:hover .ni{transform:none}
@@ -68,7 +68,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .og-griglia{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
 .og-col{display:flex;flex-direction:column;gap:36px;min-width:0}
 .og-ora{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:20px;border-top:2px solid var(--fg)}
-.og-k{margin:0;font-size:var(--fs-s);color:var(--muted);font-weight:500}
+.og-k{margin:0;font-size:var(--fs-s);color:var(--muted);font-weight:400}
 .og-ora h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15}
 .og-dove{margin:0;color:var(--muted)}
 .og-cap{display:flex;align-items:center;gap:12px;font-size:var(--fs-s);color:var(--muted);font-variant-numeric:tabular-nums;width:100%;max-width:320px;margin-top:4px}
@@ -83,7 +83,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .og-lista a::before{content:counter(p);font-family:var(--font-display);color:var(--muted);font-variant-numeric:tabular-nums}
 .og-lista a:hover .tx b{color:var(--accent)}
 .og-lista .tx{display:flex;flex-direction:column}
-.og-lista .tx b{font-weight:600}
+.og-lista .tx b{font-weight:700}
 .og-lista .tx span{font-size:var(--fs-s);color:var(--muted)}
 .og-min{font-size:var(--fs-s);color:var(--muted);font-variant-numeric:tabular-nums}
 .og-nota{margin:10px 0 0;font-size:var(--fs-s)}
@@ -94,12 +94,12 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .og-tema{font-size:var(--fs-s);color:var(--muted)}
 .og-puz .boardbox{max-width:440px}
 .og-puz p{margin:0}
-.og-altri{font-size:var(--fs-s);font-weight:500;color:var(--accent);align-self:flex-start}
+.og-altri{font-size:var(--fs-s);font-weight:400;color:var(--accent);align-self:flex-start}
 .og-puz.ok #hmPm b{color:var(--ok)} .og-puz.ko #hmPm b{color:var(--bad)}
 .og-primo{display:flex;align-items:center;gap:20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
 .og-primo .hm-primo-t{display:flex;flex-direction:column;flex:1}
 .og-primo small{color:var(--muted);font-size:var(--fs-s)}
-.og-primo b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:600}
+.og-primo b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:700}
 @media (max-width:900px){
   .content{padding-top:24px}
   .og-griglia{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -123,13 +123,13 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .ix-evt h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin-bottom:6px}
 .ix-evt p{margin:0 0 8px;color:var(--muted)}
 .ix-evt .ix-k{margin:0 0 4px}
-.ix-vai{color:var(--accent);font-weight:600;font-size:var(--fs-s)}
+.ix-vai{color:var(--accent);font-weight:700;font-size:var(--fs-s)}
 .ix-ev:hover h2{color:var(--accent)}
 .ix-lista{display:flex;flex-direction:column}
 .ix-r{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
 .ix-r:hover{background:var(--surface)}
 .ix-r:hover .ix-t{color:var(--accent)}
-.ix-t{font-family:var(--font-display);font-size:var(--fs-l);font-weight:600}
+.ix-t{font-family:var(--font-display);font-size:var(--fs-l);font-weight:700}
 .ix-d{color:var(--muted);font-size:var(--fs-s);line-height:1.45}
 .ix-n{color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .ix-n small{font-size:inherit}
@@ -147,7 +147,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .bk-th1{border-left:0;padding-left:0}
 .bk-th1 h1{font-size:clamp(30px,3.6vw,42px);max-width:22ch}
 .bk-lead{font-family:var(--font-body);font-weight:400;font-size:calc(20px*var(--k));color:var(--muted);line-height:1.5}
-.bk-tog{border-radius:6px;font-weight:500}
+.bk-tog{border-radius:6px;font-weight:400}
 .bk-meta{gap:8px 14px}
 .bk-read{font-family:var(--font-body);max-width:none}
 .bk-read.a-lato{display:grid;grid-template-columns:minmax(0,38rem) minmax(300px,1fr);column-gap:56px;align-items:start}
@@ -155,13 +155,13 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .bk-read p,.bk-read .bk-ul{font-size:calc(18px*var(--k));line-height:1.7}
 .bk-read p.first::first-letter{all:unset}
 .bk-read .bk-ul li{margin-bottom:.3em}
-.bk-read h2.bk-sh{font-size:calc(26px*var(--k));margin:1.6em 0 .5em;font-weight:600}
+.bk-read h2.bk-sh{font-size:calc(26px*var(--k));margin:1.6em 0 .5em;font-weight:700}
 .bk-read h2.bk-sh::before{display:none}
-.bk-sq{font-family:var(--font-body);font-size:.86em;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:0 3px;margin:0}
+.bk-sq{font-family:var(--font-body);font-size:.86em;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:0 3px;margin:0}
 .bk-sq:hover{background:var(--accent-soft)}
 .bk-link{color:var(--accent)}
 .bk-toc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0 0 0 16px;margin:0 0 28px;border:0;border-left:2px solid var(--line);border-radius:0;background:none;font-family:var(--font-body)}
-.bk-toc b{font-weight:600;margin-bottom:6px;font-size:var(--fs-s)}
+.bk-toc b{font-weight:700;margin-bottom:6px;font-size:var(--fs-s)}
 .bk-toc a{min-height:28px;padding:0;border-radius:0;background:none;color:var(--muted);font-weight:400}
 .bk-toc a:hover{background:none;color:var(--accent)}
 .bk-read.a-lato .bk-toc{grid-column:1}
@@ -216,7 +216,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .bk-tg.con-lab .bk-fig{position:static}
 .bk-tg.con-lab .bk-fig .bk-fb{max-width:340px}
 .bk-lab{border-top:1px solid var(--line)!important;background:none}
-.bk-tabs button{border-radius:6px;font-weight:500}
+.bk-tabs button{border-radius:6px;font-weight:400}
 .bk-tabs button[aria-selected="true"]{background:var(--surface-2);border-color:var(--accent);color:var(--fg)}
 
 /* ---------- struttura comune alle due prove: compatta, a riquadri ---------- */
@@ -779,3 +779,65 @@ a.al-tile>.al-chips:empty{display:none}
   /* il titolo parte sempre dall'orlo alto della colonna */
   #app.content>h1:first-child,#app.content>:first-child>h1:first-child,#app.content .og-testa h1,#app.content .ix-testa h1,#app.content .al-main>h1:first-child{margin-top:0}
 }
+
+/* ---------- Uniformità di pagine e sottopagine (revisione 02/12) ----------
+   Un solo modo per ciascun elemento, in tutte le aree:
+   - sottomenu a sinistra (Allenamento, Biblioteca, Partite dei maestri): titoli di gruppo alla stessa misura delle voci,
+     in grassetto e scuri; voci normali con la loro emoji, voce aperta in grassetto;
+   - testata delle sezioni della Biblioteca come le altre pagine: titolo e riga di descrizione, senza riquadro;
+   - titoli di sezione 22px con 32px sopra e 12 sotto; titoli dentro i riquadri 18px;
+   - testo dei riquadri 16px con interlinea 1,55; note 14px; elenchi rientrati di 22px;
+   - angoli: riquadri 10px, pulsanti 8px (restano tonde solo le pillole di scelta e le chip). */
+.al-sep,.bk-sg{font-size:var(--fs-m)!important;font-weight:700!important;color:var(--fg)!important;padding:18px 12px 6px!important;margin:0!important;line-height:1.3}
+.bk-side .bk-sg{padding:18px 10px 6px!important}
+.al-v,.bk-side a{font-size:var(--fs-m)!important;font-weight:400!important;color:var(--fg)!important}
+.al-v.on,.bk-side a.on{font-weight:700!important}
+.al-v .e{display:inline-block!important;font-size:calc(17px*var(--k));width:22px}
+.bk-side a>i:not([class]){display:inline-block!important;font-size:calc(17px*var(--k))!important;width:22px}
+.bk-side a small{font-weight:400!important}
+@media (max-width:900px){.al-v .e{font-size:calc(16px*var(--k));width:auto}}
+
+.bk-sec.ahead{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 8px!important;display:block}
+.bk-sec.ahead>.bk-ico{display:none}
+.bk-sec h1{font-size:calc(30px*var(--k)*var(--tk))!important;line-height:1.1;margin:0}
+.bk-sec p{margin:6px 0 0!important;font-size:var(--fs-m)!important;color:var(--muted);max-width:65ch}
+
+.al-h2{margin:10px 0 -10px!important}
+.bk-rt{margin:32px 0 12px!important}
+.bk-main>.bk-rt:first-of-type,.ahead+.bk-rt{margin-top:24px!important}
+.pr-col>h2{margin-top:20px}
+.pr-col>h2:first-child{margin-top:0}
+.lesson .panel h2,.sidecol .panel h2{font-size:var(--fs-l)!important;line-height:1.25}
+.fn-gr h3,.pz-gr>summary b{font-size:var(--fs-l)!important;font-weight:700!important}
+
+.panel p,.lesson .panel p{font-size:var(--fs-m)!important;line-height:1.55}
+.nota,p.nota,.al-note,.pf-small,.rp-nota,figcaption p{font-size:var(--fs-s);line-height:1.5}
+.panel ul,.panel ol{padding-left:22px;margin:8px 0 12px}
+.panel li+li,.bk-ul li+li{margin-top:4px}
+
+.steps button,.mc button,.ap-next button,.pz-sc{border-radius:8px!important}
+.fb,.callout,.ap-vuoto,.bk-pop,.lesson .steps{border-radius:10px!important}
+.callout{border-left-width:1px!important;border:1px solid var(--line)}
+
+.og-cal span,.pc-tt small,.nd-t small,.al-tag,.bk-tn{font-size:calc(13px*var(--k))!important}
+.bk-sq{font-size:max(.86em,calc(13px*var(--k)))}
+
+/* Profilo: la barra Progressi / Impostazioni / Salvataggi ha sempre la stessa larghezza */
+.pf-tabs{max-width:600px!important}
+
+/* emoji dove aiutano a riconoscere al volo (Saverio 02/12): stati vuoti e collegamenti «Mettilo in pratica» */
+.vuoto>.ve,.bk-act>i{display:inline-block!important}
+.al-card h2>.e,.al-test>.e{display:inline-block!important}
+
+/* logo di Lichess / Chess.com accanto alle partite importate (Revisione) */
+.lg-orig{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-right:6px;flex:none}
+.lg-li{fill:var(--fg)}
+.lg-cc{fill:#5d8a2f}
+:root[data-scuro] .lg-cc{fill:#81b64c}
+.panel p.nota,.panel .nota{font-size:var(--fs-s)!important;line-height:1.5}
+.gioca .voce{border-radius:10px}
+
+/* etichette di gruppo dentro le pagine (Allenamento «Le tre fasi…», Biblioteca «Sezioni»): come quelle del sottomenu */
+.al-fase,.ix-pk{font-size:var(--fs-m)!important;font-weight:700!important;color:var(--fg)!important}
+/* Esplora le aperture: senza «Come funziona» il titolo toccava la scacchiera */
+#app.content>section>h1:first-child,.al-main>section>h1:first-child{margin-bottom:16px}

@@ -108,15 +108,14 @@ function progressi(){
   const ricorda=fatte.length+p.gen.n>0&&(!ult||Date.now()-ult>14*864e5)
     ?`<a class="pf-nudge" href="#profilo/salvataggi"><b>${ult?`Ultimo salvataggio ${fa(ult)}`:"Non hai ancora salvato i progressi"}</b><span>Salvali in un file o in un link: servono per passare dal telefono al computer o per non perderli.</span></a>`:"";
   return `${ricorda}
-   <details class="info"><summary>Come leggere i numeri</summary><div><p>Il <b>punteggio</b> è una stima della tua forza negli esercizi: sale quando risolvi puzzle difficili, scende quando sbagli quelli facili. Parte da circa 1000.</p><p>Il <b>livello per tema</b> dice dove vai forte e dove no. I temi <b>da rinforzare</b> sono quelli sotto la tua media.</p></div></details>
    <div class="pr-grid">
-    <div class="pr-card"><b${p.gen.n?" data-conta":""}>${p.gen.n?Math.round(p.gen.r):"–"}</b><span>${p.gen.n?`punteggio generale · ${p.gen.n} esercizi`:"punteggio: si calcola dopo i primi esercizi"}</span>${spark()}</div>
+    <div class="pr-card"><b${p.gen.n?" data-conta":""}>${p.gen.n?Math.round(p.gen.r):"–"}</b><span>${p.gen.n?`punteggio generale · ${p.gen.n} esercizi`:"punteggio"}</span>${spark()}</div>
     <div class="pr-card"><b><b data-conta>${fatte.length}</b>/${disp.length}</b><span>lezioni della Scuola completate</span></div>
    </div>
    <div class="pr-cols"><div class="pr-col">
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
-     :`<div class="vuoto"><span class="ve" aria-hidden="true">📊</span><p>Qui vedrai quanto sei forte in ogni tema, dalla tattica ai finali. Bastano pochi puzzle.</p><a class="btn pri" href="#puzzle">Fai i primi puzzle</a></div>`}
+     :`<div class="vuoto"><span class="ve" aria-hidden="true">📊</span><p>Bastano pochi puzzle per vedere i tuoi temi.</p><a class="btn pri" href="#puzzle">Fai i primi puzzle</a></div>`}
    ${deboli.length?`<h2>Da rinforzare</h2><div class="pr-chips">${deboli.map(d=>`<a class="pr-chip" href="#allenamento">${esc(d.nome)} <em>${d.r}</em></a>`).join("")}</div>`:""}
    ${partiteHtml()}
    <h2>Prossimi ripassi</h2>
@@ -133,7 +132,7 @@ function progressi(){
 function partiteHtml(){
   let and=[],temi=[];
   try{and=andamento(12);temi=temiDeboli(4)}catch(e){return ""}
-  if(!and.length)return `<h2>Le tue partite</h2><p class="muted">Gioca una partita e rivedila con Stockfish: qui vedrai come cambia la tua precisione e quali errori ripeti. <a href="#gioca">Vai a Gioca</a></p>`;
+  if(!and.length)return `<h2>Le tue partite</h2><p class="muted">Ancora nessuna partita analizzata. <a href="#gioca">Gioca</a></p>`;
   const prec=and.filter(x=>x.precisione!=null);
   const ultime=prec.slice(-5),media=ultime.length?Math.round(ultime.reduce((a,x)=>a+x.precisione,0)/ultime.length):null;
   const spark=prec.length<2?"":(()=>{const pts=prec.map((x,i)=>`${(i/(prec.length-1)*200).toFixed(1)},${(38-x.precisione/100*34).toFixed(1)}`).join(" ");

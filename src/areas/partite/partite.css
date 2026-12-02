@@ -1,5 +1,5 @@
 /* Area Partite: riusa il guscio e le schede della Biblioteca (biblioteca.css); qui solo i dettagli propri. */
-.pt-anni{font-style:normal;font-family:var(--font-body);font-size:calc(13px*var(--k));font-weight:600;color:var(--muted);white-space:nowrap}
+.pt-anni{font-style:normal;font-family:var(--font-body);font-size:calc(13px*var(--k));font-weight:700;color:var(--muted);white-space:nowrap}
 .pt .bk-sec p .pt-anni{margin-left:4px}
 .pt .bk-hero h1 .h1i{width:auto;height:auto;font-size:.85em;vertical-align:0}
 /* introduzione dell'epoca: testo a blocchi della Biblioteca, con i diagrammi */

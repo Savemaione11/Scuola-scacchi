@@ -64,7 +64,7 @@
 /* ---------- guscio: sottomenu a sinistra (PC) o fila di schede (telefono) ---------- */
 .al-shell{display:grid;grid-template-columns:212px minmax(0,1fr);gap:32px;align-items:start}
 .al-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:2px;max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:none}
-.al-v{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:var(--r-md);color:var(--muted);text-decoration:none;font-weight:600;position:relative}
+.al-v{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 12px;border-radius:var(--r-md);color:var(--muted);text-decoration:none;font-weight:700;position:relative}
 .al-v .e{font-size:calc(20px*var(--k));line-height:1;width:24px;text-align:center;flex:none}
 .al-v .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .al-v:hover{background:var(--surface);color:var(--fg)}
@@ -73,7 +73,7 @@
 .al-sep{font-size:calc(13px*var(--k));font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);padding:16px 12px 6px}
 .al-badge{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--warn);color:var(--accent-fg);font-size:calc(12px*var(--k));font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
 .al-subv{display:flex;flex-direction:column;margin:2px 0 6px 34px;border-left:1px solid var(--line)}
-.al-subv a{padding:7px 12px;color:var(--muted);text-decoration:none;font-size:var(--fs-s);font-weight:600;border-radius:0 var(--r-sm) var(--r-sm) 0}
+.al-subv a{padding:7px 12px;color:var(--muted);text-decoration:none;font-size:var(--fs-s);font-weight:700;border-radius:0 var(--r-sm) var(--r-sm) 0}
 .al-subv a:hover{color:var(--fg)}
 .al-subv a.on{color:#46bfa5;background:rgba(70,191,165,.1)}
 .al-main{min-width:0}
@@ -108,7 +108,7 @@
 .al-numeri span{font-size:var(--fs-s);color:var(--muted)}
 .al-numeri a:hover{border-color:var(--accent)}
 .al-h2{font-size:var(--fs-xl);margin:6px 0 -8px;display:flex;align-items:baseline;gap:10px}
-.al-h2 small,.al-card h2 small{font-family:var(--font-body);font-size:var(--fs-s);color:var(--muted);font-weight:600}
+.al-h2 small,.al-card h2 small{font-family:var(--font-body);font-size:var(--fs-s);color:var(--muted);font-weight:700}
 .al-card h2{font-size:var(--fs-l);margin:0 0 10px}
 .al-card h3{font-size:var(--fs-m);margin:0 0 8px;color:var(--muted)}
 .al-piede{display:flex;justify-content:flex-end}
@@ -143,7 +143,7 @@
 .al-tile .e{font-size:calc(30px*var(--k));line-height:1.1}
 .al-tile b{font-family:var(--font-display);font-size:var(--fs-l);display:flex;align-items:center;gap:8px}
 .al-tile small{color:var(--muted);font-size:var(--fs-s);line-height:1.4}
-.al-tile .st{margin-top:auto;padding-top:6px;font-size:var(--fs-s);font-weight:600;color:var(--c)}
+.al-tile .st{margin-top:auto;padding-top:6px;font-size:var(--fs-s);font-weight:700;color:var(--c)}
 .al-tile .st .pips i.on,.al-tema .st .pips i.on,.al-numeri .pips i.on,.al-fd .pips i.on{background:var(--c,var(--accent))}
 .al-chips{display:flex;flex-wrap:wrap;gap:4px;max-height:0;opacity:0;transition:max-height .2s,opacity .2s,margin .2s}
 .al-chips i{font-style:normal;font-size:calc(12px*var(--k));padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--fg)}
@@ -166,16 +166,16 @@
 .al-consiglio .al-cons-t a{color:var(--c);font-weight:700}
 .al-tema.cons{border-color:var(--c,var(--accent));box-shadow:inset 0 0 0 1px var(--c,var(--accent))}
 .al-tag{align-self:flex-start;font-size:calc(12px*var(--k));font-weight:700;color:var(--c,var(--accent))}
-.al-diff{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:var(--fs-s);font-weight:600;margin-top:-8px}
+.al-diff{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:var(--fs-s);font-weight:700;margin-top:-8px}
 .al-seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
-.al-seg button{white-space:nowrap;border:0;background:none;color:var(--muted);font:inherit;font-size:var(--fs-s);font-weight:600;padding:0 14px;min-height:40px;border-radius:99px;cursor:pointer}
+.al-seg button{white-space:nowrap;border:0;background:none;color:var(--muted);font:inherit;font-size:var(--fs-s);font-weight:700;padding:0 14px;min-height:40px;border-radius:99px;cursor:pointer}
 .al-seg button.on{background:var(--accent);color:var(--accent-fg)}
 .al-temi{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .al-tema{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
 .al-tema b{font-family:var(--font-display);font-size:var(--fs-l)}
 .al-tema .d{color:var(--muted);font-size:var(--fs-s);line-height:1.45}
-.al-tema .st{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--fs-s);font-weight:600;color:var(--c,var(--accent));padding-top:4px}
-.al-tema .st small{color:var(--muted);font-weight:500;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
+.al-tema .st{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--fs-s);font-weight:700;color:var(--c,var(--accent));padding-top:4px}
+.al-tema .st small{color:var(--muted);font-weight:400;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
 .al-tema.grande .e{font-size:calc(28px*var(--k))}
 .al-tema:hover{border-color:var(--accent);transform:var(--sollevo);box-shadow:var(--ombra-1)}
 .al-prev{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(-50%,6px);width:172px;padding:8px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--line);box-shadow:var(--ombra-2);display:none;flex-direction:column;gap:6px;z-index:6;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s}
@@ -183,7 +183,7 @@
 .al-prev span{font-size:calc(12px*var(--k));color:var(--muted);text-align:center}
 .al-tema:hover .al-prev.pronta{display:flex;opacity:1;transform:translate(-50%,0)}
 .al-chipbar{display:flex;gap:8px;flex-wrap:wrap}
-.al-chipbar a{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--fg);text-decoration:none;font-weight:600}
+.al-chipbar a{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 16px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--fg);text-decoration:none;font-weight:700}
 .al-chipbar a:hover{border-color:var(--c)}
 .al-pz3{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px}
 .al-pz3>.al-giorno{grid-row:span 2;grid-column:2;grid-row-start:1}
@@ -252,11 +252,11 @@ a.al-bar:hover span:first-child{color:var(--accent)}
 .pz-gr summary::after{content:"›";margin-left:auto;font-size:1.3em;color:var(--muted);transition:transform .2s}
 .pz-gr[open] summary::after{transform:rotate(90deg)}
 .pz-gr summary .e{font-size:calc(22px*var(--k));filter:drop-shadow(0 2px 3px rgb(0 0 0/.35))}
-.pz-gr summary b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:600}
+.pz-gr summary b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:700}
 .pz-gr summary small{color:var(--muted);font-size:var(--fs-s)}
 .pz-temi{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 16px;border-top:1px solid var(--line)}
-.pz-temi a{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--fg);text-decoration:none;font-weight:600;font-size:var(--fs-s)}
-.pz-temi a small{color:var(--muted);font-weight:500;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
+.pz-temi a{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--fg);text-decoration:none;font-weight:700;font-size:var(--fs-s)}
+.pz-temi a small{color:var(--muted);font-weight:400;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
 .pz-temi a:hover{border-color:var(--c);transform:var(--sollevo);box-shadow:var(--ombra-1)}
 .pz-temi .pz-mix{flex:1 0 100%;justify-content:space-between}
 .pz-temi .pz-sep{flex:1 0 100%;height:1px;margin:4px 0;background:var(--line)}

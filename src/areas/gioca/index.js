@@ -1,4 +1,5 @@
 /* Area «Gioca e analizza»: partite contro Maia o Stockfish, revisione con «perché questa mossa è meglio». */
+import { logoOrigine } from "../../core/loghi.js";
 import "./gioca.css";
 import { Chess } from "chess.js";
 import { Board } from "../../core/board.js";
@@ -122,11 +123,6 @@ function menu(rich = null) {
   if (!partenze.some((x) => x.v === sc.partenza) && !sc.partenza.startsWith("ap:")) sc.partenza = "inizio";
   el.innerHTML = `<div class="gioca">
     <h1>Gioca</h1>
-    <details class="info"><summary>Come funziona</summary><div>
-      <p><b>Maia</b> è un avversario che imita le persone: sceglie le mosse che farebbe un giocatore di quel livello, errori compresi. <b>Stockfish</b> è il motore: più forte di qualsiasi persona.</p>
-      <p>Dopo la partita Stockfish rivede ogni mossa e segnala gli errori. Su ogni errore puoi chiedere «perché questa mossa è meglio?». Le partite giocate restano in <a class="lnk" href="#revisione">Revisione</a>, insieme a quelle di Lichess e Chess.com.</p>
-      <p>Puoi partire anche da un finale, da un'apertura o da una posizione tua. Con 7 pezzi o meno la <b>tablebase</b> dice il risultato esatto (vinta, patta o persa), giudica le tue mosse e fa giocare l'avversario alla perfezione; senza connessione al suo posto c'è Stockfish.</p>
-      <p>Tutto gira nel tuo browser, senza account e senza costi.</p></div></details>
     ${corsoHtml()}
     <div class="grid2">
       <div class="panel" id="nuova">
@@ -218,8 +214,8 @@ function menuRevisione(importa = false) {
       <details class="panel" id="importa"${importa ? " open" : ""}>
         <summary>Analizza un'altra partita</summary>
         <div class="grid2" style="margin-top:0">
-          <div><div class="etich" style="margin-top:0">Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
-          <div><div class="etich" style="margin-top:0">Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>
+          <div><div class="etich" style="margin-top:0">${logoOrigine("Lichess")}Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
+          <div><div class="etich" style="margin-top:0">${logoOrigine("Chess.com")}Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>
         </div>
         <div class="etich">Oppure un PGN: incollalo qui o apri un file (anche con molte partite)</div>
         <textarea id="pgn" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
@@ -322,7 +318,7 @@ function legaTuePartite() {
 }
 function voce(p) {
   const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">${rev ? "Riapri" : "Rivedi"}</button></div>`;
+  return `<div class="voce"><div><b>${logoOrigine(p.origine)}${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">${rev ? "Riapri" : "Rivedi"}</button></div>`;
 }
 function rigaTema({ tema, n }, quando = "nelle ultime partite") {
   const l = lezionePerTema(tema);
