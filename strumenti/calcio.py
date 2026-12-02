@@ -20,8 +20,12 @@ SQUADRE = {
 }
 
 
-# dove stanno le righe (fascia verticale del corpo, in coordinate del disegno 45x45); testa (corona, pallone, mitra, merli) sempre a tinta unita
-FASCIA = {"K": (17, 29.6), "Q": (26, 38), "R": (16.5, 29.5), "B": (10.5, 26.5), "N": (33, 39), "P": (27.4, 39)}
+# dove stanno le righe (fascia verticale del corpo, in coordinate del disegno 45x45); testa sempre a tinta unita (vedi TESTA)
+FASCIA = {"K": (17, 29.6), "Q": (26, 38), "R": (16.5, 29.5), "B": (16, 26.5), "N": (25, 39), "P": (27.4, 39)}
+# la «testa» di ogni pezzo, a tinta unita nel secondo colore della squadra (così il pezzo ha testa e maglietta):
+# fascia orizzontale in coordinate 45x45; il Re ha la sua parte centrale, il Pedone il pallone
+TESTA = {"Q": (0, 19.5), "R": (0, 16.8), "B": (0, 16)}  # il Cavallo è già una testa: ha la sciarpa
+TESTA_RE = "M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"
 
 
 def pallone(cx, cy, r, linea, sw=1.2):
@@ -59,6 +63,11 @@ def classico(t, kit):
         h.append(f'<path d="M15.6 30.2q10.5-3.4 21.6-2.3l.3 3.3q-11-.8-21.9 2.6z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
                  f'<path d="M19.6 31.6l-1.4 6.2 2.9.5 1.3-6.9z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
                  f'<path d="M18.9 36.2l2.8.5" stroke="{fondo}" stroke-width=".9"/>')
+    if t in TESTA:
+        y0, y1 = TESTA[t]
+        h.append(f'<g mask="url(#s)"><rect x="0" y="{y0}" width="45" height="{y1 - y0}" fill="{rif}"/></g>')
+    if t == "K":
+        h.append(f'<path d="{TESTA_RE}" fill="{rif}"/>')
     h.append('<rect width="45" height="45" fill="url(#v)" mask="url(#s)"/>')
     if t == "Q" and righe:  # Donna a righe: via le fasce orizzontali, se no viene un quadrettato
         linee = re.sub(r'<path fill="none"[^>]*d="M11.5 30c3.5-1[^"]*"/>', "", linee)
