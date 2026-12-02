@@ -17,6 +17,7 @@ import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, sca
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { avviso } from "../../core/avviso.js";
+import { chiudiConIndietro } from "../allenamento/giorno.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { interroga as interrogaTb, inverti as invertiTb, tablebaseAccesa, accendiTablebase } from "./tablebase.js";
 import { finaliDaGiocare, apertureDaGiocare, apertureGiaPronte, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
@@ -123,7 +124,7 @@ function indietroPasso(altrimenti = tornaMenu) {
   altrimenti();
 }
 const depOnline = () => ({ layout: layoutPartita, apriRevisione: (p) => apriRevisione(p, true), partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
-export function unmount() { togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+export function unmount() { chiudiAnalisi(); togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
@@ -590,6 +591,8 @@ async function nuovaPartita(sc, ripresa = null) {
   aggiornaTb(G, t);
 }
 
+/* Documento (Lucide «file-text», ISC): apre l'analisi completa della mia ultima mossa */
+const DOCUMENTO = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`;
 /* Interruttore nel menu «Aiuti»: il menu resta aperto mentre si accendono e spengono gli aiuti */
 const aiuto = (id, nome, on) => `<div class="mnu-sw"><span id="${id}L">${nome}</span><button type="button" class="pf-sw" id="${id}" role="switch" aria-labelledby="${id}L" aria-checked="${!!on}"><i></i></button></div>`;
 
@@ -607,6 +610,7 @@ function pannelloPartita(G, t) {
     <div class="comment" id="com" aria-live="polite">${G.nota || ""}</div>
     <div class="actions">
       ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tendina("Altro", `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>`, "dx")}` : `
+      ${G.live && G.qinfo ? `<button type="button" class="btn g-doc" id="qdoc" aria-label="Analisi della tua mossa" title="Analisi della tua mossa">${DOCUMENTO}</button>` : ""}
       ${tendina("Aiuti", aiuto("live", "Analisi delle mie mosse", G.live) + aiuto("val", "Barra di valutazione", G.valuta) + aiuto("tbon", "Tablebase nei finali", G.tbOn), "dx aiuti")}
       ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
     </div>`;
@@ -615,7 +619,7 @@ function pannelloPartita(G, t) {
   sw("val", (on) => { G.valuta = on; store.set("gioca.mostraValutazione", on); $("#eb").hidden = !on; if (on) aggiornaBarra(G, t); });
   sw("live", (on) => { G.live = on; store.set("gioca.analisiLive", on); setTimeout(() => pannelloPartita(G, t), 0); if (on) prepara(G, t); });
   $("#eb").hidden = !G.valuta;
-  $("#qperche")?.addEventListener("click", () => qPerche(G, t));
+  $("#qdoc")?.addEventListener("click", () => apriAnalisi(G, t));
   if (G.finita) {
     $("#riv").onclick = () => apriRevisione(G.salvata, true);
     $("#rivi").onclick = () => rivincita(G);
@@ -699,6 +703,33 @@ const FRASE_TEMA = {
   matto: "permette un matto", forchetta: "permette una forchetta", inchiodatura: "permette un'inchiodatura", scoperta: "permette uno scacco di scoperta",
   "pezzo-in-presa": "lascia un pezzo in presa", "scambio-sfavorevole": "porta a uno scambio sfavorevole", finale: "sciupa il finale", posizionale: "peggiora la posizione",
 };
+/* Giudizio della mia ultima mossa: sotto la scacchiera solo una riga (simbolo, giudizio, mossa, la migliore se era un errore);
+   il testo completo e il «Perché?» stanno nella finestra che si apre col tasto a forma di documento accanto ad «Aiuti». */
+function impostaGiudizio(G, { classe, c, san, riga, perche, meglio }) {
+  G.qinfo = { classe, nome: c.nome, simbolo: c.simbolo || "✓", san, riga, perche };
+  G.qhtml = `<div class="qcard qbreve q-${classe}"><span class="qb">${esc(c.simbolo || "✓")}</span><b>${esc(c.nome)}</b><span class="qm">${esc(san)}${meglio ? ` · meglio <b>${esc(meglio)}</b>` : ""}</span></div>`;
+}
+let finestraQ = null;
+function chiudiAnalisi() { const d = finestraQ; finestraQ = null; if (!d) return; d._storia?.(); try { d.close(); } catch { /* già chiusa */ } d.remove(); }
+function apriAnalisi(G, t) {
+  const q = G.qinfo; if (!q) return;
+  chiudiAnalisi();
+  const d = document.createElement("dialog");
+  d.className = "gf gq";
+  d.setAttribute("aria-labelledby", "gqT");
+  d.innerHTML = `<button class="gf-x" type="button" aria-label="Chiudi">✕</button>
+    <div class="gq-testa q-${q.classe}"><span class="qb">${esc(q.simbolo)}</span><h2 id="gqT">${esc(q.nome)}</h2><span class="qm">${esc(q.san)}</span></div>
+    <div class="gq-corpo"><p>${esc(q.riga)}</p>${q.perche ? `<button class="btn" id="qperche">Perché?</button><div class="spiega" id="qsp"></div>` : ""}</div>`;
+  d.querySelector(".gf-x").onclick = chiudiAnalisi;
+  d.querySelector("#qperche")?.addEventListener("click", (e) => { e.currentTarget.hidden = true; qPerche(G, t); });
+  d.addEventListener("click", (e) => { if (e.target === d) chiudiAnalisi(); });
+  d.addEventListener("cancel", (e) => { e.preventDefault(); chiudiAnalisi(); });
+  document.body.append(d);
+  finestraQ = d;
+  try { d.showModal(); } catch { d.setAttribute("open", ""); }
+  d._storia = chiudiConIndietro(() => { d._storia = null; chiudiAnalisi(); });   // il gesto «indietro» chiude la finestra
+}
+
 async function valutaUtente(G, t, fenPrima, uci, fenDopo, indice) {
   if (!G.live) return;
   if (contaPezzi(fenPrima) <= 7 && await valutaConTb(G, t, fenPrima, uci, fenDopo, indice)) return;
@@ -723,19 +754,20 @@ async function valutaUtente(G, t, fenPrima, uci, fenDopo, indice) {
       G.q = { fenPrima, uci, migliore };
     }
     const perche = !["migliore", "ottima", "buona"].includes(classe);
-    G.qhtml = `<div class="qcard q-${classe}"><div class="qt"><span class="qb">${esc(c.simbolo || "✓")}</span><b>${esc(c.nome)}</b><span class="qm">${esc(san)}</span></div><p>${esc(riga)}</p>${perche ? `<button class="btn" id="qperche">Perché?</button><div class="spiega" id="qsp"></div>` : ""}</div>`;
+    impostaGiudizio(G, { classe, c, san, riga, perche, meglio: perche ? it(new Chess(fenPrima).move({ from: migliore.slice(0, 2), to: migliore.slice(2, 4), promotion: migliore[4] || "q" }).san) : "" });
     pannelloPartita(G, t);
   } catch (e) { console.error(e); }
 }
 async function qPerche(G, t) {
-  const box = $("#qsp"); if (!box || !G.q) return;
+  const box = document.getElementById("qsp"); if (!box || !G.q) return;
   box.innerHTML = `<p class="nota carica">Sto confrontando le due mosse…</p>`;
   try {
     const sp = await spiega(getMotore(), G.q.fenPrima, G.q.migliore, G.q.uci, { maia: (f) => rete(G.liv || 1500).then((n) => probabilita(n, new Chess(f), null)), livelloMaia: G.liv || 1500 });
     if (!vivi(t)) return;
     const l = sp.lezione;
-    $("#qsp").innerHTML = sp.paragrafi.map((x) => `<p>${esc(x)}</p>`).join("") + (l ? `<p class="callout">${l.href ? `<a class="lnk" href="${l.href}">Lezione: ${esc(l.titolo)}</a>` : `Tema: ${esc(l.titolo)}`}</p>` : "");
-  } catch (e) { console.error(e); if ($("#qsp")) $("#qsp").innerHTML = `<p class="errore-msg">Non sono riuscito a completare il confronto.</p>`; }
+    const qsp = document.getElementById("qsp"); if (!qsp) return;
+    qsp.innerHTML = sp.paragrafi.map((x) => `<p>${esc(x)}</p>`).join("") + (l ? `<p class="callout">${l.href ? `<a class="lnk" href="${l.href}">Lezione: ${esc(l.titolo)}</a>` : `Tema: ${esc(l.titolo)}`}</p>` : "");
+  } catch (e) { console.error(e); if (document.getElementById("qsp")) document.getElementById("qsp").innerHTML = `<p class="errore-msg">Non sono riuscito a completare il confronto.</p>`; }
 }
 
 /* ---------- finali con pochi pezzi: tablebase ---------- */
@@ -806,7 +838,7 @@ async function valutaConTb(G, t, fenPrima, uci, fenDopo, indice) {
   G.qual[indice] = classe;
   const c = CLASSI[classe];
   const perche = calo > 0;
-  G.qhtml = `<div class="qcard q-${classe}"><div class="qt"><span class="qb">${esc(c.simbolo || "✓")}</span><b>${esc(c.nome)}</b><span class="qm">${esc(san)}</span></div><p>${esc(riga)}</p>${perche ? `<button class="btn" id="qperche">Perché?</button><div class="spiega" id="qsp"></div>` : ""}</div>`;
+  impostaGiudizio(G, { classe, c, san, riga, perche, meglio: perche ? it(migliore.san) : "" });
   pannelloPartita(G, t);
   return true;
 }
@@ -824,7 +856,7 @@ function eseguiMossa(G, uci, t) {
   tick(G, t); if (G.finita) return;
   const fenPrima = b.game.fen();
   const m = b.play(uci); if (!m) return;
-  G.mosse.push(uci); G.fens.push(b.game.fen()); G.nota = ""; G.qhtml = "";
+  G.mosse.push(uci); G.fens.push(b.game.fen()); G.nota = ""; G.qhtml = ""; G.qinfo = null;
   dopoMossa(G, m.color);
   valutaUtente(G, t, fenPrima, uci, b.game.fen(), G.mosse.length - 1);
   b.interactive = false; b.sel = null; b.render();
@@ -899,7 +931,7 @@ function scegli(pr, plyCorrente) {
 function annulla(G, t) {
   if (G.pensa || G.mosse.length < 2) return;
   const n = G.board.game.turn() === G.colore ? 2 : 1;
-  G.mosse.splice(-n); G.fens.splice(-n); G.tempi.splice(-n); G.tUltimo = Date.now(); G.qhtml = "";
+  G.mosse.splice(-n); G.fens.splice(-n); G.tempi.splice(-n); G.tUltimo = Date.now(); G.qhtml = ""; G.qinfo = null;
   for (const k of Object.keys(G.qual)) if (+k >= G.mosse.length) delete G.qual[k];
   G.board.setFen(G.fens[G.fens.length - 1]); G.board.arrows = []; G.board.interactive = true; G.board.render();
   G.nota = "Mossa annullata."; G.tbhtml = ""; salvaCorso(G); pannelloPartita(G, t);

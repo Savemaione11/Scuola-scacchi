@@ -72,6 +72,8 @@ export function initMenu() {
     if (e.target.closest(".mnu-l button:not([role=switch]), .mnu-l a")) chiudi(null);
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") chiudi(null); });
+  /* un tocco fuori chiude il menu anche dove il «click» non arriva (la scacchiera blocca il click dopo il tocco) */
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest?.(".mnu")) chiudi(null); }, true);
   /* con l'elenco fisso, se la pagina scorre o cambia misura l'elenco segue il pulsante */
   const segui = (e) => { if (e.target.closest?.(".mnu-l")) return; document.querySelectorAll(".mnu.open").forEach(posiziona); };
   addEventListener("scroll", segui, true);

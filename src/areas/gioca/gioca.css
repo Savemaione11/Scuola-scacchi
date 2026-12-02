@@ -374,7 +374,6 @@
   .gpartita.gtel .clk{max-width:none;margin:6px 0}
   .gpartita.gtel .gwrap+.clk{margin-top:6px}
   .gpartita.gtel .underboard{display:none}
-  .gpartita.gtel .evalbar{margin-left:6px}
   .content:has(>.gpartita.gtel){padding-top:10px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
   .gpartita.gtel .clk{padding:4px 12px}
   /* sotto la scacchiera: stato e comandi sulla stessa riga, poi le mosse su una riga che scorre di lato */
@@ -399,12 +398,7 @@
   .gpartita.gtel #pannello .comment{margin:4px 0 0;font-size:var(--fs-s)}
   /* aiuti accesi: giudizio della mossa compatto (titolo e frase sulla stessa riga), così resta tutto in una schermata */
   .gpartita.gtel #pannello .qcard,.gpartita.gtel #pannello .tbcard{margin:6px 0 0;padding:5px 10px;font-size:var(--fs-s);line-height:1.35}
-  .gpartita.gtel #pannello .qcard .qt{display:inline-flex;gap:6px;vertical-align:middle;margin-right:6px}
   .gpartita.gtel #pannello .qcard .qb{min-width:20px;height:20px;font-size:12px}
-  .gpartita.gtel #pannello .qcard .qm{display:none}
-  .gpartita.gtel #pannello .qcard p{display:inline;margin:0}
-  .gpartita.gtel #pannello .qcard .btn{min-height:30px;padding:2px 10px;margin:4px 0 0}
-  .gpartita.gtel #pannello .qcard .spiega:empty{display:none}
   .gpartita.gtel #pannello .tbcard b{font-size:var(--fs-m)}
 }
 /* menu «Aiuti» della partita: interruttori che lasciano il menu aperto, tutti spenti finché non li accendi */
@@ -429,4 +423,30 @@
   .gpartita.grev #dett .callout p{display:inline;margin:0 0 0 6px;font-size:var(--fs-s)}
   /* lato della scacchiera: sugli schermi bassi si stringe (fino a 230px) perché sotto entrino barra, riepilogo e giudizio */
   .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(230px,calc(100dvh - 412px)))}
+}
+/* Giudizio breve della mia mossa: una riga sola sotto la scacchiera; il testo completo è nella finestra del tasto documento */
+.gioca .qcard.qbreve{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;padding:6px 12px}
+.gioca .qcard.qbreve>b{flex:none}
+.gioca .qcard.qbreve .qm{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.gioca .qcard.qbreve .qm b{color:var(--fg)}
+.gioca .g-doc{padding:0;width:var(--tap);min-width:var(--tap);justify-content:center}
+.gioca .g-doc svg{display:block}
+.gq .gq-testa{display:flex;align-items:center;gap:10px;padding:20px 52px 6px 20px}
+.gq .gq-testa h2{margin:0;font-size:var(--fs-l);font-weight:700}
+.gq .gq-testa .qm{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.gq .qb{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--muted);color:var(--bg);font-weight:700;font-size:var(--fs-s);padding:0 4px}
+.gq .q-migliore .qb,.gq .q-ottima .qb,.gq .q-buona .qb{background:var(--ok)}
+.gq .q-imprecisione .qb{background:var(--warn)}
+.gq .q-errore .qb,.gq .q-grave .qb{background:var(--bad)}
+.gq .gq-corpo{padding:6px 20px 20px;font-size:var(--fs-m);line-height:1.5}
+.gq .gq-corpo p{margin:0 0 10px}
+.gq .gq-corpo .btn{margin-top:2px}
+.gq .gq-corpo .spiega p{margin:8px 0 0}
+@media (max-width:860px){
+  .gpartita.gtel #pannello .qcard.qbreve{padding:5px 10px}
+  .gpartita.gtel #pannello .actions .g-doc{width:36px;min-width:36px}
+  /* barra di valutazione accesa: la scacchiera si stringe quanto serve e resta centrata, la barra sta nel margine a sinistra */
+  .gioca.gpartita.gtel{--evw:8px;--evg:4px}
+  .gioca.gpartita.gtel .gwrap:has(>.evalbar:not([hidden])){max-width:none;margin-inline:calc(4px + var(--evw) + var(--evg) - max(16px,env(safe-area-inset-left,0px)))}
+  .gioca.gpartita.gtel .gwrap>.evalbar{margin-left:0}
 }
