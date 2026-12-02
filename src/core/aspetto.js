@@ -63,7 +63,13 @@ export function applicaAspetto(){
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
-  for(const c of ["w","b"])for(const [q,L] of [["l",Ll],["d",Ld]]){const a=contorno(set[c],L),k="alone"+c.toUpperCase()+q;if(a)h.dataset[k]=a;else delete h.dataset[k]}
+  /* pezzi Calcio: hanno già un contorno disegnato, quindi l'alone va su TUTTE le case o su nessuna, se no lo stesso
+     pezzo sembra più spesso su una casa e più sottile sull'altra (Saverio 02/12) */
+  const tutte=SCACCHIERE.some(x=>x[0]===setPezzi()&&x[4]==="Calcio");
+  for(const c of ["w","b"]){
+    const al=contorno(set[c],Ll),ad=contorno(set[c],Ld);
+    for(const [q,a] of [["l",al||(tutte&&ad)],["d",ad||(tutte&&al)]]){const k="alone"+c.toUpperCase()+q;if(a)h.dataset[k]=a;else delete h.dataset[k]}
+  }
   if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
 }
 /* Stemmi delle squadre (public/scacchiere/stemma-<id>.png, sfondo tolto; marchi delle squadre, messi su scelta
