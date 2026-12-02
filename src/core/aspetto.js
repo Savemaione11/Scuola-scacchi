@@ -4,7 +4,7 @@
    (chiave «dispositivo.foto»: non entra nei salvataggi né nel salvataggio automatico). */
 import {store} from "./store.js";
 import {pezzoUrl,rileggiPezzi,setPezzi,SET_PEZZI} from "./pezzi.js";
-import {lum,contorno} from "./contrasti.js";
+import {lum,contorno,siVede} from "./contrasti.js";
 import LUCE from "./pezzi-luce.json";
 
 /* Scacchiere. Quelle «di materiale» hanno una trama vera (public/scacchiere/<id>-l.jpg e -d.jpg,
@@ -63,12 +63,14 @@ export function applicaAspetto(){
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
-  /* pezzi Calcio: hanno già un contorno disegnato, quindi l'alone va su TUTTE le case o su nessuna, se no lo stesso
-     pezzo sembra più spesso su una casa e più sottile sull'altra (Saverio 02/12) */
-  const tutte=SCACCHIERE.some(x=>x[0]===setPezzi()&&x[4]==="Calcio");
+  /* contorno a contrasto per TUTTI i pezzi, uguale su tutte le case (Saverio 02/12): scuro intorno ai pezzi chiari,
+     chiaro intorno a quelli scuri, deciso dalla luminosità media del pezzo (core/pezzi-luce.json). Così lo stesso
+     pezzo ha lo stesso bordo ovunque e i pezzi tinta su tinta restano staccati dalla casa. */
+  const media=g=>g?g.reduce((a,v,i)=>a+v*((i+.5)/16)**2,0):null;
   for(const c of ["w","b"]){
-    const al=contorno(set[c],Ll),ad=contorno(set[c],Ld);
-    for(const [q,a] of [["l",al||(tutte&&ad)],["d",ad||(tutte&&al)]]){const k="alone"+c.toUpperCase()+q;if(a)h.dataset[k]=a;else delete h.dataset[k]}
+    const g=set[c],m=media(g),a=m==null?null:(m>=.2?"scuro":"chiaro");
+    /* se su un tipo di casa quel colore non basta (pezzo e casa a mezza tinta), lì si usa l'altro: lo spessore resta uguale */
+    for(const [q,L] of [["l",Ll],["d",Ld]]){const k="alone"+c.toUpperCase()+q,y=a&&!siVede(g,L,a==="scuro"?0:1)?(contorno(g,L)||a):a;if(y)h.dataset[k]=y;else delete h.dataset[k]}
   }
   if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
 }
