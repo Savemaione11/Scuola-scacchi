@@ -50,8 +50,17 @@ export const PREDEFINITA="acero";
 export const scacchiera=()=>{const v=store.get("profilo.scacchiera",PREDEFINITA);return SC[v]?v:SC[VECCHIE[v]]?VECCHIE[v]:PREDEFINITA};
 export const tramaUrl=(id,q)=>new URL(`scacchiere/${id}-${q}.jpg`,document.baseURI).href;
 
+/* Coordinate (dentro le case, fuori, nascoste) e mosse possibili quando si tocca un pezzo:
+   valgono per tutte le scacchiere e si salvano con i progressi (Saverio 02/12). */
+export const COORDINATE=[["dentro","Dentro"],["fuori","Fuori"],["nascoste","Nascoste"]];
+export const coordinate=()=>{const v=store.get("profilo.coordinate","dentro");return COORDINATE.some(c=>c[0]===v)?v:"dentro"};
+export const mosseLegali=()=>store.get("profilo.mosseLegali",true)!==false;
+export function impostaCoordinate(v){if(!COORDINATE.some(c=>c[0]===v))return;store.set("profilo.coordinate",v);applicaAspetto()}
+export function impostaMosseLegali(on){store.set("profilo.mosseLegali",!!on);applicaAspetto()}
 export function applicaAspetto(){
   const s=SC[scacchiera()],h=document.documentElement,r=h.style;
+  {const c=coordinate();if(c==="dentro")delete h.dataset.coord;else h.dataset.coord=c}
+  if(mosseLegali())delete h.dataset.senzaMosse;else h.dataset.senzaMosse="";
   r.setProperty("--sq-light",s[2]);r.setProperty("--sq-dark",s[3]);
   if(s[5]){
     r.setProperty("--sq-img-l",`url("${tramaUrl(s[0],"l")}")`);r.setProperty("--sq-img-d",`url("${tramaUrl(s[0],"d")}")`);h.dataset.trama=s[0];

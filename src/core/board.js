@@ -36,7 +36,7 @@ Board.prototype.squares=function(){const out=[];for(let r=0;r<8;r++)for(let c=0;
 Board.prototype.center=function(sq){const f=FILES.indexOf(sq[0]),r=+sq[1];const x=this.orient==='w'?f:7-f;const y=this.orient==='w'?8-r:r-1;return [x+.5,y+.5]};
 Board.prototype.render=function(){
   const g=this.src(),self=this;let targets=[];const pm=this.inPre();
-  if(this.sel&&(this.interactive||pm)){targets=g.moves({square:this.sel,verbose:true}).map(m=>m.to)}
+  if(this.sel&&(this.interactive||pm||this.opts.mostra)){targets=g.moves({square:this.sel,verbose:true}).map(m=>m.to)}
   let h=`<div class="board${(this.interactive||pm)?' jouable':''}" role="grid" aria-label="Scacchiera">`;
   const sqs=this.squares();
   /* Re sotto scacco: la sua casa si accende di rosso (anche in modalità «riduci movimento») */
@@ -63,6 +63,8 @@ Board.prototype.render=function(){
     h+=`<button class="${cls.join(' ')}" style="--x:${col};--y:${row}" data-sq="${sq}" aria-label="${label}" tabindex="${canAct?0:-1}">${inner}</button>`;
   });
   h+='</div>';
+  /* coordinate fuori dalle case (Profilo › Aspetto): si vedono solo con «Fuori», il CSS decide */
+  h+='<div class="coord-out" aria-hidden="true">'+[0,1,2,3,4,5,6,7].map(i=>`<span class="cf" style="--i:${i}">${FILES[this.orient==='w'?i:7-i]}</span><span class="cr" style="--i:${i}">${this.orient==='w'?8-i:i+1}</span>`).join('')+'</div>';
   if(this.arrows.length||(this.pre&&pm)){
     h+='<svg class="arrows" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--arrow)"/></marker></defs>';
     (this.pre&&pm?this.arrows.concat([this.pre]):this.arrows).forEach(([a,b],i,all)=>{const pre=this.pre&&pm&&i===all.length-1;const[x1,y1]=this.center(a),[x2,y2]=this.center(b);const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);const ex=x2-dx/len*.35,ey=y2-dy/len*.35;
@@ -94,7 +96,7 @@ Board.prototype.down=function(e,sq){
   if(pm&&this.pre){this.pre=null}
   e.preventDefault();this.blocca();
   const wasSel=this.sel===sq,self=this;
-  const size=this.el.clientWidth/8;
+  const bd=this.el.querySelector('.board'),size=(bd||this.el).clientWidth/8;
   const ghost=document.createElement('div');ghost.className='ghost '+p.color;ghost.style.backgroundImage='url("'+pezzoUrl(p.color,p.type)+'")';
   ghost.style.width=ghost.style.height=(size*.98)+'px';
   const place=(x,y)=>{ghost.style.left=x+'px';ghost.style.top=y+'px'};
