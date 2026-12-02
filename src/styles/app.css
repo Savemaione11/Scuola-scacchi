@@ -69,7 +69,8 @@ a{color:var(--accent)}
 .coord.f{right:.6cqw;bottom:.3cqw} .coord.r{left:.6cqw;top:.3cqw}
 .sq.l .coord{color:var(--sq-dark)} .sq.d .coord{color:var(--sq-light)}
 /* sulle miniature le coordinate sarebbero illeggibili (5px): si tolgono */
-@container (max-width:260px){.coord{display:none}}
+/* tranne nell'anteprima di Impostazioni › Aspetto, che sul telefono è larga 240px e serve proprio a vederle */
+@container (max-width:260px){.coord:not(.as-b .coord){display:none}}
 /* Profilo › Aspetto: coordinate fuori o nascoste, mosse possibili spente (core/aspetto.js) */
 .coord-out{display:none}
 :root[data-coord] .coord{display:none}
