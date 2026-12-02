@@ -70,10 +70,24 @@ const DOVE={
   long:["calcolo","tecnica-calcolo","Tecnica del calcolo"],
   veryLong:["dvoretsky","calcolo-profondo","Calcolo profondo"],
   enPassant:["mosse-speciali","mosse-speciali","Arrocco, en passant, promozione"],
-  underPromotion:["mosse-speciali","mosse-speciali","Arrocco, en passant, promozione"],
+  underPromotion:["mosse-speciali","mosse-speciali","Arrocco, en passant, promozione"],  pillsburysMate:[null,"matti-con-un-nome","I matti con un nome"],
+  operaMate:[null,"matti-con-un-nome","I matti con un nome"],
+  epauletteMate:[null,"matti-con-un-nome","I matti con un nome"],
+  cornerMate:[null,"matti-con-un-nome","I matti con un nome"],
+  swallowstailMate:[null,"matti-con-un-nome","I matti con un nome"],
+  triangleMate:[null,"matti-con-un-nome","I matti con un nome"],
+  morphysMate:[null,"matti-con-un-nome","I matti con un nome"],
+  blindSwineMate:[null,"matti-con-un-nome","I matti con un nome"],
+  killBoxMate:[null,"matti-con-un-nome","I matti con un nome"],
+  vukovicMate:[null,"matti-con-un-nome","I matti con un nome"],
+  balestraMate:[null,"matti-con-un-nome","I matti con un nome"],
+  discoveredCheck:["scoperta","scacco-scoperta","Scacco di scoperta"],
+  castling:["mosse-speciali","mosse-speciali","Arrocco, en passant, promozione"],
+  queenRookEndgame:[null,"finali-donna","Finali di Donna"],
+  short:["combinazioni-due","combinazioni-due-mosse","Combinazioni a due mosse"],
 };
 /* temi troppo larghi per dire che cosa si sbaglia: contano solo se non c'è niente di più preciso */
-const LARGHI=new Set(["advantage","crushing","equality","middlegame","endgame","long","veryLong","opening"]);
+const LARGHI=new Set(["advantage","crushing","equality","middlegame","endgame","short","long","veryLong","master","superGM","opening"]);
 const GIORNO=864e5;
 const oggi=()=>new Date().toISOString().slice(0,10);
 

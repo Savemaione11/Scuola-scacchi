@@ -15,7 +15,7 @@ import { it } from '../../core/notation.js';
 
 const GIORNO = 86400000;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const LARGHI = new Set(['advantage', 'crushing', 'equality', 'middlegame', 'endgame', 'long', 'veryLong', 'opening']);
+const LARGHI = new Set(['advantage', 'crushing', 'equality', 'middlegame', 'endgame', 'short', 'long', 'veryLong', 'master', 'superGM', 'opening']);
 const mezzanotte = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 /* quanti giorni di calendario mancano alla scadenza (0 = oggi o già scaduta) */
 const traGiorni = (scad, adesso) => Math.max(0, Math.round((mezzanotte(scad) - mezzanotte(adesso)) / GIORNO));
