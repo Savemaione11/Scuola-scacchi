@@ -68,16 +68,52 @@
   html body .al-dx .al-fase{margin:0 0 8px!important}
   html body .al-dx .al-riga{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
 }
-/* test d'ingresso: titolo, livello attuale, data del test; il tasto in fondo */
-html body .al-wrap .al-test{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important}
-html body .al-wrap .al-test>div{flex:none!important}
-html body .al-wrap .al-test .btn{margin-top:auto!important}
-html body .al-wrap .al-test .al-note{margin:0;color:var(--muted);font-size:var(--fs-s)}
-.al-liv{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:auto 0;color:var(--muted);font-size:var(--fs-s)}
-.al-liv b{display:block;font-family:var(--font-display);font-size:26px;line-height:1.15;color:var(--fg)}
-.al-liv .pips i{width:12px;height:12px}
-@media (max-width:900px){.al-liv{margin:0;gap:4px}.al-liv b{font-size:20px}.al-liv .pips i{width:10px;height:10px}}
-.al-liv .pips i.on{background:var(--accent)}
+/* test d'ingresso: titolo (e data dell'ultimo test) come il puzzle del giorno accanto; livello e punti grandi,
+   barra verso il livello successivo, tre dati in righe, il tasto a tutta larghezza in fondo.
+   Su PC il riquadro è alto quanto il puzzle del giorno: se manca spazio cadono prima le righe dei dati */
+html body .al-wrap .al-test{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:10px!important;container-type:inline-size}
+html body .al-wrap .al-test>*{flex:none!important;min-width:0!important;margin:0!important}
+.at-testa{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.at-testa small{color:var(--muted);font-size:var(--fs-s);white-space:nowrap}
+.at-liv{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.at-liv b{font-family:var(--font-display);font-size:26px;line-height:1.15;color:var(--fg);min-width:0}
+.at-liv strong{font-family:var(--font-display);font-size:26px;line-height:1.15;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.at-liv strong span{font-family:var(--font-body);font-size:13px;font-weight:400;color:var(--muted);margin-left:5px}
+.al-test.at-nuovo .at-liv strong{color:var(--muted)}
+.at-scala .trk{display:block;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.at-scala .trk i{display:block;height:100%;border-radius:99px;background:var(--accent-pieno)}
+.at-capi{display:flex;justify-content:space-between;gap:8px;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums}
+.at-capi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at-capi em{font-style:normal;color:var(--fg)}
+.at-dati{margin:0;display:flex;flex-direction:column}
+.at-dati>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px solid var(--line);font-size:var(--fs-s);line-height:1.3}
+.at-dati dt{color:var(--muted)}
+.at-dati dd{margin:0;font-weight:700;color:var(--fg);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.at-dati dd a{color:var(--accent);text-decoration:none}
+.at-dati dd a:hover{text-decoration:underline}
+.at-dati dd.su{color:var(--ok)}
+.at-dati dd.giu{color:var(--bad)}
+html body .al-wrap .at-az{display:flex;gap:10px}
+html body .al-wrap .at-az>.btn{flex:1 1 0;min-width:0;min-height:40px;padding:0 10px;white-space:nowrap}
+/* «I tuoi temi»: su PC in una finestra (tasto nel test d'ingresso), così Allenati sta in una schermata; sul telefono in fondo alla pagina */
+.at-fin{width:min(640px,100%)}
+.at-fin-c{padding:12px 24px 20px;overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:900px){html body .al-wrap .at-temi{display:none}}
+@media (min-width:901px){
+  html body .al-wrap>.al-temi{display:none}
+  html body .al-wrap .al-test{container-type:size}
+  @container (max-height:246px){.at-dati>div:nth-child(n+3){display:none}}
+  @container (max-height:220px){.at-dati{display:none}}
+}
+/* riquadri stretti (telefono): il nome del livello sopra i punti, sotto la barra solo i numeri, niente righe dei dati */
+@container (max-width:240px){
+  .at-liv{flex-direction:column;align-items:flex-start;gap:2px}
+  .at-liv b,.at-liv strong{font-size:20px}
+  .at-capi em{display:none}
+  .at-dati{display:none}
+  .at-nuovo .at-liv strong{display:none}
+}
+@container (max-width:150px){.at-liv b,.at-liv strong{font-size:18px}.at-testa small,.at-nuovo .at-capi{display:none}}
 /* puzzle del giorno: titolo e chi muove su una riga, sotto la scacchiera grande quanto lo spazio che resta */
 html body .al-wrap .al-giorno{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto minmax(0,1fr)!important;column-gap:10px;row-gap:10px!important;align-items:baseline!important;align-content:stretch!important;container-type:size}
 html body .al-wrap .al-giorno h2{grid-column:1!important;grid-row:1!important;align-self:baseline}
