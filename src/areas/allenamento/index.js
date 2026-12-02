@@ -28,7 +28,7 @@ import { collegaFen } from '../../core/anteprima.js';
 import { paginaErrori, erroriDovuti } from './errori.js';
 import { paginaRipasso } from './ripasso.js';
 
-const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatta a te' }, { v: 250, nome: 'Più difficile' }];
+const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatto a te' }, { v: 250, nome: 'Più difficile' }];
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -236,7 +236,7 @@ async function riepilogo(main) {
       <div class="al-card al-big-c"><h2>Tutti i temi${tot ? ` <small>${tot.toLocaleString('it')} puzzle</small>` : ''}</h2>
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
-        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per trovare il tuo livello.`}</p></div>
+        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per il tuo livello.`}</p></div>
         <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
       <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
