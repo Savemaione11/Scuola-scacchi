@@ -52,7 +52,7 @@ export function mount(el){
   const unita=prossima?TUTTE.find(u=>u.id===prossima.id):null;
   const vf=unita?null:verificaPronta(progress);
   const passo=unita?store.get("scuola.passo."+unita.id,0):0;
-  const fatte=progress.done.length,tot=TUTTE.length;
+  const fatte=progress.done.length;
   const cap=unita?CAPITOLI.find(c=>c.n===unita.cap):null;
   const capFatte=cap?cap.u.filter(([,id])=>progress.done.includes(id)).length:0;
   const tr=traguardi({lezioni:fatte,giorni,capitoli:CAPITOLI.filter(c=>c.u.every(([,id])=>progress.done.includes(id))).length});
@@ -82,7 +82,7 @@ export function mount(el){
      <section class="og-piano" aria-labelledby="ogP">
       <div class="og-ph"><h2 id="ogP">Il piano di oggi</h2>${scelta("tmenu",vociTempo(store.get("scuola.minuti",30)),String(store.get("scuola.minuti",30)))}</div>
       <ol class="og-lista" id="piano"></ol>
-      <p class="og-nota muted">${fatte} di ${tot} lezioni${due?` · <a href="#allenamento/ripasso">${due} ripass${due===1?"o":"i"} da fare</a>`:""}${partiteRiga()}</p>
+      ${(n=>n?`<p class="og-nota muted">${n}</p>`:"")([due?`<a href="#allenamento/ripasso">${due} ripass${due===1?"o":"i"} da fare</a>`:"",partiteRiga()].filter(Boolean).join("<br>"))}
      </section>
     </div>
     <section class="og-puz" id="hmPuz"><p class="muted carica">Carico il puzzle del giorno…</p></section>
@@ -92,7 +92,7 @@ export function mount(el){
   const pianoEl=el.querySelector("#piano");
   const mostra=()=>{
     const blocchi=componiSessione(store.get("scuola.minuti",30),{lezioneFinita:!unita,passo,unita:unita||undefined});
-    pianoEl.innerHTML=blocchi.map(x=>`<li><a href="${x.href}"><span class="tx"><b>${esc(x.titolo)}</b><span>${esc(x.nota)}</span></span><span class="og-min">${x.min} min</span></a></li>`).join("");
+    pianoEl.innerHTML=blocchi.map(x=>`<li><a href="${x.href}"><span class="tx"><b>${esc(x.titolo)}</b></span><span class="og-min">${x.min} min</span></a></li>`).join("");
   };
   el.querySelector("#tmenu").addEventListener("change",e=>{store.set("scuola.minuti",+e.currentTarget.dataset.v);mostra()});
   mostra();
@@ -132,7 +132,7 @@ function partiteRiga(){
   if(!a.length)return "";
   const u=a[a.length-1],prima=a.slice(0,-1),m=prima.length?Math.round(prima.reduce((s,x)=>s+x.precisione,0)/prima.length):null;
   const conf=m==null?"":u.precisione>m+2?` (meglio della tua media, ${m}%)`:u.precisione<m-2?` (sotto la tua media, ${m}%)`:"";
-  return `<br>Ultima partita: <a href="#revisione/partita/${encodeURIComponent(u.id)}">${u.precisione}% di precisione</a>${conf}`;
+  return `Ultima partita: <a href="#revisione/partita/${encodeURIComponent(u.id)}">${u.precisione}% di precisione</a>${conf}`;
 }
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));
@@ -149,7 +149,7 @@ async function puzzleDelGiorno(box){
   const g0=new Chess(p.fen),turno=g0.turn()==="w"?"Bianco":"Nero";
   const giuste=[p.soluzione.slice(0,4),...(p.mosse_giuste||[]).map(m=>String(m).slice(0,4))];
   box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><div class="boardbox" id="hmPb"></div>
-   <p id="hmPm">Muove il <b>${turno}</b>. Trova la mossa migliore.</p><a class="og-altri" href="#allenamento">Altri puzzle</a>`;
+   <p id="hmPm">Muove il <b>${turno}</b>.</p><a class="og-altri" href="#allenamento">Altri puzzle</a>`;
   const b=new Board(box.querySelector("#hmPb"),{fen:p.fen,orient:g0.turn()});
   const msg=box.querySelector("#hmPm");
   const chiudi=(ok,ora)=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});box.classList.add(ok?"ok":"ko");if(ora)box.classList.add("ora");msg.innerHTML=(ok?"<b>Giusto.</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+".")};

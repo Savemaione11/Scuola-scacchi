@@ -42,7 +42,6 @@ export async function mount(el,ctx){
 let conPartite=false;
 export function unmount(){if(conPartite){conPartite=false;partite.unmount()}pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
 
-const conta=(D,s)=>D.A.filter(a=>a.sez===s.id).length;
 const fatti=(D,s)=>{const st=studiati();return D.A.filter(a=>a.sez===s.id&&st.includes(a.id)).length};
 const perLivello=(x,y)=>x.livello-y.livello||x.titolo.localeCompare(y.titolo,"it");
 
@@ -55,9 +54,9 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
      ${voce("#biblioteca/salvati","🔖","I miei argomenti",salvati().length||null,attivo==="salvati")}
      ${voce("#biblioteca/preferiti","⭐","Aperture preferite",lineePreferite()||null,attivo==="preferiti")}
      <p class="bk-sg">Argomenti</p>
-     ${SEZIONI.map(s=>voce("#biblioteca/s/"+s.id,s.emoji,s.nome,conta(D,s),attivo===s.id,s.c)).join("")}
+     ${SEZIONI.map(s=>voce("#biblioteca/s/"+s.id,s.emoji,s.nome,null,attivo===s.id,s.c)).join("")}
      <p class="bk-sg">Partite</p>
-     ${voce("#biblioteca/partite","📜","Partite dei maestri",D.partite.length,false,"oro")}
+     ${voce("#biblioteca/partite","📜","Partite dei maestri",null,false,"oro")}
    </nav>`;
   const strip=striscia?`<nav class="bk-strip" aria-label="Sezioni">${[["#biblioteca","🏠","Panoramica","home"],...SEZIONI.map(s=>["#biblioteca/s/"+s.id,s.emoji,s.nome,s.id,s.c]),["#biblioteca/partite","📜","Partite","partite","oro"]]
      .map(([h,e,n,id,c])=>`<a href="${h}" class="${attivo===id?"on":""}" style="--sc:var(--c-${c||"oliva"})">${esc(n)}</a>`).join("")}</nav>`:"";
@@ -74,7 +73,7 @@ function panoramica(el,D){
   const main=guscio(el,D,"home",`
    <header class="ix-testa"><h1>Biblioteca</h1>
     <button type="button" class="rc-apri ix-cerca">${LENTE}<span>Cerca o fai una domanda</span></button>
-    <p class="ix-conta">${D.A.length} argomenti in ${SEZIONI.length} sezioni, più ${D.partite.length} partite dei maestri${st.length?` · ${st.length} studiati`:""}</p>
+    ${st.length?`<p class="ix-conta">${st.length} argoment${st.length===1?"o":"i"} studiat${st.length===1?"o":"i"}</p>`:""}
    </header>
    <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a></nav>
    <div id="scaffali" class="ix">

@@ -113,7 +113,7 @@ function renderMap(app){
     const prec=CAPITOLI.find(x=>x.n===c.n-1),col=COLORI[(c.n-1)%COLORI.length];
     /* tappe fatte di fila dall'inizio: la linea piena arriva fin lì */
     let fila=0;while(fila<c.u.length&&fatta(c.u[fila][1]))fila++;
-    const verifica=!haVerifica(c)?'':bl?`<p class="vf muted">Si sblocca superando la <a href="#scuola/verifica-${prec.n}">verifica del capitolo ${prec.n}</a>.</p>`
+    const verifica=!haVerifica(c)?'':bl?''
       :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} domande dalle lezioni, da ${Math.ceil(QUESTE*SOGLIA)} giuste${succ?` per sbloccare il capitolo ${succ.n}`:' per completare il percorso'}${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
     const ap=aperto(c.n,c.n===qui);

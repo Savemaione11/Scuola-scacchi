@@ -44,9 +44,9 @@ export function unmount(){pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
 /* ---------- Guscio: epoche a sinistra (PC) o striscia scorrevole (telefono) ---------- */
 function guscio(el,D,attivo,corpo,{striscia=true}={}){
   try{sessionStorage.removeItem("biblioteca.da")}catch(e){}
-  const voci=[["","📜","Tutte le epoche",D.partite.length],...EPOCHE.map(e=>[e.id,e.emoji,e.nome,dellEpoca(D,e).length]),["temi","🗂️","Per tema",temiConPartite(D).length]];
+  const voci=[["","📜","Tutte le epoche"],...EPOCHE.map(e=>[e.id,e.emoji,e.nome]),["temi","🗂️","Per tema"]];
   el.innerHTML=`<section class="bib bk pt">
-    <nav class="bk-side" aria-label="Epoche"><a href="#biblioteca" class="bk-su" style="--sc:var(--c-oliva)"><i aria-hidden="true"${moto("←")}>←</i><span>Biblioteca</span></a><p class="bk-sg">Partite dei maestri</p>${voci.map(([id,em,nome,n])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true"${moto(em)}>${em}</i><span>${esc(nome)}</span><small>${n}</small></a>`).join("")}</nav>
+    <nav class="bk-side" aria-label="Epoche"><a href="#biblioteca" class="bk-su" style="--sc:var(--c-oliva)"><i aria-hidden="true"${moto("←")}>←</i><span>Biblioteca</span></a><p class="bk-sg">Partite dei maestri</p>${voci.map(([id,em,nome])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true"${moto(em)}>${em}</i><span>${esc(nome)}</span></a>`).join("")}</nav>
     <div class="bk-main">${striscia?`<nav class="bk-strip" aria-label="Epoche"><a href="#biblioteca" style="--sc:var(--c-oliva)">← Biblioteca</a>${voci.map(([id,em,nome])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)">${esc(id?nome:"Tutte")}</a>`).join("")}</nav>`:""}${corpo}</div>
     <div class="bk-pop" aria-hidden="true"></div></section>`;
   const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
@@ -56,11 +56,11 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
 /* ---------- Panoramica: ricerca + epoche ---------- */
 function panoramica(el,D){
   const main=guscio(el,D,"",`
-   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>Partite dei maestri</h1><p>Le partite più belle, dai romantici a oggi, per epoca e per tema.</p></div></header>
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>Partite dei maestri</h1></div></header>
    <header class="bk-hero pt-cerca"><label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un giocatore, un luogo o un anno" autocomplete="off"></label></header>
    <div id="ris"></div>
-   <div class="bk-tiles big" id="epoche">${EPOCHE.map(e=>{const a=D.per[e.arg],n=dellEpoca(D,e).length;
-     return `<a href="#biblioteca/partite/${e.id}" style="--sc:var(--c-oro)"><b>${esc(e.nome)} <em class="pt-anni">${anni(e)}</em></b><span>${esc(a?a.descrizione:"")}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`);
+   <div class="bk-tiles big" id="epoche">${EPOCHE.map(e=>{const a=D.per[e.arg];
+     return `<a href="#biblioteca/partite/${e.id}" style="--sc:var(--c-oro)"><b>${esc(e.nome)} <em class="pt-anni">${anni(e)}</em></b><span>${esc(a?a.descrizione:"")}</span></a>`}).join("")}</div>`);
   const q=main.querySelector("#q"),ris=main.querySelector("#ris"),ep=main.querySelector("#epoche");
   q.addEventListener("input",()=>{const t=norm(q.value.trim());
     if(t.length<2){ris.innerHTML="";ep.hidden=false;return}
@@ -81,10 +81,10 @@ function temi(el,D){
   const gruppi={};tutti.forEach(a=>{(gruppi[a.filone||"Altro"]=gruppi[a.filone||"Altro"]||[]).push(a)});
   const ordine=["Strategia","Finali","Calcolo","Tattica","Aperture"].filter(g=>gruppi[g]).concat(Object.keys(gruppi).filter(g=>!["Strategia","Finali","Calcolo","Tattica","Aperture"].includes(g)));
   const main=guscio(el,D,"temi",`
-   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>Partite per tema</h1><p>Partite modello, antiche e moderne, scelte per mostrare un'idea. Aprine una e prova a indovinare le mosse.</p></div></header>
+   <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>Partite per tema</h1></div></header>
    <header class="bk-hero pt-cerca"><label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un tema, per esempio «pedone isolato»" autocomplete="off"></label></header>
-   <div id="elenco">${ordine.map(g=>`<h2 class="bk-rt">${esc(g)} <small>${gruppi[g].length}</small></h2><div class="bk-tiles big" data-g>${gruppi[g].map(a=>{const n=diTema(D,a).length;
-     return `<a href="#biblioteca/partite/tema/${a.id}" style="--sc:var(--c-oro)" data-t="${esc(norm(a.titolo))}"><i class="pt-ti" aria-hidden="true">${iconaSezione(a.sez)}</i><b>${esc(a.titolo)}</b><span>${esc((a.descrizione||"").split(/(?<=\.)\s/)[0])}</span><small>${n} ${n===1?"partita":"partite"}</small></a>`}).join("")}</div>`).join("")}</div>`,{striscia:true});
+   <div id="elenco">${ordine.map(g=>`<h2 class="bk-rt">${esc(g)}</h2><div class="bk-tiles big" data-g>${gruppi[g].map(a=>{const n=diTema(D,a).length;
+     return `<a href="#biblioteca/partite/tema/${a.id}" style="--sc:var(--c-oro)" data-t="${esc(norm(a.titolo))}"><i class="pt-ti" aria-hidden="true">${iconaSezione(a.sez)}</i><b>${esc(a.titolo)}</b><span>${esc((a.descrizione||"").split(/(?<=\.)\s/)[0])}</span></a>`}).join("")}</div>`).join("")}</div>`,{striscia:true});
   const q=main.querySelector("#q");
   q.addEventListener("input",()=>{const t=norm(q.value.trim());
     main.querySelectorAll("[data-t]").forEach(a=>{a.hidden=!!t&&!a.dataset.t.includes(t)});
