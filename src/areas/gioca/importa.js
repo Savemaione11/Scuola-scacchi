@@ -1,4 +1,4 @@
-// Import delle partite da Lichess e Chess.com (API pubbliche, senza chiavi) e da PGN incollato.
+// Import delle partite da PGN e da un account Lichess o Chess.com qualsiasi (API pubbliche, senza chiavi).
 import { Chess } from 'chess.js';
 
 // Estrae mosse UCI e intestazioni da un PGN. Restituisce null se non valido.
@@ -16,38 +16,6 @@ export function leggiPgn(pgn) {
     intestazioni: h, mosse, fenIniziale: fen, bianco: h.White || 'Bianco', nero: h.Black || 'Nero',
     risultato: h.Result || '*', data: (h.UTCDate || h.Date || '').replace(/\./g, '-'),
   };
-}
-
-export async function daLichess(utente, max = 20) {
-  const u = utente.trim(); if (!u) throw new Error('Scrivi un nome utente.');
-  const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${max}&pgnInJson=true&opening=false&clocks=false&evals=false`, { headers: { Accept: 'application/x-ndjson' } });
-  if (r.status === 404) throw new Error('Utente non trovato su Lichess.');
-  if (!r.ok) throw new Error('Lichess non risponde, riprova tra poco.');
-  const out = [];
-  for (const riga of (await r.text()).split('\n')) {
-    if (!riga.trim()) continue;
-    try { const j = JSON.parse(riga); const p = leggiPgn(j.pgn); if (p) out.push({ ...p, origine: 'Lichess', id: 'li-' + j.id, utente: u }); } catch { /* riga non valida */ }
-  }
-  return out;
-}
-
-export async function daChessCom(utente, max = 20) {
-  const u = utente.trim().toLowerCase(); if (!u) throw new Error('Scrivi un nome utente.');
-  const ra = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/archives`);
-  if (ra.status === 404) throw new Error('Utente non trovato su Chess.com.');
-  if (!ra.ok) throw new Error('Chess.com non risponde, riprova tra poco.');
-  const archivi = (await ra.json()).archives || [];
-  const out = [];
-  for (const url of archivi.slice().reverse().slice(0, 3)) {      // gli ultimi tre mesi
-    const r = await fetch(url); if (!r.ok) continue;
-    const mese = (await r.json()).games || [];
-    for (const gm of mese.slice().reverse()) {
-      if (!gm.pgn || gm.rules !== 'chess') continue;
-      const p = leggiPgn(gm.pgn); if (p) out.push({ ...p, origine: 'Chess.com', id: 'cc-' + (gm.uuid || gm.url), utente: u });
-      if (out.length >= max) return out;
-    }
-  }
-  return out;
 }
 
 /* Un file PGN può contenere molte partite: si separano dove ricomincia un blocco di intestazioni «[…]».
@@ -110,3 +78,77 @@ export function scaricaFile(nome, testo, tipo = 'application/x-chess-pgn') {
   const a = document.createElement('a'); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+
+/* ---------- partite di un account qualsiasi (Revisione › Analizza un'altra partita) ----------
+   Non tocca i nomi delle Impostazioni: quelli servono solo a «Sincronizza».
+   lettoreAccount(sito, nome).prossime() dà le partite a gruppi di 20, dalla più recente; si richiama per «Altre».
+   Ogni partita è già nel formato di «gioca.partite», con origine (sito), utente (l'account cercato) e mio (il suo colore). */
+const VELOCITA = { ultraBullet: 'Ultrabullet', bullet: 'Bullet', blitz: 'Blitz', rapid: 'Rapid', classical: 'Classica', correspondence: 'Corrispondenza', daily: 'Giornaliera' };
+const PASSO = 20;
+const minuti = (s, inc) => { const m = s / 60; return `${Number.isInteger(m) ? m : m.toFixed(1).replace('.', ',')}+${inc || 0}`; };
+const cadenza = (s, inc) => (s % 60 === 0 ? `${s / 60}+${inc || 0}` : undefined);
+
+class ErroreAccount extends Error {}
+async function chiama(url, sito, opz) {
+  let r;
+  try { r = await fetch(url, opz); } catch { throw new ErroreAccount(navigator.onLine === false ? 'Sei senza Internet.' : `${sito} non risponde: riprova tra poco.`); }
+  if (r.status === 404) throw new ErroreAccount(`Su ${sito} non esiste questo nome utente.`);
+  if (r.status === 429) throw new ErroreAccount(`${sito} chiede di aspettare un minuto.`);
+  if (!r.ok) throw new ErroreAccount(`${sito} non risponde: riprova tra poco.`);
+  return r;
+}
+const coloreDi = (p, u) => (String(p.bianco).toLowerCase() === u.toLowerCase() ? 'w' : String(p.nero).toLowerCase() === u.toLowerCase() ? 'b' : undefined);
+const partitaAccount = (p, x) => ({
+  id: x.id, origine: x.origine, utente: x.utente, altro: true, bianco: p.bianco, nero: p.nero, risultato: p.risultato, data: p.data,
+  mosse: p.mosse, fenIniziale: p.fenIniziale, mio: coloreDi(p, x.utente), quando: x.quando, cadenza: x.cadenza, modo: x.modo,
+  intestazioni: { Event: p.intestazioni.Event || '', Site: p.intestazioni.Site || '' },
+});
+
+export function lettoreAccount(sito, nome) {
+  const u = String(nome || '').trim().replace(/^@/, '');
+  const L = { sito, nome: u, finito: false };
+  if (sito === 'lichess') {
+    let prima = 0;   // createdAt dell'ultima partita data: la volta dopo si chiede da lì all'indietro
+    L.prossime = async () => {
+      const q = new URLSearchParams({ max: String(PASSO), pgnInJson: 'true', opening: 'false', clocks: 'false', evals: 'false', finished: 'true' });
+      if (prima) q.set('until', String(prima - 1));
+      const r = await chiama(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?${q}`, 'Lichess', { headers: { Accept: 'application/x-ndjson' } });
+      const out = []; let righe = 0;
+      for (const riga of (await r.text()).split('\n')) {
+        if (!riga.trim()) continue;
+        let j; try { j = JSON.parse(riga); } catch { continue; }
+        righe++; if (j.createdAt) prima = j.createdAt;
+        if (!['standard', 'fromPosition'].includes(j.variant)) continue;
+        const p = leggiPgn(j.pgn); if (!p) continue;
+        const ck = j.clock;
+        const modo = [VELOCITA[j.speed] || '', ck ? minuti(ck.initial, ck.increment) : j.daysPerTurn ? `${j.daysPerTurn} ${j.daysPerTurn === 1 ? 'giorno' : 'giorni'}` : ''].filter(Boolean).join(' ');
+        out.push(partitaAccount(p, { id: 'li-' + j.id, origine: 'Lichess', utente: u, quando: j.createdAt || Date.parse(p.data) || 0, cadenza: ck ? cadenza(ck.initial, ck.increment) : undefined, modo }));
+      }
+      if (righe < PASSO) L.finito = true;
+      return out;
+    };
+  } else {
+    let archivi = null, mese = 0, resto = [];   // resto = partite del mese già letto non ancora date
+    L.prossime = async () => {
+      if (!archivi) archivi = ((await (await chiama(`https://api.chess.com/pub/player/${encodeURIComponent(u.toLowerCase())}/games/archives`, 'Chess.com')).json()).archives || []).slice().reverse();
+      const out = [];
+      while (out.length < PASSO) {
+        if (!resto.length) {
+          if (mese >= archivi.length) { L.finito = true; break; }
+          const r = await chiama(archivi[mese++], 'Chess.com');
+          resto = ((await r.json()).games || []).filter((g) => g.pgn && g.rules === 'chess').sort((a, b) => (b.end_time || 0) - (a.end_time || 0));
+          continue;
+        }
+        const gm = resto.shift();
+        const p = leggiPgn(gm.pgn); if (!p) continue;
+        const [s, inc] = String(gm.time_control || '').split('+').map(Number);
+        const modo = [VELOCITA[gm.time_class] || '', gm.time_class !== 'daily' && s ? minuti(s, inc) : ''].filter(Boolean).join(' ');
+        out.push(partitaAccount(p, { id: 'cc-' + (gm.uuid || gm.url), origine: 'Chess.com', utente: gm.white?.username?.toLowerCase() === u.toLowerCase() ? gm.white.username : gm.black?.username || u, quando: (gm.end_time || 0) * 1000, cadenza: gm.time_class !== 'daily' && s ? cadenza(s, inc) : undefined, modo }));
+      }
+      if (!resto.length && mese >= archivi.length) L.finito = true;
+      return out;
+    };
+  }
+  return L;
+}
+export const erroreAccount = (e) => (e instanceof ErroreAccount ? e.message : 'Qualcosa non ha funzionato: riprova.');

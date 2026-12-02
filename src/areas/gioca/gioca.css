@@ -237,3 +237,27 @@
 }
 .grev .moves .mp{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap}
 .gpartita.grev .underboard{margin-top:8px}
+/* Revisione › Analizza un'altra partita: sito + nome, poi la finestra con le partite dell'account */
+.gioca.rev .g-acc{flex-wrap:nowrap;margin:0}
+.gioca.rev .g-acc select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 8px;flex:none}
+.gioca.rev .g-acc input{flex:1;width:0}
+.gioca.rev .g-acc .btn{flex:none}
+.ga{width:min(520px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 48px));overflow:hidden;display:flex;flex-direction:column}
+.ga:not([open]){display:none}
+.ga-testa{display:flex;align-items:baseline;gap:10px;padding:16px 52px 12px 20px;border-bottom:1px solid var(--line)}
+.ga-testa h2{margin:0;font-family:var(--font-display);font-weight:700;font-size:var(--fs-l);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ga-testa span{color:var(--muted);font-size:var(--fs-s);flex:none}
+.ga-lista{display:grid;gap:6px;padding:12px 20px;overflow-y:auto;min-height:0;flex:1}
+.ga-v{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer}
+.ga-v:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.ga-v:has(input:checked:not(:disabled)){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.ga-v.gia{cursor:default;opacity:.65}
+.ga-v input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--accent)}
+.ga-v span{min-width:0}
+.ga-v b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ga-v small{display:block;color:var(--muted);font-size:var(--fs-s)}
+.ga-err{margin:0 20px}
+.ga-err:empty{display:none}
+.ga-az{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px 16px;border-top:1px solid var(--line)}
+.ga-az .btn[hidden]{display:none}
+.gioca.rev #err-acc{margin:6px 0 0}.gioca.rev #err-acc:empty{display:none}
