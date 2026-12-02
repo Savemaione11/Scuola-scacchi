@@ -6,6 +6,7 @@ import {store} from "./store.js";
 import {pezzoUrl,rileggiPezzi,setPezzi,SET_PEZZI} from "./pezzi.js";
 import {lum,contorno,siVede} from "./contrasti.js";
 import LUCE from "./pezzi-luce.json";
+import {TIMBRO_GRUPPO,TIMBRO_ID} from "./timbri.js";
 
 /* Scacchiere. Quelle «di materiale» hanno una trama vera (public/scacchiere/<id>-l.jpg e -d.jpg,
    disegnate da strumenti/scacchiere.py): ogni casa ne mostra un pezzo diverso, come su una scacchiera vera.
@@ -60,6 +61,8 @@ export function applicaAspetto(){
   if(!d&&document.body){d=document.createElementNS("http://www.w3.org/2000/svg","svg");d.id="sq-trame";d.setAttribute("width","0");d.setAttribute("height","0");d.setAttribute("aria-hidden","true");d.style.position="absolute";document.body.appendChild(d)}
   if(d)d.innerHTML=s[5]?["l","d"].map(q=>`<defs><pattern id="sqi-${q}" patternUnits="userSpaceOnUse" width="8" height="8"><image href="${tramaUrl(s[0],q)}" width="8" height="8" preserveAspectRatio="none"/></pattern></defs>`).join(""):"";
   if(s[4]==="Calcio")h.dataset.campo="";else delete h.dataset.campo;
+  /* suoni di mosse, catture e fine partita col materiale della scacchiera (core/timbri.js) */
+  {const tb=TIMBRO_ID[s[0]]||TIMBRO_GRUPPO[s[4]];if(tb)h.dataset.suono=tb;else delete h.dataset.suono}
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
