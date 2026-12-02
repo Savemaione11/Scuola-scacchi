@@ -121,8 +121,8 @@ def carta(seme, base, inchiostro=None, passo=8, spessore=.34):
     return a
 
 
-def piastrelle(a, smusso=5, luce=.55, ombra=.45):
-    """case come piastrelle separate: smusso chiaro in alto a sinistra, scuro in basso a destra, fuga sottile"""
+def piastrelle(a, smusso=3, luce=.3, ombra=.22, fuga_=.3):
+    """case come piastrelle separate: smusso fine chiaro in alto a sinistra, scuro in basso a destra, fuga a filo"""
     q = N // 8
     u = (np.arange(N) % q)[None, :].repeat(N, 0).astype(np.float32)
     v = (np.arange(N) % q)[:, None].repeat(N, 1).astype(np.float32)
@@ -131,7 +131,7 @@ def piastrelle(a, smusso=5, luce=.55, ombra=.45):
     a = mescola(a, np.array([255, 255, 255], np.float32), alto * luce)
     a = mescola(a, np.array([0, 0, 0], np.float32), basso * ombra)
     fuga = (u < 1) | (v < 1) | (u > q - 2) | (v > q - 2)
-    return mescola(a, np.array([0, 0, 0], np.float32), fuga * .55)
+    return mescola(a, np.array([0, 0, 0], np.float32), fuga * fuga_)
 
 
 def vetro(seme, base, riflesso, fondo):
@@ -142,7 +142,7 @@ def vetro(seme, base, riflesso, fondo):
     a = mescola(cb, cf, np.clip((X + Y) / 2, 0, 1) * .35)
     a = mescola(a, cr, banda * .55)
     a = a * (1 + (fbm(seme + 3, base=90, ottave=2) - .5) * .03)[..., None]
-    return piastrelle(a, smusso=6, luce=.6, ombra=.5)
+    return piastrelle(a, smusso=3, luce=.35, ombra=.25, fuga_=.25)
 
 
 def spazzolato(seme, base, lucido):
@@ -151,7 +151,16 @@ def spazzolato(seme, base, lucido):
     d = (X + Y) * .5
     riflesso = np.exp(-((d - .35) / .18) ** 2) + .5 * np.exp(-((d - .8) / .1) ** 2)
     a = mescola(cb, cl, riflesso * .6 + (righe - .5) * .5)
-    return piastrelle(a, smusso=4, luce=.45, ombra=.55)
+    return piastrelle(a, smusso=2, luce=.25, ombra=.25, fuga_=.3)
+
+
+def maglia(seme, base, forza=.05):
+    """tessuto da maglia sportiva: trama a nido d'ape finissima, quasi invisibile, e lieve ondulazione"""
+    cb = colore(base)
+    q = N / 128
+    fori = ((np.sin(X * N / q * np.pi) * np.sin(Y * N / q * np.pi)) > .55) * 1.0
+    g = fbm(seme, base=4, ottave=3) - .5
+    return cb * (1 - fori * forza + g * forza * .8)[..., None]
 
 
 def tenue(a, k=.5):
@@ -161,13 +170,13 @@ def tenue(a, k=.5):
 
 
 # quanto resta delle venature per ogni scacchiera (1 = intatte); carta, cristallo e metallo restano come sono
-TENUE = {"libro": 1, "pergamena": 1, "cristallo": 1, "metallo": 1, "torneo": 1, "panno": .8, "biliardo": .8}
+TENUE = {"napoli": 1, "roma": 1, "juve": 1, "milan": 1, "inter": 1, "libro": 1, "pergamena": 1, "cristallo": 1, "metallo": 1, "torneo": 1, "panno": .8, "biliardo": .8}
 
 # materiali condivisi con i pezzi 3D (strumenti/pezzi3d/trame.py): stessa scacchiera, stessi pezzi
 BOSSO = lambda s: legno(s, "#ecd2a0", "#c3955c", anelli=20, forza=.45, fibra=.22)
 PALISSANDRO = lambda s: legno(s, "#7a3a26", "#3d1a10", anelli=26, forza=.65)
 AVORIO = lambda s: legno(s, "#f4ead3", "#e0cda6", anelli=36, forza=.2, fibra=.08)
-EBANO = lambda s: legno(s, "#3a2a22", "#120c09", anelli=30, forza=.45, fibra=.25)
+EBANO = lambda s: legno(s, "#6e4c34", "#1c120c", anelli=30, forza=.62, fibra=.3)  # ebano macassar: striato, non nero pieno
 CARRARA = lambda s: marmo(s, "#f1efe9", "#8f8c86", "#dcd9d2")
 MARQUINA = lambda s: marmo(s, "#2c2c2f", "#d9d6cf", "#1b1b1d", sottili=.4)
 
@@ -193,6 +202,12 @@ TEMI = {
     # vetro e metallo
     "cristallo":  (lambda: vetro(33, "#dfe9ee", "#ffffff", "#bfd0da"), lambda: vetro(34, "#22303a", "#5d7282", "#0e161c")),
     "metallo":    (lambda: spazzolato(35, "#aab1b8", "#f2f5f7"), lambda: spazzolato(36, "#5e3e1d", "#c99a5c")),
+    # calcio: i colori delle maglie, su tessuto da maglia (solo colori, nessuno stemma)
+    "napoli":     (lambda: maglia(41, "#f3f8fc"), lambda: maglia(42, "#2c6fae")),
+    "roma":       (lambda: maglia(43, "#f7e7bd"), lambda: maglia(44, "#b8434f")),
+    "juve":       (lambda: maglia(45, "#f0f0f0"), lambda: maglia(46, "#686868")),
+    "milan":      (lambda: maglia(47, "#f4ebe8"), lambda: maglia(48, "#b8323d")),
+    "inter":      (lambda: maglia(49, "#e9eef6"), lambda: maglia(50, "#2a4f8f")),
     # carta
     "libro":      (lambda: carta(29, "#fbfaf6"), lambda: carta(30, "#fbfaf6", "#2a2a2a")),
     "pergamena":  (lambda: carta(31, "#efe1c1"), lambda: carta(32, "#efe1c1", "#5a3d22")),
