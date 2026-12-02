@@ -20,6 +20,7 @@ import "./styles/impaginazione.css";
 import "./styles/senza-riquadri.css";
 import "./styles/colori.css";
 import "./styles/moto-icone.css";
+import "./styles/zona-sicura.css";
 import {img3d,ICONE_3D,icoLinea,ICONE_LINEA,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {apertura} from "./core/apertura.js";
@@ -216,6 +217,8 @@ avviaMovimento(app);
 avviaOffline(avviso);
 /* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
 avviaSinc((chiavi,motivo)=>{applicaScuro();applicaAspetto();avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
+/* ogni pagina parte dall'inizio: il browser non rimette lo scorrimento della pagina di prima */
+try{history.scrollRestoration="manual"}catch(e){}
 window.addEventListener("hashchange",route);
 {const mk=document.querySelector(".brand .mk");if(mk)mk.innerHTML=logoSvg();}
 apertura();
