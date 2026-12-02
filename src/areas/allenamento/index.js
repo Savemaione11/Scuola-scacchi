@@ -9,7 +9,8 @@ import { registra, debolezze, TEMI } from './profilo.js';
 import * as ing from './ingresso.js';
 import { finaliHtml, giocaFinale, finaliDaRipassare, mini } from './finali.js';
 import * as cieca from './cieca.js';
-import { caricaIndice, caricaTema, piuVicino } from './puzzle.js';
+import { caricaIndice, caricaTema, piuVicino, TEMI_APERTURE } from './puzzle.js';
+import { schedaDi } from '../biblioteca/apertura.js';
 import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
@@ -26,7 +27,6 @@ import { collegaFen } from '../../core/anteprima.js';
 import { paginaErrori, erroriDovuti } from './errori.js';
 import { paginaRipasso } from './ripasso.js';
 
-const FEN_ITALIANA = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4';
 const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatta a te' }, { v: 250, nome: 'Più difficile' }];
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
@@ -104,14 +104,18 @@ export function mountPuzzle(el, ctx) {
 function pagina(main, sub) {
   const [a, b, c] = sub.split('/');
   if (!a) return riepilogo(main);
-  if (a === 'aperture') {
+  if (a === 'aperture' && b === 'puzzle' && c) {
+    /* i puzzle di una sola apertura (dalla voce della Biblioteca): tutti i temi delle aperture, filtrati per voce */
+    const id = decodeURIComponent(c);
+    return schedaDi(id).then(({ s }) => vivo(main) && sessioneUI(main, { temi: TEMI_APERTURE, filtro: pz => pz.ap === id, titolo: s ? `Puzzle: ${s.t}` : 'Puzzle sull’apertura', esci: s ? `#biblioteca/a/ap-${id}` : '#allenamento/aperture', nomeEsci: s ? s.t : 'Aperture' }));
+  }
+  if (a === 'aperture' && b) {
     aperture.mount(main, { sub: sub.split('/').slice(1).join('/') });
     ferma = () => aperture.unmount();
     const h = main.querySelector('h1');
     if (h) h.insertAdjacentHTML('afterbegin', '<span class="h1i al-e" aria-hidden="true">📖</span>');
-    if (b !== 'ripasso') main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/tema/opening" data-fen="${FEN_ITALIANA}" data-txt="Esempio: punisci l’errore d’apertura"><span class="e" aria-hidden="true">🧩</span>
-      <span><b>Puzzle d’apertura</b><small>${esc(SPIEGA.opening)}</small></span><i class="vai">›</i></a>`);
-    collegaFen(main);
+    if (b !== 'ripasso') main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/aperture"><span class="e" aria-hidden="true">🧩</span>
+      <span><b>Puzzle sulle aperture</b><small>${esc(categoria('aperture').breve)}</small></span><i class="vai">›</i></a>`);
     return;
   }
   if (a === 'finali' && b) { ferma = giocaFinale(main, b); return; }
@@ -146,7 +150,6 @@ function statoSezione(p, cat) {
   if (cat.id === 'errori') { const { dovuti, tutti } = erroriDovuti(); return tutti.length ? (dovuti.length ? `${dovuti.length} da rifare oggi` : 'Niente per oggi') : 'Arrivano dalle tue partite'; }
   if (cat.id === 'ripasso') { const n = contaRipassi().tot; return n ? `${n} da ripassare oggi` : 'Niente per oggi'; }
   if (cat.id === 'puzzle') return p.gen.n ? `${pips(livDi(p.gen.r))} ${esc(nomeLivello(livDi(p.gen.r)))}` : 'Comincia dal test';
-  if (cat.id === 'aperture') { const n = R.leggi().linee.length; return n ? `${n} ${n === 1 ? 'linea' : 'linee'} nei preferiti` : 'Nessun preferito'; }
   if (cat.id === 'calcolo') { const s = cieca.datiCieca(); if (s.prove) return `Alla cieca: ${s.n} mosse`; }
   if (cat.id === 'finali') { const f = finaliHtml(); if (f.fatti) return `${f.fatti} finali su ${f.totale}`; }
   const r = livelloSezione(p, cat);
@@ -270,6 +273,12 @@ async function paginaSezione(main, cat) {
         <p>Nel <b>seguire le mosse</b> la lunghezza si adatta: se rispondi giusto aggiungo una mossa, se sbagli ne tolgo una. I maestri arrivano a seguirne dieci o più.</p>
         <p>Non muovere i pezzi con le dita sulla scacchiera e prova a rivedere la posizione «come una fotografia» prima di ogni mossa. Nelle <b>combinazioni lunghe</b> calcola tutta la sequenza prima di toccare un pezzo.</p></div></details>`;
   }
+  if (cat.id === 'aperture') {
+    const n = R.leggi().linee.length;
+    extra = `<h2 class="al-h2">Sulla scacchiera</h2><div class="al-temi">
+      <a class="al-tema" href="#allenamento/aperture/esplora"><b>Esplora le aperture</b><span class="d">Muovi i pezzi e scopri il nome di ogni variante, con una spiegazione per le mosse della linea principale.</span><span class="st"><span>Libero</span><small>Tutte le aperture</small></span></a>
+      <a class="al-tema" href="#aperture/ripasso"><b>Ripassa i preferiti</b><span class="d">Rigiochi mossa per mossa le linee che hai salvato: quelle sbagliate tornano prima.</span><span class="st"><span>${n ? `${n} ${n === 1 ? 'linea' : 'linee'}` : 'Nessun preferito'}</span><small>Dalla Biblioteca</small></span></a></div>`;
+  }
   const gruppi = (cat.temi || []).map(([g, ts]) => {
     const v = ts.filter(t => indice[t] && TEMI[t]);
     return v.length ? `<h2 class="al-h2">${esc(g)}</h2><div class="al-temi">${v.map(t => temaCard(t, indice, p)).join('')}</div>` : '';
@@ -282,6 +291,7 @@ async function paginaSezione(main, cat) {
       <div class="al-diff"><span>Difficoltà dei puzzle</span>${sfidaHtml()}</div>` : ''}
     ${cat.id === 'finali' || cat.id === 'calcolo' ? extra : ''}
     ${gruppi}
+    ${cat.id === 'aperture' ? extra : ''}
   </section>`;
   collegaSfida(main); collegaAnteprime(main);
 }
@@ -404,7 +414,8 @@ async function giornoUI(el) {
 }
 
 /* ---------- sessione: ripassi scaduti, poi puzzle adattivi ---------- */
-async function sessioneUI(el, { temi = null, titolo: tit = 'Puzzle', soloRipasso = false, esci = '#allenamento', nomeEsci = 'Allenamento' }) {
+async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzle', soloRipasso = false, esci = '#allenamento', nomeEsci = 'Allenamento' }) {
+  const carica = filtro ? t => caricaTema(t).then(a => a.filter(filtro)) : undefined;
   const indice = await caricaIndice();
   if (!vivo(el)) return;
   const disponibili = Object.keys(indice).filter(t => TEMI[t]);
@@ -428,8 +439,8 @@ async function sessioneUI(el, { temi = null, titolo: tit = 'Puzzle', soloRipasso
     if (!pz && !soloRipasso) {
       const lista = scelti || disponibili;
       const tema = lista.length === 1 ? lista[0] : scegliTema(p, lista) || lista[0];
-      pz = await prossimoPuzzle(p, tema, visti, undefined, +archivio.get('sfida', 0));
-      if (!pz) for (const alt of lista) { pz = await prossimoPuzzle(p, alt, visti, undefined, +archivio.get('sfida', 0)); if (pz) break; }
+      pz = await prossimoPuzzle(p, tema, visti, carica, +archivio.get('sfida', 0));
+      if (!pz) for (const alt of lista) { pz = await prossimoPuzzle(p, alt, visti, carica, +archivio.get('sfida', 0)); if (pz) break; }
     }
     if (!vivo(area)) return;
     if (!pz) { area.innerHTML = `<div class="al-card"><h2>${soloRipasso ? 'Ripasso finito' : 'Hai finito i puzzle di questo tema'}</h2>
@@ -442,7 +453,7 @@ async function sessioneUI(el, { temi = null, titolo: tit = 'Puzzle', soloRipasso
         const pr = leggiProfilo(); const ts = pz.temi.filter(t => TEMI[t]);
         registra(pr, { temi: ts, rating: pz.r, esito: r.giusto ? (r.aiuti ? 0.5 : 1) : 0 }); salvaProfilo(pr);
         const cs = leggiCarte(), chiave = 'p:' + pz.id;
-        if (cs[chiave] || voto <= 2) { cs[chiave] = { ...ripassa(cs[chiave] || null, voto), pz: { id: pz.id, fen: pz.fen, mosse: pz.mosse, r: pz.r, temi: pz.temi, ...(pz.subito ? { subito: true, titolo: pz.titolo, spiegazione: pz.spiegazione, giuste: pz.giuste, gemello: pz.gemello } : {}) } }; }
+        if (cs[chiave] || voto <= 2) { cs[chiave] = { ...ripassa(cs[chiave] || null, voto), pz: { id: pz.id, fen: pz.fen, mosse: pz.mosse, r: pz.r, temi: pz.temi, ...(pz.subito ? { subito: true, titolo: pz.titolo, spiegazione: pz.spiegazione, giuste: pz.giuste, gemello: pz.gemello } : {}), ...(pz.ap ? { ap: pz.ap, titolo: pz.titolo, spiegazione: pz.spiegazione, domanda: pz.domanda, scelte: pz.scelte, giusta: pz.giusta, alt: pz.alt, orient: pz.orient, teoria: pz.teoria } : {}) } }; }
         salvaCarte(cs); const vs = leggiVisti(); vs.push(pz.id); salvaVisti(vs);
         const quando = cs[chiave] ? `<span class="al-note"> Tornerà tra ${Math.max(1, Math.round((cs[chiave].scad - Date.now()) / 86400000))} g.</span>` : '';
         const n = r.prossimo(`<button class="btn pri">Prossimo &rarr;</button>${voto <= 2 ? quando : ''}`); n.querySelector('button').onclick = prossima;

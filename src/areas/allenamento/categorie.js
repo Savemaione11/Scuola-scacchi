@@ -4,8 +4,11 @@
 
 export const CATEGORIE = [
   { id: 'aperture', emoji: '📖', nome: 'Aperture', colore: '#46bfa5', fase: 'apertura',
-    breve: 'Idee, schede e i tuoi preferiti da ripassare',
-    temi: [['Puzzle d’apertura', ['opening']]] },
+    breve: 'Mosse di teoria, linee da giocare, trappole da punire',
+    temi: [
+      ['Conoscere la teoria', ['teoriaMossa', 'riconosciApertura', 'teoriaLinea']],
+      ['Errori e trappole', ['erroreApertura']],
+    ] },
   { id: 'tattica', emoji: '⚔️', nome: 'Tattica', colore: '#ec6b57', fase: 'base',
     breve: 'Doppi attacchi, inchiodature e combinazioni',
     temi: [
@@ -99,7 +102,10 @@ export const SPIEGA = {
   advantage: 'Hai qualcosa in più: trova la mossa che lo rende concreto.',
   crushing: 'La posizione è vinta: scegli la strada più netta, senza regalare nulla.',
   equality: 'Sei in difficoltà: trova l’unica mossa che salva la partita.',
-  opening: 'Errori delle prime mosse e trappole: impara a punirli.',
+  teoriaMossa: 'La prima mossa della Siciliana, la mossa della Najdorf: trova la mossa che fa nascere la linea.',
+  riconosciApertura: 'Una posizione e quattro nomi: riconosci l’apertura da come stanno i pezzi.',
+  teoriaLinea: 'Gioca tutte le mosse di un colore di una variante; l’avversario risponde da solo.',
+  erroreApertura: 'Nelle prime mosse l’avversario sbaglia una mossa naturale: trova come punirla.',
   pawnEndgame: 'Opposizione, quadrato, case critiche: ogni tempo conta.',
   rookEndgame: 'I finali più frequenti: Torre attiva, Re vicino ai pedoni.',
   pianoCarlsbad: 'Rottura in e4 o spinta b5? Prima guarda che cosa fanno i pezzi avversari quando la struttura si apre.',
