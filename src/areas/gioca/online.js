@@ -69,7 +69,7 @@ export function htmlSfida(TEMPI, aperto = false) {
     <div class="etich">Il tuo nome</div>
     <input type="text" id="a-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
     <div class="etich">Il tuo colore</div>
-    <div class="riga" id="a-col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${v === "r" ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
+    <div class="riga" id="a-col">${[["r", "A caso"], ["w", "Bianco"], ["b", "Nero"]].map(([v, n]) => `<button class="chip${v === "r" ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
     <div class="etich">Tempo</div>
     ${scelta("a-tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), tm)}
     <p class="errore-msg" id="a-err" role="alert"></p>

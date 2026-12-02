@@ -108,7 +108,7 @@ const pc = (x) => Math.round(x * 100);
 /* ---------- menu ---------- */
 function menu(rich = null) {
   token++;
-  const sc = { colore: "w", opp: rich?.opp && AVVERSARI.some((a) => a.id === rich.opp) ? rich.opp : rich?.livello ? "maia-" + rich.livello : store.get("gioca.avversario", "deb-800"), fen: null, titolo: null, tempo: store.get("gioca.tempo", "inf"),
+  const sc = { colore: "r", opp: rich?.opp && AVVERSARI.some((a) => a.id === rich.opp) ? rich.opp : rich?.livello ? "maia-" + rich.livello : store.get("gioca.avversario", "deb-800"), fen: null, titolo: null, tempo: store.get("gioca.tempo", "inf"),
     partenza: rich?.fen ? "proposta" : store.get("gioca.partenza", "inizio"), fenTesto: "" };
   if (rich?.colore) sc.colore = rich.colore;
   else if (rich?.fen) sc.colore = rich.fen.split(" ")[1] === "b" ? "b" : "w";
@@ -122,6 +122,8 @@ function menu(rich = null) {
   ];
   let partenze = BASE_PART;
   if (!partenze.some((x) => x.v === sc.partenza) && !sc.partenza.startsWith("ap:")) sc.partenza = "inizio";
+  // «A caso» è il predefinito; un finale scelto l'ultima volta propone il suo colore, come quando lo si sceglie
+  if (!rich?.colore) { const x0 = partenze.find((x) => x.v === sc.partenza); if (x0?.colore) sc.colore = x0.colore; }
   const modo = store.get("gioca.modo", "pc") === "amico" ? "amico" : "pc";
   el.innerHTML = `<div class="gioca" data-modo="${modo}">
     <h1>Gioca</h1>
@@ -134,7 +136,7 @@ function menu(rich = null) {
         <div id="partsel">${scelta("part", partenze, sc.partenza)}</div>
         <div id="fenbox"></div>
         <div class="g-colpart"><div><div class="etich">Il tuo colore</div>
-        <div class="riga" id="col">${[["w", "Bianco"], ["b", "Nero"], ["r", "A caso"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div></div><div id="partenza"></div></div>
+        <div class="riga" id="col">${[["r", "A caso"], ["w", "Bianco"], ["b", "Nero"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div></div><div id="partenza"></div></div>
         <div class="etich">Avversario</div>
         ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: `${a.nome} · ~${a.elo}`, d: a.d, gruppo: a.gruppo })), sc.opp)}
         <p class="nota" id="oppd"></p>
