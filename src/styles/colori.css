@@ -1,5 +1,5 @@
 /* ================= I colori di Chess.o: si cambiano solo qui =================
-   Identità «Circolo»: sabbia, legno della scacchiera, blu. Importato per ultimo.
+   Identità «Sabbia e cobalto»: tre toni di sabbia in scala, legno della scacchiera, un solo blu vivo. Importato per ultimo.
 
    SUPERFICI, in scala dal più scuro al più chiaro (più chiaro = più «in rilievo»):
      --bg        la pagina
@@ -10,15 +10,15 @@
      --accent        blu come TESTO, bordo o segno (link, voce attiva)
      --accent-pieno  blu come FONDO (tasto principale, scelta attiva), testo --accent-fg, bordino --accent-giu
      --accent-soft   velo di blu (selezione, righe evidenziate)
-   NAVIGAZIONE (menu laterale e barra del telefono): --barra e i suoi testi; --segno = dove sei.
+   NAVIGAZIONE: --barra (menu laterale), --barra-tel (barra del telefono) e i loro testi; --segno = dove sei.
    ESITI: --ok giusto, --bad sbagliato, --warn attenzione (sempre come testo su --surface; i veli -soft come fondo).
    SEZIONI: --a-* solo per le figurine/icone di sezione, mai per i comandi. */
 :root{
-  --bg:#ebe5d8; --surface:#f4efe5; --surface-2:#dcd4c3; --tasto:#fffdf8; --tasto-su:#fff;
+  --bg:#e9e3d6; --surface:#f3eee4; --surface-2:#dcd4c3; --tasto:#fffdf8; --tasto-su:#fff;
   --fg:#27231d; --muted:#595245; --line:rgba(39,35,29,.14); --bordo-giu:rgba(39,35,29,.17);
-  --blu:#1a5fc2; --blu-soft:rgba(31,102,204,.12);
+  --blu:#1756b3; --blu-soft:rgba(31,102,204,.12);
   --accent:var(--blu); --accent-soft:var(--blu-soft); --accent-pieno:#1f66cc; --accent-fg:#fff; --accent-giu:#164a96;
-  --barra:#14365f; --barra-fg:#f6f0e2; --barra-muto:#b4c3d8; --barra-su:rgba(255,255,255,.08); --barra-on:rgba(255,255,255,.13); --barra-linea:rgba(255,255,255,.2); --segno:#f0b63c;
+  --barra:var(--bg); --barra-tel:var(--tasto); --barra-fg:var(--fg); --barra-muto:var(--muted); --barra-su:var(--surface-2); --barra-on:var(--surface); --barra-linea:var(--line); --segno:var(--blu);
   --ok:#256b1c; --ok-soft:rgba(58,117,39,.13); --bad:#a8321c; --bad-soft:rgba(178,63,41,.12); --warn:#7d5200; --serie:#b85a12;
   --sq-light:#f0d9b5; --sq-dark:#b58863; --sq-sel:#e8c95a; --sq-last:rgba(205,210,106,.6); --sq-hl:rgba(31,102,204,.5); --arrow:#b23f29;
   --oro:var(--blu); --legno:#76573a;
@@ -28,11 +28,10 @@
 }
 /* Tema scuro: lo stesso circolo, di sera. Stessi ruoli, tasti blu pieni con testo bianco. */
 :root[data-scuro]{
-  --bg:#17191d; --surface:#21242a; --surface-2:#30343c; --tasto:#2c3038; --tasto-su:#383d47;
-  --fg:#ece7dc; --muted:#b1b3b8; --line:rgba(236,231,220,.13); --bordo-giu:rgba(0,0,0,.55);
+  --bg:#191715; --surface:#23201d; --surface-2:#322e29; --tasto:#2f2b27; --tasto-su:#3a3530;
+  --fg:#ece5d8; --muted:#b9ae9c; --line:rgba(236,229,216,.13); --bordo-giu:rgba(0,0,0,.55);
   --blu:#8bb9f6; --blu-soft:rgba(88,150,235,.18);
   --accent-pieno:#2a6fd0; --accent-fg:#fff; --accent-giu:#1a4c96;
-  --barra:#0f2440; --barra-fg:#f6f0e2; --barra-muto:#9fb1ca; --segno:#f0b63c;
   --ok:#93d17e; --ok-soft:rgba(147,209,126,.14); --bad:#f2957f; --bad-soft:rgba(242,149,127,.14); --warn:#e8b860; --serie:#f0a070;
   --sq-hl:rgba(88,150,235,.55); --arrow:#e8735a; --legno:#cfa77c;
   --a-scuola:#4f8fe6;

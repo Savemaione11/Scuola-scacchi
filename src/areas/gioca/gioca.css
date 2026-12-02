@@ -8,8 +8,8 @@
 .gioca .riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .gioca .etich{font-size:var(--fs-s);color:var(--muted);margin:14px 0 4px;font-weight:700}
 .gioca .chip{cursor:pointer;font:inherit;font-size:var(--fs-s);padding:6px 12px}
-.gioca .chip.on{background:var(--sec);color:var(--accent-fg);border-color:var(--sec)}
-.gioca .btn.pri{background:var(--sec);border-color:var(--sec)}
+.gioca .chip.on{background:var(--accent-pieno);color:var(--accent-fg);border-color:var(--accent-pieno)}
+.gioca .btn.pri{background:var(--accent-pieno);border-color:var(--accent-pieno)}
 .gioca input[type=text],.gioca textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 12px;min-width:0}
 .gioca textarea{width:100%;min-height:90px;resize:vertical}
 .gioca .nota{font-size:var(--fs-s);color:var(--muted);margin:6px 0 0}
@@ -31,7 +31,7 @@
 .gioca .spiega{margin-top:14px;display:grid;gap:8px}
 .gioca .spiega p{margin:0}
 .gioca .barra{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin:8px 0}
-.gioca .barra i{display:block;height:100%;background:var(--sec);width:0;transition:width .2s}
+.gioca .barra i{display:block;height:100%;background:var(--accent-pieno);width:0;transition:width .2s}
 .gioca .tag{display:inline-block;font-size:var(--fs-s);font-weight:700;border-radius:var(--r-sm);padding:2px 8px;margin-right:6px;background:var(--surface-2)}
 .gioca .tag.bad{background:var(--bad-soft);color:var(--bad)} .gioca .tag.warn{color:var(--warn)} .gioca .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .gioca .summary b small{font-size:var(--fs-s);color:var(--muted);font-weight:400}
@@ -53,7 +53,7 @@
 .gioca .gwrap+.clk{margin-top:8px}
 .gioca .clk .cn{color:var(--muted);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gioca .clk .ct{font-family:var(--font-display);font-size:var(--fs-l);font-variant-numeric:tabular-nums;color:var(--muted)}
-.gioca .clk.on{border-color:var(--sec)}
+.gioca .clk.on{border-color:var(--accent-pieno)}
 .gioca .clk.on .ct{color:var(--fg)}
 .gioca .clk.low.on{border-color:var(--bad);background:var(--bad-soft)}
 .gioca .clk.low.on .ct{color:var(--bad)}

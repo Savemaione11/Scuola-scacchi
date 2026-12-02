@@ -939,26 +939,27 @@ a.al-tile>.al-chips:empty{display:none}
   .bk-sec h1{font-size:var(--m-h1)!important}
 }
 
-/* ================= Identità: navigazione blu notte =================
-   Menu laterale e barra del telefono hanno il fondo --barra; l'ottone (--segno) dice dove sei.
-   Colori solo da colori.css. */
-.sidebar{background:var(--barra)!important;border-right:0!important;color:var(--barra-fg)}
+/* ================= Identità: navigazione =================
+   Menu laterale e barra del telefono: stessa sabbia della pagina, il blu (--segno) dice dove sei.
+   Colori solo da colori.css (--barra*, --segno). */
+.sidebar{background:var(--barra)!important;border-right:1px solid var(--barra-linea)!important;color:var(--barra-fg)}
 .sidebar .brand,.sidebar .brand .nome{color:var(--barra-fg)}
 .sidebar .brand .nome b{color:var(--segno)}
-.sidebar .sidenav a,.sidebar .scuro-t,.sidebar .imp-l{color:var(--barra-muto)}
+.sidebar .sidenav a,.sidebar .scuro-t,.sidebar .imp-l,.bottomnav a,.bottomnav .bn-altro{color:var(--barra-muto)}
 .sidebar .sidenav a .ni,.bottomnav a .ni,.bottomnav .bn-altro .ni{color:var(--barra-muto)!important}
 .sidebar .sidenav a:hover,.sidebar .scuro-t:hover,.sidebar .imp-l:hover{background:var(--barra-su);color:var(--barra-fg)}
 .sidebar .nav-ind,.bottomnav .nav-ind{background:var(--barra-on)!important}
-.sidebar .nav-ind{box-shadow:inset 3px 0 0 var(--segno)!important}
-.sidebar .sidenav a.on,.bottomnav a.on,.bottomnav .bn-altro.on{color:#fff!important}
+.sidebar .sidenav a.on,.bottomnav a.on,.bottomnav .bn-altro.on{color:var(--segno)!important}
 .sidebar .sidenav a.on .ni,.bottomnav a.on .ni,.bottomnav .bn-altro.on .ni{color:var(--segno)!important}
 .sidebar .sidenav a::before{display:none}
-.sidebar :focus-visible,.bottomnav :focus-visible{outline:2px solid var(--segno);outline-offset:2px}
-@media (max-width:900px){
-  .bottomnav{background:var(--barra)!important;border-color:transparent!important}
-  .bottomnav a,.bottomnav .bn-altro{color:var(--barra-muto)}
-}
 .sidebar .rc-side{background:var(--barra-su)!important;border-color:var(--barra-linea)!important;color:var(--barra-muto)!important;box-shadow:none!important}
-.sidebar .rc-side:hover{background:var(--barra-on)!important;color:var(--barra-fg)!important}
-.sidebar .rc-side kbd{border-color:var(--barra-linea);color:var(--barra-muto);background:none}
+.sidebar .rc-side:hover{border-color:var(--segno)!important;color:var(--barra-fg)!important}
+@media (max-width:900px){
+  .bottomnav{background:var(--barra-tel)!important}
+  .bottomnav .nav-ind{background:var(--barra-su)!important}
+}
 .btn.pri{border-color:transparent!important}
+.pf-save .mnu-b{background:var(--accent-pieno)!important;color:var(--accent-fg)!important;box-shadow:0 2px 0 var(--accent-giu)!important;border-color:transparent!important}
+.bk-flags em.bk-n,.bk-side a.on small{color:var(--fg)}
+.bk-flags em.bk-n{background:color-mix(in srgb,var(--sc) 22%,var(--surface))}
+:root[data-scuro] .nd.aperta .nd-c{color:color-mix(in srgb,var(--pc) 45%,#fff)}
