@@ -183,6 +183,11 @@ function aspetto(){
     ${radio("sc","Colori della scacchiera",scac)}
     <h2>Pezzi</h2>
     ${radio("pz","Set di pezzi",pezzi)}
+    <h2>Sulla scacchiera</h2>
+    <h3>Coordinate</h3>
+    <div class="pf-seg as-tema" role="radiogroup" aria-label="Coordinate">${A.COORDINATE.map(([v,n])=>`<button type="button" role="radio" data-co="${v}" aria-checked="${v===A.coordinate()}">${n}</button>`).join("")}</div>
+    <div class="pf-set"><span>Mostra le mosse possibili quando tocchi un pezzo</span><button type="button" class="pf-sw" id="asMosse" role="switch" aria-checked="${A.mosseLegali()}"><i></i></button></div>
+    <p class="muted pf-small">Spente, ti alleni senza aiuti: la mossa resta da trovare a te.</p>
     <h2 id="asAv">Immagine del profilo</h2>
     ${radio("av","Immagine del profilo",figure)}
     <h3>Sfondo della figurina</h3>
@@ -195,7 +200,9 @@ function aspetto(){
 }
 function legaAspetto(){
   const box=el.querySelector("#asBoard");
-  anteprima=new Board(box,{fen:FEN_PROVA});anteprima.last=["f1","b5"];anteprima.render();
+  anteprima=new Board(box,{fen:FEN_PROVA,mostra:true});anteprima.last=["f1","b5"];anteprima.sel="f3";anteprima.render();
+  el.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{A.impostaCoordinate(b.dataset.co);segna("[data-co]",b.dataset.co,"co")});
+  el.querySelector("#asMosse").onclick=e=>{const on=!A.mosseLegali();A.impostaMosseLegali(on);e.currentTarget.setAttribute("aria-checked",on)};
   const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
   const testaNuova=()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")};
   el.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>Z.impostaTema(b.dataset.tema));

@@ -314,6 +314,13 @@
 .mini .cds{display:none}
 .bk-fb .mini .cds,.bk-lab .mini .cds{display:block}
 .mini .cd{font-family:var(--font-body);font-size:.27px;font-weight:700;opacity:.95}
+.mini .cdo{display:none}
+/* Profilo › Aspetto: coordinate nascoste o fuori dalla scacchiera anche nei diagrammi */
+:root[data-coord] .mini .cds{display:none!important}
+:root[data-coord="fuori"] :is(.bk-fb,.bk-lab) .mini{padding:0 0 4.6% 4.6%;overflow:visible}
+:root[data-coord="fuori"] :is(.bk-fb,.bk-lab) .mini .cdo{display:block}
+:root[data-coord="fuori"] .bk-fb{box-shadow:none;border-radius:0}
+.mini .cdo text{font-family:var(--font-body);font-size:.3px;font-weight:700;fill:var(--muted)}
 /* Domanda prima della soluzione e confronto fra varianti nei diagrammi delle voci */
 .bk-fig .bk-q{margin:0 0 8px;font-size:var(--fs-m);line-height:1.55}
 .bk-fig .bk-sol{min-height:40px;padding:0 14px}
