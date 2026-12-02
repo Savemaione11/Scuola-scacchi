@@ -223,6 +223,8 @@
 .as-opz{container-type:inline-size}
 .as-opz .as-grid.as-sc,.as-opz .as-grid.as-pz{--col:4;--gap:8px;--t:calc((100cqw - (var(--col) - 1)*var(--gap))/var(--col));display:flex;flex-wrap:wrap;gap:10px var(--gap)}
 @container (min-width:400px){.as-opz .as-grid.as-sc,.as-opz .as-grid.as-pz{--col:5}}
+/* PC con anteprima grande: 5 colonne anche in poco spazio, colonne più strette (le miniature non hanno più fondo) */
+@media (min-width:1100px){@container (min-width:366px) and (max-width:399px){.as-opz .as-grid.as-sc,.as-opz .as-grid.as-pz{--col:5;--gap:6px}.as-opz .as-o>span:last-child{font-size:calc(12px*var(--k,1))}.as-opz .as-grid.as-sc>.as-g:nth-child(n){order:0}}}
 .as-g{--k1:min(var(--n),var(--col));width:calc(var(--k1)*var(--t) + (var(--k1) - 1)*var(--gap));display:flex;flex-direction:column;gap:5px;min-width:0}
 .as-g .as-gr{grid-column:auto;margin:0;font-size:var(--fs-s);font-weight:700;color:var(--muted);line-height:1.2;white-space:nowrap}
 .as-row{display:grid;grid-template-columns:repeat(var(--k1),var(--t));gap:var(--gap)}
@@ -233,9 +235,21 @@
 .as-opz .as-pp i{background-size:90%}
 .as-opz .as-o>span:last-child{width:100%;min-height:2.4em;display:flex;align-items:flex-start;justify-content:center;text-align:center;
   font-size:calc(13px*var(--k,1));line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;hyphens:manual}
-/* anteprima più piccola su PC: la scelta ha più colonne */
-@media (min-width:1100px){.im .as{grid-template-columns:minmax(0,520px) 220px;justify-content:start}.im .as-b{max-width:220px}}
+/* anteprima grande su PC (02/12): prende tutto lo spazio che avanza (fino a 480px) lasciando alla scelta
+   i 372px che servono a 5 colonne con i nomi interi */
+@media (min-width:1100px){.im .as{grid-template-columns:minmax(372px,1fr) clamp(220px,100% - 392px,480px);gap:20px;justify-content:start}.im .as-b{max-width:none;width:100%;margin-top:0}}
 @media (max-width:520px){.as-b{max-width:240px}}
 /* a 4 colonne (telefono) Vetro e metallo va accanto a Carta: Pietra passa prima */
 @container (max-width:399px){.as-opz .as-sc>.as-g:nth-child(n+3){order:2}.as-opz .as-sc>.as-g:nth-child(4){order:1}}
 @container (max-width:330px){.as-opz .as-o>span:last-child{font-size:calc(12px*var(--k,1));letter-spacing:-.1px}}
+/* miniature trasparenti (02/12): niente fondo, bordo né ombra dietro le anteprime; la scelta attiva ha un anello
+   blu intorno alla miniatura e il nome in grassetto blu, al passaggio del mouse l'anello è leggero */
+.as-opz .as-o,.as-opz .as-o[aria-checked="true"]{background:none;border:0;box-shadow:none;padding:4px 0 2px}
+.as-opz .as-o svg,.as-opz .as-o .as-tw,.as-opz .as-pp{outline:2px solid transparent;outline-offset:3px}
+.as-opz .as-o[aria-checked="true"] svg,.as-opz .as-o[aria-checked="true"] .as-tw,.as-opz .as-o[aria-checked="true"] .as-pp{outline-color:var(--accent)}
+.as-opz .as-o[aria-checked="true"]>span:last-child{color:var(--accent)}
+@media (hover:hover) and (pointer:fine){
+  .as-opz .as-o:hover{background:none;border:0}
+  .as-opz .as-o:hover:not([aria-checked="true"]) :is(svg,.as-tw,.as-pp){outline-color:var(--line)}
+  .as-opz .as-o:hover>span:last-child{text-decoration:underline;text-underline-offset:3px}
+}
