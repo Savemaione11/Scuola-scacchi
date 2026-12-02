@@ -1,5 +1,6 @@
-/* Puzzle Lichess (database CC0), divisi per tema in file statici `dati/allenamento/puzzle/<tema>.json`.
-   Ogni file è un elenco ordinato per difficoltà di [id, fen, mosse, rating, temi].
+/* Puzzle Lichess (database CC0), divisi per tema e per difficoltà in file statici `dati/allenamento/puzzle/<tema>/<k>.json`
+   (k = punteggio / 200; quali esistono e quanti puzzle contengono sta in fasce.json): si scaricano solo i pezzi vicini
+   al livello richiesto. Ogni file è un elenco ordinato per difficoltà di [id, fen, mosse, rating, temi].
    Il FEN è la posizione PRIMA della prima mossa, che è dell'avversario; poi si alternano. */
 
 const cache = new Map();
@@ -35,18 +36,36 @@ export function leggiRiga([id, fen, mosse, r, temi]) {
   return { id, fen, mosse: mosse.split(' '), r, temi: temi ? temi.split(' ') : [] };
 }
 
-export async function caricaTema(tema, base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
-  if (!cache.has(tema)) {
-    cache.set(tema, Promise.all([
-      fetch(`${base}${tema}.json`).then(r => { if (!r.ok) throw new Error(tema); return r.json(); }).then(a => a.map(leggi)).catch(() => []),
-      caricaPosizioni().then(p => p[tema] || []),
-    ]).then(([a, b]) => b.length ? a.concat(b).sort((x, y) => x.r - y.r) : a));
+const BASE = () => (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/';
+const PEZZO = 200;
+let fasce = null;
+const caricaFasce = base => (fasce ||= fetch(base + 'fasce.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+const scarica = url => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.json(); }).then(a => a.map(leggi));
+
+/* I puzzle di un tema intorno al punteggio `vicino`: il pezzo di difficoltà che lo contiene e i due più vicini
+   (circa 600 punti di ampiezza, un migliaio di puzzle e più). I temi non divisi (aperture) arrivano interi. */
+export async function caricaTema(tema, vicino = 1500, base = BASE()) {
+  const f = (await caricaFasce(base))[tema];
+  const pos = caricaPosizioni().then(p => p[tema] || []);
+  let parti;
+  if (!f) {
+    if (!cache.has(tema)) cache.set(tema, scarica(`${base}${tema}.json`).catch(() => []));
+    parti = [cache.get(tema)];
+  } else {
+    const k0 = Math.floor((Number.isFinite(vicino) ? vicino : 1500) / PEZZO);
+    const scelti = Object.keys(f).map(Number).sort((a, b) => Math.abs(a - k0) - Math.abs(b - k0) || a - b).slice(0, 3);
+    parti = scelti.map(k => {
+      const chiave = `${tema}/${k}`;
+      if (!cache.has(chiave)) cache.set(chiave, scarica(`${base}${chiave}.json`).catch(() => { cache.delete(chiave); return []; }));
+      return cache.get(chiave);
+    });
   }
-  return cache.get(tema);
+  const tutti = (await Promise.all([...parti, pos])).flat();
+  return tutti.sort((x, y) => x.r - y.r);
 }
 
 /* Indice dei temi effettivamente presenti: { tema: quantità } */
-export async function caricaIndice(base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
+export async function caricaIndice(base = BASE()) {
   let idx = {};
   try { const r = await fetch(base + 'indice.json'); idx = r.ok ? await r.json() : {}; } catch (e) { idx = {}; }
   try { const p = await caricaPosizioni(); for (const [t, a] of Object.entries(p)) idx[t] = (idx[t] || 0) + a.length; } catch (e) { /* solo i puzzle */ }

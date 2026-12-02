@@ -9,8 +9,8 @@ Accetta anche il .csv già decompresso. Per ogni tema tiene al massimo PER_FASCI
 fascia di 100 punti di difficoltà, scegliendo prima quelli con stima affidabile e molto giocati,
 poi i più popolari. Ogni puzzle finisce in UN solo file (si assegnano prima i temi più rari),
 così passando da un tema all'altro non si ritrova mai lo stesso puzzle; la riga conserva però
-tutti i suoi temi, per il punteggio. Scrive <tema>.json (righe [id, fen, mosse, rating, temi])
-e aggiorna indice.json lasciando com'erano i temi generati da altri strumenti (aperture).
+tutti i suoi temi, per il punteggio. Scrive <tema>/<k>.json (righe [id, fen, mosse, rating, temi], k = rating // PEZZO), fasce.json
+({tema: {k: quanti}}) e aggiorna indice.json lasciando com'erano i temi generati da altri strumenti (aperture).
 La soluzione di ogni puzzle Lichess è già verificata dal motore: ogni mossa del giocatore è
 l'unica buona (per i matti in una si accetta anche un altro matto).
 """
@@ -29,7 +29,9 @@ short long veryLong master superGM finaliEssenziali""".split()
 # finaliEssenziali non è un tema Lichess: sono i puzzle con al massimo PEZZI_ESSENZIALI pezzi sulla scacchiera
 # (Re compresi), i finali da manuale; la soluzione si ricontrolla con strumenti/verifica-finali.mjs
 PEZZI_ESSENZIALI = 6
-PER_FASCIA = 200
+PER_FASCIA = 520
+# Ogni tema si divide in file di PEZZO punti di difficoltà: il telefono scarica solo quelli vicini al livello del giocatore
+PEZZO = 200
 # Livelli di qualità, dal più severo: (partite giocate minime, popolarità minima, deviazione massima)
 LIVELLI = [(1000, 90, 80), (500, 85, 90), (150, 75, 100)]
 TENUTI = PER_FASCIA * 3  # candidati per fascia tenuti in memoria (servono riserve: un puzzle va in un solo tema)
@@ -72,12 +74,13 @@ def main(src, dest):
         for t in temi:
             disponibili[t] += 1
             h = cand[(t, rating // 100)]
-            if len(h) < (TENUTI * 8 if t in LARGHI else TENUTI):
+            if len(h) < (TENUTI * 6 if t in LARGHI else TENUTI):
                 heapq.heappush(h, voce)
             elif voce > h[0]:
                 heapq.heapreplace(h, voce)
     usati = set()
     indice = {}
+    fasce_out = {}
     fasce = defaultdict(list)
     for (t, f) in cand:
         fasce[t].append(f)
@@ -92,8 +95,19 @@ def main(src, dest):
                     continue
                 usati.add(pid); righe.append(list(riga)); presi += 1
         righe.sort(key=lambda x: (x[3], x[0]))
-        with open(os.path.join(dest, t + '.json'), 'w', encoding='utf-8') as fh:
-            json.dump(righe, fh, separators=(',', ':'), ensure_ascii=False)
+        cartella = os.path.join(dest, t)
+        os.makedirs(cartella, exist_ok=True)
+        for vecchio in os.listdir(cartella):
+            os.remove(os.path.join(cartella, vecchio))
+        if os.path.exists(os.path.join(dest, t + '.json')):
+            os.remove(os.path.join(dest, t + '.json'))  # formato vecchio, un solo file per tema
+        pezzi = defaultdict(list)
+        for x in righe:
+            pezzi[x[3] // PEZZO].append(x)
+        for k, lista in pezzi.items():
+            with open(os.path.join(cartella, f'{k}.json'), 'w', encoding='utf-8') as fh:
+                json.dump(lista, fh, separators=(',', ':'), ensure_ascii=False)
+        fasce_out[t] = {str(k): len(v) for k, v in sorted(pezzi.items())}
         indice[t] = len(righe)
     vecchio = os.path.join(dest, 'indice.json')
     if os.path.exists(vecchio):
@@ -101,6 +115,8 @@ def main(src, dest):
             for t, n in json.load(fh).items():
                 if t not in ammessi and os.path.exists(os.path.join(dest, t + '.json')):
                     indice.setdefault(t, n)
+    with open(os.path.join(dest, 'fasce.json'), 'w', encoding='utf-8') as fh:
+        json.dump(fasce_out, fh, separators=(',', ':'), sort_keys=True)
     with open(vecchio, 'w', encoding='utf-8') as fh:
         json.dump(indice, fh, separators=(',', ':'), sort_keys=True)
     print(f'{len([t for t in indice if t in ammessi])} temi Lichess, {sum(indice[t] for t in indice if t in ammessi)} puzzle')

@@ -1,13 +1,15 @@
-/* Ricontrolla con Stockfish i «Finali essenziali» (public/dati/allenamento/puzzle/finaliEssenziali.json, al massimo 6 pezzi):
+/* Ricontrolla con Stockfish i «Finali essenziali» (public/dati/allenamento/puzzle/finaliEssenziali/*.json, al massimo 6 pezzi):
    a ogni mossa di chi risolve, la mossa della soluzione deve essere la migliore e la seconda scelta deve essere
    nettamente peggiore (vince una sola mossa, o una sola salva). Toglie dal file i puzzle che non passano.
-   Uso: node strumenti/verifica-finali.mjs [profondità=20] [processi=4]   (stockfish da apt: /usr/games/stockfish) */
-import { readFileSync, writeFileSync } from 'node:fs';
+   Uso: node strumenti/verifica-finali.mjs [profondità=20] [processi=4]   (stockfish da apt: /usr/games/stockfish)
+   GIA=file.json salta i puzzle già confermati in un controllo precedente (stesso formato a righe). */
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { Chess } from 'chess.js';
 
 const R = new URL('../', import.meta.url).pathname;
-const FILE = R + 'public/dati/allenamento/puzzle/finaliEssenziali.json';
+const DIR = R + 'public/dati/allenamento/puzzle/finaliEssenziali/';
+const FASCE = R + 'public/dati/allenamento/puzzle/fasce.json';
 const INDICE = R + 'public/dati/allenamento/puzzle/indice.json';
 const PROF = +(process.argv[2] || 20), PROC = +(process.argv[3] || 4);
 const SF = process.env.STOCKFISH || '/usr/games/stockfish';
@@ -56,7 +58,10 @@ async function controlla(e, [id, fen, mosse]) {
   return null;
 }
 
-const righe = JSON.parse(readFileSync(FILE, 'utf8'));
+const gia = new Set(process.env.GIA ? JSON.parse(readFileSync(process.env.GIA, 'utf8')).map(r => r[0]) : []);
+const file = readdirSync(DIR).filter(f => f.endsWith('.json'));
+const perFile = Object.fromEntries(file.map(f => [f, JSON.parse(readFileSync(DIR + f, 'utf8'))]));
+const righe = Object.values(perFile).flat().filter(r => !gia.has(r[0]));
 const esiti = new Array(righe.length); let fatti = 0, prossimo = 0;
 await Promise.all(Array.from({ length: PROC }, async () => {
   const e = motore();
@@ -67,9 +72,15 @@ await Promise.all(Array.from({ length: PROC }, async () => {
   }
   e.chiudi();
 }));
-const buone = righe.filter((_, k) => !esiti[k]);
+const tolti = new Set(righe.filter((_, k) => esiti[k]).map(r => r[0]));
 const scarti = righe.map((r, k) => esiti[k] && `${r[0]}: ${esiti[k]}`).filter(Boolean);
-console.log(`${buone.length} confermati, ${scarti.length} tolti`); console.log(scarti.slice(0, 15).join('\n'));
-writeFileSync(FILE, JSON.stringify(buone));
-const idx = JSON.parse(readFileSync(INDICE, 'utf8')); idx.finaliEssenziali = buone.length;
+console.log(`${righe.length - tolti.size} confermati (più ${gia.size ? 'quelli già controllati' : 'nessuno già controllato'}), ${tolti.size} tolti`); console.log(scarti.slice(0, 15).join('\n'));
+const fasce = JSON.parse(readFileSync(FASCE, 'utf8')); fasce.finaliEssenziali = {}; let tot = 0;
+for (const [f, a] of Object.entries(perFile)) {
+  const buone = a.filter(r => !tolti.has(r[0])); tot += buone.length;
+  writeFileSync(DIR + f, JSON.stringify(buone)); fasce.finaliEssenziali[f.replace('.json', '')] = buone.length;
+}
+writeFileSync(FASCE, JSON.stringify(fasce, null, 0));
+const idx = JSON.parse(readFileSync(INDICE, 'utf8')); idx.finaliEssenziali = tot;
 writeFileSync(INDICE, JSON.stringify(idx, Object.keys(idx).sort()));
+console.log('finaliEssenziali:', tot);

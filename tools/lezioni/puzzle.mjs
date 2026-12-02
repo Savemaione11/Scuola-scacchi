@@ -1,10 +1,12 @@
 /* Cerca puzzle semplici per un tema (dati Lichess CC0 del repository) e li stampa pronti per le unità:
    node tools/lezioni/puzzle.mjs <tema> [ratingMax=900] [n=10] [maxMosseUtente=2] [parola-chiave-extra]
    Stampa: id, valutazione, FEN (dopo la mossa dell'avversario), mosse UCI per l'utente (con le risposte). */
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {Chess} from 'chess.js';
 const [tema,rmax='900',n='10',mu='2',extra]=process.argv.slice(2);
-const d=JSON.parse(readFileSync(new URL(`../../public/dati/allenamento/puzzle/${tema}.json`,import.meta.url)));
+const dir=new URL(`../../public/dati/allenamento/puzzle/${tema}/`,import.meta.url);
+/* i temi Lichess sono divisi per difficoltà in <tema>/<k>.json; quelli delle aperture sono un file solo */
+const d=existsSync(dir)?readdirSync(dir).flatMap(f=>JSON.parse(readFileSync(new URL(f,dir)))):JSON.parse(readFileSync(new URL(`../../public/dati/allenamento/puzzle/${tema}.json`,import.meta.url)));
 const out=[];
 for(const [id,fen,mosse,r,temi] of d){
   if(r>+rmax)continue;if(extra&&!temi.includes(extra))continue;

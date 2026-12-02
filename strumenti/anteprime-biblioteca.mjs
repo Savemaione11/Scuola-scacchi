@@ -89,8 +89,12 @@ const ARTE=new Set([]);
 /* Puzzle Lichess (CC0) scelti per argomenti senza un tema Lichess nei file di Allenamento. */
 const LICHESS_EXTRA=fs.existsSync(D+"esempi-lichess.json")?JSON.parse(fs.readFileSync(D+"esempi-lichess.json","utf8")):{};
 const RATING=[700,900,1100,1350,1650,1950,2250];
-const lichess=(tema,liv)=>{const f="public/dati/allenamento/puzzle/"+tema+".json";if(!fs.existsSync(f))return [];
-  const r=JSON.parse(fs.readFileSync(f,"utf8")).map(([id,fen,mosse,rating])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r:rating}});
+/* temi Lichess divisi per difficoltà in <tema>/<k>.json, temi delle aperture in un file solo */
+const cartellaPZ=t=>"public/dati/allenamento/puzzle/"+t;
+const esisteTema=t=>fs.existsSync(cartellaPZ(t))||fs.existsSync(cartellaPZ(t)+".json");
+const righeTema=t=>fs.existsSync(cartellaPZ(t))?fs.readdirSync(cartellaPZ(t)).flatMap(f=>JSON.parse(fs.readFileSync(cartellaPZ(t)+"/"+f,"utf8"))):JSON.parse(fs.readFileSync(cartellaPZ(t)+".json","utf8"));
+const lichess=(tema,liv)=>{if(!esisteTema(tema))return [];
+  const r=righeTema(tema).map(([id,fen,mosse,rating])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r:rating}});
   return r.sort((a,b)=>Math.abs(a.r-RATING[liv])-Math.abs(b.r-RATING[liv])).slice(0,4)};
 
 /* Anteprima di un'apertura: le mosse che la definiscono (scheda dell'Allenamento), mostrate alla fine. */
@@ -144,7 +148,7 @@ for(const a of A){
   if(par.length)e.par=par.map(p=>p.id);
   /* anteprima: la prima posizione (con la soluzione) oppure il momento chiave della prima partita */
   if(LICHESS_EXTRA[a.id]){e.lic=LICHESS_EXTRA[a.id].map(([id,fen,mosse,r])=>{const g=new Chess(fen),m=mosse.split(" ");g.move({from:m[0].slice(0,2),to:m[0].slice(2,4),promotion:m[0][4]});return {id:"lc-"+id,f:g.fen(),m:m.slice(1),r,t:"intermezzo"}})}
-  else if(!pos.length&&!MANUALI[a.id]){const t=temi.find(t=>fs.existsSync("public/dati/allenamento/puzzle/"+t+".json"));if(t){e.lic=lichess(t,a.livello).map(x=>({...x,t}))}}
+  else if(!pos.length&&!MANUALI[a.id]){const t=temi.find(esisteTema);if(t){e.lic=lichess(t,a.livello).map(x=>({...x,t}))}}
   const ap=a.id.startsWith("ap-")?daApertura(a):null;
   if(ap)e.p=ap;
   else if(MANUALI[a.id])e.p={...MANUALI[a.id],k:MANUALI[a.id].m.length,o:"w",...(ARTE.has(a.id)?{art:1}:{})};
