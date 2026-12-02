@@ -15,7 +15,8 @@ const ESCLUSI = ['generico', 'posizionale'];
 /** Partite giocate o importate, con la revisione compatta se c'è e il colore dell'utente. */
 export function partiteRivedute() {
   const rv = revisioni();
-  return partite().map((p) => ({ partita: p, rev: rv[p.id] || null, mio: (rv[p.id] && rv[p.id].mio) || p.mio || null }));
+  // le partite importate da account di altri si rivedono, ma non contano nei tuoi errori e nei tuoi progressi
+  return partite().filter((p) => !p.altro).map((p) => ({ partita: p, rev: rv[p.id] || null, mio: (rv[p.id] && rv[p.id].mio) || p.mio || null }));
 }
 
 /** Ultima partita giocata nell'app (non importata) ancora da rivedere, o null. */
