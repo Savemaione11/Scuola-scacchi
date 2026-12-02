@@ -122,9 +122,11 @@ function menu(rich = null) {
   ];
   let partenze = BASE_PART;
   if (!partenze.some((x) => x.v === sc.partenza) && !sc.partenza.startsWith("ap:")) sc.partenza = "inizio";
-  el.innerHTML = `<div class="gioca">
+  const modo = store.get("gioca.modo", "pc") === "amico" ? "amico" : "pc";
+  el.innerHTML = `<div class="gioca" data-modo="${modo}">
     <h1>Gioca</h1>
     ${corsoHtml()}
+    <div class="g-modo" role="tablist" aria-label="Come vuoi giocare">${[["pc", "Offline"], ["amico", "Online"]].map(([v, n]) => `<button type="button" role="tab" data-m="${v}" aria-selected="${v === modo}">${n}</button>`).join("")}</div>
     <div class="grid2">
       <div class="panel" id="nuova">
         <h2>Nuova partita</h2>
@@ -144,6 +146,13 @@ function menu(rich = null) {
     ${htmlSfida(TEMPI, true)}
   </div>`;
   attivaSfida($("#amico"), TEMPI);
+  // telefono: in alto Offline (contro il computer) / Online (con un amico), sotto solo la voce scelta
+  $(".g-modo").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-m]"); if (!b) return;
+    $(".gioca").dataset.modo = b.dataset.m; store.set("gioca.modo", b.dataset.m);
+    $(".g-modo").querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    $("#amico").open = true;
+  });
   const aggDesc = () => { $("#oppd").textContent = AVVERSARI.find((a) => a.id === sc.opp)?.d || ""; };
   aggDesc();
   const chips = (sel, chiave) => $(sel).addEventListener("click", (e) => {
