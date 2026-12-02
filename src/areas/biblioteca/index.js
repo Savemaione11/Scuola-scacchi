@@ -13,8 +13,6 @@ import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
-import {blocchi} from "./testo.js";
-import {svgPosizione} from "./mini.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
 import * as partite from "../partite/index.js";
@@ -68,20 +66,16 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
 /* ---------- Panoramica: (sul telefono) il tasto della ricerca unica, «riprendi da qui» (solo l'ultimo argomento aperto) e le sezioni in riquadri grandi ---------- */
 function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
-  const ev=D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sE=trovaSezione(ev.sez),diaE=(blocchi(ev.spiegazione).find(b=>b.t==="dia")||{}).x;
+  /* «Continua a leggere»: l'ultima voce aperta; chi non ha ancora letto nulla trova la voce consigliata per iniziare */
+  const cont=rec[0]||D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sC=trovaSezione(cont.sez);
   const riga=(h,t,d,ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span></a>`;
   const main=guscio(el,D,"home",`
    <header class="ix-testa"><h1>Biblioteca</h1>
     <button type="button" class="rc-apri ix-cerca">${LENTE}<span>Cerca o fai una domanda</span></button>
     ${st.length?`<p class="ix-conta">${st.length} argoment${st.length===1?"o":"i"} studiat${st.length===1?"o":"i"}</p>`:""}
    </header>
-   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a></nav>
+   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a><a class="ix-cont" href="#biblioteca/a/${cont.id}" title="${esc(cont.titolo)}">${iconaSezione(sC?sC.id:"salvati")}<span><small>${rec[0]?"Continua a leggere":"Inizia da qui"}</small><b>${esc(cont.titolo)}</b></span></a></nav>
    <div id="scaffali" class="ix">
-    <a class="ix-ev" href="#biblioteca/a/${ev.id}">
-     ${diaE?`<div class="ix-evb" aria-hidden="true">${svgPosizione(diaE.fen,null,diaE.lato)}</div>`:""}
-     <div class="ix-evt"><p class="ix-k">In evidenza${sE?" · "+esc(sE.nome):""}</p><h2>${esc(ev.titolo)}</h2><p>${esc(ev.descrizione)}</p><span class="ix-vai">Leggi la voce</span></div>
-    </a>
-    <p class="ix-k ix-pk">Sezioni</p>
     <nav class="ix-lista" aria-label="Sezioni">
      ${SEZIONI.map(s=>riga("#biblioteca/s/"+s.id,s.nome,s.b,iconaSezione(s.id))).join("")}
      ${riga("#biblioteca/partite","Partite dei maestri","Dai romantici a oggi",iconaSezione("maestri"))}
