@@ -182,7 +182,7 @@ function temaCard(t, indice, p, consigliato = false) {
   return `<a class="al-tema${consigliato ? ' cons' : ''}" href="#allenamento/tema/${encodeURIComponent(t)}" data-prev="${t}">
     <span class="al-prev" aria-hidden="true"></span>${consigliato ? '<span class="al-tag">Consigliato</span>' : ''}
     <b>${esc(TEMI[t] || t)}</b><span class="d">${esc(SPIEGA[t] || '')}</span>
-    <span class="st"><span>${st}</span><small>${(indice[t] || 0).toLocaleString('it')} esercizi</small></span></a>`;
+    <span class="st"><span>${st}</span><small>${(indice[t] || 0).toLocaleString('it', { useGrouping: 'always' })} puzzle</small></span></a>`;
 }
 
 /* Il consiglio del maestro per una sezione: prima un tema debole, poi il prossimo mai provato, nell'ordine di studio. */
@@ -212,7 +212,7 @@ async function riepilogo(main) {
     const n = c.temi ? nPuzzle(c) : 0;
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
-      ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it')} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
+      ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it', { useGrouping: 'always' })} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
       <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
         : c.id === 'ripasso' ? [['Puzzle', conta.puzzle], ['Finali', conta.finali], ['Aperture', conta.aperture], ['Lezioni', conta.unita]].filter(([, n]) => n).map(([t, n]) => `${t}: ${n}`) : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
   };
@@ -233,7 +233,7 @@ async function riepilogo(main) {
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
     <div class="al-riga due al-prima">${ESERCIZI.map(tile).join('')}</div>
     <div class="al-pz3">
-      <div class="al-card al-big-c"><h2>Tutti i temi${tot ? ` <small>${tot.toLocaleString('it')} puzzle</small>` : ''}</h2>
+      <div class="al-card al-big-c"><h2>Tutti i temi${tot ? ` <small>${tot.toLocaleString('it', { useGrouping: 'always' })} puzzle</small>` : ''}</h2>
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
         <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per il tuo livello.`}</p></div>

@@ -2,7 +2,7 @@
    - un file .json da scaricare o condividere (WhatsApp, mail, Drive...);
    - un codice compatto (anche dentro un link) da incollare sull'altro dispositivo.
    Si copiano tutte le chiavi dell'archivio locale delle aree dell'app. */
-const AREE = ["scuola.", "allenamento.", "aperture.", "gioca.", "biblioteca.", "profilo.", "suoni."];
+const AREE = ["scuola.", "allenamento.", "aperture.", "gioca.", "biblioteca.", "profilo.", "suoni.", "oggi."];
 const ESCLUSE = new Set(["profilo.copiaPrecedente"]);
 const COPIA = "profilo.copiaPrecedente";
 export const ULTIMO = "profilo.ultimoSalvataggio";
