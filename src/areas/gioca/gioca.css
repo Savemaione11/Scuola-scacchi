@@ -280,3 +280,5 @@
 .gioca .g-cest{color:var(--bad);padding:0;width:40px;min-width:40px;min-height:40px;justify-content:center}
 .gioca .g-cest:hover,.gioca .g-cest:focus-visible{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
 .gioca .g-cest svg{display:block}
+.g-pal{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);margin-right:6px;vertical-align:1px}
+.g-pal-w{background:#fbfaf6} .g-pal-b{background:#1b1d1c}

@@ -336,7 +336,14 @@ function legaTuePartite() {
 }
 function voce(p) {
   const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+  return `<div class="voce"><div><b>${chiGioca(p, p.mio || indovinaColore(p))}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+}
+/* Nelle liste prima il giocatore di riferimento (tu o l'account cercato), con il pallino del suo colore;
+   dentro la partita resta Bianco – Nero. */
+function chiGioca(p, mio) {
+  if (mio !== "w" && mio !== "b") return `${esc(p.bianco)} – ${esc(p.nero)}`;
+  const [a, b] = mio === "w" ? [p.bianco, p.nero] : [p.nero, p.bianco];
+  return `<i class="g-pal g-pal-${mio}" title="${mio === "w" ? "Bianco" : "Nero"}" aria-label="${mio === "w" ? "col Bianco" : "col Nero"}" role="img"></i>${esc(a)} – ${esc(b)}`;
 }
 const CESTINO = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
 /* Elimina una partita da Le tue partite, con la sua revisione e gli esercizi nati dai suoi errori.
@@ -438,7 +445,7 @@ function cercaAccount(sito, nome) {
     lista.insertAdjacentHTML("beforeend", nuove.map((p) => {
       const i = tutte.push(p) - 1, gia = giaDentro(p, g), cl = esitoClasse(p);
       const info = [quandoBreve(p), p.modo].filter(Boolean).join(" · ");
-      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small><em>${esc(esitoPer(p))}</em>${info ? " · " + esc(info) : ""}</small></span>
+      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${chiGioca(p, p.mio)}</b><small><em>${esc(esitoPer(p))}</em>${info ? " · " + esc(info) : ""}</small></span>
         <button type="button" class="btn" data-i="${i}"${gia ? " disabled" : ""}>${gia ? "Importata" : "Importa"}</button></div>`;
     }).join(""));
     d.querySelector(".ga-az").hidden = L.finito;
