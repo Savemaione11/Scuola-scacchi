@@ -1,6 +1,7 @@
 /* Scacchiere in miniatura (solo disegno, in SVG) e anteprime animate per schede e finestre a comparsa. */
 import {Chess} from "chess.js";
 import {pezzoUrl} from "../../core/pezzi.js";
+import {abbina,scarto,calmo,DURATA,CURVA,CURVA_VIA} from "../../core/scivolo.js";
 const F="abcdefgh";
 
 /* SVG di una posizione. ultima = [da,a] per evidenziare l'ultima mossa. */
@@ -13,7 +14,7 @@ export function svgPosizione(fen,ultima,orient="w",evid=null){
   for(let r=0;r<8;r++){let c=0;for(const ch of righe[r]){if(/\d/.test(ch)){c+=+ch;continue}
     const x=orient==="w"?c:7-c,y=orient==="w"?r:7-r;
     const col=ch===ch.toUpperCase()?"w":"b",al=typeof document!=="undefined"&&document.documentElement.dataset["alone"+col.toUpperCase()+((x+y)%2?"d":"l")];
-    h+=`<image href="${pezzoUrl(col,ch.toLowerCase())}" x="${x}" y="${y}" width="1" height="1"${al?` filter="url(#alone-${al})"`:""}/>`;c++}}
+    h+=`<image data-p="${col}${ch.toLowerCase()}" href="${pezzoUrl(col,ch.toLowerCase())}" x="${x}" y="${y}" width="1" height="1"${al?` filter="url(#alone-${al})"`:""}/>`;c++}}
   /* stesse case lisce dell'altra scacchiera */
   let L="",D="",E="";
   for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=F[orient==="w"?c:7-c]+(orient==="w"?8-r:r+1);
@@ -43,7 +44,7 @@ export function miniatura(p){const s=sequenza(p),i=Math.min(p.k||0,s.length-1);r
 /* Anima un'anteprima dentro el. Restituisce la funzione che la ferma. */
 export function anima(el,p,passo=850){
   const s=sequenza(p),o=p.o||lato(p.f);let i=0,t=null;
-  const disegna=()=>{el.innerHTML=svgPosizione(s[i].fen,s[i].ultima,o)};
+  const disegna=()=>{posa(el,svgPosizione(s[i].fen,s[i].ultima,o),o)};
   disegna();
   if(s.length>1){const vai=()=>{i=i+1<s.length?i+1:0;disegna();t=setTimeout(vai,i===s.length-1?passo*2.2:i===0?passo*1.4:passo)};t=setTimeout(vai,passo*1.2)}
   return ()=>clearTimeout(t);
@@ -55,4 +56,24 @@ export function pigro(radice,disegna){
   if(!("IntersectionObserver" in window)){els.forEach(disegna);return ()=>{}}
   const io=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);disegna(e.target)}}),{rootMargin:"300px"});
   els.forEach(e=>io.observe(e));return ()=>io.disconnect();
+}
+
+/* Mette un diagramma SVG in el facendo scivolare i pezzi dalla posizione già disegnata (regole in core/scivolo.js).
+   orient serve solo a non animare quando la scacchiera viene girata. */
+const casaVista=im=>String.fromCharCode(97+Math.round(+im.getAttribute("x")))+(8-Math.round(+im.getAttribute("y")));
+function pezziSvg(el){const pos={},nodi={};el.querySelectorAll("svg.mini image[data-p]").forEach(im=>{const k=casaVista(im);pos[k]=im.dataset.p;nodi[k]=im});return {pos,nodi}}
+export function posa(el,html,orient="w"){
+  const vecchio=el.dataset.or===orient&&!calmo()?pezziSvg(el):null;
+  el.innerHTML=html;el.dataset.or=orient;
+  if(!vecchio)return;
+  const nuovo=pezziSvg(el),ab=abbina(vecchio.pos,nuovo.pos);if(!ab)return;
+  const g=el.querySelector("svg.mini image[data-p]")?.parentNode;
+  let lunga=0;ab.mosse.forEach(([da,a])=>{const[dx,dy]=scarto(da,a,"w");lunga=Math.max(lunga,Math.hypot(dx,dy))});
+  const dur=DURATA(lunga);
+  ab.via.forEach(k=>{const v=vecchio.nodi[k];if(!g||!v||!v.animate)return;g.insertBefore(v,g.firstChild);
+    v.animate([{opacity:1},{opacity:0}],{duration:dur,easing:CURVA_VIA,fill:"forwards"}).onfinish=()=>v.remove()});
+  ab.nuovi.forEach(k=>{const im=nuovo.nodi[k];if(im&&im.animate)im.animate([{opacity:0},{opacity:1}],{duration:dur,easing:CURVA_VIA})});
+  ab.mosse.forEach(([da,a])=>{const im=nuovo.nodi[a];if(!im||!im.animate)return;const[dx,dy]=scarto(da,a,"w");
+    im.parentNode.appendChild(im);   /* sopra gli altri pezzi mentre passa */
+    im.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:dur,easing:CURVA})});
 }

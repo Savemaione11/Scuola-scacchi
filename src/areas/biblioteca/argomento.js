@@ -11,7 +11,7 @@ import {disponibile} from "../scuola/lessons/index.js";
 import {trovaPartita} from "./partite.js";
 import {trovaSezione} from "./sezioni.js";
 import {studiato,salvato,alterna,visto} from "./dati.js";
-import {anima,svgPosizione} from "./mini.js";
+import {anima,svgPosizione,posa} from "./mini.js";
 import {blocchi,leggiDiagramma} from "./testo.js";
 import {schedaDi,htmlInPratica,collegaInPratica,linkEsplora} from "./apertura.js";
 
@@ -65,7 +65,7 @@ function diagramma(fig,d){
   let s=leggiDiagramma(d),n=s.pos.length;
   const box=fig.querySelector(".bk-fb"),mv=fig.querySelector(".bk-mv"),fn=fig.querySelector(".bk-fn");
   let i=0,t=null,visibile=false,auto=false,rif=null,tRif=null;
-  const draw=()=>{box.innerHTML=svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif);
+  const draw=()=>{posa(box,svgPosizione(s.pos[i].fen,s.pos[i].ultima,d.lato,rif),d.lato);
     if(mv){mv.textContent=i?s.pos[i].num+" "+it(s.pos[i].san):"Posizione iniziale";fn.textContent=s.pos[i].nota||(i?descrivi(s.pos[i].san,s.pos[i-1].fen):"");fn.hidden=!fn.textContent;
       fig.querySelector('[data-k="-1"]').disabled=!i;fig.querySelector('[data-k="1"]').disabled=i>=n-1;
       }};
