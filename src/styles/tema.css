@@ -625,6 +625,14 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .ix-passo small{color:var(--muted);font-size:var(--fs-s);line-height:1.4}
 .ix-passo.tutte b{color:var(--accent)}
 @media (max-width:600px){.ix-rapidi a{flex:1 1 0}}
+/* «Continua a leggere»: una riga piccola al posto del vecchio blocco «In evidenza» */
+.ix-rapidi a.ix-cont{flex:1 1 260px;min-width:0}
+.ix-cont>span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ix-cont small,.ix-cont b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix-cont small{color:var(--muted);font-weight:400;font-size:calc(12px*var(--k))}
+@media (max-width:600px){.ix-rapidi a.ix-cont{flex-basis:100%}}
+/* su PC la panoramica sta in una schermata (1280x720): riquadri delle sezioni un po' più bassi */
+@media (min-width:901px){.ix-lista .ix-r{padding-block:6px!important}}
 .ix-testa{margin-bottom:14px!important}
 #ris:empty{display:none}
 .ix-rapidi+#ris:empty+.ix,.ix-rapidi+#ris:empty+#scaffali{margin-top:0!important}
