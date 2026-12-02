@@ -57,7 +57,7 @@ export function componiSessione(minuti,{lezioneFinita=false,passo=0,unita={id:'i
   const blocchi=[];
   /* una partita giocata e non ancora rivista: guardarla a mente fresca vale più di qualsiasi esercizio */
   let daRivedere=null;try{daRivedere=minuti>=15?partitaDaRivedere():null}catch(e){daRivedere=null}
-  if(daRivedere){const avv=daRivedere.mio==='b'?daRivedere.bianco:daRivedere.nero;blocchi.push({icon:'partita',min:5,titolo:'Rivedi la tua ultima partita',nota:`Contro ${avv}: Stockfish trova gli errori e i momenti chiave`,href:'#gioca/rivedi/'+encodeURIComponent(daRivedere.id),tipo:'rivedi'})}
+  if(daRivedere){const avv=daRivedere.mio==='b'?daRivedere.bianco:daRivedere.nero;blocchi.push({icon:'partita',min:5,titolo:'Rivedi la tua ultima partita',nota:`Contro ${avv}: Stockfish trova gli errori e i momenti chiave`,href:'#revisione/partita/'+encodeURIComponent(daRivedere.id),tipo:'rivedi'})}
   blocchi.push(...ripassi);
   if(lezione)blocchi.push({icon:'lezione',min:lezione,titolo:(passo>0&&!lezioneFinita?'Riprendi: ':'Lezione: ')+unita.nome,nota:lezione>=14?'Spiegazione, esempi ed esercizi':'Qualche passo, poi continui domani',href:'#scuola/'+unita.id});
   blocchi.push(...puzzle);

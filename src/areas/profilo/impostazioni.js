@@ -95,7 +95,7 @@ const CORPI={
      </div>`)}
      ${riga("Le tue partite da Lichess e Chess.com",`<div class="pf-box">${sw("swsincp","Scaricale da sole quando apri l'app",SP.autoAccesa())}
        <div class="pf-row im-sinc"><button type="button" class="btn" id="imSincOra"${SP.haNomi()?"":" disabled"}>Sincronizza ora</button><span class="muted pf-small" id="imSincSt" aria-live="polite">${esc(SP.haNomi()?SP.statoTesto():"Scrivi qui sopra almeno un nome utente.")}</span></div>
-       <p class="muted pf-small">Stockfish le analizza sul dispositivo: gli errori diventano esercizi in Allenamento › I tuoi errori.</p></div>`)}`;
+       <p class="muted pf-small">Le trovi in <a href="#revisione">Revisione</a>. Stockfish le analizza sul dispositivo: gli errori diventano esercizi in Allenamento › I tuoi errori.</p></div>`)}`;
   },
   allenamento(){
     const m=store.get("scuola.minuti",30);

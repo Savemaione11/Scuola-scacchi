@@ -3,7 +3,7 @@
    e con il tasto «Sincronizza» si chiedono alle API pubbliche dei due siti solo le partite nuove: niente chiavi,
    niente server nostro, tutto dal browser. Un sito statico non può lavorare quando l'app è chiusa: si aggiorna all'apertura.
 
-   Le partite finiscono in «gioca.partite» (quindi nell'elenco di Gioca, nei salvataggi e nella sincronizzazione)
+   Le partite finiscono in «gioca.partite» (quindi nell'elenco di Revisione, nei salvataggi e nella sincronizzazione)
    e Stockfish, quando l'app è ferma, le analizza una alla volta: gli errori diventano esercizi
    (Allenamento › I tuoi errori), i temi ricorrenti entrano nel piano di Oggi.
 
@@ -44,7 +44,7 @@ export function tieni(lista) {
   return lista.filter((p) => (scaricata(p) ? a++ < MAX_SCARICATE : m++ < MAX_MIE));
 }
 
-/* ---------- ascolto: le pagine aperte (Gioca, Impostazioni) si aggiornano ---------- */
+/* ---------- ascolto: le pagine aperte (Revisione, Impostazioni) si aggiornano ---------- */
 const ascolti = new Set();
 export function ascolta(fn) { ascolti.add(fn); return () => ascolti.delete(fn); }
 const avvisa = () => [...ascolti].forEach((f) => { try { f(info()); } catch (e) { /* ignora */ } });
@@ -172,8 +172,8 @@ function daAnalizzare() {
   const rv = store.get('gioca.revisioni', {});
   return store.get('gioca.partite', []).filter((p) => scaricata(p) && p.mio && !rv[p.id] && (p.mosse || []).length >= MIN_MOSSE);
 }
-// mentre si gioca o si analizza in Gioca il motore serve lì: si aspetta
-const libero = () => document.visibilityState === 'visible' && document.body.dataset.area !== 'gioca';
+// mentre si gioca (Gioca) o si analizza (Revisione) il motore serve lì: si aspetta
+const libero = () => document.visibilityState === 'visible' && !['gioca', 'revisione'].includes(document.body.dataset.area);
 let motore = null, fatteOra = 0, nuoviErrori = 0;
 
 export async function analizzaInAttesa() {
@@ -234,7 +234,7 @@ export async function sincronizzaOra() {
   return r;
 }
 
-/* Testo breve sullo stato, per Gioca e per le Impostazioni. */
+/* Testo breve sullo stato, per Revisione e per le Impostazioni. */
 export function statoTesto(i = info()) {
   if (i.inCorso) return 'Cerco partite nuove…';
   const parti = [];

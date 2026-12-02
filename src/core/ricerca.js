@@ -7,6 +7,7 @@ import {disponibile} from "../areas/scuola/lessons/index.js";
 import {LENTE} from "./icons.js";
 import {trovaDubbio,SICURA,domanda} from "./dubbi.js";
 import {vuota,radice} from "./parole.js";
+import {partitePerRicerca} from "../areas/gioca/api.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
@@ -17,7 +18,7 @@ const SPUNTI=["Quando sacrifico la Torre?","Come si para un'inchiodatura?","sici
 const VICINA=.58;
 
 /* Gruppi nell'ordine in cui compaiono i risultati */
-const GRUPPI=[["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Varianti d’apertura"],["partite","Partite dei maestri"],["impostazioni","Impostazioni"]];
+const GRUPPI=[["revisione","Le tue partite"],["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Varianti d’apertura"],["partite","Partite dei maestri"],["impostazioni","Impostazioni"]];
 const PER_GRUPPO=4;
 const IMPOSTAZIONI=[
   ["scacchiera","Scacchiera e pezzi","scacchiera colori case pezzi set coordinate lettere numeri mosse possibili puntini aiuti legno marmo cristallo calcio"],
@@ -30,6 +31,8 @@ const IMPOSTAZIONI=[
 ];
 
 let indice=null,catalogo=null;
+/* le tue partite cambiano (Sincronizza, nuove partite): si leggono a ogni ricerca, fuori dall'indice fisso */
+const partiteSalvate=()=>{try{return partitePerRicerca().map(p=>({g:"revisione",emoji:"♟️",t:p.t,s:p.s,href:p.href,f:[[norm(p.t),9],[norm(p.testo),4]]}))}catch(e){return []}};
 /* Ogni voce: {g:gruppo, t:titolo, s:sottotitolo, href, emoji, f:[[testo normalizzato, peso], …], d:descrizione da mostrare, corpo:testo lungo} */
 function costruisciIndice(){
   if(indice)return indice;
@@ -37,6 +40,11 @@ function costruisciIndice(){
     const V=[];
     const capD=Object.fromEntries(CAPITOLI.map(c=>[c.n,c.d]));
     /* i gruppi di Profilo › Impostazioni, trovabili anche con le parole delle singole scelte */
+    /* la pagina Revisione (le tue partite, analisi, importazione) */
+    V.push({g:"revisione",emoji:"📈",t:"Revisione",s:"Le tue partite, analisi con Stockfish, errori ricorrenti",href:"#revisione",
+      f:[[norm("revisione le tue partite"),10],[norm("analisi analizza rivedi stockfish errori ricorrenti precisione sincronizza lichess chess.com posizioni da studiare"),5]]});
+    V.push({g:"revisione",emoji:"📥",t:"Analizza un'altra partita",s:"PGN, file, Lichess o Chess.com",href:"#revisione/importa",
+      f:[[norm("importa pgn file"),10],[norm("analizza partita incolla lichess chess.com carica"),4]]});
     for(const [id,t,parole] of IMPOSTAZIONI)V.push({g:"impostazioni",emoji:"⚙️",t,s:"Impostazioni",href:"#profilo/impostazioni/"+id,f:[[norm(t),10],[norm(parole),5]]});
     for(const u of TUTTE)if(disponibile(u.id))V.push({g:"scuola",emoji:"🎓",t:u.nome,s:`Lezione ${u.num} · ${u.capitolo}`,href:"#scuola/"+u.id,
       f:[[norm(u.nome),10],[norm(u.capitolo),3],[norm(capD[u.cap]),1]]});
@@ -181,7 +189,7 @@ async function cerca(testo){
     return;
   }
   let V;
-  try{V=await costruisciIndice()}catch(e){if(ultimo===testo)box.innerHTML=`<p class="rc-vuoto">Non riesco a caricare i dati per la ricerca. Controlla la connessione e riprova.</p>`;return}
+  try{V=[...await costruisciIndice(),...partiteSalvate()]}catch(e){if(ultimo===testo)box.innerHTML=`<p class="rc-vuoto">Non riesco a caricare i dati per la ricerca. Controlla la connessione e riprova.</p>`;return}
   let dub=null;try{dub=await trovaDubbio(testo)}catch(e){}
   let varianti=[];
   if(q.join("").length>=3){try{const {m,cat}=await caricaVarianti();varianti=m.cerca(cat,testo,40)}catch(e){}}

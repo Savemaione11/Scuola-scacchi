@@ -58,7 +58,8 @@ public/dati/<area>/   dati statici di quell'area (JSON, PGN, modelli), serviti c
 
 ## Ruoli delle aree (un posto solo per ogni cosa)
 - **Oggi** (`home`): l'unica pagina «cosa faccio adesso»: lezione da riprendere, piano per il tempo disponibile, puzzle del giorno, settimana.
-- **Gioca**: partite contro il computer e analisi.
+- **Gioca**: giocare: contro il computer (anche da una posizione) e online con un amico.
+- **Revisione** (`#revisione`, voce sotto Gioca): le tue partite (giocate qui, online, da Lichess/Chess.com con «Sincronizza», PGN), la loro analisi con Stockfish (`#revisione/partita/<id>`), «Analizza un'altra partita» (`#revisione/importa`), errori ricorrenti, posizioni da studiare (`#revisione/studio/<id>`). Il codice è quello di Gioca (`mountRevisione` in `gioca/index.js`), le chiavi restano `gioca.*`. I vecchi `#gioca/rivedi/<id>` e `#gioca/studio/<id>` portano qui (`main.js`).
 - **Scuola**: il percorso a capitoli con lezioni numerate e le lezioni a 10 passi (`#scuola` = capitoli, `#scuola/<unità>` = lezione).
 - **Allenamento**: esercizi per argomento (aperture, tattica, matti, mediogioco, finali, calcolo), i tuoi errori, ripasso.
 - **Puzzle** (`#puzzle`, voce propria del menu): su misura (`/allenati`), del giorno (`/giorno`), test d'ingresso (`/ingresso`), per tema (`/tema/<t>`, `/mix/<sezione>`). Il codice e i progressi sono quelli dell'Allenamento (`mountPuzzle` in `allenamento/index.js`, chiavi `allenamento.*`).

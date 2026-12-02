@@ -413,10 +413,10 @@ details.cap[open]{border-color:var(--line)}
 .ix-lista .ix-r,.ix-r,.bk-tiles a,.bk-tiles>*,.caps>*,.hm-lista>*,.hm-griglia>*{animation:none!important}
 
 /* ================= Chesso: apertura, colore delle aree, percorso della Scuola ================= */
-:root{--a-home:#b8862b;--a-gioca:#4f8a3c;--a-scuola:#18528d;--a-allenamento:#b5523b;--a-puzzle:#c9692c;--a-biblioteca:#7a4f86;--a-profilo:#4d6b7a}
+:root{--a-home:#b8862b;--a-gioca:#4f8a3c;--a-revisione:#2f7d7a;--a-scuola:#18528d;--a-allenamento:#b5523b;--a-puzzle:#c9692c;--a-biblioteca:#7a4f86;--a-profilo:#4d6b7a}
 /* icone neutre; solo la voce dove ti trovi prende il colore della sua area */
 .sidenav a .ni,.bottomnav a .ni,.bn-foglio a .ni{color:var(--muted)!important}
-.on[data-area=home] .ni{color:var(--a-home)!important}.on[data-area=gioca] .ni{color:var(--a-gioca)!important}
+.on[data-area=home] .ni{color:var(--a-home)!important}.on[data-area=gioca] .ni{color:var(--a-gioca)!important}.on[data-area=revisione] .ni{color:var(--a-revisione)!important}
 .on[data-area=scuola] .ni{color:var(--a-scuola)!important}.on[data-area=allenamento] .ni{color:var(--a-allenamento)!important}
 .on[data-area=puzzle] .ni{color:var(--a-puzzle)!important}.on[data-area=biblioteca] .ni{color:var(--a-biblioteca)!important}
 .on[data-area=profilo] .ni{color:var(--a-profilo)!important}

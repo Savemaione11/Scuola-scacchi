@@ -145,7 +145,7 @@ function partiteHtml(){
     <div class="pr-card"><b>${and.reduce((a,x)=>a+x.errori,0)}</b><span>errori seri in ${and.length} partite · <a href="#allenamento/errori">rifalli</a></span></div>
    </div>
    ${temi.length?`<div class="pr-chips">${temi.map(t=>`<a class="pr-chip" href="${t.puzzle?"#allenamento/tema/"+t.puzzle:"#allenamento/errori"}">${esc(t.nome)} <em>${t.n}</em></a>`).join("")}</div>`:""}
-   <ul class="pr-rip">${and.slice(-5).reverse().map(x=>`<li><a href="#gioca/rivedi/${encodeURIComponent(x.id)}">Contro ${esc(x.avversario)}</a><span>${esc(esito(x))}${x.precisione!=null?` · ${x.precisione}%`:""}</span></li>`).join("")}</ul>`;
+   <ul class="pr-rip">${and.slice(-5).reverse().map(x=>`<li><a href="#revisione/partita/${encodeURIComponent(x.id)}">Contro ${esc(x.avversario)}</a><span>${esc(esito(x))}${x.precisione!=null?` · ${x.precisione}%`:""}</span></li>`).join("")}</ul>`;
 }
 
 /* ---------------- Salva e trasferisci ---------------- */

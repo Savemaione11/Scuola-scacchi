@@ -11,7 +11,7 @@ export function giocaPosizione(fen, opz = {}) {
 /** Apre la revisione di una partita data in PGN (per esempio una partita magistrale della Biblioteca). */
 export function analizzaPartita(pgn) {
   try { sessionStorage.setItem(CHIAVE, JSON.stringify({ tipo: 'rivedi', pgn })); } catch { /* ignora */ }
-  location.hash = '#gioca';
+  location.hash = '#revisione';
 }
 
 export function leggiRichiesta() {
@@ -37,9 +37,12 @@ export { Motore } from './engine.js';
 
 /**
  * Storico delle partite rivedute (senza motore), per Oggi, Allenamento e Profilo.
- *   partitaDaRivedere() -> ultima partita giocata nell'app non ancora rivista, o null (si apre con #gioca/rivedi/<id>)
+ *   partitaDaRivedere() -> ultima partita giocata nell'app non ancora rivista, o null (si apre con #revisione/partita/<id>)
  *   andamento(max) -> [{ id, data, risultato, mio, avversario, precisione, errori }] dalla più vecchia
  *   temiDeboli(max) -> [{ tema, nome, n, puzzle, lezione }] errori ricorrenti nelle tue partite
  *   erroriDaRipassare() -> [{ id, fen, migliore, giocata, sanGiocata, tema, perdita, linea, mossa, partita }]
  */
 export { partitaDaRivedere, andamento, temiDeboli, erroriDaRipassare, partiteGiocate } from './storico.js';
+
+/** Le tue partite salvate, per la ricerca unica: [{ t, s, href, f }] (si leggono a ogni ricerca, così le nuove ci sono subito). */
+export { perRicerca as partitePerRicerca } from './storico.js';

@@ -57,6 +57,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 /* ---------- stato dell'area (azzerato a ogni ingresso) ---------- */
 let el = null, motore = null, vivo = false, token = 0, togliSinc = null;
+let area = "gioca";     // «gioca» = giocare; «revisione» = le tue partite, analisi, importazione (voce Revisione del menu)
 const reti = {};
 let imp = [];           // partite importate in attesa di scelta
 
@@ -70,18 +71,30 @@ const partite = () => store.get("gioca.partite", []);
 const revisioni = () => store.get("gioca.revisioni", {});
 
 export function mount(root, ctx) {
-  el = root; vivo = true; token++; imp = [];
+  el = root; vivo = true; token++; imp = []; area = "gioca";
   const rich = leggiRichiesta();
   if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }); }
   if (rich?.tipo === "gioca") return menu(rich);
-  // #gioca/rivedi/<id>: apre la revisione di una partita salvata (da Oggi o dal Profilo)
   const [a, id] = String(ctx?.sub || "").split("/");
   // #gioca/online/<codice>: partita con un amico (il link che si manda)
   if (a === "online" && id) return apriOnline(el, decodeURIComponent(id), depOnline());
-  if (a === "studio" && id) { const s = studi().find((x) => x.id === decodeURIComponent(id)); if (s) { history.replaceState(null, "", "#gioca"); return studia(s); } }
-  if (a === "rivedi" && id) { const p = partite().find((x) => x.id === decodeURIComponent(id)); if (p) { history.replaceState(null, "", "#gioca"); return apriRevisione(p); } }
   menu();
 }
+/* Voce «Revisione» del menu: stesso codice di Gioca (motore, revisione, posizioni da studiare), pagina sua.
+   #revisione = le tue partite · #revisione/partita/<id> = revisione di una partita salvata · #revisione/studio/<id> = posizione da studiare.
+   I vecchi #gioca/rivedi/<id> e #gioca/studio/<id> arrivano qui (main.js). */
+export function mountRevisione(root, ctx) {
+  el = root; vivo = true; token++; imp = []; area = "revisione";
+  const rich = leggiRichiesta();
+  if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }); }
+  const [a, id] = String(ctx?.sub || "").split("/");
+  if (a === "studio" && id) { const s = studi().find((x) => x.id === decodeURIComponent(id)); if (s) { history.replaceState(null, "", "#revisione"); return studia(s); } }
+  if (a === "partita" && id) { const p = partite().find((x) => x.id === decodeURIComponent(id)); if (p) { history.replaceState(null, "", "#revisione"); return apriRevisione(p); } }
+  if (a) history.replaceState(null, "", "#revisione");
+  menuRevisione(a === "importa");
+}
+/* «Indietro» da una revisione o da una posizione da studiare: si torna alla pagina da cui si è partiti */
+const tornaMenu = () => (area === "revisione" ? menuRevisione() : menu());
 const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
 export function unmount() { togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
@@ -106,12 +119,11 @@ function menu(rich = null) {
   ];
   let partenze = BASE_PART;
   if (!partenze.some((x) => x.v === sc.partenza) && !sc.partenza.startsWith("ap:")) sc.partenza = "inizio";
-  const deboli = puntiDeboli();
   el.innerHTML = `<div class="gioca">
-    <h1>Gioca e analizza</h1>
+    <h1>Gioca</h1>
     <details class="info"><summary>Come funziona</summary><div>
       <p><b>Maia</b> è un avversario che imita le persone: sceglie le mosse che farebbe un giocatore di quel livello, errori compresi. <b>Stockfish</b> è il motore: più forte di qualsiasi persona.</p>
-      <p>Dopo la partita Stockfish rivede ogni mossa e segnala le svarioni. Su ogni errore puoi chiedere «perché questa mossa è meglio?».</p>
+      <p>Dopo la partita Stockfish rivede ogni mossa e segnala gli errori. Su ogni errore puoi chiedere «perché questa mossa è meglio?». Le partite giocate restano in <a class="lnk" href="#revisione">Revisione</a>, insieme a quelle di Lichess e Chess.com.</p>
       <p>Puoi partire anche da un finale, da un'apertura o da una posizione tua. Con 7 pezzi o meno la <b>tablebase</b> dice il risultato esatto (vinta, patta o persa), giudica le tue mosse e fa giocare l'avversario alla perfezione; senza connessione al suo posto c'è Stockfish.</p>
       <p>Tutto gira nel tuo browser, senza account e senza costi.</p></div></details>
     ${corsoHtml()}
@@ -130,23 +142,8 @@ function menu(rich = null) {
         ${scelta("tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), sc.tempo)}
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
-      <div class="panel" id="tuePanel">${tuePartiteHtml()}</div>
     </div>
-    ${studi().length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista">${studi().map((x) => rigaStudio(x)).join("")}</div></div>` : ""}
-    ${deboli.length ? `<div class="panel"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div></div>` : ""}
-    ${htmlSfida(TEMPI)}
-    <details class="panel" id="importa">
-      <summary>Importa le tue partite</summary>
-      <div class="grid2" style="margin-top:0">
-        <div><div class="etich" style="margin-top:0">Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
-        <div><div class="etich" style="margin-top:0">Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>
-      </div>
-      <div class="etich">Oppure un PGN: incollalo qui o apri un file (anche con molte partite)</div>
-      <textarea id="pgn" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
-      <div class="actions"><button class="btn" id="b-pgn">Leggi il PGN</button><label class="btn g-file">Apri un file PGN<input type="file" id="f-pgn" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label></div>
-      <p class="errore-msg" id="err" role="alert"></p>
-      <div class="lista" id="trovate"></div>
-    </details>
+    ${htmlSfida(TEMPI, true)}
   </div>`;
   attivaSfida($("#amico"), TEMPI);
   const aggDesc = () => { $("#oppd").textContent = AVVERSARI.find((a) => a.id === sc.opp)?.d || ""; };
@@ -205,9 +202,38 @@ function menu(rich = null) {
     if (sc.partenza !== "inizio" && !sc.fen) { $("#fen")?.focus(); return; }
     nuovaPartita(sc);
   };
+}
+
+/* ---------- Revisione: le tue partite, analisi, importazione, errori ricorrenti, posizioni da studiare ---------- */
+function menuRevisione(importa = false) {
+  token++;
+  const deboli = puntiDeboli(), st = studi();
+  el.innerHTML = `<div class="gioca rev">
+    <h1>Revisione</h1>
+    <div class="rev-col">
+      <div class="panel" id="tuePanel">${tuePartiteHtml()}</div>
+    </div>
+    <div class="rev-col">
+      <details class="panel" id="importa"${importa ? " open" : ""}>
+        <summary>Analizza un'altra partita</summary>
+        <div class="grid2" style="margin-top:0">
+          <div><div class="etich" style="margin-top:0">Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
+          <div><div class="etich" style="margin-top:0">Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>
+        </div>
+        <div class="etich">Oppure un PGN: incollalo qui o apri un file (anche con molte partite)</div>
+        <textarea id="pgn" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
+        <div class="actions"><button class="btn" id="b-pgn">Leggi il PGN</button><label class="btn g-file">Apri un file PGN<input type="file" id="f-pgn" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label></div>
+        <p class="errore-msg" id="err" role="alert"></p>
+        <div class="lista" id="trovate"></div>
+      </details>
+      <div class="panel" id="ricorrenti"><h2>I tuoi errori ricorrenti</h2>${deboli.length ? `<div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div>
+        <div class="actions"><a class="btn" href="#allenamento/errori">Ripassa i tuoi errori</a></div>` : `<p class="nota">Rivedi qualche partita: qui compariranno i temi in cui sbagli più spesso, con la lezione e gli esercizi giusti.</p>`}</div>
+      ${st.length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista">${st.map((x) => rigaStudio(x)).join("")}</div></div>` : ""}
+    </div>
+  </div>`;
   $(".gioca").addEventListener("click", (e) => {
     const b = e.target.closest("[data-riv]"); if (b) { const p = partite().find((x) => x.id === b.dataset.riv); if (p) apriRevisione(p); return; }
-    const st = e.target.closest("[data-studio]"); if (st) { const s = studi().find((x) => x.id === st.dataset.studio); if (s) studia(s); }
+    const s = e.target.closest("[data-studio]"); if (s) { const x = studi().find((y) => y.id === s.dataset.studio); if (x) studia(x); }
   });
   legaTuePartite();
   const t0 = token;
@@ -259,7 +285,7 @@ function studia(s, partita = null) {
   apriStudio(s, {
     el, layout: (tit) => layoutPartita(tit), motore: getMotore, vivo: () => vivi(t),
     maia: (fen) => rete(livelloUtente()).then((n) => probabilita(n, new Chess(fen), null)),
-    indietro: () => (partita ? apriRevisione(partita) : menu()),
+    indietro: () => (partita ? apriRevisione(partita) : tornaMenu()),
     giocaDa: (fen, colore) => nuovaPartita({ colore, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen, titolo: "Posizione da studiare", tempo: "inf" }),
   });
 }
@@ -769,7 +795,7 @@ async function apriRevisione(partita) {
   const salvata = revisioni()[partita.id];
   const mio = partita.mio || indovinaColore(partita);
   layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`);
-  $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; menu(); };
+  $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; tornaMenu(); };
   const orient = mio === "b" ? "b" : "w";
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, onRender: (b) => { const tx = $("#turn"); if (tx) tx.textContent = ""; } });
