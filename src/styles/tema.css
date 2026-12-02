@@ -940,3 +940,11 @@ a.al-tile>.al-chips:empty{display:none}
   .bottomnav a .ni,.bottomnav a .ni .ico,.bn-altro .ni,.bn-altro .ni .ico{width:20px!important;height:20px!important}
   .bn-foglio:not([hidden]){bottom:calc(66px + env(safe-area-inset-bottom))}
 }
+
+/* Telefono: i titoli corretti nella revisione 02/12 seguono la scala del telefono compatto (pagina 26, sezione 19, riquadro 16,5) */
+@media (max-width:640px){
+  .lesson .panel h2,.sidecol .panel h2,.fn-gr h3,.pz-gr>summary b,.im-r h3{font-size:var(--m-h3)!important}
+  .bk-rt,.im-corpo>h2{font-size:var(--m-h2)!important}
+  .bk-rt{margin:24px 0 8px!important}
+  .bk-sec h1{font-size:var(--m-h1)!important}
+}
