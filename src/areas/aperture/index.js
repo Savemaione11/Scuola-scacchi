@@ -327,3 +327,6 @@ function vistaRipasso(box,cat,tutto){
   }
   linea();
 }
+
+/* Chiamata all'avvio, quando l'app è ferma: legge catalogo e schede, così Esplora compare subito e tutta insieme */
+export function prepara(){return Promise.all([caricaCatalogo(),schede()]).catch(()=>{})}

@@ -278,8 +278,8 @@
 @media (max-width:900px){
   /* telefono: la scacchiera lascia libero a destra lo stesso spazio della barra a sinistra, così resta al centro */
   /* .gwrap prende la misura della scacchiera (stesso limite d'altezza di app.css), così la barra le sta accanto */
-  .gioca .gwrap:has(>.evalbar:not([hidden])){max-width:min(560px,calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(100dvh - 470px)))}
-  .gioca .lesson .gwrap:has(>.evalbar:not([hidden])) .boardbox{max-width:none}
+  .gioca:not(.grev) .gwrap:has(>.evalbar:not([hidden])){max-width:min(560px,calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(100dvh - 470px)))}
+  .gioca:not(.grev) .lesson .gwrap:has(>.evalbar:not([hidden])) .boardbox{max-width:none}
   .gpartita.grev{--evw:16px;--evg:6px}
   /* lato della scacchiera: sugli schermi bassi si stringe (fino a 270px) perché sotto entrino barra, riepilogo e giudizio */
   .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(100dvh - 470px)))}
