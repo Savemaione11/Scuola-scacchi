@@ -1,29 +1,40 @@
 #!/usr/bin/env python3
-"""Estrae dal database dei puzzle Lichess (licenza CC0) un sottoinsieme leggero, diviso per tema.
+"""Estrae dal database dei puzzle Lichess (licenza CC0) un sottoinsieme diviso per tema.
 
 Uso:
   curl -O https://database.lichess.org/lichess_db_puzzle.csv.zst
   python3 strumenti/prepara-puzzle.py lichess_db_puzzle.csv.zst public/dati/allenamento/puzzle
 
 Accetta anche il .csv già decompresso. Per ogni tema tiene al massimo PER_FASCIA puzzle in ogni
-fascia di 100 punti di difficoltà, scegliendo i più popolari e con stima di difficoltà affidabile.
-Scrive un file <tema>.json per tema (righe [id, fen, mosse, rating, temi]) e un indice.json.
+fascia di 100 punti di difficoltà, scegliendo prima quelli con stima affidabile e molto giocati,
+poi i più popolari. Ogni puzzle finisce in UN solo file (si assegnano prima i temi più rari),
+così passando da un tema all'altro non si ritrova mai lo stesso puzzle; la riga conserva però
+tutti i suoi temi, per il punteggio. Scrive <tema>.json (righe [id, fen, mosse, rating, temi])
+e aggiorna indice.json lasciando com'erano i temi generati da altri strumenti (aperture).
+La soluzione di ogni puzzle Lichess è già verificata dal motore: ogni mossa del giocatore è
+l'unica buona (per i matti in una si accetta anche un altro matto).
 """
-import csv, io, json, os, subprocess, sys
+import csv, heapq, io, json, os, subprocess, sys
 from collections import defaultdict
 
 # Solo temi che l'app sa spiegare (stessi nomi di src/areas/allenamento/profilo.js)
-TEMI = """mateIn1 mateIn2 mateIn3 backRankMate smotheredMate fork pin skewer discoveredAttack hangingPiece
-trappedPiece sacrifice deflection attraction interference clearance xRayAttack zugzwang quietMove advancedPawn
-promotion exposedKing attackingF2F7 capturingDefender defensiveMove endgame pawnEndgame rookEndgame
-bishopEndgame knightEndgame queenEndgame middlegame crushing advantage equality long veryLong
-mateIn4 mateIn5 intermezzo doubleCheck anastasiaMate arabianMate hookMate bodenMate dovetailMate doubleBishopMate
-enPassant underPromotion kingsideAttack queensideAttack""".split()
-PER_FASCIA = 40
-# Per i temi rari, se i filtri severi lasciano meno di MINIMO puzzle, si accettano quelli con filtri più larghi
-MINIMO = 300
-LARGHI = (150, 75, 100)
-MIN_GIOCATE, MIN_POPOLARITA, MAX_DEV = 500, 85, 90
+TEMI = """mateIn1 mateIn2 mateIn3 mateIn4 mateIn5 backRankMate smotheredMate anastasiaMate arabianMate hookMate
+bodenMate dovetailMate doubleBishopMate attackingF2F7 exposedKing pillsburysMate operaMate epauletteMate cornerMate
+swallowstailMate triangleMate morphysMate blindSwineMate killBoxMate vukovicMate balestraMate
+fork pin skewer discoveredAttack discoveredCheck doubleCheck hangingPiece trappedPiece capturingDefender deflection
+attraction intermezzo sacrifice clearance interference xRayAttack enPassant underPromotion castling
+middlegame quietMove defensiveMove zugzwang kingsideAttack queensideAttack advantage crushing equality
+pawnEndgame advancedPawn promotion bishopEndgame knightEndgame rookEndgame queenEndgame queenRookEndgame endgame
+short long veryLong master superGM finaliEssenziali""".split()
+# finaliEssenziali non è un tema Lichess: sono i puzzle con al massimo PEZZI_ESSENZIALI pezzi sulla scacchiera
+# (Re compresi), i finali da manuale; la soluzione si ricontrolla con strumenti/verifica-finali.mjs
+PEZZI_ESSENZIALI = 6
+PER_FASCIA = 200
+# Livelli di qualità, dal più severo: (partite giocate minime, popolarità minima, deviazione massima)
+LIVELLI = [(1000, 90, 80), (500, 85, 90), (150, 75, 100)]
+TENUTI = PER_FASCIA * 3  # candidati per fascia tenuti in memoria (servono riserve: un puzzle va in un solo tema)
+# Temi larghi: quasi ogni puzzle ne ha uno, e i migliori finiscono nei temi specifici; servono molte più riserve
+LARGHI = set('middlegame endgame crushing advantage equality short long veryLong master superGM sacrifice advancedPawn kingsideAttack'.split())
 
 
 def apri(percorso):
@@ -33,39 +44,68 @@ def apri(percorso):
     return open(percorso, encoding='utf-8', newline='')
 
 
+def livello(r):
+    g, p, d = int(r['NbPlays']), int(r['Popularity']), int(r['RatingDeviation'])
+    for i, (mg, mp, md) in enumerate(LIVELLI):
+        if g >= mg and p >= mp and d <= md:
+            return i
+    return None
+
+
 def main(src, dest):
     os.makedirs(dest, exist_ok=True)
-    scelti = defaultdict(lambda: defaultdict(list))  # tema -> fascia -> [(popolarità, riga)]
     ammessi = set(TEMI)
-    larghi = defaultdict(lambda: defaultdict(list))  # stessi temi, filtri più larghi
+    cand = defaultdict(list)  # (tema, fascia) -> heap di (qualità, id, riga): in cima il peggiore
+    disponibili = defaultdict(int)
     for r in csv.DictReader(apri(src)):
-        severo = not (int(r['NbPlays']) < MIN_GIOCATE or int(r['Popularity']) < MIN_POPOLARITA or int(r['RatingDeviation']) > MAX_DEV)
-        if not severo and (int(r['NbPlays']) < LARGHI[0] or int(r['Popularity']) < LARGHI[1] or int(r['RatingDeviation']) > LARGHI[2]):
+        lv = livello(r)
+        if lv is None:
+            continue
+        temi = [t for t in r['Themes'].split() if t in ammessi]
+        if sum(c.isalpha() for c in r['FEN'].split()[0]) <= PEZZI_ESSENZIALI:
+            temi.append('finaliEssenziali')
+        if not temi:
             continue
         rating = int(r['Rating'])
-        temi = [t for t in r['Themes'].split() if t in ammessi]
-        riga = [r['PuzzleId'], r['FEN'], r['Moves'], rating, ' '.join(temi)]
+        qualita = (-lv, int(r['Popularity']), min(int(r['NbPlays']), 100000))
+        voce = (qualita, r['PuzzleId'], (r['PuzzleId'], r['FEN'], r['Moves'], rating, ' '.join(temi)))
         for t in temi:
-            lista = (scelti if severo else larghi)[t][rating // 100]
-            lista.append((int(r['Popularity']) * 1000 + int(r['NbPlays']) % 1000, riga))
-            if len(lista) > PER_FASCIA * 4:  # tiene la memoria sotto controllo
-                lista.sort(key=lambda x: -x[0]); del lista[PER_FASCIA * 2:]
+            disponibili[t] += 1
+            h = cand[(t, rating // 100)]
+            if len(h) < (TENUTI * 8 if t in LARGHI else TENUTI):
+                heapq.heappush(h, voce)
+            elif voce > h[0]:
+                heapq.heapreplace(h, voce)
+    usati = set()
     indice = {}
-    for t in set(scelti) | set(larghi):
-        quanti = sum(min(len(l), PER_FASCIA) for l in scelti[t].values())
+    fasce = defaultdict(list)
+    for (t, f) in cand:
+        fasce[t].append(f)
+    for t in sorted(fasce, key=lambda t: disponibili[t]):  # prima i temi rari
         righe = []
-        for f in set(scelti[t]) | set(larghi[t]):
-            buoni = sorted(scelti[t].get(f, []), key=lambda x: -x[0])[:PER_FASCIA]
-            if quanti < MINIMO:  # tema raro: ogni fascia si completa con i puzzle a filtri larghi
-                buoni += sorted(larghi[t].get(f, []), key=lambda x: -x[0])[:PER_FASCIA - len(buoni)]
-            righe += [x[1] for x in buoni]
-        righe.sort(key=lambda x: x[3])
-        with open(os.path.join(dest, t + '.json'), 'w', encoding='utf-8') as f:
-            json.dump(righe, f, separators=(',', ':'), ensure_ascii=False)
+        for f in fasce[t]:
+            presi = 0
+            for _, pid, riga in sorted(cand[(t, f)], reverse=True):
+                if presi >= PER_FASCIA:
+                    break
+                if pid in usati:
+                    continue
+                usati.add(pid); righe.append(list(riga)); presi += 1
+        righe.sort(key=lambda x: (x[3], x[0]))
+        with open(os.path.join(dest, t + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump(righe, fh, separators=(',', ':'), ensure_ascii=False)
         indice[t] = len(righe)
-    with open(os.path.join(dest, 'indice.json'), 'w', encoding='utf-8') as f:
-        json.dump(indice, f, separators=(',', ':'), sort_keys=True)
-    print(f'{len(indice)} temi, {sum(indice.values())} puzzle')
+    vecchio = os.path.join(dest, 'indice.json')
+    if os.path.exists(vecchio):
+        with open(vecchio, encoding='utf-8') as fh:
+            for t, n in json.load(fh).items():
+                if t not in ammessi and os.path.exists(os.path.join(dest, t + '.json')):
+                    indice.setdefault(t, n)
+    with open(vecchio, 'w', encoding='utf-8') as fh:
+        json.dump(indice, fh, separators=(',', ':'), sort_keys=True)
+    print(f'{len([t for t in indice if t in ammessi])} temi Lichess, {sum(indice[t] for t in indice if t in ammessi)} puzzle')
+    for t in TEMI:
+        print(f'  {t}: {indice.get(t, 0)}')
 
 
 if __name__ == '__main__':

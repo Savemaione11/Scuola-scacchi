@@ -12,15 +12,16 @@ export const CATEGORIE = [
   { id: 'tattica', emoji: '⚔️', nome: 'Tattica', colore: '#ec6b57', fase: 'base',
     breve: 'Doppi attacchi, inchiodature e combinazioni',
     temi: [
-      ['I colpi di base', ['hangingPiece', 'fork', 'pin', 'skewer', 'discoveredAttack', 'doubleCheck', 'trappedPiece']],
+      ['I colpi di base', ['hangingPiece', 'fork', 'pin', 'skewer', 'discoveredAttack', 'discoveredCheck', 'doubleCheck', 'trappedPiece']],
       ['Le combinazioni', ['capturingDefender', 'deflection', 'attraction', 'intermezzo', 'sacrifice', 'clearance', 'interference', 'xRayAttack']],
-      ['Mosse speciali', ['enPassant', 'underPromotion']],
+      ['Mosse speciali', ['castling', 'enPassant', 'underPromotion']],
     ] },
   { id: 'matti', emoji: '👑', nome: 'Matti', colore: '#e9b04a', fase: 'base',
     breve: 'Dal matto in una al matto in cinque',
     temi: [
       ['Quante mosse', ['mateIn1', 'mateIn2', 'mateIn3', 'mateIn4', 'mateIn5']],
       ['Schemi da riconoscere', ['backRankMate', 'smotheredMate', 'anastasiaMate', 'arabianMate', 'hookMate', 'bodenMate', 'dovetailMate', 'doubleBishopMate', 'attackingF2F7', 'exposedKing']],
+      ['Altri matti con un nome', ['operaMate', 'morphysMate', 'pillsburysMate', 'cornerMate', 'epauletteMate', 'swallowstailMate', 'triangleMate', 'killBoxMate', 'blindSwineMate', 'vukovicMate', 'balestraMate']],
     ] },
   { id: 'strategia', emoji: '🧭', nome: 'Mediogioco', colore: '#c79ae0', fase: 'mediogioco',
     breve: 'Mosse tranquille, difesa e sfruttamento del vantaggio',
@@ -35,13 +36,13 @@ export const CATEGORIE = [
     temi: [
       ['Pedoni e promozione', ['pawnEndgame', 'advancedPawn', 'promotion']],
       ['Pezzi leggeri', ['bishopEndgame', 'knightEndgame']],
-      ['Torre e Donna', ['rookEndgame', 'queenEndgame']],
+      ['Torre e Donna', ['rookEndgame', 'queenEndgame', 'queenRookEndgame']],
       ['Decidere se cambiare', ['cambioTorri']],
-      ['Finali misti', ['endgame']],
+      ['Finali misti', ['endgame', 'finaliEssenziali']],
     ] },
   { id: 'calcolo', emoji: '🧠', nome: 'Calcolo', colore: '#a3c862', fase: 'base',
-    breve: 'Scacchiera a mente e combinazioni lunghe',
-    temi: [['Combinazioni lunghe', ['long', 'veryLong']], ['Senza tema annunciato', ['calcoloMisto']]] },
+    breve: 'Scacchiera a mente, combinazioni brevi e lunghe',
+    temi: [['Dalla breve alla lunga', ['short', 'long', 'veryLong']], ['Senza tema annunciato', ['calcoloMisto', 'master', 'superGM']]] },
 ];
 
 /* I Puzzle hanno una voce propria nel menu principale (#puzzle): su misura, del giorno, test d'ingresso, per tema. */
@@ -61,6 +62,24 @@ export const categoriaDelTema = t => CATEGORIE.find(c => temiDi(c).includes(t)) 
 
 /* Una riga per tema, con la voce del maestro: che cosa si allena e che cosa cercare. */
 export const SPIEGA = {
+  discoveredCheck: 'Sposti un pezzo e quello dietro dà scacco: il pezzo che si muove è libero di colpire dove vuole.',
+  castling: 'A volte la mossa giusta è arroccare: il Re va al sicuro e la Torre entra in gioco nello stesso tempo.',
+  pillsburysMate: 'La Torre dà matto sulla colonna g mentre l’Alfiere, dalla grande diagonale, chiude la fuga del Re.',
+  operaMate: 'La Torre dà matto sull’ultima traversa e l’Alfiere la protegge da lontano.',
+  epauletteMate: 'Il Re ha i suoi pezzi ai due lati, come spalline: uno scacco frontale basta.',
+  cornerMate: 'Il Re è chiuso nell’angolo: Torre o Donna e Cavallo gli tolgono le ultime case.',
+  swallowstailMate: 'La Donna dà matto a contatto, protetta; le due case dietro al Re sono occupate dai suoi pezzi.',
+  triangleMate: 'Donna e Torre a una casa dal Re, sulla stessa linea: insieme formano un triangolo senza uscita.',
+  morphysMate: 'L’Alfiere dà scacco sulla diagonale e la Torre chiude la colonna accanto al Re nell’angolo.',
+  blindSwineMate: 'Due Torri sulla settima traversa: mangiano quello che trovano e danno matto vicino all’angolo.',
+  killBoxMate: 'La Torre dà scacco accanto al Re e la Donna la protegge: il Re resta chiuso in un quadrato di 3 case per 3.',
+  vukovicMate: 'Torre e Cavallo insieme: la Torre dà matto protetta da un terzo pezzo, il Cavallo copre le fughe.',
+  balestraMate: 'L’Alfiere dà matto da lontano e la Donna, poco più in là, chiude tutte le case di fuga.',
+  queenRookEndgame: 'Donna e Torre per parte: il Re scoperto conta più del materiale, e ogni scacco va controllato.',
+  short: 'Due mosse di calcolo: il colpo e la risposta che lo rende decisivo.',
+  master: 'Posizioni da partite fra giocatori titolati: trova la mossa che decide.',
+  superGM: 'Posizioni dalle partite dei più forti giocatori del mondo: la mossa c’è, ma va cercata con calma.',
+  finaliEssenziali: 'Sei pezzi o meno sulla scacchiera: ogni mossa conta e una sola porta al risultato giusto.',
   hangingPiece: 'Un pezzo lasciato senza difesa: prima di tutto, guarda che cosa è in presa.',
   fork: 'Un solo pezzo attacca due bersagli: l’avversario ne salva uno solo.',
   pin: 'Il pezzo davanti non può muoversi senza scoprire quello più prezioso dietro.',
