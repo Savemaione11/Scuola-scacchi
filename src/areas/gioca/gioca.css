@@ -280,7 +280,8 @@
   .gpartita.grev .lesson .gwrap .boardbox{flex:none;margin:0;width:min(calc(100% - var(--evw) - var(--evg)),max(270px,calc(100dvh - 470px)));max-width:none}
   /* telefono: la barra parte dove parte la scacchiera (dopo la barra di valutazione), lontana dal bordo sinistro
      dello schermo, così trascinando dall'inizio verso destra non scatta il gesto «indietro» del telefono */
-  .gpartita.grev .rv-scrub{margin-left:calc(var(--evw) + var(--evg))}
+  .gpartita.grev{--rvb:min(calc(100% - var(--evw) - var(--evg)),max(270px,calc(100dvh - 470px)))}
+  .gpartita.grev .rv-scrub{width:var(--rvb);max-width:none;margin-left:calc((100% - var(--rvb) + var(--evw) + var(--evg)) / 2)}
 }
 /* Revisione › Analizza un'altra partita: sito + nome, poi la finestra con le partite dell'account */
 .gioca.rev .g-acc{flex-wrap:nowrap;margin:0}
