@@ -4,13 +4,13 @@
 
 export const CATEGORIE = [
   { id: 'aperture', emoji: '📖', nome: 'Aperture', colore: '#46bfa5', fase: 'apertura',
-    breve: 'Mosse di teoria, linee da giocare, trappole da punire',
+    breve: 'Teoria, linee da giocare, trappole',
     temi: [
       ['Conoscere la teoria', ['teoriaMossa', 'riconosciApertura', 'teoriaLinea']],
       ['Errori e trappole', ['erroreApertura']],
     ] },
   { id: 'tattica', emoji: '⚔️', nome: 'Tattica', colore: '#ec6b57', fase: 'base',
-    breve: 'Doppi attacchi, inchiodature e combinazioni',
+    breve: 'Doppi attacchi, inchiodature, colpi',
     temi: [
       ['I colpi di base', ['hangingPiece', 'fork', 'pin', 'skewer', 'discoveredAttack', 'discoveredCheck', 'doubleCheck', 'trappedPiece']],
       ['Le combinazioni', ['capturingDefender', 'deflection', 'attraction', 'intermezzo', 'sacrifice', 'clearance', 'interference', 'xRayAttack']],
@@ -24,7 +24,7 @@ export const CATEGORIE = [
       ['Altri matti con un nome', ['operaMate', 'morphysMate', 'pillsburysMate', 'cornerMate', 'epauletteMate', 'swallowstailMate', 'triangleMate', 'killBoxMate', 'blindSwineMate', 'vukovicMate', 'balestraMate']],
     ] },
   { id: 'strategia', emoji: '🧭', nome: 'Mediogioco', colore: '#c79ae0', fase: 'mediogioco',
-    breve: 'Mosse tranquille, difesa e sfruttamento del vantaggio',
+    breve: 'Mosse tranquille, piani e difesa',
     temi: [
       ['Pensare la posizione', ['middlegame', 'quietMove', 'defensiveMove', 'zugzwang']],
       ['Attaccare', ['kingsideAttack', 'queensideAttack']],
@@ -32,7 +32,7 @@ export const CATEGORIE = [
       ['Decidere il piano', ['pianoCarlsbad', 'difesaPeggiore']],
     ] },
   { id: 'finali', emoji: '🏁', nome: 'Finali', colore: '#7eb3e0', fase: 'finale',
-    breve: 'Finali teorici contro la difesa perfetta e puzzle di finale',
+    breve: 'Finali teorici e puzzle di finale',
     temi: [
       ['Pedoni e promozione', ['pawnEndgame', 'advancedPawn', 'promotion']],
       ['Pezzi leggeri', ['bishopEndgame', 'knightEndgame']],
@@ -41,7 +41,7 @@ export const CATEGORIE = [
       ['Finali misti', ['endgame', 'finaliEssenziali']],
     ] },
   { id: 'calcolo', emoji: '🧠', nome: 'Calcolo', colore: '#a3c862', fase: 'base',
-    breve: 'Scacchiera a mente, combinazioni brevi e lunghe',
+    breve: 'Combinazioni brevi e lunghe',
     temi: [['Dalla breve alla lunga', ['short', 'long', 'veryLong']], ['Senza tema annunciato', ['calcoloMisto', 'master', 'superGM']]] },
 ];
 
