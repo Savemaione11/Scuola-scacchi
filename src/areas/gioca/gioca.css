@@ -363,36 +363,57 @@
 .gl-att::backdrop{background:var(--velo)}
 @media (max-width:860px){
   /* niente barra in basso (body.focus): scacchiera larga quanto lo schermo, avversario sopra e tu sotto */
-  .gpartita.gonline>.lhead{margin-bottom:8px}
-  .gpartita.gonline .lesson{gap:6px}
-  .gpartita.gonline .lesson .boardbox{max-width:none}
-  .gpartita.gonline .gwrap{max-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
-  .gpartita.gonline .clk{max-width:none;margin:6px 0}
-  .gpartita.gonline .gwrap+.clk{margin-top:6px}
-  .gpartita.gonline .underboard{display:none}
-  .content:has(>.gpartita.gonline){padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  .gpartita.gonline .clk{padding:4px 12px}
+  .gpartita.gtel>.lhead{margin-bottom:8px}
+  .gpartita.gtel .lesson{gap:6px}
+  .gpartita.gtel .lesson .boardbox{max-width:none}
+  .gpartita.gtel .gwrap{max-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+  .gpartita.gtel .clk{max-width:none;margin:6px 0}
+  .gpartita.gtel .gwrap+.clk{margin-top:6px}
+  .gpartita.gtel .underboard{display:none}
+  .gpartita.gtel .evalbar{margin-left:6px}
+  .content:has(>.gpartita.gtel){padding-top:10px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+  .gpartita.gtel .clk{padding:4px 12px}
   /* sotto la scacchiera: stato e comandi sulla stessa riga, poi le mosse su una riga che scorre di lato */
-  .gpartita.gonline #pannello{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:0 0 0 2px!important}
-  .gpartita.gonline #pannello>*{grid-column:1/-1}
-  .gpartita.gonline #pannello .kind{display:none}
-  .gpartita.gonline #pannello .stato{grid-column:1;grid-row:1;margin:0;font-size:var(--fs-s)}
-  .gpartita.gonline #pannello .actions{grid-column:2;grid-row:1;margin:0;flex-wrap:nowrap}
-  .gpartita.gonline #pannello .actions .btn{min-height:36px;padding-block:4px}
-  .gpartita.gonline #pannello .nota,.gpartita.gonline #pannello .offerta,.gpartita.gonline #pannello .errore-msg{margin:4px 0 0}
-  .gpartita.gonline #pannello .opz{display:none}   /* la mossa anticipata è nel menu «Altro» */
-  .gpartita.gonline #pannello .moves{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin:2px 0 0;line-height:1.7;scrollbar-width:none}
-  .gpartita.gonline #pannello .moves>*{flex:none}
-  .gpartita.gonline #pannello .moves:has(>.nota:only-child){display:none}
+  .gpartita.gtel #pannello{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:0 0 0 2px!important}
+  .gpartita.gtel #pannello>*{grid-column:1/-1}
+  .gpartita.gtel #pannello .kind{display:none}
+  .gpartita.gtel #pannello .stato{grid-column:1;grid-row:1;margin:0;font-size:var(--fs-s)}
+  .gpartita.gtel #pannello .actions{grid-column:2;grid-row:1;margin:0;flex-wrap:nowrap}
+  .gpartita.gtel #pannello .actions .btn{min-height:36px;padding-block:4px}
+  .gpartita.gtel #pannello .nota,.gpartita.gtel #pannello .offerta,.gpartita.gtel #pannello .errore-msg{margin:4px 0 0}
+  .gpartita.gtel #pannello .opz{display:none}   /* la mossa anticipata è nel menu «Altro» */
+  .gpartita.gtel #pannello .moves{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;margin:2px 0 0;line-height:1.7;scrollbar-width:none}
+  .gpartita.gtel #pannello .moves>*{flex:none}
+  .gpartita.gtel #pannello .moves:has(>.nota:only-child){display:none}
+  /* la pagina è alta quanto lo schermo: se gli aiuti accesi scrivono molto, scorre solo il pannello sotto la scacchiera */
+  .content:has(>.gpartita.gtel){height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+  .gpartita.gtel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .gpartita.gtel .lesson{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch}
+  .gpartita.gtel .lesson>:first-child{flex:none}
+  .gpartita.gtel #pannello{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start}
+  .gpartita.gtel #pannello .comment:empty{display:none}
+  .gpartita.gtel #pannello .comment{margin:4px 0 0;font-size:var(--fs-s)}
+  /* aiuti accesi: giudizio della mossa compatto (titolo e frase sulla stessa riga), così resta tutto in una schermata */
+  .gpartita.gtel #pannello .qcard,.gpartita.gtel #pannello .tbcard{margin:6px 0 0;padding:5px 10px;font-size:var(--fs-s);line-height:1.35}
+  .gpartita.gtel #pannello .qcard .qt{display:inline-flex;gap:6px;vertical-align:middle;margin-right:6px}
+  .gpartita.gtel #pannello .qcard .qb{min-width:20px;height:20px;font-size:12px}
+  .gpartita.gtel #pannello .qcard .qm{display:none}
+  .gpartita.gtel #pannello .qcard p{display:inline;margin:0}
+  .gpartita.gtel #pannello .qcard .btn{min-height:30px;padding:2px 10px;margin:4px 0 0}
+  .gpartita.gtel #pannello .qcard .spiega:empty{display:none}
+  .gpartita.gtel #pannello .tbcard b{font-size:var(--fs-m)}
 }
-.gioca .solo-tel{display:none!important}
-@media (max-width:860px){.gioca .mnu-l>.solo-tel{display:flex!important}}
+/* menu «Aiuti» della partita: interruttori che lasciano il menu aperto, tutti spenti finché non li accendi */
+.mnu-l>.mnu-sw{display:flex;align-items:center;gap:14px;min-height:var(--tap);padding:4px 8px 4px 12px;font-size:var(--fs-m);font-weight:700;color:var(--fg);border-radius:var(--r-sm)}
+.mnu-l>.mnu-sw>span{flex:1;min-width:0}
+.mnu-l>.mnu-sw+.mnu-sw{border-top:1px solid var(--line);border-radius:0}
+.gioca .mnu.aiuti .mnu-l{min-width:min(300px,calc(100vw - 32px))}
 .gioca .gl-link{font:inherit;color:var(--accent);font-weight:700;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .gioca .a-codice input{flex:1 1 150px;width:auto;max-width:280px}
 @media (max-width:860px) and (max-height:600px){
-  .content:has(>.gpartita.gonline){padding-top:6px}
-  .gpartita.gonline>.lhead{margin-bottom:4px}
-  .gpartita.gonline .clk,.gpartita.gonline .gwrap+.clk{margin:3px 0}
+  .content:has(>.gpartita.gtel){padding-top:6px}
+  .gpartita.gtel>.lhead{margin-bottom:4px}
+  .gpartita.gtel .clk,.gpartita.gtel .gwrap+.clk{margin:3px 0}
 }
 /* Revisione sul telefono: tutto più compatto sotto la scacchiera, così il riquadro del giudizio
    (anche su due righe) entra nella prima schermata sopra la barra in basso */

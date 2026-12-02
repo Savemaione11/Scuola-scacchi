@@ -196,7 +196,7 @@ function gioca(id, st, dep, mio) {
   const mia = archivio()[id] || {};
   const tok = mia.tok;
   const tu = st.tu;
-  dep.layout(`Con ${esc(st.nomi[tu === "w" ? "b" : "w"] || "un amico")}`, true, "gonline");
+  dep.layout(`Con ${esc(st.nomi[tu === "w" ? "b" : "w"] || "un amico")}`, true, "gonline gtel");
   const S = { id, tok, tu, st, dep, mio, mosse: [], offset: 0, errori: 0, inVolo: false, salvata: false, offerta: false, avviso: "", ultimaForzatura: 0, tempiLoc: [], mioDa: null,
     nome: mia.nome ?? nomeSalvato(), creata: !!mia.creata, invito: !!mia.creata && !mia.inviato && !st.completa && !st.ris };
   G = S;
@@ -448,8 +448,7 @@ function pannello(S) {
     if (st.patta && st.patta !== S.tu) corpo += `<div class="offerta"><b>${esc(altro)} propone la patta.</b><div class="riga"><button class="btn pri" id="p-si">Accetta</button><button class="btn" id="p-no">Rifiuta</button></div></div>`;
     else if (st.patta === S.tu) corpo += `<div class="offerta"><span>Hai proposto la patta: aspetto la risposta.</span><button class="btn" id="p-ritira">Ritira</button></div>`;
     if (!st.presenti[S.tu === "w" ? "b" : "w"]) corpo += `<p class="nota">${esc(altro)} non risulta connesso.</p>`;
-    corpo += `<div class="riga opz"><label><input type="checkbox" id="prem" ${S.board.premoveColor ? "checked" : ""}> Mossa anticipata</label></div>`;
-    azioni = tendina("Altro", `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="prem2" class="solo-tel">Mossa anticipata: ${S.board.premoveColor ? "sì" : "no"}</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx");
+    azioni = tendina("Altro", `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx");
   }
   p.innerHTML = `<span class="kind">Con un amico · ${esc(parole(st))}</span>
     <p class="stato" id="stato" aria-live="polite">${esc(stato)}</p>
@@ -458,8 +457,6 @@ function pannello(S) {
     <div class="moves" id="mv">${elencoMosse(S)}</div>
     <div class="actions">${azioni}</div>`;
   const mv = $("#mv"); if (mv) { mv.scrollTop = mv.scrollHeight; mv.scrollLeft = mv.scrollWidth; }
-  $("#prem")?.addEventListener("change", (e) => { store.set("gioca.premove", e.target.checked); S.board.premoveColor = e.target.checked ? S.tu : null; S.board.pre = null; S.board.sel = null; S.board.render(); });
-  $("#prem2")?.addEventListener("click", () => { const on = !S.board.premoveColor; store.set("gioca.premove", on); S.board.premoveColor = on ? S.tu : null; S.board.pre = null; S.board.sel = null; S.board.render(); pannello(S); });
   $("#rimanda")?.addEventListener("click", (e) => condividi(S, e.currentTarget));
   $("#annulla")?.addEventListener("click", S.dep.indietro);   // uscire annulla la partita (nessuno ha ancora mosso)
   $("#patta")?.addEventListener("click", () => azione(S, { az: "patta", mossa: "offri" }, () => { S.offerta = true; S.avviso = ""; }));

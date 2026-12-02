@@ -73,8 +73,16 @@ const livelloUtente = () => store.get("gioca.livello", 1500);
 const partite = () => store.get("gioca.partite", []);
 const revisioni = () => store.get("gioca.revisioni", {});
 
+/* Dal 02/12/2026 gli aiuti in partita partono spenti (si accendono dal tasto «Aiuti»): una volta sola si spengono
+   anche quelli accesi prima, quando erano attivi di default. La mossa anticipata resta com'è (attiva di default). */
+function aiutiSpenti() {
+  if (store.get("gioca.aiutiSpenti", false)) return;
+  store.set("gioca.analisiLive", false); store.set("gioca.mostraValutazione", false); accendiTablebase(false);
+  store.set("gioca.aiutiSpenti", true);
+}
 export function mount(root, ctx) {
   el = root; vivo = true; token++; imp = []; area = "gioca";
+  aiutiSpenti();
   const rich = leggiRichiesta();
   if (rich?.tipo === "rivedi") { const p = leggiPgn(rich.pgn); if (p) return apriRevisione({ ...p, id: "x-" + Date.now(), origine: "Biblioteca" }, true); }
   if (rich?.tipo === "gioca") return menu(rich);
@@ -125,6 +133,7 @@ const pc = (x) => Math.round(x * 100);
 /* ---------- menu ---------- */
 function menu(rich = null) {
   token++;
+  document.body.classList.remove("focus");
   const sc = { colore: "r", opp: rich?.opp && AVVERSARI.some((a) => a.id === rich.opp) ? rich.opp : rich?.livello ? "maia-" + rich.livello : store.get("gioca.avversario", "deb-800"), fen: null, titolo: null, tempo: store.get("gioca.tempo", "inf"),
     partenza: rich?.fen ? "proposta" : store.get("gioca.partenza", "inizio"), fenTesto: "" };
   if (rich?.colore) sc.colore = rich.colore;
@@ -233,6 +242,7 @@ function menu(rich = null) {
 /* ---------- Revisione: le tue partite, analisi, importazione, errori ricorrenti, posizioni da studiare ---------- */
 function menuRevisione(importa = false) {
   token++;
+  document.body.classList.remove("focus");
   const deboli = puntiDeboli(), st = studi();
   el.innerHTML = `<div class="gioca rev">
     <h1>Revisione</h1>
@@ -519,6 +529,8 @@ function cercaAccount(sito, nome) {
 
 /* ---------- partita ---------- */
 function layoutPartita(titolo, orologi = false, cls = "") {
+  // partita giocata (computer o amico): sul telefono scacchiera a tutto schermo, senza la barra in basso
+  document.body.classList.toggle("focus", /\bgtel\b/.test(cls));
   el.innerHTML = `<div class="gioca gpartita${cls ? " " + cls : ""}">
     <div class="lhead"><button class="back" id="indietro">← Indietro</button><h1>${titolo}</h1></div>
     <div class="lesson">
@@ -551,9 +563,9 @@ async function nuovaPartita(sc, ripresa = null) {
   const inizio = sc.partenza === "inizio" ? START : sc.fen || START;
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
-  layoutPartita(`Partita contro ${esc(opp.nome)}`, true);
+  layoutPartita(`Contro ${esc(opp.nome)}`, true, "gtel");
   passo("#gioca/partita");
-  const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: tablebaseAccesa(), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
+  const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", false), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: tablebaseAccesa(), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i class="pal pal-${tt === "w" ? "w" : "b"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
   if (ripresa) {
@@ -576,8 +588,12 @@ async function nuovaPartita(sc, ripresa = null) {
   aggiornaTb(G, t);
 }
 
+/* Interruttore nel menu «Aiuti»: il menu resta aperto mentre si accendono e spengono gli aiuti */
+const aiuto = (id, nome, on) => `<div class="mnu-sw"><span id="${id}L">${nome}</span><button type="button" class="pf-sw" id="${id}" role="switch" aria-labelledby="${id}L" aria-checked="${!!on}"><i></i></button></div>`;
+
 function pannelloPartita(G, t) {
   const p = $("#pannello"); if (!p) return;
+  const aperto = !!p.querySelector(".mnu.aiuti.open");
   const g = G.board.game;
   const stato = G.finita ? G.esito : G.pensa ? "L'avversario sta pensando…" : g.turn() === G.colore ? "Tocca a te." : "";
   const pochi = contaPezzi(g.fen()) <= 7;
@@ -589,14 +605,13 @@ function pannelloPartita(G, t) {
     <div class="comment" id="com" aria-live="polite">${G.nota || ""}</div>
     <div class="actions">
       ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tendina("Altro", `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>`, "dx")}` : `
-      <button class="btn" id="sugg" ${G.pensa ? "disabled" : ""}>Suggerimento</button>
+      ${tendina("Aiuti", aiuto("live", "Analisi delle mie mosse", G.live) + aiuto("val", "Barra di valutazione", G.valuta) + aiuto("tbon", "Tablebase nei finali", G.tbOn), "dx aiuti")}
       ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
-    </div>
-    <div class="riga opz"><label><input type="checkbox" id="live" ${G.live ? "checked" : ""}> Analisi delle mie mosse</label><label><input type="checkbox" id="prem" ${G.board.premoveColor ? "checked" : ""}> Mossa anticipata</label><label><input type="checkbox" id="val" ${G.valuta ? "checked" : ""}> Barra di valutazione</label>${pochi ? `<label><input type="checkbox" id="tbon" ${G.tbOn ? "checked" : ""}> Risultato della tablebase</label>` : ""}</div>`;
-  $("#tbon")?.addEventListener("change", (e) => { G.tbOn = e.target.checked; accendiTablebase(G.tbOn); pannelloPartita(G, t); aggiornaTb(G, t); });
-  $("#prem").onchange = (e) => { store.set("gioca.premove", e.target.checked); G.board.premoveColor = e.target.checked ? G.colore : null; G.board.pre = null; G.board.sel = null; G.board.render(); };
-  $("#val").onchange = (e) => { G.valuta = e.target.checked; store.set("gioca.mostraValutazione", G.valuta); $("#eb").hidden = !G.valuta; if (G.valuta) aggiornaBarra(G, t); };
-  $("#live").onchange = (e) => { G.live = e.target.checked; store.set("gioca.analisiLive", G.live); pannelloPartita(G, t); if (G.live) prepara(G, t); };
+    </div>`;
+  const sw = (id, fn) => $("#" + id)?.addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-checked") !== "true"; e.currentTarget.setAttribute("aria-checked", on); fn(on); });
+  sw("tbon", (on) => { G.tbOn = on; accendiTablebase(on); setTimeout(() => pannelloPartita(G, t), 0); aggiornaTb(G, t); });
+  sw("val", (on) => { G.valuta = on; store.set("gioca.mostraValutazione", on); $("#eb").hidden = !on; if (on) aggiornaBarra(G, t); });
+  sw("live", (on) => { G.live = on; store.set("gioca.analisiLive", on); setTimeout(() => pannelloPartita(G, t), 0); if (on) prepara(G, t); });
   $("#eb").hidden = !G.valuta;
   $("#qperche")?.addEventListener("click", () => qPerche(G, t));
   if (G.finita) {
@@ -604,11 +619,11 @@ function pannelloPartita(G, t) {
     $("#rivi").onclick = () => rivincita(G);
     $("#nuovap").onclick = () => indietroPasso(menu);
   } else {
-    $("#sugg").onclick = () => suggerimento(G, t);
     $("#annulla").onclick = () => annulla(G, t);
     $("#resa").onclick = () => { if (confirm("Vuoi abbandonare la partita?")) finePartita(G, G.colore === "w" ? "0-1" : "1-0", "Hai abbandonato.", t); };
   }
-  const mv = $("#mv"); if (mv) mv.scrollTop = mv.scrollHeight;
+  const mv = $("#mv"); if (mv) { mv.scrollTop = mv.scrollHeight; mv.scrollLeft = mv.scrollWidth; }
+  if (aperto) p.querySelector(".mnu.aiuti .mnu-b")?.click();   // ridisegnato il pannello, il menu «Aiuti» resta aperto
 }
 
 function listaMosse(G) {
@@ -697,7 +712,7 @@ async function valutaUtente(G, t, fenPrima, uci, fenDopo, indice) {
     const dopoCp = b.terminale ? null : (b.cp == null ? null : -b.cp), dopoMatto = b.terminale ? (b.matto ? 1 : null) : (b.matto == null ? null : -b.matto);
     let riga;
     if (classe === "migliore" || classe === "ottima" || classe === "buona") {
-      riga = `Valutazione dopo la tua mossa: ${parolaValutazione(dopoCp ?? 0, dopoMatto)}.`;
+      riga = `${parolaValutazione(dopoCp ?? 0, dopoMatto).replace(/^./, (c) => c.toUpperCase())}.`;
     } else {
       const bestSan = it(new Chess(fenPrima).move({ from: migliore.slice(0, 2), to: migliore.slice(2, 4), promotion: migliore[4] || "q" }).san);
       const tema = temaErrore(fenPrima, uci, b.mosse?.[0], b.mosse);
@@ -877,29 +892,6 @@ function scegli(pr, plyCorrente) {
   const z = l.reduce((s, x) => s + x.p, 0); let r = Math.random() * z;
   for (const x of l) { r -= x.p; if (r <= 0) return x.uci; }
   return l[0].uci;
-}
-
-async function suggerimento(G, t) {
-  const c = $("#com"); c.textContent = "Chiedo a Stockfish…";
-  const fen = G.board.game.fen();
-  if (contaPezzi(fen) <= 7) {
-    const tb = await interrogaTb(fen);
-    if (!vivi(t) || G.finita) return;
-    if (tb?.mosse?.length) {
-      const m = tb.mosse[0];
-      G.board.arrows = [[m.uci.slice(0, 2), m.uci.slice(2, 4)]]; G.board.render();
-      c.innerHTML = `La tablebase consiglia <b>${esc(it(m.san))}</b>: la posizione resta ${esc(PAROLA_MIA[tb.cat] || "com'è")}${tb.dtm ? `, matto in ${Math.ceil(Math.abs(tb.dtm) / 2)}` : ""}.`;
-      setTimeout(() => { if (vivi(t)) { G.board.arrows = []; G.board.render(); } }, 6000);
-      return;
-    }
-  }
-  const r = await getMotore().analizza(fen, { depth: 13 });
-  if (!vivi(t) || G.finita) return;
-  const best = r.linee[0]; const u = best.mosse[0];
-  const car = caratteristiche(fen, u);
-  G.board.arrows = [[u.slice(0, 2), u.slice(2, 4)]]; G.board.render();
-  c.innerHTML = `Stockfish consiglia <b>${esc(it(car.san))}</b>${descriviMossa(car) ? `: ${esc(descriviMossa(car))}` : ""}. Valutazione: ${esc(parolaValutazione(best.cp, best.matto))}.`;
-  setTimeout(() => { if (vivi(t)) { G.board.arrows = []; G.board.render(); } }, 6000);
 }
 
 function annulla(G, t) {

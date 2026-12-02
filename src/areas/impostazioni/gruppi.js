@@ -25,9 +25,9 @@ const MINUTI=[10,15,20,30,45,60,90,120];
 
 /* interruttori semplici: [chiave, predefinito, etichetta, inverti?] (inverti: acceso = valore false salvato) */
 const INTERRUTTORI={
-  premove:["gioca.premove",true,"Mossa anticipata mentre pensa l'avversario"],
+  premove:["gioca.premove",true,"Mossa anticipata: prepari la mossa mentre l'avversario pensa"],
   valuta:["gioca.mostraValutazione",false,"Barra di valutazione"],
-  live:["gioca.analisiLive",true,"Analisi delle mie mosse durante la partita"],
+  live:["gioca.analisiLive",false,"Analisi delle mie mosse durante la partita"],
   devia:["aperture.senzaDeviazioni",false,"Nel ripasso l'avversario può deviare dalla linea",true],
 };
 const leggiSw=id=>{const [k,d,,inv]=INTERRUTTORI[id];const v=store.get(k,d)!==false;return inv?!v:v};
@@ -93,8 +93,8 @@ const CORPI={
      </div>`;
   },
   partite(){
-    return `${riga("Aiuti",`<div class="pf-box">${sw("asMosse","Mosse possibili quando tocchi un pezzo",A.mosseLegali())}</div>`)}
-     ${riga("Contro il computer",`<div class="pf-box">${sw("swlive",INTERRUTTORI.live[2],leggiSw("live"),' data-sw="live"')}${sw("swvaluta",INTERRUTTORI.valuta[2],leggiSw("valuta"),' data-sw="valuta"')}${sw("swpremove",INTERRUTTORI.premove[2],leggiSw("premove"),' data-sw="premove"')}${sw("swtb","Risultato della tablebase nei finali con pochi pezzi",tablebaseAccesa())}</div>`)}
+    return `${riga("Aiuti",`<div class="pf-box">${sw("asMosse","Mosse possibili quando tocchi un pezzo",A.mosseLegali())}${sw("swpremove",INTERRUTTORI.premove[2],leggiSw("premove"),' data-sw="premove"')}</div>`)}
+     ${riga("Contro il computer",`<div class="pf-box">${sw("swlive",INTERRUTTORI.live[2],leggiSw("live"),' data-sw="live"')}${sw("swvaluta",INTERRUTTORI.valuta[2],leggiSw("valuta"),' data-sw="valuta"')}${sw("swtb","Risultato della tablebase nei finali con pochi pezzi",tablebaseAccesa())}</div>`)}
      ${riga("I tuoi nomi",`<div class="pf-box im-nomi">
        <label class="im-campo"><span>Nome nelle partite con gli amici</span><input class="pf-in" data-nome="gioca.nomeOnline" maxlength="20" autocomplete="nickname" value="${esc(store.get("gioca.nomeOnline",""))}" placeholder="Come ti vedono gli altri"></label>
        <label class="im-campo"><span>${logoOrigine("Lichess")}Nome utente su Lichess</span><input class="pf-in" data-nome="gioca.utente.lichess" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.lichess",""))}" placeholder="per importare le tue partite"></label>

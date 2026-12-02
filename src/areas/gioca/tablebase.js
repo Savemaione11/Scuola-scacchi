@@ -9,7 +9,7 @@ let cache = null, ultima = 0, pausa = 0;
 function carica() { if (!cache) { cache = store.get(CHIAVE, {}); if (!cache || typeof cache !== 'object') cache = {}; } return cache; }
 /* Interruttore «Risultato della tablebase» (Profilo › Impostazioni › Partite e casella in partita). Prima stava nella
    stessa chiave della cache (gioca.tablebase = false da spento): si legge ancora quel valore se la chiave nuova manca. */
-export const tablebaseAccesa = () => store.get('gioca.tablebaseOn', store.get(CHIAVE, true) !== false);
+export const tablebaseAccesa = () => store.get('gioca.tablebaseOn', false) === true;   // spenta finché non la accendi
 export function accendiTablebase(on) { store.set('gioca.tablebaseOn', !!on); }
 function salva() {
   const c = carica(); const k = Object.keys(c);

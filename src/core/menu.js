@@ -68,7 +68,8 @@ export function initMenu() {
       m.querySelectorAll(".mnu-o").forEach((x) => x.classList.toggle("on", x === o));
       m.dispatchEvent(new Event("change", { bubbles: true }));
     }
-    if (e.target.closest(".mnu-l button, .mnu-l a")) chiudi(null);
+    // gli interruttori (role=switch) lasciano il menu aperto: se ne possono cambiare diversi di fila
+    if (e.target.closest(".mnu-l button:not([role=switch]), .mnu-l a")) chiudi(null);
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") chiudi(null); });
   /* con l'elenco fisso, se la pagina scorre o cambia misura l'elenco segue il pulsante */
