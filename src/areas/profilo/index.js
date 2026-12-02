@@ -339,8 +339,9 @@ function impostazioni(){
   <div class="pf-box">
     <h2>Suoni</h2>
     <div class="pf-set"><span>Suoni delle mosse</span><button type="button" class="pf-sw" id="pfSnd" role="switch" aria-checked="${Sound.on}"><i></i></button></div>
-    <div class="pf-set"><label for="pfVol">Volume</label><input type="range" id="pfVol" min="0" max="1" step="0.05" value="${Sound.volume}"${Sound.on?"":" disabled"}><button type="button" class="btn" id="pfProva"${Sound.on?"":" disabled"}>Prova</button></div>
-    <p class="muted pf-small">Suono di legno registrato (Kenney, pubblico dominio).</p>
+    <div class="pf-set"><span>Puzzle e fine partita</span><button type="button" class="pf-sw" id="pfEsi" role="switch" aria-checked="${Sound.esiti}"><i></i></button></div>
+    <div class="pf-set"><label for="pfVol">Volume</label><input type="range" id="pfVol" min="0" max="1" step="0.05" value="${Sound.volume}"${Sound.on||Sound.esiti?"":" disabled"}><button type="button" class="btn" id="pfProva"${Sound.on||Sound.esiti?"":" disabled"}>Prova</button></div>
+    <p class="muted pf-small">Mosse: legno registrato (Kenney, pubblico dominio). Puzzle risolto o sbagliato e fine partita: note brevi create dall'app.</p>
   </div>
   <div class="pf-box" id="pfOff"><h2>Senza Internet</h2><p class="muted carica">Controllo cosa è già sul dispositivo…</p></div>
   <div class="pf-box" id="pfApp"></div>`;
@@ -349,10 +350,12 @@ function impostazioni(){
 function legaImpostazioni(){
   const $=s=>el.querySelector(s);
   el.querySelectorAll("[data-testo]").forEach(b=>b.onclick=()=>{impostaTesto(b.dataset.testo);el.querySelectorAll("[data-testo]").forEach(x=>x.setAttribute("aria-checked",x===b))});
-  $("#pfSnd").onclick=e=>{const on=!Sound.on;Sound.attiva(on);e.currentTarget.setAttribute("aria-checked",on);$("#pfVol").disabled=!on;$("#pfProva").disabled=!on;if(on)Sound.play("move")};
+  const accendi=()=>{const no=!Sound.on&&!Sound.esiti;$("#pfVol").disabled=no;$("#pfProva").disabled=no};
+  $("#pfSnd").onclick=e=>{const on=!Sound.on;Sound.attiva(on);e.currentTarget.setAttribute("aria-checked",on);accendi();if(on)Sound.play("move")};
+  $("#pfEsi").onclick=e=>{const on=!Sound.esiti;Sound.attivaEsiti(on);e.currentTarget.setAttribute("aria-checked",on);accendi();if(on)Sound.esito("giusto")};
   $("#pfVol").oninput=e=>Sound.regola(+e.target.value);
-  $("#pfVol").onchange=()=>Sound.play("move");
-  $("#pfProva").onclick=()=>{Sound.play("move");setTimeout(()=>Sound.play("capture"),450)};
+  $("#pfVol").onchange=()=>{if(Sound.on)Sound.play("move");else Sound.esito("giusto")};
+  $("#pfProva").onclick=()=>{Sound.play("move");Sound.esito("giusto",.5);Sound.esito("sbagliato",1.3);Sound.esito("fine",2.1)};
   statoOffline();statoApp();
 }
 
