@@ -1,4 +1,4 @@
-/* Dimensione del testo scelta in Profilo › Impostazioni. Cambia solo la variabile --k (tokens.css),
+/* Dimensione del testo scelta in Profilo › Impostazioni › Schermo e testo. Cambia solo la variabile --k (tokens.css),
    che moltiplica tutte le dimensioni dei caratteri: scacchiere e spazi restano come sono. */
 import {store} from "./store.js";
 export const DIMENSIONI=[["normale","Normale"],["grande","Grande"],["molto","Molto grande"]];

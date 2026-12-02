@@ -14,7 +14,7 @@ import { leggiPgn, leggiPgnMulti, daLichess, daChessCom, esportaPgn, scaricaFile
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
-import { interroga as interrogaTb, inverti as invertiTb } from "./tablebase.js";
+import { interroga as interrogaTb, inverti as invertiTb, tablebaseAccesa, accendiTablebase } from "./tablebase.js";
 import { finaliDaGiocare, apertureDaGiocare, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
 import { parere, parereHtml } from "./maestro.js";
 import { analisiTempo, durata } from "./tempo.js";
@@ -343,7 +343,7 @@ async function nuovaPartita(sc, ripresa = null) {
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
   layoutPartita(`Partita contro ${esc(opp.nome)}`, true);
-  const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: store.get("gioca.tablebase", true), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
+  const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", true), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: tablebaseAccesa(), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i style="background:${tt === "w" ? "#fbfaf6" : "#1b1d1c"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
   G.board = board;
   if (ripresa) {
@@ -383,7 +383,7 @@ function pannelloPartita(G, t) {
       ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
     </div>
     <div class="riga opz"><label><input type="checkbox" id="live" ${G.live ? "checked" : ""}> Analisi delle mie mosse</label><label><input type="checkbox" id="prem" ${G.board.premoveColor ? "checked" : ""}> Mossa anticipata</label><label><input type="checkbox" id="val" ${G.valuta ? "checked" : ""}> Barra di valutazione</label>${pochi ? `<label><input type="checkbox" id="tbon" ${G.tbOn ? "checked" : ""}> Risultato della tablebase</label>` : ""}</div>`;
-  $("#tbon")?.addEventListener("change", (e) => { G.tbOn = e.target.checked; store.set("gioca.tablebase", G.tbOn); pannelloPartita(G, t); aggiornaTb(G, t); });
+  $("#tbon")?.addEventListener("change", (e) => { G.tbOn = e.target.checked; accendiTablebase(G.tbOn); pannelloPartita(G, t); aggiornaTb(G, t); });
   $("#prem").onchange = (e) => { store.set("gioca.premove", e.target.checked); G.board.premoveColor = e.target.checked ? G.colore : null; G.board.pre = null; G.board.sel = null; G.board.render(); };
   $("#val").onchange = (e) => { G.valuta = e.target.checked; store.set("gioca.mostraValutazione", G.valuta); $("#eb").hidden = !G.valuta; if (G.valuta) aggiornaBarra(G, t); };
   $("#live").onchange = (e) => { G.live = e.target.checked; store.set("gioca.analisiLive", G.live); pannelloPartita(G, t); if (G.live) prepara(G, t); };

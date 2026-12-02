@@ -6,7 +6,11 @@ const CHIAVE = 'gioca.tablebase';
 const URL_TB = 'https://tablebase.lichess.ovh/standard';
 let cache = null, ultima = 0, pausa = 0;
 
-function carica() { if (!cache) cache = store.get(CHIAVE, {}); return cache; }
+function carica() { if (!cache) { cache = store.get(CHIAVE, {}); if (!cache || typeof cache !== 'object') cache = {}; } return cache; }
+/* Interruttore «Risultato della tablebase» (Profilo › Impostazioni › Partite e casella in partita). Prima stava nella
+   stessa chiave della cache (gioca.tablebase = false da spento): si legge ancora quel valore se la chiave nuova manca. */
+export const tablebaseAccesa = () => store.get('gioca.tablebaseOn', store.get(CHIAVE, true) !== false);
+export function accendiTablebase(on) { store.set('gioca.tablebaseOn', !!on); }
 function salva() {
   const c = carica(); const k = Object.keys(c);
   if (k.length > 400) k.slice(0, k.length - 400).forEach((x) => delete c[x]);   // cache limitata

@@ -46,7 +46,7 @@ export async function messaggioSenzaRete() {
     const puzzle = s.extra.mancanti.some((r) => r.startsWith("dati/allenamento/puzzle/"));
     if (!maia && !puzzle) return base + ": hai già tutto sul dispositivo.";
     const manca = [maia && "gli avversari umani (Maia)", puzzle && "una parte dei puzzle"].filter(Boolean).join(" e ");
-    return `${base}. Mancano ancora ${manca}: scaricali da Profilo › Impostazioni quando torni in linea.`;
+    return `${base}. Mancano ancora ${manca}: scaricali da Impostazioni › App e Internet quando torni in linea.`;
   } catch (e) { return base + "."; }
 }
 

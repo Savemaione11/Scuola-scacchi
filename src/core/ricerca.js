@@ -17,8 +17,17 @@ const SPUNTI=["Quando sacrifico la Torre?","Come si para un'inchiodatura?","sici
 const VICINA=.58;
 
 /* Gruppi nell'ordine in cui compaiono i risultati */
-const GRUPPI=[["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Varianti d’apertura"],["partite","Partite dei maestri"]];
+const GRUPPI=[["scuola","Lezioni della Scuola"],["biblioteca","Biblioteca"],["aperture","Varianti d’apertura"],["partite","Partite dei maestri"],["impostazioni","Impostazioni"]];
 const PER_GRUPPO=4;
+const IMPOSTAZIONI=[
+  ["scacchiera","Scacchiera e pezzi","scacchiera colori case pezzi set coordinate lettere numeri mosse possibili puntini aiuti legno marmo cristallo calcio"],
+  ["schermo","Schermo e testo","tema scuro chiaro notte modalità testo grande caratteri dimensione"],
+  ["suoni","Suoni","suoni suono volume audio silenzio musica"],
+  ["partite","Partite","mossa anticipata premove barra valutazione analisi tablebase nome utente lichess chess.com amici"],
+  ["allenamento","Allenamento","minuti tempo piano di oggi ripasso aperture deviazioni"],
+  ["profilo","Nome e immagine","nome immagine avatar foto figurina profilo"],
+  ["app","App e Internet","offline senza internet installa app scarica tutto"],
+];
 
 let indice=null,catalogo=null;
 /* Ogni voce: {g:gruppo, t:titolo, s:sottotitolo, href, emoji, f:[[testo normalizzato, peso], …], d:descrizione da mostrare, corpo:testo lungo} */
@@ -27,6 +36,8 @@ function costruisciIndice(){
   indice=(async()=>{
     const V=[];
     const capD=Object.fromEntries(CAPITOLI.map(c=>[c.n,c.d]));
+    /* i gruppi di Profilo › Impostazioni, trovabili anche con le parole delle singole scelte */
+    for(const [id,t,parole] of IMPOSTAZIONI)V.push({g:"impostazioni",emoji:"⚙️",t,s:"Impostazioni",href:"#profilo/impostazioni/"+id,f:[[norm(t),10],[norm(parole),5]]});
     for(const u of TUTTE)if(disponibile(u.id))V.push({g:"scuola",emoji:"🎓",t:u.nome,s:`Lezione ${u.num} · ${u.capitolo}`,href:"#scuola/"+u.id,
       f:[[norm(u.nome),10],[norm(u.capitolo),3],[norm(capD[u.cap]),1]]});
     const [bib,schede]=await Promise.all([

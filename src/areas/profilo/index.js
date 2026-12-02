@@ -1,14 +1,10 @@
-/* Area «Profilo»: chi sei e come vai (Progressi), come salvare e spostare i progressi (Salva),
-   suoni e uso senza Internet (Impostazioni). Tutto resta sul dispositivo: nessun account, nessun server. */
+/* Area «Profilo»: come vai (Progressi), tutte le scelte dell'app (Impostazioni, in impostazioni.js),
+   salvare, spostare o azzerare i progressi (Salvataggi). Tutto resta sul dispositivo: nessun account, nessun server. */
 import "./profilo.css";
 import {store} from "../../core/store.js";
 import {menu} from "../../core/menu.js";
-import {pezzoUrl,SET_PEZZI,setPezzi} from "../../core/pezzi.js";
-import {Board} from "../../core/board.js";
 import * as A from "../../core/aspetto.js";
-import * as Z from "../../core/scuro.js";
-import {Sound} from "../../core/sound.js";
-import {DIMENSIONI,dimensioneTesto,impostaTesto} from "../../core/testo.js";
+import {impostazioniHtml,legaImpostazioni,smonta as smontaImp} from "./impostazioni.js";
 import {avviso} from "../../core/avviso.js";
 import * as B from "../../core/backup.js";
 import * as O from "../../core/offline.js";
@@ -24,8 +20,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const giorni=ms=>{const d=Math.ceil((ms-Date.now())/864e5);return d<=0?"da ripassare ora":d===1?"domani":`tra ${d} giorni`};
 const fa=ms=>{const d=Math.floor((Date.now()-ms)/864e5);return d<=0?"oggi":d===1?"ieri":`${d} giorni fa`};
 const dataIt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
-const mb=b=>(b/1048576).toLocaleString("it-IT",{maximumFractionDigits:1})+" MB";
-const SCHEDE=[["","Progressi"],["aspetto","Aspetto"],["salva","Salva e trasferisci","Salva"],["impostazioni","Impostazioni"]];
+const SCHEDE=[["","Progressi"],["impostazioni","Impostazioni"],["salvataggi","Salvataggi"]];
+/* vecchi indirizzi (prima di dicembre 2026): Aspetto è finito in Impostazioni, «Salva e trasferisci» in Salvataggi */
+const VECCHI={"aspetto":"impostazioni/scacchiera","salva":"salvataggi"};
 
 let el=null,vivo=false,ricevuto=null,codiceLink=null,togliSinc=null;
 
@@ -41,24 +38,27 @@ export function mount(e,ctx){
   if(sub.startsWith("ricevi/")){
     /* link di trasferimento aperto su questo dispositivo: si legge il codice e si chiede conferma */
     const codice=sub.slice(7);
-    history.replaceState(null,"","#profilo/salva");
-    disegna("salva");
-    B.leggiCodice(codice).then(b=>{if(!vivo)return;ricevuto=b;disegna("salva")})
+    history.replaceState(null,"","#profilo/salvataggi");
+    disegna("salvataggi");
+    B.leggiCodice(codice).then(b=>{if(!vivo)return;ricevuto=b;disegna("salvataggi")})
       .catch(err=>{if(vivo)avviso(err.message)});
     return;
   }
   if(sub.startsWith("sinc/")){
     /* link di collegamento aperto su questo dispositivo: si propone di collegarlo */
     codiceLink=S.normalizza(sub.slice(5));
-    history.replaceState(null,"","#profilo/salva");
-    disegna("salva");
+    history.replaceState(null,"","#profilo/salvataggi");
+    disegna("salvataggi");
     return;
   }
-  const scheda=SCHEDE.some(([s])=>s===sub)?sub:"";
-  disegna(scheda);
+  let s=sub;
+  if(VECCHI[s]){s=VECCHI[s];history.replaceState(null,"","#profilo/"+s)}
+  const [prima,gruppo]=s.split("/");
+  const scheda=SCHEDE.some(([x])=>x===prima)?prima:"";
+  disegna(scheda,gruppo);
   try{if(sessionStorage.getItem("profilo.caricato")){sessionStorage.removeItem("profilo.caricato");avviso("Progressi caricati su questo dispositivo.")}}catch(x){}
 }
-export function unmount(){vivo=false;el=null;anteprima=null;if(togliSinc){togliSinc();togliSinc=null}if(togliAscolto){togliAscolto();togliAscolto=null}}
+export function unmount(){vivo=false;el=null;smontaImp();if(togliSinc){togliSinc();togliSinc=null}}
 
 function testa(){
   const p=leggiProfilo(),pr=store.get("scuola.progress",{done:[]}),s=serie();
@@ -67,11 +67,11 @@ function testa(){
   if(s.n)bits.push(`<span class="pf-fire"><span data-conta>${s.n}</span> ${s.n===1?"giorno":"giorni"} di fila</span>`);
   if(s.dal)bits.push(`con noi dal ${dataIt(new Date(s.dal))}`);
   return `<div class="pf-head">
-    <a class="pf-avl" href="#profilo/aspetto" aria-label="Cambia l'immagine del profilo" id="pfAv">${A.avatarHtml("pf-av")}</a>
+    <a class="pf-avl" href="#profilo/impostazioni/profilo" aria-label="Cambia l'immagine del profilo" id="pfAv">${A.avatarHtml("pf-av")}</a>
     <div class="pf-who">
       <h1 id="pfNome">${nome?esc(nome):"Il tuo profilo"}</h1>
       ${bits.length?`<p class="pf-meta">${bits.join(" · ")}</p>`:""}
-      <button type="button" class="pf-lnk pf-edit" id="pfEdit">${nome?"Cambia nome":"Scegli il tuo nome"}</button></div>
+      <a class="pf-lnk pf-edit" href="#profilo/impostazioni/profilo">${nome?"Cambia nome o immagine":"Scegli nome e immagine"}</a></div>
   </div>`;
 }
 
@@ -79,25 +79,15 @@ function schede(cur){
   return `<nav class="pf-tabs" role="tablist" aria-label="Sezioni del profilo">${SCHEDE.map(([s,t,c])=>`<a role="tab" href="#profilo${s?"/"+s:""}" aria-selected="${s===cur}"${s===cur?' class="on"':""}>${c?`<span class="pf-tl">${t}</span><span class="pf-tc">${c}</span>`:t}</a>`).join("")}</nav>`;
 }
 
-function disegna(scheda){
+let schedaOra="",gruppoOra="";
+function disegna(scheda=schedaOra,gruppo=gruppoOra){
   if(!el)return;
-  const corpo=scheda==="salva"?salva():scheda==="impostazioni"?impostazioni():scheda==="aspetto"?aspetto():progressi();
-  el.innerHTML=`<section class="area prog${scheda==="salva"||scheda==="impostazioni"?"":" pr-larga"}">${testa()}${schede(scheda)}${corpo}</section>`;
-  legaTesta(scheda);
-  if(scheda==="salva")legaSalva();
-  if(scheda==="impostazioni")legaImpostazioni();
-  if(scheda==="aspetto")legaAspetto();
+  schedaOra=scheda;gruppoOra=gruppo||"";
+  const corpo=scheda==="salvataggi"?salva():scheda==="impostazioni"?impostazioniHtml(gruppo):progressi();
+  el.innerHTML=`<section class="area prog${scheda==="salvataggi"?"":" pr-larga"}${scheda==="impostazioni"?" pf-imp":""}">${testa()}${schede(scheda)}${corpo}</section>`;
+  if(scheda==="salvataggi")legaSalva();
+  if(scheda==="impostazioni")legaImpostazioni(el,gruppo,{attivo:()=>vivo,disegna:()=>disegna(),testaNuova:()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")}});
   const az=el.querySelector("#pfAzz");if(az)az.onclick=()=>apriAzzera();
-}
-
-function legaTesta(scheda){
-  if(scheda==="aspetto")el.querySelector("#pfAv").onclick=e=>{e.preventDefault();const t=el.querySelector("#asAv");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})};
-  el.querySelector("#pfEdit").onclick=()=>{
-    const h=el.querySelector("#pfNome"),vecchio=store.get("profilo.nome","");
-    h.innerHTML=`<form class="pf-nf"><input id="pfIn" maxlength="30" autocomplete="nickname" placeholder="Come ti chiami?" value="${esc(vecchio)}" aria-label="Il tuo nome"><button class="btn pri">Salva</button></form>`;
-    const f=h.querySelector("form"),i=h.querySelector("input");i.focus();i.select();
-    f.onsubmit=ev=>{ev.preventDefault();store.set("profilo.nome",i.value.trim());disegna(scheda)};
-  };
 }
 
 /* ---------------- Progressi ---------------- */
@@ -116,7 +106,7 @@ function progressi(){
     return `<svg viewBox="0 0 200 40" class="pr-spark" role="img" aria-label="Andamento del punteggio"><polyline points="${pts}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`};
   const ult=B.ultimoSalvataggio();
   const ricorda=fatte.length+p.gen.n>0&&(!ult||Date.now()-ult>14*864e5)
-    ?`<a class="pf-nudge" href="#profilo/salva"><b>${ult?`Ultimo salvataggio ${fa(ult)}`:"Non hai ancora salvato i progressi"}</b><span>Salvali in un file o in un link: servono per passare dal telefono al computer o per non perderli.</span></a>`:"";
+    ?`<a class="pf-nudge" href="#profilo/salvataggi"><b>${ult?`Ultimo salvataggio ${fa(ult)}`:"Non hai ancora salvato i progressi"}</b><span>Salvali in un file o in un link: servono per passare dal telefono al computer o per non perderli.</span></a>`:"";
   return `${ricorda}
    <details class="info"><summary>Come leggere i numeri</summary><div><p>Il <b>punteggio</b> è una stima della tua forza negli esercizi: sale quando risolvi puzzle difficili, scende quando sbagli quelli facili. Parte da circa 1000.</p><p>Il <b>livello per tema</b> dice dove vai forte e dove no. I temi <b>da rinforzare</b> sono quelli sotto la tua media.</p></div></details>
    <div class="pr-grid">
@@ -136,8 +126,7 @@ function progressi(){
    <h2>Percorso della Scuola</h2>
    <div class="pr-lvls">${CAPITOLI.map(l=>{const tot=l.u.filter(([,id])=>disponibile(id)).length,ok=l.u.filter(([,id])=>fatte.includes(id)).length;
      return `<div class="pr-lv"><b>${l.n}. ${esc(l.t)}</b><div class="pr-meter"><i style="width:${tot?ok/tot*100:0}%"></i></div><span>${ok}/${tot}</span></div>`}).join("")}</div>
-   </div></div>
-   <div class="pf-box pf-azz"><div><h2>Ricominciare da zero</h2><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div>`;
+   </div></div>`;
 }
 
 /* Le partite rivedute in Gioca: precisione nel tempo, errori ricorrenti, ultime partite */
@@ -157,66 +146,6 @@ function partiteHtml(){
    </div>
    ${temi.length?`<div class="pr-chips">${temi.map(t=>`<a class="pr-chip" href="${t.puzzle?"#allenamento/tema/"+t.puzzle:"#allenamento/errori"}">${esc(t.nome)} <em>${t.n}</em></a>`).join("")}</div>`:""}
    <ul class="pr-rip">${and.slice(-5).reverse().map(x=>`<li><a href="#gioca/rivedi/${encodeURIComponent(x.id)}">Contro ${esc(x.avversario)}</a><span>${esc(esito(x))}${x.precisione!=null?` · ${x.precisione}%`:""}</span></li>`).join("")}</ul>`;
-}
-
-/* ---------------- Aspetto: scacchiera, pezzi, immagine del profilo ---------------- */
-let anteprima=null;
-/* il tema si può cambiare anche dal tasto nella barra: qui si aggiorna la scelta mostrata */
-document.addEventListener("tema-cambiato",()=>{if(el)el.querySelectorAll("[data-tema]").forEach(x=>x.setAttribute("aria-checked",x.dataset.tema===Z.temaScelto()))});
-const FEN_PROVA="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4";
-function aspetto(){
-  const sc=A.scacchiera(),pz=setPezzi(),av=A.avatar(),sf=A.sfondo()[0],ft=A.foto();
-  const radio=(gruppo,etichetta,voci)=>`<div class="as-grid as-${gruppo}" role="radiogroup" aria-label="${etichetta}">${voci}</div>`;
-  const quadri=(l,d)=>`<svg viewBox="0 0 4 4" aria-hidden="true" shape-rendering="crispEdges"><rect width="4" height="4" fill="${l}"/><path d="M1 0h1v1H1zM3 0h1v1H3zM0 1h1v1H0zM2 1h1v1H2zM1 2h1v1H1zM3 2h1v1H3zM0 3h1v1H0zM2 3h1v1H2z" fill="${d}"/></svg>`;
-  const gruppi=(voci,g,html)=>{let cur=null;return voci.map(x=>{const t=x[g]!==cur?`<span class="as-gr">${esc(x[g])}</span>`:"";cur=x[g];return t+html(x)}).join("")};
-  const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(nome)}</span></button>`);
-  const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
-  const figure=(ft?`<button type="button" role="radio" class="as-a" data-av="foto" aria-checked="${av==="foto"}" aria-label="La tua foto"><span class="av av-foto"><img src="${ft}" alt=""></span></button>`:"")
-    +A.AVATAR.map(a=>`<button type="button" role="radio" class="as-a" data-av="${a}" aria-checked="${a===av}" aria-label="Figurina"><span class="av" style="--avb:${A.sfondo()[2]}"><img src="${A.figuraUrl(a)}" alt="" loading="lazy"></span></button>`).join("");
-  const sfondi=A.SFONDI.map(([id,nome,c])=>`<button type="button" role="radio" class="as-s" data-sf="${id}" aria-checked="${id===sf}" aria-label="${esc(nome)}" title="${esc(nome)}" style="--c0:${c}"></button>`).join("");
-  return `<div class="as">
-   <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div><p class="muted pf-small">Colori e pezzi valgono per tutte le scacchiere: lezioni, puzzle, partite e diagrammi.</p></div>
-   <div class="as-opz">
-    <h2>Tema</h2>
-    <div class="pf-seg as-tema" role="radiogroup" aria-label="Tema dell'app">${Z.TEMI.map(([v,n])=>`<button type="button" role="radio" data-tema="${v}" aria-checked="${v===Z.temaScelto()}">${n}</button>`).join("")}</div>
-    <h2>Scacchiera</h2>
-    ${radio("sc","Colori della scacchiera",scac)}
-    <h2>Pezzi</h2>
-    ${radio("pz","Set di pezzi",pezzi)}
-    <h2>Sulla scacchiera</h2>
-    <h3>Coordinate</h3>
-    <div class="pf-seg as-tema" role="radiogroup" aria-label="Coordinate">${A.COORDINATE.map(([v,n])=>`<button type="button" role="radio" data-co="${v}" aria-checked="${v===A.coordinate()}">${n}</button>`).join("")}</div>
-    <div class="pf-set"><span>Mostra le mosse possibili quando tocchi un pezzo</span><button type="button" class="pf-sw" id="asMosse" role="switch" aria-checked="${A.mosseLegali()}"><i></i></button></div>
-    <p class="muted pf-small">Spente, ti alleni senza aiuti: la mossa resta da trovare a te.</p>
-    <h2 id="asAv">Immagine del profilo</h2>
-    ${radio("av","Immagine del profilo",figure)}
-    <h3>Sfondo della figurina</h3>
-    <div class="as-sf" role="radiogroup" aria-label="Sfondo della figurina">${sfondi}</div>
-    <div class="pf-row"><label class="btn pf-file">${ft?"Cambia la foto":"Usa una tua foto"}<input type="file" id="asFoto" accept="image/*"></label>${ft?`<button type="button" class="btn" id="asNoFoto">Togli la foto</button>`:""}</div>
-    <p class="muted pf-small">La foto resta solo su questo dispositivo: non va online e non entra nei salvataggi.</p>
-    <details class="info"><summary>Autori dei pezzi</summary><div><p>Tutti i set hanno una licenza libera. Le trame delle scacchiere e i pezzi 3D di materiale sono disegnati apposta per Chess.o.</p><ul>${SET_PEZZI.map(([,n,a,l])=>`<li><b>${esc(n)}</b>: ${esc(a)} (${esc(l)})</li>`).join("")}</ul></div></details>
-   </div>
-  </div>`;
-}
-function legaAspetto(){
-  const box=el.querySelector("#asBoard");
-  anteprima=new Board(box,{fen:FEN_PROVA,mostra:true});anteprima.last=["f1","b5"];anteprima.sel="f3";anteprima.render();
-  el.querySelectorAll("[data-co]").forEach(b=>b.onclick=()=>{A.impostaCoordinate(b.dataset.co);segna("[data-co]",b.dataset.co,"co")});
-  el.querySelector("#asMosse").onclick=e=>{const on=!A.mosseLegali();A.impostaMosseLegali(on);e.currentTarget.setAttribute("aria-checked",on)};
-  const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
-  const testaNuova=()=>{const a=el.querySelector("#pfAv");if(a)a.innerHTML=A.avatarHtml("pf-av")};
-  el.querySelectorAll("[data-tema]").forEach(b=>b.onclick=()=>Z.impostaTema(b.dataset.tema));
-  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{A.impostaScacchiera(b.dataset.sc);segna("[data-sc]",b.dataset.sc,"sc");anteprima.render()});
-  el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{A.impostaPezzi(b.dataset.pz);segna("[data-pz]",b.dataset.pz,"pz");anteprima.render()});
-  el.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{store.set("profilo.avatar",b.dataset.av);segna("[data-av]",b.dataset.av,"av");testaNuova()});
-  el.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{
-    store.set("profilo.avatarSfondo",b.dataset.sf);segna("[data-sf]",b.dataset.sf,"sf");
-    el.querySelectorAll(".as-a .av:not(.av-foto)").forEach(x=>x.style.setProperty("--avb",A.sfondo()[2]));
-    if(A.avatar()==="foto"){const p=el.querySelector('.as-a[data-av]:not([data-av="foto"])');if(p)p.click()}
-    testaNuova()});
-  const f=el.querySelector("#asFoto");
-  if(f)f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;A.salvaFoto(file).then(()=>{disegna("aspetto");avviso("Foto salvata su questo dispositivo.")}).catch(err=>avviso(err.message))};
-  const nf=el.querySelector("#asNoFoto");if(nf)nf.onclick=()=>{A.togliFoto();disegna("aspetto")};
 }
 
 /* ---------------- Salva e trasferisci ---------------- */
@@ -257,7 +186,8 @@ function salva(){
     <div class="pf-row"><label class="btn pri pf-file">Scegli il file<input type="file" id="pfFile" accept=".json,application/json"></label><button type="button" class="btn" id="pfIncolla">Incolla link o codice</button></div>
     <form class="pf-paste" id="pfPaste" hidden><textarea rows="3" placeholder="Incolla qui il link o il codice" aria-label="Link o codice"></textarea><button class="btn pri">Leggi</button></form>
   </div>
-  ${copia?`<div class="pf-box"><h2>Tornare a prima?</h2><p class="muted">Prima dell'ultimo caricamento qui c'erano: ${righe(B.riassunto(copia))}.</p><div class="pf-row"><button type="button" class="btn" id="pfUndo">Ripristina i progressi di prima</button></div></div>`:""}`;
+  ${copia?`<div class="pf-box"><h2>Tornare a prima?</h2><p class="muted">Prima dell'ultimo caricamento qui c'erano: ${righe(B.riassunto(copia))}.</p><div class="pf-row"><button type="button" class="btn" id="pfUndo">Ripristina i progressi di prima</button></div></div>`:""}
+   <div class="pf-box pf-azz"><div><h2>Ricominciare da zero</h2><p class="muted">Azzera il livello, le statistiche dei puzzle, i ripassi, i finali o il calcolo alla cieca: scegli tu cosa. Le lezioni della Scuola restano.</p></div><button type="button" class="btn" id="pfAzz">Azzera statistiche o livello</button></div>`;
 }
 
 /* ---- salvataggio automatico ---- */
@@ -311,8 +241,8 @@ function legaSalva(){
   legaSinc();
   el.querySelectorAll("[data-az]").forEach(b=>b.onclick=async()=>{
     const az=b.dataset.az;
-    if(az==="file"){B.scaricaFile();O.proteggiDati();avviso("File salvato nei download.");disegna("salva")}
-    if(az==="condividi"){const r=await B.condividiFile();if(r===true){disegna("salva")}else if(r!=="annullato"){B.scaricaFile();avviso("Il browser non può inviarlo: ho scaricato il file.")}}
+    if(az==="file"){B.scaricaFile();O.proteggiDati();avviso("File salvato nei download.");disegna("salvataggi")}
+    if(az==="condividi"){const r=await B.condividiFile();if(r===true){disegna("salvataggi")}else if(r!=="annullato"){B.scaricaFile();avviso("Il browser non può inviarlo: ho scaricato il file.")}}
     if(az==="link"){
       const link=await B.creaLink();
       const box=$("#pfLink");box.hidden=false;const t=box.querySelector("textarea");t.value=link;
@@ -322,90 +252,12 @@ function legaSalva(){
       B.segnaLinkCopiato();
     }
   });
-  const leggi=async(prom)=>{try{ricevuto=await prom;disegna("salva");el.querySelector("#pfConf")?.scrollIntoView({behavior:"smooth",block:"center"})}catch(err){avviso(err.message)}};
+  const leggi=async(prom)=>{try{ricevuto=await prom;disegna("salvataggi");el.querySelector("#pfConf")?.scrollIntoView({behavior:"smooth",block:"center"})}catch(err){avviso(err.message)}};
   $("#pfFile").onchange=e=>{const f=e.target.files[0];if(f)leggi(B.leggiFile(f))};
   $("#pfIncolla").onclick=()=>{const f=$("#pfPaste");f.hidden=!f.hidden;if(!f.hidden)f.querySelector("textarea").focus()};
   $("#pfPaste").onsubmit=e=>{e.preventDefault();leggi(B.leggiCodice(e.target.querySelector("textarea").value))};
   if($("#pfSi"))$("#pfSi").onclick=()=>{if(B.carica(ricevuto)){ricevuto=null;ricarica()}else avviso("Non c'è abbastanza spazio sul dispositivo per caricarli.")};
-  if($("#pfNo"))$("#pfNo").onclick=()=>{ricevuto=null;disegna("salva")};
+  if($("#pfNo"))$("#pfNo").onclick=()=>{ricevuto=null;disegna("salvataggi")};
   if($("#pfUndo"))$("#pfUndo").onclick=()=>{if(B.annullaCaricamento())ricarica()};
 }
 
-/* ---------------- Impostazioni ---------------- */
-function impostazioni(){
-  return `<details class="info"><summary>Come funziona</summary><div>
-    <p>La Scuola funziona anche <b>senza Internet</b>: la prima volta che la apri salva sul dispositivo lezioni, aperture, biblioteca e motore di analisi. Puzzle e avversari Maia si salvano quando li usi, oppure tutti insieme con <b>Scarica tutto</b>.</p>
-    <p>Internet serve solo per importare le tue partite da Lichess o Chess.com e per le tabelle dei finali. Gli aggiornamenti arrivano da soli quando sei online.</p>
-    <p>Se la <b>installi</b>, la trovi tra le app con la sua icona e si apre a schermo intero.</p>
-  </div></details>
-  <div class="pf-box">
-    <h2>Testo</h2>
-    <div class="pf-seg" role="radiogroup" aria-label="Dimensione del testo">${DIMENSIONI.map(([v,n])=>`<button type="button" role="radio" data-testo="${v}" aria-checked="${v===dimensioneTesto()}">${n}</button>`).join("")}</div>
-    <p class="muted pf-small">Ingrandisce tutti i testi dell'app; scacchiere e pulsanti restano al loro posto.</p>
-  </div>
-  <div class="pf-box">
-    <h2>Suoni</h2>
-    <div class="pf-set"><span>Suoni delle mosse</span><button type="button" class="pf-sw" id="pfSnd" role="switch" aria-checked="${Sound.on}"><i></i></button></div>
-    <div class="pf-set"><span>Suoni della scacchiera</span><button type="button" class="pf-sw" id="pfMat" role="switch" aria-checked="${Sound.materiale}"><i></i></button></div>
-    <div class="pf-set"><span>Puzzle e fine partita</span><button type="button" class="pf-sw" id="pfEsi" role="switch" aria-checked="${Sound.esiti}"><i></i></button></div>
-    <div class="pf-set"><label for="pfVol">Volume</label><input type="range" id="pfVol" min="0" max="1" step="0.05" value="${Sound.volume}"${Sound.on||Sound.esiti?"":" disabled"}><button type="button" class="btn" id="pfProva"${Sound.on||Sound.esiti?"":" disabled"}>Prova</button></div>
-    <p class="muted pf-small">Legno registrato (Kenney, pubblico dominio). Con «Suoni della scacchiera» mosse, catture e fine partita cambiano col materiale scelto in Aspetto: pietra, cristallo, metallo, panno o calcio. Questi e i suoni dei puzzle sono creati dall'app.</p>
-  </div>
-  <div class="pf-box" id="pfOff"><h2>Senza Internet</h2><p class="muted carica">Controllo cosa è già sul dispositivo…</p></div>
-  <div class="pf-box" id="pfApp"></div>`;
-}
-
-function legaImpostazioni(){
-  const $=s=>el.querySelector(s);
-  el.querySelectorAll("[data-testo]").forEach(b=>b.onclick=()=>{impostaTesto(b.dataset.testo);el.querySelectorAll("[data-testo]").forEach(x=>x.setAttribute("aria-checked",x===b))});
-  const accendi=()=>{const no=!Sound.on&&!Sound.esiti;$("#pfVol").disabled=no;$("#pfProva").disabled=no};
-  $("#pfSnd").onclick=e=>{const on=!Sound.on;Sound.attiva(on);e.currentTarget.setAttribute("aria-checked",on);accendi();if(on)Sound.play("move")};
-  $("#pfEsi").onclick=e=>{const on=!Sound.esiti;Sound.attivaEsiti(on);e.currentTarget.setAttribute("aria-checked",on);accendi();if(on)Sound.esito("giusto")};
-  $("#pfMat").onclick=e=>{const on=!Sound.materiale;Sound.attivaMateriale(on);e.currentTarget.setAttribute("aria-checked",on);Sound.play("capture")};
-  $("#pfVol").oninput=e=>Sound.regola(+e.target.value);
-  $("#pfVol").onchange=()=>{if(Sound.on)Sound.play("move");else Sound.esito("giusto")};
-  $("#pfProva").onclick=()=>{Sound.play("move");setTimeout(()=>Sound.play("capture"),450);Sound.esito("giusto",1.1);Sound.esito("sbagliato",1.9);Sound.esito("fine",2.7)};
-  statoOffline();statoApp();
-}
-
-async function statoOffline(){
-  const box=el&&el.querySelector("#pfOff");if(!box)return;
-  const s=await O.statoOffline(),prot=await O.datiProtetti();
-  if(!vivo||!el.contains(box))return;
-  let h="<h2>Senza Internet</h2>";
-  if(s.sviluppo)h+=`<p class="muted">Nella versione di prova (npm run dev) l'uso offline è spento: funziona nel sito pubblicato.</p>`;
-  else if(!s.supportato)h+=`<p class="muted">Questo browser non permette l'uso senza Internet. Prova con Chrome, Edge, Firefox o Safari aggiornati.</p>`;
-  else if(s.inPreparazione||!s.pronto)h+=`<p class="pf-st"><i class="wait"></i>Sto salvando la Scuola sul dispositivo${s.nucleo?` (${s.nucleo.fatti} di ${s.nucleo.tot} file)`:""}…</p>`;
-  else{
-    h+=`<p class="pf-st"><i class="ok"></i>Pronta senza Internet: lezioni, aperture, biblioteca e motore di analisi.</p>`;
-    const x=s.extra;
-    h+=x.mancanti.length
-      ?`<p class="muted">Puzzle e avversari Maia: ${x.fatti} di ${x.tot} pacchetti salvati. Gli altri si salvano quando li usi.</p>
-        <div class="pf-row"><button type="button" class="btn pri" id="pfTutto">Scarica tutto (${mb(x.byte)})</button></div><div class="pr-meter pf-prog" hidden><i style="width:0"></i></div>`
-      :`<p class="pf-st"><i class="ok"></i>Anche tutti i puzzle e gli avversari Maia sono salvati.</p>`;
-  }
-  if(prot===false)h+=`<p class="muted pf-small">Se il dispositivo resta senza spazio, il browser potrebbe cancellare i dati del sito. <button type="button" class="pf-lnk" id="pfProt">Chiedi di proteggerli</button> e salva ogni tanto i progressi in un file.</p>`;
-  box.innerHTML=h;
-  const t=box.querySelector("#pfTutto");
-  if(t)t.onclick=async()=>{t.disabled=true;const m=box.querySelector(".pf-prog");m.hidden=false;
-    await O.scaricaTutto((f,n)=>{m.querySelector("i").style.width=(f/n*100)+"%";t.textContent=`Scarico… ${f} di ${n}`});
-    if(vivo)statoOffline()};
-  const p=box.querySelector("#pfProt");
-  if(p)p.onclick=async()=>{const ok=await O.proteggiDati();avviso(ok?"Dati protetti.":"Il browser non lo ha permesso: salva i progressi in un file ogni tanto.");if(vivo)statoOffline()};
-  if(s.supportato&&!s.sviluppo&&(s.inPreparazione||!s.pronto))setTimeout(()=>{if(vivo)statoOffline()},1500);
-}
-
-let togliAscolto=null;
-function statoApp(){
-  const box=el&&el.querySelector("#pfApp");if(!box)return;
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  let h="<h2>App sul telefono o sul computer</h2>";
-  if(O.installata())h+=`<p class="pf-st"><i class="ok"></i>Stai usando la Scuola installata come app.</p>`;
-  else if(O.installabile())h+=`<p class="muted">Installala: avrà la sua icona e si aprirà a schermo intero, anche senza Internet.</p><div class="pf-row"><button type="button" class="btn pri" id="pfInst">Installa l'app</button></div>`;
-  else if(ios)h+=`<p class="muted">Su iPhone e iPad: in Safari premi <b>Condividi</b> (il quadrato con la freccia) e poi <b>Aggiungi alla schermata Home</b>.</p>`;
-  else h+=`<p class="muted">Dal menu del browser scegli <b>Installa app</b> oppure <b>Aggiungi alla schermata Home</b>.</p>`;
-  box.innerHTML=h;
-  const b=box.querySelector("#pfInst");if(b)b.onclick=()=>O.chiediInstallazione().then(()=>vivo&&statoApp());
-  if(togliAscolto)togliAscolto();
-  togliAscolto=O.suInstallabile(()=>{if(vivo)statoApp()});
-}
