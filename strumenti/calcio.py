@@ -1,5 +1,5 @@
 """Set di pezzi «Calcio»: i pezzi classici (disegno Classico di Colin M.L. Burnett, GPL v2+) ridisegnati a fumetto
-con i due colori delle squadre, invertiti tra Bianchi e Neri (colore principale e rifiniture), contorno marcato e un po' di volume, e dettagli da calcio:
+con i due colori delle squadre, invertiti tra Bianchi e Neri (colore principale e rifiniture; righe sottili solo sul corpo per Juve, Milan e Inter), contorno marcato e un po' di volume, e dettagli da calcio:
 testa del Pedone e palline della Donna e dell'Alfiere a pallone, rete da porta sulla Torre, sciarpa al Cavallo,
 fascia da capitano al Re. Gli stemmi delle squadre (public/scacchiere/stemma-<squadra>.png) sono a parte, vedi public/pezzi/LICENZE.txt.
 Uscita: public/pezzi/<squadra>/{w,b}{K,Q,R,B,N,P}.svg
@@ -14,10 +14,14 @@ OUT_SC = os.path.join(QUI, "..", "public", "scacchiere")
 SQUADRE = {
     "napoli": (("#ffffff", None, 0, "#12a0d7", "#0b3a5c"), ("#12a0d7", None, 0, "#ffffff", "#082c47")),
     "roma":   (("#f0bc42", None, 0, "#8e1f2f", "#4a0b16"), ("#8e1f2f", None, 0, "#f0bc42", "#2a050b")),
-    "juve":   (("#ffffff", None, 0, "#151515", "#000000"), ("#151515", None, 0, "#ffffff", "#000000")),
-    "milan":  (("#e2231a", None, 0, "#151515", "#151515"), ("#151515", None, 0, "#e2231a", "#000000")),
-    "inter":  (("#0a6fb5", None, 0, "#151515", "#03203a"), ("#151515", None, 0, "#0a6fb5", "#000000")),
+    "juve":   (("#ffffff", "#151515", 1.4, "#151515", "#000000"), ("#151515", "#ffffff", 1.4, "#ffffff", "#000000")),
+    "milan":  (("#e2231a", "#151515", 1.6, "#151515", "#151515"), ("#151515", "#e2231a", 1.4, "#e2231a", "#000000")),
+    "inter":  (("#0a6fb5", "#151515", 1.6, "#151515", "#03203a"), ("#151515", "#0a6fb5", 1.4, "#0a6fb5", "#000000")),
 }
+
+
+# dove stanno le righe (fascia verticale del corpo, in coordinate del disegno 45x45); Torre (rete) e Donna (corona) a tinta unita
+FASCIA = {"K": (17, 29.6), "B": (10.5, 26.5), "N": (33, 39), "P": (27.4, 39)}
 
 
 def pallone(cx, cy, r, linea, sw=1.2):
@@ -42,8 +46,9 @@ def classico(t, kit):
          '<linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/>'
          '<stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>',
          pieno]
-    if righe:
-        h.append(f'<g mask="url(#s)" fill="{righe}">' + "".join(f'<rect x="{x - lr / 2:.2f}" y="0" width="{lr}" height="45"/>' for x in (7.5, 13.5, 19.5, 25.5, 31.5, 37.5)) + "</g>")
+    if righe and t in FASCIA:  # righe sottili solo sul corpo (la «maglia»): corone, teste e basi restano a tinta unita
+        y0, y1 = FASCIA[t]
+        h.append(f'<g mask="url(#s)"><g fill="{righe}" opacity=".92">' + "".join(f'<rect x="{22.5 + k * 4.6 - lr / 2:.2f}" y="{y0}" width="{lr}" height="{y1 - y0}"/>' for k in range(-4, 5)) + "</g></g>")
     if t == "R":  # la Torre è una porta: rete sul corpo
         h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".55" opacity=".9">' + "".join(f'<path d="M{x} 16.5V29.5"/>' for x in (16.4, 18.8, 21.2, 23.6, 26, 28.4))
                  + "".join(f'<path d="M14 {y}H31"/>' for y in (19, 21.5, 24, 26.5)) + "</g>")
