@@ -2,6 +2,7 @@
 import "./gioca.css";
 import { Chess } from "chess.js";
 import { Board } from "../../core/board.js";
+import { Sound } from "../../core/sound.js";
 import { store } from "../../core/store.js";
 import { it } from "../../core/notation.js";
 import { Motore, winProb } from "./engine.js";
@@ -977,6 +978,19 @@ function disegnaMosse(R, t) {
   mv.querySelectorAll("button").forEach((b) => b.onclick = () => { vai(R, +b.dataset.i, t); vediDettaglio(); });
 }
 
+/* Suono della mossa mostrata (legno, pietra, calcio… e interruttore/volume come in Impostazioni › Suoni).
+   Un passo o un salto: un solo suono all'arrivo. Trascinando la barra: al massimo un suono ogni 110 ms,
+   così passando sopra molte mosse non parte una raffica. Nessun suono se la posizione non cambia. */
+let ultimoSuono = 0;
+function suonoMossa(R, prima, i, veloce) {
+  if (i === prima) return;
+  const ora = performance.now();
+  if (veloce && ora - ultimoSuono < 110) return;
+  ultimoSuono = ora;
+  const p = R.rev.plies[i >= 0 ? i : prima];
+  Sound.play(i > prima && p && /x/.test(p.san) ? "capture" : "move");
+}
+
 function vai(R, i, t, { veloce = false } = {}) {
   const prima = R.idx;
   R.idx = i; R.vista = "dopo"; R.prova = false;
@@ -988,6 +1002,7 @@ function vai(R, i, t, { veloce = false } = {}) {
     if (i === prima + 1) { const g = new Chess(p.fenPrima), m = giocaUci(g, p.uci); if (m) b.anim = [m.from, m.to, m.captured && !m.flags.includes("e") ? (m.color === "w" ? "b" : "w") + m.captured : null]; }
   } else { b.game = new Chess(R.rev.fenIniziale); b.last = null; b.sel = null; b.pre = null; }
   b.render();
+  suonoMossa(R, prima, i, veloce);
   const n = R.rev.plies.length;
   const box = document.getElementById("scrub");
   if (box && !box.classList.contains("tira")) box.querySelector(".rv-cur").style.left = `${((i + 1) / Math.max(1, n)) * 100}%`;
