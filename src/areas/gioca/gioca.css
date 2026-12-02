@@ -258,12 +258,12 @@
 .ga-v small{display:block;color:var(--muted);font-size:var(--fs-s)}
 .ga-v em{font-style:normal;font-weight:700}
 .ga-v .btn{flex:none}
-.ga-vinta{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,var(--line));border-left-color:var(--ok)}
-.ga-vinta em{color:var(--ok)}
-.ga-persa{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,var(--line));border-left-color:var(--bad)}
-.ga-persa em{color:var(--bad)}
-.ga-patta{background:var(--surface-2);border-left-color:var(--muted)}
-.ga-patta em{color:var(--fg)}
+/* Righe colorate secondo il risultato (finestra dell'account e «Le tue partite»): il colore basta, niente «Vinta/Persa/Patta» */
+.ga-v.ga-vinta,.gioca .voce.ga-vinta{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,var(--line));border-left:4px solid var(--ok)}
+.ga-v.ga-persa,.gioca .voce.ga-persa{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 40%,var(--line));border-left:4px solid var(--bad)}
+.ga-v.ga-patta,.gioca .voce.ga-patta{background:var(--surface-2);border-left:4px solid var(--muted)}
+.gioca .voce[class*=ga-]{padding-left:10px}
+.ga-v[class*=ga-] small,.gioca .voce[class*=ga-] small{color:var(--fg)}
 .ga-err{margin:0 20px 12px}
 .ga-err:empty{display:none}
 .ga-az{display:flex;justify-content:center;padding:12px 20px 16px;border-top:1px solid var(--line)}

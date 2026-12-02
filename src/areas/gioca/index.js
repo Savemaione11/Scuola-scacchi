@@ -223,8 +223,8 @@ function menuRevisione(importa = false) {
         <p class="errore-msg" id="err" role="alert"></p>
         <div class="lista" id="trovate"></div>
       </details>
-      <div class="panel" id="ricorrenti"><h2>I tuoi errori ricorrenti</h2>${deboli.length ? `<div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div>
-        <div class="actions"><a class="btn" href="#allenamento/errori">Ripassa i tuoi errori</a></div>` : `<p class="nota">Rivedi qualche partita: qui compariranno i temi in cui sbagli più spesso, con la lezione e gli esercizi giusti.</p>`}</div>
+      ${deboli.length ? `<details class="panel" id="ricorrenti"><summary>I tuoi errori ricorrenti</summary><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div>
+        <div class="actions"><a class="btn" href="#allenamento/errori">Ripassa i tuoi errori</a></div></details>` : ""}
       ${st.length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista">${st.map((x) => rigaStudio(x)).join("")}</div></div>` : ""}
     </div>
   </div>`;
@@ -306,7 +306,7 @@ function tuePartiteHtml() {
   const salvate = partite();
   const nomiOk = haNomi();
   const testa = `<div class="g-tuetesta"><h2>Le tue partite</h2>${nomiOk ? `<button class="btn" id="sincOra"${infoSinc().inCorso ? " disabled" : ""}>Sincronizza</button>` : ""}</div>
-    ${nomiOk ? `<p class="nota g-sinc" id="tueStato" aria-live="polite">${esc(statoTesto())}</p>` : `<p class="nota g-sinc">Scrivi il tuo nome su Lichess o Chess.com in <a class="lnk" href="#profilo/impostazioni/partite">Impostazioni › Partite</a>: le tue partite arriveranno da sole e le analizzo io.</p>`}`;
+    ${nomiOk ? `<p class="nota g-sinc" id="tueStato" aria-live="polite">${esc(statoTesto())}</p>` : `<p class="nota g-sinc">Scrivi il tuo nome su Lichess o Chess.com in <a class="lnk" href="#impostazioni/partite">Impostazioni › Partite</a>: le tue partite arriveranno da sole e le analizzo io.</p>`}`;
   return testa + (salvate.length ? `<div class="lista" id="tue">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>
     <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte (${salvate.length})</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`);
 }
@@ -331,8 +331,9 @@ function legaTuePartite() {
   });
 }
 function voce(p) {
-  const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${logoOrigine(p.origine)}${chiGioca(p, p.mio || indovinaColore(p))}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+  const rev = revisioni()[p.id], mio = p.mio || indovinaColore(p), cl = esitoClasse({ ...p, mio });
+  // riga verde, rossa o grigia secondo il risultato per te (o per l'account cercato): allora il punteggio non serve
+  return `<div class="voce${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><span class="g-vaz"><button class="btn" data-riv="${esc(p.id)}">Rivedi</button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
 }
 /* Nelle liste prima il giocatore di riferimento (tu o l'account cercato), con il pallino del suo colore;
    dentro la partita resta Bianco – Nero. */
@@ -441,7 +442,7 @@ function cercaAccount(sito, nome) {
     lista.insertAdjacentHTML("beforeend", nuove.map((p) => {
       const i = tutte.push(p) - 1, gia = giaDentro(p, g), cl = esitoClasse(p);
       const info = [quandoBreve(p), p.modo].filter(Boolean).join(" · ");
-      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${chiGioca(p, p.mio)}</b><small><em>${esc(esitoPer(p))}</em>${info ? " · " + esc(info) : ""}</small></span>
+      return `<div class="ga-v${cl ? " ga-" + cl : ""}"><span><b>${chiGioca(p, p.mio)}</b><small>${cl ? esc(info) : [esitoPer(p), info].filter(Boolean).map(esc).join(" · ")}</small></span>
         <button type="button" class="btn" data-i="${i}"${gia ? " disabled" : ""}>${gia ? "Importata" : "Importa"}</button></div>`;
     }).join(""));
     d.querySelector(".ga-az").hidden = L.finito;
@@ -807,7 +808,7 @@ async function muoveAvversario(G, t) {
     // se Maia o il motore non partono, si gioca una mossa legale a caso per non bloccare la partita
     const l = G.board.game.moves({ verbose: true }); const m = l[Math.floor(Math.random() * l.length)];
     uci = m.from + m.to + (m.promotion || "");
-    G.nota = navigator.onLine ? "Il motore non si è avviato: l'avversario ha giocato una mossa a caso." : "Senza Internet questo avversario non è ancora sul dispositivo: ha giocato una mossa a caso. Scegli un avversario Stockfish, oppure scarica tutto da Profilo › Impostazioni quando torni in linea.";
+    G.nota = navigator.onLine ? "Il motore non si è avviato: l'avversario ha giocato una mossa a caso." : "Senza Internet questo avversario non è ancora sul dispositivo: ha giocato una mossa a caso. Scegli un avversario Stockfish, oppure scarica tutto da Impostazioni › App e Internet quando torni in linea.";
   }
   const resto = 650 - (Date.now() - inizio); if (resto > 0) await new Promise((r) => setTimeout(r, resto));
   if (!vivi(t)) return;

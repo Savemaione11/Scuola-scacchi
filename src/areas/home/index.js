@@ -148,11 +148,11 @@ async function puzzleDelGiorno(box){
   const fatto=store.get("scuola.puzzleGiorno",null);
   const g0=new Chess(p.fen),turno=g0.turn()==="w"?"Bianco":"Nero";
   const giuste=[p.soluzione.slice(0,4),...(p.mosse_giuste||[]).map(m=>String(m).slice(0,4))];
-  box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2><span class="og-tema">${esc(p.titolo||"Trova la mossa")}</span></div><div class="boardbox" id="hmPb"></div>
+  box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><div class="boardbox" id="hmPb"></div>
    <p id="hmPm">Muove il <b>${turno}</b>. Trova la mossa migliore.</p><a class="og-altri" href="#allenamento">Altri puzzle</a>`;
   const b=new Board(box.querySelector("#hmPb"),{fen:p.fen,orient:g0.turn()});
   const msg=box.querySelector("#hmPm");
-  const chiudi=(ok,ora)=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});box.classList.add(ok?"ok":"ko");if(ora)box.classList.add("ora");msg.innerHTML=(ok?"<b>Giusto.</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+". ")+esc(p.spiegazione||"")};
+  const chiudi=(ok,ora)=>{b.interactive=false;store.set("scuola.puzzleGiorno",{giorno:oggi(),ok});box.classList.add(ok?"ok":"ko");if(ora)box.classList.add("ora");msg.innerHTML=(ok?"<b>Giusto.</b> ":"<b>Non questa.</b> La mossa era "+esc(p.soluzione.slice(0,2)+"–"+p.soluzione.slice(2,4))+".")};
   /* già risolto oggi: si mostra la posizione dopo la mossa, in silenzio e senza animazione */
   if(fatto&&fatto.giorno===oggi()){const u=p.soluzione,m=b.game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||"q"});if(m)b.last=[m.from,m.to];b.render();chiudi(fatto.ok);return}
   b.interactive=true;b.render();

@@ -28,7 +28,7 @@ import { collegaFen } from '../../core/anteprima.js';
 import { paginaErrori, erroriDovuti } from './errori.js';
 import { paginaRipasso } from './ripasso.js';
 
-const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatta a te' }, { v: 250, nome: 'Più difficile' }];
+const SFIDE = [{ v: -250, nome: 'Più facile' }, { v: 0, nome: 'Adatto a te' }, { v: 250, nome: 'Più difficile' }];
 let ferma = null, radice = null;
 const stop = () => { if (ferma) { ferma(); ferma = null; } };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -182,7 +182,7 @@ function temaCard(t, indice, p, consigliato = false) {
   return `<a class="al-tema${consigliato ? ' cons' : ''}" href="#allenamento/tema/${encodeURIComponent(t)}" data-prev="${t}">
     <span class="al-prev" aria-hidden="true"></span>${consigliato ? '<span class="al-tag">Consigliato</span>' : ''}
     <b>${esc(TEMI[t] || t)}</b><span class="d">${esc(SPIEGA[t] || '')}</span>
-    <span class="st"><span>${st}</span><small>${(indice[t] || 0).toLocaleString('it')} esercizi</small></span></a>`;
+    <span class="st"><span>${st}</span><small>${(indice[t] || 0).toLocaleString('it', { useGrouping: 'always' })} puzzle</small></span></a>`;
 }
 
 /* Il consiglio del maestro per una sezione: prima un tema debole, poi il prossimo mai provato, nell'ordine di studio. */
@@ -212,9 +212,9 @@ async function riepilogo(main) {
     const n = c.temi ? nPuzzle(c) : 0;
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
-      ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it')} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
+      ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it', { useGrouping: 'always' })} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
       <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
-        : c.id === 'ripasso' ? [`Puzzle: ${conta.puzzle}`, `Finali: ${conta.finali}`, `Aperture: ${conta.aperture}`, `Lezioni: ${conta.unita}`] : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
+        : c.id === 'ripasso' ? [['Puzzle', conta.puzzle], ['Finali', conta.finali], ['Aperture', conta.aperture], ['Lezioni', conta.unita]].filter(([, n]) => n).map(([t, n]) => `${t}: ${n}`) : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
   };
   const fase = id => tile(categoria(id));
   const tot = Object.entries(indice).reduce((n, [t, k]) => n + (TEMI[t] ? k : 0), 0);
@@ -233,12 +233,10 @@ async function riepilogo(main) {
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
     <div class="al-riga due al-prima">${ESERCIZI.map(tile).join('')}</div>
     <div class="al-pz3">
-      <div class="al-card al-big-c"><h2>Tutti i temi</h2>
-        ${tot ? `<p class="al-note">${tot.toLocaleString('it')} puzzle</p>` : ''}
-        ${sfidaHtml()}
-        <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
+      <div class="al-card al-big-c"><h2>Tutti i temi${tot ? ` <small>${tot.toLocaleString('it', { useGrouping: 'always' })} puzzle</small>` : ''}</h2>
+        <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
-        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per trovare il tuo livello.`}</p></div>
+        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per il tuo livello.`}</p></div>
         <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
       <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
@@ -259,7 +257,7 @@ async function riepilogo(main) {
       let fen = g.pz.fen;
       if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
       a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
-      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? 'Risolto' : 'Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
+      a.querySelector('[data-gtxt]').textContent = g.fatto ? (g.fatto.ok ? 'Risolto' : 'Da rivedere') : `Muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
     });
   });
 }

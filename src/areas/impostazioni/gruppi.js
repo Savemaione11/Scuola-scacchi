@@ -1,6 +1,7 @@
-/* Profilo › Impostazioni: TUTTE le scelte dell'app in un posto solo, divise in gruppi.
+/* Impostazioni (voce propria, #impostazioni): TUTTE le scelte dell'app in un posto solo, divise in gruppi;
+   l'ultimo gruppo è Salvataggi (salvataggi.js). Nome e immagine stanno nel Profilo (#profilo/nome), ma il codice è qui.
    PC: menu dei gruppi a sinistra e il gruppo scelto a destra. Telefono: elenco dei gruppi (con la scelta attuale)
-   che apre una pagina per gruppo (#profilo/impostazioni/<gruppo>), con «‹ Impostazioni» per tornare.
+   che apre una pagina per gruppo (#impostazioni/<gruppo>), con «‹ Impostazioni» per tornare.
    Le chiavi salvate sono quelle di sempre (profilo.*, scuola.suoni*, gioca.*, aperture.*): niente da migrare.
    Le caselle in partita (Gioca) e il tasto del tema nella barra cambiano le stesse chiavi: sono scorciatoie. */
 import {logoOrigine} from "../../core/loghi.js";
@@ -16,6 +17,7 @@ import * as O from "../../core/offline.js";
 import {scelta} from "../../core/menu.js";
 import {tablebaseAccesa,accendiTablebase} from "../gioca/tablebase.js";
 import * as SP from "../gioca/sincpartite.js";
+import {salvataggiHtml,legaSalvataggi,statoSalvataggi,smontaSalvataggi} from "./salvataggi.js";
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mb=b=>(b/1048576).toLocaleString("it-IT",{maximumFractionDigits:1})+" MB";
@@ -37,8 +39,8 @@ export const GRUPPI=[
   ["suoni","Suoni",()=>Sound.on||Sound.esiti?`Accesi · volume ${Math.round(Sound.volume*100)}%`:"Spenti"],
   ["partite","Partite",()=>[leggiSw("live")&&"analisi",leggiSw("premove")&&"mossa anticipata",leggiSw("valuta")&&"barra"].filter(Boolean).join(", ").replace(/^./,c=>c.toUpperCase())||"Senza aiuti"],
   ["allenamento","Allenamento",()=>`${store.get("scuola.minuti",30)} minuti al giorno`],
-  ["profilo","Nome e immagine",()=>store.get("profilo.nome","")||"Senza nome"],
   ["app","App e Internet",()=>O.installata()?"App installata":"Uso senza Internet, installazione"],
+  ["salvataggi","Salvataggi",statoSalvataggi],
 ];
 export const gruppoValido=g=>GRUPPI.some(x=>x[0]===g);
 
@@ -49,10 +51,10 @@ const riga=(titolo,corpo)=>`<div class="im-r"><h3>${titolo}</h3>${corpo}</div>`;
 /* ---------------- HTML ---------------- */
 export function impostazioniHtml(g){
   const dentro=gruppoValido(g),cur=dentro?g:GRUPPI[0][0];
-  const menu=`<nav class="im-menu" aria-label="Gruppi di impostazioni">${GRUPPI.map(([id,nome,ora])=>`<a href="#profilo/impostazioni/${id}"${id===cur?' class="on" aria-current="true"':""}><b>${nome}</b><span>${esc(ora())}</span></a>`).join("")}</nav>`;
+  const menu=`<nav class="im-menu" aria-label="Gruppi di impostazioni">${GRUPPI.map(([id,nome,ora])=>`<a href="#impostazioni/${id}"${id===cur?' class="on" aria-current="true"':""}><b>${nome}</b><span>${esc(ora())}</span></a>`).join("")}</nav>`;
   const titolo=nomeDi(GRUPPI,cur);
   return `<div class="im ${dentro?"im-in":"im-root"}">${menu}
-   <div class="im-corpo"><a class="im-su" href="#profilo/impostazioni">‹ Impostazioni</a><h2>${titolo}</h2>${CORPI[cur]()}</div></div>`;
+   <div class="im-corpo"><a class="im-su" href="#impostazioni">‹ Impostazioni</a><h2>${titolo}</h2>${CORPI[cur]()}</div></div>`;
 }
 
 const FEN_PROVA="r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4";
@@ -103,9 +105,13 @@ const CORPI={
     const voci=(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));
     return `${riga("Tempo per il piano di Oggi",scelta("imMin",voci,String(m)))}
      ${riga("Ripasso delle aperture",`<div class="pf-box">${sw("swdevia",INTERRUTTORI.devia[2],leggiSw("devia"),' data-sw="devia"')}</div>`)}
-     <p class="muted pf-small">Per azzerare livello e statistiche vai in <a href="#profilo/salvataggi">Salvataggi</a>.</p>`;
+     <p class="muted pf-small">Per azzerare livello e statistiche vai in <a href="#impostazioni/salvataggi">Salvataggi</a>.</p>`;
   },
-  profilo(){
+  salvataggi:()=>salvataggiHtml(),
+};
+
+/* Nome e immagine: si cambiano dal Profilo (#profilo/nome) */
+export function nomeImmagineHtml(){
     const av=A.avatar(),sf=A.sfondo()[0],ft=A.foto();
     const figure=(ft?`<button type="button" role="radio" class="as-a" data-av="foto" aria-checked="${av==="foto"}" aria-label="La tua foto"><span class="av av-foto"><img src="${ft}" alt=""></span></button>`:"")
       +A.AVATAR.map(a=>`<button type="button" role="radio" class="as-a" data-av="${a}" aria-checked="${a===av}" aria-label="Figurina"><span class="av" style="--avb:${A.sfondo()[2]}"><img src="${A.figuraUrl(a)}" alt="" loading="lazy"></span></button>`).join("");
@@ -115,7 +121,8 @@ const CORPI={
      ${riga("Sfondo della figurina",`<div class="as-sf" role="radiogroup" aria-label="Sfondo della figurina">${sfondi}</div>`)}
      ${riga("Foto",`<div class="pf-row"><label class="btn pf-file">${ft?"Cambia la foto":"Usa una tua foto"}<input type="file" id="asFoto" accept="image/*"></label>${ft?`<button type="button" class="btn" id="asNoFoto">Togli la foto</button>`:""}</div>
        <p class="muted pf-small">La foto resta solo su questo dispositivo: non va online e non entra nei salvataggi.</p>`)}`;
-  },
+}
+Object.assign(CORPI,{
   app(){
     return `<div class="pf-box" id="pfOff"><h3>Senza Internet</h3><p class="muted carica">Controllo cosa è già sul dispositivo…</p></div>
      <div class="pf-box" id="pfApp"></div>
@@ -125,7 +132,7 @@ const CORPI={
       <p>Se la <b>installi</b>, la trovi tra le app con la sua icona e si apre a schermo intero.</p>
      </div></details>`;
   },
-};
+});
 
 /* ---------------- Comportamento ---------------- */
 let el=null,vivo=()=>false,anteprima=null,togliAscolto=null,ridisegna=()=>{};
@@ -178,7 +185,15 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
   }
   if($("#imMin"))$("#imMin").addEventListener("change",e=>store.set("scuola.minuti",+e.currentTarget.dataset.v));
 
-  if(cur==="profilo"){
+  if(cur==="salvataggi")legaSalvataggi(el,{attivo,disegna});
+  if(cur==="app"){statoOffline();statoApp()}
+}
+
+export function legaNomeImmagine(box,{disegna,testaNuova}){
+  el=box;ridisegna=disegna;
+  const $=s=>el.querySelector(s);
+  const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
+  {
     $("#imNome").onsubmit=ev=>{ev.preventDefault();store.set("profilo.nome",ev.target.querySelector("input").value.trim());ridisegna();avviso("Nome salvato.")};
     el.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{store.set("profilo.avatar",b.dataset.av);segna("[data-av]",b.dataset.av,"av");testaNuova()});
     el.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{
@@ -190,9 +205,8 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
     if(f)f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;A.salvaFoto(file).then(()=>{ridisegna();avviso("Foto salvata su questo dispositivo.")}).catch(err=>avviso(err.message))};
     const nf=$("#asNoFoto");if(nf)nf.onclick=()=>{A.togliFoto();ridisegna()};
   }
-  if(cur==="app"){statoOffline();statoApp()}
 }
-export function smonta(){el=null;anteprima=null;if(togliAscolto){togliAscolto();togliAscolto=null}}
+export function smonta(){smontaSalvataggi();el=null;anteprima=null;if(togliAscolto){togliAscolto();togliAscolto=null}}
 
 async function statoOffline(){
   const box=el&&el.querySelector("#pfOff");if(!box)return;

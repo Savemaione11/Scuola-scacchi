@@ -1,5 +1,4 @@
-/* Identità visiva «Notte»: scura, font leggibile, un colore per sezione.
-   Si cambia solo qui. Ogni area imposta body[data-area] e prende il proprio colore. */
+/* Scala di raggi, spazi, testi e ombre. I COLORI stanno in colori.css (quelli qui sotto sono solo riserva e vengono ridefiniti). */
 :root{
   --bg:#17120e; --surface:#211a14; --surface-2:#2c231a; --fg:#f4ead8; --muted:#b8a890; --line:#3b2f23;
   --accent:#e9b04a; --accent-fg:#1a1208; --accent-soft:rgba(233,176,74,.16);
