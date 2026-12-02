@@ -604,7 +604,7 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
   .og-sett i .fiamma{width:15px;height:15px}
   .bk-card.big .bk-lv{flex-wrap:wrap;row-gap:2px}
   .bk-card .bk-lv{min-width:0}
-  .pf-tabs{overflow-x:auto;scrollbar-width:none}
+  .pf-tabs{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 }
 
 /* lettore su PC: ogni diagramma resta nella sua fascia (il contenitore è la fascia, la figura vi scorre dentro) */
@@ -1148,7 +1148,7 @@ a.btn,a.btn:hover{text-decoration:none}
   /* ricerca: «Mostra tutti» alto come una riga toccabile */
   .rc-piu{min-height:36px;padding:0}
   /* sezioni della Biblioteca: filtro dei livelli su una riga che scorre (prima tre righe di pillole) */
-  .bk-bar #lv{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px}
+  .bk-bar #lv{flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px}
   .bk-bar #lv::-webkit-scrollbar{display:none}
   .bk-bar #lv button{flex:none;white-space:nowrap}
   /* titoli di sezione fuori dai riquadri (Biblioteca «I miei argomenti», Preferiti…): 24 sopra, 8 sotto (prima 42 e 42) */

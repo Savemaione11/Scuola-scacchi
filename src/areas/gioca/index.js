@@ -1053,6 +1053,9 @@ function scorrimento(R, t) {
     }
   };
   box.addEventListener("pointermove", muovi);
+  /* Safari su iPhone: un tocco che parte a ridosso del bordo dello schermo diventa il gesto «indietro»/«avanti»
+     e la pagina cambia. Fermarlo sul nascere (solo vicino ai bordi) lascia la barra al trascinamento. */
+  box.addEventListener("touchstart", (e) => { const x = e.touches[0]?.clientX ?? 99; if (x < 28 || x > innerWidth - 28) e.preventDefault(); }, { passive: false });
   const fine = (e) => {
     if (!tira) return; tira = false; clearTimeout(timer);
     box.classList.remove("tira"); if (e.pointerType !== "mouse") tip.hidden = true;

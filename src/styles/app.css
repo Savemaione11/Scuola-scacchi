@@ -145,6 +145,8 @@ svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 
 /* ---------- Guscio: barra laterale (PC) e barra in basso (telefono) ---------- */
 html,body{margin:0}
+/* niente «indietro»/«avanti» del browser trascinando in orizzontale (Chrome su Android): strisce e barre scorrono e basta */
+html,body{overscroll-behavior-x:none}
 .shell{display:flex;min-height:100vh;min-height:100dvh}
 .sidebar{position:sticky;top:0;align-self:flex-start;height:100vh;width:248px;flex:none;box-sizing:border-box;padding:24px 16px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-family:var(--font-display);font-weight:700;font-size:18px;text-decoration:none;color:var(--fg)}

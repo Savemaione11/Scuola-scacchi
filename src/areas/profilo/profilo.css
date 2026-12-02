@@ -44,7 +44,7 @@
 .pf-nf{display:flex;gap:8px;flex-wrap:wrap}
 .pf-nf input{flex:1;min-width:0;max-width:340px;min-height:var(--tap);font:inherit;font-size:var(--fs-l);background:var(--surface);color:var(--fg);border:1px solid var(--accent);border-radius:var(--r-md);padding:0 12px}
 /* Schede */
-.pf-tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-top:var(--sp-2);overflow-x:auto}
+.pf-tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);margin-top:var(--sp-2);overflow-x:auto;overscroll-behavior-x:contain}
 .pf-tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:var(--r-sm);color:var(--muted);text-decoration:none;font-weight:700;white-space:nowrap;font-size:var(--fs-m)}
 .pf-tabs a.on{background:var(--accent-soft);color:var(--fg)}
 /* Riquadri */
