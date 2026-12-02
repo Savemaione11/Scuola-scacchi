@@ -28,11 +28,11 @@ export const SCACCHIERE=[
   ["torneo","Vinile da torneo","#ededd1","#759555","Panno e vinile",1],
   ["biliardo","Panno verde","#dee7d5","#2e6a44","Panno e vinile",1],
   ["panno","Panno blu","#dfe6ea","#4b79a1","Panno e vinile",1],
-  ["napoli","Napoli","#f1f6fa","#2b6eac","Calcio",1],
-  ["roma","Roma","#f4e5bb","#b6424e","Calcio",1],
-  ["juve","Juve","#eeeeee","#676767","Calcio",1],
-  ["milan","Milan","#f2e9e6","#b6313c","Calcio",1],
-  ["inter","Inter","#e7ecf4","#294e8d","Calcio",1],
+  ["napoli","Napoli","#f5f7f8","#11a3db","Calcio",1],
+  ["roma","Roma","#f1bf43","#911f2f","Calcio",1],
+  ["juve","Juve","#f2f2f2","#1b1b1b","Calcio",1],
+  ["milan","Milan","#e6231a","#171717","Calcio",1],
+  ["inter","Inter","#0971b9","#161616","Calcio",1],
   ["libro","Libro","#fbfaf6","#b3b2b0","Carta",1],
   ["pergamena","Pergamena","#eee0c0","#bba88a","Carta",1],
   ["legno","Classica","#f0d9b5","#b58863","Tinta unita"],
@@ -59,11 +59,58 @@ export function applicaAspetto(){
   let d=document.getElementById("sq-trame");
   if(!d&&document.body){d=document.createElementNS("http://www.w3.org/2000/svg","svg");d.id="sq-trame";d.setAttribute("width","0");d.setAttribute("height","0");d.setAttribute("aria-hidden","true");d.style.position="absolute";document.body.appendChild(d)}
   if(d)d.innerHTML=s[5]?["l","d"].map(q=>`<defs><pattern id="sqi-${q}" patternUnits="userSpaceOnUse" width="8" height="8"><image href="${tramaUrl(s[0],q)}" width="8" height="8" preserveAspectRatio="none"/></pattern></defs>`).join(""):"";
+  /* stemma molto sfumato al centro (solo scacchiere Calcio, o qualunque scacchiera se l'utente ha caricato un logo) */
+  const st=stemma(s[0]);
+  if(st){r.setProperty("--stemma",`url("${st}")`);h.dataset.stemma=stemmaMio(s[0])?"mio":s[0]}else{r.removeProperty("--stemma");delete h.dataset.stemma}
+  if(s[4]==="Calcio")h.dataset.campo="";else delete h.dataset.campo;
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
   for(const c of ["w","b"])for(const [q,L] of [["l",Ll],["d",Ld]]){const a=contorno(set[c],L),k="alone"+c.toUpperCase()+q;if(a)h.dataset[k]=a;else delete h.dataset[k]}
   if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
+}
+/* Stemmi: le scacchiere Calcio mostrano lo stemma della squadra (public/scacchiere/stemma-<id>.png, sfondo tolto;
+   sono marchi delle squadre, messi su scelta di Saverio). Su qualunque scacchiera si può caricare un logo proprio,
+   che resta SOLO su questo dispositivo (chiave «dispositivo.stemma.<scacchiera>»), con lo sfondo tolto. */
+export const CALCIO=new Set(SCACCHIERE.filter(s=>s[4]==="Calcio").map(s=>s[0]));
+export const stemmaMio=id=>{try{return localStorage.getItem("dispositivo.stemma."+id)||""}catch(e){return ""}};
+export function stemma(id){const m=stemmaMio(id);if(m)return m;return CALCIO.has(id)?new URL(`scacchiere/stemma-${id}.png`,document.baseURI).href:""}
+export function togliStemma(id){try{localStorage.removeItem("dispositivo.stemma."+id)}catch(e){}applicaAspetto()}
+export function salvaStemma(file,id){
+  return new Promise((ok,no)=>{
+    if(!file||!/^image\//.test(file.type))return no(new Error("Scegli un'immagine (PNG, JPG, WEBP o SVG)."));
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      const w0=img.naturalWidth||300,h0=img.naturalHeight||300,k=Math.min(1,320/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));
+      const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);
+      const im=x.getImageData(0,0,w,h);togliSfondo(im.data,w,h);x.putImageData(im,0,0);
+      const dati=taglia(c).toDataURL("image/png");
+      try{localStorage.setItem("dispositivo.stemma."+id,dati)}catch(e){return no(new Error("Non c'è spazio per salvare il logo su questo dispositivo."))}
+      applicaAspetto();ok(dati);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);no(new Error("Non riesco a leggere questa immagine."))};
+    img.src=url;
+  });
+}
+/* sfondo trasparente: se il bordo dell'immagine è di un colore pieno, lo toglie partendo dai bordi (riempimento),
+   così il disegno dentro resta intero anche se usa lo stesso colore */
+function togliSfondo(d,w,h){
+  const px=i=>[d[i*4],d[i*4+1],d[i*4+2],d[i*4+3]];
+  const ang=[0,w-1,(h-1)*w,(h-1)*w+w-1].map(px);
+  if(ang.some(a=>a[3]<200))return; /* ha già la trasparenza */
+  const rif=ang[0];if(ang.some(a=>Math.abs(a[0]-rif[0])+Math.abs(a[1]-rif[1])+Math.abs(a[2]-rif[2])>60))return;
+  const simile=i=>d[i*4+3]>0&&Math.abs(d[i*4]-rif[0])+Math.abs(d[i*4+1]-rif[1])+Math.abs(d[i*4+2]-rif[2])<70;
+  const vista=new Uint8Array(w*h),coda=[];
+  for(let x=0;x<w;x++){coda.push(x,(h-1)*w+x)}for(let y=0;y<h;y++){coda.push(y*w,y*w+w-1)}
+  while(coda.length){const i=coda.pop();if(vista[i]||!simile(i))continue;vista[i]=1;d[i*4+3]=0;
+    const x=i%w,y=(i/w)|0;if(x>0)coda.push(i-1);if(x<w-1)coda.push(i+1);if(y>0)coda.push(i-w);if(y<h-1)coda.push(i+w)}
+}
+/* ritaglia i margini vuoti, così il logo sta al centro della scacchiera */
+function taglia(c){
+  const x=c.getContext("2d"),{width:w,height:h}=c,d=x.getImageData(0,0,w,h).data;let a=w,b=h,e=-1,f=-1;
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>8){if(i<a)a=i;if(i>e)e=i;if(y<b)b=y;if(y>f)f=y}
+  if(e<0)return c;const o=document.createElement("canvas");o.width=e-a+1;o.height=f-b+1;o.getContext("2d").drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);return o;
 }
 export function impostaScacchiera(id){if(!SC[id])return;store.set("profilo.scacchiera",id);applicaAspetto()}
 export function impostaPezzi(id){if(!SET_PEZZI.some(s=>s[0]===id))return;store.set("profilo.pezzi",id);applicaAspetto()}

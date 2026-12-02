@@ -29,11 +29,11 @@ export const SET_PEZZI=[
   ["pirouetti","Slanciato","pirouetti","AGPL v3+","Disegnati"],
   ["pixel","Pixel","therealqtpi","AGPL v3+","Disegnati"],
   ["letter","Lettere","usolando","AGPL v3+","Disegnati"],
-  ["napoli","Napoli","Colin M.L. Burnett, maglie per Chess.o","GPL v2+","Calcio"],
-  ["roma","Roma","Colin M.L. Burnett, maglie per Chess.o","GPL v2+","Calcio"],
-  ["juve","Juve","Colin M.L. Burnett, maglie per Chess.o","GPL v2+","Calcio"],
-  ["milan","Milan","Colin M.L. Burnett, maglie per Chess.o","GPL v2+","Calcio"],
-  ["inter","Inter","Colin M.L. Burnett, maglie per Chess.o","GPL v2+","Calcio"],
+  ["napoli","Napoli","Chess.o, Cavallo di Colin M.L. Burnett","GPL v2+","Calcio"],
+  ["roma","Roma","Chess.o, Cavallo di Colin M.L. Burnett","GPL v2+","Calcio"],
+  ["juve","Juve","Chess.o, Cavallo di Colin M.L. Burnett","GPL v2+","Calcio"],
+  ["milan","Milan","Chess.o, Cavallo di Colin M.L. Burnett","GPL v2+","Calcio"],
+  ["inter","Inter","Chess.o, Cavallo di Colin M.L. Burnett","GPL v2+","Calcio"],
 ];
 const ESISTE=new Set(SET_PEZZI.map(s=>s[0]));
 const CHIAVE="profilo.pezzi";

@@ -163,6 +163,23 @@ def maglia(seme, base, forza=.05):
     return cb * (1 - fori * forza + g * forza * .8)[..., None]
 
 
+def campo(seme, base, forza=.05):
+    """erba da campo di calcio: fili fitti (rumore finissimo allungato in verticale), ciuffi più chiari e più scuri,
+    strisce di taglio larghe due traverse; le tinte restano quelle della squadra"""
+    cb = colore(base)
+    rng = np.random.default_rng(seme)
+    fini = rng.random((N, N)).astype(np.float32)
+    # fili: rumore bianco sfumato lungo la verticale (ogni filo è alto ~6 px, largo 1)
+    k = 7
+    fili = sum(np.roll(fini, d, axis=0) for d in range(-k // 2, k // 2 + 1)) / k - .5
+    ciuffi = fbm(seme + 7, base=10, ottave=4) - .5
+    taglio = np.tanh(2.5 * np.sin(2 * np.pi * 4 * Y))
+    # sulle tinte molto scure la luce si vede poco: sulle case nere l'erba schiarisce un po' di più
+    scuro = 1 + 2.2 * (cb.mean() < 60)
+    f = 1 + (fili * .34 + ciuffi * .1 + taglio * .07) * scuro
+    return cb * f[..., None]
+
+
 def tenue(a, k=.5):
     """venature più leggere: ogni punto si avvicina alla tinta media (k = quanto resta del disegno)"""
     m = a.reshape(-1, 3).mean(0)
@@ -202,19 +219,23 @@ TEMI = {
     # vetro e metallo
     "cristallo":  (lambda: vetro(33, "#dfe9ee", "#ffffff", "#bfd0da"), lambda: vetro(34, "#22303a", "#5d7282", "#0e161c")),
     "metallo":    (lambda: spazzolato(35, "#aab1b8", "#f2f5f7"), lambda: spazzolato(36, "#5e3e1d", "#c99a5c")),
-    # calcio: i colori delle maglie, su tessuto da maglia (solo colori, nessuno stemma)
-    "napoli":     (lambda: maglia(41, "#f3f8fc"), lambda: maglia(42, "#2c6fae")),
-    "roma":       (lambda: maglia(43, "#f7e7bd"), lambda: maglia(44, "#b8434f")),
-    "juve":       (lambda: maglia(45, "#f0f0f0"), lambda: maglia(46, "#686868")),
-    "milan":      (lambda: maglia(47, "#f4ebe8"), lambda: maglia(48, "#b8323d")),
-    "inter":      (lambda: maglia(49, "#e9eef6"), lambda: maglia(50, "#2a4f8f")),
+    # calcio: i colori veri delle maglie, su tessuto da maglia (solo colori, nessuno stemma)
+    "napoli":     (lambda: campo(41, "#f7fafc"), lambda: campo(42, "#12a0d7")),
+    "roma":       (lambda: campo(43, "#f0bc42"), lambda: campo(44, "#8e1f2f")),
+    "juve":       (lambda: campo(45, "#f2f2f2"), lambda: campo(46, "#1a1a1a")),
+    "milan":      (lambda: campo(47, "#e2231a"), lambda: campo(48, "#161616")),
+    "inter":      (lambda: campo(49, "#0a6fb5"), lambda: campo(50, "#151515")),
     # carta
     "libro":      (lambda: carta(29, "#fbfaf6"), lambda: carta(30, "#fbfaf6", "#2a2a2a")),
     "pergamena":  (lambda: carta(31, "#efe1c1"), lambda: carta(32, "#efe1c1", "#5a3d22")),
 }
 
 if __name__ == "__main__":
+    import sys
+    solo = sys.argv[1:]
     for id_, (l, d) in TEMI.items():
+        if solo and id_ not in solo:
+            continue
         k = TENUE.get(id_, .5)
         a, b = tenue(l(), k), tenue(d(), k)
         salva(a, f"{id_}-l.jpg")
