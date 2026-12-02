@@ -429,8 +429,18 @@
 .gioca .qcard.qbreve>b{flex:none}
 .gioca .qcard.qbreve .qm{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
 .gioca .qcard.qbreve .qm b{color:var(--fg)}
-.gioca .g-doc{padding:0;width:var(--tap);min-width:var(--tap);justify-content:center}
-.gioca .g-doc svg{display:block}
+/* tasti a icona della partita (documento, aiuti, altro): quadrati, uguali fra loro */
+.gioca .g-ico,.gioca .mnu.ico>.mnu-b{padding:0;width:var(--tap);min-width:var(--tap);justify-content:center}
+.gioca .g-ico svg,.gioca .mnu.ico>.mnu-b svg{display:block}
+.gioca .mnu.ico .mnu-c{display:none}
+.gioca .mnu.ico.open>.mnu-b{color:var(--accent)}
+.gioca #pannello .stato{display:flex;align-items:center;gap:8px;min-width:0}
+.gq .gq-mosse{margin:0;max-height:min(50vh,360px);overflow-y:auto}
+.gq .gq-mosse button:disabled{opacity:1;cursor:default}
+.gq .gq-mosse button.c-migliore,.gq .gq-mosse button.c-ottima{color:var(--ok)}
+.gq .gq-mosse button.c-imprecisione{color:var(--warn)}
+.gq .gq-mosse button.c-errore,.gq .gq-mosse button.c-grave{color:var(--bad);font-weight:700}
+.gq .gq-corpo+.gq-testa{border-top:1px solid var(--line);padding-top:14px}
 .gq .gq-testa{display:flex;align-items:center;gap:10px;padding:20px 52px 6px 20px}
 .gq .gq-testa h2{margin:0;font-size:var(--fs-l);font-weight:700}
 .gq .gq-testa .qm{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -444,7 +454,14 @@
 .gq .gq-corpo .spiega p{margin:8px 0 0}
 @media (max-width:860px){
   .gpartita.gtel #pannello .qcard.qbreve{padding:5px 10px}
-  .gpartita.gtel #pannello .actions .g-doc{width:36px;min-width:36px}
+  .gpartita.gtel #pannello .actions .g-ico,.gpartita.gtel #pannello .actions .mnu.ico>.mnu-b{width:40px;min-width:40px;min-height:40px;padding:0}
+  .gpartita.gtel #pannello .actions{gap:8px}
+  /* le mosse stanno nella finestra del tasto documento: sotto la scacchiera solo stato, tasti e (se acceso) il giudizio breve */
+  .gpartita.gtel #pannello>.moves{display:none}
+  .gpartita.gtel #pannello .stato{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .gpartita.gtel #pannello .stato .pal{vertical-align:-1px;margin-right:8px}
+  /* la scacchiera resta quadrata anche con la barra (su Safari il flex la schiacciava): niente flex, la barra è già fuori */
+  .gpartita.gtel .gwrap{display:block}
   /* barra di valutazione accesa: la scacchiera si stringe quanto serve e resta centrata, la barra sta nel margine a sinistra */
   .gioca.gpartita.gtel{--evw:8px;--evg:4px}
   .gioca.gpartita.gtel .gwrap:has(>.evalbar:not([hidden])){max-width:none;margin-inline:calc(4px + var(--evw) + var(--evg) - max(16px,env(safe-area-inset-left,0px)))}

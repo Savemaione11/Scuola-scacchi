@@ -17,7 +17,7 @@ import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, sca
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { avviso } from "../../core/avviso.js";
-import { chiudiConIndietro } from "../allenamento/giorno.js";
+import { LAMPADINA, PUNTINI, tastoDoc, apriDocumento, chiudiDocumento } from "./documento.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { interroga as interrogaTb, inverti as invertiTb, tablebaseAccesa, accendiTablebase } from "./tablebase.js";
 import { finaliDaGiocare, apertureDaGiocare, apertureGiaPronte, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
@@ -124,7 +124,7 @@ function indietroPasso(altrimenti = tornaMenu) {
   altrimenti();
 }
 const depOnline = () => ({ layout: layoutPartita, apriRevisione: (p) => apriRevisione(p, true), partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
-export function unmount() { chiudiAnalisi(); togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+export function unmount() { chiudiDocumento(); togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
@@ -591,8 +591,6 @@ async function nuovaPartita(sc, ripresa = null) {
   aggiornaTb(G, t);
 }
 
-/* Documento (Lucide «file-text», ISC): apre l'analisi completa della mia ultima mossa */
-const DOCUMENTO = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`;
 /* Interruttore nel menu «Aiuti»: il menu resta aperto mentre si accendono e spengono gli aiuti */
 const aiuto = (id, nome, on) => `<div class="mnu-sw"><span id="${id}L">${nome}</span><button type="button" class="pf-sw" id="${id}" role="switch" aria-labelledby="${id}L" aria-checked="${!!on}"><i></i></button></div>`;
 
@@ -600,19 +598,19 @@ function pannelloPartita(G, t) {
   const p = $("#pannello"); if (!p) return;
   const aperto = !!p.querySelector(".mnu.aiuti.open");
   const g = G.board.game;
-  const stato = G.finita ? G.esito : G.pensa ? "L'avversario sta pensando…" : g.turn() === G.colore ? "Tocca a te." : "";
+  const stato = G.finita ? G.esito : G.pensa ? "Pensa…" : g.turn() === G.colore ? "Tocca a te" : "";
   const pochi = contaPezzi(g.fen()) <= 7;
   p.innerHTML = `<span class="kind">${esc(G.opp.nome)}${G.tm.min ? ` · ${esc(G.tm.nome)}` : ""}${G.titolo ? ` · ${esc(G.titolo)}` : ""}</span>
-    <p class="stato" id="stato" aria-live="polite">${esc(stato)}</p>
+    <p class="stato" id="stato" aria-live="polite">${!G.finita && stato ? `<i class="pal pal-${g.turn()}" aria-hidden="true"></i>` : ""}${esc(stato)}</p>
     ${pochi && G.tbOn && !G.finita ? G.tbhtml || `<div class="tbcard vuota">Finale con pochi pezzi: chiedo il risultato esatto alla tablebase…</div>` : ""}
     ${G.live ? (G.qhtml || "") : ""}
     <div class="moves" id="mv">${listaMosse(G)}</div>
     <div class="comment" id="com" aria-live="polite">${G.nota || ""}</div>
     <div class="actions">
-      ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tendina("Altro", `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>`, "dx")}` : `
-      ${G.live && G.qinfo ? `<button type="button" class="btn g-doc" id="qdoc" aria-label="Analisi della tua mossa" title="Analisi della tua mossa">${DOCUMENTO}</button>` : ""}
-      ${tendina("Aiuti", aiuto("live", "Analisi delle mie mosse", G.live) + aiuto("val", "Barra di valutazione", G.valuta) + aiuto("tbon", "Tablebase nei finali", G.tbOn), "dx aiuti")}
-      ${tendina("Altro", `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx")}`}
+      ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tastoDoc("qdoc")}${tendina(PUNTINI, `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>`, "dx ico", "Altro")}` : `
+      ${tastoDoc("qdoc")}
+      ${tendina(LAMPADINA, aiuto("live", "Analisi delle mie mosse", G.live) + aiuto("val", "Barra di valutazione", G.valuta) + aiuto("tbon", "Tablebase nei finali", G.tbOn), "dx aiuti ico", "Aiuti")}
+      ${tendina(PUNTINI, `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx ico", "Altro")}`}
     </div>`;
   const sw = (id, fn) => $("#" + id)?.addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-checked") !== "true"; e.currentTarget.setAttribute("aria-checked", on); fn(on); });
   sw("tbon", (on) => { G.tbOn = on; accendiTablebase(on); setTimeout(() => pannelloPartita(G, t), 0); aggiornaTb(G, t); });
@@ -709,25 +707,12 @@ function impostaGiudizio(G, { classe, c, san, riga, perche, meglio }) {
   G.qinfo = { classe, nome: c.nome, simbolo: c.simbolo || "✓", san, riga, perche };
   G.qhtml = `<div class="qcard qbreve q-${classe}"><span class="qb">${esc(c.simbolo || "✓")}</span><b>${esc(c.nome)}</b><span class="qm">${esc(san)}${meglio ? ` · meglio <b>${esc(meglio)}</b>` : ""}</span></div>`;
 }
-let finestraQ = null;
-function chiudiAnalisi() { const d = finestraQ; finestraQ = null; if (!d) return; d._storia?.(); try { d.close(); } catch { /* già chiusa */ } d.remove(); }
 function apriAnalisi(G, t) {
-  const q = G.qinfo; if (!q) return;
-  chiudiAnalisi();
-  const d = document.createElement("dialog");
-  d.className = "gf gq";
-  d.setAttribute("aria-labelledby", "gqT");
-  d.innerHTML = `<button class="gf-x" type="button" aria-label="Chiudi">✕</button>
-    <div class="gq-testa q-${q.classe}"><span class="qb">${esc(q.simbolo)}</span><h2 id="gqT">${esc(q.nome)}</h2><span class="qm">${esc(q.san)}</span></div>
-    <div class="gq-corpo"><p>${esc(q.riga)}</p>${q.perche ? `<button class="btn" id="qperche">Perché?</button><div class="spiega" id="qsp"></div>` : ""}</div>`;
-  d.querySelector(".gf-x").onclick = chiudiAnalisi;
-  d.querySelector("#qperche")?.addEventListener("click", (e) => { e.currentTarget.hidden = true; qPerche(G, t); });
-  d.addEventListener("click", (e) => { if (e.target === d) chiudiAnalisi(); });
-  d.addEventListener("cancel", (e) => { e.preventDefault(); chiudiAnalisi(); });
-  document.body.append(d);
-  finestraQ = d;
-  try { d.showModal(); } catch { d.setAttribute("open", ""); }
-  d._storia = chiudiConIndietro(() => { d._storia = null; chiudiAnalisi(); });   // il gesto «indietro» chiude la finestra
+  const q = G.qinfo, an = G.live && q;
+  apriDocumento(`${an ? `<div class="gq-testa q-${q.classe}"><span class="qb">${esc(q.simbolo)}</span><h2>${esc(q.nome)}</h2><span class="qm">${esc(q.san)}</span></div>
+    <div class="gq-corpo"><p>${esc(q.riga)}</p>${q.perche ? `<button class="btn" id="qperche">Perché?</button><div class="spiega" id="qsp"></div>` : ""}</div>` : ""}
+    <div class="gq-testa"><h2>Mosse</h2></div><div class="gq-corpo"><div class="moves gq-mosse">${listaMosse(G)}</div></div>`,
+  (d) => d.querySelector("#qperche")?.addEventListener("click", (e) => { e.currentTarget.hidden = true; qPerche(G, t); }));
 }
 
 async function valutaUtente(G, t, fenPrima, uci, fenDopo, indice) {
