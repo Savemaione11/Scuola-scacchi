@@ -16,7 +16,7 @@ from collections import defaultdict
 TEMI = """mateIn1 mateIn2 mateIn3 backRankMate smotheredMate fork pin skewer discoveredAttack hangingPiece
 trappedPiece sacrifice deflection attraction interference clearance xRayAttack zugzwang quietMove advancedPawn
 promotion exposedKing attackingF2F7 capturingDefender defensiveMove endgame pawnEndgame rookEndgame
-bishopEndgame knightEndgame queenEndgame middlegame opening crushing advantage equality long veryLong
+bishopEndgame knightEndgame queenEndgame middlegame crushing advantage equality long veryLong
 mateIn4 mateIn5 intermezzo doubleCheck anastasiaMate arabianMate hookMate bodenMate dovetailMate doubleBishopMate
 enPassant underPromotion kingsideAttack queensideAttack""".split()
 PER_FASCIA = 40

@@ -22,7 +22,7 @@ const NOMI_TEMA={cambioTorri:"Cambiare le Torri",pianoCarlsbad:"Piano Carlsbad",
   deflection:"Deviazione",attraction:"Attrazione",clearance:"Sgombero",interference:"Interferenza",sacrifice:"Sacrificio",promotion:"Promozione",advancedPawn:"Pedone avanzato",quietMove:"Mossa tranquilla",
   pawnEndgame:"Finale di pedoni",rookEndgame:"Finale di Torre",endgame:"Finale",crushing:"Colpo decisivo",advantage:"Vantaggio",equality:"Salvare la patta",hangingPiece:"Pezzo in presa",capturingDefender:"Eliminare il difensore",
   intermezzo:"Mossa intermedia",trappedPiece:"Pezzo intrappolato",backRankMate:"Matto del corridoio",xRayAttack:"Raggio X",smotheredMate:"Matto soffocato",exposedKing:"Re esposto",attackingF2F7:"Attacco a f7",bishopEndgame:"Finale d'Alfiere",
-  knightEndgame:"Finale di Cavallo",queenEndgame:"Finale di Donna",defensiveMove:"Difesa",zugzwang:"Zugzwang",middlegame:"Mediogioco",opening:"Apertura",long:"Calcolo lungo",veryLong:"Calcolo molto lungo"};
+  knightEndgame:"Finale di Cavallo",queenEndgame:"Finale di Donna",defensiveMove:"Difesa",zugzwang:"Zugzwang",middlegame:"Mediogioco",opening:"Apertura",teoriaMossa:"Mossa di teoria",riconosciApertura:"Che apertura è?",teoriaLinea:"Gioca la linea",erroreApertura:"Punisci l’errore",long:"Calcolo lungo",veryLong:"Calcolo molto lungo"};
 
 /* Il testo: paragrafi, con le case (e4, Cf3, …) che si accendono sulla scacchiera. */
 const grassetto=h=>h.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
@@ -107,7 +107,7 @@ export function avviaArticolo(el,testo){
 export async function paginaArgomento(el,a,D,dove){
   visto(a.id);try{sessionStorage.setItem("biblioteca.da",a.id)}catch(e){}
   const s=trovaSezione(a.sez),pv=D.anteprime.arg[a.id]||{},u=unitaDi(a);
-  const tema=a.temi.find(t=>!["middlegame","opening"].includes(t))||((pv.pos?.length||pv.lic?.length)?(a.id==="patta"?"stalemate":"mateIn1"):undefined);
+  const tema=a.temi.find(t=>!["middlegame","opening"].includes(t))||(a.temi.includes("opening")?(/trappol|gambett/.test(a.id)?"erroreApertura":"teoriaMossa"):null)||((pv.pos?.length||pv.lic?.length)?(a.id==="patta"?"stalemate":"mateIn1"):undefined);
   const B=blocchi(a.spiegazione),dia=B.filter(b=>b.t==="dia").map(b=>b.x);
   const titoli=B.map((b,i)=>b.t==="h"?[titoloId(b.x,i),b.x]:null).filter(Boolean);
   /* voce su un'apertura: in fondo «In pratica» (perché, forza/debolezze, linee da esplorare o mettere nei preferiti) */
@@ -134,7 +134,7 @@ export async function paginaArgomento(el,a,D,dove){
     <aside class="bk-lab" id="lab" aria-label="Esercizi ed esempi"></aside>
     ${percorsiDi(a.id).map(p=>{const k=p.voci.indexOf(a.id),nx=D.per[p.voci[k+1]];return `<div class="bk-links bk-perc"><h2 class="bk-h2">Percorso «${esc(p.titolo)}»</h2><div class="bk-go">${nx?`<a class="bk-act" href="#biblioteca/a/${nx.id}"><i aria-hidden="true">›</i><b>Prossima: ${esc(nx.titolo)}</b><small>Voce ${k+2} di ${p.voci.length}</small></a>`:`<p class="muted">Ultima voce del percorso: l'hai completato.</p>`}</div></div>`}).join("")}
     ${u||tema||ap.s?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
-       ${ap.s?`<a class="bk-act" href="${linkEsplora(ap.s.m)}"><i aria-hidden="true">🌳</i><b>Esplora l'apertura</b><small>Mossa per mossa sulla scacchiera, nell'Allenamento</small></a><a class="bk-act" href="#biblioteca/preferiti"><i aria-hidden="true">⭐</i><b>Le tue aperture preferite</b><small>Le linee salvate e il ripasso</small></a>`:""}
+       ${ap.s?`<a class="bk-act" href="${linkEsplora(ap.s.m)}"><i aria-hidden="true">🌳</i><b>Esplora l'apertura</b><small>Mossa per mossa sulla scacchiera, nell'Allenamento</small></a><a class="bk-act" href="#allenamento/aperture/puzzle/${encodeURIComponent(ap.s.id)}"><i aria-hidden="true">🧩</i><b>Puzzle su questa apertura</b><small>Mosse di teoria, linee da giocare e trappole</small></a><a class="bk-act" href="#biblioteca/preferiti"><i aria-hidden="true">⭐</i><b>Le tue aperture preferite</b><small>Le linee salvate e il ripasso</small></a>`:""}
        ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">🎓</i><b>Fai la lezione</b><small>Dieci passi guidati nella Scuola</small></a>`:""}
        ${tema?`<a class="bk-act" href="#allenamento/tema/${encodeURIComponent(tema)}"><i aria-hidden="true">🧩</i><b>Esercizi sul tema</b><small>Puzzle: ${esc(NOMI_TEMA[tema]||tema)}</small></a>`:""}
       </div></div>`:""}

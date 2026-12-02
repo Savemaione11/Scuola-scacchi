@@ -26,6 +26,28 @@ async function caricaPosizioni() {
   return posizioni;
 }
 
+/* Puzzle sulle aperture, ricavati dalla teoria della Biblioteca (tools/aperture/puzzle-aperture.mjs):
+   mossa di teoria, gioca la linea, che apertura è (a scelta multipla), punisci l'errore. */
+export const TEMI_APERTURE = ['teoriaMossa', 'teoriaLinea', 'riconosciApertura', 'erroreApertura'];
+let aperture = null;
+async function caricaAperture() {
+  if (!aperture) {
+    aperture = fetch((import.meta.env?.BASE_URL || '/') + 'dati/allenamento/aperture.json').then(r => r.ok ? r.json() : [])
+      .then(a => {
+        const per = {};
+        for (const x of a) (per[x.tema] ||= []).push({ ...x, temi: [x.tema], teoria: x.tema !== 'erroreApertura' });
+        return per;
+      }).catch(() => ({}));
+  }
+  return aperture;
+}
+async function caricaExtra() {
+  const [a, b] = await Promise.all([caricaPosizioni(), caricaAperture()]);
+  const per = { ...a };
+  for (const [t, v] of Object.entries(b)) per[t] = (per[t] || []).concat(v);
+  return per;
+}
+
 export function leggiRiga([id, fen, mosse, r, temi]) {
   return { id, fen, mosse: mosse.split(' '), r, temi: temi ? temi.split(' ') : [] };
 }
@@ -33,8 +55,8 @@ export function leggiRiga([id, fen, mosse, r, temi]) {
 export async function caricaTema(tema, base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
   if (!cache.has(tema)) {
     cache.set(tema, Promise.all([
-      fetch(`${base}${tema}.json`).then(r => { if (!r.ok) throw new Error(tema); return r.json(); }).then(a => a.map(leggiRiga)).catch(() => []),
-      caricaPosizioni().then(p => p[tema] || []),
+      (TEMI_APERTURE.includes(tema) ? Promise.resolve([]) : fetch(`${base}${tema}.json`).then(r => { if (!r.ok) throw new Error(tema); return r.json(); }).then(a => a.map(leggiRiga)).catch(() => [])),
+      caricaExtra().then(p => p[tema] || []),
     ]).then(([a, b]) => b.length ? a.concat(b).sort((x, y) => x.r - y.r) : a));
   }
   return cache.get(tema);
@@ -44,7 +66,7 @@ export async function caricaTema(tema, base = (import.meta.env?.BASE_URL || '/')
 export async function caricaIndice(base = (import.meta.env?.BASE_URL || '/') + 'dati/allenamento/puzzle/') {
   let idx = {};
   try { const r = await fetch(base + 'indice.json'); idx = r.ok ? await r.json() : {}; } catch (e) { idx = {}; }
-  try { const p = await caricaPosizioni(); for (const [t, a] of Object.entries(p)) idx[t] = (idx[t] || 0) + a.length; } catch (e) { /* solo i puzzle */ }
+  try { const p = await caricaExtra(); for (const [t, a] of Object.entries(p)) idx[t] = (idx[t] || 0) + a.length; } catch (e) { /* solo i puzzle */ }
   return idx;
 }
 

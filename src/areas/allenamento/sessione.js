@@ -12,10 +12,13 @@ const PAUSA = 600;
    quando la soluzione è completata o l'utente la rivela. */
 export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, senzaAiuti = false }) {
   const g = new Chess(pz.fen);
-  const lato = pz.subito ? g.turn() : (g.turn() === 'w' ? 'b' : 'w'); // chi risolve; nei puzzle Lichess muove dopo l'avversario
+  const lato = pz.orient || (pz.subito ? g.turn() : (g.turn() === 'w' ? 'b' : 'w')); // chi risolve; nei puzzle Lichess muove dopo l'avversario
+  const scelta = Array.isArray(pz.scelte) && pz.scelte.length > 1; // domanda a scelta multipla (che apertura è?)
   el.innerHTML = `<div class="lesson"><div><div class="boardbox" data-b></div>
     <div class="underboard"><span class="turn" data-turno></span></div></div>
     <div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
+    ${pz.domanda ? `<p class="pz-dom">${pz.domanda}</p>` : ''}
+    ${scelta ? `<div class="mc pz-scelte" role="group" aria-label="Risposte">${pz.scelte.map((t, i) => `<button type="button" class="pz-sc" data-i="${i}">${t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</button>`).join('')}</div>` : ''}
     <div data-fb aria-live="polite"></div>
     <div class="actions"><button class="btn" data-hint ${senzaAiuti ? 'hidden' : ''}>Suggerimento</button>
     <button class="btn" data-sol>${senzaAiuti ? 'Non lo so' : 'Mostra soluzione'}</button><span data-next></span></div></div></div>`;
@@ -30,7 +33,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
 
   const termina = giusto => {
     if (chiuso) return; chiuso = true; board.interactive = false; board.hl = []; board.render();
-    const temi = mostraTemi ? pz.temi.filter(t => TEMI[t]).map(t => TEMI[t]) : [];
+    const temi = mostraTemi && !pz.ap ? pz.temi.filter(t => TEMI[t]).map(t => TEMI[t]) : [];
     q('[data-titolo]').textContent = giusto ? (aiuti || sbagliato ? 'Risolto, con qualche aiuto' : 'Risolto!') : 'Questa era da rivedere';
     q('[data-fb]').innerHTML = '';
     if (temi.length) fb(giusto ? 'ok' : 'info', `${giusto ? 'Il tema era' : 'Il tema è'}: ${temi.join(', ')}. Livello del puzzle: ${pz.r}.`);
@@ -44,7 +47,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
       const m = mossa(pz.mosse[k]); k++;
       if (k >= pz.mosse.length) { termina(true); return; }
       q('[data-titolo]').textContent = 'Tocca a te';
-      fb('info', `${lato === 'w' ? 'Il Nero' : 'Il Bianco'} ha giocato ${it(m.san)}. Trova la mossa migliore.`);
+      fb('info', `${lato === 'w' ? 'Il Nero' : 'Il Bianco'} ha giocato ${it(m.san)}. ${pz.teoria ? 'Continua la linea.' : 'Trova la mossa migliore.'}`);
       board.interactive = true; board.render();
     }, PAUSA);
   };
@@ -62,9 +65,39 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
       // la risposta avversaria avanza k da sola
     } else {
       sbagliato = true; board.flashSq(to, 'flashbad');
-      fb('bad', `${it(m ? m.san : 'Questa mossa')} non è la migliore. Riprova${senzaAiuti ? '.' : ', oppure chiedi un suggerimento.'}`);
+      const san = it(m ? m.san : 'Questa mossa'), dopo = senzaAiuti ? '.' : ', oppure chiedi un suggerimento.';
+      if (pz.teoria) {
+        /* nei puzzle di teoria si cerca la mossa della linea: dire dove porta l'altra mossa, o che arriva troppo presto */
+        const altrove = pz.alt && pz.alt[uci.slice(0, 4)];
+        const piuAvanti = pz.mosse.slice(k + 2).some((x, i) => i % 2 === 0 && x.slice(0, 4) === uci.slice(0, 4));
+        fb('bad', altrove ? `${san} porta a un’altra apertura: ${altrove}. Qui si cerca la mossa di questa linea. Riprova${dopo}`
+          : piuAvanti ? `${san} fa parte della linea, ma arriva più avanti. Riprova${dopo}`
+          : `${san} non è la mossa di questa linea. Riprova${dopo}`);
+      } else fb('bad', `${san} non è la migliore. Riprova${dopo}`);
     }
   };
+  if (scelta) {
+    /* scelta multipla: la scacchiera è solo da guardare; il suggerimento toglie una risposta sbagliata */
+    const tasti = [...el.querySelectorAll('.pz-sc')];
+    const chiudiScelta = i => {
+      tasti.forEach((b, j) => { b.disabled = true; b.classList.toggle('right', j === pz.giusta); b.classList.toggle('wrong', j === i && i !== pz.giusta); });
+    };
+    tasti.forEach((b, i) => b.onclick = () => {
+      if (chiuso) return;
+      if (i !== pz.giusta) { sbagliato = true; chiudiScelta(i); termina(false); return; }
+      chiudiScelta(i); termina(true);
+    });
+    q('[data-hint]').onclick = () => {
+      if (chiuso) return;
+      const via = tasti.filter((b, j) => j !== pz.giusta && !b.disabled);
+      if (via.length <= 1) return;
+      aiuti++; via[Math.floor(Math.random() * via.length)].disabled = true; fb('info', 'Ho tolto una risposta sbagliata.');
+    };
+    q('[data-sol]').onclick = () => { if (chiuso) return; sbagliato = true; chiudiScelta(-1); termina(false); };
+    q('[data-titolo]').textContent = 'Che cosa vedi?';
+    board.interactive = false; board.render();
+    return () => { vivo = false; clearTimeout(timer); };
+  }
   q('[data-hint]').onclick = () => {
     if (chiuso || !board.interactive) return; aiuti++;
     const atteso = pz.mosse[k];
