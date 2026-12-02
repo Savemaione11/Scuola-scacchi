@@ -18,6 +18,7 @@ import {menu as tendina} from "../../core/menu.js";
 import "./partite.css";
 import {iconaSezione} from "../biblioteca/icone.js";
 import {moto} from "../../core/moto-icone.js";
+import {frecce} from "../../core/frecce.js";
 
 let pulizia=[];
 const pulisci=f=>pulizia.push(f);
@@ -127,7 +128,7 @@ function vediPartita(el,p,D){
    <div class="lesson">
     <div><div class="boardbox" id="bb"></div>
      <div class="underboard"><span id="turno" class="turn"></span>
-      <span class="ctrl"><button class="btn" id="ini" aria-label="Inizio">&#8676;</button><button class="btn" id="ind" aria-label="Mossa precedente">&larr;</button><button class="btn" id="avanti" aria-label="Mossa successiva">&rarr;</button><button class="btn" id="fine" aria-label="Fine">&#8677;</button></span></div></div>
+      ${frecce({ attr: { ini: 'id="ini"', ind: 'id="ind"', av: 'id="avanti"', fine: 'id="fine"' } })}</div></div>
     <div class="sidecol">
      <div class="panel"><span class="kind">${p.anno}</span><h2>${esc(p.titolo)}</h2>
       <p class="muted" style="margin:0 0 6px">${p.titolo===`${p.bianco} – ${p.nero}`?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</p>
@@ -152,7 +153,7 @@ function vediPartita(el,p,D){
     $("#cm").textContent=pos?(note[pos]||""):"Premi → o la freccia della tastiera per avanzare. Le mosse con ★ hanno un commento.";
     $("#cm").hidden=pos>0&&!note[pos];
     $("#perche").disabled=pos===0;$("#box").innerHTML="";
-    $("#avanti").disabled=pos>=sans.length;$("#ind").disabled=pos===0;
+    $("#avanti").disabled=$("#fine").disabled=pos>=sans.length;$("#ind").disabled=$("#ini").disabled=pos===0;
   }
   $("#ini").onclick=()=>{pos=0;disegna()};$("#ind").onclick=()=>{pos=Math.max(0,pos-1);disegna()};
   $("#avanti").onclick=()=>{pos=Math.min(sans.length,pos+1);disegna(true)};$("#fine").onclick=()=>{pos=sans.length;disegna()};

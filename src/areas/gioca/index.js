@@ -25,6 +25,7 @@ import { analisiTempo, durata } from "./tempo.js";
 import { disponibile } from "../scuola/lessons/index.js";
 import { htmlSfida, attivaSfida, apriOnline, chiudiOnline } from "./online.js";
 import { mostraFine, chiudiFine, motivoDaTesto } from "./fine.js";
+import { frecce } from "../../core/frecce.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -1001,7 +1002,7 @@ function mostraRevisione(R, t) {
   $("#pgn-f").onclick = () => scaricaFile(`${[R.partita.bianco, R.partita.nero].join("-").replace(/[^\wÀ-ÿ-]+/g, "_")}${R.partita.data ? "-" + R.partita.data : ""}.pgn`, testoPgn());
   // barra sotto la scacchiera: andamento della partita da trascinare
   $("#sotto").innerHTML = grafico(rev);
-  $("#turn").innerHTML = `<button type="button" class="btn rv-nav" id="rv-ind" aria-label="Mossa precedente"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="rv-pos" aria-live="polite"></span><button type="button" class="btn rv-nav" id="rv-av" aria-label="Mossa successiva"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  $("#turn").innerHTML = frecce({ tasti: ["ind", "av"], attr: { ind: 'id="rv-ind"', av: 'id="rv-av"' }, mezzo: '<span id="rv-pos" class="frc-pos" aria-live="polite"></span>' });
   $("#rv-ind").onclick = () => vai(R, Math.max(-1, R.idx - 1), t);
   $("#rv-av").onclick = () => vai(R, Math.min(rev.plies.length - 1, R.idx + 1), t);
   scorrimento(R, t);

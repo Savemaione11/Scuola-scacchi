@@ -1,0 +1,15 @@
+/* Frecce sotto le scacchiere (src/core/frecce.js): stesse misure, colori e spazi in tutta l'app.
+   Importato dopo caratteri.css: vince sulle regole generali dei tasti. */
+html body .frecce{display:flex;justify-content:center;align-items:center;gap:6px;margin:8px auto 0;max-width:100%;flex-wrap:nowrap}
+html body .btn.frc-b{flex:none;box-sizing:border-box;width:48px;min-width:48px;height:44px;min-height:44px;padding:0;margin:0;
+  border-radius:6px!important;display:inline-grid;place-items:center;line-height:1;font-size:16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html body .btn.frc-b .frc{width:20px;height:20px}
+html body .btn.frc-b:disabled{opacity:.4;cursor:default;background:var(--tasto)!important;border-color:var(--line)!important}
+html body .btn.frc-b:focus:not(:focus-visible){outline:none}
+/* testo fra ← e → (numero della mossa): stessa misura ovunque, si accorcia se manca spazio */
+html body .frecce .frc-pos{flex:0 1 auto;min-width:5em;padding:0 4px;text-align:center;font-size:var(--fs-s);font-weight:700;color:var(--fg);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* dentro la riga sotto la scacchiera le frecce stanno su una riga tutta loro, prima del resto */
+html body .underboard>.frecce{flex:1 0 100%;order:-1}
+html body .underboard .frecce{margin-top:0}
+html body .underboard:has(>.frecce){margin-top:8px}
