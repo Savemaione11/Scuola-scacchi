@@ -194,7 +194,8 @@
 .al-big-c{display:flex;flex-direction:column;gap:10px}
 .al-big-c h2 .e{font-size:1.2em;margin-right:4px;vertical-align:-.1em}
 .al-big-c h2{margin:0}
-.al-big-c .al-actions{margin-top:4px}
+.al-big-c h2 small{font:400 var(--fs-s)/1 var(--font-body);color:var(--muted);margin-left:8px}
+.al-big-az{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 a.al-bar{color:var(--fg);text-decoration:none;border-radius:8px}
 a.al-bar:hover span:first-child{color:var(--accent)}
 .al-rips{display:grid;gap:8px}

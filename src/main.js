@@ -14,7 +14,7 @@ import * as profilo from "./areas/profilo/index.js";
 import * as impostazioni from "./areas/impostazioni/index.js";
 import "./styles/tema.css";
 import "./styles/scuro.css";
-import {img3d,ICONE_3D,icoLinea,LENTE} from "./core/icons.js";
+import {img3d,ICONE_3D,icoLinea,ICONE_LINEA,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {apertura} from "./core/apertura.js";
 import {logoSvg} from "./core/logo.js";
@@ -112,13 +112,15 @@ window.addEventListener("resize",posizionaIndicatori);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(posizionaIndicatori);
 
 let osserva=null;
+/* Titolo della pagina principale di ogni sezione: la stessa icona del menu, nel colore della sezione (Saverio 02/12: «⚔ Gioca»).
+   Oggi ha già il calendarietto accanto al saluto. Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
 function iconaTitolo(key,sub){
   if(osserva){osserva.disconnect();osserva=null}
-  return; /* identità «carta»: titoli senza icone illustrate */
+  if(key==="home"||!ICONE_LINEA[key]||(sub&&!(key==="profilo"&&sub==="impostazioni")))return;
   const metti=()=>{
     const h1=app.querySelector("h1");
     if(!h1)return false;
-    if(!h1.matches(".ap-mtit")&&!h1.closest(".ahead,.lhead,.pf-head")&&!h1.querySelector(".h1i"))h1.insertAdjacentHTML("afterbegin",`<img class="h1i" src="${ICONE_3D[key]}" alt="" width="48" height="48">`);
+    if(!h1.closest(".ahead,.lhead")&&!h1.querySelector(".h1-ic"))h1.insertAdjacentHTML("afterbegin",`<span class="h1-ic" data-area="${key}">${ICONE_LINEA[key]}</span>`);
     return true;
   };
   if(metti())return;

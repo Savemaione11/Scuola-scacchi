@@ -214,7 +214,7 @@ async function riepilogo(main) {
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
       ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it')} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
       <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
-        : c.id === 'ripasso' ? [`Puzzle: ${conta.puzzle}`, `Finali: ${conta.finali}`, `Aperture: ${conta.aperture}`, `Lezioni: ${conta.unita}`] : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
+        : c.id === 'ripasso' ? [['Puzzle', conta.puzzle], ['Finali', conta.finali], ['Aperture', conta.aperture], ['Lezioni', conta.unita]].filter(([, n]) => n).map(([t, n]) => `${t}: ${n}`) : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
   };
   const fase = id => tile(categoria(id));
   const tot = Object.entries(indice).reduce((n, [t, k]) => n + (TEMI[t] ? k : 0), 0);
@@ -233,10 +233,8 @@ async function riepilogo(main) {
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
     <div class="al-riga due al-prima">${ESERCIZI.map(tile).join('')}</div>
     <div class="al-pz3">
-      <div class="al-card al-big-c"><h2>Tutti i temi</h2>
-        ${tot ? `<p class="al-note">${tot.toLocaleString('it')} puzzle</p>` : ''}
-        ${sfidaHtml()}
-        <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
+      <div class="al-card al-big-c"><h2>Tutti i temi${tot ? ` <small>${tot.toLocaleString('it')} puzzle</small>` : ''}</h2>
+        <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
         <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per trovare il tuo livello.`}</p></div>
         <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
@@ -259,7 +257,7 @@ async function riepilogo(main) {
       let fen = g.pz.fen;
       if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
       a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
-      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? 'Risolto' : 'Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
+      a.querySelector('[data-gtxt]').textContent = g.fatto ? (g.fatto.ok ? 'Risolto' : 'Da rivedere') : `Muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
     });
   });
 }
