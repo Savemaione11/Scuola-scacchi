@@ -202,12 +202,12 @@ TEMI = {
     # vetro e metallo
     "cristallo":  (lambda: vetro(33, "#dfe9ee", "#ffffff", "#bfd0da"), lambda: vetro(34, "#22303a", "#5d7282", "#0e161c")),
     "metallo":    (lambda: spazzolato(35, "#aab1b8", "#f2f5f7"), lambda: spazzolato(36, "#5e3e1d", "#c99a5c")),
-    # calcio: i colori delle maglie, su tessuto da maglia (solo colori, nessuno stemma)
-    "napoli":     (lambda: maglia(41, "#f3f8fc"), lambda: maglia(42, "#2c6fae")),
-    "roma":       (lambda: maglia(43, "#f7e7bd"), lambda: maglia(44, "#b8434f")),
-    "juve":       (lambda: maglia(45, "#f0f0f0"), lambda: maglia(46, "#686868")),
-    "milan":      (lambda: maglia(47, "#f4ebe8"), lambda: maglia(48, "#b8323d")),
-    "inter":      (lambda: maglia(49, "#e9eef6"), lambda: maglia(50, "#2a4f8f")),
+    # calcio: i colori veri delle maglie, su tessuto da maglia (solo colori, nessuno stemma)
+    "napoli":     (lambda: maglia(41, "#f7fafc"), lambda: maglia(42, "#12a0d7")),
+    "roma":       (lambda: maglia(43, "#f0bc42"), lambda: maglia(44, "#8e1f2f")),
+    "juve":       (lambda: maglia(45, "#f2f2f2"), lambda: maglia(46, "#1a1a1a")),
+    "milan":      (lambda: maglia(47, "#e2231a"), lambda: maglia(48, "#161616")),
+    "inter":      (lambda: maglia(49, "#0a6fb5"), lambda: maglia(50, "#151515")),
     # carta
     "libro":      (lambda: carta(29, "#fbfaf6"), lambda: carta(30, "#fbfaf6", "#2a2a2a")),
     "pergamena":  (lambda: carta(31, "#efe1c1"), lambda: carta(32, "#efe1c1", "#5a3d22")),

@@ -36,6 +36,9 @@ a{color:var(--accent)}
 .boardbox{position:relative;width:100%;max-width:520px;aspect-ratio:1;container-type:inline-size;border-radius:0;overflow:hidden;box-shadow:0 0 0 5px #5e3b22,0 0 0 6px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;touch-action:pan-y}
 .board.jouable{touch-action:none}
+/* stemma molto sfumato al centro della scacchiera, sotto i pezzi (core/aspetto.js) */
+:root[data-stemma] .board{position:relative}
+:root[data-stemma] .board::after{content:"";position:absolute;inset:14%;background:var(--stemma) center/contain no-repeat;opacity:.13;pointer-events:none;z-index:0}
 .pc.held{opacity:.3}
 .ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:50;transform:translate(-50%,-55%) scale(1.12);background:center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 .sq.over{box-shadow:inset 0 0 0 .6cqw var(--sq-sel)}
