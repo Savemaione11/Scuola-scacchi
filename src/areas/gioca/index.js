@@ -308,7 +308,7 @@ function tuePartiteHtml() {
   const testa = `<div class="g-tuetesta"><h2>Le tue partite</h2>${nomiOk ? `<button class="btn" id="sincOra"${infoSinc().inCorso ? " disabled" : ""}>Sincronizza</button>` : ""}</div>
     ${nomiOk ? `<p class="nota g-sinc" id="tueStato" aria-live="polite">${esc(statoTesto())}</p>` : `<p class="nota g-sinc">Scrivi il tuo nome su Lichess o Chess.com in <a class="lnk" href="#impostazioni/partite">Impostazioni › Partite</a>: le tue partite arriveranno da sole e le analizzo io.</p>`}`;
   return testa + (salvate.length ? `<div class="lista" id="tue">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>
-    <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte (${salvate.length})</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : `<p class="nota">Qui compariranno le partite giocate o importate.</p>`);
+    <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : '');
 }
 function legaTuePartite() {
   const box = $("#tuePanel"); if (!box) return;
@@ -318,7 +318,7 @@ function legaTuePartite() {
     const b = e.currentTarget, L = partite(), tutte = !$("#tue").dataset.tutte;
     $("#tue").innerHTML = (tutte ? L : L.slice(0, 8)).map((p) => voce(p)).join("");
     if (tutte) $("#tue").dataset.tutte = "1"; else delete $("#tue").dataset.tutte;
-    b.textContent = tutte ? "Mostra meno" : `Mostra tutte (${L.length})`;
+    b.textContent = tutte ? "Mostra meno" : "Mostra tutte";
     if (!tutte) $("#tuePanel").scrollIntoView({ block: "nearest" });
   });
   $("#pgn-tutte")?.addEventListener("click", () => {

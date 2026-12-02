@@ -51,7 +51,7 @@ const riga=(titolo,corpo)=>`<div class="im-r"><h3>${titolo}</h3>${corpo}</div>`;
 /* ---------------- HTML ---------------- */
 export function impostazioniHtml(g){
   const dentro=gruppoValido(g),cur=dentro?g:GRUPPI[0][0];
-  const menu=`<nav class="im-menu" aria-label="Gruppi di impostazioni">${GRUPPI.map(([id,nome,ora])=>`<a href="#impostazioni/${id}"${id===cur?' class="on" aria-current="true"':""}><b>${nome}</b><span>${esc(ora())}</span></a>`).join("")}</nav>`;
+  const menu=`<nav class="im-menu" aria-label="Gruppi di impostazioni">${GRUPPI.map(([id,nome,ora])=>`<a href="#impostazioni/${id}"${id===cur?' class="on" aria-current="true"':""}><b>${nome}</b></a>`).join("")}</nav>`;
   const titolo=nomeDi(GRUPPI,cur);
   return `<div class="im ${dentro?"im-in":"im-root"}">${menu}
    <div class="im-corpo"><a class="im-su" href="#impostazioni">‹ Impostazioni</a><h2>${titolo}</h2>${CORPI[cur]()}</div></div>`;
@@ -66,7 +66,7 @@ const CORPI={
     const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(nome)}</span></button>`);
     const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp"><i style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></i><i style="background-image:url(&quot;${pezzoUrl("w","k",id)}&quot;)"></i></span><span>${esc(nome)}</span></button>`);
     return `<div class="as">
-     <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div><p class="muted pf-small">Valgono per tutte le scacchiere dell'app.</p></div>
+     <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div></div>
      <div class="as-opz">
       ${riga("Scacchiera",`<div class="as-grid as-sc" role="radiogroup" aria-label="Scacchiera">${scac}</div>`)}
       ${riga("Pezzi",`<div class="as-grid as-pz" role="radiogroup" aria-label="Pezzi">${pezzi}</div>`)}
@@ -144,10 +144,6 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
   const cur=gruppoValido(g)?g:GRUPPI[0][0];
   const $=s=>el.querySelector(s);
   const segna=(sel,v,attr)=>el.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-checked",b.dataset[attr]===v));
-  /* il riassunto nel menu dei gruppi segue le scelte */
-  const riassunto=()=>{const a=el.querySelector(`.im-menu a[href$="/${cur}"] span`);if(a)a.textContent=GRUPPI.find(x=>x[0]===cur)[2]()};
-  el.querySelector(".im-corpo").addEventListener("click",()=>setTimeout(riassunto,0));
-  el.querySelector(".im-corpo").addEventListener("change",()=>setTimeout(riassunto,0));
 
   if(cur==="scacchiera"){
     anteprima=new Board($("#asBoard"),{fen:FEN_PROVA,mostra:true});anteprima.last=["f1","b5"];anteprima.sel="f3";anteprima.render();

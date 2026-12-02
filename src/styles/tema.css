@@ -1160,3 +1160,15 @@ a.btn,a.btn:hover{text-decoration:none}
    etichette più compatte e meno spazio intorno, così il pannello resta dentro la finestra. */
 a.al-tile>.al-chips{gap:5px;padding:0 14px 12px 82px}
 a.al-tile>.al-chips i{padding:2px 9px}
+
+/* Minimale (02/12): riquadri di Allenati senza sottotitolo né conteggi. Titolo (ed eventuale stato) centrati
+   accanto all'icona, freccia a metà altezza: niente vuoti sotto il titolo. */
+a.al-tile{grid-template-rows:auto auto!important;align-content:center!important;align-items:center}
+a.al-tile .al-ic{grid-row:1/3!important}
+a.al-tile>b{align-self:end}
+a.al-tile>.st{align-self:start;margin-top:2px}
+a.al-tile:not(:has(>.st))>b{grid-row:1/3;align-self:center}
+.al-tile::after{top:50%!important;transform:translateY(-50%)}
+.al-test{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.al-test>div{flex:1 1 auto!important}
+.al-giorno{align-content:center!important}

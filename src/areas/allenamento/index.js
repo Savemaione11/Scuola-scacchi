@@ -182,7 +182,7 @@ function temaCard(t, indice, p, consigliato = false) {
   return `<a class="al-tema${consigliato ? ' cons' : ''}" href="#allenamento/tema/${encodeURIComponent(t)}" data-prev="${t}">
     <span class="al-prev" aria-hidden="true"></span>${consigliato ? '<span class="al-tag">Consigliato</span>' : ''}
     <b>${esc(TEMI[t] || t)}</b><span class="d">${esc(SPIEGA[t] || '')}</span>
-    <span class="st"><span>${st}</span><small>${(indice[t] || 0).toLocaleString('it', { useGrouping: 'always' })} puzzle</small></span></a>`;
+    ${st ? `<span class="st"><span>${st}</span></span>` : ''}</a>`;
 }
 
 /* Il consiglio del maestro per una sezione: prima un tema debole, poi il prossimo mai provato, nell'ordine di studio. */
@@ -213,13 +213,12 @@ async function riepilogo(main) {
   const tile = c => {
     const n = c.temi ? nPuzzle(c) : 0;
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
-      <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
-      ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it', { useGrouping: 'always' })} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
+      <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b>
+      ${(st => st ? `<span class="st">${st}</span>` : '')(statoSezione(p, c))}
       <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => CHIP[t] || TEMI[t])
         : c.id === 'ripasso' ? [['Puzzle', conta.puzzle], ['Finali', conta.finali], ['Aperture', conta.aperture], ['Lezioni', conta.unita]].filter(([, n]) => n).map(([t, n]) => `${t}: ${n}`) : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
   };
   const fase = id => tile(categoria(id));
-  const tot = Object.entries(indice).reduce((n, [t, k]) => n + (TEMI[t] ? k : 0), 0);
   const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n > 0);
   const barre = deb.slice().sort((a, b) => b.n - a.n).slice(0, 10).map(x => {
     const pct = x.r == null ? 0 : Math.max(4, Math.min(100, (x.r - 400) / 20));
@@ -235,17 +234,17 @@ async function riepilogo(main) {
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
     <div class="al-riga due al-prima">${ESERCIZI.map(tile).join('')}</div>
     <div class="al-pz3">
-      <div class="al-card al-big-c"><h2>Tutti i temi${tot ? ` <small>${tot.toLocaleString('it', { useGrouping: 'always' })} puzzle</small>` : ''}</h2>
+      <div class="al-card al-big-c"><h2>Tutti i temi</h2>
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
-        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per il tuo livello.`}</p></div>
+        ${fatto ? `<p class="al-note">Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.</p>` : ''}</div>
         <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
       <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
     <div class="al-mappa">
-      <div class="al-fasi"><span class="al-fase">Per tema: le tre fasi della partita</span>
+      <div class="al-fasi"><span class="al-fase">Le fasi della partita</span>
         <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
-      <div class="al-fasi"><span class="al-fase">Per tema: le abilità che servono in ogni fase</span>
+      <div class="al-fasi"><span class="al-fase">In ogni fase</span>
         <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
     </div>
     ${barre ? `<div class="al-card"><h2>I tuoi temi</h2>${barre}</div>` : ''}
