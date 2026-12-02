@@ -97,7 +97,7 @@ export function mountPuzzle(el, ctx) {
   if (a === 'ingresso') return ingressoUI(main);
   if (a === 'giorno') return giornoUI(main);
   if (a === 'tema' && b) { const t = decodeURIComponent(b); return sessioneUI(main, { temi: [t], titolo: TEMI[t] || t, esci: '#puzzle', nomeEsci: 'Puzzle' }); }
-  if (a === 'mix' && categoria(b) && categoria(b).temi) { const cat = categoria(b); return sessioneUI(main, { temi: temiDi(cat), titolo: `${cat.nome}: tutti i temi misti`, esci: '#puzzle', nomeEsci: 'Puzzle' }); }
+  if (a === 'mix' && categoria(b) && categoria(b).temi) { const cat = categoria(b); return sessioneUI(main, { temi: temiDi(cat), titolo: `${cat.nome}: tutti i temi`, esci: '#puzzle', nomeEsci: 'Puzzle' }); }
   return paginaPuzzle(main);
 }
 
@@ -315,7 +315,7 @@ async function paginaPuzzle(main) {
     const ts = temiDi(c).filter(t => indice[t] && TEMI[t]);
     if (!ts.length) return '';
     return `<details class="pz-gr" style="--c:${c.colore}"><summary><span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${ts.length} ${ts.length === 1 ? 'tema' : 'temi'}</small></summary>
-      <div class="pz-temi">${ts.length > 1 ? `<a href="#puzzle/mix/${c.id}" class="pz-mix">Tutti i temi misti</a>` : ''}${ts.map(t => `<a href="#puzzle/tema/${encodeURIComponent(t)}" title="${esc(SPIEGA[t] || '')}">${esc(TEMI[t])}<small>${(indice[t] || 0).toLocaleString('it')}</small></a>`).join('')}</div></details>`;
+      <div class="pz-temi">${ts.length > 1 ? `<a href="#puzzle/mix/${c.id}" class="pz-mix">Tutti i temi</a>` : ''}${ts.map(t => `<a href="#puzzle/tema/${encodeURIComponent(t)}" title="${esc(SPIEGA[t] || '')}">${esc(TEMI[t])}<small>${(indice[t] || 0).toLocaleString('it')}</small></a>`).join('')}</div></details>`;
   }).join('');
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero"><h1>Puzzle</h1><div class="al-numeri">
