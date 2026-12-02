@@ -26,14 +26,24 @@ export function finaliDaGiocare() {
 
 /* Aperture: le schede di Allenamento › Aperture, giocate fino alla fine della linea principale. */
 let schede = null;
+/* l'elenco si calcola una volta sola (una volta letto il file): poi Gioca lo ha subito */
+let apCalcolate = null;
+export const apertureGiaPronte = () => apCalcolate;
 export async function apertureDaGiocare() {
+  if (apCalcolate) return apCalcolate;
   if (!schede) schede = fetch(BASE + "dati/aperture/schede.json").then((r) => r.json()).catch((e) => { schede = null; throw e; });
   const sc = await schede;
-  return sc.schede.map((s) => {
-    const g = new Chess();
-    for (const m of s.m.split(" ")) if (!g.move(m, { sloppy: true })) break;
-    return { v: "ap:" + s.id, nome: s.t, d: s.slogan || s.per || "", gruppo: sc.categorie[s.cat] || "Aperture", fen: g.fen(), colore: null };
+  if (apCalcolate) return apCalcolate;
+  /* la FEN si calcola solo quando serve (apertura scelta): così preparare l'elenco non ferma l'app */
+  apCalcolate = sc.schede.map((s) => {
+    let fen = null;
+    return { v: "ap:" + s.id, nome: s.t, d: s.slogan || s.per || "", gruppo: sc.categorie[s.cat] || "Aperture", colore: null,
+      get fen() {
+        if (!fen) { const g = new Chess(); for (const m of s.m.split(" ")) if (!g.move(m, { sloppy: true })) break; fen = g.fen(); }
+        return fen;
+      } };
   });
+  return apCalcolate;
 }
 
 /** Controlla una FEN scritta a mano. Restituisce { fen } oppure { errore }. */

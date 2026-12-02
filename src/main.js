@@ -11,6 +11,7 @@ import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import * as impostazioni from "./areas/impostazioni/index.js";
+import * as aperture from "./areas/aperture/index.js";
 import "./styles/tema.css";
 import "./styles/scuro.css";
 import "./styles/identita.css";
@@ -141,6 +142,8 @@ function iconaTitolo(key,sub){
 /* Misura quanto in basso comincia la scacchiera, così le schermate con scacchiera stanno nell'altezza della finestra. */
 let misuraInCorso=false;
 function misuraLezione(){
+  /* scacchiera appena comparsa: si misura subito, così il primo disegno ha già la misura giusta (niente scacchiera che cresce) */
+  if(!app.style.getPropertyValue("--lt")){const l=app.querySelector(".lesson");if(l)app.style.setProperty("--lt",Math.round(l.getBoundingClientRect().top+window.scrollY)+"px")}
   if(misuraInCorso)return;
   misuraInCorso=true;
   requestAnimationFrame(()=>{
@@ -226,7 +229,8 @@ window.addEventListener("hashchange",route);
 apertura();
 route();
 benvenuto();
-/* i dati di Allenati (primo puzzle, puzzle del giorno) si preparano appena l'app è ferma: aprendola, la pagina compare tutta insieme */
-(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>allenamento.prepara(),{timeout:3000});
+/* i dati di Allenati (primo puzzle, puzzle del giorno) si preparano appena l'app è ferma: aprendola, la pagina compare tutta insieme; */
+/* allo stesso modo l'elenco delle partenze di Gioca, gli argomenti della Biblioteca e il catalogo delle aperture: ogni pagina compare subito, senza pezzi che arrivano dopo */
+(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>{allenamento.prepara();gioca.preparaMenu();biblioteca.prepara();aperture.prepara()},{timeout:3000});
 /* partite da Lichess e Chess.com: all'apertura si scaricano le nuove e Stockfish le analizza quando l'app è ferma */
 avviaSincPartite();

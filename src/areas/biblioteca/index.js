@@ -13,7 +13,7 @@ import {store} from "../../core/store.js";
 import {LENTE} from "../../core/icons.js";
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
-import {carica,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
+import {carica,giaPronti,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
@@ -29,9 +29,9 @@ export async function mount(el,ctx){
   if(pagina==="partite"){conPartite=true;return partite.mount(el,{sub:(ctx.sub||"").split("/").slice(1).join("/")})}
   if(pagina==="partita")return location.replace("#biblioteca/partite/p/"+id);
   if(pagina==="mappa"||pagina==="argomenti")return location.replace(id?"#biblioteca/s/"+id:"#biblioteca");
-  el.innerHTML=`<section class="bib"><p class="muted carica">Apro la biblioteca…</p></section>`;
-  let D;
-  try{D=await carica()}catch(e){el.innerHTML=`<section class="bib"><h1>Biblioteca</h1><p class="muted">Impossibile caricare la biblioteca. Controlla la connessione e riprova.</p></section>`;return}
+  let D=giaPronti();
+  if(!D)el.innerHTML=`<section class="bib"><p class="muted carica">Apro la biblioteca…</p></section>`;
+  if(!D)try{D=await carica()}catch(e){el.innerHTML=`<section class="bib"><h1>Biblioteca</h1><p class="muted">Impossibile caricare la biblioteca. Controlla la connessione e riprova.</p></section>`;return}
   if(!el.isConnected)return;
   if(pagina==="a"&&D.per[id]&&trovaSezione(D.per[id].sez))return pulisci(await paginaArgomento(el,D.per[id],D,dove));
   if(pagina==="s"&&trovaSezione(id))return sezione(el,D,trovaSezione(id));
@@ -141,3 +141,6 @@ function miei(el,D){
    ${blocco("✓","Studiati",st,"Nessuno, per ora.")}`);
   animaSchede(main,D);
 }
+
+/* Chiamata all'avvio, quando l'app è ferma: legge gli argomenti, così la Biblioteca compare subito e tutta insieme */
+export function prepara(){return carica().catch(()=>{})}

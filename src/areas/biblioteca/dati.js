@@ -8,12 +8,15 @@ let base=null,posizioni=null;
 
 /* Argomenti della Biblioteca (con .sez), anteprime e partite.
    Gli argomenti sulle epoche delle partite restano fuori dalla Biblioteca (D.A) ma si trovano in D.per: li usa l'area Partite. */
+/* dati già letti (all'avvio o alla visita prima): la pagina si disegna subito, senza attese */
+let pronti=null;
+export const giaPronti=()=>pronti;
 export function carica(){
   if(!base)base=Promise.all([json("argomenti.json"),json("anteprime.json").catch(()=>({arg:{},par:{}})),caricaDati(),json("ordine.json").catch(()=>({})),json("novita.json").catch(()=>[])]).then(([A,anteprime,,ordine,novita])=>{
     const per={};A.forEach(a=>{a.sez=sezioneDi(a);per[a.id]=a});
     ordina(A,per,ordine);
     const nuove=(Array.isArray(novita)?novita:[]).map(n=>per[n.id]).filter(a=>a&&a.sez!==FUORI);
-    return {A:A.filter(a=>a.sez!==FUORI),per,anteprime,partite:PARTITE,nuove};
+    return (pronti={A:A.filter(a=>a.sez!==FUORI),per,anteprime,partite:PARTITE,nuove});
   }).catch(e=>{base=null;throw e});
   return base;
 }

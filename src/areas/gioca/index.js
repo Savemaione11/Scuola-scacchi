@@ -19,7 +19,7 @@ import { leggiRichiesta } from "./api.js";
 import { avviso } from "../../core/avviso.js";
 import { menu as tendina, scelta } from "../../core/menu.js";
 import { interroga as interrogaTb, inverti as invertiTb, tablebaseAccesa, accendiTablebase } from "./tablebase.js";
-import { finaliDaGiocare, apertureDaGiocare, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
+import { finaliDaGiocare, apertureDaGiocare, apertureGiaPronte, controllaFen, miniScacchiera, contaPezzi } from "./posizioni.js";
 import { parere, parereHtml } from "./maestro.js";
 import { analisiTempo, durata } from "./tempo.js";
 import { disponibile } from "../scuola/lessons/index.js";
@@ -146,7 +146,9 @@ function menu(rich = null) {
     { v: "fen", nome: "Una posizione mia (FEN)", d: "Incolla la FEN di qualsiasi posizione." },
     ...finaliDaGiocare(),
   ];
-  let partenze = BASE_PART;
+  /* aperture già calcolate (all'avvio dell'app o alla visita prima): l'elenco è completo fin dal primo disegno */
+  const apPronte = apertureGiaPronte();
+  let partenze = apPronte ? [...BASE_PART, ...apPronte] : BASE_PART;
   if (!partenze.some((x) => x.v === sc.partenza) && !sc.partenza.startsWith("ap:")) sc.partenza = "inizio";
   // «A caso» è il predefinito; un finale scelto l'ultima volta propone il suo colore, come quando lo si sceglie
   if (!rich?.colore) { const x0 = partenze.find((x) => x.v === sc.partenza); if (x0?.colore) sc.colore = x0.colore; }
@@ -228,7 +230,7 @@ function menu(rich = null) {
   $("#part").addEventListener("change", cambiaPartenza);
   $("#fenbox").addEventListener("input", (e) => { if (e.target.id !== "fen") return; sc.fenTesto = e.target.value; disegnaPartenza(); if (sc.fen) metti(sc.fen.split(" ")[1]); });
   $("#col").addEventListener("click", () => disegnaPartenza());
-  disegnaPartenza(); caricaAperture();
+  disegnaPartenza(); if (!apPronte) caricaAperture();
   $("#opp").addEventListener("change", () => { sc.opp = $("#opp").dataset.v; aggDesc(); });
   $("#tempo").addEventListener("change", () => { sc.tempo = $("#tempo").dataset.v; });
   $("#riprendi")?.addEventListener("click", () => { const c = store.get("gioca.corso", null); if (c) nuovaPartita(c.sc, c); });
@@ -958,6 +960,9 @@ async function apriRevisione(partita, sostituisci = false) {
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); return; }
   $("#pannello").innerHTML = `<h2>Analisi in corso…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p>`;
+  /* comandi e grafico hanno già il loro posto (spenti) mentre l'analisi lavora: finita, niente si sposta */
+  $("#turn").innerHTML = navRv().replace(/<button /g, "<button disabled ");
+  $("#sotto").innerHTML = `<div class="rv-scrub" aria-hidden="true"><svg class="grafico" viewBox="0 0 600 84" preserveAspectRatio="none"><rect width="600" height="84" fill="var(--eval-nero)" opacity=".85"/></svg></div>`;
   const rev = await rivedi(getMotore(), partita, {
     depth: 12, annulla: R.annulla,
     onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; const tt = $("#progt"); if (tt) tt.textContent = `${i + 1} / ${n + 1}`; },
@@ -1015,7 +1020,7 @@ function mostraRevisione(R, t) {
   $("#pgn-f").onclick = () => scaricaFile(`${[R.partita.bianco, R.partita.nero].join("-").replace(/[^\wÀ-ÿ-]+/g, "_")}${R.partita.data ? "-" + R.partita.data : ""}.pgn`, testoPgn());
   // barra sotto la scacchiera: andamento della partita da trascinare
   $("#sotto").innerHTML = grafico(rev);
-  $("#turn").innerHTML = frecce({ tasti: ["ind", "av"], attr: { ind: 'id="rv-ind"', av: 'id="rv-av"' }, mezzo: '<span id="rv-pos" class="frc-pos" aria-live="polite"></span>' });
+  $("#turn").innerHTML = navRv();
   $("#rv-ind").onclick = () => vai(R, Math.max(-1, R.idx - 1), t);
   $("#rv-av").onclick = () => vai(R, Math.min(rev.plies.length - 1, R.idx + 1), t);
   scorrimento(R, t);
@@ -1106,6 +1111,7 @@ function primoErrore(R) {
   return e ? e.i : -1;
 }
 
+const navRv = () => frecce({ tasti: ["ind", "av"], attr: { ind: 'id="rv-ind"', av: 'id="rv-av"' }, mezzo: '<span id="rv-pos" class="frc-pos" aria-live="polite"></span>' });
 function grafico(rev) {
   const n = rev.valori.length, W = 600, H = 84;
   const x = (i) => (n > 1 ? (i / (n - 1)) * W : 0), y = (v) => (1 - v) * H;
@@ -1287,3 +1293,6 @@ async function provaMossa(R, da, a, t) {
     $("#ancora").onclick = () => { R.board.setFen(p.fenPrima); R.board.last = null; R.board.interactive = true; R.board.render(); box.innerHTML = ""; };
   } catch (e) { console.error(e); box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
 }
+
+/* Chiamata all'avvio, quando l'app è ferma: prepara l'elenco delle aperture da cui partire, così Gioca compare già completa */
+export function preparaMenu() { return apertureDaGiocare().catch(() => {}); }
