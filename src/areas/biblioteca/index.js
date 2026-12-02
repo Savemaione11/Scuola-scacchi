@@ -6,6 +6,8 @@
    #biblioteca/preferiti  le aperture preferite (linee da sapere a memoria); il ripasso è in #aperture/ripasso
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
 import {iconaSezione} from "./icone.js";
+import {blocchi} from "./testo.js";
+import {svgPosizione} from "./mini.js";
 import {moto} from "../../core/moto-icone.js";
 import {store} from "../../core/store.js";
 import {LENTE} from "../../core/icons.js";
@@ -67,14 +69,20 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
 function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   /* «Continua a leggere»: l'ultima voce aperta; chi non ha ancora letto nulla trova la voce consigliata per iniziare */
-  const cont=rec[0]||D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sC=trovaSezione(cont.sez);
+  const cont=rec[0]||D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sC=trovaSezione(cont.sez),diaC=(blocchi(cont.spiegazione||"").find(b=>b.t==="dia")||{}).x;
   const riga=(h,t,d,ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span></a>`;
   const main=guscio(el,D,"home",`
+   <div class="ix-top">
    <header class="ix-testa"><h1>Biblioteca</h1>
     <button type="button" class="rc-apri ix-cerca">${LENTE}<span>Cerca o fai una domanda</span></button>
     ${st.length?`<p class="ix-conta">${st.length} argoment${st.length===1?"o":"i"} studiat${st.length===1?"o":"i"}</p>`:""}
    </header>
-   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a><a class="ix-cont" href="#biblioteca/a/${cont.id}" title="${esc(cont.titolo)}">${iconaSezione(sC?sC.id:"salvati")}<span><small>${rec[0]?"Continua a leggere":"Inizia da qui"}</small><b>${esc(cont.titolo)}</b></span></a></nav>
+   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a></nav>
+   <a class="ix-cont" href="#biblioteca/a/${cont.id}">
+    <span class="ix-contb" aria-hidden="true">${diaC?svgPosizione(diaC.fen,null,diaC.lato):iconaSezione(sC?sC.id:"salvati")}</span>
+    <span class="ix-contt"><small>${rec[0]?"Continua a leggere":"Inizia da qui"}${sC?" · "+esc(sC.nome):""}</small><b>${esc(cont.titolo)}</b>${cont.descrizione?`<em>${esc(cont.descrizione)}</em>`:""}</span>
+   </a>
+   </div>
    <div id="scaffali" class="ix">
     <nav class="ix-lista" aria-label="Sezioni">
      ${SEZIONI.map(s=>riga("#biblioteca/s/"+s.id,s.nome,s.b,iconaSezione(s.id))).join("")}
