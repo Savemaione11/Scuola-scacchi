@@ -72,7 +72,7 @@ const CORPI={
     const scac=gruppi(A.SCACCHIERE,4,([id,nome,l,d,,tr])=>`<button type="button" role="radio" class="as-o" data-sc="${id}" aria-checked="${id===sc}" title="${esc(nome)}">${tr?`<span class="as-tw"><img class="as-tm" src="scacchiere/${id}-m.jpg" alt="" loading="lazy">${A.CALCIO.has(id)?`<img class="as-ts" src="scacchiere/stemma-${id}.png" alt="" loading="lazy">`:""}</span>`:quadri(l,d)}<span>${esc(BREVE[id]||nome)}</span></button>`,["Legno","Marmo","Vetro e metallo","Pietra","Carta","Panno e vinile","Calcio","Tinta unita"]);
     const pezzi=gruppi(SET_PEZZI,4,([id,nome])=>`<button type="button" role="radio" class="as-o as-op" data-pz="${id}" aria-checked="${id===pz}"><span class="as-pp" data-set="${id}"><i><b style="background-image:url(&quot;${pezzoUrl("w","n",id)}&quot;)"></b></i><i><b style="background-image:url(&quot;${pezzoUrl("b","q",id)}&quot;)"></b></i></span><span>${esc(nome)}</span></button>`);
     return `<div class="as">
-     <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div>${seg("co","Coordinate",A.COORDINATE,A.coordinate())}</div>
+     <div class="as-prev"><div class="boardbox as-b" id="asBoard"></div><div class="im-r as-co"><h3>Coordinate</h3>${seg("co","Coordinate",A.COORDINATE,A.coordinate())}</div></div>
      <div class="as-opz">
       ${riga("Scacchiera",`<div class="as-grid as-sc" role="radiogroup" aria-label="Scacchiera">${scac}</div>`)}
       ${riga("Pezzi",`<div class="as-grid as-pz" role="radiogroup" aria-label="Pezzi">${pezzi}</div>`)}

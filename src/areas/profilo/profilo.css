@@ -269,7 +269,9 @@
   .as-opz .as-o:hover>span:last-child{text-decoration:underline;text-underline-offset:3px}
 }
 /* Aspetto (02/12): le coordinate stanno sotto la scacchiera d'esempio, larghe quanto lei */
-.im .as-prev .pf-seg{width:100%;max-width:340px;margin:0 auto}
+/* col titoletto «Coordinate» come Scacchiera e Pezzi (tolto per sbaglio nella PR 366, rimesso il 02/12) */
+.im .as-prev .as-co{width:100%;max-width:340px;margin:0 auto}
+.im .as-prev .pf-seg{width:100%}
 .im .as-prev .as-b{margin-bottom:0}
-@media (max-width:520px){.im .as-prev .pf-seg{max-width:240px}.im .as-prev .pf-seg button{padding:4px 0}}
-@media (min-width:1100px){.im .as-prev .pf-seg{max-width:none}}
+@media (max-width:520px){.im .as-prev .as-co{max-width:240px}.im .as-prev .pf-seg button{padding:4px 0}}
+@media (min-width:1100px){.im .as-prev .as-co{max-width:none}}
