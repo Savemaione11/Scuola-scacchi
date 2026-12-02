@@ -84,7 +84,8 @@ function panoramica(el,D){
    </a>
    </div>
    <div id="scaffali" class="ix">
-    <nav class="ix-lista" aria-label="Sezioni">
+    <h2 class="ix-h2" id="ix-consulta">Consulta</h2>
+    <nav class="ix-lista" aria-labelledby="ix-consulta">
      ${SEZIONI.map(s=>riga("#biblioteca/s/"+s.id,s.nome,s.b,iconaSezione(s.id))).join("")}
      ${riga("#biblioteca/partite","Partite dei maestri","Dai romantici a oggi",iconaSezione("maestri"))}
     </nav>

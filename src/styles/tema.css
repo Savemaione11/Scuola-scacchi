@@ -661,6 +661,10 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .ix-d{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 .ix-rapidi{margin:-8px 0 0!important}
 .ix-testa{margin-bottom:0!important}
+/* «Consulta»: titolo del gruppo delle sezioni, come i titoli dei gruppi in Allenati */
+.ix-h2{font-size:var(--fs-xl);margin:0 0 8px;line-height:1.2}
+/* su PC largo le sezioni stanno su tre colonne: con il titolo la panoramica resta in una schermata (1280x720) */
+@media (min-width:1101px){.ix-lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Biblioteca: risposta breve in cima ai risultati, presa dal passaggio più adatto */
 .ix-risp{margin:0 0 22px;padding:16px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent)}
@@ -904,7 +908,7 @@ a.al-tile>.al-chips:empty{display:none}
   /* titoli */
   .content h1,.og-testa h1,.ix-testa h1,.bk-th1 h1,.area h1,.sc-top h1,.dhead h1,.hero h1,.og-ciao h1{font-size:var(--m-h1)!important;line-height:1.15}
   .lesson h1,.lhead h1,.content .lhead h1{font-size:var(--m-h3)!important}
-  .al-h2,.pr-col>h2,.pf-sez h2,.bk-read h2.bk-sh,.bk-tg .bk-h2,.og-ora h2,#app h2.sez{font-size:var(--m-h2)!important}
+  .al-h2,.ix-h2,.pr-col>h2,.pf-sez h2,.bk-read h2.bk-sh,.bk-tg .bk-h2,.og-ora h2,#app h2.sez{font-size:var(--m-h2)!important}
   .og-ph h2,.og-pzh h2,.og-pp h2,.ix-evt h2,.panel h2,.al-card h2,.pf-box h2,.rp-sez h2,.al-consiglio h2,.pc-tt h3,.ix-t,.al-tile b,.bk-tiles a>b,.gioca details.panel>summary{font-size:var(--m-h3)!important}
   .bk-read h2.bk-sh{margin:24px 0 8px}
   /* testo di lettura nei riquadri (lezioni, Gioca, Revisione): 16px come il testo delle voci (prima 18) */
@@ -1060,7 +1064,7 @@ a.al-tile>.al-chips:empty{display:none}
 
   /* titoli */
   .content h1,.og-testa h1,.ix-testa h1,.bk-th1 h1,.area h1,.sc-top h1,.dhead h1,.hero h1,.og-ciao h1{font-size:var(--p-h1)!important;line-height:1.15}
-  .al-h2,.pr-col>h2,.pf-sez h2,.og-ora h2,#app h2.sez{font-size:var(--p-h2)!important}
+  .al-h2,.ix-h2,.pr-col>h2,.pf-sez h2,.og-ora h2,#app h2.sez{font-size:var(--p-h2)!important}
   .og-ph h2,.og-pzh h2,.og-pp h2,.ix-evt h2,.panel h2,.al-card h2,.pf-box h2,.rp-sez h2,.al-consiglio h2,.al-tile b,.bk-tiles a>b,.gioca details.panel>summary{font-size:var(--p-h3)!important}
 
   /* riquadri: stesso spazio interno ovunque */
