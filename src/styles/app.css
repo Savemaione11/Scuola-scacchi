@@ -685,12 +685,14 @@ body .hm-med:not(.muto){background:color-mix(in srgb,var(--accent) 26%,var(--sur
 .av img{width:80%;height:80%;display:block}
 .av.av-foto img{width:100%;height:100%;object-fit:cover}
 
-/* Contorno automatico dei pezzi solo sulle case dove si vedrebbero poco (core/contrasti.js, core/aspetto.js) */
-:root[data-alone-wl="scuro"] .sq.l .pc.w,:root[data-alone-wl="scuro"] .ghost.w{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
-:root[data-alone-wl="chiaro"] .sq.l .pc.w,:root[data-alone-wl="chiaro"] .ghost.w{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
-:root[data-alone-wd="scuro"] .sq.d .pc.w{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
-:root[data-alone-wd="chiaro"] .sq.d .pc.w{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
-:root[data-alone-bl="scuro"] .sq.l .pc.b,:root[data-alone-bl="scuro"] .ghost.b{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
-:root[data-alone-bl="chiaro"] .sq.l .pc.b,:root[data-alone-bl="chiaro"] .ghost.b{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
-:root[data-alone-bd="scuro"] .sq.d .pc.b{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(0,0,0,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
-:root[data-alone-bd="chiaro"] .sq.d .pc.b{filter:drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 0 max(1px,.22cqw) rgba(255,255,255,1)) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+/* Contorno automatico dei pezzi (core/contrasti.js, aloni() in core/aspetto.js). Lo stesso filo serve alle
+   miniature dei pezzi in Impostazioni (profilo.css, .as-pp b[data-alone]) */
+:root{--alone-sp:max(1px,.22cqw);--alone-scuro:drop-shadow(0 0 var(--alone-sp) #000) drop-shadow(0 0 var(--alone-sp) #000);--alone-chiaro:drop-shadow(0 0 var(--alone-sp) #fff) drop-shadow(0 0 var(--alone-sp) #fff)}
+:root[data-alone-wl="scuro"] .sq.l .pc.w,:root[data-alone-wl="scuro"] .ghost.w{filter:var(--alone-scuro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+:root[data-alone-wl="chiaro"] .sq.l .pc.w,:root[data-alone-wl="chiaro"] .ghost.w{filter:var(--alone-chiaro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+:root[data-alone-wd="scuro"] .sq.d .pc.w{filter:var(--alone-scuro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+:root[data-alone-wd="chiaro"] .sq.d .pc.w{filter:var(--alone-chiaro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+:root[data-alone-bl="scuro"] .sq.l .pc.b,:root[data-alone-bl="scuro"] .ghost.b{filter:var(--alone-scuro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+:root[data-alone-bl="chiaro"] .sq.l .pc.b,:root[data-alone-bl="chiaro"] .ghost.b{filter:var(--alone-chiaro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+:root[data-alone-bd="scuro"] .sq.d .pc.b{filter:var(--alone-scuro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
+:root[data-alone-bd="chiaro"] .sq.d .pc.b{filter:var(--alone-chiaro) drop-shadow(0 .35cqw .45cqw rgba(0,0,0,.3))}
