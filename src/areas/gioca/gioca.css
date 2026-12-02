@@ -202,10 +202,12 @@
 .gioca .rv-scrub.tira .rv-cur{transition:none}
 .gioca .rv-tip{position:absolute;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:var(--fg);color:var(--bg);font-size:var(--fs-s);font-weight:700;border-radius:var(--r-sm);padding:2px 8px}
 .gioca .rv-tip[hidden]{display:none}
-.gpartita.grev .underboard{justify-content:flex-start}
-.gpartita.grev .turn{display:flex;align-items:center;gap:8px;width:100%}
-.gioca .rv-nav{min-height:36px;min-width:44px;padding:0 10px;font-size:var(--fs-l);line-height:1}
-.gioca #rv-pos{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+/* comandi sotto la scacchiera: gruppo ‹ Mossa N › al centro, stessa larghezza della scacchiera e della barra */
+.gpartita.grev .underboard{justify-content:center}
+.gpartita.grev #bmeta:empty{display:none}
+.gpartita.grev .turn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
+.gioca .rv-nav{min-height:40px;min-width:56px;padding:0 12px;font-size:var(--fs-l);line-height:1}
+.gioca #rv-pos{flex:0 0 7.5em;text-align:center;font-variant-numeric:tabular-nums}
 .gioca .rv-testa{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gioca .rv-testa .mnu-b{min-height:36px;padding:0 12px;font-size:var(--fs-s)}
 .gioca .rv-testa{align-items:flex-start}
