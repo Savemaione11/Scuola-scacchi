@@ -92,7 +92,7 @@ function materiale(set,col){
     case "marmo":return new P({map:w?T.carrara:T.marquina,roughness:.18,clearcoat:1,clearcoatRoughness:.08});
     case "metallo":return w?new P({color:"#d9dde2",metalness:1,roughness:.22})
                            :new P({color:"#5c3d1b",metalness:1,roughness:.36});
-    case "vetro":return w?new P({color:"#f4fbff",metalness:0,roughness:.03,transparent:true,opacity:.5,clearcoat:1,specularIntensity:1,ior:1.5,envMapIntensity:1.6})
+    case "vetro":return w?new P({color:"#eaf3f9",metalness:0,roughness:.08,transparent:true,opacity:.86,clearcoat:1,specularIntensity:1,ior:1.5,envMapIntensity:1.5,sheen:.3,sheenColor:new THREE.Color("#9fc3d8")})
                          :new P({color:"#1c2731",metalness:0,roughness:.05,transparent:true,opacity:.86,clearcoat:1,ior:1.5,envMapIntensity:1.5});
   }
 }

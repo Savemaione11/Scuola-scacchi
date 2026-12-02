@@ -154,6 +154,15 @@ def spazzolato(seme, base, lucido):
     return piastrelle(a, smusso=4, luce=.45, ombra=.55)
 
 
+def tenue(a, k=.5):
+    """venature più leggere: ogni punto si avvicina alla tinta media (k = quanto resta del disegno)"""
+    m = a.reshape(-1, 3).mean(0)
+    return m + (a - m) * k
+
+
+# quanto resta delle venature per ogni scacchiera (1 = intatte); carta, cristallo e metallo restano come sono
+TENUE = {"libro": 1, "pergamena": 1, "cristallo": 1, "metallo": 1, "torneo": 1, "panno": .8, "biliardo": .8}
+
 # materiali condivisi con i pezzi 3D (strumenti/pezzi3d/trame.py): stessa scacchiera, stessi pezzi
 BOSSO = lambda s: legno(s, "#ecd2a0", "#c3955c", anelli=20, forza=.45, fibra=.22)
 PALISSANDRO = lambda s: legno(s, "#7a3a26", "#3d1a10", anelli=26, forza=.65)
@@ -191,7 +200,8 @@ TEMI = {
 
 if __name__ == "__main__":
     for id_, (l, d) in TEMI.items():
-        a, b = l(), d()
+        k = TENUE.get(id_, .5)
+        a, b = tenue(l(), k), tenue(d(), k)
         salva(a, f"{id_}-l.jpg")
         salva(b, f"{id_}-d.jpg")
         # colore medio: serve come tinta di riserva e per le coordinate

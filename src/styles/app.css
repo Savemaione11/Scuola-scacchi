@@ -662,3 +662,9 @@ body .hm-med:not(.muto){background:color-mix(in srgb,var(--accent) 26%,var(--sur
 .av{--av:56px;width:var(--av);height:var(--av);border-radius:50%;background:var(--avb,var(--surface-2));display:grid;place-items:center;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px rgba(39,35,29,.12)}
 .av img{width:80%;height:80%;display:block}
 .av.av-foto img{width:100%;height:100%;object-fit:cover}
+
+/* Contorno automatico dei pezzi quando su questa scacchiera si vedrebbero poco (core/contrasti.js, core/aspetto.js) */
+:root[data-alone-w="scuro"] .pc.w,:root[data-alone-w="scuro"] .ghost.w{filter:drop-shadow(0 0 .7px rgba(0,0,0,.95)) drop-shadow(0 0 .7px rgba(0,0,0,.95)) drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+:root[data-alone-w="chiaro"] .pc.w,:root[data-alone-w="chiaro"] .ghost.w{filter:drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+:root[data-alone-b="scuro"] .pc.b,:root[data-alone-b="scuro"] .ghost.b{filter:drop-shadow(0 0 .7px rgba(0,0,0,.95)) drop-shadow(0 0 .7px rgba(0,0,0,.95)) drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+:root[data-alone-b="chiaro"] .pc.b,:root[data-alone-b="chiaro"] .ghost.b{filter:drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
