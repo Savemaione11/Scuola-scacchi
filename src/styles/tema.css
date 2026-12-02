@@ -983,3 +983,65 @@ a.al-tile>.al-chips:empty{display:none}
 .h1-ic .ico{width:100%;height:100%;stroke-width:1.7}
 .h1-ic[data-area=gioca]{color:var(--a-gioca)}.h1-ic[data-area=revisione]{color:var(--a-revisione)}.h1-ic[data-area=scuola]{color:var(--a-scuola)}
 .h1-ic[data-area=allenamento]{color:var(--a-allenamento)}.h1-ic[data-area=biblioteca]{color:var(--a-biblioteca)}.h1-ic[data-area=profilo]{color:var(--a-profilo)}
+
+/* ================= PC compatto (Saverio 02/12: «tutto troppo grosso e ingombrante, più minimale») =================
+   Come il telefono compatto (≤640px), una sola scala anche sopra i 640px, con misure un po' più ampie:
+   --p-pad/--p-padx spazio dentro i riquadri · --p-gap tra riquadri vicini · --p-sez tra blocchi di pagina
+   --p-tap altezza di pulsanti e righe cliccabili · --p-ic icone di sezione nei riquadri.
+   Titoli: pagina 30px, sezione 20px, riquadro 17px. Il testo non scende e segue «Dimensione testo» (--k). */
+@media (min-width:641px){
+  :root{--p-pad:14px;--p-padx:18px;--p-gap:12px;--p-sez:22px;--p-tap:38px;--p-ic:42px;
+    --p-h1:calc(30px*var(--k)*var(--tk));--p-h2:calc(20px*var(--k));--p-h3:calc(17px*var(--k))}
+  #app.content{padding-top:26px}
+
+  /* titoli */
+  .content h1,.og-testa h1,.ix-testa h1,.bk-th1 h1,.area h1,.sc-top h1,.dhead h1,.hero h1,.og-ciao h1{font-size:var(--p-h1)!important;line-height:1.15}
+  .al-h2,.pr-col>h2,.pf-sez h2,.og-ora h2,#app h2.sez{font-size:var(--p-h2)!important}
+  .og-ph h2,.og-pzh h2,.og-pp h2,.ix-evt h2,.panel h2,.al-card h2,.pf-box h2,.rp-sez h2,.al-consiglio h2,.al-tile b,.bk-tiles a>b,.gioca details.panel>summary{font-size:var(--p-h3)!important}
+
+  /* riquadri: stesso spazio interno ovunque */
+  .panel,.al-card,.pf-box,.pr-lvls,.og-ora,.og-piano,.og-puz,.rp-sez,.al-consiglio,.al-vuoto,.sc-next,.bk-sec.ahead,.bk-box,.ix-risp,.rc-risp,.ix-ev{padding:var(--p-pad) var(--p-padx)!important}
+  .pr-card,.al-tema,a.al-tile{padding:12px 14px!important}
+  details.panel>summary,details.info>summary{min-height:var(--p-tap)}
+  details.panel[open]{padding-bottom:var(--p-pad)}
+
+  /* spazi tra riquadri e tra blocchi */
+  .al-wrap,.bib,.bk-main,.og,.im,.al-mappa,.caps,.caps.percorso,.bk-tg{gap:var(--p-sez)!important}
+  .og-col,.og-griglia,.rp-due,.rev-col,.sidecol,.ix-lista,.ix-passi,.al-numeri,.al-pz3{gap:var(--p-gap)!important}
+  .gioca.rev{column-gap:var(--p-gap)!important}
+  .grid2{gap:var(--p-gap)!important}
+  .al-card,.al-consiglio,.pf-box,.rp-sez{gap:10px!important}
+  .gioca .lista{gap:6px}
+  .gioca .voce{padding:6px 10px}
+
+  /* pulsanti e righe cliccabili */
+  .btn,.mnu-b,.back,a.back,.chip,.tchip,.pill,.bk-tog,.bk-act .btn,.bk-read .btn,.mc button,.steps button,.mnu-l>button,.mnu-l>a{min-height:var(--p-tap)}
+  .btn{padding-left:16px;padding-right:16px}
+  .btn.big,.og-ora .btn.big{min-height:42px;font-size:var(--fs-m);padding:0 22px}
+  .og-ora .btn.big{margin-top:6px}
+
+  /* icone di sezione */
+  a.al-tile{grid-template-columns:var(--p-ic) 1fr!important;column-gap:12px}
+  a.al-tile .al-ic,a.al-tile .al-ic .ic-sez,.al-ic,.pz-gr summary .al-ic{width:var(--p-ic)!important;height:var(--p-ic)!important}
+  .ix-p,.bk-ico{width:42px;height:42px}
+
+  /* Oggi: il Puzzle del giorno finisce alla stessa altezza del piano a sinistra.
+     Il riquadro non allunga la riga (contain:size) e la scacchiera prende lo spazio che resta. */
+  .og-griglia{align-items:stretch!important}
+  .og-puz{contain:size;container-type:size;gap:8px!important;overflow:hidden}
+  .og-puz .boardbox{width:min(100%,calc(100cqh - 100px))!important;max-width:none!important;align-self:center}
+  .og-puz #hmPm{font-size:var(--fs-s)}
+  .og-cal{width:50px}.og-cal b{font-size:22px}
+  .og-lista a{padding:8px 0}
+
+  /* Scuola: percorso più fitto */
+  .sc-pt li{height:66px}
+  .nd-c{width:50px;height:50px;font-size:17px}
+  .nd.next .nd-c{width:58px;height:58px;font-size:20px}
+  .pc-h{padding:10px 14px}
+}
+/* telefono e colonna unica: il puzzle di Oggi torna alla sua altezza naturale */
+@media (max-width:900px){
+  .og-puz{contain:none;container-type:normal}
+  .og-puz .boardbox{width:100%!important}
+}
