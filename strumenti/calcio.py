@@ -1,7 +1,8 @@
-"""Set di pezzi «Calcio»: ogni pezzo è base + maglietta con i colori della squadra (invertiti tra Bianchi e Neri,
-righe sottili per Juve, Milan e Inter) + testa del pezzo: bianca per i Bianchi, nera per i Neri (corona, diadema,
-merli, mitra, testa tonda con gli occhi per il Pedone). Il Cavallo usa la testa del Classico di Colin M.L. Burnett
-(GPL v2+) con l'occhio. Gli stemmi (public/scacchiere/stemma-<squadra>.png) sono a parte, vedi public/pezzi/LICENZE.txt.
+"""Set di pezzi «Calcio». Re, Donna, Torre, Alfiere e Pedone sono figurine «vestite»: testa del pezzo (corona,
+diadema, merli, mitra, testa tonda con gli occhi per il Pedone), collo, busto con la maglia indossata (scollo a V,
+maniche corte, braccia lungo i fianchi, righe sottili per Juve, Milan e Inter) e base. Teste, braccia e basi sono
+bianche per i Bianchi e nere per i Neri. Il Cavallo è il Classico di Colin M.L. Burnett (GPL v2+) con la sciarpa
+della squadra e l'occhio. Gli stemmi (public/scacchiere/stemma-<squadra>.png) sono a parte, vedi public/pezzi/LICENZE.txt.
 Uscita: public/pezzi/<squadra>/{w,b}{K,Q,R,B,N,P}.svg
 Uso: python3 strumenti/calcio.py"""
 import math, os, re
@@ -20,20 +21,82 @@ SQUADRE = {
 }
 
 
-L = None  # contorno: viene dalla squadra
+# dove stanno le righe (fascia verticale del corpo = maglietta, coordinate del disegno 45x45)
+FASCIA = {"K": (29.6, 38), "Q": (30, 38), "R": (20.5, 29.5), "B": (26, 33.5), "N": (31.5, 39), "P": (16.2, 39.5)}
+# la «testa» di ogni pezzo: bianca per tutti i Bianchi, nera per tutti i Neri (Saverio 02/12); sotto parte la maglietta.
+# Re: parte alta con le linguette laterali; Donna: corona fin sotto il bordo; Cavallo: fino alla sciarpa
+TESTA = {"K": (0, 29.6), "Q": (0, 30), "R": (0, 20.5), "B": (0, 26), "N": (0, 30.5), "P": (0, 16.2)}
+TESTE = {"w": "#ffffff", "b": "#151515"}
+# faccine (centro tra gli occhi, grandezza); il Cavallo ha solo l'occhio
+FACCE = {"K": (22.5, 18.2, 1.05), "Q": (22.5, 27.7, 1.25), "R": (22.5, 17.6, 1.35), "B": (22.5, 22.4, 1.05), "P": (22.5, 12.5, 1.1)}
+NO_OCCHIO_CAVALLO = ("m5.433-9.75a.5 1.5 30 1 1-.866-.5.5 1.5 30 1 1 .866.5", "")
 
 
-def maglietta(cx, T, w):
-    """sagoma di maglia da calcio con maniche corte, dal colletto (T) fino alla base (y 40.5)"""
-    n = w * .42
-    return (f"M{cx - n:.2f} {T}L{cx - w:.2f} {T + 1.2:.2f}L{cx - w - 3.3:.2f} {T + 4.6:.2f}L{cx - w - 1.5:.2f} {T + 7:.2f}L{cx - w + .5:.2f} {T + 5.8:.2f}"
-            f"L{cx - w + .9:.2f} 40.6H{cx + w - .9:.2f}L{cx + w - .5:.2f} {T + 5.8:.2f}L{cx + w + 1.5:.2f} {T + 7:.2f}L{cx + w + 3.3:.2f} {T + 4.6:.2f}"
-            f"L{cx + w:.2f} {T + 1.2:.2f}L{cx + n:.2f} {T}Q{cx} {T + 3:.2f} {cx - n:.2f} {T}z")
+def faccia(cx, cy, k, scura, lin):
+    """occhietti tondi con la pupilla che guarda in alto a sinistra e un sorrisetto: pezzi un po' buffi"""
+    tratto = "#ffffff" if scura else lin
+    dx = 1.55 * k
+    return (f'<g stroke="{lin}" stroke-width="{.45 * k:.2f}">' + "".join(f'<circle cx="{cx + s * dx:.2f}" cy="{cy}" r="{1.05 * k:.2f}" fill="#fff"/>' for s in (-1, 1)) + "</g>"
+            + f'<g fill="#151515">' + "".join(f'<circle cx="{cx + s * dx - .3 * k:.2f}" cy="{cy - .25 * k:.2f}" r="{.55 * k:.2f}"/>' for s in (-1, 1)) + "</g>"
+            + f'<path d="M{cx - 1.2 * k:.2f} {cy + 1.75 * k:.2f}q{1.2 * k:.2f} {1.05 * k:.2f} {2.4 * k:.2f} 0" fill="none" stroke="{tratto}" stroke-width="{.7 * k:.2f}" stroke-linecap="round"/>')
 
 
-# (centro, colletto, mezza larghezza del busto) per ogni pezzo
-BUSTO = {"K": (22.5, 20.6, 8.4), "Q": (22.5, 21, 8.1), "R": (22.5, 21.4, 7.9), "B": (22.5, 22.4, 7.3), "N": (24.2, 25.2, 7.8), "P": (22.5, 25.4, 7)}
-TESTE = {"w": "#ffffff", "b": "#151515"}  # teste bianche per i Bianchi, nere per i Neri (Saverio 02/12)
+def classico(t, kit, col):
+    fondo, righe, lr, rif, lin = kit
+    testa = TESTE[col]
+    svg = open(os.path.join(SRC, f"w{t}.svg")).read()
+    corpo = re.sub(r"^<svg[^>]*>|</svg>$", "", svg.strip()).replace('stroke-width="1.5"', 'stroke-width="1.8"')
+    # 1) sagoma piena per la maschera, 2) solo colore, 3) solo linee (le linee interne con il colore delle rifiniture)
+    sagoma = corpo.replace('fill="#fff"', 'fill="#fff"').replace('fill="#000"', 'fill="#fff"').replace('stroke="#000"', 'stroke="#fff"')
+    pieno = corpo.replace('fill="#fff"', f'fill="{fondo}"').replace('stroke="#000"', 'stroke="none"').replace('fill="#000"', 'fill="none"')
+    linee = corpo.replace('fill="#fff"', 'fill="none"').replace('stroke="#000"', f'stroke="{lin}"').replace('fill="#000"', f'fill="{lin}"')
+    linee = re.sub(r'(<path fill="none")(?![^>]*stroke=)', rf'\1 stroke="{rif}"', linee) if t in "KQB" else linee
+    h = ['<svg xmlns="http://www.w3.org/2000/svg" style="color-scheme:light only" width="45" height="45" viewBox="0 0 45 45"><defs>',
+         f'<mask id="s" maskUnits="userSpaceOnUse" x="0" y="0" width="45" height="45">{sagoma}</mask>',
+         '<linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/>'
+         '<stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>',
+         pieno]
+    if righe and t in FASCIA:  # righe sottili solo sul corpo (la «maglia»): corone, teste e basi restano a tinta unita
+        y0, y1 = FASCIA[t]
+        h.append(f'<g mask="url(#s)"><g fill="{righe}" opacity=".92">' + "".join(f'<rect x="{22.5 + k * 4.6 - lr / 2:.2f}" y="{y0}" width="{lr}" height="{y1 - y0}"/>' for k in range(-4, 5)) + "</g></g>")
+    if t == "R":  # la Torre è una porta: rete sul corpo (se la maglia è a righe, la rete va solo sui merli)
+        if righe:
+            h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".5" opacity=".9">' + "".join(f'<path d="M{x} 9V14"/>' for x in (12.5, 14.5, 17, 19.5, 22.5, 25.5, 28, 30.5, 32.5)) + '<path d="M11 12.5H34"/></g>')
+        else:
+            h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".55" opacity=".9">' + "".join(f'<path d="M{x} 20.5V29.5"/>' for x in (16.4, 18.8, 21.2, 23.6, 26, 28.4))
+                     + "".join(f'<path d="M14 {y}H31"/>' for y in (22.8, 25.1, 27.4)) + "</g>")
+    y0, y1 = TESTA[t]
+    h.append(f'<g mask="url(#s)"><rect x="0" y="{y0}" width="45" height="{y1 - y0}" fill="{testa}"/></g>')
+    if t == "N":  # sciarpa della squadra al collo
+        h.append(f'<path d="M15.6 30.2q10.5-3.4 21.6-2.3l.3 3.3q-11-.8-21.9 2.6z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
+                 f'<path d="M19.6 31.6l-1.4 6.2 2.9.5 1.3-6.9z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
+                 f'<path d="M18.9 36.2l2.8.5" stroke="{fondo}" stroke-width=".9"/>')
+    h.append('<rect width="45" height="45" fill="url(#v)" mask="url(#s)"/>')
+    if t == "Q" and righe:  # Donna a righe: via le fasce orizzontali, se no viene un quadrettato
+        linee = re.sub(r'<path fill="none"[^>]*d="M11.5 30c3.5-1[^"]*"/>', "", linee)
+    if t == "K" and righe:  # Re a righe: via le fasce
+        linee = linee.replace('d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0"', 'd="M11.5 30c5.5-3 15.5-3 21 0"')
+    if t == "N":
+        linee = linee.replace(*NO_OCCHIO_CAVALLO)
+    if t == "B" and righe:  # Alfiere a righe: via le due fasce, resta la croce
+        linee = linee.replace('d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5"', 'd="M22.5 15.5v5M20 18h5"')
+    if t == "B":  # croce e fasce dell'Alfiere nel colore delle rifiniture
+        linee = linee.replace(f'<path stroke-linejoin="miter" d="M17.5 26h10', f'<path stroke-linejoin="miter" stroke="{rif}" d="M17.5 26h10')
+    h.append(linee)
+    if t == "P":  # colletto della maglia
+        h.append(f'<path d="M19.2 16.6q3.3 1.3 6.6 0" fill="none" stroke="{rif}" stroke-width="1.5" stroke-linecap="round"/>')
+    if t in FACCE:
+        h.append(faccia(*FACCE[t], col == "b", lin))
+    if t == "N":  # occhio da cartone
+        h.append(f'<circle cx="14.4" cy="15.9" r="1.45" fill="#fff" stroke="{lin}" stroke-width=".6"/><circle cx="14" cy="15.6" r=".75" fill="#151515"/>')
+    if t == "K":  # fascia da capitano
+        h.append(f'<circle cx="22.5" cy="33.3" r="2.6" fill="{rif}" stroke="{lin}" stroke-width=".9"/>'
+                 f'<text x="22.5" y="34.75" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="4" text-anchor="middle" fill="{fondo if fondo != rif else lin}">C</text>')
+    h.append("</svg>")
+    return "".join(h)
+
+
+TESTE_C = TESTE
 
 
 def testa(t, c, lin):
@@ -41,63 +104,73 @@ def testa(t, c, lin):
     k = k0 + ' stroke-width="1.6"'
     if t == "K":  # corona con croce
         return (f'<path d="M22.5 10.4V3.6M19.9 6h5.2" stroke="{lin}" stroke-width="2.6" stroke-linecap="round"/><path d="M22.5 10.4V3.6M19.9 6h5.2" stroke="{c}" stroke-width="1.1" stroke-linecap="round"/>'
-                f'<path d="M15.2 21.2 14 11.6l4.4 3.8 4.1-5.2 4.1 5.2 4.4-3.8-1.2 9.6z" {k}/><path d="M15.4 18.6h14.2" stroke="{lin}" stroke-width="1"/>')
+                f'<path d="M16 21.6 14.6 11.6l4.2 3.8 3.7-5.2 3.7 5.2 4.2-3.8-1.4 10z" {k}/><path d="M16.1 18.8h12.8" stroke="{lin}" stroke-width="1"/>')
     if t == "Q":  # diadema a punte con le perle
-        pts = ((13.4, 10.6), (18.6, 8.4), (22.5, 7.6), (26.4, 8.4), (31.6, 10.6))
-        return (f'<path d="M15.6 21.4 13.4 10.6l4 5 1.2-7.2 2.6 6.6 1.3-7.4 1.3 7.4 2.6-6.6 1.2 7.2 4-5-2.2 10.8z" {k}/>'
-                + "".join(f'<circle cx="{x}" cy="{y}" r="1.55" {k0} stroke-width="1.1"/>' for x, y in pts)
-                + f'<path d="M15.7 18.9h13.6" stroke="{lin}" stroke-width="1"/>')
+        pts = ((14.2, 10.8), (18.8, 8.6), (22.5, 7.8), (26.2, 8.6), (30.8, 10.8))
+        return (f'<path d="M16.2 21.6 14.2 10.8l3.8 5 1-7.2 2.4 6.6 1.1-7.4 1.1 7.4 2.4-6.6 1 7.2 3.8-5-2 10.8z" {k}/>'
+                + "".join(f'<circle cx="{x}" cy="{y}" r="1.5" {k0} stroke-width="1.1"/>' for x, y in pts)
+                + f'<path d="M16.4 19.1h12.2" stroke="{lin}" stroke-width="1"/>')
     if t == "R":  # merli
-        return f'<path d="M14.6 21.8V9.4h3.3v2.8h2.9V9.4h3.4v2.8h2.9V9.4h3.3v12.4z" {k}/><path d="M14.8 15.6h15.4" stroke="{lin}" stroke-width="1"/>'
+        return f'<path d="M15.4 21.8V10h3.1v2.8h2.6V10h2.8v2.8h2.6V10h3.1v11.8z" {k}/><path d="M15.6 15.8h13.8" stroke="{lin}" stroke-width="1"/>'
     if t == "B":  # mitra con il taglio e la pallina
-        return (f'<path d="M17.2 22.8q-1.6-8.4 5.3-14.4 6.9 6 5.3 14.4z" {k}/><circle cx="22.5" cy="7" r="1.7" {k0} stroke-width="1.2"/>'
-                f'<path d="M24.8 11.6l-3.8 4.6" stroke="{lin}" stroke-width="1.5" stroke-linecap="round"/>')
+        return (f'<path d="M17.6 22q-1.5-8 4.9-13.6 6.4 5.6 4.9 13.6z" {k}/><circle cx="22.5" cy="6.9" r="1.6" {k0} stroke-width="1.2"/>'
+                f'<path d="M24.6 11.6l-3.6 4.4" stroke="{lin}" stroke-width="1.5" stroke-linecap="round"/>')
     if t == "P":  # testa tonda con gli occhi
-        return (f'<circle cx="22.5" cy="18.6" r="6.4" {k}/>'
-                f'<g fill="#fff" stroke="{lin}" stroke-width=".6"><circle cx="20.2" cy="18.4" r="1.55"/><circle cx="24.8" cy="18.4" r="1.55"/></g>'
-                f'<g fill="#151515"><circle cx="19.8" cy="18" r=".8"/><circle cx="24.4" cy="18" r=".8"/></g>')
+        return (f'<circle cx="22.5" cy="16.2" r="6.2" {k}/>'
+                f'<g fill="#fff" stroke="{lin}" stroke-width=".6"><circle cx="20.3" cy="16" r="1.5"/><circle cx="24.7" cy="16" r="1.5"/></g>'
+                f'<g fill="#151515"><circle cx="19.9" cy="15.6" r=".78"/><circle cx="24.3" cy="15.6" r=".78"/></g>')
     return ""
 
 
-def cavallo(c, lin):
-    """testa del Cavallo Classico (Colin M.L. Burnett) con il collo, tagliata dove comincia la maglia, e occhio da cartone"""
-    collo = "M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"
-    muso = "M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"
-    return (f'<defs><clipPath id="nt"><rect width="45" height="27.6"/></clipPath></defs>'
-            f'<g clip-path="url(#nt)" fill="{c}" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"><path d="{collo}"/><path d="{muso}"/></g>'
-            f'<circle cx="9" cy="25.5" r=".6" fill="{lin}"/>'
-            f'<circle cx="14.4" cy="15.9" r="1.6" fill="#fff" stroke="{lin}" stroke-width=".6"/><circle cx="14" cy="15.6" r=".85" fill="#151515"/>')
+# (spalle, vita) del busto; il collo parte da y 23 (Pedone 23.6)
+BUSTI = {"K": (9, 6.6), "Q": (8.7, 6.4), "R": (8.7, 6.8), "B": (8, 6), "P": (7.4, 5.6)}
 
 
-def pezzo(t, kit, col):
+def figura(t, kit, col):
+    """pezzo «vestito»: testa del pezzo, collo, busto con la maglia indossata (scollo a V, maniche corte con le braccia), base"""
     fondo, righe, lr, rif, lin = kit
     c = TESTE[col]
-    cx, T, w = BUSTO[t]
-    m = maglietta(cx, T, w)
+    cx = 22.5
+    T = 23.6 if t == "P" else 23
+    S, W = BUSTI[t]
+    H = 37  # orlo della maglia
+    busto = (f"M{cx - 2.8} {T}Q{cx - S + .6} {T - .1} {cx - S} {T + 3.2}L{cx - S + .5} {T + 8.6}Q{cx - W + .2} {H - 4} {cx - W - 1.2} {H}"
+             f"H{cx + W + 1.2}Q{cx + W - .2} {H - 4} {cx + S - .5} {T + 8.6}L{cx + S} {T + 3.2}Q{cx + S - .6} {T - .1} {cx + 2.8} {T}z")
     h = ['<svg xmlns="http://www.w3.org/2000/svg" style="color-scheme:light only" width="45" height="45" viewBox="0 0 45 45"><defs>',
-         f'<clipPath id="m"><path d="{m}"/></clipPath>',
+         f'<clipPath id="m"><path d="{busto}"/></clipPath>',
          '<linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>'
-         '<stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>']
-    # base
-    h.append(f'<path d="M11.6 40.2h21.8q1.8 0 1.8 1.6v1.2H9.8v-1.2q0-1.6 1.8-1.6z" fill="{c}" stroke="{lin}" stroke-width="1.5" stroke-linejoin="round"/>')
-    if t == "N":
-        h.append(cavallo(c, lin))
-    # maglietta: colore, righe sottili, luce, contorno, colletto e polsini nel colore delle rifiniture
-    h.append(f'<path d="{m}" fill="{fondo}"/>')
+         '<stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>']
+    # base: anello e zoccolo
+    h.append(f'<path d="M{cx - W - 1.6} {H - .4}h{2 * W + 3.2}l.9 2.2H{cx - W - 2.5}z" fill="{c}" stroke="{lin}" stroke-width="1.4" stroke-linejoin="round"/>')
+    h.append(f'<path d="M11.4 39.4h22.2q1.9 0 1.9 1.7v1.5H9.5v-1.5q0-1.7 1.9-1.7z" fill="{c}" stroke="{lin}" stroke-width="1.5" stroke-linejoin="round"/>')
+    # collo
+    h.append(f'<rect x="{cx - 2.3}" y="{T - 3}" width="4.6" height="4.4" fill="{c}" stroke="{lin}" stroke-width="1.3"/>')
+    # busto: maglia
+    h.append(f'<path d="{busto}" fill="{fondo}"/>')
     if righe:
-        h.append(f'<g clip-path="url(#m)" fill="{righe}" opacity=".92">' + "".join(f'<rect x="{cx + k * 4.4 - lr / 2:.2f}" y="{T}" width="{lr}" height="{41 - T:.1f}"/>' for k in range(-3, 4)) + "</g>")
+        h.append(f'<g clip-path="url(#m)" fill="{righe}" opacity=".92">' + "".join(f'<rect x="{cx + k * 4.2 - lr / 2:.2f}" y="{T}" width="{lr}" height="{H - T}"/>' for k in range(-3, 4)) + "</g>")
+    # pieghe leggere della stoffa
+    h.append(f'<g clip-path="url(#m)" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".7" stroke-linecap="round">'
+             f'<path d="M{cx - W + 1.4} {H - 1}q1.6-3 1-6.4M{cx + W - 1.4} {H - 1}q-1.6-3-1-6.4M{cx - 1.6} {H - .6}q.6-2 1.8-2.8"/></g>')
+    # braccia che escono dalle maniche, lungo i fianchi
+    for s in (-1, 1):
+        x0 = cx + s * (S - .2)
+        x1 = cx + s * (W + .6)
+        braccio = f"M{x0:.2f} {T + 6.4}Q{x0 + s * .5:.2f} {T + 10} {x1 + s * .9:.2f} {T + 12.4}Q{x1 - s * 1.4:.2f} {T + 12.8} {x1 - s * 1.6:.2f} {T + 11.4}Q{x0 - s * 2.4:.2f} {T + 9.6} {x0 - s * 2.6:.2f} {T + 6.6}z"
+        h.append(f'<path d="{braccio}" fill="{c}" stroke="{lin}" stroke-width="1.1" stroke-linejoin="round"/>')
+        # polsino della manica
+        h.append(f'<path d="M{x0 + s * .3:.2f} {T + 6}L{x0 - s * 2.9:.2f} {T + 6.3}" stroke="{rif}" stroke-width="1.5" stroke-linecap="round"/>')
+        # cucitura della spalla
+        h.append(f'<path d="M{cx + s * (S - 3.4):.2f} {T + .9}Q{cx + s * (S - 3.4):.2f} {T + 4} {x0 - s * 2.6:.2f} {T + 6}" fill="none" stroke="{lin}" stroke-opacity=".45" stroke-width=".7"/>')
     h.append(f'<rect width="45" height="45" fill="url(#v)" clip-path="url(#m)"/>')
-    h.append(f'<path d="{m}" fill="none" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"/>')
-    n = w * .42
-    h.append(f'<path d="M{cx - n + .3:.2f} {T + .4:.2f}Q{cx} {T + 3.2:.2f} {cx + n - .3:.2f} {T + .4:.2f}" fill="none" stroke="{rif}" stroke-width="1.6" stroke-linecap="round"/>')
-    h.append(f'<path d="M{cx - w - 3:.2f} {T + 5:.2f}l1.5 1.7M{cx + w + 3:.2f} {T + 5:.2f}l-1.5 1.7" stroke="{rif}" stroke-width="1.3" stroke-linecap="round"/>')
-    if t == "K":  # fascia da capitano sulla manica
-        h.append(f'<path d="M{cx - w - 2.4:.2f} {T + 3.7:.2f}l1.9 2.2" stroke="{rif}" stroke-width="2.2"/><path d="M{cx - w - 2.4:.2f} {T + 3.7:.2f}l1.9 2.2" stroke="{fondo if fondo != rif else lin}" stroke-width=".5"/>')
-    if t == "R":  # la Torre è una porta: rete leggera sul petto
-        h.append(f'<g clip-path="url(#m)" stroke="{rif}" stroke-width=".5" opacity=".75">' + "".join(f'<path d="M{x} {T + 3}V40"/>' for x in (17.3, 20.8, 24.2, 27.7))
-                 + "".join(f'<path d="M14 {y}H31"/>' for y in (28, 31.5, 35)) + "</g>")
-    if t != "N":
-        h.append(testa(t, c, lin))
+    h.append(f'<path d="{busto}" fill="none" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"/>')
+    # scollo a V con il bordino
+    h.append(f'<path d="M{cx - 2.8} {T + .1}L{cx} {T + 3.6}L{cx + 2.8} {T + .1}z" fill="{c}"/>'
+             f'<path d="M{cx - 3.3} {T}L{cx} {T + 4}L{cx + 3.3} {T}" fill="none" stroke="{rif}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>')
+    if t == "R" and not righe:  # la Torre è una porta: rete leggera sulla maglia (non sulle righe)
+        h.append(f'<g clip-path="url(#m)" stroke="{rif}" stroke-width=".45" opacity=".7">' + "".join(f'<path d="M{x} {T + 4}V{H}"/>' for x in (19.3, 22.5, 25.7))
+                 + "".join(f'<path d="M15 {y}H30"/>' for y in (29.5, 32.5)) + "</g>")
+    h.append(testa(t, c, lin))
     h.append("</svg>")
     return "".join(h)
 
@@ -106,5 +179,5 @@ for sq, lati in SQUADRE.items():
     os.makedirs(os.path.join(OUT, sq), exist_ok=True)
     for col, kit in zip("wb", lati):
         for t in "KQRBNP":
-            open(os.path.join(OUT, sq, f"{col}{t}.svg"), "w").write(pezzo(t, kit, col))
+            open(os.path.join(OUT, sq, f"{col}{t}.svg"), "w").write(classico(t, kit, col) if t == "N" else figura(t, kit, col))
 print("ok")
