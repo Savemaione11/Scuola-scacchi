@@ -268,6 +268,31 @@ a.on .ni,a:hover .ni{opacity:1}
    Le schermate con scacchiera (lezione, puzzle, partita) si dimensionano sull'altezza della finestra:
    la scacchiera si adatta e, se il testo è lungo, scorre solo la colonna di destra.
    --lt (distanza dall'alto della scacchiera) la misura main.js. */
+/* Lezione della Scuola su PC (.lesson.sl): tutto in una schermata, senza barra di scorrimento.
+   Al posto dei dieci pulsanti dei passi c'è la barra con il menu «Passi» (come sul telefono);
+   --bd (scacchiera) e --lk (scala del testo a destra) li sceglie adatta() in scuola/lesson.js
+   provando il passo con il testo più lungo che può comparire (riscontro, commento, «Avanti»). */
+@media (min-width:901px){
+  .lesson.sl .steps{display:none}
+  .lesson.sl .stp-mini{display:block;margin:0}
+  .lesson.sl .stp-bar{margin-bottom:6px}
+  .lesson.sl .stp-row .mnu-b{min-height:34px}
+  .lesson.sl>.sidecol{gap:12px;max-height:none;overflow:visible;padding:0;
+    --fs-s:calc(14px*var(--k)*var(--lk,1));--fs-m:calc(16px*var(--k)*var(--lk,1));--fs-l:calc(18px*var(--k)*var(--lk,1))}
+  .lesson.sl>.sidecol.trabocca{overflow-y:auto;max-height:var(--sh);padding-right:6px}
+  .lesson.sl .panel{padding:calc(18px*var(--lk,1)) 22px}
+  .lesson.sl .panel>.kind{display:none}
+  .lesson.sl .panel h2{margin:0 0 calc(8px*var(--lk,1))}
+  .lesson.sl .panel p{margin:0 0 calc(10px*var(--lk,1));max-width:none}
+  .lesson.sl .panel .fb{margin-top:calc(10px*var(--lk,1));padding:calc(10px*var(--lk,1)) 16px}
+  .lesson.sl .panel .actions{margin-top:calc(12px*var(--lk,1))}
+  .lesson.sl .panel .actions:empty,.lesson.sl .panel #fb:empty{display:none}
+  .lesson.sl .moves{margin:calc(8px*var(--lk,1)) 0;line-height:1.75}
+  .lesson.sl .comment{padding:calc(10px*var(--lk,1)) 16px}
+  .lesson.sl .mc{gap:6px}
+  .lesson.sl .mc button{min-height:calc(40px*var(--lk,1));padding:6px 14px}
+  .lesson.sl .btn{min-height:calc(40px*var(--lk,1))}
+}
 @media (min-width:901px){
   .lesson{--bd:min(640px,max(340px,calc(100dvh - var(--lt,150px) - 24px - 64px)));grid-template-columns:var(--bd) minmax(0,1fr);gap:32px;align-items:start}
   .lesson .boardbox{width:var(--bd);max-width:var(--bd)}
@@ -336,6 +361,9 @@ details.info>div p:last-child{margin:0}
 @media (max-width:900px){
   .lesson .steps{display:none}
   .stp-mini{display:block;margin:0 0 var(--sp-3)}
+}
+/* le stesse regole valgono per la lezione della Scuola su PC (.lesson.sl), dove la barra sostituisce l'elenco dei dieci passi */
+@media all{
   .stp-bar{display:flex;gap:4px;margin-bottom:var(--sp-2)}
   .stp-bar i{flex:1;height:6px;border-radius:3px;background:var(--surface-2)}
   .stp-bar i.ok{background:var(--ok)}
