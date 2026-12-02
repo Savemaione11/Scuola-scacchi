@@ -177,6 +177,33 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
   html body .og-pp-l .og-min{display:none}
   html body .og-pp-l a.fatto .og-min{display:inline;font-size:13px}
 }
+/* Oggi sul telefono riempie lo schermo (Saverio 02/12 sera: «la sezione oggi da cellulare non riempie la pagina»).
+   Lo spazio che avanza va prima al puzzle del giorno, la cui scacchiera cresce finché accanto resta posto per
+   titolo e tasto; quello che avanza ancora si divide fra il piano di oggi e i punti deboli, le cui righe si allargano
+   (come su PC), così in fondo non resta vuoto e la pagina non scorre. */
+@media (max-width:640px){
+  html body .og-puz{flex:50 1 0;max-height:calc(max((100vw - 62px)*.5,100vw - 62px - 150px) + 22px)}
+  html body .og-puz .og-pzb{width:min(100cqh,max(50cqw,100cqw - 150px))!important}
+  html body .og-piano,html body .og-pp{flex:1 1 auto;display:flex!important;flex-direction:column}
+  html body .og-lista,html body .og-pp-g,html body .og-pp-c,html body .og-pp .og-pp-l{flex:1 1 auto}
+  html body .og-lista{display:flex;flex-direction:column}
+  html body .og-lista li,html body .og-pp .og-pp-l li{flex:1 1 auto;display:flex}
+  html body .og-lista li>a,html body .og-pp .og-pp-l li>a{flex:1 1 auto;align-items:center!important}
+  html body .og-pp-g{align-items:stretch!important}
+  /* senza punti deboli c'è più spazio: titolo e tasto in alto, sotto la mossa e la difficoltà, poi la scacchiera
+     larga quanto il riquadro se l'altezza lo permette (sui telefoni stretti resta la scacchiera accanto al testo) */
+}
+@media (min-width:341px) and (max-width:640px){
+  html body .og:not(:has(>.og-pp)) .og-puz{max-height:calc(100vw - 62px + 88px);grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr);column-gap:10px!important}
+  html body .og:not(:has(>.og-pp)) .og-puz .og-pzt{display:contents}
+  html body .og:not(:has(>.og-pp)) .og-puz>.og-pzh{grid-column:1/4;grid-row:1;align-self:center}
+  html body .og:not(:has(>.og-pp)) .og-puz .og-pzt .btn{grid-column:4;grid-row:1;margin:0!important;align-self:center}
+  html body .og:not(:has(>.og-pp)) .og-puz #hmPm{grid-column:1;grid-row:2;margin:0;white-space:nowrap}
+  html body .og:not(:has(>.og-pp)) .og-puz .og-pzn{grid-column:2;grid-row:2;margin:0;white-space:nowrap}
+  html body .og:not(:has(>.og-pp)) .og-puz .og-pzl{grid-column:3/5;grid-row:2;align-self:center;flex-wrap:nowrap;margin:0!important}
+  html body .og:not(:has(>.og-pp)) .og-puz .og-pzx{display:none!important}
+  html body .og:not(:has(>.og-pp)) .og-puz .og-pzb{grid-column:1/-1;grid-row:4;justify-self:center;width:min(100cqw,100cqh - 66px)!important}
+}
 /* telefoni molto stretti (320): il titolo del puzzle va su due righe, il riquadro si allunga quanto serve */
 @media (max-width:340px){
   html body .og-puz{min-height:170px}
@@ -226,3 +253,25 @@ html body .gioca>.g-modo{display:none}
   html body .gioca :is(#nuova,#amico)>.actions{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:2;margin-top:6px;padding:8px 0;background:var(--bg)}
 }
 @media (max-width:360px){html body .gioca :is(#nuova,#amico) .riga .chip{padding:0 11px}}
+/* Offline e Online allineati (Saverio 02/12 sera): «offline e online le scritte non sono allineate».
+   Stesso ordine nelle due voci (campo proprio, Il tuo colore, Tempo, campo proprio), stessa partenza in alto,
+   stessa distanza fra colori, niente spazio dei messaggi d'errore vuoti e tasto principale nello stesso punto,
+   appena sopra la barra in basso. */
+@media (max-width:860px){
+  html body .gioca>details#amico{margin-top:0!important}
+  html body .gioca :is(#nuova,#amico) .errore-msg:empty{display:none}
+  html body .gioca #amico #a-col{gap:6px;flex-wrap:nowrap}
+  /* campi a scelta e campi da scrivere della stessa altezza, così le righe sotto partono allo stesso punto */
+  html body .gioca :is(#nuova,#amico) :is(.mnu.sel>.mnu-b,input[type=text]){height:42px;min-height:42px;box-sizing:border-box}
+}
+/* su PC le due colonne: stessi campi alla stessa altezza (campo da scrivere alto come la tendina) */
+@media (min-width:861px){
+  html body .gioca #amico :is(input[type=text],#a-entra){height:38px;min-height:38px;box-sizing:border-box}
+  html body .gioca #amico .errore-msg:empty{display:none}
+  html body .gioca #nuova .g-colpart .riga{margin-bottom:0}
+  html body .gioca #amico .a-codice{margin:0}
+}
+@media (max-width:640px){
+  html body:not(.focus) .gioca :is(#nuova,#amico)>.actions{position:fixed;left:var(--g-lato,16px);right:var(--g-lato,16px);bottom:calc(64px + env(safe-area-inset-bottom));margin:0;padding:8px 0;background:var(--bg)}
+  html body:not(.focus) .gioca :is(#nuova,#amico){padding-bottom:58px!important}
+}

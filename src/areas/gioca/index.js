@@ -137,11 +137,11 @@ function menu(rich = null) {
         <div id="fenbox"></div>
         <div class="g-colpart"><div><div class="etich">Il tuo colore</div>
         <div class="riga" id="col">${[["r", "A caso"], ["w", "Bianco"], ["b", "Nero"]].map(([v, n]) => `<button class="chip${sc.colore === v ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div></div><div id="partenza"></div></div>
+        <div class="etich">Tempo</div>
+        ${scelta("tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), sc.tempo)}
         <div class="etich">Avversario</div>
         ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: `${a.nome} · ~${a.elo}`, d: a.d, gruppo: a.gruppo })), sc.opp)}
         <p class="nota" id="oppd"></p>
-        <div class="etich">Tempo</div>
-        ${scelta("tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), sc.tempo)}
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
     </div>
