@@ -26,14 +26,14 @@ export const NOMI_FASI = { apertura: 'Apertura', mediogioco: 'Mediogioco', final
 
 // Il consiglio del maestro per ogni tipo di errore
 const CONSIGLI = {
-  'pezzo-in-presa': 'Prima di lasciare la mossa fai il controllo di sicurezza: che cosa attacca l’avversario? Che cosa resta senza difesa dopo la mia mossa?',
-  forchetta: 'Quando il Re e un pezzo grosso stanno a un salto di cavallo dalla stessa casa, guarda se un cavallo nemico può arrivarci. Lo stesso vale per i pedoni e la Donna.',
-  inchiodatura: 'Non lasciare un pezzo davanti al Re o alla Donna sulla linea di un alfiere o di una torre avversaria: è il bersaglio preferito delle inchiodature.',
-  scoperta: 'Controlla i pezzi avversari allineati con il tuo Re o la tua Donna: se quello in mezzo si sposta, la linea si apre.',
-  matto: 'A ogni mossa guarda prima gli scacchi e le catture che l’avversario può fare contro il tuo Re. Una casa di fuga per il Re vale spesso più di un pedone.',
-  'scambio-sfavorevole': 'Prima di uno scambio conta: chi prende per ultimo e quanto vale ciò che dai rispetto a ciò che ricevi?',
-  finale: 'Nel finale il Re diventa un pezzo d’attacco: portalo al centro presto e conta le mosse prima di correre con i pedoni.',
-  posizionale: 'Quando non ci sono tattiche, chiediti qual è il tuo pezzo peggiore e come migliorarlo, e che cosa vuole fare l’avversario.',
+  'pezzo-in-presa': 'Prima di muovere: che cosa attacca l’avversario? Che cosa lasci senza difesa?',
+  forchetta: 'Re e pezzi grossi a un salto di cavallo dalla stessa casa? Guarda dove può arrivare il cavallo nemico.',
+  inchiodatura: 'Mai un pezzo davanti a Re o Donna sulla linea di un alfiere o di una torre nemica.',
+  scoperta: 'Occhio ai pezzi nemici allineati con il tuo Re o la tua Donna: se quello in mezzo si sposta, la linea si apre.',
+  matto: 'A ogni mossa guarda prima scacchi e catture contro il tuo Re. Una casa di fuga vale più di un pedone.',
+  'scambio-sfavorevole': 'Prima di cambiare conta: chi prende per ultimo e quanto vale quello che dai?',
+  finale: 'Nel finale il Re attacca: portalo al centro presto e conta le mosse prima di spingere i pedoni.',
+  posizionale: 'Senza tattiche: migliora il tuo pezzo peggiore e chiediti che cosa vuole l’avversario.',
 };
 const LEZIONI = {
   'pezzo-in-presa': ['valore-pezzi', 'Valore dei pezzi'], forchetta: ['doppio-attacco', 'Il doppio attacco'],
@@ -65,14 +65,14 @@ export function parere(rev, mio, risultato) {
   // momenti chiave: i tuoi errori più pesanti, le occasioni mancate dopo un errore avversario
   const errori = miei.filter((p) => GRAVI.includes(p.classe)).sort((a, b) => b.perdita - a.perdita).slice(0, 3);
   for (const p of errori) {
-    const t = ETICHETTE_TEMI[p.tema] && !['generico'].includes(p.tema) ? ` (${ETICHETTE_TEMI[p.tema].toLowerCase()})` : '';
-    out.momenti.push({ i: p.i, tipo: 'errore', titolo: `${num(p)} ${it(p.san)}`, testo: `${p.classe === 'grave' ? 'Svista' : 'Errore'}${t}: la probabilità di vincere passa dal ${Math.round(p.pPrima * 100)}% al ${Math.round(p.pDopo * 100)}%.` });
+    const t = ETICHETTE_TEMI[p.tema] && !['generico'].includes(p.tema) ? ` · ${ETICHETTE_TEMI[p.tema].toLowerCase()}` : '';
+    out.momenti.push({ i: p.i, tipo: 'errore', titolo: `${num(p)} ${it(p.san)}`, testo: `${p.classe === 'grave' ? 'Svista' : 'Errore'}${t} · vittoria ${Math.round(p.pPrima * 100)}% → ${Math.round(p.pDopo * 100)}%` });
   }
   for (const q of loro) {
     if (q.perdita < 0.2) continue;
     const r = rev.plies[q.i + 1];
     if (!r || r.col !== col || r.perdita < 0.1 || out.momenti.some((m) => m.i === r.i)) continue;
-    out.momenti.push({ i: r.i, tipo: 'mancata', titolo: `${num(r)} ${it(r.san)}`, testo: `Occasione mancata: l’avversario aveva appena sbagliato con ${it(q.san)}, ma la risposta non ne approfitta.` });
+    out.momenti.push({ i: r.i, tipo: 'mancata', titolo: `${num(r)} ${it(r.san)}`, testo: `Occasione mancata dopo ${it(q.san)}` });
     if (out.momenti.filter((m) => m.tipo === 'mancata').length >= 2) break;
   }
   out.momenti.sort((a, b) => a.i - b.i);
@@ -82,14 +82,8 @@ export function parere(rev, mio, risultato) {
   const nErr = miei.filter((p) => GRAVI.includes(p.classe)).length;
   // la precisione media premia le partite lunghe e tranquille: gli errori seri pesano di più nel giudizio
   const voto = prec - 4 * nErr - 6 * miei.filter((p) => p.classe === 'grave').length;
-  const apertura = voto >= 88 ? 'Partita giocata con grande precisione' : voto >= 76 ? 'Una partita solida' : voto >= 60 ? 'Una partita con alti e bassi' : 'Una partita difficile';
-  out.verdetto.push(`${apertura}: precisione ${prec}%, ${nErr ? `${nErr} ${nErr === 1 ? 'errore serio' : 'errori seri'}` : 'nessun errore serio'}.`);
-  if (out.fasi.length >= 2) {
-    const ord = [...out.fasi].sort((a, b) => b.prec - a.prec);
-    const [mx, mn] = [ord[0], ord[ord.length - 1]];
-    if (mx.prec - mn.prec >= 8) out.verdetto.push(`Il punto forte è stato ${mx.nome === 'Apertura' ? 'l’apertura' : mx.nome === 'Finale' ? 'il finale' : 'il mediogioco'} (${mx.prec}%); il calo arriva ${mn.nome === 'Apertura' ? 'nell’apertura' : mn.nome === 'Finale' ? 'nel finale' : 'nel mediogioco'} (${mn.prec}%).`);
-    else out.verdetto.push('Il livello è rimasto simile in tutte le fasi della partita.');
-  }
+  // il giudizio in una parola: precisione ed errori sono già in vista nella testata della revisione
+  out.verdetto.push(voto >= 88 ? 'Precisione da maestro.' : voto >= 76 ? 'Partita solida.' : voto >= 60 ? 'Alti e bassi.' : 'Partita difficile.');
   // vantaggio non concretizzato o partita salvata
   const v = rev.valori.map((x) => (col === 'w' ? x : 1 - x));
   const vinta = (risultato === '1-0' && col === 'w') || (risultato === '0-1' && col === 'b');
@@ -97,18 +91,18 @@ export function parere(rev, mio, risultato) {
   const iMax = v.indexOf(Math.max(...v));
   if (mio && v[iMax] >= 0.85 && !vinta && risultato !== '*') {
     const p = rev.plies[Math.max(0, iMax - 1)];
-    out.verdetto.push(`Dopo ${num(p)} ${it(p.san)} eri in vantaggio decisivo ma la partita non è finita a tuo favore: vale la pena allenarsi a convertire il vantaggio.`);
-    out.consiglio = { testo: 'Quando sei in vantaggio, semplifica: scambia i pezzi (non i pedoni), togli all’avversario il controgioco e solo dopo vai a vincere.', lezione: ['conversione-vantaggio', 'Convertire il vantaggio'] };
+    out.verdetto.push(`Dopo ${num(p)} ${it(p.san)} eri in vantaggio decisivo: vittoria sfumata.`);
+    out.consiglio = { testo: 'In vantaggio semplifica: cambia i pezzi, non i pedoni, togli il controgioco e poi vinci.', lezione: ['conversione-vantaggio', 'Convertire il vantaggio'] };
   } else if (mio && Math.min(...v) <= 0.15 && !persa && risultato !== '*') {
-    out.verdetto.push(vinta ? 'Eri in una posizione persa e l’hai ribaltata: lottare fino in fondo paga.' : 'Eri in una posizione persa e ti sei salvato con la patta: lottare fino in fondo paga.');
+    out.verdetto.push(vinta ? 'Da persa a vinta: gran rimonta.' : 'Da persa a patta: bel salvataggio.');
   }
   if (!out.consiglio) {
     const conta = new Map();
     for (const p of miei) if (GRAVI.includes(p.classe) && CONSIGLI[p.tema]) conta.set(p.tema, (conta.get(p.tema) || 0) + 1);
     const top = [...conta].sort((a, b) => b[1] - a[1])[0];
     if (top) out.consiglio = { testo: CONSIGLI[top[0]], lezione: LEZIONI[top[0]] || null };
-    else if (out.fasi.find((f) => f.id === 'apertura' && f.prec < 75)) out.consiglio = { testo: 'L’apertura è il punto da curare: sviluppa i pezzi verso il centro, arrocca presto e non muovere due volte lo stesso pezzo senza motivo.', lezione: ['sviluppo-centro', 'Sviluppo e centro'] };
-    else if (!nErr) out.consiglio = { testo: 'Nessun errore serio: è il momento di provare un avversario un po’ più forte.', lezione: null };
+    else if (out.fasi.find((f) => f.id === 'apertura' && f.prec < 75)) out.consiglio = { testo: 'Sviluppa i pezzi verso il centro, arrocca presto e non muovere due volte lo stesso pezzo.', lezione: ['sviluppo-centro', 'Sviluppo e centro'] };
+    else if (!nErr) out.consiglio = { testo: 'Nessun errore serio: prova un avversario più forte.', lezione: null };
   }
   return out;
 }
@@ -120,9 +114,9 @@ export function parereHtml(P, esc, disponibile = () => true) {
   const momenti = P.momenti.map((m) => `<button type="button" class="ms-mom ${m.tipo}" data-vai="${m.i}"><b>${esc(m.titolo)}</b><span>${esc(m.testo)}</span></button>`).join('');
   const l = P.consiglio?.lezione && disponibile(P.consiglio.lezione[0]) ? ` <a class="lnk" href="#scuola/${P.consiglio.lezione[0]}">Lezione: ${esc(P.consiglio.lezione[1])}</a>` : '';
   return `<details class="ms" open><summary>Il parere del maestro</summary>
-    ${P.verdetto.map((x) => `<p>${esc(x)}</p>`).join('')}
+    ${P.verdetto.map((x, i) => `<p${i ? '' : ' class="ms-verd"'}>${esc(x)}</p>`).join('')}
     ${P.fasi.length > 1 ? `<div class="ms-fasi">${fasi}</div>` : ''}
     ${momenti ? `<div class="ms-etich">Momenti chiave</div><div class="ms-moms">${momenti}</div>` : ''}
-    ${P.consiglio ? `<p class="ms-cons"><b>Per la prossima partita.</b> ${esc(P.consiglio.testo)}${l}</p>` : ''}
+    ${P.consiglio ? `<p class="ms-cons"><b>Prossima volta:</b> ${esc(P.consiglio.testo)}${l}</p>` : ''}
   </details>`;
 }

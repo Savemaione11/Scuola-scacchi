@@ -3,6 +3,7 @@ import { logoOrigine } from "../../core/loghi.js";
 import "./gioca.css";
 import { Chess } from "chess.js";
 import { Board } from "../../core/board.js";
+import { Sound } from "../../core/sound.js";
 import { store } from "../../core/store.js";
 import { it } from "../../core/notation.js";
 import { Motore, winProb } from "./engine.js";
@@ -12,7 +13,7 @@ import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } 
 import { rivedi, temiRicorrenti, CLASSI, classifica, comprimi } from "./review.js";
 import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
-import { leggiPgn, leggiPgnMulti, daLichess, daChessCom, esportaPgn, scaricaFile } from "./importa.js";
+import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { avviso } from "../../core/avviso.js";
@@ -97,7 +98,7 @@ export function mountRevisione(root, ctx) {
 /* «Indietro» da una revisione o da una posizione da studiare: si torna alla pagina da cui si è partiti */
 const tornaMenu = () => (area === "revisione" ? menuRevisione() : menu());
 const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
-export function unmount() { togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+export function unmount() { togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
@@ -213,11 +214,9 @@ function menuRevisione(importa = false) {
     <div class="rev-col">
       <details class="panel" id="importa"${importa ? " open" : ""}>
         <summary>Analizza un'altra partita</summary>
-        <div class="grid2" style="margin-top:0">
-          <div><div class="etich" style="margin-top:0">${logoOrigine("Lichess")}Da Lichess</div><div class="riga"><input type="text" id="u-li" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.lichess", ""))}"><button class="btn" id="b-li">Cerca</button></div></div>
-          <div><div class="etich" style="margin-top:0">${logoOrigine("Chess.com")}Da Chess.com</div><div class="riga"><input type="text" id="u-cc" placeholder="nome utente" autocomplete="off" value="${esc(store.get("gioca.utente.chesscom", ""))}"><button class="btn" id="b-cc">Cerca</button></div></div>
-        </div>
-        <div class="etich">Oppure un PGN: incollalo qui o apri un file (anche con molte partite)</div>
+        <form class="riga g-acc" id="f-acc" autocomplete="off"><select id="u-sito" aria-label="Sito"><option value="lichess">Lichess</option><option value="chesscom">Chess.com</option></select><input type="text" id="u-nome" placeholder="nome utente" aria-label="Nome utente" spellcheck="false" autocapitalize="off"><button class="btn" id="b-acc">Cerca</button></form>
+        <p class="errore-msg" id="err-acc" role="alert"></p>
+        <div class="etich">Oppure un PGN</div>
         <textarea id="pgn" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
         <div class="actions"><button class="btn" id="b-pgn">Leggi il PGN</button><label class="btn g-file">Apri un file PGN<input type="file" id="f-pgn" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label></div>
         <p class="errore-msg" id="err" role="alert"></p>
@@ -248,8 +247,7 @@ function menuRevisione(importa = false) {
     if (f.size > 5e6) { $("#err").textContent = "Il file è troppo grande: dividilo in file più piccoli."; return; }
     mostraPgn(await f.text());
   });
-  $("#b-li").onclick = () => cerca("lichess");
-  $("#b-cc").onclick = () => cerca("chesscom");
+  $("#f-acc").onsubmit = (e) => { e.preventDefault(); cercaAccount($("#u-sito").value, $("#u-nome").value); };
   $("#b-pgn").onclick = () => mostraPgn($("#pgn").value);
 }
 
@@ -318,17 +316,18 @@ function legaTuePartite() {
 }
 function voce(p) {
   const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${logoOrigine(p.origine)}${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">${rev ? "Riapri" : "Rivedi"}</button></div>`;
+  return `<div class="voce"><div><b>${logoOrigine(p.origine)}${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")}${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">Rivedi</button></div>`;
 }
 function rigaTema({ tema, n }, quando = "nelle ultime partite") {
   const l = lezionePerTema(tema);
   const link = l ? [l.href && `<a class="lnk" href="${l.href}">Lezione: ${esc(l.titolo)}</a>`, l.puzzle && `<a class="lnk" href="${l.puzzle}">Esercizi</a>`].filter(Boolean).join(" · ") : "";
-  return `<div class="voce"><div><b>${esc(ETICHETTE_TEMI[tema] || tema)}</b><small>${n} ${n === 1 ? "volta" : "volte"} ${quando}</small></div><span>${link}</span></div>`;
+  return `<div class="voce"><div><b>${esc(ETICHETTE_TEMI[tema] || tema)}</b><small>${n} ${n === 1 ? "volta" : "volte"}${quando ? " " + quando : ""}</small></div><span>${link}</span></div>`;
 }
 
 // Errori ricorrenti nelle partite già riviste in cui si conosce il colore dell'utente
 function puntiDeboli() {
-  const rv = Object.values(revisioni()).filter((r) => r.mio);
+  const altri = new Set(partite().filter((p) => p.altro).map((p) => p.id));
+  const rv = Object.entries(revisioni()).filter(([id, r]) => r.mio && !altri.has(id)).map(([, r]) => r);
   const m = new Map();
   for (const r of rv) for (const p of r.plies) {
     if (p.col !== r.mio || !p.tema || !["errore", "grave"].includes(p.classe)) continue;
@@ -337,23 +336,86 @@ function puntiDeboli() {
   return [...m].filter(([t]) => t !== "generico" && t !== "posizionale").sort((a, b) => b[1] - a[1]).slice(0, 5).map(([tema, n]) => ({ tema, n }));
 }
 
-async function cerca(sito) {
-  const t = token; const err = $("#err"), out = $("#trovate");
-  const nome = $(sito === "lichess" ? "#u-li" : "#u-cc").value.trim();
-  err.textContent = ""; out.innerHTML = "";
-  if (!nome) { err.textContent = "Scrivi il tuo nome utente."; return; }
-  store.set(sito === "lichess" ? "gioca.utente.lichess" : "gioca.utente.chesscom", nome);
-  out.innerHTML = `<p class="nota">Cerco le tue partite…</p>`;
-  try {
-    imp = await (sito === "lichess" ? daLichess(nome) : daChessCom(nome));
-  } catch (e) {
-    if (!vivi(t)) return;
-    out.innerHTML = ""; err.textContent = e.message && !/fetch|Failed|network/i.test(e.message) ? e.message : "Non riesco a collegarmi: controlla la connessione e riprova."; return;
-  }
+/* Partite di un account qualsiasi (anche non tuo): finestra con le ultime partite, si scelgono e si importano
+   tra «Le tue partite». I nomi delle Impostazioni non cambiano: «Sincronizza» usa solo quelli. */
+let finestraAcc = null;
+function chiudiAccount() { const d = finestraAcc; finestraAcc = null; if (!d) return; try { d.close(); } catch { /* già chiusa */ } d.remove(); }
+const giaSalvate = () => { const L = partite(); return { id: new Set(L.map((p) => p.id)), m: new Set(L.map((p) => p.bianco + "|" + p.nero + "|" + p.mosse.join(""))) }; };
+const giaDentro = (p, g) => g.id.has(p.id) || g.m.has(p.bianco + "|" + p.nero + "|" + p.mosse.join(""));
+function quandoBreve(p) {
+  const d = new Date(p.quando || Date.parse(p.data) || 0); if (!+d) return p.data || "";
+  return d.toLocaleDateString("it-IT", { day: "numeric", month: "short", ...(d.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) });
+}
+function esitoPer(p) {
+  if (p.risultato === "1/2-1/2") return "Patta";
+  if (!p.mio || !["1-0", "0-1"].includes(p.risultato)) return p.risultato;
+  return p.risultato === (p.mio === "w" ? "1-0" : "0-1") ? "Vinta" : "Persa";
+}
+async function cercaAccount(sito, nome) {
+  const err = $("#err-acc"); err.textContent = "";
+  nome = String(nome || "").trim().replace(/^@/, "");
+  if (!nome) { err.textContent = "Scrivi un nome utente."; $("#u-nome").focus(); return; }
+  const btn = $("#b-acc"); btn.disabled = true; btn.textContent = "Cerco…";
+  const t = token, L = lettoreAccount(sito, nome);
+  let prime;
+  try { prime = await L.prossime(); } catch (e) { if (vivi(t)) err.textContent = erroreAccount(e); }
   if (!vivi(t)) return;
-  if (!imp.length) { out.innerHTML = `<p class="nota">Nessuna partita trovata.</p>`; return; }
-  out.innerHTML = imp.map((p, i) => `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.data)} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse</small></div><button class="btn" data-i="${i}">Analizza</button></div>`).join("");
-  out.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => apriRevisione(imp[+b.dataset.i]));
+  btn.disabled = false; btn.textContent = "Cerca";
+  if (!prime) return;
+  if (!prime.length) { err.textContent = `${nome} non ha partite su ${sito === "lichess" ? "Lichess" : "Chess.com"}.`; return; }
+  apriAccount(L, prime, t);
+}
+function apriAccount(L, prime, t) {
+  chiudiAccount();
+  const sitoN = L.sito === "lichess" ? "Lichess" : "Chess.com";
+  const tutte = [], scelte = new Set();
+  const d = document.createElement("dialog");
+  d.className = "gf ga";
+  d.setAttribute("aria-labelledby", "gaT");
+  d.innerHTML = `<button class="gf-x" type="button" aria-label="Chiudi">✕</button>
+    <div class="ga-testa"><h2 id="gaT">${esc(prime[0].utente || L.nome)}</h2><span>${sitoN}</span></div>
+    <div class="ga-lista" id="gaL"></div>
+    <p class="errore-msg ga-err" id="gaE" role="alert"></p>
+    <div class="ga-az"><button type="button" class="btn" id="gaAltre">Altre</button><button type="button" class="btn pri" id="gaOk" disabled>Importa</button></div>`;
+  const lista = d.querySelector("#gaL"), ok = d.querySelector("#gaOk"), altre = d.querySelector("#gaAltre");
+  const conta = () => { ok.disabled = !scelte.size; ok.textContent = scelte.size ? `Importa (${scelte.size})` : "Importa"; };
+  const aggiungi = (nuove) => {
+    const g = giaSalvate();
+    lista.insertAdjacentHTML("beforeend", nuove.map((p) => {
+      const i = tutte.push(p) - 1, gia = giaDentro(p, g);
+      const info = [quandoBreve(p), p.modo, esitoPer(p)].filter(Boolean).join(" · ");
+      return `<label class="ga-v${gia ? " gia" : ""}"><input type="checkbox" data-i="${i}"${gia ? " checked disabled" : ""}><span><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(info)}${gia ? " · già importata" : ""}</small></span></label>`;
+    }).join(""));
+    altre.hidden = L.finito;
+  };
+  lista.addEventListener("change", (e) => { const c = e.target.closest("[data-i]"); if (!c) return; c.checked ? scelte.add(+c.dataset.i) : scelte.delete(+c.dataset.i); conta(); });
+  altre.onclick = async () => {
+    altre.disabled = true; altre.textContent = "Carico…"; d.querySelector("#gaE").textContent = "";
+    try { const n = await L.prossime(); if (finestraAcc !== d) return; aggiungi(n); if (!n.length) altre.hidden = true; }
+    catch (e) { if (finestraAcc === d) d.querySelector("#gaE").textContent = erroreAccount(e); }
+    altre.disabled = false; altre.textContent = "Altre";
+  };
+  ok.onclick = () => {
+    const g = giaSalvate();
+    // se l'account è quello delle Impostazioni, le partite contano come tue (errori ricorrenti, esercizi)
+    const mio = String(store.get(L.sito === "lichess" ? "gioca.utente.lichess" : "gioca.utente.chesscom", "") || "").trim().toLowerCase();
+    const nuove = [...scelte].sort((a, b) => a - b).map((i) => tutte[i]).filter((p) => !giaDentro(p, g))
+      .map((p) => (mio && p.utente.toLowerCase() === mio ? { ...p, altro: undefined } : p));
+    chiudiAccount();
+    if (!nuove.length) return;
+    store.set("gioca.partite", tieni([...nuove, ...partite()]));
+    if (vivi(t) && $("#tuePanel")) { $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); }
+    avviso(nuove.length === 1 ? "Partita importata nelle tue partite." : `${nuove.length} partite importate nelle tue partite.`, null, null, 4000);
+  };
+  d.querySelector(".gf-x").onclick = chiudiAccount;
+  d.addEventListener("click", (e) => { if (e.target === d) chiudiAccount(); });
+  d.addEventListener("cancel", (e) => { e.preventDefault(); chiudiAccount(); });
+  aggiungi(prime);
+  document.body.append(d);
+  finestraAcc = d;
+  try { d.showModal(); } catch { d.setAttribute("open", ""); }
+  const via = () => { chiudiAccount(); removeEventListener("hashchange", via); };
+  addEventListener("hashchange", via);
 }
 
 /* ---------- partita ---------- */
@@ -800,13 +862,13 @@ async function apriRevisione(partita) {
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); return; }
-  $("#pannello").innerHTML = `<span class="kind">Revisione</span><h2>Sto analizzando la partita…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt">Stockfish valuta ogni posizione, nel tuo browser.</p>`;
+  $("#pannello").innerHTML = `<h2>Analisi in corso…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p>`;
   const rev = await rivedi(getMotore(), partita, {
     depth: 12, annulla: R.annulla,
-    onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; const tt = $("#progt"); if (tt) tt.textContent = `Posizione ${i + 1} di ${n + 1}`; },
+    onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; const tt = $("#progt"); if (tt) tt.textContent = `${i + 1} / ${n + 1}`; },
   }).catch((e) => { console.error(e); return null; });
   if (!vivi(t)) return;
-  if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Non sono riuscito ad avviare Stockfish. Ricarica la pagina e riprova.</p>`; return; }
+  if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Ricarica la pagina e riprova.</p>`; return; }
   rev.mio = mio;
   R.rev = rev;
   store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).slice(-(MAX_REVISIONI - 1))), [partita.id]: comprimi(rev) });
@@ -815,6 +877,7 @@ async function apriRevisione(partita) {
 }
 
 function indovinaColore(p) {
+  if (p.utente) { const u = p.utente.toLowerCase(); if (String(p.bianco).toLowerCase() === u) return "w"; if (String(p.nero).toLowerCase() === u) return "b"; }
   const u = [store.get("gioca.utente.lichess", ""), store.get("gioca.utente.chesscom", "")].map((x) => x.toLowerCase()).filter(Boolean);
   if (u.includes(String(p.bianco).toLowerCase())) return "w";
   if (u.includes(String(p.nero).toLowerCase())) return "b";
@@ -836,20 +899,19 @@ function mostraRevisione(R, t) {
   const cnt = (c) => rev[c === "w" ? "bianco" : "nero"];
   const ric = temiRicorrenti([rev], R.mio).filter((x) => x.tema !== "generico");
   const nErr = rev.plies.filter((x) => ["errore", "grave"].includes(x.classe) && (!R.mio || x.col === R.mio)).length;
-  const pz = (c) => `<span><b>${cnt(c).precisione ?? "–"}%</b> ${esc(nome(c))}</span>`;
-  p.innerHTML = `<div class="rv-testa"><span class="kind">Revisione</span>
-      ${tendina("Altro", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il file PGN</button>`, "dx")}</div>
-    <p class="rv-sum" aria-label="Precisione">${pz("w")}${pz("b")}<span><b>${nErr}</b> ${R.mio ? (nErr === 1 ? "tuo errore" : "tuoi errori") : nErr === 1 ? "errore" : "errori"}</span></p>
+  const pz = (c) => `<span><b>${cnt(c).precisione ?? "–"}%</b>${esc(nome(c))}</span>`;
+  p.innerHTML = `<div class="rv-testa">
+      <p class="rv-sum" aria-label="Precisione">${pz("w")}${pz("b")}<span class="${nErr ? "rv-err" : "rv-zero"}"><b>${nErr}</b>${nErr === 1 ? "errore" : "errori"}</span></p>
+      ${tendina("Altro", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il PGN</button>`, "dx")}</div>
     <div id="dett"></div>
     <div class="moves" id="mv"></div>
     <div class="rv-pieghe">
       ${parereHtml(parere(rev, R.mio, R.partita.risultato), esc, disponibile).replace('<details class="ms" open>', '<details class="ms rv-p">')}
       ${tempoHtml(R)}
-      ${ric.length ? `<details class="ms rv-p"><summary>Errori ricorrenti</summary><div class="lista">${ric.map((x) => rigaTema(x, "in questa partita")).join("")}</div></details>` : ""}
-      <details class="ms rv-p"><summary>Spiegazioni su misura</summary>
-        <p class="nota">Le spiegazioni dicono anche quale mossa sceglierebbe di solito un giocatore del livello indicato.</p>
-        <label class="nota">Confronta con un giocatore di circa
-        <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select> punti</label></details>
+      ${ric.length ? `<details class="ms rv-p"><summary>Errori ricorrenti</summary><div class="lista">${ric.map((x) => rigaTema(x, "")).join("")}</div></details>` : ""}
+      <details class="ms rv-p"><summary>Il tuo livello</summary>
+        <label class="rv-liv">Confronta con un giocatore da
+        <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select></label></details>
     </div>`;
   $("#liv").onchange = (e) => { R.liv = +e.target.value; store.set("gioca.livello", R.liv); };
   p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); vediDettaglio(); });
@@ -873,8 +935,8 @@ function mostraRevisione(R, t) {
   };
   document.addEventListener("keydown", tasti);
   togliTasti = () => document.removeEventListener("keydown", tasti);
-  rev.plies.length && vai(R, primoErrore(R), t);
-  if (!rev.plies.length) vai(R, -1, t);
+  // si parte sempre dalla posizione iniziale della partita (mossa 0)
+  vai(R, -1, t);
   disegnaMosse(R, t);
 }
 
@@ -930,17 +992,14 @@ function tempoHtml(R) {
   const max = Math.max(...a.mie.map((p) => p.sec), 1), cap = Math.max(20, a.medio * 4);
   const barre = a.mie.map((p) => `<button type="button" class="tm-b ${["errore", "grave"].includes(p.classe) ? "bad" : p.classe === "imprecisione" ? "warn" : "ok"}" data-vai="${p.i}" style="height:${Math.max(6, Math.round(Math.min(p.sec, cap) / Math.min(max, cap) * 100))}%" title="${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}${esc(it(p.san))}: ${durata(p.sec)}" aria-label="Mossa ${Math.floor(p.i / 2) + 1}: ${durata(p.sec)}"></button>`).join("");
   const info = [], righe = [];
-  if (a.perTempo) info.push("La partita è finita per il tempo.");
-  if (a.usoPerc != null) info.push(`Hai usato circa il ${Math.min(a.usoPerc, 100)}% del tempo a disposizione.`);
-  if (a.lenteSbagliate.length) righe.push(`Hai pensato a lungo e sbagliato lo stesso: ${a.lenteSbagliate.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}.`);
-  if (a.fretta.length) righe.push(`Hai giocato in fretta e sbagliato: ${a.fretta.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}. Erano momenti in cui valeva la pena fermarsi.`);
-  if (a.aperturaPerc >= 40 && a.prime >= 6 && a.mie.length >= a.prime + 4) righe.push(`Nelle prime ${a.prime} mosse hai speso il ${a.aperturaPerc}% del tempo: nelle posizioni note si può andare più veloci e tenere tempo per dopo.`);
-  if (!righe.length) righe.push("Nessuna mossa lunga finita male e nessun errore di fretta: il tempo è stato ben distribuito.");
-  const n = a.lenteSbagliate.length + a.fretta.length;
-  return `<details class="tm"><summary>Il tuo tempo <small>· ${durata(a.tot)}${n ? ` · ${n} ${n === 1 ? "mossa da rivedere" : "mosse da rivedere"}` : ""}</small></summary>
-    <div class="summary"><div><b>${durata(a.tot)}</b><span>tempo usato</span></div><div><b>${durata(a.medio)}</b><span>a mossa, in media</span></div><div><b>${durata(a.piuLunga.sec)}</b><span>la più lunga</span></div></div>
+  if (a.perTempo) info.push("Finita per il tempo.");
+  if (a.lenteSbagliate.length) righe.push(`<b>Tanto tempo, mossa sbagliata:</b> ${a.lenteSbagliate.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}`);
+  if (a.fretta.length) righe.push(`<b>Troppa fretta:</b> ${a.fretta.slice(0, 3).map((p) => `${san(p)} (${durata(p.sec)})`).join(", ")}`);
+  if (a.aperturaPerc >= 40 && a.prime >= 6 && a.mie.length >= a.prime + 4) righe.push(`<b>Apertura lenta:</b> ${a.aperturaPerc}% del tempo nelle prime ${a.prime} mosse`);
+  if (!righe.length) righe.push("Tempo ben gestito.");
+  return `<details class="tm"><summary>Il tuo tempo</summary>
+    <div class="summary"><div><b>${durata(a.tot)}</b><span>usato</span></div><div><b>${durata(a.medio)}</b><span>a mossa</span></div><div><b>${durata(a.piuLunga.sec)}</b><span>la più lunga</span></div></div>
     <div class="tm-barre" role="group" aria-label="Tempo speso per ogni tua mossa: tocca una barra per vedere la mossa">${barre}</div>
-    <p class="nota tm-leg">Ogni barra è una tua mossa; più è alta, più hai pensato. In rosso gli errori.</p>
     ${[...info, ...righe].map((r) => `<p class="tm-r">${r}</p>`).join("")}</details>`;
 }
 
@@ -973,6 +1032,19 @@ function disegnaMosse(R, t) {
   mv.querySelectorAll("button").forEach((b) => b.onclick = () => { vai(R, +b.dataset.i, t); vediDettaglio(); });
 }
 
+/* Suono della mossa mostrata (legno, pietra, calcio… e interruttore/volume come in Impostazioni › Suoni).
+   Un passo o un salto: un solo suono all'arrivo. Trascinando la barra: al massimo un suono ogni 110 ms,
+   così passando sopra molte mosse non parte una raffica. Nessun suono se la posizione non cambia. */
+let ultimoSuono = 0;
+function suonoMossa(R, prima, i, veloce) {
+  if (i === prima) return;
+  const ora = performance.now();
+  if (veloce && ora - ultimoSuono < 110) return;
+  ultimoSuono = ora;
+  const p = R.rev.plies[i >= 0 ? i : prima];
+  Sound.play(i > prima && p && /x/.test(p.san) ? "capture" : "move");
+}
+
 function vai(R, i, t, { veloce = false } = {}) {
   const prima = R.idx;
   R.idx = i; R.vista = "dopo"; R.prova = false;
@@ -984,10 +1056,11 @@ function vai(R, i, t, { veloce = false } = {}) {
     if (i === prima + 1) { const g = new Chess(p.fenPrima), m = giocaUci(g, p.uci); if (m) b.anim = [m.from, m.to, m.captured && !m.flags.includes("e") ? (m.color === "w" ? "b" : "w") + m.captured : null]; }
   } else { b.game = new Chess(R.rev.fenIniziale); b.last = null; b.sel = null; b.pre = null; }
   b.render();
+  suonoMossa(R, prima, i, veloce);
   const n = R.rev.plies.length;
   const box = document.getElementById("scrub");
   if (box && !box.classList.contains("tira")) box.querySelector(".rv-cur").style.left = `${((i + 1) / Math.max(1, n)) * 100}%`;
-  const pos = document.getElementById("rv-pos"); if (pos) pos.textContent = p ? `Mossa ${Math.floor(p.i / 2) + 1}${p.col === "b" ? " del Nero" : ""}` : "Posizione iniziale";
+  const pos = document.getElementById("rv-pos"); if (pos) pos.textContent = p ? `Mossa ${Math.floor(p.i / 2) + 1}` : "Inizio";
   const ind = document.getElementById("rv-ind"), av = document.getElementById("rv-av");
   if (ind) ind.disabled = i < 0; if (av) av.disabled = i >= n - 1;
   aggiornaMosse(R);
@@ -1003,19 +1076,24 @@ function aggiornaMosse(R) {
 
 function dettaglio(R, t) {
   const d = $("#dett"); if (!d) return; const p = R.rev.plies[R.idx];
-  if (!p) { d.innerHTML = `<p class="nota">Scegli una mossa dall'elenco o dal grafico. Parto dal primo errore.</p>`; return; }
+  if (!p) {
+    const e = primoErrore(R);
+    d.innerHTML = e >= 0 ? `<div class="actions"><button type="button" class="btn" id="primo">Vai al primo errore</button></div>` : "";
+    const b = $("#primo"); if (b) b.onclick = () => { vai(R, e, t); vediDettaglio(); };
+    return;
+  }
   const c = CLASSI[p.classe]; const num = `${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}`;
   const miglioreSan = p.migliore ? sanDa(p.fenPrima, p.migliore) : null;
-  const tbTesto = p.tb && p.tb.prima !== p.tb.dopo ? ` Con le tablebase: la posizione era ${paroleTb(p.tb.prima)}, ora è ${paroleTb(p.tb.dopo)}.` : p.tb ? " (Finale con tablebase: la valutazione è esatta.)" : "";
+  const tbTesto = p.tb && p.tb.prima !== p.tb.dopo ? `Tablebase: da ${paroleTb(p.tb.prima)} a ${paroleTb(p.tb.dopo)}.` : "";
   const eq = p.migliore === p.uci;
   d.innerHTML = `<div class="callout" style="margin-top:14px">
       <span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${c.nome}</span>
       <b>${num} ${esc(it(p.san))}</b>
-      ${eq ? "<p>È la mossa che consiglia Stockfish.</p>" : miglioreSan ? `<p>Stockfish preferisce <b>${esc(it(miglioreSan))}</b>. Valutazione prima della mossa: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}.${esc(tbTesto)}</p>` : ""}
+      ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b> · prima: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}</p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
     </div>
     <div class="actions">
-      ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))} è meglio?</button>` : `<button class="btn" id="perche">Perché è una buona mossa?</button>`}
-      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la mossa migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="studia">Salva questa posizione da studiare</button><button type="button" id="daqui">Gioca da qui contro il computer</button>`, "dx")}
+      ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))}?</button>` : `<button class="btn" id="perche">Perché funziona?</button>`}
+      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="studia">Salva da studiare</button><button type="button" id="daqui">Gioca da qui</button>`, "dx")}
     </div>
     <div class="spiega" id="spiega" aria-live="polite"></div>`;
   $("#perche").onclick = () => chiediPerche(R, p, t);
@@ -1026,7 +1104,7 @@ function dettaglio(R, t) {
     $("#spiega").scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   $("#daqui").onclick = () => { if (R.annulla) R.annulla.v = true; nuovaPartita({ colore: p.col, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen: p.fenPrima, titolo: "Dalla tua partita", tempo: "inf" }); };
-  $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">La scacchiera mostra la posizione prima della mossa. Gioca la mossa che ti interessa: ti spiego come si confronta con quella di Stockfish.</p>`; };
+  $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">Tocca a te: gioca la tua mossa.</p>`; };
 }
 
 const paroleTb = (c) => ({ win: "vinta", "cursed-win": "vinta ma patta per la regola delle 50 mosse", draw: "patta", "blessed-loss": "persa ma patta per la regola delle 50 mosse", loss: "persa" }[c] || c);
@@ -1035,7 +1113,7 @@ function sanDa(fen, uci) { const g = new Chess(fen); const m = giocaUci(g, uci);
 function maiaPer(R) { return (fen) => rete(R.liv).then((n) => probabilita(n, new Chess(fen), null)); }
 
 async function chiediPerche(R, p, t) {
-  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Sto confrontando le due mosse…</p>`;
+  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
   const a = p.migliore, b = p.uci;
   try {
     if (p.migliore === p.uci) {
@@ -1052,7 +1130,7 @@ async function chiediPerche(R, p, t) {
     const sp = await spiega(getMotore(), p.fenPrima, a, b, { maia: maiaPer(R), livelloMaia: R.liv });
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
-  } catch (e) { console.error(e); if (vivi(t)) box.innerHTML = `<p class="errore-msg">Non sono riuscito a completare il confronto. Riprova.</p>`; }
+  } catch (e) { console.error(e); if (vivi(t)) box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
 }
 
 function mostraSpiegazione(box, sp, aggiungi = false) {
@@ -1068,15 +1146,15 @@ async function provaMossa(R, da, a, t) {
   const g = R.board.game; const mv = g.moves({ square: da, verbose: true }).find((m) => m.to === a); if (!mv) return;
   const uci = da + a + (mv.promotion ? "q" : "");
   R.board.interactive = false;
-  const box = $("#spiega"); box.innerHTML = `<p class="nota">Confronto la tua mossa con quella di Stockfish…</p>`;
+  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
   R.board.play(uci); R.board.arrows = [];
   const ref = p.migliore || p.uci;
-  if (uci === ref) { box.innerHTML = `<p>È proprio la mossa che consiglia Stockfish.</p>`; R.board.interactive = false; return; }
+  if (uci === ref) { box.innerHTML = `<p><b>Esatto:</b> è la mossa migliore.</p>`; R.board.interactive = false; return; }
   try {
     const sp = await spiega(getMotore(), p.fenPrima, ref, uci, { maia: maiaPer(R), livelloMaia: R.liv });
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
     box.insertAdjacentHTML("beforeend", `<div class="actions"><button class="btn" id="ancora">Prova un'altra mossa</button></div>`);
     $("#ancora").onclick = () => { R.board.setFen(p.fenPrima); R.board.last = null; R.board.interactive = true; R.board.render(); box.innerHTML = ""; };
-  } catch (e) { console.error(e); box.innerHTML = `<p class="errore-msg">Non sono riuscito a completare il confronto.</p>`; }
+  } catch (e) { console.error(e); box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
 }

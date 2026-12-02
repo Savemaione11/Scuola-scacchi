@@ -10,7 +10,6 @@ import * as scuola from "./areas/scuola/index.js";
 import * as allenamento from "./areas/allenamento/index.js";
 import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
-import * as puzzle from "./areas/puzzle/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import "./styles/tema.css";
 import "./styles/scuro.css";
@@ -29,6 +28,7 @@ import {applicaScuro,scambiaTema,tastoHtml} from "./core/scuro.js";
 import {avviaRicerca} from "./core/ricerca.js";
 import {avviaMovimento} from "./core/movimento.js";
 import {avviaSincPartite} from "./areas/gioca/sincpartite.js";
+import {puoUscire} from "./core/uscita.js";
 
 applicaTesto();
 applicaScuro();
@@ -48,31 +48,31 @@ function aggiornaProssima(key){
   sideNext.innerHTML=`<span class="sn-k">${avviata?"Riprendi":"Ora tocca a te"}</span><b>${p.titolo.replace(/[&<>]/g,"")}</b><span class="sn-n">Lezione ${p.num} <span aria-hidden="true">→</span></span>`;
 }
 
+let ultimoHash=null;
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 /* Revisione: pagina propria nel menu, codice di Gioca (stesso motore e stesse partite salvate) */
 const revisione={mount:gioca.mountRevisione,unmount:gioca.unmount};
-const AREAS={home,scuola,allenamento,gioca,revisione,biblioteca,puzzle,profilo};
+const AREAS={home,scuola,allenamento,gioca,revisione,biblioteca,profilo};
 const app=document.querySelector("#app");
 let current=null;
 
 /* Voci del menu: barra laterale su PC, barra in basso su telefono. Ogni voce ha un ruolo solo:
    Oggi = cosa fare adesso · Gioca = partite contro il computer e con gli amici · Revisione = le tue partite, analisi e importazione · Scuola = il percorso a lezioni ·
-   Allenamento = esercizi per argomento e ripasso · Biblioteca = consultare un argomento (in fondo le partite dei maestri) ·
-   Puzzle = puzzle su misura, del giorno e test d'ingresso · Profilo = progressi e impostazioni */
+   Allenati = tutti i puzzle ed esercizi: errori e ripasso, per argomento, su misura, del giorno, test d'ingresso ·
+   Biblioteca = consultare un argomento (in fondo le partite dei maestri) · Profilo = progressi e impostazioni */
 const NAV=[
   {id:"home",label:"Oggi",short:"Oggi"},
   {id:"gioca",label:"Gioca",short:"Gioca"},
   {id:"revisione",label:"Revisione",short:"Revisione"},
   {id:"scuola",label:"Scuola",short:"Scuola"},
-  {id:"allenamento",label:"Allenamento",short:"Allenati"},
+  {id:"allenamento",label:"Allenati",short:"Allenati"},
   {id:"biblioteca",label:"Biblioteca",short:"Biblioteca"},
-  {id:"puzzle",label:"Puzzle",short:"Puzzle"},
   {id:"profilo",label:"Profilo",short:"Profilo"}
 ];
 const voce=(n,short)=>`<a href="#${n.id}" data-v="${n.id}" data-area="${n.id}">${icoLinea(n.id)}<span>${short?n.short:n.label}</span></a>`;
 document.querySelector("#sidenav").innerHTML=NAV.map(n=>voce(n,false)).join("");
-/* Telefono: cinque voci in basso (Oggi, Gioca, Scuola, Allenati, Puzzle), il resto dentro «Altro» (un foglio che si apre sopra la barra). */
-const IN_BASSO=["home","gioca","scuola","allenamento","puzzle"],IN_ALTRO=NAV.filter(n=>!IN_BASSO.includes(n.id));
+/* Telefono: cinque voci in basso (Oggi, Gioca, Revisione, Scuola, Allenati), il resto dentro «Altro» (un foglio che si apre sopra la barra). */
+const IN_BASSO=["home","gioca","revisione","scuola","allenamento"],IN_ALTRO=NAV.filter(n=>!IN_BASSO.includes(n.id));
 const PUNTI=`<span class="ni"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span>`;
 const bn=document.querySelector("#bottomnav");
 bn.innerHTML=IN_BASSO.map(id=>voce(NAV.find(n=>n.id===id),true)).join("")+
@@ -148,14 +148,18 @@ new MutationObserver(misuraLezione).observe(app,{childList:true,subtree:true,att
 window.addEventListener("resize",misuraLezione);
 
 function route(){
+  /* pagina che chiede conferma prima di uscire (partita online in corso): se si resta, si rimette l'indirizzo */
+  if(location.hash!==ultimoHash&&!puoUscire()){history.replaceState(null,"",ultimoHash||"#home");return}
+  ultimoHash=location.hash;
   let [name,...rest]=(location.hash||"#home").slice(1).split("/");
   /* le Aperture sono una sezione dell'Allenamento: i vecchi indirizzi #aperture/... restano validi */
   if(name==="aperture"){rest=["aperture",...rest];name="allenamento"}
   /* vecchi indirizzi: le Partite sono l'ultima sezione della Biblioteca, i Puzzle hanno una voce propria */
   if(name==="partite"){history.replaceState(null,"","#biblioteca/partite"+(rest.length?"/"+rest.join("/"):""));name="biblioteca";rest=["partite",...rest]}
-  if(name==="allenamento"&&["puzzle","allenati","ingresso","giorno"].includes(rest[0])){
-    if(rest[0]==="puzzle")rest=rest.slice(1);
-    name="puzzle";history.replaceState(null,"","#puzzle"+(rest.length?"/"+rest.join("/"):""));
+  /* i Puzzle ora stanno dentro «Allenati»: #puzzle/... (e il vecchio #allenamento/puzzle) portano alla stessa pagina */
+  if(name==="puzzle"||(name==="allenamento"&&rest[0]==="puzzle")){
+    if(name==="allenamento")rest=rest.slice(1);
+    name="allenamento";history.replaceState(null,"","#allenamento"+(rest.length?"/"+rest.join("/"):""));
   }
   /* revisione delle partite e posizioni da studiare: ora stanno in Revisione */
   if(name==="gioca"&&["rivedi","studio"].includes(rest[0])&&rest[1]){
@@ -172,7 +176,7 @@ function route(){
   posizionaIndicatori();
   /* in lezione (o altra pagina a tutto schermo) si nasconde la barra in basso su telefono */
   /* anche puzzle ed esercizi: si esce col pulsante in alto e la scacchiera resta in vista insieme al testo */
-  const esercizio=(key==="puzzle"&&sub!=="")||(key==="allenamento"&&/^(tema|mix|ripasso\/puzzle|finali\/|cieca\/)/.test(sub));
+  const esercizio=key==="allenamento"&&/^(tema|mix|allenati|ingresso|giorno|ripasso\/puzzle|finali\/|cieca\/)/.test(sub);
   document.body.classList.toggle("focus",(key==="scuola"&&sub!=="")||esercizio);
   if(current&&current.unmount)current.unmount();
   current=AREAS[key];
@@ -183,6 +187,7 @@ function route(){
   iconaTitolo(key,sub);
   aggiornaProssima(key);
   window.scrollTo(0,0);
+  ultimoHash=location.hash;
 }
 initMenu();
 avviaRicerca();

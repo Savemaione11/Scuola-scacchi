@@ -31,7 +31,7 @@ export function benvenuto(){
   };
   const LIV=[
     {v:"nuovo",e:"🌱",t:"Sono alle prime armi",n:"Parti dalla prima lezione: la scacchiera e i pezzi.",h:"#scuola/scacchiera"},
-    {v:"regole",e:"♟️",t:"Conosco le regole",n:"Un breve test di 12 puzzle trova il tuo punto di partenza.",h:"#puzzle/ingresso"},
+    {v:"regole",e:"♟️",t:"Conosco le regole",n:"Un breve test di 12 puzzle trova il tuo punto di partenza.",h:"#allenamento/ingresso"},
     {v:"gioco",e:"⚔️",t:"Gioco già spesso",n:"Comincia con una partita: poi lezioni ed esercizi su misura.",h:"#gioca"}
   ];
   const seconda=()=>{
