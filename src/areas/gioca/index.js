@@ -96,10 +96,11 @@ export function mountRevisione(root, ctx) {
 /* «Indietro» da una revisione o da una posizione da studiare: si torna alla pagina da cui si è partiti */
 const tornaMenu = () => (area === "revisione" ? menuRevisione() : menu());
 const depOnline = () => ({ layout: layoutPartita, apriRevisione, partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
-export function unmount() { togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+export function unmount() { togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
+let togliTasti = null; // frecce della tastiera nella revisione
 const pc = (x) => Math.round(x * 100);
 
 /* ---------- menu ---------- */
@@ -360,8 +361,8 @@ async function cerca(sito) {
 }
 
 /* ---------- partita ---------- */
-function layoutPartita(titolo, orologi = false) {
-  el.innerHTML = `<div class="gioca gpartita">
+function layoutPartita(titolo, orologi = false, cls = "") {
+  el.innerHTML = `<div class="gioca gpartita${cls ? " " + cls : ""}">
     <div class="lhead"><button class="back" id="indietro">← Indietro</button><h1>${titolo}</h1></div>
     <div class="lesson">
       <div>
@@ -794,11 +795,11 @@ async function apriRevisione(partita) {
   const t = ++token;
   const salvata = revisioni()[partita.id];
   const mio = partita.mio || indovinaColore(partita);
-  layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`);
+  layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, false, "grev");
   $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; tornaMenu(); };
   const orient = mio === "b" ? "b" : "w";
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
-  const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, onRender: (b) => { const tx = $("#turn"); if (tx) tx.textContent = ""; } });
+  const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
   R.board = board;
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
@@ -830,39 +831,99 @@ function espandi(c, partita) {
   return out;
 }
 
+/* Pannello della revisione: in vista solo il riepilogo in una riga, la mossa scelta con il suo giudizio e l'elenco
+   delle mosse; parere del maestro, tempo, errori ricorrenti e livello di confronto sono pannelli a comparsa chiusi,
+   PGN nel menu «Altro». Su PC il pannello scorre tutto insieme accanto alla scacchiera. */
 function mostraRevisione(R, t) {
   const { rev } = R; const p = $("#pannello"); if (!p) return;
   const nome = (c) => (c === "w" ? R.partita.bianco : R.partita.nero);
   const cnt = (c) => rev[c === "w" ? "bianco" : "nero"];
   const ric = temiRicorrenti([rev], R.mio).filter((x) => x.tema !== "generico");
-  p.innerHTML = `<span class="kind">Revisione</span>
-    <div class="summary">
-      <div><b>${cnt("w").precisione ?? "–"}<small>%</small></b><span>precisione ${esc(nome("w"))}</span></div>
-      <div><b>${cnt("b").precisione ?? "–"}<small>%</small></b><span>precisione ${esc(nome("b"))}</span></div>
-      <div><b>${[...rev.plies].filter((x) => ["errore", "grave"].includes(x.classe) && (!R.mio || x.col === R.mio)).length}</b><span>${R.mio ? "tuoi errori" : "errori"}</span></div>
-    </div>
-    ${parereHtml(parere(rev, R.mio, R.partita.risultato), esc, disponibile)}
-    ${tempoHtml(R)}
-    <div class="moves" id="mv"></div>
+  const nErr = rev.plies.filter((x) => ["errore", "grave"].includes(x.classe) && (!R.mio || x.col === R.mio)).length;
+  const pz = (c) => `<span><b>${cnt(c).precisione ?? "–"}%</b> ${esc(nome(c))}</span>`;
+  p.innerHTML = `<div class="rv-testa"><span class="kind">Revisione</span>
+      ${tendina("Altro", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il file PGN</button>`, "dx")}</div>
+    <p class="rv-sum" aria-label="Precisione">${pz("w")}${pz("b")}<span><b>${nErr}</b> ${R.mio ? (nErr === 1 ? "tuo errore" : "tuoi errori") : nErr === 1 ? "errore" : "errori"}</span></p>
     <div id="dett"></div>
-    ${ric.length ? `<h2 style="margin-top:18px">Errori ricorrenti in questa partita</h2><div class="lista">${ric.map((x) => rigaTema(x, "in questa partita")).join("")}</div>` : ""}
-    <div class="riga" style="margin-top:14px"><label class="nota">Confronta con un giocatore di circa
-      <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select> punti</label>
-      ${tendina("PGN", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il file PGN</button>`, "dx")}</div>`;
+    <div class="moves" id="mv"></div>
+    <div class="rv-pieghe">
+      ${parereHtml(parere(rev, R.mio, R.partita.risultato), esc, disponibile).replace('<details class="ms" open>', '<details class="ms rv-p">')}
+      ${tempoHtml(R)}
+      ${ric.length ? `<details class="ms rv-p"><summary>Errori ricorrenti</summary><div class="lista">${ric.map((x) => rigaTema(x, "in questa partita")).join("")}</div></details>` : ""}
+      <details class="ms rv-p"><summary>Spiegazioni su misura</summary>
+        <p class="nota">Le spiegazioni dicono anche quale mossa sceglierebbe di solito un giocatore del livello indicato.</p>
+        <label class="nota">Confronta con un giocatore di circa
+        <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select> punti</label></details>
+    </div>`;
   $("#liv").onchange = (e) => { R.liv = +e.target.value; store.set("gioca.livello", R.liv); };
-  p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); $("#dett")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+  p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); vediDettaglio(); });
   const testoPgn = () => esportaPgn(R.partita, R.partita.risultato, rev);
   $("#pgn").onclick = async () => { try { await navigator.clipboard.writeText(testoPgn()); $("#pgn").textContent = "Copiato"; } catch { $("#pgn").textContent = "Non riesco a copiare"; } };
   $("#pgn-f").onclick = () => scaricaFile(`${[R.partita.bianco, R.partita.nero].join("-").replace(/[^\wÀ-ÿ-]+/g, "_")}${R.partita.data ? "-" + R.partita.data : ""}.pgn`, testoPgn());
-  // grafico
+  // barra sotto la scacchiera: andamento della partita da trascinare
   $("#sotto").innerHTML = grafico(rev);
-  $("#sotto svg").addEventListener("click", (e) => {
-    const r = e.currentTarget.getBoundingClientRect(); const n = rev.plies.length;
-    vai(R, Math.max(-1, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width) * n) - 1)), t);
-  });
+  $("#turn").innerHTML = `<button type="button" class="btn rv-nav" id="rv-ind" aria-label="Mossa precedente">‹</button><span id="rv-pos" aria-live="polite"></span><button type="button" class="btn rv-nav" id="rv-av" aria-label="Mossa successiva">›</button>`;
+  $("#rv-ind").onclick = () => vai(R, Math.max(-1, R.idx - 1), t);
+  $("#rv-av").onclick = () => vai(R, Math.min(rev.plies.length - 1, R.idx + 1), t);
+  scorrimento(R, t);
+  togliTasti?.();
+  const tasti = (e) => {
+    if (!vivi(t) || !$("#scrub")) { togliTasti?.(); togliTasti = null; return; }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input,select,textarea,[contenteditable]")) return;
+    const n = rev.plies.length;
+    const k = { ArrowLeft: R.idx - 1, ArrowRight: R.idx + 1, Home: -1, End: n - 1 }[e.key];
+    if (k === undefined) return;
+    e.preventDefault(); vai(R, Math.max(-1, Math.min(n - 1, k)), t);
+  };
+  document.addEventListener("keydown", tasti);
+  togliTasti = () => document.removeEventListener("keydown", tasti);
   rev.plies.length && vai(R, primoErrore(R), t);
   if (!rev.plies.length) vai(R, -1, t);
   disegnaMosse(R, t);
+}
+
+/* il giudizio della mossa scelta resta in vista nel pannello (che su PC scorre da solo) */
+function vediDettaglio() {
+  const d = $("#dett"), pan = $("#pannello"); if (!d || !pan) return;
+  const a = d.getBoundingClientRect(), b = pan.getBoundingClientRect();
+  if (pan.scrollHeight > pan.clientHeight + 4 && (a.top < b.top || a.top > b.bottom - 80)) pan.scrollBy({ top: a.top - b.top - 12, behavior: "smooth" });
+  else if (pan.scrollHeight <= pan.clientHeight + 4 && (a.top < 0 || a.top > innerHeight - 120)) d.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+/* Trascinamento continuo sulla barra: il cursore segue il dito o il mouse senza scatti, la scacchiera passa alla
+   mossa più vicina mentre si trascina e, lasciando, il cursore si appoggia sulla mossa con una breve transizione. */
+function scorrimento(R, t) {
+  const box = $("#scrub"); if (!box) return;
+  const n = R.rev.plies.length; if (!n) return;
+  const cur = box.querySelector(".rv-cur"), tip = box.querySelector(".rv-tip");
+  let tira = false, timer = 0;
+  const fraz = (e) => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+  const etich = (k) => { const p = R.rev.plies[k - 1]; return p ? `${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"} ${it(p.san)}` : "Inizio"; };
+  const mostraTip = (f) => { tip.textContent = etich(Math.round(f * n)); tip.style.left = `${f * 100}%`; tip.hidden = false; };
+  box.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    tira = true; box.setPointerCapture(e.pointerId); box.classList.add("tira");
+    muovi(e);
+  });
+  const muovi = (e) => {
+    const f = fraz(e);
+    if (!tira) { if (e.pointerType === "mouse") mostraTip(f); return; }
+    cur.style.left = `${f * 100}%`; mostraTip(f);
+    const i = Math.round(f * n) - 1;
+    if (i !== R.idx) {
+      vai(R, i, t, { veloce: true });
+      clearTimeout(timer); timer = setTimeout(() => { if (vivi(t) && R.idx === i) dettaglio(R, t); }, 140);
+    }
+  };
+  box.addEventListener("pointermove", muovi);
+  const fine = (e) => {
+    if (!tira) return; tira = false; clearTimeout(timer);
+    box.classList.remove("tira"); if (e.pointerType !== "mouse") tip.hidden = true;
+    vai(R, Math.round(fraz(e) * n) - 1, t);
+  };
+  box.addEventListener("pointerup", fine);
+  box.addEventListener("pointercancel", (e) => { tira = false; box.classList.remove("tira"); tip.hidden = true; vai(R, R.idx, t); });
+  box.addEventListener("pointerleave", () => { if (!tira) tip.hidden = true; });
 }
 
 /* «Il tuo tempo»: dove si è speso troppo o troppo poco, agganciato alle mosse della revisione. Solo per le partite giocate qui. */
@@ -897,32 +958,51 @@ function grafico(rev) {
   const x = (i) => (n > 1 ? (i / (n - 1)) * W : 0), y = (v) => (1 - v) * H;
   const pts = rev.valori.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
   const area = `0,${H} ${pts} ${W},${H}`;
-  const dots = rev.plies.filter((p) => ["errore", "grave"].includes(p.classe)).map((p) => `<circle cx="${x(p.i + 1).toFixed(1)}" cy="${y(p.valBianco).toFixed(1)}" r="4" fill="var(--bad)"/>`).join("");
-  return `<svg class="grafico" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Andamento della valutazione: sopra il Bianco è meglio, sotto il Nero. Tocca per saltare a una mossa."><rect width="${W}" height="${H}" fill="#1b1d1c" opacity=".85"/><polygon points="${area}" fill="#fbfaf6" opacity=".92"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>${dots}<line id="cur" x1="0" x2="0" y1="0" y2="${H}" stroke="var(--sec,var(--accent))" stroke-width="3"/></svg>`;
+  const dots = rev.plies.filter((p) => ["errore", "grave"].includes(p.classe)).map((p) => `<circle cx="${x(p.i + 1).toFixed(1)}" cy="${y(p.valBianco).toFixed(1)}" r="4" fill="var(--bad)" vector-effect="non-scaling-stroke"/>`).join("");
+  return `<div class="rv-scrub" id="scrub" role="group" aria-label="Andamento della valutazione: sopra il Bianco è meglio, sotto il Nero. Trascina per scorrere la partita.">
+    <svg class="grafico" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" fill="#1b1d1c" opacity=".85"/><polygon points="${area}" fill="#fbfaf6" opacity=".92"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>${dots}</svg>
+    <i class="rv-cur" aria-hidden="true"></i><span class="rv-tip" hidden></span></div>`;
 }
 
 function disegnaMosse(R, t) {
   const mv = $("#mv"); if (!mv) return; let h = "";
   const i0 = R.rev.plies[0];
-  if (i0 && i0.col === "b") h += `<span class="n">1…</span>`;
+  if (i0 && i0.col === "b") h += `<span class="mp"><span class="n">1…</span>`;
   R.rev.plies.forEach((p, i) => {
-    if (p.col === "w") h += `<span class="n">${Math.floor(i / 2 + 1)}.</span>`;
+    if (p.col === "w") h += `${i ? "</span>" : ""}<span class="mp"><span class="n">${Math.floor(i / 2 + 1)}.</span>`;
     const c = CLASSI[p.classe];
     h += `<button data-i="${i}" class="c-${p.classe}${R.idx === i ? " on" : ""}" title="${c.nome}${R.partita.tempi && Number.isFinite(R.partita.tempi[p.i]) ? " · " + durata(R.partita.tempi[p.i]) : ""}">${esc(it(p.san))}${c.simbolo && ["imprecisione", "errore", "grave"].includes(p.classe) ? esc(c.simbolo) : ""}</button>`;
   });
-  mv.innerHTML = h;
-  mv.querySelectorAll("button").forEach((b) => b.onclick = () => vai(R, +b.dataset.i, t));
+  mv.innerHTML = h + (R.rev.plies.length ? "</span>" : "");
+  mv.querySelectorAll("button").forEach((b) => b.onclick = () => { vai(R, +b.dataset.i, t); vediDettaglio(); });
 }
 
-function vai(R, i, t) {
+function vai(R, i, t, { veloce = false } = {}) {
+  const prima = R.idx;
   R.idx = i; R.vista = "dopo"; R.prova = false;
   const b = R.board; const p = R.rev.plies[i];
   b.interactive = false; b.arrows = [];
-  if (p) { b.setFen(p.fenDopo); b.last = [p.uci.slice(0, 2), p.uci.slice(2, 4)]; } else { b.setFen(R.rev.fenIniziale); b.last = null; }
+  if (p) {
+    b.game = new Chess(p.fenDopo); b.sel = null; b.pre = null; b.last = [p.uci.slice(0, 2), p.uci.slice(2, 4)];
+    // un passo in avanti: il pezzo scivola sulla casa invece di comparire
+    if (i === prima + 1) { const g = new Chess(p.fenPrima), m = giocaUci(g, p.uci); if (m) b.anim = [m.from, m.to, m.captured && !m.flags.includes("e") ? (m.color === "w" ? "b" : "w") + m.captured : null]; }
+  } else { b.game = new Chess(R.rev.fenIniziale); b.last = null; b.sel = null; b.pre = null; }
   b.render();
   const n = R.rev.plies.length;
-  const cur = document.getElementById("cur"); if (cur) { const x = ((i + 1) / Math.max(1, n)) * 600; cur.setAttribute("x1", x); cur.setAttribute("x2", x); }
-  disegnaMosse(R, t); dettaglio(R, t);
+  const box = document.getElementById("scrub");
+  if (box && !box.classList.contains("tira")) box.querySelector(".rv-cur").style.left = `${((i + 1) / Math.max(1, n)) * 100}%`;
+  const pos = document.getElementById("rv-pos"); if (pos) pos.textContent = p ? `Mossa ${Math.floor(p.i / 2) + 1}${p.col === "b" ? " del Nero" : ""}` : "Posizione iniziale";
+  const ind = document.getElementById("rv-ind"), av = document.getElementById("rv-av");
+  if (ind) ind.disabled = i < 0; if (av) av.disabled = i >= n - 1;
+  aggiornaMosse(R);
+  if (!veloce) dettaglio(R, t);
+}
+
+/* evidenzia la mossa corrente senza ridisegnare l'elenco */
+function aggiornaMosse(R) {
+  const mv = $("#mv"); if (!mv) return;
+  mv.querySelector("button.on")?.classList.remove("on");
+  mv.querySelector(`button[data-i="${R.idx}"]`)?.classList.add("on");
 }
 
 function dettaglio(R, t) {

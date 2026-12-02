@@ -22,21 +22,21 @@
 .gioca .evalbar{width:14px;border-radius:var(--r-sm);overflow:hidden;background:#1b1d1c;position:relative;flex:none;border:1px solid var(--line)}
 .gioca .evalbar i{position:absolute;left:0;right:0;bottom:0;background:#fbfaf6;transition:height .3s}
 .gioca .evalbar[hidden]{display:none}
-.gioca .stato{font-weight:600;margin:0 0 6px}
+.gioca .stato{font-weight:700;margin:0 0 6px}
 .gioca .moves button.c-migliore,.gioca .moves button.c-ottima{color:var(--ok)}
 .gioca .moves button.c-imprecisione{color:var(--warn)}
-.gioca .moves button.c-errore,.gioca .moves button.c-grave{color:var(--bad);font-weight:600}
+.gioca .moves button.c-errore,.gioca .moves button.c-grave{color:var(--bad);font-weight:700}
 .gioca .moves button.on{color:var(--accent-fg)}
 .gioca .grafico{display:block;width:100%;max-width:560px;height:84px;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer}
 .gioca .spiega{margin-top:14px;display:grid;gap:8px}
 .gioca .spiega p{margin:0}
 .gioca .barra{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin:8px 0}
 .gioca .barra i{display:block;height:100%;background:var(--sec);width:0;transition:width .2s}
-.gioca .tag{display:inline-block;font-size:var(--fs-s);font-weight:600;border-radius:var(--r-sm);padding:2px 8px;margin-right:6px;background:var(--surface-2)}
+.gioca .tag{display:inline-block;font-size:var(--fs-s);font-weight:700;border-radius:var(--r-sm);padding:2px 8px;margin-right:6px;background:var(--surface-2)}
 .gioca .tag.bad{background:var(--bad-soft);color:var(--bad)} .gioca .tag.warn{color:var(--warn)} .gioca .tag.ok{background:var(--ok-soft);color:var(--ok)}
 .gioca .summary b small{font-size:var(--fs-s);color:var(--muted);font-weight:400}
 .gioca .errore-msg{color:var(--bad);font-size:var(--fs-s);margin:6px 0 0}
-.gioca a.lnk{color:var(--sec);font-weight:600}
+.gioca a.lnk{color:var(--sec);font-weight:700}
 @media (max-width:860px){.gioca .grid2{grid-template-columns:1fr}.gioca .gwrap{margin-inline:auto}}
 
 /* Pannello a scomparsa (Importa) */
@@ -51,7 +51,7 @@
 /* ---- partita: orologi, qualità delle mosse, pannello senza scorrimenti inutili ---- */
 .gioca .clk{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:var(--bd,560px);margin:6px 0;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:var(--fs-s)}
 .gioca .gwrap+.clk{margin-top:8px}
-.gioca .clk .cn{color:var(--muted);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gioca .clk .cn{color:var(--muted);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gioca .clk .ct{font-family:var(--font-display);font-size:var(--fs-l);font-variant-numeric:tabular-nums;color:var(--muted)}
 .gioca .clk.on{border-color:var(--sec)}
 .gioca .clk.on .ct{color:var(--fg)}
@@ -118,7 +118,7 @@
 .gioca .tm-b:hover{filter:brightness(1.25)}
 .gioca .tm-leg{margin:6px 0 8px}
 .gioca .tm-r{margin:6px 0}
-.gioca .tm-v{border:0;background:var(--surface);color:var(--fg);border-radius:var(--r-sm);padding:1px 7px;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline dotted}
+.gioca .tm-v{border:0;background:var(--surface);color:var(--fg);border-radius:var(--r-sm);padding:1px 7px;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted}
 .gioca .tm>summary small{font-weight:400;color:var(--muted)}
 /* Finestra di fine partita (fine.js): sta nel body, quindi non eredita .gioca */
 .gf{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:var(--radius);background:var(--surface);color:var(--fg);padding:0;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow-y:auto;box-sizing:border-box;box-shadow:var(--ombra-3);animation:gf-pop .35s cubic-bezier(.2,.7,.3,1)}
@@ -193,3 +193,40 @@
   .gioca.rev>h1{grid-column:1/-1;margin-bottom:0}
 }
 @media (max-width:860px){.gioca.rev .rev-col+.rev-col{margin-top:16px}}
+
+/* ---- Revisione partita: barra da trascinare, pannello ridotto con le parti secondarie a comparsa ---- */
+.gioca .rv-scrub{position:relative;max-width:560px;margin-top:10px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.gioca .rv-scrub .grafico{margin:0;cursor:inherit;pointer-events:none}
+.gioca .rv-cur{position:absolute;top:1px;bottom:1px;left:0;width:3px;margin-left:-1.5px;background:var(--sec,var(--accent));border-radius:2px;pointer-events:none;transition:left .22s cubic-bezier(.23,1,.32,1)}
+.gioca .rv-cur::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--sec,var(--accent));box-shadow:0 0 0 2px var(--surface)}
+.gioca .rv-scrub.tira .rv-cur{transition:none}
+.gioca .rv-tip{position:absolute;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;pointer-events:none;background:var(--fg);color:var(--bg);font-size:var(--fs-s);font-weight:700;border-radius:var(--r-sm);padding:2px 8px}
+.gioca .rv-tip[hidden]{display:none}
+.gpartita.grev .underboard{justify-content:flex-start}
+.gpartita.grev .turn{display:flex;align-items:center;gap:8px;width:100%}
+.gioca .rv-nav{min-height:36px;min-width:44px;padding:0 10px;font-size:var(--fs-l);line-height:1}
+.gioca #rv-pos{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+.gioca .rv-testa{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gioca .rv-testa .mnu-b{min-height:36px;padding:0 12px;font-size:var(--fs-s)}
+.gioca .rv-sum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:var(--fs-s);color:var(--muted)}
+.gioca .rv-sum b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.grev #dett .callout{margin-top:12px}
+.grev #dett .callout p{margin:6px 0 0}
+.grev .moves{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.gioca .rv-pieghe{display:grid;gap:8px;margin-top:12px}
+.gioca .rv-pieghe .ms,.gioca .rv-pieghe .tm{margin:0;padding:0 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);background:var(--surface-2)}
+.gioca .rv-pieghe .ms>summary,.gioca .rv-pieghe .tm>summary{min-height:var(--tap);padding:0;font-family:var(--font-display);font-size:var(--fs-m);font-weight:700;display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer}
+.gioca .rv-pieghe .tm>summary::-webkit-details-marker{display:none}
+.gioca .rv-pieghe .tm>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:var(--fs-s);transition:transform .2s}
+.gioca .rv-pieghe .tm:not([open])>summary::after{transform:rotate(-90deg)}
+.gioca .rv-pieghe .tm>summary small{font-family:var(--font-body,inherit)}
+.gioca .rv-pieghe details[open]{padding-bottom:12px}
+.gioca .rv-pieghe select{font:inherit;margin-left:4px}
+@media (min-width:901px){
+  /* il pannello è alto quanto la colonna della scacchiera e scorre tutto insieme */
+  .gioca .lesson:has(>#pannello){align-items:stretch}
+  .gpartita.grev .lesson>.panel{display:block;height:auto;contain:size;align-self:stretch;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .gpartita.grev .lesson>.panel .moves{overflow:visible}
+}
+.grev .moves .mp{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap}
+.gpartita.grev .underboard{margin-top:8px}
