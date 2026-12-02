@@ -339,10 +339,10 @@ function impostazioni(){
   <div class="pf-box">
     <h2>Suoni</h2>
     <div class="pf-set"><span>Suoni delle mosse</span><button type="button" class="pf-sw" id="pfSnd" role="switch" aria-checked="${Sound.on}"><i></i></button></div>
-    <div class="pf-set"><span>Suoni come la scacchiera</span><button type="button" class="pf-sw" id="pfMat" role="switch" aria-checked="${Sound.materiale}"><i></i></button></div>
+    <div class="pf-set"><span>Suoni della scacchiera</span><button type="button" class="pf-sw" id="pfMat" role="switch" aria-checked="${Sound.materiale}"><i></i></button></div>
     <div class="pf-set"><span>Puzzle e fine partita</span><button type="button" class="pf-sw" id="pfEsi" role="switch" aria-checked="${Sound.esiti}"><i></i></button></div>
     <div class="pf-set"><label for="pfVol">Volume</label><input type="range" id="pfVol" min="0" max="1" step="0.05" value="${Sound.volume}"${Sound.on||Sound.esiti?"":" disabled"}><button type="button" class="btn" id="pfProva"${Sound.on||Sound.esiti?"":" disabled"}>Prova</button></div>
-    <p class="muted pf-small">Legno registrato (Kenney, pubblico dominio). Con «Suoni come la scacchiera» mosse, catture e fine partita cambiano col materiale scelto in Aspetto: pietra, cristallo, metallo, panno o calcio. Questi e i suoni dei puzzle sono creati dall'app.</p>
+    <p class="muted pf-small">Legno registrato (Kenney, pubblico dominio). Con «Suoni della scacchiera» mosse, catture e fine partita cambiano col materiale scelto in Aspetto: pietra, cristallo, metallo, panno o calcio. Questi e i suoni dei puzzle sono creati dall'app.</p>
   </div>
   <div class="pf-box" id="pfOff"><h2>Senza Internet</h2><p class="muted carica">Controllo cosa è già sul dispositivo…</p></div>
   <div class="pf-box" id="pfApp"></div>`;
