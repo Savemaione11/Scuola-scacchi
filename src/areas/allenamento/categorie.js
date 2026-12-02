@@ -45,7 +45,7 @@ export const CATEGORIE = [
     temi: [['Dalla breve alla lunga', ['short', 'long', 'veryLong']], ['Senza tema annunciato', ['calcoloMisto', 'master', 'superGM']]] },
 ];
 
-/* I Puzzle hanno una voce propria nel menu principale (#puzzle): su misura, del giorno, test d'ingresso, per tema. */
+/* Puzzle: dato interno (colore e stato); nel menu i Puzzle stanno dentro «Allenati» (#allenamento). */
 export const PUZZLE = { id: 'puzzle', emoji: '🧩', nome: 'Puzzle', colore: '#f08a5d', breve: 'Puzzle su misura, puzzle del giorno, test d’ingresso' };
 
 /* Esercizi trasversali: stanno sotto le sezioni per argomento. */

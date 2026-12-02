@@ -304,3 +304,7 @@ a.al-bar:hover span:first-child{color:var(--accent)}
 .pz-scelte button:disabled{cursor:default}
 .pz-scelte button:disabled:not(.right):not(.wrong){opacity:.45}
 .pz-scelte button.right,.pz-scelte button.wrong{opacity:1}
+
+/* pagina «Allenati» (Allenamento + Puzzle): errori e ripasso in cima, numero di puzzle in ogni sezione */
+.al-tile .st .al-n{display:block;margin-top:2px;color:var(--muted);font-weight:400}
+.al-wrap>.al-pz3{margin-bottom:var(--sp-4,20px)}

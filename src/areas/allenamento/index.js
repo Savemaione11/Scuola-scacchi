@@ -1,7 +1,8 @@
-/* Area «Allenamento»: solo pratica (il piano del giorno sta nella pagina Oggi). Un riepilogo e un sottomenu di sezioni (aperture, tattica, matti, mediogioco, finali, calcolo),
-   più gli errori delle proprie partite e il ripasso. Su PC il sottomenu sta a sinistra, su telefono è una fila di schede in alto.
-   Qui vive anche il codice dei Puzzle, che nel menu principale hanno una voce propria (#puzzle, vedi mountPuzzle):
-   stessi dati e stessi progressi (chiavi allenamento.*), solo un ingresso diverso. */
+/* Area «Allenati» (#allenamento): solo pratica (il piano del giorno sta nella pagina Oggi). Gli esercizi sono puzzle, quindi
+   Allenamento e Puzzle sono una voce sola: in cima i tuoi errori e il ripasso, poi tutti i temi su misura, puzzle del giorno
+   e test d'ingresso, poi le sei sezioni per argomento. Su PC il sottomenu sta a sinistra, su telefono è una fila di schede in alto.
+   Rotte dei vecchi Puzzle: #allenamento/allenati (su misura), /ingresso, /giorno; i vecchi #puzzle/... li reindirizza main.js.
+   Progressi nelle chiavi allenamento.* (invariate). */
 import './allenamento.css';
 import { giocaPuzzle } from './sessione.js';
 import { ripassa, votoPuzzle } from './fsrs.js';
@@ -83,27 +84,12 @@ export function mount(el, ctx) {
 }
 export function unmount() { stop(); radice = null; }
 
-/* ---------- area «Puzzle» (voce propria del menu) ----------
-   #puzzle              pagina dei puzzle: su misura, del giorno, test d'ingresso, per tema
-   #puzzle/allenati     sessione su misura (prima i ripassi scaduti)
-   #puzzle/tema/<t>     sessione su un tema · #puzzle/ingresso · #puzzle/giorno */
-export function mountPuzzle(el, ctx) {
-  radice = el; stop();
-  const sub = (ctx && ctx.sub) || '';
-  const [a, b] = sub.split('/');
-  el.innerHTML = `<div class="pz-area" style="--accent:${PUZZLE.colore};--accent-soft:color-mix(in srgb,${PUZZLE.colore} 16%,transparent);--sq-hl:color-mix(in srgb,${PUZZLE.colore} 60%,transparent)"><div class="al-main"></div></div>`;
-  const main = el.querySelector('.al-main');
-  if (a === 'allenati') return sessioneUI(main, { titolo: 'Puzzle su misura', esci: '#puzzle', nomeEsci: 'Puzzle' });
-  if (a === 'ingresso') return ingressoUI(main);
-  if (a === 'giorno') return giornoUI(main);
-  if (a === 'tema' && b) { const t = decodeURIComponent(b); return sessioneUI(main, { temi: [t], titolo: TEMI[t] || t, esci: '#puzzle', nomeEsci: 'Puzzle' }); }
-  if (a === 'mix' && categoria(b) && categoria(b).temi) { const cat = categoria(b); return sessioneUI(main, { temi: temiDi(cat), titolo: `${cat.nome}: tutti i temi`, esci: '#puzzle', nomeEsci: 'Puzzle' }); }
-  return paginaPuzzle(main);
-}
-
 function pagina(main, sub) {
   const [a, b, c] = sub.split('/');
   if (!a) return riepilogo(main);
+  if (a === 'allenati') return sessioneUI(main, { titolo: 'Tutti i temi', esci: '#allenamento', nomeEsci: 'Allenati' });
+  if (a === 'ingresso') return ingressoUI(main);
+  if (a === 'giorno') return giornoUI(main);
   if (a === 'aperture' && b === 'puzzle' && c) {
     /* i puzzle di una sola apertura (dalla voce della Biblioteca): tutti i temi delle aperture, filtrati per voce */
     const id = decodeURIComponent(c);
@@ -124,7 +110,7 @@ function pagina(main, sub) {
   if (a === 'cieca') return paginaSezione(main, categoria('calcolo'));
   if (a === 'tema' && b) {
     const t = decodeURIComponent(b), cat = categoriaDelTema(t);
-    return sessioneUI(main, { temi: [t], titolo: TEMI[t] || t, esci: cat ? '#allenamento/' + cat.id : '#puzzle', nomeEsci: cat ? cat.nome : 'Puzzle' });
+    return sessioneUI(main, { temi: [t], titolo: TEMI[t] || t, esci: cat ? '#allenamento/' + cat.id : '#allenamento', nomeEsci: cat ? cat.nome : 'Allenati' });
   }
   if (a === 'mix' && categoria(b)) {
     const cat = categoria(b);
@@ -211,7 +197,9 @@ function consiglio(p, cat, indice) {
   return { t: d.tema, perche: 'È il tema di questa sezione in cui hai più margine.' };
 }
 
-/* ---------- riepilogo ---------- */
+/* ---------- pagina «Allenati»: Allenamento e Puzzle insieme ----------
+   in cima i tuoi errori e il ripasso, poi tutti i temi su misura (con puzzle del giorno e test d'ingresso),
+   poi le sei sezioni per argomento con il numero di puzzle di ognuna, infine i tuoi temi. */
 const IC_AL={strategia:'piani'}; /* icona della Biblioteca usata per ogni sezione dell'Allenamento */
 async function riepilogo(main) {
   const p = leggiProfilo(), indice = await caricaIndice();
@@ -219,35 +207,65 @@ async function riepilogo(main) {
   const fatto = archivio.get('ingresso', null), conta = contaRipassi();
   const r = Math.round(p.gen.r), haDati = fatto || p.gen.n;
   const oggiN = p.storia.filter(([t]) => new Date(t).toDateString() === new Date().toDateString()).length;
-  const tile = c => `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
+  const nPuzzle = c => temiDi(c).reduce((n, t) => n + (TEMI[t] ? indice[t] || 0 : 0), 0);
+  const tile = c => {
+    const n = c.temi ? nPuzzle(c) : 0;
+    return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
-      <span class="st">${statoSezione(p, c)}</span>
+      <span class="st">${statoSezione(p, c)}${n ? `<span class="al-n">${n.toLocaleString('it')} puzzle</span>` : ''}</span>
       <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
-        : [`Puzzle: ${conta.puzzle}`, `Finali: ${conta.finali}`, `Aperture: ${conta.aperture}`, `Lezioni: ${conta.unita}`]).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
+        : c.id === 'ripasso' ? [`Puzzle: ${conta.puzzle}`, `Finali: ${conta.finali}`, `Aperture: ${conta.aperture}`, `Lezioni: ${conta.unita}`] : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
+  };
   const fase = id => tile(categoria(id));
-  const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n >= 3);
-  const forti = deb.slice().sort((a, b) => b.r - a.r).slice(0, 3), deboli = deb.filter(x => x.dist > 40).slice(0, 3);
+  const tot = Object.entries(indice).reduce((n, [t, k]) => n + (TEMI[t] ? k : 0), 0);
+  const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n > 0);
+  const barre = deb.slice().sort((a, b) => b.n - a.n).slice(0, 10).map(x => {
+    const pct = x.r == null ? 0 : Math.max(4, Math.min(100, (x.r - 400) / 20));
+    return `<a class="al-bar${x.dist > 80 && x.fiducia > .3 ? ' deb' : ''}" href="#allenamento/tema/${encodeURIComponent(x.tema)}"><span>${esc(x.nome)}</span><span class="trk"><i style="width:${pct}%"></i></span><small>${x.r ?? '–'}</small></a>`;
+  }).join('');
   main.innerHTML = `<section class="al-wrap">
-    <div class="al-hero"><h1>Allenamento</h1>
+    <div class="al-hero"><h1>Allenati</h1>
       <div class="al-numeri">
         <div><b>${haDati ? `${pips(livDi(r))}` : '–'}</b><span>${haDati ? `${esc(nomeLivello(livDi(r)))} · ${r} punti` : 'Livello da scoprire'}</span></div>
         <div><b>${oggiN}</b><span>puzzle oggi</span></div>
         <a href="#allenamento/ripasso"><b>${conta.tot}</b><span>da ripassare</span></a>
       </div></div>
     ${Object.keys(indice).length ? '' : '<div class="al-vuoto">I puzzle non sono ancora stati caricati in questa versione dell’app.</div>'}
-    <div class="al-mappa">
-      <div class="al-fasi"><span class="al-fase">Le tre fasi della partita</span>
-        <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
-      <div class="al-fasi"><span class="al-fase">Le abilità che servono in ogni fase</span>
-        <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
-      <div class="al-fasi"><span class="al-fase">Esercizi</span>
-        <div class="al-riga">${ESERCIZI.map(tile).join('')}</div></div>
+    <div class="al-riga due al-prima">${ESERCIZI.map(tile).join('')}</div>
+    <div class="al-pz3">
+      <div class="al-card al-big-c"><h2>Tutti i temi</h2>
+        <p class="al-note">Puzzle su tutti i temi${tot ? ` (${tot.toLocaleString('it')})` : ''}, scelti dove hai più bisogno e alla tua misura. Gli errori tornano nel ripasso.</p>
+        ${sfidaHtml()}
+        <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
+      <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
+        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle senza aiuti, che si adattano a come rispondi: trovano il tuo livello di partenza.`}</p></div>
+        <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
+      <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
-    ${deb.length ? `<div class="al-card"><h2>Punti forti e da rinforzare</h2><div class="al-fd">
-      <div><h3>Forti</h3>${forti.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('')}</div>
-      <div><h3>Da rinforzare</h3>${deboli.length ? deboli.map(x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${pips(livDi(x.r))} ${esc(x.nome)}</a>`).join('') : '<p class="al-note">Nessun tema sotto il tuo livello: ottimo.</p>'}</div></div></div>` : ''}
+    <div class="al-mappa">
+      <div class="al-fasi"><span class="al-fase">Per tema: le tre fasi della partita</span>
+        <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
+      <div class="al-fasi"><span class="al-fase">Per tema: le abilità che servono in ogni fase</span>
+        <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
+    </div>
+    ${barre ? `<div class="al-card"><h2>I tuoi temi</h2>${barre}</div>` : ''}
+    <details class="info"><summary>Come funziona</summary><div>
+      <p>Il <b>test d’ingresso</b> serve a trovare il tuo livello di partenza, non è un voto. Poi ogni puzzle sposta un poco il tuo punteggio, tema per tema.</p>
+      <p><b>Tutti i temi</b> sceglie il tema in cui hai più bisogno e una difficoltà con cui riesci circa tre volte su quattro: abbastanza difficili da insegnarti qualcosa. Ogni sezione ha il suo «Inizia» con i temi di quella sezione.</p>
+      <p>Ogni puzzle sbagliato torna nel <b>ripasso</b> dopo pochi giorni, poi sempre più di rado, finché non lo sai. Gli <b>errori</b> arrivano dalle tue partite.</p></div></details>
   </section>`;
-  collegaFen(main);
+  collegaSfida(main); collegaFen(main);
+  puzzleDelGiorno().then(g => {
+    const a = main.querySelector('[data-giorno]');
+    if (!a || !vivo(a)) return;
+    if (!g) { a.remove(); return; }
+    import('chess.js').then(({ Chess }) => {
+      let fen = g.pz.fen;
+      if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
+      a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
+      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? 'Risolto' : 'Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
+    });
+  });
 }
 
 /* ---------- pagina di una sezione ---------- */
@@ -299,74 +317,21 @@ async function paginaSezione(main, cat) {
   collegaSfida(main); collegaAnteprime(main);
 }
 
-/* ---------- Puzzle ---------- */
-async function paginaPuzzle(main) {
-  const p = leggiProfilo(), indice = await caricaIndice();
-  if (!vivo(main)) return;
-  const fatto = archivio.get('ingresso', null), r = Math.round(p.gen.r);
-  const deb = debolezze(p, Object.keys(indice).filter(t => TEMI[t])).filter(x => x.n > 0);
-  const barre = deb.slice().sort((a, b) => b.n - a.n).slice(0, 10).map(x => {
-    const pct = x.r == null ? 0 : Math.max(4, Math.min(100, (x.r - 400) / 20));
-    return `<a class="al-bar${x.dist > 80 && x.fiducia > .3 ? ' deb' : ''}" href="#allenamento/tema/${encodeURIComponent(x.tema)}"><span>${esc(x.nome)}</span><span class="trk"><i style="width:${pct}%"></i></span><small>${x.r ?? '–'}</small></a>`;
-  }).join('');
-  const cat = PUZZLE;
-  /* i temi per argomento: un menu a comparsa per sezione, ogni tema apre una sessione di puzzle */
-  const perTema = CATEGORIE.map(c => {
-    const ts = temiDi(c).filter(t => indice[t] && TEMI[t]);
-    if (!ts.length) return '';
-    return `<details class="pz-gr" style="--c:${c.colore}"><summary><span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${ts.length} ${ts.length === 1 ? 'tema' : 'temi'}</small></summary>
-      <div class="pz-temi">${ts.length > 1 ? `<a href="#puzzle/mix/${c.id}" class="pz-mix">${ts.length === 2 ? 'Tutti e due i temi' : `Tutti e ${ts.length} i temi`}<small>${ts.reduce((n, t) => n + (indice[t] || 0), 0).toLocaleString('it')}</small></a><i class="pz-sep" aria-hidden="true"></i>` : ''}${ts.map(t => `<a href="#puzzle/tema/${encodeURIComponent(t)}" title="${esc(SPIEGA[t] || '')}">${esc(TEMI[t])}<small>${(indice[t] || 0).toLocaleString('it')}</small></a>`).join('')}</div></details>`;
-  }).join('');
-  main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
-    <div class="al-hero"><h1>Puzzle</h1><div class="al-numeri">
-      <div><b>${fatto || p.gen.n ? pips(livDi(r)) : '–'}</b><span>${fatto || p.gen.n ? `${esc(nomeLivello(livDi(r)))} · ${r} punti` : 'Livello da scoprire'}</span></div>
-      <div><b>${p.gen.n}</b><span>puzzle fatti</span></div></div></div>
-    <div class="al-pz3">
-      <div class="al-card al-big-c"><h2><span class="e" aria-hidden="true">🧩</span> Puzzle su misura</h2>
-        <p class="al-note">Puzzle su tutti i temi, scelti dove hai più bisogno e alla tua misura. Gli errori tornano nel ripasso.</p>
-        ${sfidaHtml()}
-        <div class="al-actions"><a class="btn pri" href="#puzzle/allenati">Inizia</a></div></div>
-      <div class="al-card al-test"><span class="e" aria-hidden="true">🎯</span><div><h2>Test d’ingresso</h2>
-        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle senza aiuti, che si adattano a come rispondi: trovano il tuo livello di partenza.`}</p></div>
-        <a class="btn" href="#puzzle/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
-      <a class="al-card al-giorno" href="#puzzle/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
-    </div>
-    ${perTema ? `<h2 class="al-h2">Puzzle per tema</h2><div class="pz-grs">${perTema}</div>` : ''}
-    <div class="al-card"><h2>I tuoi temi</h2>${barre || '<div class="vuoto"><span class="ve" aria-hidden="true">🎯</span><p>I tuoi temi compariranno dopo i primi puzzle, dal più debole al più forte.</p><a class="btn" href="#puzzle/allenati">Inizia con i puzzle</a></div>'}</div>
-    <details class="info"><summary>Come funziona</summary><div>
-      <p>Il <b>test d’ingresso</b> serve a trovare il tuo livello di partenza, non è un voto. Poi ogni puzzle sposta un poco il tuo punteggio, tema per tema.</p>
-      <p>I <b>puzzle su misura</b> scelgono il tema in cui hai più bisogno e una difficoltà con cui riesci circa tre volte su quattro: abbastanza difficili da insegnarti qualcosa.</p>
-      <p>Ogni puzzle sbagliato torna nel <b>ripasso</b> dopo pochi giorni, poi sempre più di rado, finché non lo sai.</p></div></details>
-  </section>`;
-  collegaSfida(main);
-  puzzleDelGiorno().then(g => {
-    const a = main.querySelector('[data-giorno]');
-    if (!a || !vivo(a)) return;
-    if (!g) { a.remove(); return; }
-    import('chess.js').then(({ Chess }) => {
-      let fen = g.pz.fen;
-      if (!g.pz.subito) { const c = new Chess(fen); const m = g.pz.mosse[0]; c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = c.fen(); }
-      a.querySelector('.al-giorno-b').innerHTML = mini(fen, fen.split(' ')[1]);
-      a.querySelector('[data-gtxt]').innerHTML = g.fatto ? `${g.fatto.ok ? 'Risolto' : 'Da rivedere'} · ${esc(g.nome)}` : `${esc(g.nome)} · muove il ${fen.split(' ')[1] === 'w' ? 'Bianco' : 'Nero'}`;
-    });
-  });
-}
-
 /* ---------- test d'ingresso ---------- */
 async function ingressoUI(el) {
   const indice = await caricaIndice();
   if (!vivo(el)) return;
   const temi = ing.TEMI_TEST.filter(t => indice[t]);
-  if (!temi.length) { el.innerHTML = `<section class="al-wrap"><h1>Test d’ingresso</h1><div class="al-vuoto">Servono i puzzle: non sono ancora stati caricati.</div><a class="btn" href="#puzzle">&larr; Puzzle</a></section>`; return; }
+  if (!temi.length) { el.innerHTML = `<section class="al-wrap"><h1>Test d’ingresso</h1><div class="al-vuoto">Servono i puzzle: non sono ancora stati caricati.</div><a class="btn" href="#allenamento">&larr; Allenati</a></section>`; return; }
   /* il test si salva a ogni risposta: se si esce (o il telefono ricarica la pagina) riparte dalla domanda in corso */
   const salvato = archivio.get('ingressoInCorso', null);
   const ripresa = salvato && salvato.t && salvato.t.fatte > 0 && salvato.t.fatte < ing.DOMANDE;
   const t = ripresa ? salvato.t : ing.nuovoTest(store.get('profilo.esperienza', null)); const visti = new Set(ripresa ? salvato.visti : []); const esiti = ripresa ? salvato.esiti.slice() : [];
   const salvaInCorso = () => archivio.set('ingressoInCorso', { t, visti: [...visti], esiti });
-  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#puzzle">&larr; Puzzle</a><h1>Test d’ingresso</h1></div>
-    <div class="al-prog" data-prog></div>${ripresa ? `<p class="al-note">Riprendi dalla domanda ${t.fatte + 1}. <a href="#puzzle/ingresso" data-da-capo>Ricomincia da capo</a></p>` : ''}<div data-area></div></section>`;
+  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento">&larr; Allenati</a><h1>Test d’ingresso</h1></div>
+    <div class="al-prog" data-prog></div>${ripresa ? `<p class="al-note">Riprendi dalla domanda ${t.fatte + 1}. <a href="#allenamento/ingresso" data-da-capo>Ricomincia da capo</a></p>` : ''}<div data-area></div></section>`;
   const area = el.querySelector('[data-area]'), prog = el.querySelector('[data-prog]');
-  const dc = el.querySelector('[data-da-capo]'); if (dc) dc.onclick = e => { e.preventDefault(); archivio.set('ingressoInCorso', null); mountPuzzle(radice, { sub: 'ingresso' }); };
+  const dc = el.querySelector('[data-da-capo]'); if (dc) dc.onclick = e => { e.preventDefault(); archivio.set('ingressoInCorso', null); mount(radice, { sub: 'ingresso' }); };
   const barra = () => { prog.innerHTML = Array.from({ length: ing.DOMANDE }, (_, i) => `<span class="${i < esiti.length ? (esiti[i] ? 'ok' : 'bad') : i === esiti.length ? 'cur' : ''}"></span>`).join(''); };
   async function prossima() {
     barra();
@@ -393,7 +358,7 @@ async function ingressoUI(el) {
     prog.innerHTML = '';
     area.innerHTML = `<div class="al-card"><h2>Il tuo punto di partenza</h2><div class="al-big">${pips(liv)} ${esc(nomeLivello(liv))}</div>
       <p>${Math.round(t.r)} punti. Giusti: ${esiti.filter(Boolean).length} su ${esiti.length}. Nel percorso della Scuola ti consiglio di cominciare dal livello <b>${nomeLivello(liv)}</b>.</p>
-      <div class="al-actions"><a class="btn pri" href="#puzzle/allenati">Comincia ad allenarti</a><a class="btn" href="#scuola">Vai al percorso</a><a class="btn" href="#puzzle">Puzzle</a></div></div>`;
+      <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Comincia ad allenarti</a><a class="btn" href="#scuola">Vai al percorso</a><a class="btn" href="#allenamento">Allenati</a></div></div>`;
   }
   prossima();
 }
@@ -403,7 +368,7 @@ async function giornoUI(el) {
   const g = await puzzleDelGiorno();
   if (!vivo(el)) return;
   if (!g) { el.innerHTML = `<section class="al-wrap"><h1>Puzzle del giorno</h1><div class="al-vuoto">I puzzle non sono ancora stati caricati.</div></section>`; return; }
-  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#puzzle">&larr; Puzzle</a><h1>Puzzle del giorno</h1></div><div data-area></div></section>`;
+  el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento">&larr; Allenati</a><h1>Puzzle del giorno</h1></div><div data-area></div></section>`;
   const area = el.querySelector('[data-area]');
   ferma = giocaPuzzle(area, g.pz, {
     etichetta: new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' }),
@@ -411,13 +376,13 @@ async function giornoUI(el) {
       const pr = leggiProfilo();
       if (!g.fatto) { registra(pr, { temi: g.pz.temi.filter(t => TEMI[t]), rating: g.pz.r, esito: r.giusto ? 1 : r.aiuti ? 0.5 : 0 }); salvaProfilo(pr); }
       store.set('scuola.puzzleGiorno', { giorno: g.data, ok: !!r.giusto });
-      r.prossimo('<a class="btn pri" href="#puzzle/allenati">Altri puzzle &rarr;</a><span class="al-note"> Domani ne arriva un altro.</span>');
+      r.prossimo('<a class="btn pri" href="#allenamento/allenati">Altri puzzle &rarr;</a><span class="al-note"> Domani ne arriva un altro.</span>');
     },
   });
 }
 
 /* ---------- sessione: ripassi scaduti, poi puzzle adattivi ---------- */
-async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzle', soloRipasso = false, conRipassi = false, esci = '#allenamento', nomeEsci = 'Allenamento' }) {
+async function sessioneUI(el, { temi = null, filtro = null, titolo: tit = 'Puzzle', soloRipasso = false, conRipassi = false, esci = '#allenamento', nomeEsci = 'Allenati' }) {
   const carica = filtro ? (t, r) => caricaTema(t, r).then(a => a.filter(filtro)) : undefined;
   const indice = await caricaIndice();
   if (!vivo(el)) return;
