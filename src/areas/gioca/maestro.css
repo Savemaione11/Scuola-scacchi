@@ -1,6 +1,6 @@
 /* Il parere del maestro (revisione) */
 .ms{background:var(--surface-2);border-radius:var(--r-md);padding:12px 16px;margin:12px 0 14px;border-left:4px solid var(--accent)}
-.ms>summary{font-family:var(--font-display);font-size:var(--fs-l);font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.ms>summary{font-family:var(--font-display);font-size:var(--fs-l);font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
 .ms>summary::-webkit-details-marker{display:none}
 .ms>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:var(--fs-s);transition:transform .2s}
 .ms:not([open])>summary::after{transform:rotate(-90deg)}
