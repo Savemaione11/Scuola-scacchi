@@ -11,6 +11,7 @@ import * as allenamento from "./areas/allenamento/index.js";
 import * as gioca from "./areas/gioca/index.js";
 import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
+import * as impostazioni from "./areas/impostazioni/index.js";
 import "./styles/tema.css";
 import "./styles/scuro.css";
 import {img3d,ICONE_3D,icoLinea,LENTE} from "./core/icons.js";
@@ -52,14 +53,15 @@ let ultimoHash=null;
 /* Registro delle aree: ognuna esporta mount(el, ctx) e unmount(). */
 /* Revisione: pagina propria nel menu, codice di Gioca (stesso motore e stesse partite salvate) */
 const revisione={mount:gioca.mountRevisione,unmount:gioca.unmount};
-const AREAS={home,scuola,allenamento,gioca,revisione,biblioteca,profilo};
+const AREAS={home,scuola,allenamento,gioca,revisione,biblioteca,profilo,impostazioni};
 const app=document.querySelector("#app");
 let current=null;
 
 /* Voci del menu: barra laterale su PC, barra in basso su telefono. Ogni voce ha un ruolo solo:
    Oggi = cosa fare adesso · Gioca = partite contro il computer e con gli amici · Revisione = le tue partite, analisi e importazione · Scuola = il percorso a lezioni ·
    Allenati = tutti i puzzle ed esercizi: errori e ripasso, per argomento, su misura, del giorno, test d'ingresso ·
-   Biblioteca = consultare un argomento (in fondo le partite dei maestri) · Profilo = progressi e impostazioni */
+   Biblioteca = consultare un argomento (in fondo le partite dei maestri) · Profilo = progressi, nome e immagine.
+   Impostazioni (con i Salvataggi) ha un tasto suo in fondo alla barra laterale e in «Altro». */
 const NAV=[
   {id:"home",label:"Oggi",short:"Oggi"},
   {id:"gioca",label:"Gioca",short:"Gioca"},
@@ -77,9 +79,9 @@ const PUNTI=`<span class="ni"><svg class="ico" viewBox="0 0 24 24" width="20" he
 const bn=document.querySelector("#bottomnav");
 bn.innerHTML=IN_BASSO.map(id=>voce(NAV.find(n=>n.id===id),true)).join("")+
   `<button type="button" class="bn-altro" aria-expanded="false" aria-controls="bn-foglio">${PUNTI}<span>Altro</span></button>`;
-/* Impostazioni (Profilo › Impostazioni): anche dalla barra laterale e da «Altro», sopra il tasto rapido del tema */
+/* Impostazioni (con i Salvataggi): in fondo alla barra laterale e in «Altro», sopra il tasto rapido del tema */
 const INGRANAGGIO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
-const tastoImp=`<a href="#profilo/impostazioni" class="imp-l">${INGRANAGGIO}<span>Impostazioni</span></a>`;
+const tastoImp=`<a href="#impostazioni" class="imp-l" data-v="impostazioni">${INGRANAGGIO}<span>Impostazioni</span></a>`;
 bn.insertAdjacentHTML("afterend",`<div id="bn-foglio" class="bn-foglio" hidden>${IN_ALTRO.map(n=>voce(n,false)).join("")}<button type="button" class="rc-apri">${LENTE}<span>Cerca</span></button>${tastoImp}<button type="button" class="scuro-t">${tastoHtml()}</button></div>`);
 document.querySelector(".sidebar").insertAdjacentHTML("beforeend",`${tastoImp}<button type="button" class="scuro-t">${tastoHtml()}</button>`);
 document.addEventListener("click",e=>{if(e.target.closest(".scuro-t"))scambiaTema()});
@@ -166,12 +168,21 @@ function route(){
     rest=[rest[0]==="rivedi"?"partita":"studio",...rest.slice(1)];name="revisione";
     history.replaceState(null,"","#revisione/"+rest.join("/"));
   }
+  /* Impostazioni e Salvataggi stavano dentro Profilo (fino al 02/12/2026): i vecchi indirizzi portano alla voce Impostazioni */
+  if(name==="profilo"&&rest.length){
+    const [p,...r]=rest;let nuovo=null;
+    if(p==="impostazioni")nuovo=r[0]==="profilo"?"profilo/nome":["impostazioni",...r].join("/");
+    else if(p==="salvataggi"||p==="salva")nuovo="impostazioni/salvataggi";
+    else if(p==="aspetto")nuovo="impostazioni/scacchiera";
+    else if(p==="ricevi"||p==="sinc")nuovo=["impostazioni",...rest].join("/");
+    if(nuovo){history.replaceState(null,"","#"+nuovo);[name,...rest]=nuovo.split("/")}
+  }
   /* la mappa della Scuola ora è la pagina della Scuola */
   if(name==="scuola"&&rest[0]==="mappa"){history.replaceState(null,"","#scuola");rest=[]}
   const key=AREAS[name]?name:"home";
   const sub=key===name?rest.join("/"):"";
   document.querySelectorAll("[data-v]").forEach(a=>{const on=a.dataset.v===key;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  bnAltro.classList.toggle("on",IN_ALTRO.some(n=>n.id===key));
+  bnAltro.classList.toggle("on",key==="impostazioni"||IN_ALTRO.some(n=>n.id===key));
   document.body.dataset.area=key;
   posizionaIndicatori();
   /* in lezione (o altra pagina a tutto schermo) si nasconde la barra in basso su telefono */

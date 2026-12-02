@@ -71,7 +71,7 @@ export async function creaCodice() {
 }
 export async function creaLink() {
   const c = await creaCodice();
-  return `${location.origin}${location.pathname}#profilo/ricevi/${c}`;
+  return `${location.origin}${location.pathname}#impostazioni/ricevi/${c}`;
 }
 export const segnaLinkCopiato = segnaSalvato;
 

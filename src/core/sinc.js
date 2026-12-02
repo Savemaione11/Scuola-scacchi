@@ -80,7 +80,7 @@ async function impronta(codice) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("scuola-scacchi:" + codice));
   return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
-export const link = () => attivo() ? `${location.origin}${location.pathname}#profilo/sinc/${stato.codice}` : "";
+export const link = () => attivo() ? `${location.origin}${location.pathname}#impostazioni/sinc/${stato.codice}` : "";
 
 function tutteLeChiavi() {
   const k = [];

@@ -27,6 +27,7 @@ const IMPOSTAZIONI=[
   ["partite","Partite","mossa anticipata premove barra valutazione analisi tablebase nome utente lichess chess.com amici"],
   ["allenamento","Allenamento","minuti tempo piano di oggi ripasso aperture deviazioni"],
   ["profilo","Nome e immagine","nome immagine avatar foto figurina profilo"],
+  ["salvataggi","Salvataggi","salva salvataggio automatico trasferisci progressi altro dispositivo codice file link carica azzera statistiche livello ricomincia reset"],
   ["app","App e Internet","offline senza internet installa app scarica tutto"],
 ];
 
@@ -39,13 +40,13 @@ function costruisciIndice(){
   indice=(async()=>{
     const V=[];
     const capD=Object.fromEntries(CAPITOLI.map(c=>[c.n,c.d]));
-    /* i gruppi di Profilo › Impostazioni, trovabili anche con le parole delle singole scelte */
+    /* i gruppi di Impostazioni (e nome e immagine del Profilo), trovabili anche con le parole delle singole scelte */
     /* la pagina Revisione (le tue partite, analisi, importazione) */
     V.push({g:"revisione",emoji:"📈",t:"Revisione",s:"Le tue partite, analisi con Stockfish, errori ricorrenti",href:"#revisione",
       f:[[norm("revisione le tue partite"),10],[norm("analisi analizza rivedi stockfish errori ricorrenti precisione sincronizza lichess chess.com posizioni da studiare"),5]]});
     V.push({g:"revisione",emoji:"📥",t:"Analizza un'altra partita",s:"PGN, file, Lichess o Chess.com",href:"#revisione/importa",
       f:[[norm("importa pgn file"),10],[norm("analizza partita incolla lichess chess.com carica"),4]]});
-    for(const [id,t,parole] of IMPOSTAZIONI)V.push({g:"impostazioni",emoji:"⚙️",t,s:"Impostazioni",href:"#profilo/impostazioni/"+id,f:[[norm(t),10],[norm(parole),5]]});
+    for(const [id,t,parole] of IMPOSTAZIONI)V.push({g:"impostazioni",emoji:"⚙️",t,s:id==="profilo"?"Profilo":"Impostazioni",href:id==="profilo"?"#profilo/nome":"#impostazioni/"+id,f:[[norm(t),10],[norm(parole),5]]});
     for(const u of TUTTE)if(disponibile(u.id))V.push({g:"scuola",emoji:"🎓",t:u.nome,s:`Lezione ${u.num} · ${u.capitolo}`,href:"#scuola/"+u.id,
       f:[[norm(u.nome),10],[norm(u.capitolo),3],[norm(capD[u.cap]),1]]});
     const [bib,schede]=await Promise.all([

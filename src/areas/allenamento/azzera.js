@@ -1,4 +1,4 @@
-/* Azzeramento dell'allenamento (livello, statistiche, ripassi...). Il pulsante sta in Profilo. */
+/* Azzeramento dell'allenamento (livello, statistiche, ripassi...). Il pulsante sta in Impostazioni › Salvataggi. */
 import { leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, salvaVisti, archivio } from './archivio.js';
 import { store } from '../../core/store.js';
 import { salvaCopia, annullaCaricamento } from '../../core/backup.js';
