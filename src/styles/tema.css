@@ -291,11 +291,10 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .bv{background:rgba(39,35,29,.6)}
 
 /* ---------- movimento: poco e con uno scopo ----------
-   cambio pagina = dissolvenza breve (si fa spesso: niente spostamenti);
+   cambio pagina = nessuna entrata: la pagina compare subito e tutta insieme (Saverio 02/12/2026);
    passaggio e pressione = risposta al gesto; chi chiede meno movimento tiene solo i colori. */
 .ix-r,.al-tile,.al-v,.bk-tiles a,.sidenav a,.btn,.bk-tog,.lz,.og-lista a .tx b{transition:background-color .12s ease,border-color .12s ease,color .12s ease}
 @media (prefers-reduced-motion:no-preference){
-  #app>*{animation:tm-entra .16s ease-out}
   .ix-r,.al-tile,.bk-tiles a,.btn:not(.pri),.bk-tog{transition:background-color .12s ease,border-color .12s ease,color .12s ease,transform .1s ease-out}
   .ix-r:active,.al-tile:active,.bk-tiles a:active,.btn:not(.pri):active,.bk-tog:active{transform:scale(.98)}
   .btn.pri{transition:transform .1s ease-out,box-shadow .1s ease-out,filter .12s ease}
@@ -407,6 +406,8 @@ details.cap[open]{border-color:var(--line)}
 .al-tile,.al-riga>*,.al-rip,.al-v{animation:none!important}
 /* Biblioteca e altri elenchi: nessuna entrata a scaglioni, solo la dissolvenza della pagina */
 .ix-lista .ix-r,.ix-r,.bk-tiles a,.bk-tiles>*,.caps>*,.hm-lista>*,.hm-griglia>*{animation:none!important}
+/* niente entrata della pagina né a scaglioni: ogni pagina compare subito, tutta insieme */
+#app>*,.pr-grid>*,.pr-lvls>*,.pr-rip>*,.pr-chips>*{animation:none!important}
 
 /* ================= Chesso: apertura, colore delle aree, percorso della Scuola ================= */
 /* icone neutre; solo la voce dove ti trovi prende il colore della sua area */

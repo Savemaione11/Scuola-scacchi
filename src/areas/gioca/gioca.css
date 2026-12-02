@@ -19,7 +19,7 @@
 .gioca .voce b{font-weight:700}
 .gioca .gwrap{display:flex;gap:10px;align-items:stretch;max-width:560px}
 .gioca .gwrap .boardbox{flex:1;min-width:0}
-.gioca .evalbar{width:14px;border-radius:var(--r-sm);overflow:hidden;background:var(--eval-nero);position:relative;flex:none;border:1px solid var(--line)}
+.gioca .evalbar{width:var(--evw,14px);border-radius:var(--r-sm);overflow:hidden;background:var(--eval-nero);position:relative;flex:none;border:1px solid var(--line)}
 .gioca .evalbar i{position:absolute;left:0;right:0;bottom:0;background:var(--eval-bianco);transition:height .45s cubic-bezier(.23,1,.32,1)}
 .gioca .evalbar.ev-su i{bottom:auto;top:0}
 .gioca .evalbar .ev-n{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:9px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--eval-bianco);pointer-events:none}
@@ -266,25 +266,30 @@
 }
 .grev .moves .mp{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap}
 .gpartita.grev .underboard{margin-top:8px}
-/* Revisione: barra di valutazione verticale a sinistra della scacchiera, alta quanto la scacchiera;
-   comandi e grafico sotto restano allineati alla sola scacchiera */
+/* Barra di valutazione FUORI dal calcolo (Saverio 02/12/2026: «centriamole sempre»): .gwrap ha la misura della sola
+   scacchiera e la barra sta appesa a sinistra, nel margine. Così la scacchiera è allineata alla colonna su PC (come in
+   tutte le altre pagine) e centrata sullo schermo sul telefono; comandi, frecce e grafico seguono la scacchiera. */
+.gioca{--evw:14px;--evg:10px}
+.gioca .gwrap{position:relative}
+.gioca .gwrap>.evalbar{position:absolute;top:0;bottom:0;right:100%;margin-right:var(--evg);width:var(--evw);box-sizing:border-box}
+:root[data-coord="fuori"] .gioca .gwrap>.evalbar{margin-bottom:4.6%}
 .gpartita.grev{--evw:18px;--evg:8px}
-.gpartita.grev .gwrap{gap:var(--evg);max-width:none}
-.gpartita.grev .evalbar{width:var(--evw);box-sizing:border-box}
-:root[data-coord="fuori"] .gpartita.grev .evalbar{margin-bottom:calc((100% - var(--evw) - var(--evg)) * .046)}
+.gpartita.grev .gwrap{max-width:none}
 @media (min-width:901px){
-  .gpartita.grev .lesson{grid-template-columns:calc(var(--bd) + var(--evw) + var(--evg)) minmax(0,1fr)}
-  .gpartita.grev .underboard,.gpartita.grev .rv-scrub{margin-left:calc(var(--evw) + var(--evg))}
+  .gpartita.grev .lesson{grid-template-columns:var(--bd) minmax(0,1fr)}
 }
 @media (max-width:900px){
+  /* telefono: la scacchiera lascia libero a destra lo stesso spazio della barra a sinistra, così resta al centro */
+  /* .gwrap prende la misura della scacchiera (stesso limite d'altezza di app.css), così la barra le sta accanto */
+  .gioca .gwrap:has(>.evalbar:not([hidden])){max-width:min(560px,calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(100dvh - 470px)))}
+  .gioca .lesson .gwrap:has(>.evalbar:not([hidden])) .boardbox{max-width:none}
   .gpartita.grev{--evw:16px;--evg:6px}
-  .gpartita.grev .gwrap{justify-content:center}
-  .gpartita.grev .lesson .gwrap .boardbox{flex:none;margin:0;width:var(--rvb);max-width:none}
-  /* telefono: la barra parte dove parte la scacchiera (dopo la barra di valutazione), lontana dal bordo sinistro
-     dello schermo, così trascinando dall'inizio verso destra non scatta il gesto «indietro» del telefono */
-  /* lato della scacchiera: sugli schermi bassi si stringe (fino a 230px) perché sotto entrino barra, riepilogo e giudizio */
-  .gpartita.grev{--rvb:min(calc(100% - var(--evw) - var(--evg)),max(270px,calc(100dvh - 470px)))}
-  .gpartita.grev .rv-scrub{width:var(--rvb);max-width:none;margin-left:calc((100% - var(--rvb) + var(--evw) + var(--evg)) / 2)}
+  /* lato della scacchiera: sugli schermi bassi si stringe (fino a 270px) perché sotto entrino barra, riepilogo e giudizio */
+  .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(100dvh - 470px)))}
+  .gpartita.grev .gwrap{width:var(--rvb);max-width:none;margin-inline:auto}
+  .gpartita.grev .lesson .gwrap .boardbox{flex:1;margin:0;width:100%;max-width:none}
+  /* la barra del grafico parte dove parte la scacchiera, lontana dal bordo (niente gesto «indietro» del telefono) */
+  .gpartita.grev .rv-scrub{width:var(--rvb);max-width:none;margin-inline:auto}
 }
 /* Revisione › Analizza un'altra partita: sito + nome, poi la finestra con le partite dell'account */
 .gioca.rev .g-acc{flex-wrap:nowrap;margin:0}
@@ -405,5 +410,5 @@
   .gpartita.grev #dett .callout{margin-top:8px!important;margin-bottom:8px;padding:8px 12px;line-height:1.4}
   .gpartita.grev #dett .callout p{display:inline;margin:0 0 0 6px;font-size:var(--fs-s)}
   /* lato della scacchiera: sugli schermi bassi si stringe (fino a 230px) perché sotto entrino barra, riepilogo e giudizio */
-  .gpartita.grev{--rvb:min(calc(100% - var(--evw) - var(--evg)),max(230px,calc(100dvh - 400px)))}
+  .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(230px,calc(100dvh - 400px)))}
 }

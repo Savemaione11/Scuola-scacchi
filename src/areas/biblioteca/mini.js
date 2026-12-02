@@ -54,8 +54,11 @@ export function anima(el,p,passo=850){
 export function pigro(radice,disegna){
   const els=[...radice.querySelectorAll("[data-mini]")];
   if(!("IntersectionObserver" in window)){els.forEach(disegna);return ()=>{}}
+  /* quelle già nello schermo si disegnano subito, insieme alla pagina (niente miniature che compaiono dopo) */
+  const h=innerHeight+300;
+  const resto=els.filter(e=>{const r=e.getBoundingClientRect();if(r.width&&r.bottom>-300&&r.top<h){disegna(e);return false}return true});
   const io=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);disegna(e.target)}}),{rootMargin:"300px"});
-  els.forEach(e=>io.observe(e));return ()=>io.disconnect();
+  resto.forEach(e=>io.observe(e));return ()=>io.disconnect();
 }
 
 /* Mette un diagramma SVG in el facendo scivolare i pezzi dalla posizione già disegnata (regole in core/scivolo.js).

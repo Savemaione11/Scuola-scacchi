@@ -225,7 +225,8 @@ window.addEventListener("hashchange",route);
 apertura();
 route();
 benvenuto();
-/* i dati di Allenati (primo puzzle, puzzle del giorno) si preparano appena l'app è ferma: aprendola, la pagina compare tutta insieme */
-(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>allenamento.prepara(),{timeout:3000});
+/* i dati di Allenati (primo puzzle, puzzle del giorno) si preparano appena l'app è ferma: aprendola, la pagina compare tutta insieme; */
+/* allo stesso modo l'elenco delle partenze di Gioca e gli argomenti della Biblioteca: ogni pagina compare subito, senza pezzi che arrivano dopo */
+(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>{allenamento.prepara();gioca.preparaMenu();biblioteca.prepara()},{timeout:3000});
 /* partite da Lichess e Chess.com: all'apertura si scaricano le nuove e Stockfish le analizza quando l'app è ferma */
 avviaSincPartite();
