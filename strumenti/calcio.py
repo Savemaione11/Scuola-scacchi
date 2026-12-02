@@ -20,8 +20,8 @@ SQUADRE = {
 }
 
 
-# dove stanno le righe (fascia verticale del corpo, in coordinate del disegno 45x45); Torre (rete) e Donna (corona) a tinta unita
-FASCIA = {"K": (17, 29.6), "B": (10.5, 26.5), "N": (33, 39), "P": (27.4, 39)}
+# dove stanno le righe (fascia verticale del corpo, in coordinate del disegno 45x45); testa (corona, pallone, mitra, merli) sempre a tinta unita
+FASCIA = {"K": (17, 29.6), "Q": (26, 38), "R": (16.5, 29.5), "B": (10.5, 26.5), "N": (33, 39), "P": (27.4, 39)}
 
 
 def pallone(cx, cy, r, linea, sw=1.2):
@@ -49,14 +49,19 @@ def classico(t, kit):
     if righe and t in FASCIA:  # righe sottili solo sul corpo (la «maglia»): corone, teste e basi restano a tinta unita
         y0, y1 = FASCIA[t]
         h.append(f'<g mask="url(#s)"><g fill="{righe}" opacity=".92">' + "".join(f'<rect x="{22.5 + k * 4.6 - lr / 2:.2f}" y="{y0}" width="{lr}" height="{y1 - y0}"/>' for k in range(-4, 5)) + "</g></g>")
-    if t == "R":  # la Torre è una porta: rete sul corpo
-        h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".55" opacity=".9">' + "".join(f'<path d="M{x} 16.5V29.5"/>' for x in (16.4, 18.8, 21.2, 23.6, 26, 28.4))
-                 + "".join(f'<path d="M14 {y}H31"/>' for y in (19, 21.5, 24, 26.5)) + "</g>")
+    if t == "R":  # la Torre è una porta: rete sul corpo (se la maglia è a righe, la rete va solo sui merli)
+        if righe:
+            h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".5" opacity=".9">' + "".join(f'<path d="M{x} 9V14"/>' for x in (12.5, 14.5, 17, 19.5, 22.5, 25.5, 28, 30.5, 32.5)) + '<path d="M11 12.5H34"/></g>')
+        else:
+            h.append(f'<g mask="url(#s)" stroke="{rif}" stroke-width=".55" opacity=".9">' + "".join(f'<path d="M{x} 16.5V29.5"/>' for x in (16.4, 18.8, 21.2, 23.6, 26, 28.4))
+                     + "".join(f'<path d="M14 {y}H31"/>' for y in (19, 21.5, 24, 26.5)) + "</g>")
     if t == "N":  # sciarpa della squadra al collo
         h.append(f'<path d="M15.6 30.2q10.5-3.4 21.6-2.3l.3 3.3q-11-.8-21.9 2.6z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
                  f'<path d="M19.6 31.6l-1.4 6.2 2.9.5 1.3-6.9z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
                  f'<path d="M18.9 36.2l2.8.5" stroke="{fondo}" stroke-width=".9"/>')
     h.append('<rect width="45" height="45" fill="url(#v)" mask="url(#s)"/>')
+    if t == "Q" and righe:  # Donna a righe: via le fasce orizzontali, se no viene un quadrettato
+        linee = re.sub(r'<path fill="none"[^>]*d="M11.5 30c3.5-1[^"]*"/>', "", linee)
     if t == "B":  # croce e fasce dell'Alfiere nel colore delle rifiniture
         linee = linee.replace(f'<path stroke-linejoin="miter" d="M17.5 26h10', f'<path stroke-linejoin="miter" stroke="{rif}" d="M17.5 26h10')
     h.append(linee)
