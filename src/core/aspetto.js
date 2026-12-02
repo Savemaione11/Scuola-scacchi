@@ -61,7 +61,7 @@ export function applicaAspetto(){
   if(d)d.innerHTML=s[5]?["l","d"].map(q=>`<defs><pattern id="sqi-${q}" patternUnits="userSpaceOnUse" width="8" height="8"><image href="${tramaUrl(s[0],q)}" width="8" height="8" preserveAspectRatio="none"/></pattern></defs>`).join(""):"";
   /* stemma molto sfumato al centro (solo scacchiere Calcio, o qualunque scacchiera se l'utente ha caricato un logo) */
   const st=stemma(s[0]);
-  if(st){r.setProperty("--stemma",`url("${st}")`);h.dataset.stemma=""}else{r.removeProperty("--stemma");delete h.dataset.stemma}
+  if(st){r.setProperty("--stemma",`url("${st}")`);h.dataset.stemma=stemmaMio(s[0])?"mio":s[0]}else{r.removeProperty("--stemma");delete h.dataset.stemma}
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
