@@ -177,3 +177,8 @@
 .gioca .st-tua{margin:10px 0}
 .gioca .st-tua summary{cursor:pointer;font-weight:700}
 .gioca .st-tua p{white-space:pre-wrap;margin:6px 0 0}
+/* «Le tue partite»: titolo e tasto Sincronizza sulla stessa riga, sotto lo stato dello scaricamento */
+.gioca .g-tuetesta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+.gioca .g-tuetesta h2{margin:0}
+.gioca .g-sinc{margin:0 0 10px}
+.gioca .g-sinc:empty{display:none}

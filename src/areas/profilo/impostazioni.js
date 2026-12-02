@@ -14,6 +14,7 @@ import {avviso} from "../../core/avviso.js";
 import * as O from "../../core/offline.js";
 import {scelta} from "../../core/menu.js";
 import {tablebaseAccesa,accendiTablebase} from "../gioca/tablebase.js";
+import * as SP from "../gioca/sincpartite.js";
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mb=b=>(b/1048576).toLocaleString("it-IT",{maximumFractionDigits:1})+" MB";
@@ -91,7 +92,10 @@ const CORPI={
        <label class="im-campo"><span>Nome nelle partite con gli amici</span><input class="pf-in" data-nome="gioca.nomeOnline" maxlength="20" autocomplete="nickname" value="${esc(store.get("gioca.nomeOnline",""))}" placeholder="Come ti vedono gli altri"></label>
        <label class="im-campo"><span>Nome utente su Lichess</span><input class="pf-in" data-nome="gioca.utente.lichess" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.lichess",""))}" placeholder="per importare le tue partite"></label>
        <label class="im-campo"><span>Nome utente su Chess.com</span><input class="pf-in" data-nome="gioca.utente.chesscom" autocomplete="off" spellcheck="false" value="${esc(store.get("gioca.utente.chesscom",""))}" placeholder="per importare le tue partite"></label>
-     </div>`)}`;
+     </div>`)}
+     ${riga("Le tue partite da Lichess e Chess.com",`<div class="pf-box">${sw("swsincp","Scaricale da sole quando apri l'app",SP.autoAccesa())}
+       <div class="pf-row im-sinc"><button type="button" class="btn" id="imSincOra"${SP.haNomi()?"":" disabled"}>Sincronizza ora</button><span class="muted pf-small" id="imSincSt" aria-live="polite">${esc(SP.haNomi()?SP.statoTesto():"Scrivi qui sopra almeno un nome utente.")}</span></div>
+       <p class="muted pf-small">Stockfish le analizza sul dispositivo: gli errori diventano esercizi in Allenamento › I tuoi errori.</p></div>`)}`;
   },
   allenamento(){
     const m=store.get("scuola.minuti",30);
@@ -161,7 +165,16 @@ export function legaImpostazioni(box,g,{attivo,disegna,testaNuova}){
     const [k,,,inv]=INTERRUTTORI[b.dataset.sw],on=!leggiSw(b.dataset.sw);
     store.set(k,inv?!on:on);b.setAttribute("aria-checked",on)});
   if($("#swtb"))$("#swtb").onclick=e=>{const on=!tablebaseAccesa();accendiTablebase(on);e.currentTarget.setAttribute("aria-checked",on)};
-  el.querySelectorAll("[data-nome]").forEach(i=>i.onchange=()=>{store.set(i.dataset.nome,i.value.trim());avviso("Salvato.")});
+  el.querySelectorAll("[data-nome]").forEach(i=>i.onchange=()=>{store.set(i.dataset.nome,i.value.trim());
+    if(i.dataset.nome.startsWith("gioca.utente.")){SP.nomeCambiato();aggSinc();if(i.value.trim()){SP.sincronizzaOra();return}}
+    avviso("Salvato.")});
+  const aggSinc=()=>{const b=$("#imSincOra"),st=$("#imSincSt");if(!b)return;const ok=SP.haNomi(),i=SP.info();b.disabled=!ok||i.inCorso;st.textContent=ok?SP.statoTesto(i):"Scrivi qui sopra almeno un nome utente."};
+  if($("#swsincp")){
+    $("#swsincp").onclick=e=>{const on=!SP.autoAccesa();SP.accendiAuto(on);e.currentTarget.setAttribute("aria-checked",on)};
+    $("#imSincOra").onclick=()=>{SP.sincronizzaOra().then(({nuove,errore})=>{if(!errore&&!nuove)avviso("Nessuna partita nuova.",null,null,4000)})};
+    if(togliAscolto)togliAscolto();
+    togliAscolto=SP.ascolta(()=>{if(vivo()&&el&&el.contains($("#imSincSt")))aggSinc()});
+  }
   if($("#imMin"))$("#imMin").addEventListener("change",e=>store.set("scuola.minuti",+e.currentTarget.dataset.v));
 
   if(cur==="profilo"){
