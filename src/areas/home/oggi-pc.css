@@ -1,0 +1,52 @@
+/* ---------- Oggi su PC (Saverio 02/12 sera, direzione A: «lista + puzzle grande») ----------
+   «La home non sembra minimal ma scarna con questi riquadri»: niente più righe allargate per riempire l'altezza.
+   A sinistra lezione (blocco blu), piano di oggi e punti deboli, con i passi come tasti; a destra il puzzle del giorno,
+   la cui scacchiera prende l'altezza della pagina. La pagina è disegnata per 1280x720 e sugli schermi più grandi
+   cresce tutta insieme (zoom e --og-h in index.js, scalaOggi). Solo ≥901px: tablet e telefono invariati. */
+@media (min-width:901px){
+  /* base comune: niente altezza forzata, griglia unica, righe alla loro misura */
+  html body .content>.og.og-pc{display:grid!important;min-height:0!important;gap:20px 32px!important;align-content:start;align-items:start}
+  html body .og.og-pc>.og-griglia,html body .og.og-pc .og-col{display:contents!important}
+  html body .og.og-pc>.og-testa{grid-area:testa;margin:0!important}
+  html body .og.og-pc .og-ora{grid-area:ora;margin:0!important}
+  html body .og.og-pc .og-piano{grid-area:piano;margin:0!important}
+  html body .og.og-pc .og-puz{grid-area:puz;margin:0!important;container-type:normal!important;contain:none!important;overflow:visible!important;min-height:0}
+  html body .og.og-pc>.og-pp{grid-area:pp;margin:0!important}
+  html body .og.og-pc :is(.og-lista,.og-pp-l,.og-pp-g,.og-pp-c,.og-piano,.og-pp){flex:none!important}
+  html body .og.og-pc .og-lista li,html body .og.og-pc .og-pp-l li{flex:none!important;display:block!important}
+  html body .og.og-pc .og-lista li>a,html body .og.og-pc .og-pp-l li>a{flex:none!important}
+  html body .og.og-pc .og-pzt{contain:none!important}
+  html body .og.og-pc :is(.og-piano,.og-pp)>:is(h2,.og-ph h2),html body .og.og-pc .og-pzh h2{font-size:20px!important;line-height:1.25;margin:0}
+  html body .og.og-pc .og-ph{min-height:38px!important;margin:0 0 6px!important}
+
+  html body .og.og-pc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"testa testa" "ora puz" "piano puz" "pp puz";grid-template-rows:auto auto auto 1fr}
+  html body .og.og-pc:has(>.og-primo){grid-template-areas:"testa testa" "primo primo" "ora puz" "piano puz" "pp puz";grid-template-rows:auto auto auto auto 1fr}
+  html body .og.og-pc>.og-primo{grid-area:primo;margin:0!important}
+  html body .og.og-pc .og-piano{background:none!important;border:0!important;padding:0!important}
+  html body .og.og-pc .og-lista a{min-height:0!important;padding:10px 0!important;font-size:17px}
+  html body .og.og-pc .og-ora{padding:22px 24px!important}
+  html body .og.og-pc .og-ora>h2{font-size:26px!important}
+  html body .og.og-pc .og-lista li:first-child a{padding-top:4px!important}
+  html body .og.og-pc .og-pp{background:none!important;border:0!important;padding:0!important;gap:6px!important;display:flex;flex-direction:column}
+  html body .og.og-pc .og-pp-g{display:flex!important;flex-direction:column;gap:14px!important}
+  html body .og.og-pc .og-pp-c{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px!important;padding:0!important;background:none!important;border:0!important}
+  html body .og.og-pc .og-pp-c h3{font-size:17px!important;margin:0;min-height:0}
+  html body .og.og-pc .og-pp-l{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px!important}
+  html body .og.og-pc .og-pp-l a{display:flex!important;flex-direction:row!important;align-items:baseline;gap:6px!important;padding:9px 14px!important;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);border-radius:8px;white-space:nowrap}
+  html body .og.og-pc .og-pp-l a b{font-size:15px!important}
+  html body .og.og-pc .og-pp-l .og-min{display:inline!important;font-size:13px!important}
+  html body .og.og-pc .og-puz{display:flex;flex-direction:column;gap:12px!important;padding:18px 20px!important}
+  html body .og.og-pc .og-pzc{display:flex!important;flex-direction:column;gap:12px;width:min-content}
+  html body .og.og-pc .og-puz .og-pzb{width:min(calc(var(--og-h,100dvh) - 320px),calc(var(--og-w,1080px)*.44 - 40px),500px)!important}
+  /* con «Il tuo primo passo» in cima la scacchiera lascia posto alla fascia */
+  html body .og.og-pc:has(>.og-primo) .og-puz .og-pzb{width:min(calc(var(--og-h,100dvh) - 420px),calc(var(--og-w,1080px)*.44 - 40px),500px)!important}
+  /* sotto la scacchiera, larga quanto lei: stato, nome, difficoltà e tasto; su finestre strette va a capo */
+  html body .og.og-pc .og-pzt{display:flex!important;flex-flow:row wrap;align-items:center;gap:6px 14px!important;overflow:visible!important}
+  html body .og.og-pc .og-pzt>#hmPm,html body .og.og-pc .og-pzt>.og-pzn{margin:0}
+  html body .og.og-pc .og-pzt .og-pzl{margin:0!important}
+  html body .og.og-pc .og-pzt .btn{margin-left:auto!important;order:9}
+  html body .og.og-pc .og-pzx{display:none!important}
+}
+/* finestre larghe: sotto la scacchiera tutto su una riga; strette: i passi senza minuti, così stanno su una riga */
+@media (min-width:1150px){html body .og.og-pc .og-pzc{min-width:440px}}
+@media (min-width:901px) and (max-width:1149px){html body .og.og-pc .og-pp-l .og-min{display:none!important}}
