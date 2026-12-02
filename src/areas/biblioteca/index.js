@@ -70,6 +70,7 @@ function panoramica(el,D){
   const st=studiati(),rec=recenti().map(id=>D.per[id]).filter(a=>a&&trovaSezione(a.sez)).slice(0,1);
   /* «Continua a leggere»: l'ultima voce aperta; chi non ha ancora letto nulla trova la voce consigliata per iniziare */
   const cont=rec[0]||D.per["percorso-valutazione-conversione"]||(D.nuove&&D.nuove[0])||D.A[0],sC=trovaSezione(cont.sez),diaC=(blocchi(cont.spiegazione||"").find(b=>b.t==="dia")||{}).x;
+  const nSal=salvati().length,nPref=lineePreferite()||0;
   const riga=(h,t,d,ic="")=>`<a class="ix-r" href="${h}"><span class="ix-p" aria-hidden="true">${ic}</span><span class="ix-t">${esc(t)}</span><span class="ix-d">${esc(d)}</span></a>`;
   const main=guscio(el,D,"home",`
    <div class="ix-top">
@@ -77,7 +78,6 @@ function panoramica(el,D){
     <button type="button" class="rc-apri ix-cerca">${LENTE}<span>Cerca o fai una domanda</span></button>
     ${st.length?`<p class="ix-conta">${st.length} argoment${st.length===1?"o":"i"} studiat${st.length===1?"o":"i"}</p>`:""}
    </header>
-   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a></nav>
    <a class="ix-cont" href="#biblioteca/a/${cont.id}">
     <span class="ix-contb" aria-hidden="true">${diaC?svgPosizione(diaC.fen,null,diaC.lato):iconaSezione(sC?sC.id:"salvati")}</span>
     <span class="ix-contt"><small>${rec[0]?"Continua a leggere":"Inizia da qui"}${sC?" · "+esc(sC.nome):""}</small><b>${esc(cont.titolo)}</b>${cont.descrizione?`<em>${esc(cont.descrizione)}</em>`:""}</span>
@@ -88,6 +88,8 @@ function panoramica(el,D){
     <nav class="ix-lista" aria-labelledby="ix-consulta">
      ${SEZIONI.map(s=>riga("#biblioteca/s/"+s.id,s.nome,s.b,iconaSezione(s.id))).join("")}
      ${riga("#biblioteca/partite","Partite dei maestri","Dai romantici a oggi",iconaSezione("maestri"))}
+     ${riga("#biblioteca/salvati","I miei argomenti",nSal?`${nSal} voc${nSal===1?"e salvata":"i salvate"}`:"Le voci che salvi",iconaSezione("salvati"))}
+     ${riga("#biblioteca/preferiti","Aperture preferite",nPref?`${nPref} line${nPref===1?"a salvata":"e salvate"}`:"Le linee che salvi",iconaSezione("preferiti"))}
     </nav>
    </div>`,{striscia:false,indice:true});
   animaSchede(main,D);

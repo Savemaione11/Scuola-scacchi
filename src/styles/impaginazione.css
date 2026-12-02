@@ -129,15 +129,16 @@ html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{padding-left:64px}
   html body .al-big-c .al-seg button{padding:0 6px!important;font-size:13px!important}
 }
 
-/* ---------- Biblioteca: le due scorciatoie una sopra l'altra, alte come le righe delle sezioni;
-   insieme finiscono alla stessa altezza di «Continua a leggere» accanto, senza vuoti ---------- */
+/* ---------- Biblioteca (02/12): «Continua a leggere» sotto il titolo, a sinistra, largo come due colonne della griglia;
+   «I miei argomenti» e «Aperture preferite» in fondo alla griglia, accanto a «Partite dei maestri», con lo stesso aspetto delle sezioni ---------- */
 @media (min-width:901px){
-  html body .ix-top>.ix-rapidi{flex-direction:column;flex-wrap:nowrap;gap:12px;align-self:stretch}
-  html body .ix-top>.ix-rapidi a{flex:1 1 0;min-height:54px;padding:6px 14px 6px 8px;font-size:calc(16px*var(--k))}
-  html body .ix-top>.ix-rapidi a svg{width:40px;height:40px}
-  html body .ix-top>.ix-cont{grid-row:2!important;box-shadow:none!important;border-radius:6px!important}
+  html body .ix-top{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .ix-top>.ix-cont{grid-column:1!important;grid-row:2!important;box-shadow:none!important;border-radius:6px!important}
 }
-
+@media (min-width:1101px){
+  html body .ix-top{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:12px!important}
+  html body .ix-top>.ix-cont{grid-column:1/span 2!important}
+}
 /* ---------- Revisione grafica 02/12 sera: le stesse regole dappertutto ---------- */
 /* Impostazioni: il menu a sinistra come gli altri riquadri piatti; la voce scelta col velo blu, come le scelte di un elenco */
 html body .im-menu a{box-shadow:none!important;border-radius:6px!important}

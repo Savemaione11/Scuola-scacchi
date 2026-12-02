@@ -51,12 +51,11 @@ html body .al-hero .al-numeri>*{height:var(--t-h);box-sizing:border-box;padding:
 html body .al-hero .al-numeri b{font-size:20px!important;line-height:1!important}
 html body .al-hero .al-numeri span{font-size:13px!important;line-height:1.2!important}
 
-/* Biblioteca: la riga del titolo su tutta la larghezza; sotto, scorciatoie a sinistra e «Continua a leggere» a destra */
+/* Biblioteca: la riga del titolo su tutta la larghezza; sotto, «Continua a leggere» allineato a sinistra */
 html body .ix-top>.ix-testa{grid-column:1/-1;margin-bottom:0!important}
 html body .ix-top{row-gap:var(--t-giu)!important;margin-top:0}
 @media (min-width:641px){
-  html body .ix-top>.ix-rapidi{grid-column:1;grid-row:2}
-  html body .ix-top>.ix-cont{grid-column:2;grid-row:2/span 2}
+  html body .ix-top>.ix-cont{grid-column:1;grid-row:2}
   html body .ix-testa .ix-cerca{flex:0 1 auto}
 }
 @media (max-width:640px){
