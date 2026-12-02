@@ -8,7 +8,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 export function benvenuto(){
   if(store.get("profilo.benvenuto",false)||S.attivo())return;
-  if(location.hash.startsWith("#profilo/sinc/")||location.hash.startsWith("#profilo/salva"))return;
+  if(/^#(profilo|impostazioni)\/(sinc\/|ricevi\/|salva)/.test(location.hash))return;
   if((store.get("scuola.progress",{done:[]}).done||[]).length||store.get("profilo.nome",""))return;
   const d=document.createElement("div");d.className="bv";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","bvT");
   const online=S.disponibile();
@@ -61,7 +61,7 @@ export function benvenuto(){
   };
   const codice=()=>{
     d.innerHTML=`<div class="bv-box"><h1 id="bvT">Ritrova i tuoi progressi</h1>
-      <p>Scrivi il codice che trovi nel Profilo, su un altro dispositivo, in <b>Salva e trasferisci</b>. Sono 16 caratteri, per esempio ABCD-EFGH-JKMN-PQRS.</p>
+      <p>Scrivi il codice che trovi su un altro dispositivo, in <b>Impostazioni › Salvataggi</b>. Sono 16 caratteri, per esempio ABCD-EFGH-JKMN-PQRS.</p>
       <form id="bvF"><label for="bvK">Codice</label><input id="bvK" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKMN-PQRS">
       <div class="fb bad" id="bvE" hidden></div>
       <button class="btn pri big" type="submit">Collega</button></form>
