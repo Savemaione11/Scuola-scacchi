@@ -163,6 +163,7 @@ function scivola(b,prima,dopo){
   ab.nuovi.forEach(s=>{const pc=casa(s)?.querySelector('.pc');if(pc&&pc.animate)pc.animate([{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:dur,easing:CURVA_VIA})});
   mosse.forEach(([da,a,dx,dy,mano])=>{if(mano)return;const q=casa(a),pc=q&&q.querySelector('.pc:not(.preso)');if(!pc||!pc.animate)return;
     q.style.zIndex=3;
-    const an=pc.animate([{transform:`translate(${dx*100}%,${dy*100}%)`},{transform:'none'}],{duration:dur,easing:CURVA});
+    /* a metà strada il pezzo si alza appena (un po' più grande), poi si posa */
+    const an=pc.animate([{transform:`translate(${dx*100}%,${dy*100}%)`},{offset:.5,transform:`translate(${dx*50}%,${dy*50}%) scale(1.07)`},{transform:'none'}],{duration:dur,easing:CURVA});
     an.onfinish=an.oncancel=()=>{q.style.zIndex=''}});
 }
