@@ -8,13 +8,17 @@ chessnut        Nitido          Alexis Luengas                           Apache 
 pirouetti       Slanciato       pirouetti                                AGPL v3 o successiva
 fantasy         Fantasia        Maurizio Monge                           MIT
 celtic          Celtico         Maurizio Monge                           MIT
-spatial         Cristallo       Maurizio Monge                           MIT
-rhosgfx         Rame            RhosGFX                                  CC0 1.0 (pubblico dominio)
-firi            Oriente         James Faure                              CC BY 4.0
+spatial         Acciaio         Maurizio Monge                           MIT
+rhosgfx         Terracotta            RhosGFX                                  CC0 1.0 (pubblico dominio)
+firi            Oro e argento      James Faure                              CC BY 4.0
 pixel           Pixel           therealqtpi                              AGPL v3 o successiva
 letter          Lettere         usolando                                 AGPL v3 o successiva
+
+legno, avorio, marmo, metallo, vetro: sagome del set Classico (Colin M.L. Burnett, GPL v2+)
+riempite con trame generate da strumenti/pezzi-materiali.py; opera derivata, GPL v2 o successiva.
+Le trame delle scacchiere (public/scacchiere/) sono generate da strumenti/scacchiere.py (GPL v3 come il progetto).
 
 Testi delle licenze: https://www.gnu.org/licenses/ , https://www.apache.org/licenses/LICENSE-2.0 ,
 https://opensource.org/license/mit , https://creativecommons.org/publicdomain/zero/1.0/ ,
 https://creativecommons.org/licenses/by/4.0/
-I file non sono stati modificati.
+I file dei set presi da lichess non sono stati modificati.
