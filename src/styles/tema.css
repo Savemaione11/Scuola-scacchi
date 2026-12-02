@@ -781,3 +781,100 @@ a.al-tile>.al-chips:empty{display:none}
   /* il titolo parte sempre dall'orlo alto della colonna */
   #app.content>h1:first-child,#app.content>:first-child>h1:first-child,#app.content .og-testa h1,#app.content .ix-testa h1,#app.content .al-main>h1:first-child{margin-top:0}
 }
+
+/* ================= Telefono compatto (Saverio 02/12: «da telefono tutto troppo grosso») =================
+   Una sola scala per i telefoni (≤640px), il PC non cambia. Tutte le misure qui sotto vengono da queste variabili:
+   --m-pad   spazio dentro i riquadri            (prima 14-24px, ognuno il suo)
+   --m-gap   spazio tra riquadri vicini           (prima 14-22px)
+   --m-sez   spazio tra blocchi di pagina         (prima 20-32px)
+   --tap     altezza di pulsanti e righe toccabili (prima 44-52px; 42 resta comodo al tocco)
+   --m-ic    icone di sezione nei riquadri        (prima 44-52px)
+   Titoli sul telefono, uguali in tutte le pagine: pagina 24px, sezione 19px, riquadro 16,5px;
+   i titoli di sezione delle voci restano «più spazio sopra che sotto»: 24px sopra, 8px sotto (su PC 32/10).
+   Il corpo del testo non scende: 16px nelle voci, 15-16px altrove, e segue sempre «Dimensione testo» (--k). */
+@media (max-width:640px){
+  :root{--m-pad:12px;--m-padx:14px;--m-gap:10px;--m-sez:18px;--tap:42px;--m-ic:36px;
+    --m-h1:calc(26px*var(--k)*var(--tk));--m-h2:calc(19px*var(--k));--m-h3:calc(16.5px*var(--k))}
+
+  /* pagina: margini e spazio per la barra in basso */
+  #app.content{padding-top:14px}
+  body:not(.focus) #app.content{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+
+  /* titoli */
+  .content h1,.og-testa h1,.ix-testa h1,.bk-th1 h1,.area h1,.sc-top h1,.dhead h1,.hero h1,.og-ciao h1{font-size:var(--m-h1)!important;line-height:1.15}
+  .lesson h1,.lhead h1,.content .lhead h1{font-size:var(--m-h3)!important}
+  .al-h2,.pr-col>h2,.pf-sez h2,.bk-read h2.bk-sh,.bk-tg .bk-h2,.og-ora h2,#app h2.sez{font-size:var(--m-h2)!important}
+  .og-ph h2,.og-pzh h2,.og-pp h2,.ix-evt h2,.panel h2,.al-card h2,.pf-box h2,.rp-sez h2,.al-consiglio h2,.pc-tt h3,.ix-t,.al-tile b,.bk-tiles a>b,.gioca details.panel>summary{font-size:var(--m-h3)!important}
+  .bk-read h2.bk-sh{margin:24px 0 8px}
+  /* testo di lettura nei riquadri (lezioni, Gioca, Revisione): 16px come il testo delle voci (prima 18) */
+  .panel p,.lesson .panel p{font-size:calc(16px*var(--k));line-height:1.6}
+
+  /* riquadri: stesso spazio interno ovunque */
+  .panel,.al-card,.pf-box,.pr-lvls,.og-ora,.og-piano,.og-puz,.rp-sez,.al-consiglio,.al-vuoto,.sc-next,.bk-sec.ahead,.bk-toc,.bk-box,.ix-risp,.rc-risp,.ix-ev{padding:var(--m-pad) var(--m-padx)!important}
+  .pr-card,.al-tema,a.al-tile,.ix-passo{padding:10px 12px!important}
+  .al-numeri>*{padding:6px 12px}
+  .pf-box{gap:6px}
+  .im-menu a{padding:7px 12px}
+  details.panel>summary,details.info>summary{min-height:var(--tap)}
+  details.panel[open]{padding-bottom:var(--m-pad)}
+
+  /* spazio tra riquadri e tra blocchi */
+  .al-wrap,.bib,.bk-main,.og,.og-col,.og-griglia,.im,.rev-col,.sidecol,.rp-due,.al-pz3,.al-mappa,.caps,.caps.percorso,.pf-head,.bk-tg{gap:var(--m-sez)!important}
+  .al-mappa,.og-col,.og-griglia,.rp-due,.rev-col,.sidecol,.caps,.ix-lista,.ix-passi,.al-numeri{gap:var(--m-gap)!important}
+  .al-hero{gap:var(--m-gap)}
+  .grid2{gap:var(--m-gap)!important;margin-top:var(--m-gap)!important}
+  .al-card,.al-consiglio,.pf-box,.rp-sez{gap:var(--m-gap)!important}
+  .ahead{gap:12px}
+  .sc-top{margin-bottom:var(--m-gap);gap:var(--m-gap)}
+  .og-testa{gap:10px!important}
+
+  /* pulsanti */
+  .btn,.mnu-b,.back,a.back,.chip,.tchip,.pill,.bk-tog,.bk-act .btn,.bk-read .btn,.mc button,.steps button,.mnu-l>button,.mnu-l>a{min-height:var(--tap)}
+  .mnu-b{white-space:nowrap;padding:0 12px}
+  .btn.big,.og-ora .btn.big{min-height:44px;font-size:var(--fs-m)}
+  .og-ora .btn.big{margin-top:6px}
+
+  /* icone di sezione e righe d'elenco */
+  a.al-tile{grid-template-columns:var(--m-ic) 1fr!important;column-gap:10px}
+  a.al-tile .al-ic,a.al-tile .al-ic .ic-sez,.al-ic,.pz-gr summary .al-ic{width:var(--m-ic)!important;height:var(--m-ic)!important}
+  .ix-p{width:40px;height:40px}
+  .ix-r{grid-template-columns:40px minmax(0,1fr) auto 12px!important;padding:6px 10px 6px 6px!important;column-gap:10px!important}
+  .bk-ico{width:40px;height:40px}
+  /* scorciatoie della Biblioteca: due per riga, l'ultima a tutta riga, testo su una riga sola */
+  .ix-rapidi{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+  .ix-rapidi a{min-height:var(--tap);padding:4px 10px 4px 5px;gap:8px;line-height:1.2}
+  .ix-rapidi a:last-child:nth-child(odd){grid-column:1/-1}
+  .ix-rapidi a svg{width:28px;height:28px}
+  .ix-ev{grid-template-columns:76px minmax(0,1fr)!important;gap:12px!important;margin-bottom:12px!important}
+  .ix-cerca{min-height:var(--tap)}
+
+  /* Oggi */
+  .og-cal{width:48px}.og-cal b{font-size:21px;padding:3px 0 5px}.og-cal span{font-size:11px;padding:2px 0}
+  .og-serie{padding:6px 10px!important}
+  .og-serie-n b{font-size:24px}.og-serie .fiamma{width:24px;height:24px}
+  .og-sett small{font-size:11px}
+  .og-lista a{padding:7px 0}
+
+  /* Scuola: percorso a tappe più fitto */
+  .pc-h{padding:10px 12px;gap:10px}
+  .pc-n{width:34px;height:34px;font-size:16px}
+  .sc-pt li{height:62px}
+  .nd-c{width:46px;height:46px;font-size:16px;border-width:2.5px}
+  .nd.next .nd-c{width:54px;height:54px;font-size:19px}
+  .tp .vf{padding:10px 0 12px!important}
+
+  /* Biblioteca: voce */
+  .bk-toc{margin:0 0 20px!important}
+  .bk-toc a{min-height:32px}
+  .bk-lead{font-size:calc(16.5px*var(--k))}
+
+  /* collegamenti piccoli dentro le schede: area di tocco più alta senza cambiare il testo */
+  .og-altri,.pf-edit{display:inline-flex;align-items:center;min-height:36px}
+
+  /* barra in basso più sottile */
+  .bottomnav{padding:3px!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;border-radius:18px}
+  .bottomnav a,.bn-altro{padding:4px 0 3px!important;gap:1px!important;min-height:42px;border-radius:14px}
+  .bottomnav .nav-ind{border-radius:14px}
+  .bottomnav a .ni,.bottomnav a .ni .ico,.bn-altro .ni,.bn-altro .ni .ico{width:20px!important;height:20px!important}
+  .bn-foglio:not([hidden]){bottom:calc(66px + env(safe-area-inset-bottom))}
+}
