@@ -129,3 +129,27 @@ export function fraseBilancio(presi, persi, netto) {
   /* Alfiere contro Cavallo: si compensano */
   return `vince ${elenco(a)}${b.length ? ` in cambio di ${elenco(b)}` : ''}`;
 }
+
+/* una frase su che cosa fa una mossa d'apertura: sviluppo, fianchetto, arrocco, spinta, cattura, scacco e nuovi attacchi */
+export function descriviMossa(fen, uci) {
+  const g = new Chess(fen); const io = g.turn(), lui = io === 'w' ? 'b' : 'w';
+  const prima = scacchiera(fen);
+  const m = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });
+  if (!m) return '';
+  const chi = io === 'w' ? 'Il Bianco' : 'Il Nero';
+  const dopo = scacchiera(g.fen()), a = m.to;
+  let s;
+  if (m.flags.includes('k')) s = `${chi} arrocca corto e mette al sicuro il Re`;
+  else if (m.flags.includes('q')) s = `${chi} arrocca lungo: il Re va sul lato di Donna e la Torre arriva in d`;
+  else if (m.captured) s = `${chi} prende ${nome(m.captured, a)}${m.piece === 'p' ? ' con il pedone' : ` con ${NOME[m.piece].replace(/^il |^la |^l’/, x => x === 'il ' ? 'il ' : x)}`}`;
+  else if (m.piece === 'b' && ['g2', 'b2', 'g7', 'b7'].includes(a)) s = `${chi} fianchetta l’Alfiere in ${a}, sulla grande diagonale`;
+  else if ('nb'.includes(m.piece) && m.from[1] === (io === 'w' ? '1' : '8')) s = `${chi} sviluppa ${nome(m.piece, a)}`;
+  else if (m.piece === 'p') s = `${chi} spinge il pedone in ${a}${'cdef'.includes(a[0]) ? ' e lotta per il centro' : ''}`;
+  else if (m.piece === 'q') s = `${chi} porta la Donna in ${a}`;
+  else s = `${chi} sposta ${nome(m.piece, '')} in ${a}`;
+  if (g.in_check()) s += ', con scacco';
+  /* bersagli nuovi: pezzi avversari o pedoni centrali che prima non erano attaccati da questo pezzo */
+  const nuovi = attacca(dopo, a).filter(q => dopo[q] && dopo[q].c === lui && dopo[q].t !== 'k' && (dopo[q].t !== 'p' || 'de'.includes(q[0])) && !(prima[m.from] && m.from !== a && attacca(prima, m.from).includes(q)));
+  if (nuovi.length && !m.flags.includes('k') && !m.flags.includes('q')) s += `, e attacca ${nome(dopo[nuovi[0]].t, nuovi[0])}`;
+  return s + '.';
+}

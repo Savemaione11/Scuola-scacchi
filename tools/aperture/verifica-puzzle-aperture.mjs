@@ -1,10 +1,10 @@
-/* Controlla public/dati/allenamento/aperture.json: id unici, mosse legali, risposta giusta presente, link alle voci esistenti.
+/* Controlla i puzzle sulle aperture (public/dati/allenamento/puzzle/teoria*.json, riconosciApertura, erroreApertura): id unici, mosse legali, risposta giusta presente, link alle voci esistenti.
    node tools/aperture/verifica-puzzle-aperture.mjs   (esce con 1 se trova errori) */
 import { readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 
 const R = new URL('../../', import.meta.url).pathname;
-const P = JSON.parse(readFileSync(R + 'public/dati/allenamento/aperture.json', 'utf8'));
+const P = ['teoriaMossa', 'teoriaLinea', 'riconosciApertura', 'erroreApertura'].flatMap(t => JSON.parse(readFileSync(R + `public/dati/allenamento/puzzle/${t}.json`, 'utf8')));
 const voci = new Set(JSON.parse(readFileSync(R + 'public/dati/biblioteca/argomenti.json', 'utf8')).map(a => a.id));
 const errori = []; const ids = new Set(); const conta = {};
 for (const p of P) {
