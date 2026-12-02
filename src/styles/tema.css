@@ -807,7 +807,6 @@ a.al-tile>.al-chips:empty{display:none}
   /* nelle schermate con scacchiera dell'Allenamento il menu laterale si riduceva a una colonna di riquadri vuoti
      (le icone erano emoji, ora nascoste): c'è già «Indietro», quindi il menu lì non serve */
   .al-shell:has(.lesson){grid-template-columns:minmax(0,1fr)!important}
-  .al-shell:has(.lesson)>.al-side{display:none!important}
 }
 
 /* ---------- Contenitore comune delle pagine su PC ----------

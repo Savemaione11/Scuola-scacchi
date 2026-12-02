@@ -17,7 +17,7 @@ import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
 import { chiudiGiorno, apriGiorno, statoGiorno, seguiGiorno } from './giorno.js';
-import { CATEGORIE, ESERCIZI, PUZZLE, RIEPILOGO, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
+import { CATEGORIE, ESERCIZI, PUZZLE, indietroHtml, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
 import * as R from '../aperture/repertorio.js';
 import * as S from '../aperture/srs.js';
@@ -60,27 +60,12 @@ export function contaRipassi(adesso = Date.now()) {
   return { puzzle, unita, finali, aperture: ap, errori, tot: puzzle + unita + finali + ap + errori };
 }
 
-function menuLaterale(sez, sub) {
-  const rip = contaRipassi().tot;
-  const voce = (c, extra = '') => `<a href="#allenamento${c.id ? '/' + c.id : ''}" class="al-v${sez === c.id ? ' on' : ''}" style="--c:${c.colore || 'var(--accent)'}" title="${esc(c.nome)}"${sez === c.id ? ' aria-current="page"' : ''}>
-    <span class="e" aria-hidden="true">${c.emoji}</span><span class="t">${esc(c.nome)}</span>${extra}</a>`;
-  return `<nav class="al-side" aria-label="Sezioni dell’allenamento">
-    ${voce(RIEPILOGO)}
-    <div class="al-sep">Per argomento</div>
-    ${CATEGORIE.map(c => voce(c)).join('')}
-    <div class="al-sep">Esercizi</div>
-    ${ESERCIZI.map(c => voce(c, c.id === 'ripasso' && rip ? `<span class="al-badge">${rip}</span>` : '')).join('')}
-  </nav>`;
-}
-
 export function mount(el, ctx) {
   radice = el; stop();
   const sub = (ctx && ctx.sub) || '';
   const sez = sezioneDi(sub);
   const col = categoria(sez)?.colore;
-  el.innerHTML = `<div class="al-shell" data-sez="${sez || 'riepilogo'}">${menuLaterale(sez, sub)}<div class="al-main"${col ? ` style="--accent:${col};--accent-soft:color-mix(in srgb,${col} 16%,transparent);--sq-hl:color-mix(in srgb,${col} 60%,transparent)"` : ''}></div></div>`;
-  const nav = el.querySelector('.al-side .on');
-  if (nav && window.matchMedia('(max-width:900px)').matches) nav.scrollIntoView({ block: 'nearest', inline: 'center' });
+  el.innerHTML = `<div class="al-shell" data-sez="${sez || 'riepilogo'}"><div class="al-main"${col ? ` style="--accent:${col};--accent-soft:color-mix(in srgb,${col} 16%,transparent);--sq-hl:color-mix(in srgb,${col} 60%,transparent)"` : ''}></div></div>`;
   pagina(el.querySelector('.al-main'), sub);
 }
 export function unmount() { stop(); radice = null; }
@@ -101,6 +86,8 @@ function pagina(main, sub) {
     ferma = () => aperture.unmount();
     const h = main.querySelector('h1');
     if (h) h.insertAdjacentHTML('afterbegin', '<span class="h1i al-e" aria-hidden="true">📖</span>');
+    /* Esplora: si torna ad Aperture col tasto accanto al titolo, come negli esercizi */
+    if (h && !h.closest('.lhead')) { const r = document.createElement('div'); r.className = 'lhead'; h.replaceWith(r); r.innerHTML = `<a class="back" href="#allenamento/aperture">&larr; Aperture</a>`; r.append(h); }
     if (b !== 'ripasso') main.insertAdjacentHTML('beforeend', `<a class="al-rip" href="#allenamento/aperture"><span class="e" aria-hidden="true">🧩</span>
       <span><b>Puzzle sulle aperture</b><small>${esc(categoria('aperture').breve)}</small></span><i class="vai">›</i></a>`);
     return;
@@ -403,7 +390,7 @@ async function paginaSezione(main, cat) {
     return v.length ? `<h2 class="al-h2">${esc(g)}</h2><div class="al-temi">${v.map(t => temaCard(t, indice, p, cons && cons.t === t)).join('')}</div>` : '';
   }).join('');
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
-    <div class="al-hero">${titolo(cat)}${(st => st ? `<div class="al-numeri"><div><b>${st}</b><span>livello</span></div></div>` : '')(statoSezione(p, cat))}</div>
+    <div class="al-hero">${indietroHtml()}${titolo(cat)}${(st => st ? `<div class="al-numeri"><div><b>${st}</b><span>livello</span></div></div>` : '')(statoSezione(p, cat))}</div>
     ${cons ? `<div class="al-consiglio"><div><b>${esc(puzzleDi(cat))}</b></div>
       <div class="al-actions">${sfidaHtml()}<a class="btn pri" href="#allenamento/mix/${cat.id}">Inizia</a></div></div>` : ''}
     ${cat.id === 'finali' || cat.id === 'calcolo' ? extra : ''}
