@@ -1,5 +1,6 @@
 // Finestra di fine partita: esito, motivo, giocatori e poche azioni. Vale per le partite contro il computer e per quelle online.
 // Si chiude con la ✕, con Esc o toccando fuori: la scacchiera resta com'è e nel pannello restano le stesse azioni.
+import { Sound } from "../../core/sound.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const MOTIVI = {
@@ -52,6 +53,7 @@ export function mostraFine(opz, ritardo = 700) {
   const tempo = setTimeout(() => {
     if (aperta !== d) return;
     document.body.append(d);
+    Sound.esito("fine");
     try { d.showModal(); } catch { d.setAttribute("open", ""); }
     d.querySelector(".gf-az .pri, .gf-az .btn")?.focus();
   }, ritardo);

@@ -6,6 +6,7 @@ import {store} from "./store.js";
 import {pezzoUrl,rileggiPezzi,setPezzi,SET_PEZZI} from "./pezzi.js";
 import {lum,contorno,siVede} from "./contrasti.js";
 import LUCE from "./pezzi-luce.json";
+import {TIMBRO_GRUPPO,TIMBRO_ID} from "./timbri.js";
 
 /* Scacchiere. Quelle «di materiale» hanno una trama vera (public/scacchiere/<id>-l.jpg e -d.jpg,
    disegnate da strumenti/scacchiere.py): ogni casa ne mostra un pezzo diverso, come su una scacchiera vera.
@@ -62,6 +63,8 @@ export function applicaAspetto(){
   /* scacchiere Calcio: linee del campo + stemma della squadra in trasparenza nel cerchio di centrocampo (Saverio 02/12) */
   if(s[4]==="Calcio")h.dataset.campo="";else delete h.dataset.campo;
   if(s[4]==="Calcio"){r.setProperty("--stemma",`url("${new URL(`scacchiere/stemma-${s[0]}.png`,document.baseURI).href}")`);h.dataset.stemma=s[0]}else{r.removeProperty("--stemma");delete h.dataset.stemma}
+  /* suoni di mosse, catture e fine partita col materiale della scacchiera (core/timbri.js) */
+  {const tb=TIMBRO_ID[s[0]]||TIMBRO_GRUPPO[s[4]];if(tb)h.dataset.suono=tb;else delete h.dataset.suono}
   rileggiPezzi();
   /* contorno ai pezzi che su questa scacchiera si vedrebbero poco (regole in core/contrasti.js) */
   const set=LUCE[setPezzi()]||{},Ll=lum(s[2]),Ld=lum(s[3]);
