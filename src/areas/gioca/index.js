@@ -220,6 +220,7 @@ function menuRevisione(importa = false) {
         <summary>Analizza un'altra partita</summary>
         <form class="riga g-acc" id="f-acc" autocomplete="off"><select id="u-sito" aria-label="Sito"><option value="lichess">Lichess</option><option value="chesscom">Chess.com</option></select><input type="text" id="u-nome" placeholder="nome utente" aria-label="Nome utente" spellcheck="false" autocapitalize="off"><button class="btn" id="b-acc">Cerca</button></form>
         <p class="errore-msg" id="err-acc" role="alert"></p>
+        <div class="g-recenti" id="recenti"></div>
         <div class="etich">Oppure un PGN</div>
         <textarea id="pgn" placeholder="[Event &quot;…&quot;] 1. e4 e5 2. Nf3 …"></textarea>
         <div class="actions"><button class="btn" id="b-pgn">Leggi il PGN</button><label class="btn g-file">Apri un file PGN<input type="file" id="f-pgn" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label></div>
@@ -252,6 +253,13 @@ function menuRevisione(importa = false) {
     mostraPgn(await f.text());
   });
   $("#f-acc").onsubmit = (e) => { e.preventDefault(); cercaAccount($("#u-sito").value, $("#u-nome").value); };
+  disegnaRecenti();
+  $("#recenti").addEventListener("click", (e) => {
+    const x = e.target.closest("[data-togli]");
+    if (x) { store.set("gioca.accountRecenti", recenti().filter((_, i) => i !== +x.dataset.togli)); disegnaRecenti(); return; }
+    const r = recenti()[+e.target.closest("[data-rec]")?.dataset.rec]; if (!r) return;
+    $("#u-sito").value = r.sito; $("#u-nome").value = r.nome; cercaAccount(r.sito, r.nome);
+  });
   $("#b-pgn").onclick = () => mostraPgn($("#pgn").value);
 }
 
@@ -308,7 +316,14 @@ function tuePartiteHtml() {
 function legaTuePartite() {
   const box = $("#tuePanel"); if (!box) return;
   box.dataset.firma = partite().map((p) => p.id).join() + Object.keys(revisioni()).length;
-  $("#tutte")?.addEventListener("click", (e) => { $("#tue").innerHTML = partite().map((p) => voce(p)).join(""); $("#tue").dataset.tutte = "1"; e.currentTarget.remove(); });
+  // «Mostra tutte» e «Mostra meno» con lo stesso tasto
+  $("#tutte")?.addEventListener("click", (e) => {
+    const b = e.currentTarget, L = partite(), tutte = !$("#tue").dataset.tutte;
+    $("#tue").innerHTML = (tutte ? L : L.slice(0, 8)).map((p) => voce(p)).join("");
+    if (tutte) $("#tue").dataset.tutte = "1"; else delete $("#tue").dataset.tutte;
+    b.textContent = tutte ? "Mostra meno" : `Mostra tutte (${L.length})`;
+    if (!tutte) $("#tuePanel").scrollIntoView({ block: "nearest" });
+  });
   $("#pgn-tutte")?.addEventListener("click", () => {
     const rv = revisioni();
     scaricaFile(`chess-o-partite-${new Date().toISOString().slice(0, 10)}.pgn`, partite().map((p) => esportaPgn(p, p.risultato, rv[p.id] || null)).join("\n"));
@@ -355,6 +370,19 @@ function esitoPer(p) {
   if (!p.mio || !["1-0", "0-1"].includes(p.risultato)) return p.risultato;
   return p.risultato === (p.mio === "w" ? "1-0" : "0-1") ? "Vinta" : "Persa";
 }
+/* Account cercati di recente (non sono i nomi delle Impostazioni): al massimo 6, dal più recente, senza doppioni */
+const recenti = () => (store.get("gioca.accountRecenti", []) || []).filter((r) => r && r.nome && SITI_ACC[r.sito]);
+const SITI_ACC = { lichess: "Lichess", chesscom: "Chess.com" };
+function ricordaAccount(sito, nome) {
+  const k = (r) => r.sito + "|" + r.nome.toLowerCase();
+  const n = { sito, nome };
+  store.set("gioca.accountRecenti", [n, ...recenti().filter((r) => k(r) !== k(n))].slice(0, 6));
+  if (vivo && $("#recenti")) disegnaRecenti();
+}
+function disegnaRecenti() {
+  const L = recenti(), box = $("#recenti"); if (!box) return;
+  box.innerHTML = L.length ? `<div class="etich">Cercati di recente</div><div class="g-rec">${L.map((r, i) => `<span class="g-recv"><button type="button" class="g-recb" data-rec="${i}"><small>${SITI_ACC[r.sito]}</small> ${esc(r.nome)}</button><button type="button" class="g-recx" data-togli="${i}" aria-label="Togli ${esc(r.nome)}">✕</button></span>`).join("")}</div>` : "";
+}
 function esitoClasse(p) {
   if (p.risultato === "1/2-1/2") return "patta";
   if (!p.mio || !["1-0", "0-1"].includes(p.risultato)) return "";
@@ -395,7 +423,7 @@ function cercaAccount(sito, nome) {
     errE.textContent = ""; altre.disabled = true; altre.textContent = "Carico…";
     try {
       const n = await L.prossime(); if (!aperta()) return;
-      if (prima && n.length) d.querySelector("#gaT").textContent = n[0].utente || nome;
+      if (prima && n.length) { d.querySelector("#gaT").textContent = n[0].utente || nome; ricordaAccount(sito, n[0].utente || nome); }
       if (prima && !n.length) { lista.innerHTML = `<p class="nota">Nessuna partita.</p>`; return; }
       aggiungi(n); if (!n.length) d.querySelector(".ga-az").hidden = true;
     } catch (e) { if (!aperta()) return; if (prima) lista.innerHTML = ""; errE.textContent = erroreAccount(e); }

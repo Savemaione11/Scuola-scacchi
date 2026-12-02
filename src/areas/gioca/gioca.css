@@ -267,3 +267,11 @@
 .ga-az[hidden]{display:none}
 @media (max-width:600px){.ga{width:100vw;max-width:100vw;max-height:calc(100dvh - 24px);border-radius:0;border-left:0;border-right:0}.ga-lista,.ga-testa{padding-left:12px;padding-right:12px}.ga-testa{padding-right:52px}}
 .gioca.rev #err-acc{margin:6px 0 0}.gioca.rev #err-acc:empty{display:none}
+.gioca.rev .g-recenti:empty{display:none}
+.gioca.rev .g-rec{display:flex;flex-wrap:wrap;gap:6px}
+.gioca.rev .g-recv{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);overflow:hidden;max-width:100%}
+.gioca.rev .g-recb{font:inherit;font-weight:700;color:var(--fg);background:none;border:0;padding:6px 4px 6px 10px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:36px}
+.gioca.rev .g-recb small{font-weight:400;color:var(--muted);font-size:var(--fs-s)}
+.gioca.rev .g-recx{font:inherit;color:var(--muted);background:none;border:0;padding:0 10px;cursor:pointer;font-size:var(--fs-s)}
+.gioca.rev .g-recv:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.gioca.rev .g-recx:hover,.gioca.rev .g-recx:focus-visible{color:var(--fg);background:var(--surface-2)}
