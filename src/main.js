@@ -196,7 +196,9 @@ function route(){
   /* in lezione (o altra pagina a tutto schermo) si nasconde la barra in basso su telefono */
   /* anche puzzle ed esercizi: si esce col pulsante in alto e la scacchiera resta in vista insieme al testo */
   const esercizio=key==="allenamento"&&/^(tema|mix|allenati|ingresso|giorno|ripasso\/puzzle|finali\/|cieca\/)/.test(sub);
-  document.body.classList.toggle("focus",(key==="scuola"&&sub!=="")||esercizio);
+  /* partita con un amico: scacchiera a tutto schermo sul telefono, dalla pre-lobby alla fine */
+  const online=key==="gioca"&&/^online\//.test(sub);
+  document.body.classList.toggle("focus",(key==="scuola"&&sub!=="")||esercizio||online);
   if(current&&current.unmount)current.unmount();
   current=AREAS[key];
   app.innerHTML="";
