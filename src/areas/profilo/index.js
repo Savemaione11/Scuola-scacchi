@@ -116,7 +116,7 @@ function progressi(){
    <div class="pr-cols"><div class="pr-col">
    <h2>Livello per tema</h2>
    ${provati.length?`<div class="pr-bars">${provati.slice(0,12).map(([t,v])=>`<div class="pr-bar"><span>${esc(TEMI[t]||t)}</span><i style="--w:${Math.max(4,Math.min(100,(v.r-600)/12))}%"></i><em>${Math.round(v.r)}</em></div>`).join("")}</div>`
-     :`<div class="vuoto"><span class="ve" aria-hidden="true">📊</span><p>Qui vedrai quanto sei forte in ogni tema, dalla tattica ai finali. Bastano pochi puzzle.</p><a class="btn pri" href="#puzzle">Fai i primi puzzle</a></div>`}
+     :`<div class="vuoto"><span class="ve" aria-hidden="true">📊</span><p>Qui vedrai quanto sei forte in ogni tema, dalla tattica ai finali. Bastano pochi puzzle.</p><a class="btn pri" href="#allenamento">Fai i primi puzzle</a></div>`}
    ${deboli.length?`<h2>Da rinforzare</h2><div class="pr-chips">${deboli.map(d=>`<a class="pr-chip" href="#allenamento">${esc(d.nome)} <em>${d.r}</em></a>`).join("")}</div>`:""}
    ${partiteHtml()}
    <h2>Prossimi ripassi</h2>
