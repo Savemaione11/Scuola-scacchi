@@ -60,7 +60,9 @@ export function applicaAspetto(){
   let d=document.getElementById("sq-trame");
   if(!d&&document.body){d=document.createElementNS("http://www.w3.org/2000/svg","svg");d.id="sq-trame";d.setAttribute("width","0");d.setAttribute("height","0");d.setAttribute("aria-hidden","true");d.style.position="absolute";document.body.appendChild(d)}
   if(d)d.innerHTML=s[5]?["l","d"].map(q=>`<defs><pattern id="sqi-${q}" patternUnits="userSpaceOnUse" width="8" height="8"><image href="${tramaUrl(s[0],q)}" width="8" height="8" preserveAspectRatio="none"/></pattern></defs>`).join(""):"";
+  /* scacchiere Calcio: linee del campo + stemma della squadra in trasparenza nel cerchio di centrocampo (Saverio 02/12) */
   if(s[4]==="Calcio")h.dataset.campo="";else delete h.dataset.campo;
+  if(s[4]==="Calcio"){r.setProperty("--stemma",`url("${new URL(`scacchiere/stemma-${s[0]}.png`,document.baseURI).href}")`);h.dataset.stemma=s[0]}else{r.removeProperty("--stemma");delete h.dataset.stemma}
   /* suoni di mosse, catture e fine partita col materiale della scacchiera (core/timbri.js) */
   {const tb=TIMBRO_ID[s[0]]||TIMBRO_GRUPPO[s[4]];if(tb)h.dataset.suono=tb;else delete h.dataset.suono}
   rileggiPezzi();
@@ -78,7 +80,7 @@ export function applicaAspetto(){
   if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
 }
 /* Stemmi delle squadre (public/scacchiere/stemma-<id>.png, sfondo tolto; marchi delle squadre, messi su scelta
-   di Saverio): solo in trasparenza nelle miniature delle scacchiere Calcio in Profilo › Aspetto, non sulla scacchiera. */
+   di Saverio): in trasparenza nel cerchio di centrocampo della scacchiera e nelle miniature delle scacchiere Calcio in Profilo › Aspetto. */
 export const CALCIO=new Set(SCACCHIERE.filter(s=>s[4]==="Calcio").map(s=>s[0]));
 export function impostaScacchiera(id){if(!SC[id])return;store.set("profilo.scacchiera",id);applicaAspetto()}
 export function impostaPezzi(id){if(!SET_PEZZI.some(s=>s[0]===id))return;store.set("profilo.pezzi",id);applicaAspetto()}
