@@ -254,7 +254,7 @@ a.al-bar:hover span:first-child{color:var(--accent)}
 .pz-gr summary .e{font-size:calc(22px*var(--k));filter:drop-shadow(0 2px 3px rgb(0 0 0/.35))}
 .pz-gr summary b{font-family:var(--font-display);font-size:var(--fs-l);font-weight:600}
 .pz-gr summary small{color:var(--muted);font-size:var(--fs-s)}
-.pz-temi{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.pz-temi{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 16px;border-top:1px solid var(--line)}
 .pz-temi a{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--fg);text-decoration:none;font-weight:600;font-size:var(--fs-s)}
 .pz-temi a small{color:var(--muted);font-weight:500;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
 .pz-temi a:hover{border-color:var(--c);transform:var(--sollevo);box-shadow:var(--ombra-1)}
