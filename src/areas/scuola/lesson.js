@@ -27,7 +27,7 @@ export function startLesson(el,unit,ctx={}){
   L={i:0,results:{},board:null};
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
   app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div>${U.verifica?`<div class="eyebrow">Verifica · Capitolo ${U.verifica.cap}</div>`:X.info?`<div class="eyebrow">Lezione ${X.info.num} · Capitolo ${X.info.cap}, ${X.info.capitolo}</div>`:''}<h1>${U.titolo}</h1></div></div>
-   <div class="lesson"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span></div></div>
+   <div class="lesson sl"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span></div></div>
    <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i style="background:${t==='w'?'#fbfaf6':'#1b1d1c'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
   seguiEsito($('#panel'));
@@ -64,7 +64,52 @@ function showStep(i){
   else if(s.type==='replay')replay(s,P,head);
   else if(s.type==='verify')verify(s,P,head);
   else summary(P,head);
+  if(s.type!=='verify')adatta(peggiore(s));
 }
+
+/* ---------- Tutto in una schermata su PC ----------
+   Il passo si prova con il testo più lungo che può comparire (riscontro, commento della partita, «Avanti»):
+   così scacchiera e testo hanno già la misura giusta e non saltano mentre si gioca.
+   Prima si stringe un po' la scacchiera (la colonna del testo si allarga), poi si riduce il testo;
+   la barra di scorrimento resta solo come ultima risorsa. */
+const PC=matchMedia('(min-width:901px)');
+function piuLungo(arr){return arr.filter(x=>typeof x==='string').reduce((a,x)=>x.length>a.length?x:a,'')}
+function peggiore(s){
+  if(!s)return {};
+  if(s.type==='click'||s.type==='play')return {fb:piuLungo([s.ok,s.bad,s.hint,...(s.hints||[]),...Object.values(s.errori||{}),...Object.values(s.replies||{})]),nx:true};
+  if(s.type==='replay')return {cm:piuLungo([...Object.values(s.note||{}),...(s.comments||[])]),nx:true};
+  return {};
+}
+let ultimoPeggiore={};
+function adatta(pg){
+  ultimoPeggiore=pg||{};
+  const les=app&&app.querySelector('.lesson.sl');if(!les)return;
+  const col=les.lastElementChild,P=$('#panel');
+  if(!PC.matches){les.style.removeProperty('--bd');les.style.removeProperty('--lk');col.classList.remove('trabocca');return}
+  /* contenuto provvisorio del caso peggiore, tolto subito dopo la misura */
+  const fb=P.querySelector('#fb'),cm=P.querySelector('#cm'),nx=P.querySelector('#nx');
+  const salva={fb:fb&&fb.innerHTML,cm:cm&&cm.textContent,nx:nx&&nx.innerHTML};
+  if(fb&&pg.fb&&!fb.textContent.trim())fb.innerHTML=`<div class="fb ok">${pg.fb}</div>`;
+  if(cm&&pg.cm&&pg.cm.length>cm.textContent.length)cm.textContent=pg.cm;
+  if(nx&&pg.nx&&!nx.innerHTML.trim())nx.innerHTML=nextBtn();
+  col.classList.remove('trabocca');
+  const top=les.getBoundingClientRect().top+window.scrollY;
+  const sotto=les.firstElementChild.lastElementChild.offsetHeight+12; /* riga sotto la scacchiera */
+  const H=Math.floor(window.innerHeight-top-24);
+  const B=Math.max(300,Math.min(640,H-sotto));
+  const minB=Math.max(300,Math.round(B*.72));
+  const prova=(bd,lk)=>{les.style.setProperty('--bd',bd+'px');les.style.setProperty('--lk',lk);return col.scrollHeight<=H};
+  let ok=false;
+  for(let n=0;n<14&&!ok;n++){
+    const bd=Math.max(minB,B-n*Math.round((B-minB)/8));
+    const lk=Math.max(.84,1-Math.max(0,n-2)*.02);
+    ok=prova(bd,lk);
+  }
+  if(!ok){les.style.setProperty('--sh',H+'px');col.classList.add('trabocca')}
+  if(fb)fb.innerHTML=salva.fb;if(cm)cm.textContent=salva.cm;if(nx)nx.innerHTML=salva.nx;
+}
+addEventListener('resize',()=>{if(app&&app.querySelector('.lesson.sl'))adatta(ultimoPeggiore)});
+PC.addEventListener('change',()=>{if(app&&app.querySelector('.lesson.sl'))adatta(ultimoPeggiore)});
 function clickTask(s,P,head,done,opts){
   opts=opts||{};resetBoard(s.fen,s.orient);let first=true,solved=false;
   const resp=Array.isArray(s.answer)?s.answer:[s.answer];
@@ -152,6 +197,7 @@ function verify(s,P,head){
         btn.classList.add(ok?'right':'wrong');if(!ok)P.querySelector(`.mc button[data-x="${it_.answer}"]`).classList.add('right');
         $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?it_.ok:it_.bad}</div>`;after(ok)});
     }
+    adatta(it_.type==='click'||it_.type==='play'?{...peggiore(it_),nx:true}:{fb:piuLungo([it_.ok,it_.bad]),nx:true});
   }
   run();
 }
