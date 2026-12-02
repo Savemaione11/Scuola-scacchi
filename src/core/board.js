@@ -63,7 +63,7 @@ Board.prototype.render=function(){
     h+=`<button class="${cls.join(' ')}" style="--x:${col};--y:${row}" data-sq="${sq}" aria-label="${label}" tabindex="${canAct?0:-1}">${inner}</button>`;
   });
   h+='</div>';
-  /* coordinate fuori dalle case (Profilo › Aspetto): si vedono solo con «Fuori», il CSS decide */
+  /* coordinate fuori dalle case (Profilo › Impostazioni › Scacchiera e pezzi): si vedono solo con «Fuori», il CSS decide */
   h+='<div class="coord-out" aria-hidden="true">'+[0,1,2,3,4,5,6,7].map(i=>`<span class="cf" style="--i:${i}">${FILES[this.orient==='w'?i:7-i]}</span><span class="cr" style="--i:${i}">${this.orient==='w'?8-i:i+1}</span>`).join('')+'</div>';
   if(this.arrows.length||(this.pre&&pm)){
     h+='<svg class="arrows" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--arrow)"/></marker></defs>';

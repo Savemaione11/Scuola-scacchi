@@ -1,4 +1,4 @@
-/* Suoni che seguono il materiale della scacchiera (Profilo › Aspetto): pietra, vetro, metallo, panno e calcio.
+/* Suoni che seguono il materiale della scacchiera (Profilo › Impostazioni › Scacchiera e pezzi): pietra, vetro, metallo, panno e calcio.
    Tutto sintetizzato con Web Audio, nessun file: gratis, offline e senza licenze. Il legno usa i campioni di sound.js.
    Ogni timbro ha tre suoni: «move» (mossa), «capture» (cattura) e «fine» (fine partita, uguale per ogni risultato). */
 

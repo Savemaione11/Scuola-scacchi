@@ -1,4 +1,4 @@
-/* Aspetto scelto in Profilo › Aspetto: colori della scacchiera, set di pezzi, immagine del profilo.
+/* Aspetto scelto in Profilo › Impostazioni › Scacchiera e pezzi: colori della scacchiera, set di pezzi, immagine del profilo.
    Scacchiera e pezzi valgono per tutte le scacchiere dell'app (anche miniature e diagrammi) e si salvano
    con i progressi (chiavi «profilo.*»). La foto del profilo resta SOLO su questo dispositivo
    (chiave «dispositivo.foto»: non entra nei salvataggi né nel salvataggio automatico). */
@@ -89,7 +89,7 @@ export function applicaAspetto(){
   if(d)d.insertAdjacentHTML("beforeend",`<defs>${["scuro","chiaro"].map(a=>`<filter id="alone-${a}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius=".03" result="g"/><feFlood flood-color="${a==="scuro"?"#000":"#fff"}" flood-opacity=".9"/><feComposite in2="g" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join("")}</defs>`);
 }
 /* Stemmi delle squadre (public/scacchiere/stemma-<id>.png, sfondo tolto; marchi delle squadre, messi su scelta
-   di Saverio): in trasparenza nel cerchio di centrocampo della scacchiera e nelle miniature delle scacchiere Calcio in Profilo › Aspetto. */
+   di Saverio): in trasparenza nel cerchio di centrocampo della scacchiera e nelle miniature delle scacchiere Calcio in Profilo › Impostazioni › Scacchiera e pezzi. */
 export const CALCIO=new Set(SCACCHIERE.filter(s=>s[4]==="Calcio").map(s=>s[0]));
 export function impostaScacchiera(id){if(!SC[id])return;store.set("profilo.scacchiera",id);applicaAspetto()}
 export function impostaPezzi(id){if(!SET_PEZZI.some(s=>s[0]===id))return;store.set("profilo.pezzi",id);applicaAspetto()}

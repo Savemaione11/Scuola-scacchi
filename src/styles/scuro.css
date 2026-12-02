@@ -28,3 +28,12 @@
 .bn-foglio .scuro-t{min-height:var(--tap);padding:0 12px;font-size:inherit;font-weight:700;color:var(--fg);border-top:1px solid var(--line);border-radius:0 0 6px 6px}
 .bn-foglio .rc-apri{border-radius:0}
 .bn-foglio .scuro-t svg{color:var(--muted)}
+/* link «Impostazioni» sopra il tasto del tema: stesso aspetto */
+.imp-l{display:flex;align-items:center;gap:12px;width:100%;min-height:36px;padding:0 10px;border-radius:6px;color:var(--muted);font-size:calc(15px*var(--k));text-decoration:none}
+.imp-l:hover{background:var(--surface-2);color:var(--fg)}
+.imp-l svg{width:20px;height:20px;flex:none}
+.sidebar .imp-l{margin-top:auto}
+.sidebar .imp-l+.scuro-t{margin-top:-24px}
+.bn-foglio .imp-l{min-height:var(--tap);padding:0 12px;font-weight:700;color:var(--fg);border-top:1px solid var(--line)}
+.bn-foglio .imp-l svg{color:var(--muted)}
+.bn-foglio .imp-l+.scuro-t{border-top:1px solid var(--line)}

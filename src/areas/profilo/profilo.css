@@ -84,7 +84,7 @@
 .pf-in{width:100%;max-width:340px;min-height:var(--tap);font:inherit;font-size:var(--fs-l);font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:var(--r-md);padding:0 12px}
 .pf-conf-i{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r-md);padding:12px 16px}
 #pfSinc summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}
-.pf-azz{display:flex;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0}.pf-azz>div{flex:1;min-width:240px}.pf-azz h2{margin:0 0 4px}.pf-azz p{margin:0}
+.pf-azz{display:flex;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;margin:0}.pf-azz>div{flex:1;min-width:240px}.pf-azz h2{margin:0 0 4px}.pf-azz p{margin:0}
 /* Scelta a segmenti (dimensione del testo) */
 .pf-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);max-width:520px}
 .pf-seg button{min-height:var(--tap);padding:4px 8px;line-height:1.2;border:0;border-radius:var(--r-sm);background:none;color:var(--muted);font-weight:600}
@@ -153,3 +153,51 @@
 .as-o .as-tm{width:100%;aspect-ratio:1;display:block;border-radius:4px;object-fit:cover}
 .as-tema{max-width:none}
 .as-tema button:nth-child(n){font-size:var(--fs-s)}
+
+/* ---- Impostazioni: un posto solo, a gruppi ----
+   PC: menu dei gruppi a sinistra (fermo nella sua colonna), gruppo scelto a destra.
+   Telefono: #profilo/impostazioni = elenco dei gruppi; #profilo/impostazioni/<gruppo> = solo quel gruppo con «‹ Impostazioni». */
+.prog.pf-imp{max-width:1120px}
+.prog.pf-imp .pf-tabs{max-width:760px}
+.im{display:grid;gap:16px;margin-top:4px}
+.im-menu{display:flex;flex-direction:column;gap:5px}
+.im-menu a{display:flex;flex-direction:column;gap:0;padding:6px 14px;border-radius:10px;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu);color:var(--fg);text-decoration:none;min-height:var(--tap);justify-content:center}
+.im-menu a b{font-weight:700;font-size:var(--fs-m)}
+.im-menu a span{color:var(--muted);font-size:var(--fs-s);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.im-menu a.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+@media (hover:hover) and (pointer:fine){.im-menu a:hover{background:var(--tasto-su);border-color:var(--accent)}}
+.im-corpo{display:flex;flex-direction:column;gap:12px;min-width:0}
+.im-corpo>h2{margin:0;font-size:var(--fs-xl)}
+.im-su{display:none;align-self:flex-start;color:var(--accent);text-decoration:none;font-weight:700;min-height:var(--tap);align-items:center}
+.im-r{display:flex;flex-direction:column;gap:8px}
+.im-r h3{margin:4px 0 0;font-size:var(--fs-l);font-weight:700}
+.im-corpo .pf-box{gap:4px;padding:8px 20px}
+.im-corpo .pf-box h3{margin:8px 0 0;font-size:var(--fs-l)}
+.im-corpo #pfOff,.im-corpo #pfApp{padding:14px 20px;gap:8px}
+.im-corpo .pf-set{padding:4px 0}
+.im-corpo .pf-set+.pf-set{border-top:1px solid var(--line)}
+.im-corpo .pf-seg{max-width:520px}
+.im-corpo .pf-seg button:nth-child(n){font-size:var(--fs-m)}
+.im-nomi{padding:14px 20px!important;gap:12px!important}
+.im-campo{display:flex;flex-direction:column;gap:4px}
+.im-campo span{font-size:var(--fs-s);color:var(--muted)}
+.im-campo .pf-in,.pf-imp .pf-nf .pf-in{font-family:inherit;font-size:var(--fs-m);max-width:340px}
+.im .mnu.sel{max-width:240px}
+.im .as{margin-top:0}
+@media (min-width:900px){
+  .im{grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+  .im-menu{position:sticky;top:24px}
+}
+@media (min-width:1100px){
+  .im .as{grid-template-columns:minmax(0,1fr) 280px;gap:28px}
+  .im .as-prev{order:2}
+  .im .as-b{max-width:280px}
+}
+@media (max-width:899px){
+  .im-root .im-corpo{display:none}
+  .im-root .im-menu a.on{border-color:var(--line);box-shadow:0 2px 0 var(--bordo-giu)}
+  .im-in .im-menu{display:none}
+  .im-su{display:inline-flex}
+  .im-in{margin-top:0}
+  .im-menu a{padding:9px 14px;gap:2px}
+}
