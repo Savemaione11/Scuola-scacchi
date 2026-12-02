@@ -233,7 +233,7 @@
 .gioca .rv-nav:focus:not(:focus-visible){outline:none}
 .gpartita.grev #bmeta:empty{display:none}
 .gpartita.grev .turn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
-.gioca .rv-nav{min-height:40px;min-width:56px;padding:0 12px;font-size:var(--fs-l);line-height:1}
+.gioca .rv-nav{min-height:44px;min-width:64px;padding:0 12px;font-size:var(--fs-l);line-height:1;display:inline-grid;place-items:center}
 .gioca #rv-pos{flex:0 0 7.5em;text-align:center;font-variant-numeric:tabular-nums}
 .gioca .rv-testa{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gioca .rv-testa .mnu-b{min-height:36px;padding:0 12px;font-size:var(--fs-s)}

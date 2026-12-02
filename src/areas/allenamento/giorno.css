@@ -30,7 +30,7 @@ html.pzg-aperta{overflow:hidden}
 .pzg-stato.ko,html body .al-wrap .al-giorno small.pzg-stato.ko{color:var(--bad);font-weight:700}
 /* puzzle già giocato: soluzione da sfogliare e spiegazione intera (mostraGiorno) */
 .pzg-nav{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.pzg-nav .btn{min-width:52px;padding-inline:12px;font-size:18px;line-height:1}
+.pzg-nav .btn{min-width:56px;min-height:44px;padding-inline:12px;line-height:1;display:inline-grid;place-items:center}
 .pzg-nav .btn:disabled{opacity:.45;cursor:default}
 .pzg-mostra h2.pzg-stato{margin:4px 0 10px}
 .pzg-sol{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0 0 12px}

@@ -112,10 +112,10 @@ export function mostraGiorno(el, g, chiudi) {
   const fine = mosse.length;
   el.innerHTML = `<div class="lesson pz pzg-mostra"><div><div class="boardbox" data-b></div>
     <div class="pzg-nav" role="group" aria-label="Sfoglia la soluzione">
-     <button type="button" class="btn" data-v="0" aria-label="Posizione iniziale">&#8676;</button>
-     <button type="button" class="btn" data-v="-1" aria-label="Mossa precedente">&larr;</button>
-     <button type="button" class="btn" data-v="1" aria-label="Mossa successiva">&rarr;</button>
-     <button type="button" class="btn" data-v="9" aria-label="Posizione finale">&#8677;</button></div></div>
+     <button type="button" class="btn" data-v="0" aria-label="Posizione iniziale"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-7 7 7 7M7 5v14"/></svg></button>
+     <button type="button" class="btn" data-v="-1" aria-label="Mossa precedente"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+     <button type="button" class="btn" data-v="1" aria-label="Mossa successiva"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+     <button type="button" class="btn" data-v="9" aria-label="Posizione finale"><svg class="frc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7M17 5v14"/></svg></button></div></div>
     <div class="panel"><span class="kind">${new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' })}</span>
     <h2 class="pzg-stato ${f.ok ? 'ok' : 'ko'}">${f.ok ? 'Risolto' : 'Da rivedere'}</h2>
     <p class="pzg-sol"><b>Soluzione</b> ${mosse.map((m, i) => `<button type="button" class="pzg-mv${m.tua ? ' tua' : ''}" data-i="${i + 1}">${m.num ? `<span>${m.num}</span>` : ''}${m.san}</button>`).join(' ')}</p>
