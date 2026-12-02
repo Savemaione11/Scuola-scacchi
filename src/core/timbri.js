@@ -50,6 +50,23 @@ function fischio(a, out, t, dur, g) {
   soffio(a, out, t, { dur, tipo: "bandpass", f: 3000, q: 2, g: g * 0.25, att: 0.02 });
 }
 
+/* rete che si gonfia: colpo morbido del pallone nella rete e fruscio delle maglie che vibrano e si fermano */
+function rete(a, out, t, g) {
+  tonfo(a, out, t, 95, 55, g * 0.55, 0.18);
+  const s = a.createBufferSource(); s.buffer = rumore(a); s.playbackRate.value = 0.8;
+  const hp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 900;
+  const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
+  bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(1300, t + 0.55);
+  const v = a.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g * 1.25, t + 0.03);
+  v.gain.exponentialRampToValueAtTime(g * 0.5, t + 0.2); v.gain.exponentialRampToValueAtTime(0.0005, t + 0.65);
+  /* le maglie che sbattono: il fruscio pulsa veloce e poi più lento */
+  const mod = a.createGain(); mod.gain.value = 0.6;
+  const lfo = a.createOscillator(); lfo.type = "triangle"; lfo.frequency.setValueAtTime(34, t); lfo.frequency.exponentialRampToValueAtTime(11, t + 0.6);
+  const lg = a.createGain(); lg.gain.value = 0.4; lfo.connect(lg).connect(mod.gain);
+  s.connect(hp).connect(bp).connect(mod).connect(v).connect(out);
+  s.start(t, Math.random() * 0.3); s.stop(t + 0.7); lfo.start(t); lfo.stop(t + 0.7);
+}
+
 const r = (x, p = 0.04) => x * (1 + (Math.random() * 2 - 1) * p); // piccola variazione, così due mosse non suonano identiche
 
 export const TIMBRI = {
@@ -130,10 +147,11 @@ export const TIMBRI = {
       soffio(a, o, t, { dur: 0.05, tipo: "bandpass", f: r(1300), q: 0.6, g: g * 0.9, att: 0.006 });
       tonfo(a, o, t, r(140), 90, g * 0.6, 0.05);
     },
-    capture(a, o, t, g) { // collo del piede sul pallone: schiocco, colpo sordo e il «pung» del cuoio
-      soffio(a, o, t, { dur: 0.03, f: 1800, q: 0.8, g: g * 1.3 });
-      tonfo(a, o, t, r(115), 48, g * 1.0, 0.14);
-      tonfo(a, o, t, r(330), 210, g * 0.5, 0.09);
+    capture(a, o, t, g) { // gol: tiro di collo, poi il pallone che gonfia la rete
+      soffio(a, o, t, { dur: 0.03, f: 1800, q: 0.8, g: g * 1.2 });
+      tonfo(a, o, t, r(115), 48, g * 0.9, 0.12);
+      tonfo(a, o, t, r(330), 210, g * 0.45, 0.08);
+      rete(a, o, t + 0.16, g);
     },
     fine(a, o, t, g) { fischio(a, o, t, 0.22, g * 0.4); fischio(a, o, t + 0.36, 0.22, g * 0.4); fischio(a, o, t + 0.74, 0.9, g * 0.4); },
   },
