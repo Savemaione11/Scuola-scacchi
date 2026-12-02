@@ -17,6 +17,7 @@ import "./styles/identita.css";
 import "./styles/testata.css";
 import "./styles/stati.css";
 import "./styles/impaginazione.css";
+import "./styles/senza-riquadri.css";
 import "./styles/colori.css";
 import "./styles/moto-icone.css";
 import {img3d,ICONE_3D,icoLinea,ICONE_LINEA,LENTE} from "./core/icons.js";

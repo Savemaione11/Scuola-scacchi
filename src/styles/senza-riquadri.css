@@ -1,0 +1,80 @@
+/* ================= Meno riquadri (02/12 sera) =================
+   Saverio: «togliere i riquadri dove non servono». Un riquadro resta solo dove raggruppa cose diverse
+   o rende cliccabile qualcosa (riquadri delle sezioni, capitoli, gruppi di interruttori in Impostazioni).
+   Dove un contenitore racchiude solo un modulo, una lista o un numero, il riquadro sparisce:
+   resta il titolo semplice e il contenuto sta direttamente sulla pagina.
+   Le righe sottili (--line) separano i blocchi quando stanno uno sotto l'altro.
+   Colori solo da colori.css. Il prefisso «html body» vince le regole con !important di tema.css e identita.css. */
+
+/* ---------- regola comune: il blocco perde fondo, bordo e margine interno ---------- */
+html body .gioca>.grid2>.panel{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body .gioca.rev>.rev-col>.panel{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body .og-piano{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body .og-puz{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body .pr-card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body .pr-lvls{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+
+/* ---------- titoli dei blocchi: tutti uguali e senza spazio sopra, così stanno alla stessa altezza ---------- */
+html body :is(.gioca>.grid2>.panel,.gioca.rev>.rev-col>.panel)>h2,
+html body .gioca.rev .g-tuetesta h2{margin:0 0 12px!important;font-size:calc(18px*var(--k))!important;line-height:1.25!important}
+html body .gioca.rev .g-tuetesta{margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+html body .gioca.rev .g-tuetesta h2{margin:0!important}
+html body .gioca.rev .g-tuetesta:has(.btn){min-height:40px}
+
+/* ---------- pannelli a tendina (Gioca online, Analizza un'altra partita, errori ricorrenti):
+   niente riquadro, il titolo è una riga con la freccia fra due linee sottili ---------- */
+html body :is(.gioca,.gioca>.grid2,.gioca.rev>.rev-col)>details.panel{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body :is(.gioca,.gioca>.grid2,.gioca.rev>.rev-col)>details.panel>summary{
+  margin:0!important;padding:0 0 12px!important;font-size:calc(18px*var(--k))!important;line-height:1.25!important;border-bottom:1px solid var(--line)!important;min-height:0}
+html body :is(.gioca,.gioca>.grid2,.gioca.rev>.rev-col)>details.panel:not([open])>summary{padding:12px 0!important;border-top:1px solid var(--line)!important}
+html body :is(.gioca,.gioca>.grid2,.gioca.rev>.rev-col)>details.panel[open]>summary{margin-bottom:14px!important}
+@media (hover:hover){html body :is(.gioca,.gioca>.grid2,.gioca.rev>.rev-col)>details.panel:not([open]):hover{background:none!important}
+  html body :is(.gioca,.gioca>.grid2,.gioca.rev>.rev-col)>details.panel>summary:hover{color:var(--accent)}}
+/* su PC le due colonne cominciano alla stessa altezza: la tendina chiusa perde la linea sopra */
+@media (min-width:861px){html body .gioca.rev>.rev-col:last-child>details.panel:first-child:not([open])>summary{padding-top:0!important;border-top:0!important}}
+
+/* ---------- Gioca: «Nuova partita» e «Gioca online» affiancate senza riquadri; i campi restano chiari sullo sfondo ---------- */
+@media (min-width:861px){
+  html body .gioca>.grid2{column-gap:56px!important;align-items:start}
+  html body .gioca>.grid2>.panel>h2{padding-bottom:12px;border-bottom:1px solid var(--line)}
+}
+html body .gioca>.grid2>.panel>h2{margin-bottom:14px!important}
+/* telefono: i due blocchi uno sotto l'altro, separati dalla linea della tendina */
+@media (max-width:860px){
+  html body .gioca>.grid2{row-gap:28px!important}
+  html body .gioca>.grid2>.panel>h2{padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* ---------- Revisione: la lista delle partite sta sulla pagina; la colonna resta alta come quella accanto (PR 338) ---------- */
+html body .gioca.rev>.rev-col>.panel+.panel,html body .gioca.rev>.rev-col>details.panel+:is(.panel,details.panel){margin-top:12px!important}
+html body .gioca.rev #studi>h2{padding-bottom:12px;border-bottom:1px solid var(--line)}
+
+/* ---------- Oggi: il piano e il puzzle del giorno senza riquadro; resta solo il blocco blu ---------- */
+html body .og-piano>.og-ph{margin-bottom:8px}
+html body .og-puz{border-top:0!important;gap:12px!important}
+html body .og-puz>.og-pzh{min-height:40px;align-items:center;padding-bottom:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+html body .og-piano>.og-ph{min-height:40px;padding-bottom:0}
+/* la serie di giorni: solo fiamma, numero e settimana, senza riquadro */
+html body .og-serie{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+
+/* ---------- Profilo: i numeri grandi stanno sulla pagina, separati da una linea; il percorso è un elenco senza riquadro ---------- */
+html body .pr-grid{gap:16px 32px!important}
+html body .pr-grid>.pr-card{padding:0 0 14px!important;border-bottom:1px solid var(--line)!important}
+html body .pr-grid{margin-bottom:12px}
+html body .pr-lvls{gap:4px!important}
+
+/* ---------- Allenati: i contatori in testata come numeri, senza riquadri ---------- */
+html body .al-hero .al-numeri>*{background:none!important;border:0!important;box-shadow:none!important;padding:0 0 0 14px!important}
+html body .al-hero .al-numeri>:first-child{padding-left:0!important}
+html body .al-hero .al-numeri>*+*{border-left:1px solid var(--line)!important}
+
+/* Oggi: senza riquadri serve un po' più d'aria fra il blocco blu e il piano;
+   la scacchiera del puzzle prende l'altezza che resta sotto il titolo con la linea */
+html body .og-col{gap:24px!important}
+@media (min-width:641px){html body .og-puz .og-pzb{width:min(calc(100cqh - 66px),calc(100cqw - 150px))!important}}
+/* Gioca e Revisione su PC: senza riquadri le due colonne hanno bisogno di più spazio fra loro */
+@media (min-width:861px){html body .gioca:has(>#amico),html body .gioca.rev{column-gap:48px!important}}
+
+/* ---------- Partita e revisione di una partita: la colonna accanto alla scacchiera non è un riquadro
+   (dentro ci sono già i suoi riquadri: analisi, suggerimenti, mosse); resta il margine per la barra di scorrimento ---------- */
+html body .gpartita .lesson>#pannello{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 6px 0 0!important}
