@@ -2,6 +2,7 @@
    Lezione da fare o riprendere, piano per il tempo disponibile, puzzle del giorno e settimana.
    Le altre aree si raggiungono solo dal menu, così ogni cosa ha un posto solo. */
 import "./home.css";
+import "./oggi-pc.css";
 import {store} from "../../core/store.js";
 import {Board} from "../../core/board.js";
 import {Chess} from "chess.js";
@@ -56,7 +57,7 @@ export function mount(el){
   const href=unita?"#scuola/"+unita.id:vf?"#scuola/"+vf.id:"#allenamento";
   const titolo=unita?unita.nome:vf?vf.titolo:"Hai finito tutte le lezioni";
   const dove=unita?`Lezione ${unita.num} · ${unita.capitolo}`:vf?`Verifica · ${vf.capitolo}`:"Scuola finita";
-  el.innerHTML=`<div class="og">
+  el.innerHTML=`<div class="og og-pc">
    <header class="og-testa">
     <div class="og-cal" title="${data}"><span>${mese}</span><b>${new Date().getDate()}</b></div>
     <div class="og-ciao"><h1>Oggi</h1></div>
@@ -84,6 +85,7 @@ export function mount(el){
     <section class="og-puz" id="hmPuz"><p class="muted carica">Carico il puzzle del giorno…</p></section>
    </div>
    ${pianoHtml()}</div>`;
+  scalaOggi(el.querySelector(".og"));
   festeggia(el,tr);
   const pianoEl=el.querySelector("#piano");
   const mostra=()=>{
@@ -122,6 +124,19 @@ function pianoHtml(){
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));
 export function unmount(){vivo=false}
+/* PC: la pagina è disegnata per 1280x720; sugli schermi più grandi cresce tutta insieme (testo, scacchiera, tasti)
+   invece di lasciare vuoto sotto o allargare le righe. --og-h = altezza utile in px "disegnati". */
+function scalaOggi(og){
+  const fai=()=>{
+    if(!og.isConnected){removeEventListener("resize",fai);return}
+    if(innerWidth<901){og.style.zoom="";og.style.removeProperty("--og-h");og.style.removeProperty("--og-w");return}
+    let z=Math.max(1,Math.min(1.4,innerHeight/720,(innerWidth-104)/1176));if(z<1.02)z=1;
+    og.style.zoom=z>1?String(z):"";
+    og.style.setProperty("--og-h",Math.round(innerHeight/z)+"px");
+    og.style.setProperty("--og-w",Math.round(og.getBoundingClientRect().width/z)+"px");
+  };
+  fai();addEventListener("resize",fai);
+}
 /* punteggi dei sette livelli dei puzzle di posizione (allenamento/api.js) */
 const LIVELLI=[600,900,1100,1350,1650,1950,2250];
 
