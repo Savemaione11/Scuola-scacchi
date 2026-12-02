@@ -740,7 +740,7 @@ a.al-tile{overflow:visible!important}
 a.al-tile>.al-chips{position:absolute;left:-1px;right:-1px;top:100%;z-index:6;display:flex;flex-wrap:wrap;gap:6px;
   max-height:none!important;margin:0!important;padding:4px 16px 14px 82px;background:var(--tasto-su);border:1px solid var(--accent);border-top:0;
   border-radius:0 0 10px 10px;box-shadow:0 6px 14px rgba(39,35,29,.14);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease-out,visibility 0s linear .15s}
-a.al-tile>.al-chips i{padding:3px 10px;border-radius:99px;background:var(--tasto);border:1px solid var(--line);color:var(--fg);font-size:var(--fs-s);line-height:1.3;white-space:nowrap}
+a.al-tile>.al-chips i{padding:3px 10px;border-radius:99px;background:var(--tasto);border:1px solid var(--line);color:var(--fg);font-size:var(--fs-s);line-height:1.3;white-space:nowrap;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
 @media (hover:hover) and (pointer:fine){
   a.al-tile:hover{z-index:5;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;border-bottom-color:transparent!important;box-shadow:none!important}
   a.al-tile:hover>.al-chips{opacity:1;visibility:visible;transition:opacity .15s ease-out}
@@ -763,4 +763,19 @@ a.al-tile>.al-chips:empty{display:none}
      (le icone erano emoji, ora nascoste): c'è già «Indietro», quindi il menu lì non serve */
   .al-shell:has(.lesson){grid-template-columns:minmax(0,1fr)!important}
   .al-shell:has(.lesson)>.al-side{display:none!important}
+}
+
+/* ---------- Contenitore comune delle pagine su PC ----------
+   Tutte le pagine della barra laterale hanno la stessa colonna: larga al massimo --pagina, centrata,
+   stessi margini e titolo alla stessa altezza. Le aree non mettono più una larghezza propria al loro
+   primo blocco (prima Oggi 1120, Biblioteca 1000, Puzzle 1100, Profilo 1120/760, Gioca e Scuola 1264).
+   Dentro la colonna restano solo le misure di lettura: la voce della Biblioteca a 760 centrata,
+   i paragrafi in ch, la scacchiera accanto al testo nelle pagine con scacchiera. */
+@media (min-width:901px){
+  :root{--pagina:1200px}
+  #app.content{max-width:calc(var(--pagina) + 96px);padding:24px 48px 48px;margin-inline:auto}
+  #app.content>*{max-width:none;margin-inline:0}
+  #app.content>.og,#app.content>.bk-indice,#app.content>.pz-area,#app.content>.prog,#app.content>.area{max-width:none;margin-inline:0}
+  /* il titolo parte sempre dall'orlo alto della colonna */
+  #app.content>h1:first-child,#app.content>:first-child>h1:first-child,#app.content .og-testa h1,#app.content .ix-testa h1,#app.content .al-main>h1:first-child{margin-top:0}
 }
