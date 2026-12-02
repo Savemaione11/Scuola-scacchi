@@ -136,7 +136,7 @@
 .bk-lh{display:flex;flex-direction:column;gap:2px}
 .bk-lh h2{font-size:var(--fs-l)}
 .bk-lh small{color:var(--muted);font-size:calc(13px*var(--k))}
-.bk-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.bk-tabs{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin}
 .bk-tabs button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-weight:700;font-size:calc(13px*var(--k))}
 .bk-tabs button[aria-selected="true"]{background:var(--sc);border-color:var(--sc);color:var(--accent-fg)}
 .bk-xt{margin:0;font-size:var(--fs-m)}
@@ -178,7 +178,7 @@
 @media (max-width:1180px){
   .bk{grid-template-columns:minmax(0,1fr)}
   .bk-side{display:none}
-  .bk-strip{display:flex;gap:6px;overflow-x:auto;margin:-4px -2px 0;padding:2px 2px 8px;scrollbar-width:none}
+  .bk-strip{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;margin:-4px -2px 0;padding:2px 2px 8px;scrollbar-width:none}
   .bk-strip::-webkit-scrollbar{display:none}
   .bk-strip a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:700;font-size:var(--fs-s);white-space:nowrap}
   .bk-strip a.on{background:color-mix(in srgb,var(--sc) 22%,var(--surface));border-color:var(--sc)}
