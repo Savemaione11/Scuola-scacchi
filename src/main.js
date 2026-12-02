@@ -23,10 +23,12 @@ import {avviaSinc} from "./core/sinc.js";
 import {benvenuto} from "./core/benvenuto.js";
 import {store} from "./core/store.js";
 import {applicaTesto} from "./core/testo.js";
+import {applicaAspetto} from "./core/aspetto.js";
 import {avviaRicerca} from "./core/ricerca.js";
 import {avviaMovimento} from "./core/movimento.js";
 
 applicaTesto();
+applicaAspetto();
 
 /* Scorciatoia sempre visibile nella barra laterale (PC): la prossima lezione, da qualunque pagina. */
 const sideNext=document.createElement("a");sideNext.className="side-next";sideNext.hidden=true;
@@ -170,7 +172,7 @@ avviaRicerca();
 avviaMovimento(app);
 avviaOffline(avviso);
 /* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
-avviaSinc((chiavi,motivo)=>{avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
+avviaSinc((chiavi,motivo)=>{applicaAspetto();avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
 window.addEventListener("hashchange",route);
 {const mk=document.querySelector(".brand .mk");if(mk)mk.innerHTML=logoSvg();}
 apertura();
