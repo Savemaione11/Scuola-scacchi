@@ -6,6 +6,7 @@
    #biblioteca/preferiti  le aperture preferite (linee da sapere a memoria); il ripasso è in #aperture/ripasso
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
 import {iconaSezione} from "./icone.js";
+import {moto} from "../../core/moto-icone.js";
 import {store} from "../../core/store.js";
 import {LENTE} from "../../core/icons.js";
 import {nomeLivello,pips} from "../../core/livelli.js";
@@ -48,7 +49,7 @@ const perLivello=(x,y)=>x.livello-y.livello||x.titolo.localeCompare(y.titolo,"it
 /* ---------- Guscio: menu delle sezioni a sinistra (PC) o striscia scorrevole (telefono) ---------- */
 function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
   try{sessionStorage.removeItem("biblioteca.da")}catch(e){}
-  const voce=(href,em,nome,n,on,c)=>`<a href="${href}" class="${on?"on":""}" style="--sc:var(--c-${c||"oliva"})"${on?' aria-current="page"':""}><i aria-hidden="true">${em}</i><span>${esc(nome)}</span>${n!=null?`<small>${n}</small>`:""}</a>`;
+  const voce=(href,em,nome,n,on,c)=>`<a href="${href}" class="${on?"on":""}" style="--sc:var(--c-${c||"oliva"})"${on?' aria-current="page"':""}><i aria-hidden="true"${moto(em)}>${em}</i><span>${esc(nome)}</span>${n!=null?`<small>${n}</small>`:""}</a>`;
   const side=`<nav class="bk-side" aria-label="Sezioni della biblioteca">
      ${voce("#biblioteca","🏠","Panoramica",null,attivo==="home")}
      ${voce("#biblioteca/salvati","🔖","I miei argomenti",salvati().length||null,attivo==="salvati")}

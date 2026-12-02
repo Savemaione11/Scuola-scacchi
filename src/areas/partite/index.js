@@ -17,6 +17,7 @@ import {htmlArticolo,avviaArticolo} from "../biblioteca/argomento.js";
 import {menu as tendina} from "../../core/menu.js";
 import "./partite.css";
 import {iconaSezione} from "../biblioteca/icone.js";
+import {moto} from "../../core/moto-icone.js";
 
 let pulizia=[];
 const pulisci=f=>pulizia.push(f);
@@ -45,7 +46,7 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
   try{sessionStorage.removeItem("biblioteca.da")}catch(e){}
   const voci=[["","📜","Tutte le epoche",D.partite.length],...EPOCHE.map(e=>[e.id,e.emoji,e.nome,dellEpoca(D,e).length]),["temi","🗂️","Per tema",temiConPartite(D).length]];
   el.innerHTML=`<section class="bib bk pt">
-    <nav class="bk-side" aria-label="Epoche"><a href="#biblioteca" class="bk-su" style="--sc:var(--c-oliva)"><i aria-hidden="true">←</i><span>Biblioteca</span></a><p class="bk-sg">Partite dei maestri</p>${voci.map(([id,em,nome,n])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true">${em}</i><span>${esc(nome)}</span><small>${n}</small></a>`).join("")}</nav>
+    <nav class="bk-side" aria-label="Epoche"><a href="#biblioteca" class="bk-su" style="--sc:var(--c-oliva)"><i aria-hidden="true"${moto("←")}>←</i><span>Biblioteca</span></a><p class="bk-sg">Partite dei maestri</p>${voci.map(([id,em,nome,n])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true"${moto(em)}>${em}</i><span>${esc(nome)}</span><small>${n}</small></a>`).join("")}</nav>
     <div class="bk-main">${striscia?`<nav class="bk-strip" aria-label="Epoche"><a href="#biblioteca" style="--sc:var(--c-oliva)">← Biblioteca</a>${voci.map(([id,em,nome])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)">${esc(id?nome:"Tutte")}</a>`).join("")}</nav>`:""}${corpo}</div>
     <div class="bk-pop" aria-hidden="true"></div></section>`;
   const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
