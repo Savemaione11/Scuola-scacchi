@@ -503,7 +503,7 @@ function layoutPartita(titolo, orologi = false, cls = "") {
     <div class="lesson">
       <div>
         ${orologi ? `<div class="clk" id="ck-opp"><span class="cn"></span><b class="ct">–</b></div>` : ""}
-        <div class="gwrap"><div class="evalbar" id="eb" hidden><i style="height:50%"></i></div><div class="boardbox" id="board"></div></div>
+        <div class="gwrap"><div class="evalbar" id="eb" hidden><i style="height:50%"></i><b class="ev-n" aria-hidden="true"></b></div><div class="boardbox" id="board"></div></div>
         ${orologi ? `<div class="clk" id="ck-me"><span class="cn">Tu</span><b class="ct">–</b></div>` : ""}
         <div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span></div>
         <div id="sotto"></div>
@@ -937,6 +937,7 @@ async function apriRevisione(partita) {
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
   R.board = board;
+  $("#eb").hidden = false;
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); return; }
@@ -1093,7 +1094,7 @@ function grafico(rev) {
   const area = `0,${H} ${pts} ${W},${H}`;
   const dots = rev.plies.filter((p) => ["errore", "grave"].includes(p.classe)).map((p) => `<circle cx="${x(p.i + 1).toFixed(1)}" cy="${y(p.valBianco).toFixed(1)}" r="4" fill="var(--bad)" vector-effect="non-scaling-stroke"/>`).join("");
   return `<div class="rv-scrub" id="scrub" role="group" aria-label="Andamento della valutazione: sopra il Bianco è meglio, sotto il Nero. Trascina per scorrere la partita.">
-    <svg class="grafico" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" fill="#1b1d1c" opacity=".85"/><polygon points="${area}" fill="#fbfaf6" opacity=".92"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>${dots}</svg>
+    <svg class="grafico" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><rect width="${W}" height="${H}" fill="var(--eval-nero)" opacity=".85"/><polygon points="${area}" fill="var(--eval-bianco)" opacity=".92"/><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>${dots}</svg>
     <i class="rv-cur" aria-hidden="true"></i><span class="rv-tip" hidden></span></div>`;
 }
 
@@ -1142,7 +1143,38 @@ function vai(R, i, t, { veloce = false } = {}) {
   const ind = document.getElementById("rv-ind"), av = document.getElementById("rv-av");
   if (ind) ind.disabled = i < 0; if (av) av.disabled = i >= n - 1;
   aggiornaMosse(R);
+  barraRevisione(R);
   if (!veloce) dettaglio(R, t);
+}
+
+/* Barra di valutazione accanto alla scacchiera: la parte chiara è il Bianco e sta dal lato del Bianco sulla scacchiera
+   (sotto se la scacchiera è dritta, sopra se è capovolta). Numero piccolo dal lato di chi sta meglio. */
+function barraRevisione(R) {
+  const eb = document.getElementById("eb"); if (!eb || !R.rev) return;
+  const k = R.idx + 1, pl = R.rev.plies, v = R.rev.valori[k] ?? 0.5;
+  const giu = R.board.orient !== "b"; // il Bianco in basso
+  eb.classList.toggle("ev-su", !giu);
+  eb.querySelector("i").style.height = pc(v) + "%";
+  // valore dal punto di vista del Bianco: cp/matto della posizione k (dalla mossa successiva), oppure fine partita
+  let cp = null, matto = null, testo;
+  const fen = k < pl.length ? pl[k].fenPrima : pl.length ? pl[pl.length - 1].fenDopo : R.rev.fenIniziale;
+  const g = new Chess(fen), segno = g.turn() === "w" ? 1 : -1;
+  if (g.in_checkmate()) testo = g.turn() === "w" ? "0-1" : "1-0";
+  else if (g.game_over()) testo = "½";
+  else if (k < pl.length && (pl[k].cpPrima != null || pl[k].mattoPrima != null)) { cp = pl[k].cpPrima != null ? pl[k].cpPrima * segno : null; matto = pl[k].mattoPrima != null ? pl[k].mattoPrima * segno : null; }
+  else { const q = Math.min(0.999, Math.max(0.001, v)); cp = -Math.log(2 / (2 * q) - 1) / 0.00368208; } // inverso di winProb
+  if (!testo) {
+    if (matto != null) testo = "M" + Math.abs(matto);
+    else { const a = Math.abs(cp) / 100; testo = a >= 9.95 ? String(Math.round(a)) : a.toFixed(1); }
+  }
+  const biancoMeglio = matto != null ? matto > 0 : testo === "1-0" ? true : testo === "0-1" ? false : (cp ?? 0) >= 0;
+  const n = eb.querySelector(".ev-n");
+  n.textContent = testo;
+  // il numero sta sul pezzo di barra di chi è avanti, quindi dal suo lato
+  n.classList.toggle("ev-b", biancoMeglio);
+  n.classList.toggle("ev-alto", biancoMeglio !== giu);
+  const segnoT = testo === "½" || /-/.test(testo) ? "" : biancoMeglio ? "+" : "−";
+  eb.title = testo === "½" ? "Patta" : /-/.test(testo) ? `Finita ${testo}` : `${biancoMeglio ? "Bianco" : "Nero"} ${matto != null ? "matta in " + Math.abs(matto) : segnoT + testo}`;
 }
 
 /* evidenzia la mossa corrente senza ridisegnare l'elenco */

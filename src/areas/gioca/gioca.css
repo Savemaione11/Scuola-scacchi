@@ -19,8 +19,14 @@
 .gioca .voce b{font-weight:700}
 .gioca .gwrap{display:flex;gap:10px;align-items:stretch;max-width:560px}
 .gioca .gwrap .boardbox{flex:1;min-width:0}
-.gioca .evalbar{width:14px;border-radius:var(--r-sm);overflow:hidden;background:#1b1d1c;position:relative;flex:none;border:1px solid var(--line)}
-.gioca .evalbar i{position:absolute;left:0;right:0;bottom:0;background:#fbfaf6;transition:height .3s}
+.gioca .evalbar{width:14px;border-radius:var(--r-sm);overflow:hidden;background:var(--eval-nero);position:relative;flex:none;border:1px solid var(--line)}
+.gioca .evalbar i{position:absolute;left:0;right:0;bottom:0;background:var(--eval-bianco);transition:height .45s cubic-bezier(.23,1,.32,1)}
+.gioca .evalbar.ev-su i{bottom:auto;top:0}
+.gioca .evalbar .ev-n{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:9px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--eval-bianco);pointer-events:none}
+.gioca .evalbar .ev-n.ev-b{color:var(--eval-nero)}
+.gioca .evalbar .ev-n.ev-alto{bottom:auto;top:3px}
+.gioca .evalbar .ev-n:empty{display:none}
+@media (prefers-reduced-motion:reduce){.gioca .evalbar i{transition:none}}
 .gioca .evalbar[hidden]{display:none}
 .gioca .stato{font-weight:700;margin:0 0 6px}
 .gioca .moves button.c-migliore,.gioca .moves button.c-ottima{color:var(--ok)}
@@ -258,6 +264,21 @@
 }
 .grev .moves .mp{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap}
 .gpartita.grev .underboard{margin-top:8px}
+/* Revisione: barra di valutazione verticale a sinistra della scacchiera, alta quanto la scacchiera;
+   comandi e grafico sotto restano allineati alla sola scacchiera */
+.gpartita.grev{--evw:18px;--evg:8px}
+.gpartita.grev .gwrap{gap:var(--evg);max-width:none}
+.gpartita.grev .evalbar{width:var(--evw);box-sizing:border-box}
+:root[data-coord="fuori"] .gpartita.grev .evalbar{margin-bottom:calc((100% - var(--evw) - var(--evg)) * .046)}
+@media (min-width:901px){
+  .gpartita.grev .lesson{grid-template-columns:calc(var(--bd) + var(--evw) + var(--evg)) minmax(0,1fr)}
+  .gpartita.grev .underboard,.gpartita.grev .rv-scrub{margin-left:calc(var(--evw) + var(--evg))}
+}
+@media (max-width:900px){
+  .gpartita.grev{--evw:16px;--evg:6px}
+  .gpartita.grev .gwrap{justify-content:center}
+  .gpartita.grev .lesson .gwrap .boardbox{flex:none;margin:0;width:min(calc(100% - var(--evw) - var(--evg)),max(270px,calc(100dvh - 470px)));max-width:none}
+}
 /* Revisione › Analizza un'altra partita: sito + nome, poi la finestra con le partite dell'account */
 .gioca.rev .g-acc{flex-wrap:nowrap;margin:0}
 .gioca.rev .g-acc select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 8px;flex:none}
