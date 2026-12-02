@@ -206,11 +206,58 @@ function consiglio(p, cat, indice) {
 const IC_AL={strategia:'piani'};
 /* nel pannellino al passaggio del mouse i nomi lunghi dei temi del Calcolo, accorciati: il titolo «Calcolo» sopra dice già di che si tratta */
 const CHIP={short:'Brevi',long:'Lunghe',veryLong:'Molto lunghe',master:'Da maestri',superGM:'Da campioni'}; /* icona della Biblioteca usata per ogni sezione dell'Allenamento */
+/* riquadro «Test d'ingresso»: livello e punti, barra verso il livello successivo, tre dati (test, punto forte,
+   da migliorare) e il tasto. Senza dati: «Da scoprire», la scala dei livelli vuota e che cosa è il test. */
+const SOGLIE = [400, 800, 1000, 1200, 1500, 1800, 2100];
+const giornoMese = t => new Date(t).toLocaleDateString('it', { day: 'numeric', month: 'short' }).replace('.', '');
+function testHtml(p, fatto, deb, temi) {
+  const r = Math.round(p.gen.r), haDati = !!(fatto || p.gen.n);
+  const riga = (k, v, cl = '') => `<div><dt>${k}</dt><dd${cl ? ` class="${cl}"` : ''}>${v}</dd></div>`;
+  const tema = x => `<a href="#allenamento/tema/${encodeURIComponent(x.tema)}">${esc(x.nome)}</a>`;
+  if (!haDati) return `<div class="al-card al-test at-nuovo">
+    <div class="at-testa"><h2>Test d’ingresso</h2></div>
+    <div class="at-liv"><b>Da scoprire</b><strong>?</strong></div>
+    <div class="at-scala"><span class="trk"><i style="width:0"></i></span><div class="at-capi"><span>${esc(nomeLivello(0))}</span><span>${esc(nomeLivello(6))}</span></div></div>
+    <dl class="at-dati">${riga('Puzzle', '12')}${riga('Durata', 'circa 10 minuti')}${riga('Temi', 'misti')}</dl>
+    <a class="btn pri" href="#allenamento/ingresso">Fai il test</a></div>`;
+  const n = livDi(r), lo = SOGLIE[n], hi = SOGLIE[n + 1];
+  const pct = hi ? Math.max(2, Math.min(100, Math.round((r - lo) / (hi - lo) * 100))) : 100;
+  const certi = deb.filter(x => x.n >= 5 && x.r != null);
+  const forte = certi.length > 1 ? certi.reduce((a, b) => b.dist < a.dist ? b : a) : null;
+  const debole = certi.length > 1 ? certi.reduce((a, b) => b.dist > a.dist ? b : a) : null;
+  const diff = fatto ? r - fatto.r : 0;
+  return `<div class="al-card al-test">
+    <div class="at-testa"><h2>Test d’ingresso</h2>${fatto ? `<small>${giornoMese(fatto.quando)}</small>` : ''}</div>
+    <div class="at-liv"><b>${esc(nomeLivello(n))}</b><strong>${r}<span>punti</span></strong></div>
+    <div class="at-scala"><span class="trk" role="img" aria-label="${hi ? `${hi - r} punti a ${nomeLivello(n + 1)}` : 'Livello più alto'}"><i style="width:${pct}%"></i></span>
+      <div class="at-capi">${hi ? `<span>${lo}</span><span><em>${esc(nomeLivello(n + 1))}</em> ${hi}</span>` : `<span>${lo}</span><span>livello più alto</span>`}</div></div>
+    <dl class="at-dati">${fatto ? riga('Dal test', (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff), diff > 0 ? 'su' : diff < 0 ? 'giu' : '') : riga('Puzzle fatti', p.gen.n)}${forte && forte !== debole ? riga('Punto forte', tema(forte)) : ''}${debole && debole.dist > 0 ? riga('Da migliorare', tema(debole)) : ''}</dl>
+    <div class="at-az"><a class="btn${fatto ? '' : ' pri'}" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a>${temi ? '<button type="button" class="btn at-temi" data-temi>I tuoi temi</button>' : ''}</div></div>`;
+}
+/* su PC «I tuoi temi» non sta più in fondo alla pagina (Allenati entra in una schermata): si apre in una finestra
+   sopra la pagina, come il puzzle del giorno. Si chiude con la X, Esc, toccando fuori o cambiando pagina */
+function apriTemi(barre) {
+  const prima = document.activeElement, ov = document.createElement('div');
+  ov.className = 'pzg-ov';
+  ov.innerHTML = `<div class="pzg-fin at-fin" role="dialog" aria-modal="true" aria-labelledby="atT">
+    <div class="pzg-testa"><h2 id="atT">I tuoi temi</h2>
+    <button type="button" class="pzg-x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="at-fin-c">${barre}</div></div>`;
+  document.body.appendChild(ov);
+  const chiudi = () => {
+    ov.remove(); removeEventListener('hashchange', chiudi); removeEventListener('keydown', tasto, true);
+    if (prima && prima.isConnected) prima.focus({ preventScroll: true });
+  };
+  const tasto = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); chiudi(); } };
+  addEventListener('keydown', tasto, true); addEventListener('hashchange', chiudi);
+  ov.addEventListener('pointerdown', e => { if (e.target === ov) chiudi(); });
+  ov.querySelector('.pzg-x').onclick = chiudi;
+  ov.querySelector('.pzg-x').focus({ preventScroll: true });
+}
 async function riepilogo(main) {
   const p = leggiProfilo(), indice = await caricaIndice();
   if (!vivo(main)) return;
   const fatto = archivio.get('ingresso', null), conta = contaRipassi();
-  const r = Math.round(p.gen.r), haDati = fatto || p.gen.n;
   const oggiN = p.storia.filter(([t]) => new Date(t).toDateString() === new Date().toDateString()).length;
   const tile = c => {
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
@@ -239,10 +286,7 @@ async function riepilogo(main) {
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-dx">
         <div class="al-coppia al-su">
-          <div class="al-card al-test"><h2>Test d’ingresso</h2>
-            <div class="al-liv">${haDati ? `${pips(livDi(r))}<b>${esc(nomeLivello(livDi(r)))}</b><span>${r} punti</span>` : `${pips(0).replace(/ class="on"/g, '').replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"')}<b>Da scoprire</b><span>Dodici puzzle per trovare il tuo livello</span>`}</div>
-            ${fatto ? `<p class="al-note">Test del ${new Date(fatto.quando).toLocaleDateString('it', { day: 'numeric', month: 'numeric' })}: partivi da ${fatto.r}</p>` : ''}
-            <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
+          ${testHtml(p, fatto, deb, !!barre)}
           <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
         </div>
         <div class="al-mappa">
@@ -254,9 +298,10 @@ async function riepilogo(main) {
         <div class="al-coppia al-giu">${ESERCIZI.map(tile).join('')}</div>
       </div>
     </div>
-    ${barre ? `<div class="al-card"><h2>I tuoi temi</h2>${barre}</div>` : ''}
+    ${barre ? `<div class="al-card al-temi"><h2>I tuoi temi</h2>${barre}</div>` : ''}
   </section>`;
   collegaSfida(main, () => anteprimaEroe(main)); collegaFen(main);
+  const bt = main.querySelector('[data-temi]'); if (bt) bt.onclick = () => apriTemi(barre);
   anteprimaEroe(main);
   puzzleDelGiorno().then(g => {
     const a = main.querySelector('[data-giorno]');
