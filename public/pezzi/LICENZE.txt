@@ -26,4 +26,6 @@ Le trame delle scacchiere (public/scacchiere/) sono generate da strumenti/scacch
 Testi delle licenze: https://www.gnu.org/licenses/ , https://www.apache.org/licenses/LICENSE-2.0 ,
 https://opensource.org/license/mit , https://creativecommons.org/publicdomain/zero/1.0/ ,
 https://creativecommons.org/licenses/by/4.0/
-I file dei set presi da lichess non sono stati modificati (i set «calcio» riprendono il Cavallo Classico).
+I file dei set presi da lichess non sono stati ridisegnati (i set «calcio» riprendono il Cavallo Classico).
+Unica modifica, 02/12/2026: il riquadro di vista (viewBox) dei Pedoni di pixel, pirouetti e fantasy, per allinearli
+alla base degli altri pezzi, e dei pezzi neri di mpchess, per portarli alla stessa grandezza dei bianchi.

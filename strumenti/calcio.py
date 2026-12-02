@@ -125,14 +125,14 @@ def testa(t, c, lin):
         return (f'<path d="M17.6 22q-1.5-8 4.9-13.6 6.4 5.6 4.9 13.6z" {k}/><circle cx="22.5" cy="6.9" r="1.6" {k0} stroke-width="1.2"/>'
                 f'<path d="M24.6 11.6l-3.6 4.4" stroke="{lin}" stroke-width="1.5" stroke-linecap="round"/>')
     if t == "P":  # testa tonda con gli occhi
-        return (f'<circle cx="22.5" cy="16.2" r="6.2" {k}/>'
-                f'<g fill="#fff" stroke="{lin}" stroke-width=".6"><circle cx="20.3" cy="16" r="1.5"/><circle cx="24.7" cy="16" r="1.5"/></g>'
-                f'<g fill="#151515"><circle cx="19.9" cy="15.6" r=".78"/><circle cx="24.3" cy="15.6" r=".78"/></g>')
+        return (f'<circle cx="22.5" cy="19.6" r="5.8" {k}/>'
+                f'<g fill="#fff" stroke="{lin}" stroke-width=".6"><circle cx="20.4" cy="19.4" r="1.45"/><circle cx="24.6" cy="19.4" r="1.45"/></g>'
+                f'<g fill="#151515"><circle cx="20" cy="19" r=".75"/><circle cx="24.2" cy="19" r=".75"/></g>')
     return ""
 
 
 # (spalle, vita) del busto; il collo parte da y 23 (Pedone 23.6)
-BUSTI = {"K": (9, 6.6), "Q": (8.7, 6.4), "R": (8.7, 6.8), "B": (8, 6), "P": (7.4, 5.6)}
+BUSTI = {"K": (9, 6.6), "Q": (8.7, 6.4), "R": (8.7, 6.8), "B": (8, 6), "P": (6.8, 5.2)}
 
 
 def figura(t, kit, col):
@@ -140,7 +140,7 @@ def figura(t, kit, col):
     fondo, righe, lr, rif, lin = kit
     c = TESTE[col]
     cx = 22.5
-    T = 23.6 if t == "P" else 23
+    T = 26.4 if t == "P" else 23
     S, W = BUSTI[t]
     H = 37  # orlo della maglia
     busto = (f"M{cx - 2.8} {T}Q{cx - S + .6} {T - .1} {cx - S} {T + 3.2}L{cx - S + .5} {T + 8.6}Q{cx - W + .2} {H - 4} {cx - W - 1.2} {H}"
@@ -151,7 +151,8 @@ def figura(t, kit, col):
          '<stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>']
     # base: anello e zoccolo
     h.append(f'<path d="M{cx - W - 1.6} {H - .4}h{2 * W + 3.2}l.9 2.2H{cx - W - 2.5}z" fill="{c}" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"/>')
-    h.append(f'<path d="M11.4 39.4h22.2q1.9 0 1.9 1.7v1.5H9.5v-1.5q0-1.7 1.9-1.7z" fill="{c}" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"/>')
+    zb = 9.2 if t == "P" else 11.1  # il Pedone ha lo zoccolo più stretto
+    h.append(f'<path d="M{cx - zb} 39.4h{2 * zb}q1.9 0 1.9 1.7v1.5H{cx - zb - 1.9}v-1.5q0-1.7 1.9-1.7z" fill="{c}" stroke="{lin}" stroke-width="1.6" stroke-linejoin="round"/>')
     # collo
     h.append(f'<rect x="{cx - 2.3}" y="{T - 3}" width="4.6" height="4.4" fill="{c}" stroke="{lin}" stroke-width="1.6"/>')
     # busto: maglia
@@ -201,5 +202,5 @@ for sq, lati in SQUADRE.items():
     os.makedirs(os.path.join(OUT, sq), exist_ok=True)
     for col, kit in zip("wb", lati):
         for t in "KQRBNP":
-            open(os.path.join(OUT, sq, f"{col}{t}.svg"), "w").write(classico(t, kit, col) if t == "N" else figura(t, kit, col))
+            open(os.path.join(OUT, sq, f"{col}{t}.svg"), "w").write(classico(t, kit, col).replace('viewBox="0 0 45 45"', 'viewBox="0 -2.7 45 45"', 1) if t == "N" else figura(t, kit, col))
 print("ok")
