@@ -44,7 +44,7 @@ export function setPezzi(){if(corrente===null)corrente=leggi();return corrente}
 export function rileggiPezzi(){corrente=null;return setPezzi()}
 
 /** Indirizzo dell'immagine del pezzo: colore 'w'|'b', tipo 'k'|'q'|'r'|'b'|'n'|'p' (come in chess.js).
-    Senza «set» usa quello scelto in Profilo › Impostazioni › Scacchiera e pezzi. */
+    Senza «set» usa quello scelto in Impostazioni › Aspetto. */
 export const pezzoUrl=(colore,tipo,set=setPezzi())=>{
   const k=colore+tipo.toUpperCase();
   return set==="cburnett"||!ESISTE.has(set)?CLASSICO[k]:`pezzi/${set}/${k}.${MATERIALI.has(set)?"webp":"svg"}`;

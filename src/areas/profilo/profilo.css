@@ -268,3 +268,8 @@
   .as-opz .as-o:hover:not([aria-checked="true"]) :is(svg,.as-tw,.as-pp){outline-color:var(--line)}
   .as-opz .as-o:hover>span:last-child{text-decoration:underline;text-underline-offset:3px}
 }
+/* Aspetto (02/12): le coordinate stanno sotto la scacchiera d'esempio, larghe quanto lei */
+.im .as-prev .pf-seg{width:100%;max-width:340px;margin:0 auto}
+.im .as-prev .as-b{margin-bottom:0}
+@media (max-width:520px){.im .as-prev .pf-seg{max-width:240px}.im .as-prev .pf-seg button{padding:4px 0}}
+@media (min-width:1100px){.im .as-prev .pf-seg{max-width:none}}

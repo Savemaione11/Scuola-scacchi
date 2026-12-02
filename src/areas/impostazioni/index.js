@@ -25,7 +25,10 @@ export function mount(e,ctx){
     disegna("salvataggi");
     return;
   }
-  disegna(sub.split("/")[0]);
+  /* il gruppo «Scacchiera e pezzi» ora si chiama Aspetto (02/12/2026): il vecchio indirizzo porta lì */
+  let g=sub.split("/")[0];
+  if(g==="scacchiera"){g="aspetto";history.replaceState(null,"","#impostazioni/aspetto")}
+  disegna(g);
   try{if(sessionStorage.getItem("profilo.caricato")){sessionStorage.removeItem("profilo.caricato");avviso("Progressi caricati su questo dispositivo.")}}catch(x){}
 }
 export function unmount(){vivo=false;el=null;smontaGruppi()}
