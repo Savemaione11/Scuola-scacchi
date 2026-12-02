@@ -201,8 +201,8 @@ function consiglio(p, cat, indice) {
 }
 
 /* ---------- pagina «Allenati»: Allenamento e Puzzle insieme ----------
-   in cima i tuoi errori e il ripasso, poi tutti i temi su misura (con puzzle del giorno e test d'ingresso),
-   poi le sei sezioni per argomento con il numero di puzzle di ognuna, infine i tuoi temi. */
+   a sinistra il blocco «Tutti i temi» con la scacchiera; a destra, dall'alto: test d'ingresso (col livello attuale)
+   e puzzle del giorno, poi le sei sezioni per fase della partita, in fondo i tuoi errori e il ripasso; sotto, i tuoi temi. */
 const IC_AL={strategia:'piani'};
 /* nel pannellino al passaggio del mouse i nomi lunghi dei temi del Calcolo, accorciati: il titolo «Calcolo» sopra dice già di che si tratta */
 const CHIP={short:'Brevi',long:'Lunghe',veryLong:'Molto lunghe',master:'Da maestri',superGM:'Da campioni'}; /* icona della Biblioteca usata per ogni sezione dell'Allenamento */
@@ -228,7 +228,6 @@ async function riepilogo(main) {
   main.innerHTML = `<section class="al-wrap">
     <div class="al-hero"><h1>Allenati</h1>
       <div class="al-numeri">
-        ${haDati ? `<div><b>${pips(livDi(r))}</b><span>${esc(nomeLivello(livDi(r)))} · ${r} punti</span></div>` : ''}
         <div><b>${oggiN}</b><span>puzzle oggi</span></div>
         <a href="#allenamento/ripasso"><b>${conta.tot}</b><span>da ripassare</span></a>
       </div></div>
@@ -239,19 +238,20 @@ async function riepilogo(main) {
         <h2>Tutti i temi</h2>
         <div class="al-big-az">${sfidaHtml()}<a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-dx">
-        <div class="al-coppia">${ESERCIZI.map(tile).join('')}</div>
-        <div class="al-coppia">
-          <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
-            ${fatto ? `<p class="al-note">Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.</p>` : ''}</div>
+        <div class="al-coppia al-su">
+          <div class="al-card al-test"><h2>Test d’ingresso</h2>
+            <div class="al-liv">${haDati ? `${pips(livDi(r))}<b>${esc(nomeLivello(livDi(r)))}</b><span>${r} punti</span>` : `${pips(0).replace(/ class="on"/g, '').replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"')}<b>Da scoprire</b><span>Dodici puzzle per trovare il tuo livello</span>`}</div>
+            ${fatto ? `<p class="al-note">Test del ${new Date(fatto.quando).toLocaleDateString('it', { day: 'numeric', month: 'numeric' })}: partivi da ${fatto.r}</p>` : ''}
             <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
           <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
         </div>
         <div class="al-mappa">
           <div class="al-fasi"><span class="al-fase">Le fasi della partita</span>
-            <div class="al-riga">${fase('aperture')}<i class="al-freccia" aria-hidden="true"></i>${fase('strategia')}<i class="al-freccia" aria-hidden="true"></i>${fase('finali')}</div></div>
+            <div class="al-riga">${fase('aperture')}${fase('strategia')}${fase('finali')}</div></div>
           <div class="al-fasi"><span class="al-fase">In ogni fase</span>
             <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
         </div>
+        <div class="al-coppia al-giu">${ESERCIZI.map(tile).join('')}</div>
       </div>
     </div>
     ${barre ? `<div class="al-card"><h2>I tuoi temi</h2>${barre}</div>` : ''}
