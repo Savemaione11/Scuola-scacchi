@@ -1,0 +1,34 @@
+/* ================= Stati dei comandi: passaggio del mouse, tastiera, voce attiva (02/12) =================
+   Saverio: «quando passo il mouse su alcuni riquadri blu diventano bianchi e non si legge più nulla», in chiaro e in scuro.
+   Regola: ciò che è blu pieno RESTA blu pieno al passaggio (solo un po' più scuro, --accent-su) e il testo resta --accent-fg.
+   Il prefisso «html body» vince le regole :hover con !important di tema.css (a.sc-next:hover, .sidenav a.on:hover). */
+
+/* blocchi blu della pagina e voce attiva del menu */
+html body :is(a.sc-next,.og-ora,.al-big-c):hover,
+html body .sidebar :is(a.on,a[aria-current="page"]):hover{background:var(--accent-su)!important;color:var(--accent-fg)!important;border-color:transparent!important}
+html body :is(a.sc-next,.og-ora,.al-big-c):hover :is(h2,p,span:not(.lz-n):not(.lz-n *):not(.btn),small,b,.muted),
+html body .sidebar :is(a.on,a[aria-current="page"]):hover *{color:var(--accent-fg)!important}
+/* tasti blu pieni: al passaggio solo più scuri */
+html body .btn.pri:not(:disabled):hover{background:var(--accent-su)!important;color:var(--accent-fg)!important}
+/* il tasto bianco dentro un blocco blu resta bianco con testo blu */
+html body :is(.og-ora,.al-big-c,.sc-next) .btn.pri:not(:disabled):hover,html body a.sc-next:hover .btn.pri{background:color-mix(in srgb,var(--accent-fg) 90%,var(--accent-pieno))!important;color:var(--accent-giu)!important}
+/* tastiera: anello visibile sui blocchi blu */
+html body :is(a.sc-next,.og-ora a,.al-big-c button,.sidebar a.on):focus-visible{outline:2px solid var(--fg)!important;outline-offset:2px}
+
+/* ================= Icone del menu nel colore della loro sezione =================
+   Come l'icona accanto al titolo della pagina (Scuola blu, Allenati arancione, ...). Su PC la voce attiva è blu piena: lì l'icona è bianca. Sul telefono la voce attiva ha il fondo chiaro: l'icona tiene il suo colore. */
+html body .sidebar a[data-area]:not(.on) .ni,html body :is(.bottomnav,.bn-foglio) a[data-area] .ni{color:var(--ic-sez)!important;opacity:1}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area]{--ic-sez:currentColor}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area=home]{--ic-sez:var(--a-home)}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area=gioca]{--ic-sez:var(--a-gioca)}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area=revisione]{--ic-sez:var(--a-revisione)}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area=scuola]{--ic-sez:var(--a-scuola)}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area=allenamento]{--ic-sez:var(--a-allenamento)}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area=biblioteca]{--ic-sez:var(--a-biblioteca)}
+html body :is(.sidebar,.bottomnav,.bn-foglio) a[data-area=profilo]{--ic-sez:var(--a-profilo)}
+html body :is(.sidebar,.bn-foglio) .imp-l:not(.on)>svg{color:var(--a-impostazioni)}
+html body .h1-ic[data-area=impostazioni]{color:var(--a-impostazioni)}
+html body .h1-ic[data-area=home]{color:var(--a-home)}
+
+/* contrasti in scuro: la scritta «tocca a te» della mappa della Scuola prende il colore del capitolo schiarito */
+html[data-scuro] body .nd-t small{color:color-mix(in srgb,var(--pc) 45%,var(--fg))}

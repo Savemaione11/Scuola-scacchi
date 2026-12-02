@@ -36,10 +36,11 @@ function testa(){
   const bits=[];
   if(s.n)bits.push(`<span class="pf-fire"><span data-conta>${s.n}</span> ${s.n===1?"giorno":"giorni"} di fila</span>`);
   if(s.dal)bits.push(`con noi dal ${dataIt(new Date(s.dal))}`);
-  return `<div class="pf-head">
+  return `<h1 class="pf-tit">Profilo</h1>
+  <div class="pf-head">
     <a class="pf-avl" href="#profilo/nome" aria-label="Cambia l'immagine del profilo" id="pfAv">${A.avatarHtml("pf-av")}</a>
     <div class="pf-who">
-      <h1 id="pfNome">${nome?esc(nome):"Il tuo profilo"}</h1>
+      <h2 id="pfNome" class="pf-nome">${nome?esc(nome):"Il tuo profilo"}</h2>
       ${bits.length?`<p class="pf-meta">${bits.join(" · ")}</p>`:""}
       <a class="pf-lnk pf-edit" href="#profilo/nome">${nome?"Cambia nome o immagine":"Scegli nome e immagine"}</a></div>
   </div>`;
