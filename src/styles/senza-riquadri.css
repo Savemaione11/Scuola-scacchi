@@ -271,7 +271,8 @@ html body .gioca>.g-modo{display:none}
   html body .gioca #nuova .g-colpart .riga{margin-bottom:0}
   html body .gioca #amico .a-codice{margin:0}
 }
-@media (max-width:640px){
-  html body:not(.focus) .gioca :is(#nuova,#amico)>.actions{position:fixed;left:var(--g-lato,16px);right:var(--g-lato,16px);bottom:calc(64px + env(safe-area-inset-bottom));margin:0;padding:8px 0;background:var(--bg)}
-  html body:not(.focus) .gioca :is(#nuova,#amico){padding-bottom:58px!important}
+/* il tasto principale resta subito sotto i campi (Saverio: «sono finiti giù a tutto»), alla stessa altezza
+   nelle due voci: sotto il codice si lascia lo spazio della riga di descrizione dell'avversario */
+@media (max-width:860px){
+  html body .gioca #amico .a-codice{margin-bottom:31px!important}
 }
