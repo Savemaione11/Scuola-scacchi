@@ -42,7 +42,9 @@ a{color:var(--accent)}
 .sq{position:relative;display:grid;place-items:center;font-size:10.5cqw;line-height:1;border:0;padding:0;cursor:default}
 .sq.l{background:var(--sq-light)}
 .sq.d{background:var(--sq-dark)}
-.sq.l,.sq.d{background-image:var(--sq-tex,none)}
+/* trama del materiale (Profilo › Aspetto): un'immagine grande quanto la scacchiera, ogni casa ne mostra il suo pezzo */
+.sq.l,.sq.d{background-size:800% 800%;background-position:calc(var(--x,0)*100%/7) calc(var(--y,0)*100%/7)}
+.sq.l{background-image:var(--sq-img-l,none)} .sq.d{background-image:var(--sq-img-d,none)}
 .sq.last::before,.sq.hl::before,.sq.sel::before{content:"";position:absolute;inset:0}
 .sq.last::before{background:var(--sq-last)} .sq.hl::before{background:var(--sq-hl)} .sq.sel::before{background:var(--sq-sel);opacity:.7}
 .sq.can{cursor:pointer}

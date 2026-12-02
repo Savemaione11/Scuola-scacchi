@@ -7,20 +7,27 @@ import bK from "../assets/pezzi/bK.svg";import bQ from "../assets/pezzi/bQ.svg";
 import bB from "../assets/pezzi/bB.svg";import bN from "../assets/pezzi/bN.svg";import bP from "../assets/pezzi/bP.svg";
 const CLASSICO={wK,wQ,wR,wB,wN,wP,bK,bQ,bR,bB,bN,bP};
 
-/* [id, nome nell'app, autore, licenza] */
+/* [id, nome nell'app, autore, licenza, gruppo]. I set «di materiale» sono le sagome del Classico riempite
+   con trame di legno, avorio, marmo, metallo e vetro (strumenti/pezzi-materiali.py). */
+const SAGOME="Colin M.L. Burnett (sagome), trame disegnate per Chess.o";
 export const SET_PEZZI=[
-  ["cburnett","Classico","Colin M.L. Burnett","GPL v2+"],
-  ["merida","Merida","Armando Hernandez Marroquin","GPL v2+"],
-  ["mpchess","Moderno","Maxime Chupin","GPL v3+"],
-  ["chessnut","Nitido","Alexis Luengas","Apache 2.0"],
-  ["celtic","Celtico","Maurizio Monge","MIT"],
-  ["fantasy","Fantasia","Maurizio Monge","MIT"],
-  ["spatial","Cristallo","Maurizio Monge","MIT"],
-  ["pirouetti","Slanciato","pirouetti","AGPL v3+"],
-  ["rhosgfx","Rame","RhosGFX","CC0"],
-  ["firi","Oriente","James Faure","CC BY 4.0"],
-  ["pixel","Pixel","therealqtpi","AGPL v3+"],
-  ["letter","Lettere","usolando","AGPL v3+"],
+  ["legno","Legno","Bosso e palissandro: "+SAGOME,"GPL v2+","Materiali"],
+  ["avorio","Avorio ed ebano",SAGOME,"GPL v2+","Materiali"],
+  ["marmo","Marmo",SAGOME,"GPL v2+","Materiali"],
+  ["metallo","Argento e bronzo",SAGOME,"GPL v2+","Materiali"],
+  ["vetro","Vetro",SAGOME,"GPL v2+","Materiali"],
+  ["rhosgfx","Terracotta","RhosGFX","CC0","Materiali"],
+  ["firi","Oro e argento","James Faure","CC BY 4.0","Materiali"],
+  ["cburnett","Classico","Colin M.L. Burnett","GPL v2+","Disegnati"],
+  ["merida","Merida","Armando Hernandez Marroquin","GPL v2+","Disegnati"],
+  ["mpchess","Moderno","Maxime Chupin","GPL v3+","Disegnati"],
+  ["chessnut","Nitido","Alexis Luengas","Apache 2.0","Disegnati"],
+  ["celtic","Celtico","Maurizio Monge","MIT","Disegnati"],
+  ["fantasy","Fantasia","Maurizio Monge","MIT","Disegnati"],
+  ["spatial","Acciaio","Maurizio Monge","MIT","Disegnati"],
+  ["pirouetti","Slanciato","pirouetti","AGPL v3+","Disegnati"],
+  ["pixel","Pixel","therealqtpi","AGPL v3+","Disegnati"],
+  ["letter","Lettere","usolando","AGPL v3+","Disegnati"],
 ];
 const ESISTE=new Set(SET_PEZZI.map(s=>s[0]));
 const CHIAVE="profilo.pezzi";

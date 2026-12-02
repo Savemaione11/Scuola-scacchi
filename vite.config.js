@@ -24,7 +24,7 @@ function offline(){
         const b=readFileSync(p);
         file[r]={h:createHash("sha1").update(b).digest("hex").slice(0,12),b:b.length};
       }
-      const extra=r=>r.startsWith("pezzi/")||r.startsWith("dati/gioca/maia/")||(r.startsWith("dati/allenamento/puzzle/")&&!r.endsWith("indice.json"))
+      const extra=r=>r.startsWith("pezzi/")||(r.startsWith("scacchiere/")&&!r.startsWith("scacchiere/acero-"))||r.startsWith("dati/gioca/maia/")||(r.startsWith("dati/allenamento/puzzle/")&&!r.endsWith("indice.json"))
         ||(/\.woff2$/.test(r)&&!/-latin-(wght|opsz)-normal/.test(r));
       const nucleo=Object.keys(file).filter(r=>!extra(r)).sort();
       const versione=createHash("sha1").update(JSON.stringify(file)).digest("hex").slice(0,10);

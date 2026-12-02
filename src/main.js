@@ -13,6 +13,7 @@ import * as biblioteca from "./areas/biblioteca/index.js";
 import * as puzzle from "./areas/puzzle/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import "./styles/tema.css";
+import "./styles/scuro.css";
 import {img3d,ICONE_3D,icoLinea,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {apertura} from "./core/apertura.js";
@@ -24,10 +25,12 @@ import {benvenuto} from "./core/benvenuto.js";
 import {store} from "./core/store.js";
 import {applicaTesto} from "./core/testo.js";
 import {applicaAspetto} from "./core/aspetto.js";
+import {applicaScuro,scambiaTema,tastoHtml} from "./core/scuro.js";
 import {avviaRicerca} from "./core/ricerca.js";
 import {avviaMovimento} from "./core/movimento.js";
 
 applicaTesto();
+applicaScuro();
 applicaAspetto();
 
 /* Scorciatoia sempre visibile nella barra laterale (PC): la prossima lezione, da qualunque pagina. */
@@ -70,7 +73,9 @@ const PUNTI=`<span class="ni"><svg class="ico" viewBox="0 0 24 24" width="20" he
 const bn=document.querySelector("#bottomnav");
 bn.innerHTML=IN_BASSO.map(id=>voce(NAV.find(n=>n.id===id),true)).join("")+
   `<button type="button" class="bn-altro" aria-expanded="false" aria-controls="bn-foglio">${PUNTI}<span>Altro</span></button>`;
-bn.insertAdjacentHTML("afterend",`<div id="bn-foglio" class="bn-foglio" hidden>${IN_ALTRO.map(n=>voce(n,false)).join("")}<button type="button" class="rc-apri">${LENTE}<span>Cerca</span></button></div>`);
+bn.insertAdjacentHTML("afterend",`<div id="bn-foglio" class="bn-foglio" hidden>${IN_ALTRO.map(n=>voce(n,false)).join("")}<button type="button" class="rc-apri">${LENTE}<span>Cerca</span></button><button type="button" class="scuro-t">${tastoHtml()}</button></div>`);
+document.querySelector(".sidebar").insertAdjacentHTML("beforeend",`<button type="button" class="scuro-t">${tastoHtml()}</button>`);
+document.addEventListener("click",e=>{if(e.target.closest(".scuro-t"))scambiaTema()});
 const bnAltro=bn.querySelector(".bn-altro"),bnFoglio=document.querySelector("#bn-foglio");
 const chiudiAltro=()=>{bnFoglio.hidden=true;bnAltro.setAttribute("aria-expanded","false")};
 bnAltro.addEventListener("click",e=>{e.stopPropagation();const apri=bnFoglio.hidden;bnFoglio.hidden=!apri;bnAltro.setAttribute("aria-expanded",String(apri))});
@@ -172,7 +177,7 @@ avviaRicerca();
 avviaMovimento(app);
 avviaOffline(avviso);
 /* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
-avviaSinc((chiavi,motivo)=>{applicaAspetto();avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
+avviaSinc((chiavi,motivo)=>{applicaScuro();applicaAspetto();avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
 window.addEventListener("hashchange",route);
 {const mk=document.querySelector(".brand .mk");if(mk)mk.innerHTML=logoSvg();}
 apertura();
