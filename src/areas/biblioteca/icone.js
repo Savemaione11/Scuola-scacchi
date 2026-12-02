@@ -22,13 +22,14 @@ const FIG={
   salvati:'<path d="M13 7h19v32l-9.5-8-9.5 8z"/><path d="M17.5 13h10M17.5 18h10" fill="none"/>',
   errori:'<circle cx="22.5" cy="22.5" r="14"/><path d="M16.5 16.5l12 12M28.5 16.5l-12 12" fill="none" stroke-width="2.6"/>',
   ripasso:'<path d="M33.5 17.5a12 12 0 0 0-21.5-.5" fill="none" stroke-width="2.6"/><path d="M11.5 27.5a12 12 0 0 0 21.5.5" fill="none" stroke-width="2.6"/><path d="M10.5 10.5v7h7" fill="none" stroke-width="2.6"/><path d="M34.5 34.5v-7h-7" fill="none" stroke-width="2.6"/>',
+  preferiti:'<path d="M22.5 7l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3-9.3-4.9-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z"/>',
   maestri:'<path d="M14 10H8c0 6 2 10 7 11M31 10h6c0 6-2 10-7 11" fill="none"/><path d="M14 7.500h17V17c0 6-4 10-8.5 10S14 23 14 17z"/><path d="M20.5 27h4v6h-4z"/><path d="M15 33h15v5.500H15z"/>'
 };
 const ORD=Object.keys(FIG);
 /* colori delle icone: toni pieni e caldi, uno per argomento, ripresi anche in Allenamento */
 export const COLORE={fondamenti:"#4f8a3c",aperture:"#1c5c9c",tattica:"#b5523b",matti:"#b8862b",calcolo:"#2f7d7a",pedoni:"#6b7b3a",
   case:"#c9692c",pezzi:"#4d6b7a",centro:"#8a5a3c",piani:"#7a4f86",attacco:"#c2412f",finali:"#3f7a4f",composizione:"#5b5f9a",
-  storia:"#9a6a2e",mente:"#3d6f8f",salvati:"#76573a",maestri:"#b8862b",errori:"#c9692c",ripasso:"#4d6b7a"};
+  storia:"#9a6a2e",mente:"#3d6f8f",salvati:"#76573a",preferiti:"#1c5c9c",maestri:"#b8862b",errori:"#c9692c",ripasso:"#4d6b7a"};
 export function iconaSezione(id){
   const k=FIG[id]?id:"fondamenti",f=FIG[k];
   const fig=f[0]==="@"?`<image href="${pezzoUrl(f[1],f[2])}" x="1.5" y="1.5" width="42" height="42"/>`

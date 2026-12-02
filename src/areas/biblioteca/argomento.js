@@ -14,6 +14,7 @@ import {studiato,salvato,alterna,visto} from "./dati.js";
 import {anima,svgPosizione} from "./mini.js";
 import {blocchi,leggiDiagramma} from "./testo.js";
 import {percorsiDi} from "./percorsi.js";
+import {schedaDi,htmlInPratica,collegaInPratica,linkEsplora} from "./apertura.js";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const unitaDi=a=>{const u=TUTTE.find(x=>x.id===a.id||x.nome===a.unita||x.nome===a.titolo);return u&&disponibile(u.id)?u:null};
@@ -109,6 +110,10 @@ export async function paginaArgomento(el,a,D,dove){
   const tema=a.temi.find(t=>!["middlegame","opening"].includes(t))||((pv.pos?.length||pv.lic?.length)?(a.id==="patta"?"stalemate":"mateIn1"):undefined);
   const B=blocchi(a.spiegazione),dia=B.filter(b=>b.t==="dia").map(b=>b.x);
   const titoli=B.map((b,i)=>b.t==="h"?[titoloId(b.x,i),b.x]:null).filter(Boolean);
+  /* voce su un'apertura: in fondo «In pratica» (perché, forza/debolezze, linee da esplorare o mettere nei preferiti) */
+  const ap=a.apertura?await schedaDi(a.apertura):{s:null};
+  if(!el.isConnected)return ()=>{};
+  if(ap.s)titoli.push(["in-pratica","In pratica"]);
   /* se i titoli hanno già il loro numero («1. Valutare») si usa quello e gli altri restano senza: niente «2. 1.» */
   const propri=titoli.some(([,t])=>/^\d+\.\s/.test(t));
 
@@ -124,11 +129,12 @@ export async function paginaArgomento(el,a,D,dove){
       ${titoli.length>=2?`<nav class="bk-toc" aria-label="Indice della voce"><b>Indice</b><ol>${titoli.map(([id,t],i)=>{const n=propri?(t.match(/^(\d+)\.\s+/)||[])[1]:String(i+1),tt=propri?t.replace(/^\d+\.\s+/,""):t;
         return `<li><a href="#biblioteca/a/${a.id}/${id}" data-to="${id}"><span class="bk-tn${n?"":" vuoto"}" aria-hidden="true">${n||""}</span>${esc(tt)}</a></li>`}).join("")}</ol></nav>`:""}
       ${B.length?htmlTesto(B):`<p class="muted">La spiegazione di questo argomento è in preparazione. Intanto puoi partire dagli esempi e dagli argomenti collegati.</p>`}
+      ${ap.s?htmlInPratica(ap.s,ap.tutte):""}
     </div>
     <aside class="bk-lab" id="lab" aria-label="Esercizi ed esempi"></aside>
     ${percorsiDi(a.id).map(p=>{const k=p.voci.indexOf(a.id),nx=D.per[p.voci[k+1]];return `<div class="bk-links bk-perc"><h2 class="bk-h2">Percorso «${esc(p.titolo)}»</h2><div class="bk-go">${nx?`<a class="bk-act" href="#biblioteca/a/${nx.id}"><i aria-hidden="true">›</i><b>Prossima: ${esc(nx.titolo)}</b><small>Voce ${k+2} di ${p.voci.length}</small></a>`:`<p class="muted">Ultima voce del percorso: l'hai completato.</p>`}</div></div>`}).join("")}
-    ${u||tema||a.apertura?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
-       ${a.apertura?`<a class="bk-act" href="#aperture/scheda/${encodeURIComponent(a.apertura)}"><i aria-hidden="true">📖</i><b>Apri la scheda</b><small>Linee, varianti e preferiti nell'Allenamento</small></a>`:""}
+    ${u||tema||ap.s?`<div class="bk-links"><h2 class="bk-h2">Mettilo in pratica</h2><div class="bk-go">
+       ${ap.s?`<a class="bk-act" href="${linkEsplora(ap.s.m)}"><i aria-hidden="true">🌳</i><b>Esplora l'apertura</b><small>Mossa per mossa sulla scacchiera, nell'Allenamento</small></a><a class="bk-act" href="#biblioteca/preferiti"><i aria-hidden="true">⭐</i><b>Le tue aperture preferite</b><small>Le linee salvate e il ripasso</small></a>`:""}
        ${u?`<a class="bk-act" href="#scuola/${u.id}"><i aria-hidden="true">🎓</i><b>Fai la lezione</b><small>Dieci passi guidati nella Scuola</small></a>`:""}
        ${tema?`<a class="bk-act" href="#allenamento/tema/${encodeURIComponent(tema)}"><i aria-hidden="true">🧩</i><b>Esercizi sul tema</b><small>Puzzle: ${esc(NOMI_TEMA[tema]||tema)}</small></a>`:""}
       </div></div>`:""}
@@ -140,6 +146,7 @@ export async function paginaArgomento(el,a,D,dove){
     try{history.replaceState(null,"","#biblioteca/a/"+a.id+"/"+x.dataset.to)}catch(er){}
     el.querySelector("#"+CSS.escape(x.dataset.to))?.scrollIntoView({behavior:"smooth",block:"start"})});
   if(dove)setTimeout(()=>{const h=el.querySelector("#"+CSS.escape(dove));if(h)h.scrollIntoView({block:"start"})},80);
+  if(ap.s)collegaInPratica(el,ap.s);
   $("#studiato").onclick=e=>{const on=alterna("studiati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Studiato":"Segna come studiato";if(on)avviso("Segnato come studiato")};
   $("#salva").onclick=e=>{const on=alterna("salvati",a.id);e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Salvato":"Salva per dopo"};
 

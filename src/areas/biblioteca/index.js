@@ -3,8 +3,10 @@
    #biblioteca/s/<sez>    una sezione
    #biblioteca/a/<id>     pagina di un argomento
    #biblioteca/salvati    argomenti salvati, visti e studiati
+   #biblioteca/preferiti  le aperture preferite (linee da sapere a memoria); il ripasso è in #aperture/ripasso
    #biblioteca/partite/…  ultima sezione: le partite dei maestri (codice in ../partite/) */
 import {iconaSezione} from "./icone.js";
+import {store} from "../../core/store.js";
 import {LENTE} from "../../core/icons.js";
 import {nomeLivello,pips} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
@@ -16,6 +18,7 @@ import {svgPosizione} from "./mini.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
 import * as partite from "../partite/index.js";
+import {montaPreferiti} from "../aperture/index.js";
 
 let pulizia=[];
 const pulisci=f=>pulizia.push(f);
@@ -33,6 +36,7 @@ export async function mount(el,ctx){
   if(pagina==="a"&&D.per[id]&&trovaSezione(D.per[id].sez))return pulisci(await paginaArgomento(el,D.per[id],D,dove));
   if(pagina==="s"&&trovaSezione(id))return sezione(el,D,trovaSezione(id));
   if(pagina==="salvati")return miei(el,D);
+  if(pagina==="preferiti")return preferiti(el,D);
   panoramica(el,D);
 }
 let conPartite=false;
@@ -49,6 +53,7 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
   const side=`<nav class="bk-side" aria-label="Sezioni della biblioteca">
      ${voce("#biblioteca","🏠","Panoramica",null,attivo==="home")}
      ${voce("#biblioteca/salvati","🔖","I miei argomenti",salvati().length||null,attivo==="salvati")}
+     ${voce("#biblioteca/preferiti","⭐","Aperture preferite",lineePreferite()||null,attivo==="preferiti")}
      <p class="bk-sg">Argomenti</p>
      ${SEZIONI.map(s=>voce("#biblioteca/s/"+s.id,s.emoji,s.nome,conta(D,s),attivo===s.id,s.c)).join("")}
      <p class="bk-sg">Partite</p>
@@ -71,7 +76,7 @@ function panoramica(el,D){
     <button type="button" class="rc-apri ix-cerca">${LENTE}<span>Cerca o fai una domanda</span></button>
     <p class="ix-conta">${D.A.length} argomenti in ${SEZIONI.length} sezioni, più ${D.partite.length} partite dei maestri${st.length?` · ${st.length} studiati`:""}</p>
    </header>
-   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/partite">${iconaSezione("maestri")}<span>Partite dei maestri</span></a><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a></nav>
+   <nav class="ix-rapidi" aria-label="Scorciatoie"><a href="#biblioteca/partite">${iconaSezione("maestri")}<span>Partite dei maestri</span></a><a href="#biblioteca/salvati">${iconaSezione("salvati")}<span>I miei argomenti</span></a><a href="#biblioteca/preferiti">${iconaSezione("preferiti")}<span>Aperture preferite</span></a></nav>
    <div id="scaffali" class="ix">
     <a class="ix-ev" href="#biblioteca/a/${ev.id}">
      ${diaE?`<div class="ix-evb" aria-hidden="true">${svgPosizione(diaE.fen,null,diaE.lato)}</div>`:""}
@@ -87,6 +92,7 @@ function panoramica(el,D){
      ${SEZIONI.map(s=>{const n=conta(D,s),f=fatti(D,s);return riga("#biblioteca/s/"+s.id,s.nome,s.d,n,f?` <small>${f} studiati</small>`:"",iconaSezione(s.id))}).join("")}
      ${riga("#biblioteca/partite","Partite dei maestri","Le partite più belle, dai romantici a oggi, per epoca e per tema; puoi anche indovinare le mosse.",D.partite.length," <small>partite</small>",iconaSezione("maestri"))}
      ${riga("#biblioteca/salvati","I miei argomenti","Quelli salvati, visti di recente e studiati.",salvati().length||"","",iconaSezione("salvati"))}
+     ${riga("#biblioteca/preferiti","Aperture preferite","Le linee che vuoi sapere a memoria, con il ripasso mossa per mossa.",lineePreferite()||"",lineePreferite()?" <small>linee</small>":"",iconaSezione("preferiti"))}
     </nav>
    </div>`,{striscia:false,indice:true});
   animaSchede(main,D);
@@ -117,6 +123,15 @@ function sezione(el,D,s){
     animaSchede(box,D)};
   main.querySelector("#lv")?.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;L=b.dataset.l;main.querySelectorAll("#lv button").forEach(x=>x.classList.toggle("on",x===b));disegna()});
   disegna();
+}
+
+/* ---------- Aperture preferite: le linee salvate dalle voci sulle aperture o da Esplora, con il ripasso ---------- */
+function lineePreferite(){try{return (store.get("aperture.repertorio",{linee:[]}).linee||[]).length}catch(e){return 0}}
+function preferiti(el,D){
+  const main=guscio(el,D,"preferiti",`<header class="ahead bk-sec" style="--sc:var(--c-acqua)"><i class="bk-ico" aria-hidden="true">${iconaSezione("preferiti")}</i><div><h1>Aperture preferite</h1>
+    <p>Le linee che vuoi sapere a memoria: in ogni posizione una sola mossa tua. Le aggiungi con la stella nelle voci sulle aperture o da <a href="#aperture/esplora">Esplora</a>, poi le ripassi mossa per mossa.</p></div></header>
+   <div id="apPref"></div>`);
+  pulisci(montaPreferiti(main.querySelector("#apPref")));
 }
 
 /* ---------- I miei argomenti ---------- */
