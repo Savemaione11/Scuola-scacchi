@@ -183,3 +183,20 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
   html body .og-pp-c h3,html body .og-pp-l a b{font-size:12.5px!important}
   html body .og-pp-g{gap:6px!important;grid-template-columns:repeat(3,auto)!important;justify-content:space-between}
 }
+
+/* ---------- Oggi su PC: piano e puzzle più piccoli, punti deboli più alti (Saverio 02/12 sera) ----------
+   «Da PC rimpiccioliamo il piano di oggi e il puzzle. Possiamo allungare i punti deboli un po' come erano prima
+   senza finire a pagina nuova». Il piano ha righe più basse e il puzzle accanto resta alto quanto
+   la colonna di sinistra, quindi rimpicciolisce con lui. Dello spazio che avanza due terzi vanno ai punti deboli, con testo più grande e più respiro;
+   la pagina resta alta quanto la finestra, senza scorrere. Telefono e tablet invariati. */
+@media (min-width:901px){
+  /* lo spazio che avanza va per un terzo alla parte alta e per due terzi ai punti deboli (prima era il contrario) */
+  html body .og:has(>.og-pp)>.og-griglia{flex:1 1 auto}
+  html body .og-piano .og-lista a,html body .og-piano .og-lista li:first-child a{min-height:32px;padding:0!important;box-sizing:border-box}
+  html body .og-pp{flex:2 1 auto;gap:12px!important}
+  html body .og-pp-c{padding:16px 20px 12px!important;gap:6px!important}
+  html body .og-pp-c h3{font-size:clamp(19px,2.2dvh,23px)!important;line-height:1.25}
+  html body .og-pp-l a{padding:6px 0!important}
+  html body .og-pp-l a b{font-size:clamp(16.5px,1.8dvh,19px)}
+  html body .og-pp-l .og-min{font-size:clamp(14.5px,1.5dvh,16px)}
+}
