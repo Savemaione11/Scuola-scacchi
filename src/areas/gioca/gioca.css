@@ -200,6 +200,17 @@
   .gioca.rev #tuePanel>.actions{margin-top:auto;padding-top:12px}
 }
 @media (max-width:860px){.gioca.rev .rev-col+.rev-col{margin-top:16px}}
+/* Le voci di destra sono sempre aperte (niente tendine). Per non allungare la pagina: sul telefono 8 partite e
+   3 posizioni da studiare finché non si preme «Mostra tutte»; su PC le posizioni scorrono dentro il riquadro
+   (circa tre righe) e le partite riempiono la colonna di sinistra, che finisce alla stessa altezza della destra. */
+@media (max-width:860px){
+  .gioca.rev #tue:not([data-tutte])>.voce:nth-child(n+9),
+  .gioca.rev #studiL:not([data-tutte])>.voce:nth-child(n+4){display:none}
+}
+@media (min-width:861px){
+  .gioca.rev #tutte,.gioca.rev #studi>.actions{display:none}
+  .gioca.rev #studiL{max-height:262px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin-right:-6px;padding-right:6px}
+}
 
 /* ---- Revisione partita: barra da trascinare, pannello ridotto con le parti secondarie a comparsa ---- */
 .gioca .rv-scrub{position:relative;max-width:560px;margin-top:10px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}

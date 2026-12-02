@@ -212,8 +212,8 @@ function menuRevisione(importa = false) {
       <div class="panel" id="tuePanel">${tuePartiteHtml()}</div>
     </div>
     <div class="rev-col">
-      <details class="panel" id="importa"${importa ? " open" : ""}>
-        <summary>Analizza un'altra partita</summary>
+      <div class="panel" id="importa">
+        <h2>Analizza un'altra partita</h2>
         <form class="riga g-acc" id="f-acc" autocomplete="off"><select id="u-sito" aria-label="Sito"><option value="lichess">Lichess</option><option value="chesscom">Chess.com</option></select><input type="text" id="u-nome" placeholder="nome utente" aria-label="Nome utente" spellcheck="false" autocapitalize="off"><button class="btn" id="b-acc">Cerca</button></form>
         <p class="errore-msg" id="err-acc" role="alert"></p>
         <div class="g-recenti" id="recenti"></div>
@@ -222,10 +222,11 @@ function menuRevisione(importa = false) {
         <div class="actions"><button class="btn" id="b-pgn">Leggi il PGN</button><label class="btn g-file">Apri un file PGN<input type="file" id="f-pgn" accept=".pgn,.txt,application/x-chess-pgn,text/plain"></label></div>
         <p class="errore-msg" id="err" role="alert"></p>
         <div class="lista" id="trovate"></div>
-      </details>
-      ${deboli.length ? `<details class="panel" id="ricorrenti"><summary>I tuoi errori ricorrenti</summary><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div>
-        <div class="actions"><a class="btn" href="#allenamento/errori">Ripassa i tuoi errori</a></div></details>` : ""}
-      ${st.length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista">${st.map((x) => rigaStudio(x)).join("")}</div></div>` : ""}
+      </div>
+      ${deboli.length ? `<div class="panel" id="ricorrenti"><h2>I tuoi errori ricorrenti</h2><div class="lista">${deboli.map((x) => rigaTema(x)).join("")}</div>
+        <div class="actions"><a class="btn" href="#allenamento/errori">Ripassa i tuoi errori</a></div></div>` : ""}
+      ${st.length ? `<div class="panel" id="studi"><h2>Posizioni da studiare</h2><div class="lista" id="studiL">${st.map((x) => rigaStudio(x)).join("")}</div>
+        ${st.length > 3 ? `<div class="actions"><button class="btn" id="studiTutte">Mostra tutte</button></div>` : ""}</div>` : ""}
     </div>
   </div>`;
   $(".gioca").addEventListener("click", (e) => {
@@ -234,6 +235,12 @@ function menuRevisione(importa = false) {
     const s = e.target.closest("[data-studio]"); if (s) { const x = studi().find((y) => y.id === s.dataset.studio); if (x) studia(x); }
   });
   legaTuePartite();
+  $("#studiTutte")?.addEventListener("click", (e) => {
+    const L = $("#studiL"), tutte = !L.dataset.tutte;
+    if (tutte) L.dataset.tutte = "1"; else delete L.dataset.tutte;
+    e.currentTarget.textContent = tutte ? "Mostra meno" : "Mostra tutte";
+  });
+  if (importa) $("#importa").scrollIntoView({ block: "start" }); // #revisione/importa: sul telefono il riquadro è sotto le partite
   const t0 = token;
   const via = ascoltaSinc(() => {
     if (!vivi(t0) || !$("#tuePanel")) { via(); return; }
@@ -307,7 +314,8 @@ function tuePartiteHtml() {
   const nomiOk = haNomi();
   const testa = `<div class="g-tuetesta"><h2>Le tue partite</h2>${nomiOk ? `<button class="btn" id="sincOra"${infoSinc().inCorso ? " disabled" : ""}>Sincronizza</button>` : ""}</div>
     ${nomiOk ? `<p class="nota g-sinc" id="tueStato" aria-live="polite">${esc(statoTesto())}</p>` : `<p class="nota g-sinc">Scrivi il tuo nome su Lichess o Chess.com in <a class="lnk" href="#impostazioni/partite">Impostazioni › Partite</a>: le tue partite arriveranno da sole e le analizzo io.</p>`}`;
-  return testa + (salvate.length ? `<div class="lista" id="tue">${salvate.slice(0, 8).map((p) => voce(p)).join("")}</div>
+  // tutte le partite: su PC l'elenco scorre dentro il riquadro, sul telefono se ne vedono 8 finché non si preme «Mostra tutte»
+  return testa + (salvate.length ? `<div class="lista" id="tue">${salvate.map((p) => voce(p)).join("")}</div>
     <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : '');
 }
 function legaTuePartite() {
@@ -315,8 +323,7 @@ function legaTuePartite() {
   box.dataset.firma = partite().map((p) => p.id).join() + Object.keys(revisioni()).length;
   // «Mostra tutte» e «Mostra meno» con lo stesso tasto
   $("#tutte")?.addEventListener("click", (e) => {
-    const b = e.currentTarget, L = partite(), tutte = !$("#tue").dataset.tutte;
-    $("#tue").innerHTML = (tutte ? L : L.slice(0, 8)).map((p) => voce(p)).join("");
+    const b = e.currentTarget, tutte = !$("#tue").dataset.tutte;
     if (tutte) $("#tue").dataset.tutte = "1"; else delete $("#tue").dataset.tutte;
     b.textContent = tutte ? "Mostra meno" : "Mostra tutte";
     if (!tutte) $("#tuePanel").scrollIntoView({ block: "nearest" });
