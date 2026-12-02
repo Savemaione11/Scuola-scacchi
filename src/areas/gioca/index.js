@@ -10,7 +10,7 @@ import { Motore, winProb } from "./engine.js";
 import { caricaPesi, probabilita } from "./maia.js";
 import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
 import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
-import { rivedi, temiRicorrenti, CLASSI, classifica, comprimi } from "./review.js";
+import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, classeTb, VERSIONE as VERSIONE_REV } from "./review.js";
 import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile } from "./importa.js";
@@ -687,12 +687,25 @@ function dopoMossa(G, col) {
 }
 
 /* ---------- qualità delle mie mosse (analisi live con Stockfish) ---------- */
+// Un secondo Stockfish solo per il giudizio: così l'analisi profonda non fa aspettare la mossa dell'avversario.
+let analista = null;
+function getAnalista() { if (!analista) analista = new Motore(); return analista; }
+// posizione prima della mia mossa: 3 linee a profondità 14 (stesse regole della Revisione)
 function analisiPos(G, fen) {
   if (!G.cache.has(fen)) {
     const g = new Chess(fen);
-    G.cache.set(fen, g.game_over() ? Promise.resolve({ terminale: true, matto: g.in_checkmate(), mosse: [] }) : getMotore().analizza(fen, { depth: 11 }).then((r) => r.linee[0]));
+    G.cache.set(fen, g.game_over() ? Promise.resolve({ terminale: g.in_checkmate() ? "matto" : "patta" }) : analisiGiudizio(getAnalista(), fen).then((linee) => ({ linee })));
   }
   return G.cache.get(fen);
+}
+// posizione dopo la mia mossa: serve solo se la mossa non è fra le 3 linee
+function analisiDopo(G, fen) {
+  const k = "d:" + fen;
+  if (!G.cache.has(k)) {
+    const g = new Chess(fen);
+    G.cache.set(k, g.game_over() ? Promise.resolve({ terminale: g.in_checkmate() ? "matto" : "patta" }) : getAnalista().analizza(fen, { depth: 14, multipv: 1, nuova: false }).then((r) => r.linee[0]));
+  }
+  return G.cache.get(k);
 }
 // tocca a me: si analizza già la posizione di partenza, così la valutazione della mia mossa è immediata
 function prepara(G, t) { if (G.live && !G.finita) analisiPos(G, G.board.game.fen()).catch(() => {}); }
@@ -717,31 +730,34 @@ function apriAnalisi(G, t) {
 
 async function valutaUtente(G, t, fenPrima, uci, fenDopo, indice) {
   if (!G.live) return;
+  // finché il motore non ha finito niente giudizio: una riga «Analisi in corso…» al suo posto
+  G.qhtml = `<div class="qcard qbreve q-attesa"><span class="qb">…</span><span class="qm">Analisi in corso</span></div>`;
   if (contaPezzi(fenPrima) <= 7 && await valutaConTb(G, t, fenPrima, uci, fenDopo, indice)) return;
   try {
-    const [a, b] = await Promise.all([analisiPos(G, fenPrima), analisiPos(G, fenDopo)]);
+    const a = await analisiPos(G, fenPrima);
+    let gd = giudica(a.linee, uci);
+    let b = null;
+    if (!gd) { b = await analisiDopo(G, fenDopo); gd = giudica(a.linee, uci, b); }
     if (!vivi(t) || G.mosse[indice] !== uci) return;
-    const pPrima = winProb(a.cp ?? 0, a.matto);
-    const pDopo = b.terminale ? (b.matto ? 1 : 0.5) : 1 - winProb(b.cp ?? 0, b.matto);
-    const perdita = Math.max(0, pPrima - pDopo); const migliore = a.mosse?.[0];
-    const classe = classifica(perdita, migliore === uci);
+    const { classe, migliore } = gd;
     G.qual[indice] = classe;
-    const c = CLASSI[classe]; const san = it(new Chess(fenPrima).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || "q" }).san);
-    const dopoCp = b.terminale ? null : (b.cp == null ? null : -b.cp), dopoMatto = b.terminale ? (b.matto ? 1 : null) : (b.matto == null ? null : -b.matto);
+    const c = CLASSI[classe]; const san = it(sanDa(fenPrima, uci));
+    const dopo = parolaValutazione(gd.cpDopo ?? 0, gd.mattoDopo);
     let riga;
-    if (classe === "migliore" || classe === "ottima" || classe === "buona") {
-      riga = `${parolaValutazione(dopoCp ?? 0, dopoMatto).replace(/^./, (c) => c.toUpperCase())}.`;
-    } else {
-      const bestSan = it(new Chess(fenPrima).move({ from: migliore.slice(0, 2), to: migliore.slice(2, 4), promotion: migliore[4] || "q" }).san);
-      const tema = temaErrore(fenPrima, uci, b.mosse?.[0], b.mosse);
+    if (classe === "migliore") riga = `La prima scelta del motore. ${dopo.replace(/^./, (x) => x.toUpperCase())}.`;
+    else if (classe === "ottima" || classe === "buona") riga = `${dopo.replace(/^./, (x) => x.toUpperCase())}. Il motore preferiva ${it(sanDa(fenPrima, migliore))}.`;
+    else {
+      if (!b && !new Chess(fenDopo).game_over()) b = await analisiDopo(G, fenDopo);   // la replica serve per il tema dell'errore
+      if (!vivi(t) || G.mosse[indice] !== uci) return;
+      const tema = b?.mosse ? temaErrore(fenPrima, uci, b.mosse[0], b.mosse) : null;
       const frase = FRASE_TEMA[tema];
-      riga = `Era meglio ${bestSan}: la valutazione passa da ${parolaValutazione(a.cp, a.matto)} a ${parolaValutazione(dopoCp ?? 0, dopoMatto)}.${frase ? ` La tua mossa ${frase}.` : ""}`;
+      riga = `Era meglio ${it(sanDa(fenPrima, migliore))}: la valutazione passa da ${parolaValutazione(gd.cpPrima ?? 0, gd.mattoPrima)} a ${dopo}.${frase ? ` La tua mossa ${frase}.` : ""}`;
       G.q = { fenPrima, uci, migliore };
     }
     const perche = !["migliore", "ottima", "buona"].includes(classe);
-    impostaGiudizio(G, { classe, c, san, riga, perche, meglio: perche ? it(new Chess(fenPrima).move({ from: migliore.slice(0, 2), to: migliore.slice(2, 4), promotion: migliore[4] || "q" }).san) : "" });
+    impostaGiudizio(G, { classe, c, san, riga, perche, meglio: perche ? it(sanDa(fenPrima, migliore)) : "" });
     pannelloPartita(G, t);
-  } catch (e) { console.error(e); }
+  } catch (e) { console.error(e); G.qhtml = ""; }
 }
 async function qPerche(G, t) {
   const box = document.getElementById("qsp"); if (!box || !G.q) return;
@@ -791,6 +807,7 @@ async function aggiornaTb(G, t) {
   } else {
     let a; try { a = await analisiPos(G, fen); } catch { return; }
     if (!vivi(t) || G.board.game.fen() !== fen || a.terminale) return;
+    a = a.linee[0];
     const cp = a.cp ?? 0, cat0 = a.matto != null ? (a.matto > 0 ? "win" : "loss") : cp >= 250 ? "win" : cp <= -250 ? "loss" : "draw";
     const cat = mioTurno ? cat0 : invertiTb(cat0);
     meta(`<span class="tbmini ${COLORE_TB(cat)}">Stima: ${esc(PAROLA_MIA[cat])}</span>`);
@@ -810,13 +827,11 @@ async function valutaConTb(G, t, fenPrima, uci, fenDopo, indice) {
   const migliore = a.mosse[0];
   const calo = ORD_TB[a.cat] - ORD_TB[catDopo];
   const san = it(sanDa(fenPrima, uci) || uci);
-  let classe, riga;
+  const classe = classeTb(a, uci, catDopo); let riga;
   if (calo <= 0) {
-    classe = uci === migliore.uci || (a.mosse.find((m) => m.uci === uci)?.cat === migliore.cat && ORD_TB[a.cat] < 3) ? "migliore" : "buona";
-    const lento = ORD_TB[a.cat] >= 3 && classe === "buona";
+    const lento = classe === "ottima";
     riga = `La tablebase conferma: la posizione resta ${PAROLA_MIA[catDopo]}.${lento ? ` Si vinceva più in fretta con ${it(migliore.san)}.` : ""}`;
   } else {
-    classe = calo >= 2 || ORD_TB[catDopo] <= 0 ? "grave" : "errore";
     riga = `Era ${PAROLA_MIA[a.cat]}, ora è ${PAROLA_MIA[catDopo]}. La mossa giusta era ${it(migliore.san)}.`;
     G.q = { fenPrima, uci, migliore: migliore.uci };
   }
@@ -964,7 +979,7 @@ async function apriRevisione(partita, sostituisci = false) {
   const t = ++token;
   aperte.set("p:" + partita.id, partita);
   passo("#revisione/partita/" + encodeURIComponent(partita.id), sostituisci);
-  const salvata = revisioni()[partita.id];
+  const salvata = revisioni()[partita.id]?.v === VERSIONE_REV ? revisioni()[partita.id] : null;
   const mio = partita.mio || indovinaColore(partita);
   layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, false, "grev");
   $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; indietroPasso(); };
