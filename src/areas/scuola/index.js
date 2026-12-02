@@ -124,7 +124,7 @@ function renderMap(app){
      <span class="sc-tt"><span class="lz-n">${prossima.num}</span><b>${prossima.titolo}</b></span><span class="btn pri big">${passo>0?'Riprendi':'Inizia'} &rarr;</span></a>`
     :verificaPronta(progress)?(v=>`<a class="sc-next" href="#scuola/${v.id}"><span class="sc-k">Capitolo ${v.cap}, ${v.capitolo}</span>
      <span class="sc-tt"><b>${v.titolo}</b></span><span class="btn pri big">Inizia &rarr;</span></a>`)(verificaPronta(progress))
-    :`<div class="sc-next fine"><b>Hai completato tutte le lezioni.</b><span class="muted">Ora ripassa e allenati: le lezioni restano qui sotto da ripetere.</span></div>`}
+    :`<div class="sc-next fine"><b>Hai completato tutte le lezioni.</b></div>`}
    <div class="caps percorso">${CAPITOLI.map(capitolo).join('')}</div>`;
   /* si apre sul punto del percorso dove sei arrivato */
   const qui=app.querySelector('.nd.next');

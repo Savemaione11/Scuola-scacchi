@@ -130,31 +130,27 @@ export function paginaRipasso(main, conta) {
       <div class="al-numeri"><div><b>${c.tot}</b><span>da ripassare oggi</span></div><div><b>${sbagliati.reduce((s, v) => s + v.n, 0)}</b><span>sbagliati di recente</span></div><div><b>${q.consolidati}</b><span>ormai li sai</span></div></div></div>
 
     <section class="rp-sez" aria-labelledby="rpOggi"><h2 id="rpOggi">Torna oggi</h2>
-      ${piene.length ? `<div class="al-rips">${piene.map(riga).join('')}</div>` : `<p class="rp-vuoto">${q.voci.length ? 'Per oggi niente da ripassare. Le prossime scadenze sono qui sotto.' : 'Ancora niente da ripassare: gli esercizi sbagliati e le lezioni finite tornano qui al momento giusto.'}</p>`}
+      ${piene.length ? `<div class="al-rips">${piene.map(riga).join('')}</div>` : `<p class="rp-vuoto">${q.voci.length ? 'Per oggi niente da ripassare.' : 'Ancora niente da ripassare.'}</p>`}
       ${conPosizione.length ? `<div class="rp-pos-g">${conPosizione.map(card).join('')}</div>` : ''}
       ${vuote.length && piene.length ? `<p class="rp-nota">Niente in scadenza: ${vuote.map(a => a[0].toLowerCase()).join(', ')}.</p>` : ''}
     </section>
 
     <section class="rp-sez rp-box" aria-labelledby="rpSett"><h2 id="rpSett">I prossimi sette giorni</h2>
       <ol class="rp-sett">${q.giorni.map(g => `<li title="${g.n} da ripassare"><b>${g.n || ''}</b><i style="--h:${g.n ? Math.max(8, Math.round(g.n / max * 100)) : 0}%"></i><span>${g.d.toLocaleDateString('it-IT', { weekday: 'short' }).replace('.', '')}</span></li>`).join('')}</ol>
-      <p class="rp-nota">${q.voci.length ? `In tutto ${q.voci.length} ${q.voci.length === 1 ? 'cosa' : 'cose'} nel ripasso: ognuna torna quando stai per dimenticarla.` : 'Qui vedrai quando tornano gli esercizi sbagliati e le lezioni fatte.'}</p>
+      ${q.voci.length ? `<p class="rp-nota">In tutto ${q.voci.length} ${q.voci.length === 1 ? 'cosa' : 'cose'} nel ripasso.</p>` : ''}
     </section>
 
     <div class="rp-due">
       <section class="rp-sez rp-box" aria-labelledby="rpSb"><h2 id="rpSb">Sbagliati di recente</h2>
         ${sbagliati.length ? `<ol class="rp-lista">${sbagliati.slice(0, 6).map(v => voce(v, `${volte(v.err)}, ${quando(traGiorni(v.scad, adesso))}`)).join('')}</ol>`
-          : '<p class="rp-vuoto">Nessun errore nell’ultimo mese. Quando sbagli un esercizio lo trovi qui, con il giorno in cui torna.</p>'}
+          : '<p class="rp-vuoto">Nessun errore nell’ultimo mese.</p>'}
       </section>
       <section class="rp-sez rp-box" aria-labelledby="rpMi"><h2 id="rpMi">Sta migliorando</h2>
         ${q.temi.length || ripresi.length ? `<ol class="rp-lista">
           ${q.temi.slice(0, 3).map(t => `<li><a href="#allenamento/tema/${encodeURIComponent(t.tema)}"><span class="tx"><b>${esc(t.nome)}</b><span>Puzzle: da ${t.prima} su ${t.np} a ${t.dopo} su 5 giusti</span></span><span class="rp-q rp-su">in crescita</span></a></li>`).join('')}
           ${ripresi.slice(0, Math.max(0, 6 - Math.min(3, q.temi.length))).map(v => { const g = traGiorni(v.scad, adesso); return voce(v, g > 0 ? `lo sbagliavi, ora ${quando(g)}` : 'lo sbagliavi, poi l’hai rifatto bene'); }).join('')}
-        </ol>` : '<p class="rp-vuoto">Servono qualche giorno di esercizi: quando un errore smette di tornare, o un tema va meglio di prima, lo vedi qui.</p>'}
+        </ol>` : '<p class="rp-vuoto">Ancora presto: servono qualche giorno di esercizi.</p>'}
       </section>
     </div>
-
-    <details class="info"><summary>Perché ripassare</summary><div>
-      <p>Quello che si impara si dimentica in fretta, se non lo si rivede. Il ripasso lo riporta davanti <b>proprio quando stai per dimenticarlo</b>: la prima volta dopo pochi giorni, poi dopo settimane, poi dopo mesi.</p>
-      <p>Bastano pochi minuti al giorno. Se sbagli, l’esercizio torna presto; se lo sai bene, si allontana.</p></div></details>
   </section>`;
 }

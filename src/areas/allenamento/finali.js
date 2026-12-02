@@ -58,11 +58,7 @@ export function finaliHtml() {
   };
   const fatti = FINALI.filter(f => stato(f.id).t !== 'nuovo').length;
   return { cons, fatti, totale: FINALI.length, consTesto: cons ? `${stato(cons.id).t === 'ripasso' ? 'Ripassa' : 'Comincia'}: ${cons.titolo}` : '',
-    come: `<details class="info"><summary>Come funzionano i finali teorici</summary><div>
-      <p>Giochi tu contro la <b>tablebase</b>: un archivio che conosce il risultato esatto di ogni posizione con pochi pezzi e difende sempre nel modo migliore.</p>
-      <p>Dopo ogni tua mossa ti dico se il risultato è cambiato. Se hai trasformato una vittoria in patta, puoi annullare e riprovare. Con «Suggerimento» ti indico prima il pezzo, poi la mossa.</p>
-      <p>Per vincere bisogna arrivare al traguardo indicato (il matto, la promozione o la cattura); per pareggiare basta difendersi bene per ${TIENI} mosse. Ogni finale torna da ripassare dopo qualche giorno, poi sempre più di rado.</p>
-      <p>Serve la connessione: senza rete giudica Stockfish, che nei finali può sbagliare.</p></div></details>`,
+    come: '',
     gruppi: GRUPPI.map(g => { const v = FINALI.filter(f => f.gruppo === g); return v.length ? `<div class="fn-gr"><h3>${esc(g)}</h3><div class="fn-list">${v.map(card).join('')}</div></div>` : ''; }).join('') };
 }
 

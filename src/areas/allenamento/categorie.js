@@ -51,7 +51,7 @@ export const PUZZLE = { id: 'puzzle', emoji: '🧩', nome: 'Puzzle', colore: '#f
 /* Esercizi trasversali: stanno sotto le sezioni per argomento. */
 export const ESERCIZI = [
   { id: 'errori', emoji: '🎯', nome: 'I tuoi errori', colore: '#d9645a', breve: 'Le posizioni sbagliate nelle tue partite, da rifare' },
-  { id: 'ripasso', emoji: '🔁', nome: 'Ripasso', colore: '#e9b04a', breve: 'Quello che hai sbagliato torna al momento giusto' },
+  { id: 'ripasso', emoji: '🔁', nome: 'Ripasso', colore: '#e9b04a', breve: 'Errori e lezioni da rivedere oggi' },
 ];
 
 export const RIEPILOGO = { id: '', emoji: '🏠', nome: 'Riepilogo' };

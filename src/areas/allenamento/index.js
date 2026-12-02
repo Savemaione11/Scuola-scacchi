@@ -133,13 +133,13 @@ function livelloSezione(p, cat) {
   return Math.round(v.reduce((a, x) => a + x.r, 0) / v.length);
 }
 function statoSezione(p, cat) {
-  if (cat.id === 'errori') { const { dovuti, tutti } = erroriDovuti(); return tutti.length ? (dovuti.length ? `${dovuti.length} da rifare oggi` : 'Niente per oggi') : 'Arrivano dalle tue partite'; }
+  if (cat.id === 'errori') { const { dovuti, tutti } = erroriDovuti(); return tutti.length ? (dovuti.length ? `${dovuti.length} da rifare oggi` : 'Niente per oggi') : ''; }
   if (cat.id === 'ripasso') { const n = contaRipassi().tot; return n ? `${n} da ripassare oggi` : 'Niente per oggi'; }
-  if (cat.id === 'puzzle') return p.gen.n ? `${pips(livDi(p.gen.r))} ${esc(nomeLivello(livDi(p.gen.r)))}` : 'Comincia dal test';
+  if (cat.id === 'puzzle') return p.gen.n ? `${pips(livDi(p.gen.r))} ${esc(nomeLivello(livDi(p.gen.r)))}` : '';
   if (cat.id === 'calcolo') { const s = cieca.datiCieca(); if (s.prove) return `Alla cieca: ${s.n} mosse`; }
   if (cat.id === 'finali') { const f = finaliHtml(); if (f.fatti) return `${f.fatti} finali su ${f.totale}`; }
   const r = livelloSezione(p, cat);
-  return r == null ? 'Da scoprire' : `${pips(livDi(r))} ${esc(nomeLivello(livDi(r)))}`;
+  return r == null ? '' : `${pips(livDi(r))} ${esc(nomeLivello(livDi(r)))}`;
 }
 
 function sfidaHtml() {
@@ -178,7 +178,7 @@ const puzzleDi = cat => `Puzzle di ${cat.nome.toLowerCase()}`;
 
 function temaCard(t, indice, p, consigliato = false) {
   const v = p.temi[t];
-  const st = v && v.n >= 3 ? `${pips(livDi(v.r))} ${esc(nomeLivello(livDi(v.r)))}` : v && v.n ? 'Appena cominciato' : 'Da scoprire';
+  const st = v && v.n >= 3 ? `${pips(livDi(v.r))} ${esc(nomeLivello(livDi(v.r)))}` : v && v.n ? 'Appena cominciato' : '';
   return `<a class="al-tema${consigliato ? ' cons' : ''}" href="#allenamento/tema/${encodeURIComponent(t)}" data-prev="${t}">
     <span class="al-prev" aria-hidden="true"></span>${consigliato ? '<span class="al-tag">Consigliato</span>' : ''}
     <b>${esc(TEMI[t] || t)}</b><span class="d">${esc(SPIEGA[t] || '')}</span>
@@ -212,7 +212,7 @@ async function riepilogo(main) {
     const n = c.temi ? nPuzzle(c) : 0;
     return `<a class="al-tile" href="#allenamento/${c.id}" style="--c:${c.colore}">
       <span class="al-ic" aria-hidden="true">${iconaSezione(IC_AL[c.id]||c.id)}</span><b>${esc(c.nome)}</b><small>${esc(c.breve)}</small>
-      <span class="st">${statoSezione(p, c)}${n ? `<span class="al-n">${n.toLocaleString('it')} puzzle</span>` : ''}</span>
+      ${(st => st || n ? `<span class="st">${st}${n ? `<span class="al-n">${n.toLocaleString('it')} puzzle</span>` : ''}</span>` : '')(statoSezione(p, c))}
       <span class="al-chips">${(c.temi ? temiDi(c).filter(t => indice[t]).slice(0, 6).map(t => TEMI[t])
         : c.id === 'ripasso' ? [`Puzzle: ${conta.puzzle}`, `Finali: ${conta.finali}`, `Aperture: ${conta.aperture}`, `Lezioni: ${conta.unita}`] : []).map(t => `<i>${esc(t)}</i>`).join('')}</span></a>`;
   };
@@ -226,7 +226,7 @@ async function riepilogo(main) {
   main.innerHTML = `<section class="al-wrap">
     <div class="al-hero"><h1>Allenati</h1>
       <div class="al-numeri">
-        <div><b>${haDati ? `${pips(livDi(r))}` : '–'}</b><span>${haDati ? `${esc(nomeLivello(livDi(r)))} · ${r} punti` : 'Livello da scoprire'}</span></div>
+        ${haDati ? `<div><b>${pips(livDi(r))}</b><span>${esc(nomeLivello(livDi(r)))} · ${r} punti</span></div>` : ''}
         <div><b>${oggiN}</b><span>puzzle oggi</span></div>
         <a href="#allenamento/ripasso"><b>${conta.tot}</b><span>da ripassare</span></a>
       </div></div>
@@ -234,11 +234,11 @@ async function riepilogo(main) {
     <div class="al-riga due al-prima">${ESERCIZI.map(tile).join('')}</div>
     <div class="al-pz3">
       <div class="al-card al-big-c"><h2>Tutti i temi</h2>
-        <p class="al-note">Puzzle su tutti i temi${tot ? ` (${tot.toLocaleString('it')})` : ''}, scelti dove hai più bisogno e alla tua misura. Gli errori tornano nel ripasso.</p>
+        ${tot ? `<p class="al-note">${tot.toLocaleString('it')} puzzle</p>` : ''}
         ${sfidaHtml()}
         <div class="al-actions"><a class="btn pri" href="#allenamento/allenati">Inizia</a></div></div>
       <div class="al-card al-test"><div><h2>Test d’ingresso</h2>
-        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle senza aiuti, che si adattano a come rispondi: trovano il tuo livello di partenza.`}</p></div>
+        <p class="al-note">${fatto ? `Fatto il ${new Date(fatto.quando).toLocaleDateString('it')}: partivi da ${fatto.r} punti.` : `${ing.DOMANDE} puzzle per trovare il tuo livello.`}</p></div>
         <a class="btn" href="#allenamento/ingresso">${fatto ? 'Rifai il test' : 'Fai il test'}</a></div>
       <a class="al-card al-giorno" href="#allenamento/giorno" data-giorno><h2>Puzzle del giorno</h2><span class="al-giorno-b"></span><small data-gtxt>…</small></a>
     </div>
@@ -249,10 +249,6 @@ async function riepilogo(main) {
         <div class="al-riga">${fase('tattica')}${fase('matti')}${fase('calcolo')}</div></div>
     </div>
     ${barre ? `<div class="al-card"><h2>I tuoi temi</h2>${barre}</div>` : ''}
-    <details class="info"><summary>Come funziona</summary><div>
-      <p>Il <b>test d’ingresso</b> serve a trovare il tuo livello di partenza, non è un voto. Poi ogni puzzle sposta un poco il tuo punteggio, tema per tema.</p>
-      <p><b>Tutti i temi</b> sceglie il tema in cui hai più bisogno e una difficoltà con cui riesci circa tre volte su quattro: abbastanza difficili da insegnarti qualcosa. Ogni sezione ha il suo «Inizia» con i temi di quella sezione.</p>
-      <p>Ogni puzzle sbagliato torna nel <b>ripasso</b> dopo pochi giorni, poi sempre più di rado, finché non lo sai. Gli <b>errori</b> arrivano dalle tue partite.</p></div></details>
   </section>`;
   collegaSfida(main); collegaFen(main);
   puzzleDelGiorno().then(g => {
@@ -278,17 +274,17 @@ async function paginaSezione(main, cat) {
     const f = finaliHtml();
     extra = `<h2 class="al-h2">Finali da sapere <small>${f.fatti} su ${f.totale}</small></h2>
       ${f.cons ? `<div class="al-actions"><a class="btn pri" href="#allenamento/finali/${f.cons.id}">${esc(f.consTesto)}</a></div>` : ''}
-      ${f.gruppi}${f.come}`;
+      ${f.gruppi}`;
   }
   if (cat.id === 'calcolo') {
     const s = cieca.datiCieca();
     extra = `<h2 class="al-h2">Scacchiera a mente</h2><div class="al-temi">
       <a class="al-tema grande" href="#allenamento/cieca/mosse"><span class="al-prev pronta" aria-hidden="true">${mini('r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', 'w')}<span>Guarda bene… poi la scacchiera sparisce</span></span><span class="e" aria-hidden="true">🙈</span><b>Seguire le mosse</b>
-        <span class="d">Guardi una posizione di una partita vera, poi la scacchiera sparisce e ti leggo alcune mosse. Alla fine: dov’è finito un pezzo?</span>
-        <span class="st"><span>${s.prove ? `${s.n} mosse alla volta · record ${s.migliore || s.n}` : 'Da scoprire'}</span><small>${s.prove ? `${s.giuste} giuste su ${s.prove}` : 'Si parte da 3 mosse'}</small></span></a>
+        <span class="d">Memorizza la posizione, segui le mosse a mente: dov’è finito il pezzo?</span>
+        ${s.prove ? `<span class="st"><span>${s.n} mosse alla volta · record ${s.migliore || s.n}</span><small>${s.giuste} giuste su ${s.prove}</small></span>` : ''}</a>
       <a class="al-tema grande" href="#allenamento/cieca/colori"><span class="al-prev pronta al-prev-casa" aria-hidden="true">${mini('8/8/8/8/8/8/8/8 w - - 0 1', 'w')}<span>e4 è chiara o scura?</span></span><span class="e" aria-hidden="true">⬛</span><b>Colore delle case</b>
-        <span class="d">Dieci domande veloci: di che colore è e4? E h7? È la base per vedere le diagonali senza scacchiera.</span>
-        <span class="st"><span>${s.colori ? `Record: ${s.colori} su 10` : 'Da scoprire'}</span><small>Riscaldamento</small></span></a></div>
+        <span class="d">e4 è chiara o scura? La base per vedere le diagonali a occhi chiusi.</span>
+        ${s.colori ? `<span class="st"><span>Record: ${s.colori} su 10</span></span>` : ''}</a></div>
       <details class="info"><summary>Come allenare il calcolo</summary><div>
         <p>Nel <b>seguire le mosse</b> la lunghezza si adatta: se rispondi giusto aggiungo una mossa, se sbagli ne tolgo una. I maestri arrivano a seguirne dieci o più.</p>
         <p>Non muovere i pezzi con le dita sulla scacchiera e prova a rivedere la posizione «come una fotografia» prima di ogni mossa. Nelle <b>combinazioni lunghe</b> calcola tutta la sequenza prima di toccare un pezzo.</p></div></details>`;
@@ -296,8 +292,8 @@ async function paginaSezione(main, cat) {
   if (cat.id === 'aperture') {
     const n = R.leggi().linee.length;
     extra = `<h2 class="al-h2">Sulla scacchiera</h2><div class="al-temi">
-      <a class="al-tema" href="#allenamento/aperture/esplora"><b>Esplora le aperture</b><span class="d">Muovi i pezzi e scopri il nome di ogni variante, con una spiegazione per le mosse della linea principale.</span><span class="st"><span>Libero</span><small>Tutte le aperture</small></span></a>
-      <a class="al-tema" href="#aperture/ripasso"><b>Ripassa i preferiti</b><span class="d">Rigiochi mossa per mossa le linee che hai salvato: quelle sbagliate tornano prima.</span><span class="st"><span>${n ? `${n} ${n === 1 ? 'linea' : 'linee'}` : 'Nessun preferito'}</span><small>Dalla Biblioteca</small></span></a></div>`;
+      <a class="al-tema" href="#allenamento/aperture/esplora"><b>Esplora le aperture</b><span class="d">Ogni variante con il suo nome e l’idea delle mosse principali.</span></a>
+      <a class="al-tema" href="#aperture/ripasso"><b>Ripassa i preferiti</b><span class="d">Le tue linee, mossa per mossa.</span>${n ? `<span class="st"><span>${n} ${n === 1 ? 'linea' : 'linee'}</span></span>` : ''}</a></div>`;
   }
   const gruppi = (cat.temi || []).map(([g, ts]) => {
     const v = ts.filter(t => indice[t] && TEMI[t]);
@@ -305,9 +301,8 @@ async function paginaSezione(main, cat) {
   }).join('');
   const nTemi = temiDi(cat).filter(t => indice[t]).length;
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
-    <div class="al-hero">${titolo(cat)}<div class="al-numeri"><div><b>${statoSezione(p, cat)}</b><span>il tuo livello qui</span></div></div></div>
-    ${cons ? `<div class="al-consiglio"><div><b>${esc(puzzleDi(cat))}</b><span>${nTemi > 1 ? 'Tutti i temi della sezione, più spesso quelli in cui vai peggio.' : 'Tutti i puzzle della sezione.'}</span>
-        ${nTemi > 1 ? `<span class="al-cons-t">Per un tema solo, comincia da <a href="#allenamento/tema/${encodeURIComponent(cons.t)}">${esc(TEMI[cons.t])}</a>: ${esc(cons.perche.charAt(0).toLowerCase() + cons.perche.slice(1))}</span>` : ''}</div>
+    <div class="al-hero">${titolo(cat)}${(st => st ? `<div class="al-numeri"><div><b>${st}</b><span>livello</span></div></div>` : '')(statoSezione(p, cat))}</div>
+    ${cons ? `<div class="al-consiglio"><div><b>${esc(puzzleDi(cat))}</b><span>${nTemi > 1 ? `${nTemi} temi` : ''}</span></div>
       <div class="al-actions"><a class="btn pri" href="#allenamento/mix/${cat.id}">Inizia</a></div></div>
       <div class="al-diff"><span>Difficoltà dei puzzle</span>${sfidaHtml()}</div>` : ''}
     ${cat.id === 'finali' || cat.id === 'calcolo' ? extra : ''}

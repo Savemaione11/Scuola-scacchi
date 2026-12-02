@@ -38,12 +38,9 @@ export function paginaErrori(main, sub, vivo, setFerma) {
   main.innerHTML = `<section class="al-wrap al-sez" style="--c:${cat.colore}">
     <div class="al-hero"><h1><span class="h1i al-e" aria-hidden="true">${cat.emoji}</span>${esc(cat.nome)}</h1>
       <div class="al-numeri"><div><b>${dovuti.length}</b><span>da rifare oggi</span></div><div><b>${tutti.length}</b><span>posizioni in tutto</span></div></div></div>
-    ${tutti.length ? `${dovuti.length ? `<a class="btn pri big" href="#allenamento/errori/via">Rifai ${Math.min(MAX, dovuti.length)} ${Math.min(MAX, dovuti.length) === 1 ? 'posizione' : 'posizioni'}</a>` : '<p class="al-note">Per oggi hai rifatto tutto: le posizioni torneranno quando starai per dimenticarle.</p>'}
+    ${tutti.length ? `${dovuti.length ? `<a class="btn pri big" href="#allenamento/errori/via">Rifai ${Math.min(MAX, dovuti.length)} ${Math.min(MAX, dovuti.length) === 1 ? 'posizione' : 'posizioni'}</a>` : '<p class="al-note">Per oggi hai rifatto tutto.</p>'}
       <div class="al-rips">${(dovuti.length ? dovuti : tutti).slice(0, 12).map(riga).join('')}</div>`
-      : `<div class="al-vuoto">Qui finiranno le posizioni in cui hai sbagliato nelle tue partite. <a href="#gioca">Gioca una partita</a> e rivedila con Stockfish: ogni errore serio diventa un esercizio.</div>`}
-    <details class="info"><summary>Perché rifare i propri errori</summary><div>
-      <p>Gli errori che fai in partita dicono più di qualsiasi test: sono le posizioni che <b>tu</b> non vedi. Rifarle finché la mossa giusta diventa naturale è l’allenamento più mirato che esista.</p>
-      <p>Ogni posizione torna dopo qualche giorno; se la risolvi bene si allontana, se sbagli torna presto.</p></div></details>
+      : `<div class="al-vuoto">Ancora nessun errore. <a href="#gioca">Gioca una partita</a>: gli sbagli gravi finiscono qui.</div>`}
   </section>`;
   collegaFen(main);
 }
