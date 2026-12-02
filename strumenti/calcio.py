@@ -1,5 +1,5 @@
 """Set di pezzi «Calcio»: i pezzi classici (disegno Classico di Colin M.L. Burnett, GPL v2+) ridisegnati a fumetto
-con i colori e le righe delle maglie delle squadre, contorno marcato e un po' di volume, e dettagli da calcio:
+con i due colori delle squadre, invertiti tra Bianchi e Neri (colore principale e rifiniture), contorno marcato e un po' di volume, e dettagli da calcio:
 testa del Pedone e palline della Donna e dell'Alfiere a pallone, rete da porta sulla Torre, sciarpa al Cavallo,
 fascia da capitano al Re. Gli stemmi delle squadre (public/scacchiere/stemma-<squadra>.png) sono a parte, vedi public/pezzi/LICENZE.txt.
 Uscita: public/pezzi/<squadra>/{w,b}{K,Q,R,B,N,P}.svg
@@ -14,9 +14,9 @@ OUT_SC = os.path.join(QUI, "..", "public", "scacchiere")
 SQUADRE = {
     "napoli": (("#ffffff", None, 0, "#12a0d7", "#0b3a5c"), ("#12a0d7", None, 0, "#ffffff", "#082c47")),
     "roma":   (("#f0bc42", None, 0, "#8e1f2f", "#4a0b16"), ("#8e1f2f", None, 0, "#f0bc42", "#2a050b")),
-    "juve":   (("#ffffff", None, 0, "#151515", "#000000"), ("#151515", "#ffffff", 1.1, "#ffffff", "#000000")),
-    "milan":  (("#e2231a", "#151515", 2.6, "#151515", "#151515"), ("#151515", None, 0, "#e2231a", "#000000")),
-    "inter":  (("#0a6fb5", "#151515", 2.6, "#151515", "#03203a"), ("#151515", None, 0, "#0a6fb5", "#000000")),
+    "juve":   (("#ffffff", None, 0, "#151515", "#000000"), ("#151515", None, 0, "#ffffff", "#000000")),
+    "milan":  (("#e2231a", None, 0, "#151515", "#151515"), ("#151515", None, 0, "#e2231a", "#000000")),
+    "inter":  (("#0a6fb5", None, 0, "#151515", "#03203a"), ("#151515", None, 0, "#0a6fb5", "#000000")),
 }
 
 
@@ -52,8 +52,11 @@ def classico(t, kit):
                  f'<path d="M19.6 31.6l-1.4 6.2 2.9.5 1.3-6.9z" fill="{rif}" stroke="{lin}" stroke-width="1"/>'
                  f'<path d="M18.9 36.2l2.8.5" stroke="{fondo}" stroke-width=".9"/>')
     h.append('<rect width="45" height="45" fill="url(#v)" mask="url(#s)"/>')
+    if t == "B":  # croce e fasce dell'Alfiere nel colore delle rifiniture
+        linee = linee.replace(f'<path stroke-linejoin="miter" d="M17.5 26h10', f'<path stroke-linejoin="miter" stroke="{rif}" d="M17.5 26h10')
     h.append(linee)
-    if t == "P":
+    if t == "P":  # colletto della maglia
+        h.append(f'<path d="M17.6 26.6q4.9 1.6 9.8 0" fill="none" stroke="{rif}" stroke-width="1.6" stroke-linecap="round"/>')
         h.append(pallone(22.5, 13, 4.3, lin, 1.6))
     if t == "B":
         h.append(pallone(22.5, 8, 2.7, lin, 1.2))
