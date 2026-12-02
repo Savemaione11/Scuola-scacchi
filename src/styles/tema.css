@@ -9,24 +9,17 @@
   --font-display:"Libre Baskerville","Baskerville","Iowan Old Style",Georgia,serif;
   --tw:700; --tk:.92; /* --tk: Baskerville è largo, i titoli scendono di un filo */
   --k:1;
-  --bg:#e2dbcc; --surface:#efe9dc; --surface-2:#d6cebd; --fg:#27231d; --muted:#595245; --line:rgba(39,35,29,.17);
-  --barra:#d6cebd;
-  --accent:#18528d; --accent-fg:#fff; --accent-soft:rgba(24,82,141,.12); --accent-giu:#113d6b;
-  --ok:#28531b; --ok-soft:rgba(58,117,39,.13); --bad:#85301e; --bad-soft:rgba(178,63,41,.12); --warn:#6a450d;
-  --sq-light:#f0d9b5; --sq-dark:#b58863; --sq-sel:#e8c95a; --sq-last:rgba(205,210,106,.6); --sq-hl:rgba(24,82,141,.5);
-  --arrow:#b23f29; --oro:#18528d;
+  /* i colori stanno tutti in colori.css */
   --ombra-2:0 0 0 1px var(--line),0 8px 22px rgba(39,35,29,.2); --ombra-3:0 0 0 1px var(--line),0 14px 40px rgba(39,35,29,.26);
-  color-scheme:light;
 }
 :root[data-testo="grande"]{--k:1.12}
 :root[data-testo="molto"]{--k:1.25}
-body[data-area]{--accent:#18528d;--accent-soft:rgba(24,82,141,.12);--sq-hl:rgba(24,82,141,.5)}
 body{background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .content h1{font-weight:var(--tw)}
 .content{padding-top:40px}
 .btn{border-radius:6px;font-weight:400}
-.btn.pri{background:var(--accent);color:var(--accent-fg);box-shadow:0 3px 0 var(--accent-giu);font-weight:700}
+.btn.pri{background:var(--accent-pieno);color:var(--accent-fg);box-shadow:0 3px 0 var(--accent-giu);font-weight:700}
 .btn.pri:hover{filter:brightness(1.06)}
 .btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-giu)}
 .btn.big{border-radius:6px}
@@ -186,7 +179,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 
 .bk-topic>.bk-crumb{justify-content:flex-start;margin-inline:0;max-width:none}
 .bk-tg{margin-inline:0}
-.bk-lv .pips i.on,.bk-topic .pips i.on{background:var(--accent)}
+.bk-lv .pips i.on,.bk-topic .pips i.on{background:var(--accent-pieno)}
 .og{gap:20px}
 .og-testa h1{font-size:clamp(30px,3.4vw,38px)}
 .og-griglia{gap:48px}
@@ -207,7 +200,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 /* avanzamento a case: una casa per lezione del capitolo */
 .og-case{display:flex;gap:3px;flex-wrap:wrap}
 .og-case i{width:12px;height:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
-.og-case i.on{background:var(--accent);box-shadow:none}
+.og-case i.on{background:var(--accent-pieno);box-shadow:none}
 .og-cap{max-width:none}
 .brand{font-size:17px;white-space:nowrap}
 .brand .mk{font-size:26px}
@@ -244,7 +237,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .og-case i{width:14px;height:14px;background:var(--sq-light);box-shadow:none;border-radius:1px}
 .og-case i:nth-child(even){background:var(--sq-dark)}
 .og-case i{opacity:.35}
-.og-case i.on{opacity:1;background:var(--accent)}
+.og-case i.on{opacity:1;background:var(--accent-pieno)}
 .bk-indice{max-width:1000px}
 .ix-testa{margin-bottom:16px;gap:10px}
 .ix-testa h1{font-size:calc(26px*var(--k))}
@@ -268,7 +261,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .bk-toc{border-left:3px solid var(--accent)}
 .bk-tog,.btn:not(.pri){background:var(--surface);border-color:var(--line)}
 .og-ora .btn:not(.pri),.og-piano .btn:not(.pri),.bk-th1 .btn:not(.pri),.bk-tog{background:var(--bg)}
-.bk-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+.bk-tabs button[aria-selected="true"]{background:var(--accent-pieno);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
 @media (max-width:900px){
   .og-griglia,.ix-lista{grid-template-columns:minmax(0,1fr)}
   .og-ora,.og-piano,.og-puz{padding:14px}
@@ -278,9 +271,8 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 }
 
 /* ---------- coerenza: un solo colore, niente icone illustrate ---------- */
-[style*="--accent"]{--accent:#18528d!important;--accent-soft:rgba(24,82,141,.12)!important}
+[style*="--accent"]{--accent:var(--blu)!important;--accent-soft:var(--blu-soft)!important}
 /* secondo tono: il legno della scacchiera, per i segni di sezione; il blu resta ai comandi */
-:root{--legno:#76573a}
 [style*="--sc"],.bib,.bk-topic,.bk-sec{--sc:var(--legno)!important}
 [style*="--c:"]{--c:var(--legno)!important}
 .bib{--c-oro:var(--legno);--c-acqua:var(--legno);--c-terra:var(--legno);--c-rosa:var(--legno);--c-lavanda:var(--legno);--c-oliva:var(--legno)}
@@ -319,7 +311,6 @@ h1,h2,h3,.brand,.ix-t,.al-tile b,.bk-tiles a>b,.cap summary b,.og-primo b{font-f
 .brand{font-size:calc(18px*var(--tk))}
 
 /* ---------- cliccabile = tasto chiaro con bordo sotto; fermo = riquadro piatto ---------- */
-:root{--tasto:#faf6ee;--tasto-su:#fffdf7;--bordo-giu:rgba(39,35,29,.2)}
 .ix-r,.ix-ev,.al-tile,.al-rip,.bk-tiles a,.bk-card,.bk-act,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,.btn:not(.pri),.bk-tog,.sch{background:var(--tasto)!important;border:1px solid var(--line)!important;box-shadow:0 2px 0 var(--bordo-giu)!important;border-radius:6px}
 @media (hover:hover){
   .ix-r:hover,.ix-ev:hover,.al-tile:hover,.al-rip:hover,.bk-tiles a:hover,.bk-card:hover,.bk-act:hover,a.lz:not(.next):hover,a.atile:hover,.pz-temi a:hover,.og-primo:hover,.btn:not(.pri):hover,.bk-tog:hover{background:var(--tasto-su)!important;border-color:var(--accent)!important}
@@ -415,7 +406,6 @@ details.cap[open]{border-color:var(--line)}
 .ix-lista .ix-r,.ix-r,.bk-tiles a,.bk-tiles>*,.caps>*,.hm-lista>*,.hm-griglia>*{animation:none!important}
 
 /* ================= Chesso: apertura, colore delle aree, percorso della Scuola ================= */
-:root{--a-home:#b8862b;--a-gioca:#4f8a3c;--a-revisione:#2f7d7a;--a-scuola:#18528d;--a-allenamento:#b5523b;--a-puzzle:#c9692c;--a-biblioteca:#7a4f86;--a-profilo:#4d6b7a}
 /* icone neutre; solo la voce dove ti trovi prende il colore della sua area */
 .sidenav a .ni,.bottomnav a .ni,.bn-foglio a .ni{color:var(--muted)!important}
 .on[data-area=home] .ni{color:var(--a-home)!important}.on[data-area=gioca] .ni{color:var(--a-gioca)!important}.on[data-area=revisione] .ni{color:var(--a-revisione)!important}
@@ -497,7 +487,7 @@ a.nd:hover .nd-c{filter:brightness(1.06)}
 .og-ciao p{margin:2px 0 0;color:var(--muted);font-size:var(--fs-s)}
 .og-serie{display:grid;grid-template-columns:auto auto;grid-template-areas:"n t" "s s";gap:4px 10px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--tasto);border:1px solid var(--line);box-shadow:0 2px 0 var(--bordo-giu)}
 .og-serie-n{grid-area:n;display:flex;align-items:center;gap:4px}
-.og-serie-n b{font:700 30px/1 var(--font-display);font-variant-numeric:tabular-nums;color:#c2541f}
+.og-serie-n b{font:700 30px/1 var(--font-display);font-variant-numeric:tabular-nums;color:var(--serie)}
 .og-serie-t{grid-area:t;font-size:13px;line-height:1.15;font-weight:700;color:var(--muted)}
 .fiamma{width:30px;height:30px;flex:none}
 .f-fuori{fill:#ec7a2b;stroke:#5e3b22;stroke-width:1.3;stroke-linejoin:round}
@@ -561,7 +551,7 @@ a.al-tile>b,a.al-tile>small,a.al-tile>.st{grid-column:2}
 .bk-toc li{break-inside:avoid}
 .bk-toc a{display:flex!important;align-items:baseline;gap:10px;min-height:34px;padding:6px 0!important;color:var(--fg)!important;font-weight:400;line-height:1.3;border-bottom:1px solid var(--line)}
 .bk-toc li:last-child a{border-bottom:0}
-.bk-tn{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fffdf7;font:700 12px/1 var(--font-body);font-variant-numeric:tabular-nums;transform:translateY(-1px)}
+.bk-tn{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--accent-pieno);color:#fffdf7;font:700 12px/1 var(--font-body);font-variant-numeric:tabular-nums;transform:translateY(-1px)}
 @media (hover:hover) and (pointer:fine){.bk-toc a:hover{color:var(--accent)!important}.bk-toc a:hover .bk-tn{background:var(--a-scuola);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}}
 .bk-read{counter-reset:bk-sez}
 .bk-read h2.bk-sh{counter-increment:bk-sez;scroll-margin-top:16px}
@@ -948,3 +938,27 @@ a.al-tile>.al-chips:empty{display:none}
   .bk-rt{margin:24px 0 8px!important}
   .bk-sec h1{font-size:var(--m-h1)!important}
 }
+
+/* ================= Identità: navigazione blu notte =================
+   Menu laterale e barra del telefono hanno il fondo --barra; l'ottone (--segno) dice dove sei.
+   Colori solo da colori.css. */
+.sidebar{background:var(--barra)!important;border-right:0!important;color:var(--barra-fg)}
+.sidebar .brand,.sidebar .brand .nome{color:var(--barra-fg)}
+.sidebar .brand .nome b{color:var(--segno)}
+.sidebar .sidenav a,.sidebar .scuro-t,.sidebar .imp-l{color:var(--barra-muto)}
+.sidebar .sidenav a .ni,.bottomnav a .ni,.bottomnav .bn-altro .ni{color:var(--barra-muto)!important}
+.sidebar .sidenav a:hover,.sidebar .scuro-t:hover,.sidebar .imp-l:hover{background:var(--barra-su);color:var(--barra-fg)}
+.sidebar .nav-ind,.bottomnav .nav-ind{background:var(--barra-on)!important}
+.sidebar .nav-ind{box-shadow:inset 3px 0 0 var(--segno)!important}
+.sidebar .sidenav a.on,.bottomnav a.on,.bottomnav .bn-altro.on{color:#fff!important}
+.sidebar .sidenav a.on .ni,.bottomnav a.on .ni,.bottomnav .bn-altro.on .ni{color:var(--segno)!important}
+.sidebar .sidenav a::before{display:none}
+.sidebar :focus-visible,.bottomnav :focus-visible{outline:2px solid var(--segno);outline-offset:2px}
+@media (max-width:900px){
+  .bottomnav{background:var(--barra)!important;border-color:transparent!important}
+  .bottomnav a,.bottomnav .bn-altro{color:var(--barra-muto)}
+}
+.sidebar .rc-side{background:var(--barra-su)!important;border-color:var(--barra-linea)!important;color:var(--barra-muto)!important;box-shadow:none!important}
+.sidebar .rc-side:hover{background:var(--barra-on)!important;color:var(--barra-fg)!important}
+.sidebar .rc-side kbd{border-color:var(--barra-linea);color:var(--barra-muto);background:none}
+.btn.pri{border-color:transparent!important}

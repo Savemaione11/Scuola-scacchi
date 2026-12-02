@@ -13,6 +13,7 @@ import * as biblioteca from "./areas/biblioteca/index.js";
 import * as profilo from "./areas/profilo/index.js";
 import "./styles/tema.css";
 import "./styles/scuro.css";
+import "./styles/colori.css";
 import {img3d,ICONE_3D,icoLinea,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {apertura} from "./core/apertura.js";

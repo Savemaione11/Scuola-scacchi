@@ -1,13 +1,13 @@
 /* Stili dell'area Aperture: solo variabili di tokens.css. */
 .ap-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 20px}
 .ap-tabs a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:0 16px;font-size:var(--fs-s);font-weight:400;text-decoration:none}
-.ap-tabs a.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.ap-tabs a.on{background:var(--accent-pieno);border-color:var(--accent);color:var(--accent-fg)}
 .ap-nome{font-family:var(--font-display);font-size:var(--fs-xl);margin:8px 0 2px}
 .ap-eco{font-size:var(--fs-s);color:var(--muted);margin:0 0 12px}
 .ap-linea{margin:10px 0}
 .ap-linea button{border:0;background:none;padding:2px 5px;border-radius:5px;color:var(--fg);font-size:var(--fs-m);font-variant-numeric:tabular-nums}
 .ap-linea button:hover{background:var(--surface-2)}
-.ap-linea button.on{background:var(--accent);color:var(--accent-fg)}
+.ap-linea button.on{background:var(--accent-pieno);color:var(--accent-fg)}
 .ap-linea .n{color:var(--muted);margin-left:4px;font-size:var(--fs-s)}
 .ap-sez{font-size:var(--fs-s);font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);margin:18px 0 8px}
 .ap-seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -41,7 +41,7 @@
 .ap-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ap-miei{display:flex;gap:2px;margin:6px 0 2px}
 .ap-miei span{flex:1;height:5px;border-radius:3px;background:var(--surface-2)}
-.ap-miei span.ok{background:var(--ok)} .ap-miei span.bad{background:var(--bad)} .ap-miei span.cur{background:var(--accent)}
+.ap-miei span.ok{background:var(--ok)} .ap-miei span.bad{background:var(--bad)} .ap-miei span.cur{background:var(--accent-pieno)}
 .ap-filtri{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
 .ap-cat{margin-top:26px}
 .ap-cat h2{font-size:var(--fs-xl)}
@@ -148,7 +148,7 @@ a.ap-var{text-decoration:none}
 .ap-top #fb:empty{display:none}
 .ap-tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .ap-tabs2 button{flex:none;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:var(--fs-s);font-weight:400;min-height:var(--tap);cursor:pointer;white-space:nowrap}
-.ap-tabs2 button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.ap-tabs2 button.on{background:var(--accent-pieno);border-color:var(--accent);color:var(--accent-fg)}
 .ap-tp{padding-top:10px}
 .ap-tp[hidden]{display:none}
 @media (min-width:901px){.ap-scheda{--bd:min(600px,max(300px,calc(100dvh - var(--lt,150px) - 24px - 64px - 56px)))}

@@ -141,7 +141,7 @@
 .gf-nota{margin:10px 20px 0;font-size:var(--fs-s);color:var(--muted);text-align:center}
 .gf-az{display:grid;gap:8px;padding:16px 20px 20px}
 .gf-az .btn{width:100%;justify-content:center}
-.gf-az .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.gf-az .btn.pri{background:var(--accent-pieno);border-color:var(--accent);color:var(--accent-fg)}
 @keyframes gf-pop{from{transform:translateY(16px) scale(.96);opacity:0}}
 @keyframes gf-sfondo{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.gf,.gf::backdrop{animation:none}}
