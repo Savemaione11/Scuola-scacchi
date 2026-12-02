@@ -322,7 +322,7 @@ function legaTuePartite() {
 }
 function voce(p) {
   const rev = revisioni()[p.id];
-  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">${rev ? "Riapri" : "Rivedi"}</button></div>`;
+  return `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.origine || "")} ${esc(p.data || "")} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse${rev ? " · rivista" : ""}</small></div><button class="btn" data-riv="${esc(p.id)}">Rivedi</button></div>`;
 }
 function rigaTema({ tema, n }, quando = "nelle ultime partite") {
   const l = lezionePerTema(tema);
