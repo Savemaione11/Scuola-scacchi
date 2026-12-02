@@ -16,6 +16,7 @@ import { iconaSezione } from '../biblioteca/icone.js';
 import { scegliTema, prossimoPuzzle, ripassiScaduti } from './selezione.js';
 import { archivio, leggiProfilo, salvaProfilo, leggiCarte, salvaCarte, leggiVisti, salvaVisti } from './archivio.js';
 import { puzzleDelGiorno } from './api.js';
+import { chiudiGiorno } from './giorno.js';
 import { CATEGORIE, ESERCIZI, PUZZLE, RIEPILOGO, categoria, temiDi, categoriaDelTema, SPIEGA } from './categorie.js';
 import * as aperture from '../aperture/index.js';
 import * as R from '../aperture/repertorio.js';
@@ -363,9 +364,7 @@ async function giornoUI(el) {
   ferma = giocaPuzzle(area, g.pz, {
     etichetta: new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' }),
     fine: r => {
-      const pr = leggiProfilo();
-      if (!g.fatto) { registra(pr, { temi: g.pz.temi.filter(t => TEMI[t]), rating: g.pz.r, esito: r.giusto ? 1 : r.aiuti ? 0.5 : 0 }); salvaProfilo(pr); }
-      store.set('scuola.puzzleGiorno', { giorno: g.data, ok: !!r.giusto });
+      chiudiGiorno(g, r);
       r.prossimo('<a class="btn pri" href="#allenamento/allenati">Altri puzzle &rarr;</a><span class="al-note"> Domani ne arriva un altro.</span>');
     },
   });
