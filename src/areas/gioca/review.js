@@ -16,8 +16,7 @@ export const CLASSI = {
 
 /* Regole uniche del giudizio, uguali in partita (analisi live) e in Revisione.
    Misurate su 803 mosse contro Stockfish a profondità 20: profondità 14, «Migliore» solo per la prima scelta.
-   In partita 3 linee (c'è il tempo mentre pensi), in Revisione 1 linea per non far aspettare minuti;
-   la Revisione poi ripassa tutta la partita a profondità 18 in sottofondo e aggiorna i giudizi. */
+   In partita 3 linee a profondità 14 (c'è il tempo mentre pensi); in Revisione 1 linea a profondità 18 (index.js, PROF_REV). */
 export const PROFONDITA = 14;
 export const LINEE = 3;
 // revisioni salvate con regole vecchie (prima del 02/12/2026) si rifanno quando si riaprono

@@ -996,7 +996,7 @@ async function apriRevisione(partita, sostituisci = false) {
   $("#turn").innerHTML = navRv().replace(/<button /g, "<button disabled ");
   $("#sotto").innerHTML = `<div class="rv-scrub" aria-hidden="true"><svg class="grafico" viewBox="0 0 600 84" preserveAspectRatio="none"><rect width="600" height="84" fill="var(--eval-nero)" opacity=".85"/></svg></div>`;
   const rev = await rivedi(getMotore(), partita, {
-    depth: 12, annulla: R.annulla,
+    depth: PROF_REV, annulla: R.annulla,
     onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; const tt = $("#progt"); if (tt) tt.textContent = `${i + 1} / ${n + 1}`; },
   }).catch((e) => { console.error(e); return null; });
   if (!vivi(t)) return;
@@ -1009,8 +1009,8 @@ async function apriRevisione(partita, sostituisci = false) {
   approfondisci(R, t);
 }
 
-/* Prima passata a profondità 14 (pronta in poco), poi la partita si ripassa a profondità 18 in sottofondo
-   con il secondo Stockfish: intanto si può già sfogliare, alla fine i giudizi si aggiornano e si salvano. */
+/* Le partite nuove si analizzano subito a profondità 18. Le revisioni salvate prima, meno profonde, si aprono
+   subito e si ripassano a profondità 18 in sottofondo con il secondo Stockfish: alla fine i giudizi si aggiornano e si salvano. */
 const PROF_REV = 18;
 async function approfondisci(R, t) {
   if ((R.rev.prof || 0) >= PROF_REV) return;
