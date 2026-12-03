@@ -407,12 +407,14 @@ function voce(p) {
   // riga verde, rossa o grigia secondo il risultato per te (o per l'account cercato): allora il punteggio non serve
   return `<div class="voce g-pt${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small><span class="g-orig">${esc(p.origine || "")}</span>${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse</small></div><span class="g-vaz"><button class="btn g-riv" data-riv="${esc(p.id)}" aria-label="Rivedi ${esc(p.bianco)} – ${esc(p.nero)}" title="Rivedi">${OCCHIO}<span>Rivedi</span></button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
 }
-/* Nelle liste prima il giocatore di riferimento (tu o l'account cercato), con il pallino del suo colore;
+/* Nelle liste prima il giocatore di riferimento (tu o l'account cercato); ognuno ha il pallino del suo colore;
    dentro la partita resta Bianco – Nero. */
 function chiGioca(p, mio) {
   if (mio !== "w" && mio !== "b") return `${esc(p.bianco)} – ${esc(p.nero)}`;
-  const [a, b] = mio === "w" ? [p.bianco, p.nero] : [p.nero, p.bianco];
-  return `<i class="g-pal g-pal-${mio}" title="${mio === "w" ? "Bianco" : "Nero"}" aria-label="${mio === "w" ? "col Bianco" : "col Nero"}" role="img"></i>${esc(a)} – ${esc(b)}`;
+  const [a, b] = mio === "w" ? [p.bianco, p.nero] : [p.nero, p.bianco], lui = mio === "w" ? "b" : "w";
+  const pal = (c) => `<i class="g-pal g-pal-${c}" title="${c === "w" ? "Bianco" : "Nero"}" aria-label="${c === "w" ? "col Bianco" : "col Nero"}" role="img"></i>`;
+  // pallino e nome restano insieme: se la riga va a capo, va a capo tutto il nome dell'avversario
+  return `<span class="g-gioc">${pal(mio)}${esc(a)} –</span> <span class="g-gioc">${pal(lui)}${esc(b)}</span>`;
 }
 /* Occhio (Lucide «eye», ISC): sul telefono sostituisce la scritta «Rivedi», così i nomi stanno in una riga */
 const OCCHIO = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>`;
