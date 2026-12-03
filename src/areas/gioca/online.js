@@ -86,15 +86,15 @@ export function htmlSfida(TEMPI, aperto = false) {
   const tm = TEMPI.some((x) => x.v === tempo) ? tempo : "10+0";
   return `<details class="panel" id="amico"${aperto ? " open" : ""}>
     <summary>Gioca online con un amico</summary>
-    <div class="etich"><label for="a-cod">Hai ricevuto un codice?</label></div>
-    <div class="riga a-codice"><input type="text" id="a-cod" maxlength="12" placeholder="es. F4AB ENMJ" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="btn" id="a-entra">Entra</button></div>
-    <p class="errore-msg" id="a-cerr" role="alert"></p>
     <div class="etich">Il tuo colore</div>
     <div class="riga" id="a-col">${[["r", "A caso"], ["w", "Bianco"], ["b", "Nero"]].map(([v, n]) => `<button class="chip${v === "r" ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
     <div class="etich">Tempo</div>
     ${scelta("a-tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), tm)}
     <p class="errore-msg" id="a-err" role="alert"></p>
     <div class="actions"><button class="btn pri" id="a-crea">Crea la partita</button></div>
+    <div class="etich"><label for="a-cod">Hai ricevuto un codice?</label></div>
+    <div class="riga a-codice"><input type="text" id="a-cod" maxlength="12" placeholder="es. F4AB ENMJ" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="btn" id="a-entra">Entra</button></div>
+    <p class="errore-msg" id="a-cerr" role="alert"></p>
   </details>`;
 }
 
