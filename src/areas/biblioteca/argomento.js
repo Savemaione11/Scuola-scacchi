@@ -28,7 +28,8 @@ const NOMI_TEMA={discoveredCheck:"Scacco di scoperta",castling:"Arrocco",pillsbu
 const grassetto=h=>h.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 const caseCliccabili=h=>h.replace(/(^|[^\wÀ-ÿ])([RDTAC]?x?)([a-h][1-8])(?![\w])/g,(m,pre,pz,sq)=>`${pre}<button type="button" class="bk-sq" data-sq="${sq}">${pz}${sq}</button>`);
 /* [testo](id-della-voce) = rimando a un'altra voce della Biblioteca */
-const conCase=t=>grassetto(esc(t)).split(/(\[[^\]]+\]\((?:p:)?[a-z0-9_-]+\))/).map(x=>{const m=x.match(/^\[([^\]]+)\]\(((?:p:)?[a-z0-9_-]+)\)$/);return m?`<a class="bk-link" href="${m[2].startsWith("p:")?"#biblioteca/partite/p/"+m[2].slice(2):"#biblioteca/a/"+m[2]}">${m[1]}</a>`:caseCliccabili(x)}).join("");
+/* [testo](p:id-partita) apre una partita; [testo](p:id-partita@N) la apre dopo N semimosse */
+const conCase=t=>grassetto(esc(t)).split(/(\[[^\]]+\]\((?:p:[a-z0-9_-]+(?:@\d+)?|[a-z0-9_-]+)\))/).map(x=>{const m=x.match(/^\[([^\]]+)\]\((?:p:([a-z0-9_-]+)(?:@(\d+))?|([a-z0-9_-]+))\)$/);return m?`<a class="bk-link" href="${m[2]?"#biblioteca/partite/p/"+m[2]+(m[3]?"/"+m[3]:""):"#biblioteca/a/"+m[4]}">${m[1]}</a>`:caseCliccabili(x)}).join("");
 /* Il testo si scrive a blocchi (vedi testo.js): paragrafi, titoli «## », riquadri «> » e «!> », elenchi «- »
    e diagrammi «@ FEN | mosse {commento} | didascalia». */
 export const titoloId=(t,i)=>"s"+i+"-"+t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
