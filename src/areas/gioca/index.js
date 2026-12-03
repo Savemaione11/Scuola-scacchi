@@ -1008,12 +1008,14 @@ async function apriRevisione(partita, sostituisci = false) {
   passo("#revisione/partita/" + encodeURIComponent(partita.id), sostituisci);
   const salvata = revisioni()[partita.id]?.v === VERSIONE_REV ? revisioni()[partita.id] : null;
   const mio = partita.mio || indovinaColore(partita);
-  layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, false, "grev");
+  const oroRev = orologiDi(partita);
+  layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, !!oroRev?.some(Number.isFinite), "grev");
   $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; if (R.annulla2) R.annulla2.v = true; indietroPasso(); };
   const orient = mio === "b" ? "b" : "w";
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
-  R.board = board;
+  R.board = board; R.orologi = oroRev;
+  { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = orient === "w" ? partita.nero : partita.bianco; if (giu) giu.textContent = orient === "w" ? partita.bianco : partita.nero; }
   $("#eb").hidden = false;
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
@@ -1278,6 +1280,7 @@ function vai(R, i, t, { veloce = false } = {}) {
   if (ind) ind.disabled = i < 0; if (av) av.disabled = i >= n - 1;
   aggiornaMosse(R);
   barraRevisione(R);
+  orologiRevisione(R);
   if (!veloce) dettaglio(R, t);
 }
 
@@ -1332,7 +1335,7 @@ function dettaglio(R, t) {
   const eq = p.migliore === p.uci;
   d.innerHTML = `<div class="callout" style="margin-top:14px">
       <span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${c.nome}</span>
-      <b>${num} ${esc(it(p.san))}${esc(R.partita.segni?.[R.idx] || "")}</b>${orologioHtml(R)}
+      <b>${num} ${esc(it(p.san))}${esc(R.partita.segni?.[R.idx] || "")}</b>
       ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b> · prima: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}</p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
     </div>${notePgnHtml(R, R.idx, p.fenPrima)}
     <div class="actions">
@@ -1381,13 +1384,20 @@ function legaVarianti(R, box) {
     box.querySelector(".rv-vm.on")?.classList.remove("on"); b.classList.add("on");
   });
 }
-/* tempo rimasto sull'orologio dopo la mossa, se il PGN lo aveva */
-function orologioHtml(R) {
-  if (R.orologi === undefined) R.orologi = orologiDi(R.partita);   // dal PGN o, per le partite giocate qui, da cadenza e tempi
-  const s = R.orologi?.[R.idx];
-  if (!Number.isFinite(s)) return "";
-  const m = Math.floor(s / 60), h = Math.floor(m / 60), ss = String(Math.floor(s % 60)).padStart(2, "0");
-  return `<small class="rv-oro" title="Tempo rimasto sull'orologio">${h ? `${h}:${String(m % 60).padStart(2, "0")}` : m}:${ss}</small>`;
+/* Orologi sopra e sotto la scacchiera in revisione: il tempo che ciascuno aveva alla mossa mostrata
+   (l'ultimo valore del suo orologio fino a lì; all'inizio la cadenza). Acceso quello di chi deve muovere. */
+function orologiRevisione(R) {
+  const O = R.orologi; if (!O || !$("#ck-me")) return;
+  const ini = /^(\d+)\+/.exec(R.partita.cadenza || "");
+  const resta = (c) => { for (let k = R.idx; k >= 0; k--) if (R.rev.plies[k]?.col === c && Number.isFinite(O[k])) return O[k]; return ini && +ini[1] ? +ini[1] * 60 : null; };
+  const turno = R.rev.plies[R.idx + 1]?.col ?? (R.rev.plies[R.idx]?.col === "w" ? "b" : "w");
+  const giu = R.board.orient === "b" ? "b" : "w";
+  for (const [id, c] of [["#ck-me", giu], ["#ck-opp", giu === "w" ? "b" : "w"]]) {
+    const e = $(id), s = resta(c);
+    e.querySelector(".ct").textContent = s == null ? "–" : fmt(s * 1000);
+    e.classList.toggle("on", turno === c);
+    e.classList.toggle("low", s != null && s < 20);
+  }
 }
 
 const paroleTb = (c) => ({ win: "vinta", "cursed-win": "vinta ma patta per la regola delle 50 mosse", draw: "patta", "blessed-loss": "persa ma patta per la regola delle 50 mosse", loss: "persa" }[c] || c);

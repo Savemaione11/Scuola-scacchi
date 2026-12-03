@@ -490,4 +490,3 @@
 .gioca .rv-vm:hover{background:var(--surface-2)}
 .gioca .rv-vm.on{background:var(--accent-pieno);color:var(--accent-fg)}
 .gioca .rv-vn{font-style:italic}
-.gioca .rv-oro{margin-left:8px;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
