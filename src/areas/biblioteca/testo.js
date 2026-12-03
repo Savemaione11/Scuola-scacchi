@@ -16,6 +16,8 @@ export function blocchi(t){
   /* un riquadro «!> Titolo» seguito da un elenco tiene l'elenco dentro di sé */
   t=String(t||"").replace(/(^|\n)(!> [^\n:]*)\n((?:- [^\n]*(?:\n|$))+)/g,(m,a,h,l)=>a+h+"\u0001"+l.trim().split("\n").map(x=>x.replace(/^-\s*/,"").trim()).join("\u0001")+"\n");
   t=t.replace(/([^\n-][^\n]*)\n(- )/g,"$1\n\n$2").replace(/(\n- [^\n]*)\n([^\n-])/g,"$1\n\n$2");
+  /* elenco numerato «1. … / 2. …»: anche lui staccato dal paragrafo che lo precede e da quello che segue */
+  t=t.replace(/([^\n])\n(1\. )/g,"$1\n\n$2").replace(/(\n\d+\. [^\n]*)\n(?!\d+\. )([^\n])/g,"$1\n\n$2");
   return t.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{
     if(p.startsWith("## "))return {t:"h",x:p.slice(3).trim()};
     if(p.startsWith("!> ")&&p.includes("\u0001")){const [tit,...li]=p.slice(3).split("\u0001");return {t:"warn",x:tit.trim(),li}}
@@ -23,6 +25,7 @@ export function blocchi(t){
     if(p.startsWith("> "))return {t:"box",x:p.slice(2).replace(/\n>\s?/g," ").trim()};
     if(p.startsWith("@ "))return {t:"dia",x:diagramma(p.slice(2))};
     if(/^- /.test(p))return {t:"ul",x:p.split(/\n/).map(l=>l.replace(/^-\s*/,"").trim()).filter(Boolean)};
+    {const r=p.split(/\n/);if(r.length>1&&r.every(l=>/^\d+\. /.test(l)))return {t:"ul",ord:true,x:r.map(l=>l.replace(/^\d+\.\s*/,"").trim())};}
     return {t:"p",x:p.replace(/\n/g," ")};
   });
 }
