@@ -187,13 +187,14 @@ function replay(s,P,head){
 function verify(s,P,head){
   let j=0;const res=[];
   function bar(){return `<div class="vprog">${s.items.map((_,x)=>`<span class="${x<res.length?(res[x]?'ok':'bad'):(x===j?'cur':'')}"></span>`).join('')}</div>`}
-  function after(first){res.push(first);setTimeout(()=>{const a=$('#nx');a.innerHTML=j<s.items.length-1?'<button class="btn pri" id="vn">Domanda successiva &rarr;</button>':nextBtn('Vedi il risultato');
+  function after(first){res.push(first);setTimeout(()=>{const a=$('#nx');a.innerHTML=j<s.items.length-1?`<button class="btn pri" id="vn">${U.verifica?'Esercizio successivo':'Domanda successiva'} &rarr;</button>`:nextBtn('Vedi il risultato');
     if(j<s.items.length-1)$('#vn').onclick=()=>{j++;run()};else{L.results[L.i]=res.every(Boolean);L.verify=res;stepNav();bindNext()}},0)}
   function run(){
-    const it_=s.items[j];const hd=head+bar()+`<p class="src">Domanda ${j+1} di ${s.items.length}. Nessun suggerimento: conta il primo tentativo.</p>`;
+    const it_=s.items[j];const hd=head+bar()+`<p class="src">${U.verifica?'Esercizio':'Domanda'} ${j+1} di ${s.items.length}. Nessun suggerimento: conta il primo tentativo.</p>`;
     if(it_.type==='click')clickTask(it_,P,hd,()=>{},{inline:true,after});
-    else if(it_.type==='play')playTask(it_,P,hd,()=>{},{inline:true,after});
+    else if(it_.type==='play'){playTask(it_,P,hd,()=>{},{inline:true,after});if(U.verifica)soluzione(it_)}
     else{
+      if(it_.fen){resetBoard(it_.fen,it_.orient);L.board.render()}/* domanda a scelta su una posizione */
       P.innerHTML=hd+`<p><b>${it_.q}</b></p><div class="mc">${it_.opts.map((o,x)=>`<button data-x="${x}">${o}</button>`).join('')}</div><div id="fb"></div><div class="actions"><span id="nx"></span></div>`;
       let answered=false;
       P.querySelectorAll('.mc button').forEach(btn=>btn.onclick=()=>{if(answered)return;answered=true;const x=+btn.dataset.x;const ok=x===it_.answer;
@@ -201,6 +202,14 @@ function verify(s,P,head){
         $('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?it_.ok:it_.bad}</div>`;after(ok)});
     }
     adatta(it_.type==='click'||it_.type==='play'?{...peggiore(it_),nx:true}:{fb:piuLungo([it_.ok,it_.bad]),nx:true});
+  }
+  /* verifica di capitolo: chi non trova la mossa può vedere la soluzione spiegata (l'esercizio conta come sbagliato) */
+  function soluzione(it_){
+    const nx=$('#nx');if(!nx)return;nx.innerHTML='<button class="btn" id="sol">Mostrami la soluzione</button>';
+    $('#sol').onclick=()=>{nx.innerHTML='';resetBoard(it_.fen,it_.orient);const b=L.board;b.render();let k=0;
+      const passo=()=>{if(k<it_.line.length){b.play(it_.line[k++]);b.render();setTimeout(passo,700);return}
+        $('#fb').innerHTML=`<div class="fb info">${it_.ok.replace(/^Giusto: /,'Soluzione: ')}</div>`;after(false)};
+      setTimeout(passo,300)};
   }
   run();
 }

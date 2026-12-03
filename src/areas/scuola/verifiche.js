@@ -1,5 +1,6 @@
-/* Verifica di fine capitolo. Si compone con le domande delle verifiche finali delle lezioni del capitolo
-   (posizioni e risposte già controllate), così non c'è contenuto nuovo da mantenere.
+/* Verifica di fine capitolo: un test «sul campo» con posizioni nuove, mai viste nelle lezioni.
+   Le domande stanno in campo.json, divise per lezione (posizioni da partite vere, controllate con Stockfish:
+   le genera tools/scuola/verifiche-campo.mjs). Se un capitolo non ne ha, si usano le verifiche delle sue lezioni.
    Superarla sblocca il capitolo dopo; gli errori fanno tornare le lezioni interessate nel ripasso dilazionato.
    Dati: chiave «scuola.verifiche» = { <numeroCapitolo>: { ok, punti, su, data } }. */
 import {store} from "../../core/store.js";
@@ -42,9 +43,11 @@ export async function componi(n){
   const c=capitolo(n);
   if(!haVerifica(c))return null;
   const per=[];
+  let campo={};try{campo=(await import('./campo.json')).default}catch(e){}
+  const nuove=lezioniDisponibili(c).some(([,id])=>campo[id]&&campo[id].length);
   for(const [nome,id] of lezioniDisponibili(c)){
     const u=await carica(id);if(!u)continue;
-    const v=(u.passi||[]).find(p=>p.type==='verify');if(!v)continue;
+    const v=nuove?{items:campo[id]||[]}:(u.passi||[]).find(p=>p.type==='verify');if(!v||!v.items.length)continue;
     per.push({id,nome,temi:u.temi||[],items:mescola(v.items)});
   }
   const scelte=[];
