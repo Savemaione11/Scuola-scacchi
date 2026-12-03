@@ -231,6 +231,13 @@ export function scaricaFile(nome, testo, tipo = 'application/x-chess-pgn') {
    vociPgn() sono le voci da mettere in un menu «Altro»; legaPgn(box, dammi, rev) le collega:
    dammi() restituisce la partita del momento, rev() (facoltativa) la sua revisione. */
 export const vociPgn = () => `<button type="button" data-pgn="copia">Copia il PGN</button><button type="button" data-pgn="scarica">Scarica il PGN</button>${navigator.share ? '<button type="button" data-pgn="condividi">Condividi il PGN</button>' : ''}`;
+/** Data da mostrare all'italiana, gg-mm-aaaa: «2026-12-03» o «2026.12.03» (PGN) → «03-12-2026». Parti ignote («??») restano «??». */
+export function dataIt(d) {
+  const m = /^(\d{4}|\?{4})[-.](\d{2}|\?\?)[-.](\d{2}|\?\?)$/.exec(String(d || '').trim());
+  if (!m) return String(d || '');
+  if (m[1] === '????') return '';
+  return m[3] === '??' ? (m[2] === '??' ? m[1] : `${m[2]}-${m[1]}`) : `${m[3]}-${m[2]}-${m[1]}`;
+}
 export const nomeFilePgn = (p) => `${[p.bianco, p.nero].join('-').replace(/[^\wÀ-ÿ-]+/g, '_')}${p.data ? '-' + p.data : ''}.pgn`;
 export function legaPgn(box, dammi, rev = null) {
   box.querySelectorAll('[data-pgn]').forEach((b) => b.onclick = async () => {
