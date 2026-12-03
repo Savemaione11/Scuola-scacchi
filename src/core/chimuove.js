@@ -33,8 +33,9 @@ function allinea(el) {
     const bb = les.querySelector(".boardbox");
     if (!bb || !PC?.matches) { el.style.removeProperty("margin-top"); el.style.removeProperty("height"); return; }
     const a = bb.getBoundingClientRect(), l = les.getBoundingClientRect();
-    el.style.marginTop = Math.max(0, Math.round(a.top - l.top)) + "px";
-    el.style.height = Math.round(a.height) + "px";
+    const z = les.offsetHeight ? l.height / les.offsetHeight : 1; // schermi grandi: la pagina è ingrandita con zoom
+    el.style.marginTop = Math.max(0, Math.round((a.top - l.top) / z)) + "px";
+    el.style.height = Math.round(a.height / z) + "px";
   };
   el._allinea = new ResizeObserver(fit);
   el._allinea.observe(les);
