@@ -16,7 +16,7 @@ import { lezionePerTema } from "./temi.js";
 import { prendiPgn } from "../../core/pgnarrivo.js";
 import { mettiAvatar, chiE } from "../../core/avatar.js";
 import { ritratto } from "../../core/personaggi.js";
-import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile, vociPgn, legaPgn, orologiDi } from "./importa.js";
+import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile, vociPgn, legaPgn, orologiDi, dataIt } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { avviso } from "../../core/avviso.js";
@@ -342,7 +342,7 @@ function mostraPgn(testo) {
   const MAXP = 40;
   out.innerHTML = `<p class="nota">${imp.length} partite nel PGN${scartate ? `, ${scartate} non leggibili` : ""}.${imp.length > MAXP ? ` Ne mostro e salvo le prime ${MAXP}.` : ""}</p>
     <div class="actions"><button class="btn pri" id="salva-imp">Salva tutte nelle tue partite</button></div>`
-    + imp.slice(0, MAXP).map((p, i) => `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${esc(p.data)} · ${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse</small></div><button class="btn" data-i="${i}">Analizza</button></div>`).join("");
+    + imp.slice(0, MAXP).map((p, i) => `<div class="voce"><div><b>${esc(p.bianco)} – ${esc(p.nero)}</b><small>${p.data && dataIt(p.data) ? esc(dataIt(p.data)) + " · " : ""}${esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse</small></div><button class="btn" data-i="${i}">Analizza</button></div>`).join("");
   out.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => apriRevisione(imp[+b.dataset.i]));
   $("#salva-imp").onclick = (e) => {
     const gia = new Set(partite().map((p) => p.bianco + "|" + p.nero + "|" + p.mosse.join("")));
@@ -420,7 +420,7 @@ function legaTuePartite() {
 function voce(p) {
   const mio = p.mio || indovinaColore(p), cl = esitoClasse({ ...p, mio });
   // riga verde, rossa o grigia secondo il risultato per te (o per l'account cercato): allora il punteggio non serve
-  return `<div class="voce g-pt${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small><span class="g-orig">${esc(p.origine || "")}</span>${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)}<span class="g-nm"> · ${Math.ceil(p.mosse.length / 2)} mosse</span></small></div><span class="g-vaz"><button class="btn g-riv" data-riv="${esc(p.id)}" aria-label="Rivedi ${esc(p.bianco)} – ${esc(p.nero)}" title="Rivedi">${OCCHIO}<span>Rivedi</span></button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+  return `<div class="voce g-pt${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small><span class="g-orig">${esc(p.origine || "")}</span>${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(dataIt(p.data))}${cl ? "" : " · " + esc(p.risultato)}<span class="g-nm"> · ${Math.ceil(p.mosse.length / 2)} mosse</span></small></div><span class="g-vaz"><button class="btn g-riv" data-riv="${esc(p.id)}" aria-label="Rivedi ${esc(p.bianco)} – ${esc(p.nero)}" title="Rivedi">${OCCHIO}<span>Rivedi</span></button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
 }
 /* Nelle liste prima il giocatore di riferimento (tu o l'account cercato); ognuno ha il pallino del suo colore;
    dentro la partita resta Bianco – Nero. */

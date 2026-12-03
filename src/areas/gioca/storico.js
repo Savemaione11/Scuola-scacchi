@@ -4,6 +4,7 @@ import { Chess } from 'chess.js';
 import { store } from '../../core/store.js';
 import { giocaUci, ETICHETTE_TEMI } from './motivi.js';
 import { TEMI as TEMI_LEZIONI } from './temi.js';
+import { dataIt } from './importa.js';
 
 const partite = () => store.get('gioca.partite', []);
 const revisioni = () => store.get('gioca.revisioni', {});
@@ -78,7 +79,7 @@ export function perRicerca() {
   const rv = revisioni();
   return partite().map((p) => {
     const chi = `${p.bianco || 'Bianco'} – ${p.nero || 'Nero'}`;
-    const s = [p.origine, p.data, p.risultato, rv[p.id] ? 'rivista' : ''].filter(Boolean).join(' · ');
-    return { t: chi, s, href: '#revisione/partita/' + encodeURIComponent(p.id), testo: [chi, p.origine, p.data, p.risultato, 'partita'].filter(Boolean).join(' ') };
+    const s = [p.origine, dataIt(p.data), p.risultato, rv[p.id] ? 'rivista' : ''].filter(Boolean).join(' · ');
+    return { t: chi, s, href: '#revisione/partita/' + encodeURIComponent(p.id), testo: [chi, p.origine, p.data, dataIt(p.data), p.risultato, 'partita'].filter(Boolean).join(' ') };
   });
 }
