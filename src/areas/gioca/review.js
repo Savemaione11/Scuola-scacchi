@@ -98,7 +98,9 @@ export async function rivedi(motore, partita, opz = {}) {
     const gi = new Chess(fens[i]);
     if (gi.in_checkmate()) analisi[i] = { terminale: 'matto' };
     else if (gi.in_stalemate() || gi.in_draw()) analisi[i] = { terminale: 'patta' };
-    else analisi[i] = { linee: await analisiGiudizio(motore, fens[i], { depth, linee: 1 }) };
+    // opz.memo: posizioni già analizzate (stessa partita, stessa profondità) da un'analisi interrotta: si riprende da lì
+    else if (opz.memo?.[i]?.linee?.length) analisi[i] = opz.memo[i];
+    else { analisi[i] = { linee: await analisiGiudizio(motore, fens[i], { depth, linee: 1 }) }; if (opz.memo) { opz.memo[i] = analisi[i]; opz.onMemo?.(); } }
     opz.onProgress?.(i, n);
     // giudizio provvisorio della mossa appena valutata e valutazione per il Bianco, per chi mostra l'analisi dal vivo
     if (opz.onPosizione) {

@@ -11,7 +11,7 @@ import { caricaPesi, probabilita } from "./maia.js";
 import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
 import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
 import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, classeTb, VERSIONE as VERSIONE_REV } from "./review.js";
-import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa } from "./sincpartite.js";
+import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa, memoAnalisi, salvaMemo, chiudiMemo } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { prendiPgn } from "../../core/pgnarrivo.js";
 import { mettiAvatar, chiE } from "../../core/avatar.js";
@@ -289,7 +289,8 @@ function menuRevisione(importa = false) {
   const via = ascoltaSinc(() => {
     if (!vivi(t0) || !$("#tuePanel")) { via(); return; }
     const st = $("#tueStato");
-    if (st) { st.textContent = statoTesto(); $("#sincOra").disabled = infoSinc().inCorso; }
+    if (st) { st.textContent = statoTesto(); st.hidden = !st.textContent; const so = $("#sincOra"); if (so) so.disabled = infoSinc().inCorso; }
+    segnaInAnalisi();
     // a fine scaricamento o analisi si ridisegna l'elenco (se non si sta guardando «Mostra tutte»)
     const firma = partite().map((p) => p.id).join() + Object.keys(revisioni()).length;
     if (firma !== $("#tuePanel").dataset.firma && !$("#tue")?.dataset.tutte) { $("#tuePanel").innerHTML = tuePartiteHtml(); legaTuePartite(); }
@@ -378,13 +379,27 @@ function tuePartiteHtml() {
   const salvate = partite();
   const nomiOk = haNomi();
   const testa = `<div class="g-tuetesta"><h2>Le tue partite</h2>${nomiOk ? `<button class="btn" id="sincOra"${infoSinc().inCorso ? " disabled" : ""}>Sincronizza</button>` : ""}</div>
-    ${nomiOk ? `<p class="nota g-sinc" id="tueStato" aria-live="polite">${esc(statoTesto())}</p>` : `<p class="nota g-sinc">Scrivi il tuo nome su Lichess o Chess.com in <a class="lnk" href="#impostazioni/partite">Impostazioni › Partite</a>: le tue partite arriveranno da sole e le analizzo io.</p>`}`;
+    ${nomiOk ? "" : `<p class="nota g-sinc">Scrivi il tuo nome su Lichess o Chess.com in <a class="lnk" href="#impostazioni/partite">Impostazioni › Partite</a>: le tue partite arriveranno da sole e le analizzo io.</p>`}
+    <p class="nota g-sinc" id="tueStato" aria-live="polite"${statoTesto() ? "" : " hidden"}>${esc(statoTesto())}</p>`;
   // tutte le partite: su PC l'elenco scorre dentro il riquadro, sul telefono se ne vedono 8 finché non si preme «Mostra tutte»
   return testa + (salvate.length ? `<div class="lista" id="tue">${salvate.map((p) => voce(p)).join("")}</div>
     <div class="actions">${salvate.length > 8 ? `<button class="btn" id="tutte">Mostra tutte</button>` : ""}<button class="btn" id="pgn-tutte">Scarica in PGN</button></div>` : '');
 }
+/* La partita che Stockfish sta analizzando in sottofondo: al posto delle mosse, «analisi 40%» finché non è pronta
+   (così sul telefono la riga resta della stessa altezza) */
+function segnaInAnalisi() {
+  const i = infoSinc();
+  document.querySelectorAll("#tue .g-anz").forEach((e) => { if (e.dataset.id !== i.inAnalisi) { const nm = e.parentNode.querySelector(".g-nm"); if (nm) nm.hidden = false; e.remove(); } });
+  if (!i.inAnalisi) return;
+  const b = [...document.querySelectorAll("#tue [data-riv]")].find((x) => x.dataset.riv === i.inAnalisi);
+  const sm = b?.closest(".voce")?.querySelector("small"); if (!sm) return;
+  let e = sm.querySelector(".g-anz");
+  if (!e) { e = document.createElement("span"); e.className = "g-anz"; e.dataset.id = i.inAnalisi; sm.append(e); const nm = sm.querySelector(".g-nm"); if (nm) nm.hidden = true; }
+  e.textContent = ` · analisi ${Math.round((i.passo || 0) * 100)}%`;
+}
 function legaTuePartite() {
   const box = $("#tuePanel"); if (!box) return;
+  segnaInAnalisi();
   box.dataset.firma = partite().map((p) => p.id).join() + Object.keys(revisioni()).length;
   // «Mostra tutte» e «Mostra meno» con lo stesso tasto
   $("#tutte")?.addEventListener("click", (e) => {
@@ -405,7 +420,7 @@ function legaTuePartite() {
 function voce(p) {
   const mio = p.mio || indovinaColore(p), cl = esitoClasse({ ...p, mio });
   // riga verde, rossa o grigia secondo il risultato per te (o per l'account cercato): allora il punteggio non serve
-  return `<div class="voce g-pt${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small><span class="g-orig">${esc(p.origine || "")}</span>${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)} · ${Math.ceil(p.mosse.length / 2)} mosse</small></div><span class="g-vaz"><button class="btn g-riv" data-riv="${esc(p.id)}" aria-label="Rivedi ${esc(p.bianco)} – ${esc(p.nero)}" title="Rivedi">${OCCHIO}<span>Rivedi</span></button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
+  return `<div class="voce g-pt${cl ? " ga-" + cl : ""}"><div><b>${logoOrigine(p.origine)}${chiGioca(p, mio)}</b><small><span class="g-orig">${esc(p.origine || "")}</span>${p.altro && p.utente ? ` · ${esc(p.utente)} ·` : ""} ${esc(p.data || "")}${cl ? "" : " · " + esc(p.risultato)}<span class="g-nm"> · ${Math.ceil(p.mosse.length / 2)} mosse</span></small></div><span class="g-vaz"><button class="btn g-riv" data-riv="${esc(p.id)}" aria-label="Rivedi ${esc(p.bianco)} – ${esc(p.nero)}" title="Rivedi">${OCCHIO}<span>Rivedi</span></button><button class="btn g-cest" data-elimina="${esc(p.id)}" aria-label="Elimina ${esc(p.bianco)} – ${esc(p.nero)}" title="Elimina">${CESTINO}</button></span></div>`;
 }
 /* Nelle liste prima il giocatore di riferimento (tu o l'account cercato); ognuno ha il pallino del suo colore;
    dentro la partita resta Bianco – Nero. */
@@ -1048,7 +1063,7 @@ async function apriRevisione(partita, sostituisci = false) {
   };
   graficoVivo(mosseR.length);
   const rev = await rivedi(getMotore(), partita, {
-    depth: PROF_REV, annulla: R.annulla,
+    depth: PROF_REV, annulla: R.annulla, memo: memoAnalisi(partita.id), onMemo: () => salvaMemo(),
     onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; },
     onPosizione: (i, n, vb, cl) => {
       if (!vivi(t) || !$("#rvq")) return;
@@ -1066,8 +1081,13 @@ async function apriRevisione(partita, sostituisci = false) {
       }
     },
   }).catch((e) => { console.error(e); return null; });
-  if (!vivi(t)) return;
+  if (!vivi(t)) {   // uscendo a metà, quello che è fatto resta: si riprende dopo (anche in sottofondo); se era finita si salva
+    if (rev) { chiudiMemo(partita.id); rev.mio = mio; store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).filter(([k]) => k !== partita.id).slice(-(MAX_REVISIONI - 1))), [partita.id]: comprimi(rev) }); }
+    else salvaMemo(true);
+    return;
+  }
   board.setFen(partita.fenIniziale || START);
+  if (rev) chiudiMemo(partita.id);
   if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Ricarica la pagina e riprova.</p>`; return; }
   rev.mio = mio;
   R.rev = rev;

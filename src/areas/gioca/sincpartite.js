@@ -50,11 +50,11 @@ export function ascolta(fn) { ascolti.add(fn); return () => ascolti.delete(fn); 
 const avvisa = () => [...ascolti].forEach((f) => { try { f(info()); } catch (e) { /* ignora */ } });
 
 let inCorso = null;
-const coda = { attiva: false, partita: null, fatte: 0, annulla: null };
-/** Stato da mostrare: { inCorso, quando, nuove, errore, daAnalizzare, analizzando } */
+const coda = { attiva: false, partita: null, passo: 0, fatte: 0, annulla: null };
+/** Stato da mostrare: { inCorso, quando, nuove, errore, daAnalizzare, analizzando, inAnalisi (id), passo (0…1) } */
 export function info() {
   const s = leggi();
-  return { inCorso: !!inCorso, quando: s.quando || 0, nuove: s.nuove || 0, errore: s.errore || '', daAnalizzare: daAnalizzare().length, analizzando: !!coda.partita };
+  return { inCorso: !!inCorso, quando: s.quando || 0, nuove: s.nuove || 0, errore: s.errore || '', daAnalizzare: daAnalizzare().length, analizzando: !!coda.partita, inAnalisi: coda.partita?.id || null, passo: coda.passo };
 }
 
 /* ---------- richieste ai due siti ---------- */
@@ -194,33 +194,64 @@ function daAnalizzare() {
   const rv = store.get('gioca.revisioni', {});
   return store.get('gioca.partite', []).filter((p) => (scaricata(p) || giocataQui(p)) && p.mio && !rv[p.id] && (p.mosse || []).length >= MIN_MOSSE);
 }
-// mentre si gioca (Gioca) o si analizza (Revisione) il motore serve lì: si aspetta
-const libero = () => document.visibilityState === 'visible' && !['gioca', 'revisione'].includes(document.body.dataset.area);
+/* Il motore serve altrove solo mentre si gioca una partita o se ne guarda una: lì si aspetta.
+   L'elenco di Revisione, il menu di Gioca e le altre pagine lasciano lavorare l'analisi (prima si fermava in tutta
+   Gioca e in tutta Revisione, cioè proprio dove si guardano le partite: non partiva mai). */
+const MOTORE_OCCUPATO = /^#(gioca\/(partita|online)|revisione\/(partita|studio))(\/|$)/;
+const libero = () => document.visibilityState === 'visible' && !MOTORE_OCCUPATO.test(location.hash);
 let motore = null, fatteOra = 0, nuoviErrori = 0;
+
+/* Analisi a metà: se si esce (telefono in tasca, app chiusa, partita aperta in Revisione) le posizioni già fatte
+   restano qui e si riprende da lì, anche dalla revisione aperta a mano. Al massimo tre partite. */
+const K_PARZ = 'gioca.analisiParziale';
+const PROF = 18;
+let parz = null;   // { id: { prof, a: [analisi per posizione] } }
+const parziali = () => (parz ??= (() => { const s = store.get(K_PARZ, null); return s && typeof s === 'object' && !s.id ? s : {}; })());
+export function memoAnalisi(id) {
+  const P = parziali();
+  if (!P[id] || P[id].prof !== PROF) {
+    P[id] = { prof: PROF, a: [] };
+    const ids = Object.keys(P); while (ids.length > 3) delete P[ids.shift()];
+  }
+  return P[id].a;
+}
+let salvaT = 0;
+export function salvaMemo(subito = false) {
+  if (!parz) return;
+  const fai = () => { clearTimeout(salvaT); salvaT = 0; store.set(K_PARZ, parz); };
+  if (subito) fai(); else if (!salvaT) salvaT = setTimeout(fai, 3000);
+}
+export function chiudiMemo(id) { const P = parziali(); if (P[id]) { delete P[id]; salvaMemo(true); } }
 
 export async function analizzaInAttesa() {
   if (coda.attiva) return;
   coda.attiva = true;
   try {
-    while (fatteOra < PER_SESSIONE) {
-      const p = daAnalizzare()[0];
+    for (;;) {
+      // le partite giocate qui si analizzano sempre; di quelle scaricate al massimo PER_SESSIONE per apertura
+      const p = daAnalizzare().find((x) => giocataQui(x) || fatteOra < PER_SESSIONE);
       if (!p) break;
-      if (!libero()) { await new Promise((ok) => setTimeout(ok, 5000)); continue; }
-      coda.partita = p; coda.annulla = { v: false }; avvisa();
+      if (!libero()) { await new Promise((ok) => setTimeout(ok, 3000)); continue; }
+      coda.partita = p; coda.passo = 0; coda.annulla = { v: false }; avvisa();
       if (!motore) motore = new Motore();
       const ferma = () => { if (!libero()) coda.annulla.v = true; };
       const t = setInterval(ferma, 1000);
       let rev = null;
-      try { rev = await rivedi(motore, p, { depth: 18, annulla: coda.annulla }); } catch (e) { rev = null; }
+      try {
+        rev = await rivedi(motore, p, { depth: PROF, annulla: coda.annulla, memo: memoAnalisi(p.id), onMemo: () => salvaMemo(),
+          onProgress: (i, n) => { coda.passo = (i + 1) / (n + 1); avvisa(); } });
+      } catch (e) { rev = null; }
       clearInterval(t);
-      if (coda.annulla.v) { motore.chiudi(); motore = null; coda.partita = null; avvisa(); continue; }   // interrotta: si riprende dopo
+      if (coda.annulla.v) { salvaMemo(true); motore.chiudi(); motore = null; coda.partita = null; avvisa(); continue; }   // interrotta: si riprende dopo, da dove era
       if (!rev) break;
+      chiudiMemo(p.id);
       rev.mio = p.mio;
       const c = comprimi(rev);
       const rv = store.get('gioca.revisioni', {});
       if (!rv[p.id]) store.set('gioca.revisioni', { ...Object.fromEntries(Object.entries(rv).slice(-(MAX_REVISIONI - 1))), [p.id]: c });
       nuoviErrori += c.plies.filter((x) => x.col === p.mio && ['errore', 'grave'].includes(x.classe)).length;
-      fatteOra++; coda.fatte++; coda.partita = null; avvisa();
+      if (!giocataQui(p)) fatteOra++;
+      coda.fatte++; coda.partita = null; avvisa();
     }
   } finally {
     coda.attiva = false; coda.partita = null;
@@ -245,7 +276,8 @@ export function avviaSincPartite() {
   };
   // dopo l'animazione di apertura e il primo disegno
   setTimeout(via, 4000);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') via(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') via(); else salvaMemo(true); });
+  addEventListener('pagehide', () => salvaMemo(true));
 }
 
 /** Tasto «Sincronizza»: scarica subito e poi analizza. */
@@ -266,7 +298,7 @@ export function statoTesto(i = info()) {
     const ora = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
     parti.push(`Aggiornate ${oggi ? 'alle ' + ora : 'il ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + ' alle ' + ora}${i.nuove ? ` · ${i.nuove === 1 ? 'una nuova' : i.nuove + ' nuove'}` : ''}.`);
   }
-  if (i.analizzando) parti.push(i.daAnalizzare > 1 ? `Analizzo con Stockfish, ne restano ${i.daAnalizzare}.` : 'Analizzo l\'ultima con Stockfish.');
+  if (i.analizzando) parti.push(i.daAnalizzare > 1 ? `Analizzo con Stockfish, ne restano ${i.daAnalizzare}.` : 'Analizzo con Stockfish l\'ultima partita.');
   else if (i.daAnalizzare && !i.errore) parti.push(i.daAnalizzare === 1 ? 'Una da analizzare.' : `${i.daAnalizzare} da analizzare.`);
   return parti.join(' ');
 }
