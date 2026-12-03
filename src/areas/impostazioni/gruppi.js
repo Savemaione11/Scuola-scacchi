@@ -1,7 +1,7 @@
 /* Impostazioni (voce propria, #impostazioni): TUTTE le scelte dell'app in un posto solo, divise in gruppi;
    l'ultimo gruppo è Salvataggi (salvataggi.js). Nome e immagine stanno nel Profilo (#profilo/nome), ma il codice è qui.
    PC: menu dei gruppi a sinistra e il gruppo scelto a destra. Telefono: elenco dei gruppi (con la scelta attuale)
-   che apre una pagina per gruppo (#impostazioni/<gruppo>), con «‹ Impostazioni» per tornare.
+   che apre una pagina per gruppo (#impostazioni/<gruppo>), con «← Impostazioni» per tornare.
    Le chiavi salvate sono quelle di sempre (profilo.*, scuola.suoni*, gioca.*, aperture.*): niente da migrare.
    Le caselle in partita (Gioca) e il tasto del tema nella barra cambiano le stesse chiavi: sono scorciatoie. */
 import {logoOrigine} from "../../core/loghi.js";
@@ -54,7 +54,7 @@ export function impostazioniHtml(g){
   const menu=`<nav class="im-menu" aria-label="Gruppi di impostazioni">${GRUPPI.map(([id,nome,ora])=>`<a href="#impostazioni/${id}"${id===cur?' class="on" aria-current="true"':""}><b>${nome}</b></a>`).join("")}</nav>`;
   const titolo=nomeDi(GRUPPI,cur);
   return `<div class="im ${dentro?"im-in":"im-root"}">${menu}
-   <div class="im-corpo"><a class="im-su" href="#impostazioni">‹ Impostazioni</a><h2>${titolo}</h2>${CORPI[cur]()}</div></div>`;
+   <div class="im-corpo"><a class="im-su back" href="#impostazioni">← Impostazioni</a><h2>${titolo}</h2>${CORPI[cur]()}</div></div>`;
 }
 
 /* nome sotto la miniatura senza ripetere il gruppo («Marmo › Verde», non «Marmo › Marmo verde») */

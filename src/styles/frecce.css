@@ -2,7 +2,7 @@
    Importato dopo caratteri.css: vince sulle regole generali dei tasti. */
 html body .frecce{display:flex;justify-content:center;align-items:center;gap:6px;margin:8px auto 0;max-width:100%;flex-wrap:nowrap}
 html body .btn.frc-b{flex:none;box-sizing:border-box;width:48px;min-width:48px;height:44px;min-height:44px;padding:0;margin:0;
-  border-radius:6px!important;display:inline-grid;place-items:center;line-height:1;font-size:16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  border-radius:8px!important;display:inline-grid;place-items:center;line-height:1;font-size:16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html body .btn.frc-b .frc{width:20px;height:20px}
 html body .btn.frc-b:disabled{opacity:.4;cursor:default;background:var(--tasto)!important;border-color:var(--line)!important}
 html body .btn.frc-b:focus:not(:focus-visible){outline:none}

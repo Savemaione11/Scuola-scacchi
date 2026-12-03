@@ -27,8 +27,8 @@ export const NOMI_FASI = { apertura: 'Apertura', mediogioco: 'Mediogioco', final
 // Il consiglio del maestro per ogni tipo di errore
 const CONSIGLI = {
   'pezzo-in-presa': 'Prima di muovere: che cosa attacca l’avversario? Che cosa lasci senza difesa?',
-  forchetta: 'Re e pezzi grossi a un salto di cavallo dalla stessa casa? Guarda dove può arrivare il cavallo nemico.',
-  inchiodatura: 'Mai un pezzo davanti a Re o Donna sulla linea di un alfiere o di una torre nemica.',
+  forchetta: 'Re e pezzi grossi a un salto di Cavallo dalla stessa casa? Guarda dove può arrivare il Cavallo nemico.',
+  inchiodatura: 'Mai un pezzo davanti a Re o Donna sulla linea di un Alfiere o di una Torre nemica.',
   scoperta: 'Occhio ai pezzi nemici allineati con il tuo Re o la tua Donna: se quello in mezzo si sposta, la linea si apre.',
   matto: 'A ogni mossa guarda prima scacchi e catture contro il tuo Re. Una casa di fuga vale più di un pedone.',
   'scambio-sfavorevole': 'Prima di cambiare conta: chi prende per ultimo e quanto vale quello che dai?',
@@ -37,7 +37,7 @@ const CONSIGLI = {
 };
 const LEZIONI = {
   'pezzo-in-presa': ['valore-pezzi', 'Valore dei pezzi'], forchetta: ['doppio-attacco', 'Il doppio attacco'],
-  inchiodatura: ['inchiodatura', 'L’inchiodatura'], scoperta: ['scoperta', 'Scacco di scoperta'], matto: ['scacco-matto', 'Scacco e scaccomatto'],
+  inchiodatura: ['inchiodatura', 'L’inchiodatura'], scoperta: ['scoperta', 'Scacco di scoperta'], matto: ['scacco-matto', 'Scacco e scacco matto'],
   'scambio-sfavorevole': ['valore-pezzi', 'Valore dei pezzi'], posizionale: ['attivita-coordinazione-pezzi', 'Attività dei pezzi'],
 };
 

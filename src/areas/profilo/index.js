@@ -50,7 +50,7 @@ function disegna(scheda=schedaOra){
   if(!el)return;
   schedaOra=scheda;
   const corpo=scheda==="nome"
-    ?`<div class="im-corpo pf-nome"><a class="im-su pf-su" href="#profilo">‹ Profilo</a><h2>Nome e immagine</h2>${nomeImmagineHtml()}</div>`
+    ?`<div class="im-corpo pf-nome"><a class="im-su pf-su back" href="#profilo">← Profilo</a><h2>Nome e immagine</h2>${nomeImmagineHtml()}</div>`
     :progressi();
   el.innerHTML=`<section class="area prog pr-larga${scheda==="nome"?" pf-imp":""}">${testa()}${corpo}</section>`;
   const at=el.querySelector("#pfAttiva");

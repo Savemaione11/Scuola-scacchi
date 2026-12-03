@@ -10,9 +10,11 @@ html body h2,html body .ix-t,html body .al-tile b,html body .bk-tiles a>b,html b
 html body .og-ora h2{font-size:calc(21px*var(--k))}
 
 /* riquadri piatti: niente bordino sotto, angoli piccoli; cliccabile = fondo più chiaro, al passaggio bordo blu */
-html body :is(.ix-r,.ix-ev,.al-tile,.al-rip,.bk-tiles a,.bk-card,.bk-act,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,.btn:not(.pri),.bk-tog,.sch,.ix-rapidi a,.ix-passo,.rc-vai a,.mnu-b,a.ap-card,.og-cal,.og-serie,details.panel:not([open]),details.info:not([open])){box-shadow:none!important;border-radius:6px!important}
-html body :is(.al-card,.og-ora,.og-piano,.og-puz,.tp,.sc-next,.al-numeri>*){box-shadow:none!important;border-radius:6px!important}
-html body .btn.pri{box-shadow:none!important;border-radius:6px!important}
+/* angoli: riquadri 10px, pulsanti 8px (le due misure di tutta l'app, vedi tema.css «due soli tipi») */
+html body :is(.ix-r,.ix-ev,.al-tile,.al-rip,.bk-tiles a,.bk-card,.bk-act,a.lz:not(.next),a.atile,.pz-gr>summary,.pz-temi a,.og-primo,.sch,.ix-rapidi a,.ix-passo,.rc-vai a,a.ap-card,.og-serie,details.panel:not([open]),details.info:not([open])){box-shadow:none!important;border-radius:10px!important}
+html body :is(.btn:not(.pri),.bk-tog,.mnu-b,.og-cal){box-shadow:none!important;border-radius:8px!important}
+html body :is(.al-card,.og-ora,.og-piano,.og-puz,.tp,.sc-next,.al-numeri>*){box-shadow:none!important;border-radius:10px!important}
+html body .btn.pri{box-shadow:none!important;border-radius:8px!important}
 html body :is(.ix-r,.ix-ev,.al-tile,.bk-tiles a,.bk-card,a.lz:not(.next),a.atile,.og-primo,.ix-rapidi a,.ix-passo,a.ap-card,.pz-temi a):hover{border-color:var(--accent)!important}
 html body a.al-tile:not(:has(>.al-chips:not(:empty))):hover{box-shadow:none!important}
 html body .nd-c{box-shadow:none!important}
@@ -42,3 +44,47 @@ html body .sidebar a.on *,html body .sidebar a[aria-current="page"] *{color:var(
 html body .sidebar .brand{padding:0 8px 0 0;gap:0;font-size:27px;line-height:34px;letter-spacing:-.01em}
 html body .sidebar .brand .mk{width:54px;height:54px;margin:-10px 0 -10px -2px}
 html body .sidebar .brand .mk .logo{width:54px;height:54px}
+
+/* scelte a segmenti di Impostazioni (tema, testo, coordinate): come «Offline/Online» di Gioca, 10px fuori e 8px dentro */
+html body .pf-seg{border-radius:10px!important}
+html body .pf-seg button{border-radius:8px!important}
+
+/* scelte e voci attive, uguali in tutta l'app (revisione grafica 03/12):
+   - filtro o scelta a pillola acceso (Biblioteca «Tutti/Apprendista…», chip di Gioca) = blu pieno;
+   - voce di un sottomenu dove sei (Biblioteca a sinistra o nella striscia del telefono) = velo blu, come Impostazioni. */
+html body :is(.chip.on,.bk-chips button.on){background:var(--accent-pieno)!important;color:var(--accent-fg)!important;border-color:var(--accent-pieno)!important}
+html body .bk-side a.on{background:var(--accent-soft)!important;border-left-color:var(--accent)!important;color:var(--accent)!important}
+html body .bk-side a.on small{color:var(--accent)!important}
+html body .bk-strip a.on{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+
+/* tendine native rimaste (Revisione › Analizza un'altra partita: Lichess / Chess.com): stesso aspetto delle tendine
+   di Gioca (fondo tasto, scritta piena, freccia ⌄ a destra); in una riga campo, tendina e tasto hanno la stessa altezza */
+html body #app select{-webkit-appearance:none;appearance:none;background:var(--tasto) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px 16px!important;
+  border:1px solid var(--line)!important;color:var(--fg)!important;font:inherit;font-size:16px;font-weight:700;padding:0 34px 0 14px!important;cursor:pointer}
+html body .g-acc>:is(select,input,.btn){height:38px!important;min-height:38px!important;box-sizing:border-box}
+@media (max-width:640px){html body .g-acc>:is(select,input,.btn){height:42px!important;min-height:42px!important}}
+
+/* pieghe (details) senza «?»: niente triangolino ▸ a sinistra, la stessa freccia ⌄ a destra delle altre pieghe */
+html body :is(.pf-alt,.ap-det)>summary{list-style:none!important;display:flex!important;align-items:center;gap:10px;cursor:pointer}
+html body :is(.pf-alt,.ap-det)>summary::-webkit-details-marker{display:none}
+html body .ap-det>summary::before{content:none!important}
+html body :is(.pf-alt,.ap-det)>summary::after{content:"";margin-left:auto;margin-right:4px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+html body :is(.pf-alt,.ap-det)[open]>summary::after{transform:rotate(225deg)}
+html body :is(.ms,.tm)>summary::after{content:""!important;margin-left:auto;margin-right:4px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s cubic-bezier(.23,1,.32,1);font-size:0}
+html body :is(.ms,.tm)[open]>summary::after{transform:rotate(225deg)}
+
+/* Revisione su PC: con poche partite l'elenco non tiene 250px vuoti prima di «Scarica in PGN» */
+@media (min-width:861px){html body .gioca.rev #tue:not(:has(>.voce:nth-child(5))){flex:none;min-height:0;contain:none}}
+
+/* Biblioteca su PC (sezioni e Partite dei maestri): il titolo sta alla stessa altezza delle altre pagine
+   e sotto non restano 44px vuoti prima dei filtri o della ricerca */
+@media (min-width:861px){html body .bk-main>.bk-sec.ahead{padding:23px 18px 0!important;margin-bottom:0!important}}
+
+/* telefono stretto (320): «Più facile / Adatto a te / Più difficile» su una riga sola invece di andare a capo;
+   Revisione › Analizza un'altra partita: il sito sopra, nome e «Cerca» sotto (prima il campo restava largo due lettere) */
+@media (max-width:360px){
+  html body #app .al-actions>.al-seg button{font-size:13px!important;padding:2px 4px!important;white-space:nowrap!important}
+  html body .gioca.rev .g-acc{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  html body .gioca.rev .g-acc>select{grid-column:1/-1;width:100%}
+  html body .gioca.rev .g-acc>input{width:auto}
+}
