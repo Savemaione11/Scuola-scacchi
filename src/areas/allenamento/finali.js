@@ -71,7 +71,8 @@ function creaGiudice() {
     const r = await motore.analizza(fen, { depth: 16 });
     const l = r.linee[0] || {};
     const cat = l.matto != null ? (l.matto > 0 ? 'win' : 'loss') : (l.cp ?? 0) >= 250 ? 'win' : (l.cp ?? 0) <= -250 ? 'loss' : 'draw';
-    const out = { cat, dtm: l.matto != null ? Math.abs(l.matto) : null, migliore: r.migliore, mosse: null, fonte: 'motore' };
+    // dtm in semimosse come la tablebase (Stockfish dà il matto in mosse): prima «matto in 4» diventava «matto in 2»
+    const out = { cat, dtm: l.matto != null ? Math.abs(l.matto) * 2 : null, migliore: r.migliore, mosse: null, fonte: 'motore' };
     memo.set(fen, out); return out;
   }
   return {
