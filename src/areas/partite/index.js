@@ -19,6 +19,7 @@ import "./partite.css";
 import {iconaSezione} from "../biblioteca/icone.js";
 import {moto} from "../../core/moto-icone.js";
 import {frecce} from "../../core/frecce.js";
+import {rigaChiMuove,scriviChiMuove} from "../../core/chimuove.js";
 
 let pulizia=[];
 const pulisci=f=>pulizia.push(f);
@@ -127,9 +128,9 @@ function vediPartita(el,p,D){
    <nav class="bk-crumb pt-crumb"><a href="#biblioteca">Biblioteca</a><span aria-hidden="true">›</span>${indietro.h.startsWith("#biblioteca/a/")?"":`<a href="#biblioteca/partite">Partite dei maestri</a><span aria-hidden="true">›</span>`}<a href="${indietro.h}">${esc(indietro.t)}</a></nav>
    <div class="lesson">
     <div><div class="boardbox" id="bb"></div>
-     <div class="underboard"><span id="turno" class="turn"></span>
+     <div class="underboard">
       ${frecce({ attr: { ini: 'id="ini"', ind: 'id="ind"', av: 'id="avanti"', fine: 'id="fine"' } })}</div></div>
-    <div class="sidecol">
+    <div class="sidecol">${rigaChiMuove('id="turno"')}
      <div class="panel"><span class="kind">${p.anno}</span><h2>${esc(p.titolo)}</h2>
       <p class="muted" style="margin:0 0 6px">${p.titolo===`${p.bianco} – ${p.nero}`?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</p>
       <p>${esc(p.intro||"")}</p>
@@ -141,7 +142,7 @@ function vediPartita(el,p,D){
       <div class="whybox" id="box"></div></div><div id="indov" hidden></div>
      </div></div></div></section>`;
   const $=s=>el.querySelector(s);
-  const board=new Board($("#bb"),{fen:fens[0],onRender:b=>{const t=b.game.turn();$("#turno").innerHTML=`<i class="pal pal-${t==="w" ? "w" : "b"}"></i>Muove il ${t==="w"?"Bianco":"Nero"}`}});
+  const board=new Board($("#bb"),{fen:fens[0],onRender:b=>scriviChiMuove($("#turno"),b.game.turn())});
   const sp=creaSpiegatore();pulisci(()=>sp.chiudi());
   sp.collega($("#perche"),$("#box"),()=>pos>0?{fen:fens[pos-1],uci:ucis[pos-1]}:null);
   function disegna(suono){

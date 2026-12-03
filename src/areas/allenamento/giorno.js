@@ -9,6 +9,7 @@ import { Board } from '../../core/board.js';
 import { it } from '../../core/notation.js';
 import { frecce } from '../../core/frecce.js';
 import './giorno.css';
+import { chiMuoveHtml } from '../../core/chimuove.js';
 
 /* da chiamare nel `fine` di giocaPuzzle: il profilo conta solo il primo tentativo del giorno */
 export function chiudiGiorno(g, r) {
@@ -32,7 +33,7 @@ export const statoGiorno = (g, turno) => {
   return f ? { cls: f.ok ? 'ok' : 'ko', testo: f.ok ? 'Risolto' : 'Da rivedere' } : { cls: '', testo: `Muove il ${turno === 'w' ? 'Bianco' : 'Nero'}` };
 };
 /* chi muove con il pallino pieno del suo colore, come in Revisione (stessi colori fissi in chiaro e in scuro) */
-export const turnoHtml = t => `<i class="pal pal-${t === 'w' ? 'w' : 'b'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`;
+export const turnoHtml = t => chiMuoveHtml(t);
 /* chiama `fn(g)` a ogni cambio di stato finché `el` resta nella pagina */
 export function seguiGiorno(el, g, fn) {
   let visto = JSON.stringify(g.fatto);
@@ -69,7 +70,7 @@ export function apriGiorno(g, { chiuso } = {}) {
   const ov = document.createElement('div');
   ov.className = 'pzg-ov';
   ov.innerHTML = `<div class="pzg-fin" role="dialog" aria-modal="true" aria-labelledby="pzgT">
-    <div class="pzg-testa"><h2 id="pzgT">Puzzle del giorno</h2><span class="turn pzg-turno" data-gturno></span>
+    <div class="pzg-testa"><h2 id="pzgT">Puzzle del giorno</h2><span class="turn pzg-turno chi-muove" data-gturno></span>
     <button type="button" class="pzg-x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="pzg-corpo" data-area></div></div>`;
   document.body.appendChild(ov);

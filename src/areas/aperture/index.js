@@ -13,6 +13,7 @@ import * as R from "./repertorio.js";
 import * as S from "./srs.js";
 import {Motore} from "../gioca/api.js";
 import {frecce} from "../../core/frecce.js";
+import {rigaChiMuove,scriviChiMuove} from "../../core/chimuove.js";
 
 const BASE=import.meta.env.BASE_URL;
 let el=null,timers=[],keyH=null,schedeCache=null,motore=null;
@@ -119,12 +120,12 @@ function vistaEsplora(box,cat,arg){
   }
   let orient=stato.orient;
   box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div>
-     <div class="underboard">${frecce({attr:{ini:'id="pi"',ind:'id="pb"',av:'id="pa"',fine:'id="pf"'}})}<span class="turn" id="turn"></span><span class="ap-host"><button class="btn ap-mn" id="mn" aria-label="Altre azioni">&#8943;</button></span></div></div>
-   <div class="panel">
+     <div class="underboard">${frecce({attr:{ini:'id="pi"',ind:'id="pb"',av:'id="pa"',fine:'id="pf"'}})}</div></div>
+   <div class="sidecol"><div class="ap-chi">${rigaChiMuove('id="turn"')}<span class="ap-host"><button class="btn ap-mn" id="mn" aria-label="Altre azioni">&#8943;</button></span></div><div class="panel">
      <input class="ap-cerca" id="q" type="search" placeholder="Cerca un'apertura: siciliana, najdorf, B90, gambetto…" autocomplete="off">
      <div class="ap-ris" id="ris"></div>
      <div id="info"></div>
-   </div></div>`;
+   </div></div></div>`;
   const board=new Board(box.querySelector("#bd"),{orient});
   board.interactive=true;
   board.onMove=(from,to,mv)=>{const g=replay(mosse).g;const m=g.move({from,to,promotion:mv?.promotion||"q"});if(m){mosse=[...mosse,m.san];draw()}};
@@ -137,7 +138,7 @@ function vistaEsplora(box,cat,arg){
     box.querySelector("#pa").disabled=box.querySelector("#pf").disabled=mosse.length>=lunga.length;
     const {g,last}=replay(mosse);
     board.orient=orient;board.setFen(g.fen());board.last=last;board.render();
-    box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> Tocca al ${g.turn()==="w"?"Bianco":"Nero"}`;
+    scriviChiMuove(box.querySelector("#turn"),g.turn());
     const v=nomePosizione(cat,mosse,epdDi(g));
     const n=nodo(cat,mosse),fig=seguiti(cat,mosse),idea=ideaPer(cat,mosse),sch=schedaPer(cat,mosse);
     const nomeDi=f=>{const vv=nomePosizione(cat,[...mosse,f.san]);return vv&&(!v||vv.it!==v.it)?vv.it.split(": ").slice(-1)[0]:""};
@@ -228,8 +229,8 @@ function vistaRipasso(box,cat,tutto){
       <div class="actions"><a class="btn pri" href="#aperture/ripasso/tutto">Allenati comunque su tutto</a></div></div>`;return}
   const res={ok:0,ko:0,linee:0,dev:0,devOk:0};
   const senzaDev=store.get("aperture.senzaDeviazioni",false);
-  box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div><div class="underboard"><span class="turn" id="turn"></span><span id="cnt"></span></div></div>
-    <div class="panel" id="pn"></div></div>`;
+  box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div><div class="underboard"><span id="cnt"></span></div></div>
+    <div class="sidecol">${rigaChiMuove('id="turn"')}<div class="panel" id="pn"></div></div></div>`;
   const board=new Board(box.querySelector("#bd"),{});
   const pn=box.querySelector("#pn");
   let li=0;
@@ -247,7 +248,7 @@ function vistaRipasso(box,cat,tutto){
     function devia(l,dev){
       const g=board.game,fen=g.fen(),prima=[...l.mosse.slice(0,dev.ply),dev.san];
       const nome=nomePosizione(cat,prima);
-      box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> Tocca a te`;
+      scriviChiMuove(box.querySelector("#turn"),g.turn(),"Tocca a te");
       msg(`<b>L'avversario cambia strada</b>: gioca ${it(dev.san)}${nome?` (${esc(nome.it)})`:""}. Non è nella tua linea. Trova la risposta migliore.`);
       const analisi=analizzaDev(fen);
       board.interactive=true;board.arrows=[];board.render();
@@ -280,13 +281,13 @@ function vistaRipasso(box,cat,tutto){
           ag.disabled=true;ag.textContent=r2.stato==="aggiunta"?"Aggiunta ai preferiti":"Già nei preferiti";
         };
         act.querySelector("#nx").onclick=()=>{li++;linea()};
-        box.querySelector("#turn").textContent="Deviazione";
+        scriviChiMuove(box.querySelector("#turn"),null,"Deviazione");
       };
     }
     function passo(){
       if(ply>=l.mosse.length){res.linee++;return finita()}
       const g=board.game;
-      box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> ${ply%2===mio?"Tocca a te":"Risponde l'avversario"}`;
+      scriviChiMuove(box.querySelector("#turn"),g.turn(),ply%2===mio?"Tocca a te":"Risponde l'avversario");
       if(ply%2!==mio){board.interactive=false;
         if(dev&&ply===dev.ply){later(()=>{if(!el)return;const m=g.move(dev.san);g.undo();board.play(m.from+m.to+(m.promotion||""));devia(l,dev)},ply===0?300:550);return}
         later(()=>{if(!el)return;const m=g.move(l.mosse[ply]);g.undo();board.play(m.from+m.to+(m.promotion||""));ply++;passo()},ply===0?300:550);return}
@@ -307,7 +308,7 @@ function vistaRipasso(box,cat,tutto){
       };
     }
     function finita(){
-      box.querySelector("#turn").textContent="Linea finita";
+      scriviChiMuove(box.querySelector("#turn"),null,"Linea finita");
       const idea=ideaPer(cat,l.mosse)||schedaPer(cat,l.mosse);
       pn.innerHTML=testa+`<div class="fb ok">Linea completata.</div><p class="ap-cm" style="margin-top:12px">${testoMosse(l.mosse)}</p>
         ${idea?`<div class="ap-idea"><div class="ap-sez">Ricorda l'idea · ${esc(idea.t)}</div><p>${esc(idea.idea)}</p></div>`:""}

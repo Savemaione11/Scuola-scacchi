@@ -8,6 +8,7 @@ import {store} from "../../core/store.js";
 import {it} from "../../core/notation.js";
 import {img3d} from "../../core/icons.js";
 import {seguiEsito} from "../../core/esito.js";
+import {rigaChiMuove,scriviChiMuove} from "../../core/chimuove.js";
 import {registraUnita} from "../allenamento/api.js";
 import {menu as tendina} from '../../core/menu.js';
 import {registra as registraVerifica,SOGLIA,capitolo} from "./verifiche.js";
@@ -29,9 +30,9 @@ export function startLesson(el,unit,ctx={}){
   L={i:0,results:{},board:null};
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
   app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div>${U.verifica?`<div class="eyebrow">Verifica · Capitolo ${U.verifica.cap}</div>`:X.info?`<div class="eyebrow">Lezione ${X.info.num} · Capitolo ${X.info.cap}, ${X.info.capitolo}</div>`:''}<h1>${U.titolo}</h1></div></div>
-   <div class="lesson sl"><div><div class="boardbox" id="board"></div><div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span></div></div>
-   <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
-  L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>{const t=b.game.turn();$('#turn').innerHTML=`<i class="pal pal-${t==='w' ? 'w' : 'b'}"></i>Muove il ${t==='w'?'Bianco':'Nero'}`}});
+   <div class="lesson sl"><div><div class="boardbox" id="board"></div><div class="underboard"><span id="bmeta"></span></div></div>
+   <div class="sidecol">${rigaChiMuove('id="turn"')}<div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
+  L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>scriviChiMuove($('#turn'),b.game.turn())});
   seguiEsito($('#panel'));
   /* lezione lasciata a metà: si riparte dal passo in cui eri, con gli esiti già ottenuti (non per le verifiche di capitolo né per le lezioni già finite) */
   let da=0;
@@ -167,7 +168,7 @@ function replay(s,P,head){
   P.innerHTML=head+(s.meta?`<p class="src">${s.meta}</p>`:'')+s.html+`<div class="moves" id="mv"></div><div class="comment" id="cm"></div>
    <div class="actions" id="nx"></div>`;
   /* frecce sotto la scacchiera, come in tutte le altre scacchiere dell'app (src/core/frecce.js) */
-  $('#turn').parentElement.insertAdjacentHTML('afterbegin',frecce({attr:{ini:'id="first"',ind:'id="bk"',av:'id="fw"',fine:'id="last"'}}));
+  $('#bmeta').parentElement.insertAdjacentHTML('afterbegin',frecce({attr:{ini:'id="first"',ind:'id="bk"',av:'id="fw"',fine:'id="last"'}}));
   $('#bmeta').textContent=s.etichetta||'';
   const off=sans.length>0?(new Chess(inizio).turn()==='b'?1:0):0;
   function draw(){

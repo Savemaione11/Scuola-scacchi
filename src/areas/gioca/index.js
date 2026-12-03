@@ -31,6 +31,7 @@ import { htmlSfida, attivaSfida, apriOnline, chiudiOnline } from "./online.js";
 import { mostraFine, chiudiFine, motivoDaTesto } from "./fine.js";
 import { frecce } from "../../core/frecce.js";
 import { giocaDaQui } from "./daqui.js";
+import { chiMuoveHtml } from "../../core/chimuove.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -606,7 +607,7 @@ async function nuovaPartita(sc, ripresa = null) {
   layoutPartita("", true, "gtel");   // il nome dell'avversario è già nel suo riquadro
   passo("#gioca/partita");
   const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", false), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: tablebaseAccesa(), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
-  const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i class="pal pal-${tt === "w" ? "w" : "b"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
+  const board = new Board($("#board"), { fen: inizio, orient: colore, });
   G.board = board;
   if (ripresa) {
     const g = new Chess(inizio); const fens = [inizio]; const ok = [];
@@ -637,10 +638,10 @@ function pannelloPartita(G, t) {
   const p = $("#pannello"); if (!p) return;
   const aperto = !!p.querySelector(".mnu.aiuti.open");
   const g = G.board.game;
-  const stato = G.finita ? G.esito : G.pensa ? "Pensa…" : g.turn() === G.colore ? "Tocca a te" : "";
+  const stato = G.finita ? G.esito : G.pensa ? "Pensa…" : g.turn() === G.colore ? "Tocca a te" : `Muove il ${g.turn() === "w" ? "Bianco" : "Nero"}`;
   const pochi = contaPezzi(g.fen()) <= 7;
   p.innerHTML = `<span class="kind">${esc(G.opp.nome)}${G.tm.min ? ` · ${esc(G.tm.nome)}` : ""}${G.titolo ? ` · ${esc(G.titolo)}` : ""}</span>
-    <p class="stato" id="stato" aria-live="polite">${!G.finita && stato ? `<i class="pal pal-${g.turn()}" aria-hidden="true"></i>` : ""}${esc(stato)}</p>
+    <p class="stato chi-muove" id="stato" aria-live="polite">${G.finita ? `<span>${esc(stato)}</span>` : chiMuoveHtml(g.turn(), esc(stato))}</p>
     ${pochi && G.tbOn && !G.finita ? G.tbhtml || `<div class="tbcard vuota">Finale con pochi pezzi: chiedo il risultato esatto alla tablebase…</div>` : ""}
     ${G.live ? (G.qhtml || "") : ""}
     <div class="moves" id="mv">${listaMosse(G)}</div>

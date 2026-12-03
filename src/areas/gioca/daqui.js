@@ -92,7 +92,7 @@ export function giocaDaQui(R, fen, dip) {
     else {
       const turno = new Chess(fenVista()).turn();
       const txt = G.fine ? "Fine" : G.pensa ? "Pensa…" : turno === col ? "Tocca a te" : "";
-      pos.innerHTML = `${!G.fine && txt ? `<i class="pal pal-${turno}" aria-hidden="true"></i>` : ""}${esc(txt)}`;
+      pos.innerHTML = `${!G.fine && txt ? `<i class="pal pal-${turno} chi-pal" aria-hidden="true"></i>` : ""}${esc(txt)}`;
     }
     const ind = $("#rv-ind"), av = $("#rv-av");
     if (ind) ind.disabled = G.vis < 0; if (av) av.disabled = G.vis >= ultima();
