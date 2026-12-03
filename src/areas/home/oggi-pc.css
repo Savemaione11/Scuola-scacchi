@@ -26,7 +26,7 @@
   html body .og.og-pc .og-lista a{min-height:0!important;padding:10px 0!important;font-size:17px}
   html body .og.og-pc .og-ora{padding:22px 24px!important}
   html body .og.og-pc .og-ora>h2{font-size:26px!important}
-  html body .og.og-pc .og-lista li:first-child a{padding-top:4px!important}
+  html body .og.og-pc .og-lista li:first-child a{padding:4px 0 10px!important}
   html body .og.og-pc .og-pp{background:none!important;border:0!important;padding:0!important;gap:6px!important;display:flex;flex-direction:column}
   html body .og.og-pc .og-pp-g{display:flex!important;flex-direction:column;gap:14px!important}
   html body .og.og-pc .og-pp-c{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px!important;padding:0!important;background:none!important;border:0!important}
