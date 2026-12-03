@@ -11,10 +11,10 @@ html body .chi-muove .pal,html body .chi-pal{width:17px!important;height:17px!im
 html body .underboard:not(:has(>:not(:empty))){display:none}
 html body .lesson>.chi-muove{margin:0}
 @media (min-width:901px){
-  html body .lesson:has(>.chi-muove:not([hidden])){grid-template-columns:var(--bd) 108px minmax(0,1fr)!important;column-gap:18px!important}
+  html body .lesson:has(>.chi-muove){grid-template-columns:var(--bd) 108px minmax(0,1fr)!important;column-gap:18px!important}
+  /* nascosta (es. puzzle finito): la colonna resta, così scacchiera e pannello non si spostano */
+  html body .lesson>.chi-muove[hidden]{display:flex;visibility:hidden}
   html body .lesson>.chi-muove{align-self:start;height:var(--bd);/* altezza e margine esatti li mette chimuove.js */flex-direction:column;justify-content:center;gap:8px;text-align:center;overflow-wrap:anywhere}
 }
-/* finestra del Puzzle del giorno: chi muove sulla riga del titolo, senza spazi in più */
-html body .pzg-testa .chi-muove{margin:0;min-height:0}
 /* Gioca (computer, amico): la riga di stato del pannello è lo stesso componente, anche sul telefono */
 html body .gioca #pannello .stato.chi-muove{font-size:calc(16px*var(--k,1));font-weight:700;color:var(--fg)}

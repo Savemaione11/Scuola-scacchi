@@ -70,7 +70,7 @@ export function apriGiorno(g, { chiuso } = {}) {
   const ov = document.createElement('div');
   ov.className = 'pzg-ov';
   ov.innerHTML = `<div class="pzg-fin" role="dialog" aria-modal="true" aria-labelledby="pzgT">
-    <div class="pzg-testa"><h2 id="pzgT">Puzzle del giorno</h2><span class="turn pzg-turno chi-muove" data-gturno></span>
+    <div class="pzg-testa"><h2 id="pzgT">Puzzle del giorno</h2><span class="turn pzg-turno" data-gturno></span>
     <button type="button" class="pzg-x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="pzg-corpo" data-area></div></div>`;
   document.body.appendChild(ov);
@@ -100,9 +100,9 @@ export function apriGiorno(g, { chiuso } = {}) {
     ov.querySelector('.pzg-x').focus({ preventScroll: true });
     return chiudi;
   }
-  /* chi muove sta accanto al titolo della finestra, al posto di «Tocca a te» e della riga sotto la scacchiera */
+  /* chi muove sta a fianco della scacchiera, come in tutte le scacchiere aperte, al posto di «Tocca a te» */
   ferma = giocaPuzzle(ov.querySelector('[data-area]'), g.pz, {
-    turno: ov.querySelector('[data-gturno]'),
+    turno: true,
     etichetta: new Date().toLocaleDateString('it', { day: 'numeric', month: 'long' }),
     fine: r => {
       chiudiGiorno(g, r);
