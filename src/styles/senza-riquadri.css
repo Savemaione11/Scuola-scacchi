@@ -272,10 +272,10 @@ html body .gioca>.g-modo{display:none}
   html body .gioca #amico .a-codice{margin:0}
 }
 /* il tasto principale resta subito sotto i campi (Saverio: «sono finiti giù a tutto»), alla stessa altezza
-   nelle due voci: sotto il codice si lascia lo spazio della riga di descrizione dell'avversario */
-@media (max-width:860px){
-  html body .gioca #amico .a-codice{margin-bottom:31px!important}
-}
+   nelle due voci. Dal 03/12 Online non ha più «Il tuo nome» (si usa quello del Profilo): il codice è in cima,
+   accanto a «Si parte da», e sopra «Crea la partita» resta lo spazio di «Avversario» con la sua descrizione. */
+html body .gioca #amico>.actions{margin-top:121px}
+@media (max-width:860px){html body .gioca #amico>.actions{margin-top:109px}}
 /* puzzle del giorno: chi muove, con il pallino, sulla riga del titolo (Saverio 02/12: niente tema prima di giocarlo) */
 html body .og-pzh{flex-wrap:wrap;align-items:center!important;row-gap:2px}
 html body .og-pzh .og-pzm{white-space:nowrap;font-size:calc(15px*var(--k,1));color:var(--fg);margin:0}
