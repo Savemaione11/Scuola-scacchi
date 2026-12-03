@@ -11,7 +11,7 @@ import { caricaPesi, probabilita } from "./maia.js";
 import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
 import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
 import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, classeTb, VERSIONE as VERSIONE_REV } from "./review.js";
-import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi } from "./sincpartite.js";
+import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
@@ -123,7 +123,7 @@ function indietroPasso(altrimenti = tornaMenu) {
   history.replaceState(null, "", "#" + area);
   altrimenti();
 }
-const depOnline = () => ({ layout: layoutPartita, apriRevisione: (p) => apriRevisione(p, true), partite, salvaPartita: (p) => store.set("gioca.partite", tieni([p, ...partite()])), indietro: () => { location.hash = "#gioca"; } });
+const depOnline = () => ({ layout: layoutPartita, apriRevisione: (p) => apriRevisione(p, true), partite, salvaPartita: (p) => { store.set("gioca.partite", tieni([p, ...partite()])); analizzaInAttesa(); }, indietro: () => { location.hash = "#gioca"; } });
 export function unmount() { chiudiDocumento(); togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
@@ -958,6 +958,7 @@ function finePartita(G, risultato, testo, t) {
   const p = { id: "p-" + Date.now(), bianco, nero, mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio, risultato, data: new Date().toISOString().slice(0, 10), origine: "Partita", mio: G.colore, tempi: G.tempi.map((ms) => Math.round(ms / 1000)), cadenza: G.cadenza, perTempo: /tempo/i.test(testo) && risultato !== "1/2-1/2" };
   G.salvata = p;
   store.set("gioca.partite", tieni([p, ...partite()]));
+  analizzaInAttesa();   // se non apri la revisione, la partita si analizza da sola appena esci da Gioca
   pannelloPartita(G, t);
   mostraFine({ risultato, mio: G.colore, motivo: motivoDaTesto(testo), bianco, nero, nota: G.titolo ? `Partenza: ${G.titolo}` : "",
     azioni: [
@@ -991,31 +992,44 @@ async function apriRevisione(partita, sostituisci = false) {
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); approfondisci(R, t); return; }
-  /* attesa simpatica: la scacchiera ripassa la partita al ritmo del motore, mossa per mossa,
-     e sotto la barra gira una curiosità ogni pochi secondi */
+  /* attesa viva: la scacchiera rigioca la partita al ritmo del motore e a ogni mossa compare il giudizio,
+     la lista delle mosse si colora, i contatori salgono, il grafico e la barra di valutazione si muovono */
   const gR = new Chess(partita.fenIniziale || START); const fensR = [gR.fen()]; const mosseR = [];
   for (const u of partita.mosse) { const m = giocaUci(gR, u); if (!m) break; fensR.push(gR.fen()); mosseR.push(m); }
-  const numR = (k) => { const m = mosseR[k]; return m ? `${Math.floor(k / 2) + 1}${m.color === "w" ? "." : "…"} ${it(m.san)}` : ""; };
-  $("#pannello").innerHTML = `<div class="rv-attesa"><h2>Il motore ripassa la partita</h2><p class="rv-ora" id="rvora">Posizione iniziale</p><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p><p class="rv-curio" id="rvcurio"></p></div>`;
-  let kc = Math.floor(Math.random() * CURIOSITA.length);
-  const curio = () => { const e = $("#rvcurio"); if (!e || !vivi(t)) { clearInterval(tc); return; } e.classList.remove("on"); void e.offsetWidth; e.textContent = CURIOSITA[kc++ % CURIOSITA.length]; e.classList.add("on"); };
-  const tc = setInterval(curio, 7000); curio();
-  /* comandi e grafico hanno già il loro posto (spenti) mentre l'analisi lavora: finita, niente si sposta */
+  const numR = (k) => `${Math.floor(k / 2) + 1}${mosseR[k].color === "w" ? "." : "…"}`;
+  const conta = Object.fromEntries(Object.keys(CLASSI).map((k) => [k, 0])); const valR = [];
+  $("#pannello").innerHTML = `<div class="rv-attesa"><h2>Analisi della partita</h2>
+    <div id="rvq"><div class="qcard qbreve"><span class="qb">…</span><span class="qm">Posizione iniziale</span></div></div>
+    <div class="barra"><i id="prog"></i></div>
+    <div class="rv-conta">${Object.entries(CLASSI).map(([k, c]) => `<span class="q-${k}" id="rvn-${k}"><span class="qb">${esc(c.simbolo || "✓")}</span>${esc(c.nome)}<b>0</b></span>`).join("")}</div>
+    <div class="moves rv-vive" id="rvmv"></div></div>`;
+  /* i comandi hanno già il loro posto (spenti); il grafico cresce da sinistra mentre l'analisi lavora */
   $("#turn").innerHTML = navRv().replace(/<button /g, "<button disabled ");
-  $("#sotto").innerHTML = `<div class="rv-scrub" aria-hidden="true"><svg class="grafico" viewBox="0 0 600 84" preserveAspectRatio="none"><rect width="600" height="84" fill="var(--eval-nero)" opacity=".85"/></svg></div>`;
+  const graficoVivo = (n) => {
+    const W = 600, H = 84; const pts = valR.map((v, i) => `${((i / Math.max(1, n)) * W).toFixed(1)},${((1 - v) * H).toFixed(1)}`);
+    const fine = ((Math.max(0, valR.length - 1) / Math.max(1, n)) * W).toFixed(1);
+    $("#sotto").innerHTML = `<div class="rv-scrub" aria-hidden="true"><svg class="grafico" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><rect width="${W}" height="${H}" fill="var(--eval-nero)" opacity=".85"/>${pts.length ? `<polygon points="0,${H} ${pts.join(" ")} ${fine},${H}" fill="var(--eval-bianco)" opacity=".92"/>` : ""}</svg></div>`;
+  };
+  graficoVivo(mosseR.length);
   const rev = await rivedi(getMotore(), partita, {
     depth: PROF_REV, annulla: R.annulla,
-    onProgress: (i, n) => {
-      if (!vivi(t)) return;
-      const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%";
-      const tt = $("#progt"); if (tt) tt.textContent = `${i + 1} / ${n + 1}`;
-      // la posizione appena valutata scivola sulla scacchiera; la scritta dice quale mossa guarda adesso
-      const k = Math.min(i + 1, fensR.length - 1);
-      if (mosseR[k - 1]) { board.game = new Chess(fensR[k]); board.last = [mosseR[k - 1].from, mosseR[k - 1].to]; board.render(); }
-      const o = $("#rvora"); if (o) o.textContent = k < mosseR.length ? `Guardo ${numR(k - 1)}` : "Ultimi controlli";
+    onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; },
+    onPosizione: (i, n, vb, cl) => {
+      if (!vivi(t) || !$("#rvq")) return;
+      valR[i] = vb; graficoVivo(n);
+      const eb = $("#eb i"); if (eb) eb.style.height = pc(orient === "w" ? vb : 1 - vb) + "%";
+      const m = mosseR[i - 1]; if (!m || !cl) return;
+      // la mossa appena giudicata scivola sulla scacchiera, col suo giudizio accanto
+      board.game = new Chess(fensR[i]); board.last = [m.from, m.to]; board.render();
+      const c = CLASSI[cl]; const san = it(m.san);
+      $("#rvq").innerHTML = `<div class="qcard qbreve q-${cl} rv-pop"><span class="qb">${esc(c.simbolo || "✓")}</span><b>${esc(c.nome)}</b><span class="qm">${numR(i - 1)} ${esc(san)}</span></div>`;
+      const e = $(`#rvn-${cl} b`); if (e) { e.textContent = ++conta[cl]; e.parentNode.classList.remove("su"); void e.offsetWidth; e.parentNode.classList.add("su"); }
+      const mv = $("#rvmv"); if (mv) {
+        mv.insertAdjacentHTML("beforeend", `${m.color === "w" || i === 1 ? `<span class="n">${numR(i - 1)}</span>` : ""}<button disabled class="c-${cl} rv-pop">${esc(san)}${["imprecisione", "errore", "grave"].includes(cl) ? esc(c.simbolo) : ""}</button>`);
+        mv.scrollTop = mv.scrollHeight;
+      }
     },
   }).catch((e) => { console.error(e); return null; });
-  clearInterval(tc);
   if (!vivi(t)) return;
   board.setFen(partita.fenIniziale || START);
   if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Ricarica la pagina e riprova.</p>`; return; }
@@ -1030,19 +1044,6 @@ async function apriRevisione(partita, sostituisci = false) {
 /* Le partite nuove si analizzano subito a profondità 18. Le revisioni salvate prima, meno profonde, si aprono
    subito e si ripassano a profondità 18 in sottofondo con il secondo Stockfish: alla fine i giudizi si aggiornano e si salvano. */
 const PROF_REV = 18;
-// curiosità mostrate mentre il motore analizza (testi nostri)
-const CURIOSITA = [
-  "Lo sapevi? Le partite a scacchi possibili sono più degli atomi dell'universo osservabile.",
-  "Il motore esamina centinaia di migliaia di posizioni al secondo.",
-  "La partita più lunga possibile supera le 5.000 mosse, grazie alla regola delle 50 mosse.",
-  "L'arrocco è l'unica mossa in cui si spostano due pezzi tuoi insieme.",
-  "Nel Medioevo la Donna si muoveva di una sola casa in diagonale.",
-  "Un Cavallo può visitare tutte le 64 case senza mai ripassare: è il giro del cavallo.",
-  "Il matto più rapido possibile arriva alla seconda mossa del Nero.",
-  "La presa en passant è nata quando il pedone ha avuto il diritto di fare due passi.",
-  "Con Re e Torre contro Re il matto arriva sempre entro 16 mosse.",
-  "Mentre aspetti, chiediti: qual è stata la mossa più difficile della tua partita?",
-];
 async function approfondisci(R, t) {
   if ((R.rev.prof || 0) >= PROF_REV) return;
   const ann = { v: false }; R.annulla2 = ann;

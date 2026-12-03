@@ -188,9 +188,11 @@ export function nomeCambiato() {
 }
 
 /* ---------- analisi con Stockfish, una partita alla volta, quando l'app è ferma ---------- */
+// da analizzare in sottofondo: le partite scaricate e quelle giocate qui (contro il computer o online), le più recenti prima
+const giocataQui = (p) => ['Partita', 'Online'].includes(p.origine);
 function daAnalizzare() {
   const rv = store.get('gioca.revisioni', {});
-  return store.get('gioca.partite', []).filter((p) => scaricata(p) && p.mio && !rv[p.id] && (p.mosse || []).length >= MIN_MOSSE);
+  return store.get('gioca.partite', []).filter((p) => (scaricata(p) || giocataQui(p)) && p.mio && !rv[p.id] && (p.mosse || []).length >= MIN_MOSSE);
 }
 // mentre si gioca (Gioca) o si analizza (Revisione) il motore serve lì: si aspetta
 const libero = () => document.visibilityState === 'visible' && !['gioca', 'revisione'].includes(document.body.dataset.area);
@@ -235,7 +237,7 @@ export async function analizzaInAttesa() {
 /** All'apertura dell'app: scarica (se acceso e se è passato abbastanza tempo), poi analizza. */
 export function avviaSincPartite() {
   const via = () => {
-    if (!autoAccesa() || !haNomi()) return;
+    if (!autoAccesa() || !haNomi()) { analizzaInAttesa(); return; }   // le partite giocate qui si analizzano comunque
     sincronizza().then(({ nuove }) => {
       if (nuove) avviso(nuove === 1 ? 'Una partita nuova dai tuoi siti: la analizzo io.' : `${nuove} partite nuove dai tuoi siti: le analizzo io.`, null, null, 6000);
       analizzaInAttesa();
