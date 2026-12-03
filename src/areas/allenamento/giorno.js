@@ -16,7 +16,7 @@ export function chiudiGiorno(g, r) {
   if (!g.fatto) {
     const pr = leggiProfilo();
     registra(pr, { temi: g.pz.temi.filter(t => TEMI[t]), rating: g.pz.r, esito: r.giusto ? 1 : r.aiuti ? 0.5 : 0 }); salvaProfilo(pr);
-    g.fatto = { giorno: g.data, ok: !!r.giusto };
+    g.fatto = { giorno: g.data, id: g.pz.id, ok: !!r.giusto };
     store.set('scuola.puzzleGiorno', g.fatto);
     dispatchEvent(new CustomEvent(EVENTO, { detail: g.fatto }));
   }
@@ -26,7 +26,8 @@ export function chiudiGiorno(g, r) {
    Oggi e Allenati lo leggono da lì e si aggiornano subito quando cambia, qui o in un'altra scheda. */
 const EVENTO = 'puzzlegiorno';
 const K = 'scuola.puzzleGiorno';
-export const fattoOggi = g => { const f = store.get(K, null); return f && f.giorno === g.data ? f : null; };
+/* vale solo per lo stesso giorno e lo stesso puzzle (id): un puzzle diverso non risulta mai «Risolto» per sbaglio */
+export const fattoOggi = g => { const f = store.get(K, null); return f && f.giorno === g.data && f.id === g.pz.id ? f : null; };
 /* testo ed esito comuni: «Risolto» (verde), «Da rivedere» (rosso) o chi muove */
 export const statoGiorno = (g, turno) => {
   const f = g.fatto;

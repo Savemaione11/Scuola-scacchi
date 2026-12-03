@@ -79,18 +79,24 @@ export function proponi(minuti) {
 /* Puzzle del giorno: lo stesso della Home (una posizione verificata della Biblioteca, uguale per tutto il giorno),
    con lo stesso segno di «fatto» (chiave scuola.puzzleGiorno). Restituisce { pz, nome, data, fatto, href } o null. */
 import { store } from '../../core/store.js';
-export const oggi = () => new Date().toISOString().slice(0, 10);
-const hashGiorno = () => { let h = 0; for (const c of oggi()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+/* giorno locale (non UTC): il puzzle cambia a mezzanotte dell'ora di chi gioca, non all'una di notte */
+export const oggi = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const h32 = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0; };
 let posGiorno = null;
 export async function puzzleDelGiorno() {
   if (!posGiorno) posGiorno = fetch((import.meta.env?.BASE_URL || '/') + 'dati/biblioteca/posizioni.json').then(r => r.ok ? r.json() : []).catch(() => []);
   const lista = (await posGiorno).filter(p => p.soluzione && p.soluzione.split(' ').length === 1);
   if (!lista.length) { posGiorno = null; return null; }
-  const x = lista[hashGiorno() % lista.length];
+  const giorno = oggi(), f0 = store.get('scuola.puzzleGiorno', null);
+  const f = f0 && f0.giorno === giorno && f0.id ? f0 : null;
+  /* Il puzzle già giocato oggi resta quello, anche se nel frattempo la Biblioteca cambia.
+     Altrimenti si sceglie la posizione col punteggio più basso per (giorno, id): aggiungere o togliere
+     una posizione non cambia il puzzle del giorno, a meno che non sia proprio quella scelta. */
+  const x = (f && lista.find(p => 'pos-' + p.id === f.id))
+    || lista.reduce((a, p) => (h32(giorno + '|' + p.id) < h32(giorno + '|' + a.id) ? p : a));
   const pz = { id: 'pos-' + x.id, fen: x.fen, mosse: x.soluzione.split(' '), r: [600, 900, 1100, 1350, 1650, 1950, 2250][x.livello] ?? 1350, temi: [x.tema],
     subito: true, titolo: x.titolo, spiegazione: x.spiegazione, giuste: x.mosse_giuste };
-  const f = store.get('scuola.puzzleGiorno', null);
-  return { pz, nome: x.titolo || 'Trova la mossa', data: oggi(), fatto: f && f.giorno === oggi() ? f : null, href: '#allenamento/giorno' };
+  return { pz, nome: x.titolo || 'Trova la mossa', data: giorno, fatto: f && f.id === pz.id ? f : null, href: '#allenamento/giorno' };
 }
 
 /* Per il piano personale di Oggi e per la pagina del ripasso: profilo, carte e temi deboli. */
