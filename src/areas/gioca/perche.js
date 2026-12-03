@@ -1,9 +1,7 @@
 // «Perché ha fatto questa mossa?» riusabile da qualsiasi area (archivio partite storiche, lezioni, Biblioteca).
 // Uso:  const sp = creaSpiegatore();  sp.collega(bottone, box, () => ({ fen, uci }));  ...  sp.chiudi() in unmount().
 import { Motore } from './engine.js';
-import { spiega, lineaTesto } from './spiega.js';
-import { caratteristiche, descriviMossa } from './motivi.js';
-import { it } from '../../core/notation.js';
+import { spiegaMossa } from './spiega.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -11,25 +9,8 @@ export function creaSpiegatore() {
   let motore = null;
   const m = () => (motore ||= new Motore());
 
-  // Restituisce { paragrafi:[testo], lezione }
-  async function perche(fen, uci) {
-    const car = caratteristiche(fen, uci);
-    if (!car) return { paragrafi: ['Mossa non valida in questa posizione.'] };
-    const r = await m().analizza(fen, { depth: 13, multipv: 2 });
-    const [l1, l2] = r.linee;
-    const prima = [];
-    if (l1.mosse[0] === uci) {
-      prima.push(`${it(car.san)} ${descriviMossa(car) || 'mantiene la posizione sotto controllo'}.${car.matto ? '' : ` Linea probabile: ${lineaTesto(fen, l1.mosse, 6)}.`}`);
-      if (l2) {
-        const sp = await spiega(m(), fen, uci, l2.mosse[0]);
-        return { paragrafi: [...prima, ...sp.paragrafi], lezione: sp.lezione };
-      }
-      return { paragrafi: prima };
-    }
-    const sp = await spiega(m(), fen, l1.mosse[0], uci);
-    const intro = sp.differenza < 0.03 ? [] : [];
-    return { paragrafi: [...intro, ...sp.paragrafi], lezione: sp.lezione };
-  }
+  // Restituisce { paragrafi:[testo], lezione }: stesse parole della Revisione (spiegaMossa)
+  const perche = (fen, uci) => spiegaMossa(m(), fen, uci, { depth: 13 });
 
   // Collega un pulsante «?» a un riquadro: al tocco mostra la spiegazione della mossa corrente.
   function collega(bottone, box, daiPosizione) {
