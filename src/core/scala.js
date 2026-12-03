@@ -1,13 +1,13 @@
-/* Scala dell'app su PC (Saverio 03/12/2026: «l'app si adatta alla finestra»).
-   L'app è disegnata per una finestra di 1280x720. Su finestre più grandi, o con lo zoom del browser ridotto,
-   tutta l'app (barra laterale, pagine e finestre sovrapposte) cresce insieme fino a 1,4 volte, così le pagine
+/* Scala dell'app su PC (Saverio 03/12/2026: «l'app si adatta alla finestra», poi «troppo grosso, come prima»).
+   Fino a una finestra di 1600x900 l'app ha le sue misure normali. Sopra (schermi grandi o zoom del browser ridotto)
+   tutta l'app (barra laterale, pagine e finestre sovrapposte) cresce insieme, ma al massimo di 1,25 volte, così le pagine
    restano proporzionate tra loro invece di diventare isole piccole in mezzo allo schermo.
    - zoom CSS su .shell e sulle finestre sovrapposte (html[data-scala] in tema.css), mai su html;
    - dentro gli elementi scalati le unità della finestra sono var(--vh1)/var(--vw1) (1vh/1vw «disegnati»):
-     100dvh scritto direttamente sarebbe 1,4 volte più alto della finestra;
+     100dvh scritto direttamente sarebbe Z volte più alto della finestra;
    - le misure prese con getBoundingClientRect/innerHeight sono in px dello schermo: dividerle per Z()
      prima di usarle come stile dentro un elemento scalato. */
-const PC=901,W0=1280,H0=720,MAX=1.4;
+const PC=901,W0=1600,H0=900,MAX=1.25;
 let z=1;
 export const Z=()=>z;
 function calcola(){
