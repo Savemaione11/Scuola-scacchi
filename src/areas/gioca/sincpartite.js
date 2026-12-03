@@ -192,7 +192,20 @@ export function nomeCambiato() {
 const giocataQui = (p) => ['Partita', 'Online'].includes(p.origine);
 function daAnalizzare() {
   const rv = store.get('gioca.revisioni', {});
-  return store.get('gioca.partite', []).filter((p) => (scaricata(p) || giocataQui(p)) && p.mio && !rv[p.id] && (p.mosse || []).length >= MIN_MOSSE);
+  // solo le partite la cui revisione resta salvata (le più recenti): analizzarne di più vecchie butterebbe fuori
+  // la revisione di una più recente, che poi andrebbe rifatta all'apertura (e così via, senza fine)
+  return store.get('gioca.partite', []).slice(0, MAX_REVISIONI).filter((p) => (scaricata(p) || giocataQui(p)) && p.mio && !rv[p.id] && (p.mosse || []).length >= MIN_MOSSE);
+}
+
+/** Salva la revisione di una partita. Si tengono le revisioni delle MAX_REVISIONI partite più recenti dell'elenco
+ *  (più quella appena fatta): prima si buttava la revisione salvata da più tempo, anche di una partita recente,
+ *  e aprendola si ricominciava l'analisi. */
+export function salvaRevisione(id, c) {
+  const L = store.get('gioca.partite', []);
+  const pos = new Map(L.map((p, i) => [p.id, i]));
+  const tutte = { ...store.get('gioca.revisioni', {}) }; delete tutte[id];
+  const tenute = Object.entries(tutte).sort((a, b) => (pos.get(a[0]) ?? 1e9) - (pos.get(b[0]) ?? 1e9)).slice(0, MAX_REVISIONI - 1);
+  store.set('gioca.revisioni', { ...Object.fromEntries(tenute), [id]: c });
 }
 /* Il motore serve altrove solo mentre si gioca una partita o se ne guarda una: lì si aspetta.
    L'elenco di Revisione, il menu di Gioca e le altre pagine lasciano lavorare l'analisi (prima si fermava in tutta
@@ -248,7 +261,7 @@ export async function analizzaInAttesa() {
       rev.mio = p.mio;
       const c = comprimi(rev);
       const rv = store.get('gioca.revisioni', {});
-      if (!rv[p.id]) store.set('gioca.revisioni', { ...Object.fromEntries(Object.entries(rv).slice(-(MAX_REVISIONI - 1))), [p.id]: c });
+      if (!rv[p.id]) salvaRevisione(p.id, c);
       nuoviErrori += c.plies.filter((x) => x.col === p.mio && ['errore', 'grave'].includes(x.classe)).length;
       if (!giocataQui(p)) fatteOra++;
       coda.fatte++; coda.partita = null; avvisa();
