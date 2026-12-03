@@ -602,7 +602,7 @@ async function nuovaPartita(sc, ripresa = null) {
   board.premoveColor = store.get("gioca.premove", true) ? colore : null;
   $("#ck-opp .cn").textContent = opp.nome;
   mettiAvatar($("#ck-opp"), { tipo: "bot", nome: opp.nome, bot: opp.id });
-  mettiAvatar($("#ck-me"), { tipo: "iniziale", nome: store.get("profilo.nome", "") || "Tu" });
+  mettiAvatar($("#ck-me"), { tipo: "tu", nome: "Tu" });
   avviaOrologio(G, t);
   $("#indietro").onclick = () => { if (!G.finita) salvaCorso(G); indietroPasso(menu); };   // la partita resta salvata: dal menu si riprende
   board.onMove = (f, to) => muoviUtente(G, f, to, t);

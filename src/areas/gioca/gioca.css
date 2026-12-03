@@ -69,6 +69,7 @@
 .gioca .clk .cav.av-lichess{background:#fff;color:#161512}
 .gioca .clk .cav.av-bot{background:var(--surface)}
 .gioca .clk .cav .av-bot{width:100%;height:100%}
+.gioca .clk .cav img.av-fig{width:82%;height:82%;object-fit:contain}
 .gioca .clk .cav.av-iniziale span{font-weight:700;font-style:normal;font-size:15px;line-height:1;color:var(--fg)}
 .gioca .clk .cav.av-svgc{color:var(--muted)}
 .gioca .clk .cav .av-svg{width:78%;height:78%}

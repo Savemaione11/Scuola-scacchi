@@ -2,11 +2,13 @@
    - bot: il ritratto del personaggio (core/personaggi.js);
    - Chess.com: l'immagine profilo dall'API pubblica (senza chiave), tenuta da parte 7 giorni;
    - Lichess: il logo di Lichess (Simple Icons, CC0, in core/loghi.js);
-   - tutti gli altri (amico online, PGN, «Tu»): l'iniziale del nome.
+   - «Tu»: l'immagine scelta nel Profilo;
+   - tutti gli altri (amico online, PGN): l'iniziale del nome.
    Se un'immagine non arriva (senza Internet) resta l'iniziale. */
 import { store } from "./store.js";
 import { ritratto } from "./personaggi.js";
 import { PATH as LOGHI } from "./loghi.js";
+import { avatar as avatarProfilo, foto as fotoProfilo, sfondo as sfondoProfilo, figuraUrl } from "./aspetto.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const iniziale = (nome) => esc((String(nome || "?").trim().match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase());
@@ -40,10 +42,16 @@ export function mettiAvatar(box, g) {
   const cav = box?.querySelector(".cav"); if (!cav) return;
   const firma = JSON.stringify(g); if (cav.dataset.firma === firma) return;
   cav.dataset.firma = firma;
-  cav.className = "cav av-" + g.tipo;
+  cav.className = "cav av-" + g.tipo; cav.style.background = "";
   const ini = () => { cav.className = "cav av-iniziale"; cav.innerHTML = `<span>${iniziale(g.nome)}</span>`; };
   const svg = (x) => () => { if (cav.dataset.firma !== firma) return; cav.className = "cav av-svgc"; cav.innerHTML = x; };
   if (g.tipo === "bot") { cav.innerHTML = ritratto(g.bot); return; }
+  if (g.tipo === "tu") {   // l'immagine scelta nel Profilo (foto o figura su sfondo)
+    const a = avatarProfilo(), f = fotoProfilo();
+    if (a === "foto" && f) { cav.innerHTML = `<img src="${esc(f)}" alt="">`; return; }
+    cav.style.background = sfondoProfilo()[2];
+    cav.innerHTML = `<img class="av-fig" src="${esc(figuraUrl(a === "foto" ? "cburnett:wN" : a))}" alt="">`; return;
+  }
   if (g.tipo === "lichess") { cav.innerHTML = `<svg class="av-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${LOGHI.Lichess}"/></svg>`; return; }
   if (g.tipo === "iniziale") { ini(); return; }
   const riserva = svg(OMINO);
@@ -67,5 +75,6 @@ export function chiE(partita, colore, avversari = []) {
   if (nome !== "Tu" && (o === "Chess.com" || /chess\.com/i.test(sito))) return { tipo: "chesscom", nome };
   if (nome !== "Tu" && (o === "Lichess" || /lichess\.org/i.test(sito))) return { tipo: "lichess", nome };
   if (o === "Partita" && nome !== "Tu") { const a = avversari.find((x) => x.nome === nome); if (a) return { tipo: "bot", nome, bot: a.id }; }
-  return { tipo: "iniziale", nome: nome === "Tu" ? store.get("profilo.nome", "") || "Tu" : nome };
+  if (nome === "Tu") return { tipo: "tu", nome };
+  return { tipo: "iniziale", nome };
 }

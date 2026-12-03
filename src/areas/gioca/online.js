@@ -318,7 +318,7 @@ function disegnaOrologi(S) {
   if (n) n.innerHTML = `<span class="pres ${st.presenti[altro] ? "si" : "no"}" title="${st.presenti[altro] ? "connesso" : "non connesso"}"></span>${esc(S.st.nomi[altro] || "In attesa dell'amico…")}`;
   const m = $("#ck-me .cn"); if (m) m.textContent = S.st.nomi[mio] ? `Tu · ${S.st.nomi[mio]}` : "Tu";
   mettiAvatar($("#ck-opp"), { tipo: "iniziale", nome: S.st.nomi[altro] || "?" });
-  mettiAvatar($("#ck-me"), { tipo: "iniziale", nome: S.st.nomi[mio] || store.get("profilo.nome", "") || "Tu" });
+  mettiAvatar($("#ck-me"), { tipo: "tu", nome: "Tu" });
   // bandierina: si chiede subito al server, che ha l'ultima parola
   if (st.minuti && st.orologio && !st.ris && restante(S, st.turno) <= 0 && Date.now() - S.ultimaForzatura > 1500) { S.ultimaForzatura = Date.now(); sonda(S, 0); }
 }
