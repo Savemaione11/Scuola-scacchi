@@ -11061,20 +11061,6 @@
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
-  "id": "bivio-reshevsky-myagmarsuren",
-  "fen": "4r1k1/p4p1p/1ppqr1pb/3p3n/PP1P4/2NQP2P/2R1NPP1/1R4K1 w - - 4 25",
-  "titolo": "Reshevsky–Myagmarsuren 1967: è il momento della rottura?",
-  "tema": "middlegame",
-  "livello": 4,
-  "mosse_giuste": [
-   "b4b5"
-  ],
-  "soluzione": "b4b5",
-  "spiegazione": "b5! (circa +1): le Torri in b1 e c2 sono già pronte. Dopo Dd7 bxc6 Txc6 Db5 restano due bersagli, d5 e a7. Con l'attesa Dd1 (circa +0,5) il Nero avrebbe avuto il tempo di riportare il Cavallo in f6 e la Torre in c8.",
-  "gemello": "bivio-polgar-bonsch",
-  "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
- },
- {
   "id": "bivio-polgar-bonsch",
   "fen": "r2qr1k1/1p3ppp/p1pb1nn1/8/3Pp3/2NB1P2/PPQ2BPP/3R1RK1 w - - 0 17",
   "titolo": "Zs. Polgár–Bönsch 1990: con che cosa riprendere in e4?",
@@ -11085,7 +11071,6 @@
   ],
   "soluzione": "f3e4",
   "spiegazione": "fxe4! (circa +1,8): d4 ed e4 restano uniti e la colonna f si apre contro f7. Dopo Cg4 e5 l'Alfiere nero deve ritirarsi. Con Cxe4 (circa +0,3) il Bianco cambierebbe pezzi e resterebbe con il pedone d4 isolato.",
-  "gemello": "bivio-reshevsky-myagmarsuren",
   "fonte": "Posizione (fatto) da una partita magistrale; mossa giocata confrontata con le alternative con Stockfish e chess.js. Spiegazione scritta per il progetto."
  },
  {
