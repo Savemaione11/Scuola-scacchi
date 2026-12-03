@@ -7,7 +7,7 @@ export default {id:'matto-torre',livello:1,titolo:'Matto con Torre e Re',temi:['
   html:`<p>Anche con Torre e Re contro il Re si vince sempre, ma la tecnica è più lunga di quella con la Donna. Il matto si dà sul bordo: qui la Torre in a8 dà scacco sull'ultima traversa e il Re in e6 toglie le case d7, e7, f7.</p>
   <p>Il Re bianco deve guidare: va in <span class="term">opposizione</span> al Re nero (uno di fronte all'altro con una casa in mezzo) e la Torre dà scacco appena possibile.</p>`},
  {kind:'Teoria',title:'Il taglio a distanza',type:'theory',fen:'4k3/8/3K4/8/8/R7/8/8 w - - 0 1',arrows:[['a3','f3'],['f3','f8']],hl:['f3'],
-  html:`<p>Per spingere il Re avversario verso il bordo si «taglia» la scacchiera con la Torre: la Torre sta <b>lontana</b> dal Re nemico (almeno un'intera colonna di distanza), perché se sta accanto può essere catturata. Qui la Torre in f3 impedisce al Re di passare dalla colonna f.</p>
+  html:`<p>Per spingere il Re avversario verso il bordo si «taglia» la scacchiera con la Torre: la Torre sta <b>lontana</b> dal Re nemico (almeno un'intera colonna di distanza), perché se sta accanto può essere catturata. Qui la Torre, portata in f3, impedisce al Re di passare dalla colonna f.</p>
   <p>Alterna: una mossa di Torre per restringere, una mossa di Re per avvicinarsi. Non dimenticare che una Torre troppo vicina al Re nemico va persa.</p>
   <div class="callout">Controlla sempre che la Torre non sia attaccata dal Re avversario prima di muoverla.</div>`},
  {kind:'Riconosci',title:'Dov\'è il matto?',type:'click',fen:'4k3/8/4K3/8/8/8/8/R7 w - - 0 1',answer:'a8',casaVuota:true,skill:'trovare il matto',

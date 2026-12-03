@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il controllo della settima traversa."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Dxc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxc5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ce7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "g7",
-   "ok": "Esatto: Rg6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rg6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Il controllo della settima traversa",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: cxd4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: cxd4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: aprire o chiudere la posizione."
    ],
    "hintSq": "g3",
-   "ok": "Esatto: g4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: g4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: e6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: e6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Df2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Df2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Aprire o chiudere la posizione",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Dxe3+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dxe3+ è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

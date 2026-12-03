@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: gioco dinamico e gioco statico."
    ],
    "hintSq": "c5",
-   "ok": "Esatto: Ad6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c4",
-   "ok": "Esatto: Ad3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Cxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Gioco dinamico e gioco statico",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cg4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cg4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

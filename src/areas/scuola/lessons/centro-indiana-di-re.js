@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il centro nell&#39;indiana di re."
    ],
    "hintSq": "c4",
-   "ok": "Esatto: c5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: c5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: Cdb5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cdb5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d5",
-   "ok": "Esatto: d4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: d4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Il centro nell'Indiana di Re",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ce5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ce5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

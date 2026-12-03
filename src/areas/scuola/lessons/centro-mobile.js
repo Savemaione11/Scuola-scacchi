@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: il centro mobile."
    ],
    "hintSq": "c8",
-   "ok": "Esatto: Axd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axd7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c2",
-   "ok": "Esatto: c4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: c4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "h5",
-   "ok": "Esatto: Dh6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dh6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Il centro mobile",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ae7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ae7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

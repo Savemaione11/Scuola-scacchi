@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: la semplificazione favorevole."
    ],
    "hintSq": "f1",
-   "ok": "Esatto: Tfe1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfe1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c7",
-   "ok": "Esatto: Dxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxe5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b4",
-   "ok": "Esatto: bxc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: bxc5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "La semplificazione favorevole",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: c7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: c7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

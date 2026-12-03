@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: Torri raddoppiate e batterie."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Cbc6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cbc6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: Df7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Df7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Tfc8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfc8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "Torri raddoppiate e batterie",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: T1c2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: T1c2 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

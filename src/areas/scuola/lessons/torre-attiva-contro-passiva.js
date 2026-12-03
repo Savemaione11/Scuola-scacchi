@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: Torre attiva contro Torre passiva."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Dxf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxf6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Cxd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxd4 è la scelta della partita. Il motore preferisce di poco Dxd4 (vale anche quella)."
   },
   {
    "kind": "Attenzione",
@@ -161,7 +161,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e5",
-   "ok": "Esatto: Tea5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tea5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -193,7 +193,7 @@ export default {
      ],
      "skill": "Torre attiva contro Torre passiva",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Dg1 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dg1 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: scambiare i pezzi leggeri."
    ],
    "hintSq": "g4",
-   "ok": "Esatto: Axf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axf3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g2",
-   "ok": "Esatto: Dg5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dg5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Dxf5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxf5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Scambiare i pezzi leggeri",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Tb1+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tb1+ è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: l&#39;attacco con arrocchi opposti."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Cd6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b6",
-   "ok": "Esatto: Ca4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ca4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: b5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: b5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "L'attacco con arrocchi opposti",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Tbe2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tbe2 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

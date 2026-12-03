@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: la struttura a Riccio."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Tac8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tac8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: f4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: f4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Axd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axd3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "La struttura a Riccio",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rh3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rh3 è la scelta della partita. Il motore preferisce di poco Rg1 (vale anche quella).",
      "bad": "Pensa al tema e alle minacce."
     },
     {

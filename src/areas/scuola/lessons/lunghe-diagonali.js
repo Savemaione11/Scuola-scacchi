@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: il controllo delle lunghe diagonali."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: d5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: d5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g2",
-   "ok": "Esatto: Ah3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ah3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Cc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Il controllo delle lunghe diagonali",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: b4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: b4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

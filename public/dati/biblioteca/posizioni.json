@@ -186,7 +186,7 @@
   "tema": "endgame",
   "livello": 4,
   "soluzione": "c3c2 g4g5 c2c1q c6d5",
-  "spiegazione": "Il Nero trova c2. Seguendo la linea c2 g5 c1=D+ Rd5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova c2. Seguendo la linea c2 g5 c1=D+ Rd5 ottiene un vantaggio schiacciante.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -196,7 +196,7 @@
   "tema": "endgame",
   "livello": 4,
   "soluzione": "b5d7 g4d1 d7c8 d1h5",
-  "spiegazione": "Il Bianco trova Ad7. Seguendo la linea Ad7 Ad1 Ac8 Ah5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Ad7. Seguendo la linea Ad7 Ad1 Ac8 Ah5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -206,7 +206,7 @@
   "tema": "endgame",
   "livello": 4,
   "soluzione": "b6d8 g5f4 d8h4 e6f5",
-  "spiegazione": "Il Bianco trova Ad8. Seguendo la linea Ad8 Af4 Ah4 Rf5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Ad8. Seguendo la linea Ad8 Af4 Ah4 Rf5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -216,7 +216,7 @@
   "tema": "endgame",
   "livello": 4,
   "soluzione": "b4d5 g6g7 d5e7 e5e6",
-  "spiegazione": "Il Nero trova Cd5. Seguendo la linea Cd5 g7 Ce7 Re6 ottiene un vantaggio di circa 3,8 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Cd5. Seguendo la linea Cd5 g7 Ce7 Re6 ottiene un vantaggio di circa 3,8 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -226,7 +226,7 @@
   "tema": "endgame",
   "livello": 4,
   "soluzione": "a5c4 c5b4 c4d2 b4c3",
-  "spiegazione": "Il Bianco trova Cc4. Seguendo la linea Cc4 Rb4 Cd2 Rc3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Cc4. Seguendo la linea Cc4 Rb4 Cd2 Rc3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -236,7 +236,7 @@
   "tema": "endgame",
   "livello": 4,
   "soluzione": "f6e5 g4f3 e5e6 f3f2",
-  "spiegazione": "Il Bianco trova Re5. Seguendo la linea Re5 Rf3 Re6 Rf2 ottiene un vantaggio di circa 4,6 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Re5. Seguendo la linea Re5 Rf3 Re6 Rf2 ottiene un vantaggio di circa 4,6 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -246,7 +246,7 @@
   "tema": "rookEndgame",
   "livello": 4,
   "soluzione": "g7g5 a5a4 h8g7 b6a6",
-  "spiegazione": "Il Bianco trova Tg5. Seguendo la linea Tg5 a4 Rg7 Ra6 ottiene un vantaggio di circa 4,7 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Tg5. Seguendo la linea Tg5 a4 Rg7 Ra6 ottiene un vantaggio di circa 4,7 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -256,7 +256,7 @@
   "tema": "rookEndgame",
   "livello": 4,
   "soluzione": "d5d6 g5g1 h7h8 e8f7",
-  "spiegazione": "Il Bianco trova Rd6. Seguendo la linea Rd6 Tg1 Th8+ Rf7 ottiene un vantaggio di circa 4,4 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Rd6. Seguendo la linea Rd6 Tg1 Th8+ Rf7 ottiene un vantaggio di circa 4,4 pedoni.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -266,7 +266,7 @@
   "tema": "endgame",
   "livello": 4,
   "soluzione": "d8c7 c2d3 c7d6 d3e2",
-  "spiegazione": "Il Bianco trova Dc7+. Seguendo la linea Dc7+ Rd3 Dd6+ Re2 ottiene un vantaggio di circa 3,4 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Dc7+. Seguendo la linea Dc7+ Rd3 Dd6+ Re2 ottiene un vantaggio di circa 3,4 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -296,7 +296,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "d5c4 b2b3 d8d1 e1d1",
-  "spiegazione": "Il Nero trova Axc4. Seguendo la linea Axc4 b3 Txd1 Txd1 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Axc4. Seguendo la linea Axc4 b3 Txd1 Txd1 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -306,7 +306,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "f4h6 g7h6 h1h6 g8h6",
-  "spiegazione": "Il Bianco trova Axh6. Seguendo la linea Axh6 gxh6 Txh6+ Cxh6 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Axh6. Seguendo la linea Axh6 gxh6 Txh6+ Cxh6 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -316,7 +316,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "f3g5 f7g8 g5e6 c7f7",
-  "spiegazione": "Il Bianco trova Cg5+. Seguendo la linea Cg5+ Rg8 Cxe6 Df7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Cg5+. Seguendo la linea Cg5+ Rg8 Cxe6 Df7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -326,7 +326,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "f3g3 g2f1 f7h7 c2e4",
-  "spiegazione": "Il Nero trova Txg3+. Seguendo la linea Txg3+ Rf1 Dh7 De4 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Txg3+. Seguendo la linea Txg3+ Rf1 Dh7 De4 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -336,7 +336,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "g5g4 e3f4 b7f3 f1f3",
-  "spiegazione": "Il Nero trova Dg4. Seguendo la linea Dg4 Axf4 Axf3+ Dxf3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Dg4. Seguendo la linea Dg4 Axf4 Axf3+ Dxf3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -356,7 +356,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "f6f7 g5f7 d5f6 g8g7",
-  "spiegazione": "Il Bianco trova Txf7. Seguendo la linea Txf7 Cxf7 Cf6+ Rg7 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Txf7. Seguendo la linea Txf7 Cxf7 Cf6+ Rg7 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -366,7 +366,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "d2d5 c6d5 f4f8 h8h7",
-  "spiegazione": "Il Bianco trova Txd5. Seguendo la linea Txd5 cxd5 Df8+ Rh7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Txd5. Seguendo la linea Txd5 cxd5 Df8+ Rh7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -376,7 +376,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "b2b1q d2b1 f5e4 g2h2",
-  "spiegazione": "Il Nero trova b1=D. Seguendo la linea b1=D Cxb1 Dxe4+ Rh2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova b1=D. Seguendo la linea b1=D Cxb1 Dxe4+ Rh2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -386,7 +386,7 @@
   "tema": "advantage",
   "livello": 5,
   "soluzione": "e8e4 d2b4 d8d1 h1d1",
-  "spiegazione": "Il Nero trova Txe4. Seguendo la linea Txe4 Axb4 Txd1+ Txd1 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Txe4. Seguendo la linea Txe4 Axb4 Txd1+ Txd1 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -396,27 +396,27 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "d4f5 f4f5 d3f5 g6f5",
-  "spiegazione": "Il Bianco trova Cf5+. Seguendo la linea Cf5+ Dxf5 Axf5 gxf5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Cf5+. Seguendo la linea Cf5+ Dxf5 Axf5 gxf5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
   "id": "tat-018",
   "fen": "8/5npk/pp6/3N1P2/P5R1/6K1/1nr5/5R2 w - - 0 1",
-  "titolo": "L'unica mossa che conta",
+  "titolo": "La mossa che decide",
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g4g6 f7h6 f1h1 c2c8",
-  "spiegazione": "Il Bianco trova Tg6. Seguendo la linea Tg6 Ch6 Th1 Tc8 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Tg6. Seguendo la linea Tg6 Ch6 Th1 Tc8 ottiene un vantaggio schiacciante.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
   "id": "tat-026",
   "fen": "r2b1n2/6kp/bqpQ2p1/p7/2P1Rp2/6NP/1P3PB1/4R1K1 w - - 0 1",
-  "titolo": "L'unica mossa che conta",
+  "titolo": "La mossa che decide",
   "tema": "crushing",
   "livello": 5,
   "soluzione": "e4e8 b6f2 g1f2 d8b6",
-  "spiegazione": "Il Bianco trova Te8. Seguendo la linea Te8 Dxf2+ Rxf2 Ab6+ ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Te8. Seguendo la linea Te8 Dxf2+ Rxf2 Ab6+ ottiene un vantaggio decisivo.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -426,7 +426,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "g6g1 f2g1 d3d2 h4h5",
-  "spiegazione": "Il Nero trova Dxg1+. Seguendo la linea Dxg1+ Rxg1 d2 Dh5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Dxg1+. Seguendo la linea Dxg1+ Rxg1 d2 Dh5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -436,7 +436,7 @@
   "tema": "advantage",
   "livello": 5,
   "soluzione": "f5f3 g2f3 d4c3 d1b1",
-  "spiegazione": "Il Nero trova Dxf3. Seguendo la linea Dxf3 gxf3 Axc3 Tb1 ottiene un vantaggio di circa 3,9 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Dxf3. Seguendo la linea Dxf3 gxf3 Axc3 Tb1 ottiene un vantaggio di circa 3,9 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -446,7 +446,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "e3g3 h2g3 h3g3 g1h1",
-  "spiegazione": "Il Nero trova Txg3+. Seguendo la linea Txg3+ hxg3 Dxg3+ Rh1 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Txg3+. Seguendo la linea Txg3+ hxg3 Dxg3+ Rh1 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -456,7 +456,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "e2d3 d8e7 e4f6 h7h8",
-  "spiegazione": "Il Bianco trova Dd3. Seguendo la linea Dd3 Dxe7 Cf6+ Rh8 ottiene un vantaggio di circa 3,2 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Dd3. Seguendo la linea Dd3 Dxe7 Cf6+ Rh8 ottiene un vantaggio di circa 3,2 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -466,7 +466,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "f2f8 e6f8 f1f8 e8f8",
-  "spiegazione": "Il Bianco trova Tf8+. Seguendo la linea Tf8+ Cxf8 Txf8+ Dxf8 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Tf8+. Seguendo la linea Tf8+ Cxf8 Txf8+ Dxf8 ottiene un vantaggio schiacciante.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -476,7 +476,7 @@
   "tema": "advantage",
   "livello": 5,
   "soluzione": "f7f1 e2f1 g3g4 c3b5",
-  "spiegazione": "Il Nero trova Tf1+. Seguendo la linea Tf1+ Axf1 Dxg4 Cb5 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Tf1+. Seguendo la linea Tf1+ Axf1 Dxg4 Cb5 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -486,7 +486,7 @@
   "tema": "advantage",
   "livello": 5,
   "soluzione": "c6g2 e2g2 g5e3 g2g4",
-  "spiegazione": "Il Nero trova Axg2+. Seguendo la linea Axg2+ Dxg2 Dxe3 Dg4 ottiene un vantaggio di circa 4,9 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Axg2+. Seguendo la linea Axg2+ Dxg2 Dxe3 Dg4 ottiene un vantaggio di circa 4,9 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -496,7 +496,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "e3g3 g2g3 g7e5 g3f2",
-  "spiegazione": "Il Nero trova Txg3+. Seguendo la linea Txg3+ Rxg3 Ae5+ Rf2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Txg3+. Seguendo la linea Txg3+ Rxg3 Ae5+ Rf2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -506,7 +506,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "d4f5 e7g5 h2h4 g5d8",
-  "spiegazione": "Il Bianco trova Cxf5. Seguendo la linea Cxf5 Dg5 h4 Dd8 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Cxf5. Seguendo la linea Cxf5 Dg5 h4 Dd8 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -516,7 +516,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "c4d2 c2d2 b2b1q d4c3",
-  "spiegazione": "Il Nero trova Cd2. Seguendo la linea Cd2 Rxd2 b1=D Ac3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Cd2. Seguendo la linea Cd2 Rxd2 b1=D Ac3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -526,7 +526,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "f5f3 e2f3 e5f3 g1h1",
-  "spiegazione": "Il Nero trova Dxf3. Seguendo la linea Dxf3 exf3 Cxf3+ Rh1 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Dxf3. Seguendo la linea Dxf3 exf3 Cxf3+ Rh1 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -556,7 +556,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "g4h2 g2h2 d4e5 h2g2",
-  "spiegazione": "Il Nero trova Ch2. Seguendo la linea Ch2 Rxh2 Ae5 Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Ch2. Seguendo la linea Ch2 Rxh2 Ae5 Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -566,7 +566,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "g1f1 e1f1 d7d1 f1g2",
-  "spiegazione": "Il Nero trova Txf1+. Seguendo la linea Txf1+ Rxf1 Td1+ Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Txf1+. Seguendo la linea Txf1+ Rxf1 Td1+ Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -576,7 +576,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "f5h7 g8f8 e5d7 d6d7",
-  "spiegazione": "Il Bianco trova Ah7+. Seguendo la linea Ah7+ Rf8 Cd7+ Dxd7 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Ah7+. Seguendo la linea Ah7+ Rf8 Cd7+ Dxd7 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -586,17 +586,17 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "b3d1 f3d1 e8e1 g1g2",
-  "spiegazione": "Il Nero trova Dxd1+. Seguendo la linea Dxd1+ Axd1 Te1+ Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Dxd1+. Seguendo la linea Dxd1+ Axd1 Te1+ Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
   "id": "tat-050",
   "fen": "5r1k/1p1qp3/6Qb/p2Ppp2/1r2P1nP/1BN5/PP4R1/6RK w - - 0 1",
-  "titolo": "L'unica mossa che conta",
+  "titolo": "La mossa che decide",
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g2g4 d7d6 e4f5 d6g6",
-  "spiegazione": "Il Bianco trova Txg4. Seguendo la linea Txg4 Dd6 exf5 Dxg6 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Txg4. Seguendo la linea Txg4 Dd6 exf5 Dxg6 ottiene un vantaggio schiacciante.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -606,7 +606,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "f1f7 e7f7 c4d6 f7f6",
-  "spiegazione": "Il Bianco trova Txf7+. Seguendo la linea Txf7+ Rxf7 Cd6+ Rf6 ottiene un vantaggio di circa 4,0 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Txf7+. Seguendo la linea Txf7+ Rxf7 Cd6+ Rf6 ottiene un vantaggio di circa 4,0 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -626,7 +626,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "e3e6 f6g7 g1g7 h7g7",
-  "spiegazione": "Il Bianco trova Te6. Seguendo la linea Te6 Dg7 Txg7 Txg7 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Te6. Seguendo la linea Te6 Dg7 Txg7 Txg7 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -636,7 +636,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "h8g8 f8g8 e4g4 g7g4",
-  "spiegazione": "Il Bianco trova Txg8+. Seguendo la linea Txg8+ Rxg8 Tg4 Dxg4 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Txg8+. Seguendo la linea Txg8+ Rxg8 Tg4 Dxg4 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -656,7 +656,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "e4e1 d1e1 f3d5 e1e7",
-  "spiegazione": "Il Nero trova Te1+. Seguendo la linea Te1+ Txe1 Dxd5 Te7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Te1+. Seguendo la linea Te1+ Txe1 Dxd5 Te7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -666,7 +666,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "g5e4 f6e4 f4f7 g7h8",
-  "spiegazione": "Il Bianco trova Ce4. Seguendo la linea Ce4 Cxe4 Dxf7+ Rh8 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Ce4. Seguendo la linea Ce4 Cxe4 Dxf7+ Rh8 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -676,7 +676,7 @@
   "tema": "advantage",
   "livello": 5,
   "soluzione": "f8f5 e6f4 c6e5 f3f2",
-  "spiegazione": "Il Nero trova Txf5. Seguendo la linea Txf5 Cf4 Ce5 Df2 ottiene un vantaggio di circa 4,3 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Txf5. Seguendo la linea Txf5 Cf4 Ce5 Df2 ottiene un vantaggio di circa 4,3 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -686,7 +686,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "b6a5 d2a5 d4f4 g3g2",
-  "spiegazione": "Il Nero trova Aa5. Seguendo la linea Aa5 Dxa5 Dxf4+ Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Aa5. Seguendo la linea Aa5 Dxa5 Dxf4+ Rg2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -696,7 +696,7 @@
   "tema": "advantage",
   "livello": 5,
   "soluzione": "c6d4 c3d4 c5d4 a1a2",
-  "spiegazione": "Il Nero trova Cd4+. Seguendo la linea Cd4+ Axd4 cxd4 Ta2 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Cd4+. Seguendo la linea Cd4+ Axd4 cxd4 Ta2 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -706,7 +706,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "d5f6 g7f6 d1d7 c8c7",
-  "spiegazione": "Il Bianco trova Cf6+. Seguendo la linea Cf6+ gxf6 Txd7 Tc7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Cf6+. Seguendo la linea Cf6+ gxf6 Txd7 Tc7 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -716,7 +716,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "f1f7 d7f7 g4e6 d8f8",
-  "spiegazione": "Il Bianco trova Txf7. Seguendo la linea Txf7 Txf7 Dxe6 Df8 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Txf7. Seguendo la linea Txf7 Txf7 Dxe6 Df8 ottiene un vantaggio schiacciante.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -726,7 +726,7 @@
   "tema": "advantage",
   "livello": 5,
   "soluzione": "c1b2 c3c4 a4a3 d3b4",
-  "spiegazione": "Il Nero trova Axb2. Seguendo la linea Axb2 c4 a3 Cb4 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Axb2. Seguendo la linea Axb2 c4 a3 Cb4 ottiene un vantaggio di circa 4,8 pedoni. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -736,7 +736,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "b5b3 d2b3 d4c2 a3b2",
-  "spiegazione": "Il Bianco trova Dxb3+. Seguendo la linea Dxb3+ Cxb3 Cc2+ Rb2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Dxb3+. Seguendo la linea Dxb3+ Cxb3 Cc2+ Rb2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -746,7 +746,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "e8e2 d2d3 f1d1 d3c4",
-  "spiegazione": "Il Nero trova Te2+. Seguendo la linea Te2+ Rxd3 Dd1+ Rc4 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Te2+. Seguendo la linea Te2+ Rxd3 Dd1+ Rc4 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -766,7 +766,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "b7g2 f1g2 f5f4 g2g3",
-  "spiegazione": "Il Nero trova Axg2. Seguendo la linea Axg2 Dxg2 Dxf4+ Dg3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Axg2. Seguendo la linea Axg2 Dxg2 Dxf4+ Dg3 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -782,11 +782,11 @@
  {
   "id": "tat-089",
   "fen": "3r2k1/R4pp1/pp2p1n1/2b2P2/4N1P1/2B5/6K1/2q1Q3 b - - 0 1",
-  "titolo": "L'unica mossa che conta",
+  "titolo": "La mossa che decide",
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g6f4 g2h2 c1c2 c3d2",
-  "spiegazione": "Il Nero trova Cf4+. Seguendo la linea Cf4+ Rh2 Dc2+ Ad2 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Nero trova Cf4+. Seguendo la linea Cf4+ Rh2 Dc2+ Ad2 ottiene un vantaggio schiacciante.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -796,7 +796,7 @@
   "tema": "sacrifice",
   "livello": 5,
   "soluzione": "d1d6 c7d6 f6e5 d6e5",
-  "spiegazione": "Il Bianco trova Txd6. Seguendo la linea Txd6 Dxd6 Ae5 Dxe5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Txd6. Seguendo la linea Txd6 Dxd6 Ae5 Dxe5 ottiene un vantaggio schiacciante. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -806,7 +806,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "d1d7 c7d7 e5d7 h7h5",
-  "spiegazione": "Il Bianco trova Td7. Seguendo la linea Td7 Dxd7 Cxd7 h5 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, lasciano all'avversario almeno un pedone e mezzo in più.",
+  "spiegazione": "Il Bianco trova Td7. Seguendo la linea Td7 Dxd7 Cxd7 h5 ottiene un vantaggio decisivo. Le altre mosse, anche se sembrano buone, valgono almeno un pedone e mezzo in meno.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish, profondità 16) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -1266,7 +1266,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g5f6 h1h7 d4b3 a5d8",
-  "spiegazione": "Il Bianco trova gxf6. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è gxf6 Th7 Cb3 Dd8.",
+  "spiegazione": "Il Bianco trova gxf6. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è gxf6 Th7 Cb3 Dd8.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -1296,7 +1296,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "a2b1 f3e1 c8c4 e4e3",
-  "spiegazione": "Il Nero trova Db1+. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Db1+ Ce1 Tc4 Te3.",
+  "spiegazione": "Il Nero trova Db1+. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Db1+ Ce1 Tc4 Te3.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -1316,7 +1316,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "f5g7 c5e7 g7e6 f7e6",
-  "spiegazione": "Il Bianco trova Cxg7. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Cxg7 Ae7 Cxe6 fxe6.",
+  "spiegazione": "Il Bianco trova Cxg7. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Cxg7 Ae7 Cxe6 fxe6.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -1366,7 +1366,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "a8a3 a1g1 a3d3 b4c4",
-  "spiegazione": "Il Nero trova Txa3. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Txa3 Tg1 Txd3 Tc4.",
+  "spiegazione": "Il Nero trova Txa3. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Txa3 Tg1 Txd3 Tc4.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -1516,7 +1516,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "e3b6 a7b6 f3f4 b6b5",
-  "spiegazione": "Il Bianco trova Axb6. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Axb6 axb6 f4 b5.",
+  "spiegazione": "Il Bianco trova Axb6. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Axb6 axb6 f4 b5.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -1636,7 +1636,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g6h5 f1e1 e5g6 e2h5",
-  "spiegazione": "Il Nero trova gxh5. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è gxh5 Tfe1 Cg6 Dxh5.",
+  "spiegazione": "Il Nero trova gxh5. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è gxh5 Tfe1 Cg6 Dxh5.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -1702,11 +1702,11 @@
  {
   "id": "bril-155",
   "fen": "r2q1rk1/ppp3pp/4bb2/1P1npp2/3n4/P1NP2P1/3NPPBP/1RBQ1RK1 w - - 0 1",
-  "titolo": "L'unica mossa che conta",
+  "titolo": "La mossa che decide",
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g2d5 e6d5 e2e3 d5f7",
-  "spiegazione": "Il Bianco trova Axd5. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Axd5 Axd5 e3 Af7.",
+  "spiegazione": "Il Bianco trova Axd5. La mossa decide la posizione. La linea principale è Axd5 Axd5 e3 Af7.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2206,7 +2206,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "a3a2 c1c2 a2b2 c2b2",
-  "spiegazione": "Il Nero trova Txa2. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Txa2 Tc2 Txb2+ Txb2.",
+  "spiegazione": "Il Nero trova Txa2. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Txa2 Tc2 Txb2+ Txb2.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2266,7 +2266,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "d5e6 g6f4 f3f4 a6e2",
-  "spiegazione": "Il Bianco trova dxe6. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è dxe6 Cf4+ Dxf4 De2+.",
+  "spiegazione": "Il Bianco trova dxe6. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è dxe6 Cf4+ Dxf4 De2+.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2296,7 +2296,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g7f8n a8f8 f3g4 f7d5",
-  "spiegazione": "Il Bianco trova gxf8=C+. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è gxf8=C+ Txf8 Axg4 Dd5+.",
+  "spiegazione": "Il Bianco trova gxf8=C+. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è gxf8=C+ Txf8 Axg4 Dd5+.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2416,7 +2416,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "f7d7 d8e8 d7g7 e8f8",
-  "spiegazione": "Il Bianco trova Td7+. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Td7+ Re8 Txg7+ Rf8.",
+  "spiegazione": "Il Bianco trova Td7+. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Td7+ Re8 Txg7+ Rf8.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2432,11 +2432,11 @@
  {
   "id": "bril-292",
   "fen": "3rk2r/pp4p1/2ppK2p/4np2/P5Q1/1NN5/1PP2bPP/R4B1R b k - 0 1",
-  "titolo": "Una mossa speciale: arrocco",
-  "tema": "quietMove",
+  "titolo": "Prima guarda che cosa è in presa",
+  "tema": "crushing",
   "livello": 5,
-  "soluzione": "e8g8 c3d5 f5g4 b3d4",
-  "spiegazione": "Il Nero trova O-O. L'arrocco porta la Torre in gioco con tempo e crea una minaccia che l'avversario non può parare. La linea principale è O-O Cd5 fxg4 Cd4.",
+  "soluzione": "f5g4",
+  "spiegazione": "La Donna bianca in g4 è attaccata dal pedone f5 e nessuno la difende: fxg4 la vince subito. L'arrocco, con il Re bianco esposto in e6, sembra la mossa più brillante, ma è meno forte: prima di cercare la mossa spettacolare si controlla che cosa si può prendere.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2486,7 +2486,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "f4f8 g8g7 f8d8 c6d8",
-  "spiegazione": "Il Bianco trova Tf8+. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Tf8+ Rg7 Txd8 Cxd8.",
+  "spiegazione": "Il Bianco trova Tf8+. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Tf8+ Rg7 Txd8 Cxd8.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2496,7 +2496,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "b6f2 g1h1 c6f6 d2e4",
-  "spiegazione": "Il Nero trova Dxf2+. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Dxf2+ Rh1 Txf6 Ce4.",
+  "spiegazione": "Il Nero trova Dxf2+. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Dxf2+ Rh1 Txf6 Ce4.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2566,7 +2566,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "g7f6 b6b2 b1b2 e4b4",
-  "spiegazione": "Il Bianco trova Dxf6. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Dxf6 Txb2+ Rxb2 Db4+.",
+  "spiegazione": "Il Bianco trova Dxf6. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Dxf6 Txb2+ Rxb2 Db4+.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2576,7 +2576,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "c5b3 a1a2 d6f4 a2a3",
-  "spiegazione": "Il Nero trova Cb3+. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Cb3+ Rxa2 Df4 Ra3.",
+  "spiegazione": "Il Nero trova Cb3+. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Cb3+ Rxa2 Df4 Ra3.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -2626,7 +2626,7 @@
   "tema": "crushing",
   "livello": 5,
   "soluzione": "a4a2 a1b1 c6g2 h1g1",
-  "spiegazione": "Il Nero trova Txa2. La mossa decide la posizione e le altre lasciano all'avversario un vantaggio molto minore. La linea principale è Txa2 Db1 Axg2+ Rg1.",
+  "spiegazione": "Il Nero trova Txa2. La mossa decide la posizione e le altre danno un vantaggio molto minore. La linea principale è Txa2 Db1 Axg2+ Rg1.",
   "fonte": "Posizione (fatto) verificata con un motore (Stockfish) e con chess.js. Spiegazione scritta per il progetto."
  },
  {

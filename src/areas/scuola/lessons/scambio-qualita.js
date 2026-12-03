@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il sacrificio di qualità."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Dc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f2",
-   "ok": "Esatto: f3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: f3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Txa3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txa3 è la scelta della partita. Il motore preferisce di poco Dxa3 (vale anche quella)."
   },
   {
    "kind": "Verifica",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Il sacrificio di qualità",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Dg4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dg4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

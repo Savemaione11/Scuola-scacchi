@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: debolezze permanenti e temporanee."
    ],
    "hintSq": "d8",
-   "ok": "Esatto: Dxd6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxd6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -105,7 +105,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Cg5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cg5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -164,7 +164,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ca5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ca5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "Debolezze permanenti e temporanee",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Tf7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tf7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

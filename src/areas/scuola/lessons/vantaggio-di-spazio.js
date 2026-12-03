@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il vantaggio di spazio."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Ce1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Cg8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cg8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -155,7 +155,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e8",
-   "ok": "Esatto: Af7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Af7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Il vantaggio di spazio",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: hxg5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: hxg5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

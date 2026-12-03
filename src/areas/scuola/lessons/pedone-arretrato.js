@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il pedone arretrato."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ce7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Ta1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ta1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c5",
-   "ok": "Esatto: Dc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Il pedone arretrato",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Te7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Te7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

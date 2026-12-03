@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il Cavallo su un avamposto."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Ad2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e5",
-   "ok": "Esatto: e4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: e4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a6",
-   "ok": "Esatto: axb5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: axb5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Il Cavallo su un avamposto",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cc2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cc2 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

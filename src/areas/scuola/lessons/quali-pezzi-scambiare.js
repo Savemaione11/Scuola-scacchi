@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: quali pezzi scambiare."
    ],
    "hintSq": "e3",
-   "ok": "Esatto: Ac1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ac1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c2",
-   "ok": "Esatto: Dd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dd3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b3",
-   "ok": "Esatto: bxc4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: bxc4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Quali pezzi scambiare",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rf7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rf7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

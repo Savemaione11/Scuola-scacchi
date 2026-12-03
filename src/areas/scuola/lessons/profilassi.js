@@ -22,7 +22,7 @@ export default {id:'profilassi',livello:5,titolo:'Profilassi',temi:['middlegame'
  {kind:'Esercizio guidato',title:'Prevenire l\'inchiodatura',type:'play',fen:IT,line:['h2h3'],skill:'prevenire un piano',
   html:`<p>Muove il Bianco. Il Nero minaccia di giocare ...Ag4 e inchiodare il Cavallo. Prevenilo con una mossa di pedone.</p>`,
   hints:['Quale pedone può controllare g4?','Pedone h2 in h3.'],hintSq:'h2',
-  ok:'Bene: h3. L\'Alfiere nero non può più inchiodare il Cavallo in g4 senza essere preso.'},
+  ok:'Bene: h3. L\'Alfiere nero non può più andare in g4 a inchiodare il Cavallo senza essere preso.'},
  {kind:'Attenzione',title:'Profilassi non è passività',type:'theory',fen:IT,hl:['h3'],
   html:`<p>Una mossa preventiva ha senso solo se <b>risolve un problema concreto</b>. Giocare h3 quando il Nero non ha nessuna minaccia può essere un tempo perso. La profilassi è una mossa utile e intelligente, non un modo per rimandare le decisioni.</p>
   <p>Chiediti sempre: se faccio questa mossa, l'avversario ha un'altra buona idea? Se sì, la profilassi non basta: devi anche agire.</p>`},

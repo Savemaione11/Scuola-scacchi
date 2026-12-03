@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: gioco su entrambe le ali e cambio d&#39;ala."
    ],
    "hintSq": "a2",
-   "ok": "Esatto: a4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: a4 è la scelta della partita. Il motore preferisce di poco d5 (vale anche quella)."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c4",
-   "ok": "Esatto: Ad5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d1",
-   "ok": "Esatto: Txd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txd4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Gioco su entrambe le ali e cambio d'ala",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Txd4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txd4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

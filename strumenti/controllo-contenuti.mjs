@@ -8,7 +8,7 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {Chess} from "chess.js";
 import {blocchi,leggiDiagramma} from "../src/areas/biblioteca/testo.js";
-import {reSenzaTrattoSottoScacco} from "./re-sotto-scacco.mjs";
+import {problemiFen} from "./re-sotto-scacco.mjs";
 
 const R=new URL("..",import.meta.url).pathname;
 const leggi=f=>JSON.parse(fs.readFileSync(path.join(R,f),"utf8"));
@@ -171,8 +171,8 @@ for(const x of TUTTE)for(const q of per[x.id]?.prerequisiti||[])
 for(let i=1;i<TUTTE.length;i++){const a=TUTTE[i-1],b=TUTTE[i];if(a.livello-b.livello>=2)segnala("3. (informativo) lezioni più facili dopo più difficili",`${b.num}. ${b.id} (liv. ${b.livello}) dopo ${a.num}. ${a.id} (liv. ${a.livello})`)}
 
 /* ---------- 4. diagrammi, mosse e testi brevi ---------- */
-const valida=(fen,dove)=>{const v=new Chess().validate_fen(fen);if(!v.valid){segnala("4. FEN non valide",`${dove}: ${fen} (${v.error})`);return false}
-  if(reSenzaTrattoSottoScacco(fen)){segnala("4. FEN non valide",`${dove}: ${fen} (il Re del lato che non ha il tratto è già sotto scacco)`);return false}return true};
+/* FEN che non possono nascere in partita: Re senza tratto sotto scacco, pedoni in 1ª/8ª, arrocco o en passant incoerenti, troppi pezzi */
+const valida=(fen,dove)=>{const e=problemiFen(fen);if(e.length){segnala("4. FEN non valide",`${dove}: ${fen} (${e.join("; ")})`);return false}return true};
 let nDia=0;
 for(const a of A)for(const b of blocchi(a.spiegazione))if(b.t==="dia"){nDia++;if(!valida(b.x.fen,"biblioteca/"+a.id))continue;try{(b.x.varianti||[0]).forEach((_,v)=>leggiDiagramma(b.x,v))}catch(e){segnala("4. mosse illegali",`biblioteca/${a.id}: ${e.message}`)}}
 conta("diagrammi Biblioteca",nDia);
@@ -193,7 +193,36 @@ let nFenLez=0;
 for(const [id,l] of Object.entries(LEZ))JSON.stringify(l).replace(/"fen":"([^"]+)"/g,(_,f)=>{nFenLez++;valida(f,"lezione/"+id);return ""});
 for(const f of ["src/areas/allenamento/finali-dati.js","src/areas/gioca/posizioni.js"])
   for(const m of fs.readFileSync(path.join(R,f),"utf8").matchAll(/['"`]((?:[pnbrqkPNBRQK1-8]+\/){7}[pnbrqkPNBRQK1-8]+ [wb] [KQkq-]+ [a-h1-8-]+ \d+ \d+)['"`]/g)){nFenLez++;valida(m[1],f)}
+/* ogni altra FEN scritta nel codice e nei dati (anteprime, aperture, Gioca, server) */
+for(const f of [...fs.readdirSync(path.join(R,"src"),{recursive:true}).map(x=>"src/"+x),...fs.readdirSync(path.join(R,"server")).filter(x=>!x.startsWith("prova")).map(x=>"server/"+x),"public/dati/biblioteca/anteprime.json","public/dati/aperture/eco.json"]){
+  if(!/\.(js|mjs|json)$/.test(f)||f.includes("/lessons/")||/finali-dati|gioca\/posizioni/.test(f))continue;
+  for(const m of fs.readFileSync(path.join(R,f),"utf8").matchAll(/((?:[pnbrqkPNBRQK1-8]+\/){7}[pnbrqkPNBRQK1-8]+ [wb] [KQkq-]+ (?:[a-h][36]|-) \d+ \d+)/g)){nFenLez++;valida(m[1],f)}
+}
 conta("FEN lezioni e dati JS",nFenLez);
+/* verifiche di capitolo (campo.json): FEN e linee legali */
+const CAMPO=leggi("src/areas/scuola/campo.json");let nCampo=0;
+for(const [cap,l] of Object.entries(CAMPO))l.forEach((x,i)=>{nCampo++;if(!valida(x.fen,`campo/${cap}/${i+1}`))return;const g=new Chess(x.fen);
+  for(const u of x.line)if(!uci(g,u)){segnala("4. mosse illegali",`campo/${cap}/${i+1}: ${u}`);break}
+  for(const u of x.alternative||[])if(!uci(new Chess(x.fen),u))segnala("4. mosse illegali",`campo/${cap}/${i+1} (alternative): ${u}`)});
+conta("esercizi delle verifiche di capitolo",nCampo);
+/* puzzle di apertura generati: FEN e mosse legali */
+for(const t of ["erroreApertura","teoriaMossa","teoriaLinea","riconosciApertura"])for(const x of leggi(`public/dati/allenamento/puzzle/${t}.json`)){
+  if(!valida(x.fen,`${t}/${x.id}`))continue;const g=new Chess(x.fen);for(const u of x.mosse)if(!uci(g,u)){segnala("4. mosse illegali",`${t}/${x.id}: ${u}`);break}}
+/* schede delle aperture: ogni linea «m» legale dalla posizione iniziale e in SAN esatta */
+{const cammina=(x,dove)=>{if(Array.isArray(x))x.forEach((y,i)=>cammina(y,dove+"/"+i));else if(x&&typeof x==="object")for(const k in x){
+  if(k==="m"&&typeof x[k]==="string"){const g=new Chess();for(const t of x[k].split(/\s+/).filter(t=>t&&!/^\d+\.+$/.test(t)).map(t=>t.replace(/^\d+\.+/,""))){const r=g.move(t,{sloppy:true});if(!r){segnala("4. mosse illegali",`${dove}: ${t}`);break}if(r.san!==t)segnala("4. mosse in SAN non esatta",`${dove}: «${t}» va scritta «${r.san}»`)}}
+  else cammina(x[k],dove+"/"+(x.id||k))}};
+cammina(SCH.schede||SCH,"aperture/schede");cammina(IDEE,"aperture/idee")}
+/* lezioni: partite commentate in SAN esatta */
+for(const [id,l] of Object.entries(LEZ))for(const [i,p] of (l.passi||[]).entries()){
+  if(p.type!=="replay"||!p.moves)continue;const g=new Chess(p.start||undefined);
+  for(const t of p.moves){const r=g.move(t,{sloppy:true});if(!r){segnala("4. mosse illegali",`lezione/${id} passo ${i+1}: ${t}`);break}if(r.san!==t)segnala("4. mosse in SAN non esatta",`lezione/${id} passo ${i+1}: «${t}» va scritta «${r.san}»`)}}
+/* posizioni: «matto in N» nella spiegazione coerente con la soluzione, e la soluzione che finisce davvero col matto */
+{const NUM={una:1,uno:1,due:2,tre:3,quattro:4,cinque:5};
+for(const p of P){const m=String(p.spiegazione).match(/[Mm]atto in (\d|una|due|tre|quattro|cinque)\b/);if(!m||!/^mateIn/.test(p.tema))continue;
+  const n=NUM[m[1]]||+m[1],sol=String(p.soluzione).split(/\s+/).filter(Boolean),g=new Chess(p.fen);sol.forEach(u=>uci(g,u));
+  if((sol.length+1)/2!==n||!g.in_checkmate())segnala("4. matto dichiarato diverso dalla soluzione",`posizione/${p.id}: «${m[0]}», soluzione di ${(sol.length+1)/2} mosse${g.in_checkmate()?"":" senza matto finale"}`);
+  if(p.tema!=="mateIn"+((sol.length+1)/2))segnala("4. matto dichiarato diverso dalla soluzione",`posizione/${p.id}: tema ${p.tema}, soluzione di ${(sol.length+1)/2} mosse`)}}
 /* lezioni: mosse delle linee legali */
 for(const [id,l] of Object.entries(LEZ))for(const [i,p] of (l.passi||l.steps||[]).entries()){
   if(!p.fen||!p.line)continue;if(new Chess().validate_fen(p.fen).valid===false)continue;
@@ -206,7 +235,7 @@ for(const p of P)if(String(p.spiegazione||"").length<40)segnala("4. posizioni se
 for(const g of G)if(String(g.intro||"").length<40)segnala("4. partite senza presentazione",g.id);
 
 /* ---------- uscita ---------- */
-const BLOCCANTI=["4. FEN non valide","4. mosse illegali","3. prerequisiti inesistenti","3. link rotti","3. id inesistenti in ordine.json","3. id inesistenti in sezioni.js","3. lezioni del percorso senza file","3. prerequisiti circolari","1. file privati nel repo"];
+const BLOCCANTI=["4. FEN non valide","4. mosse illegali","4. mosse in SAN non esatta","4. matto dichiarato diverso dalla soluzione","3. prerequisiti inesistenti","3. link rotti","3. id inesistenti in ordine.json","3. id inesistenti in sezioni.js","3. lezioni del percorso senza file","3. prerequisiti circolari","1. file privati nel repo"];
 if(comeJson)console.log(JSON.stringify(S,null,1));
 else{
   for(const [k,v] of Object.entries(S).sort())console.log(`${String(v).padStart(6)}  ${k}`);

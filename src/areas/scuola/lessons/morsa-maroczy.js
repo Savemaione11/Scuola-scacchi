@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: la morsa Maróczy."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: Dd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dd3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f4",
-   "ok": "Esatto: f5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: f5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "g8",
-   "ok": "Esatto: Rxg7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rxg7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "La morsa Maróczy",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Tad1 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tad1 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: i complessi di colore."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: f4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: f4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e3",
-   "ok": "Esatto: Af4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Af4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Tf7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tf7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "I complessi di colore",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: fxg6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: fxg6 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

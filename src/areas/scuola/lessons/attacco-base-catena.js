@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: attaccare la base della catena."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Cxc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxc3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Txa5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txa5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f7",
-   "ok": "Esatto: Tfa7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfa7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -190,7 +190,7 @@ export default {
      ],
      "skill": "Attaccare la base della catena",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: f3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: f3 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

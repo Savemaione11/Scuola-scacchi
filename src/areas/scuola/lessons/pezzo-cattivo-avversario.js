@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il pezzo cattivo dell&#39;avversario: non scambiarlo."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Cc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Cxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b5",
-   "ok": "Esatto: bxc4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: bxc4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Il pezzo cattivo dell'avversario: non scambiarlo",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: exd4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: exd4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

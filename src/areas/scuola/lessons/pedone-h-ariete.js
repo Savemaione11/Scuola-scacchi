@@ -87,7 +87,7 @@ export default {
     "Rileggi il tema: il pedone h come ariete."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ce5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -108,7 +108,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Cxh5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxh5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -168,7 +168,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d1",
-   "ok": "Esatto: Td3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Td3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -197,7 +197,7 @@ export default {
      ],
      "skill": "Il pedone h come ariete",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cxd5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cxd5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

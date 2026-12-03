@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il sacrificio posizionale di pedone."
    ],
    "hintSq": "e1",
-   "ok": "Esatto: O-O-O è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: O-O-O è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "h1",
-   "ok": "Esatto: The1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: The1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Txe6+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txe6+ è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Il sacrificio posizionale di pedone",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Thf8 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Thf8 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

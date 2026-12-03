@@ -1,13 +1,13 @@
 /* Controlla i diagrammi degli articoli della Biblioteca.
    node strumenti/verifica-biblioteca.mjs [id ...] [--motore]
-   - sempre: FEN valida, Re del lato senza il tratto non sotto scacco, mosse legali scritte in SAN esatta (si ferma con errore se qualcosa non va)
+   - sempre: FEN valida e possibile in partita (Re senza tratto non sotto scacco, pedoni, arrocco, en passant, pezzi), mosse legali scritte in SAN esatta (si ferma con errore se qualcosa non va)
    - con --motore (serve «stockfish» nel PATH): valutazione all'inizio e alla fine di ogni diagramma,
      e la mossa migliore del motore, da confrontare con il testo. */
 import fs from "node:fs";
 import {spawn} from "node:child_process";
 import {Chess} from "chess.js";
 import {blocchi,leggiDiagramma} from "../src/areas/biblioteca/testo.js";
-import {reSenzaTrattoSottoScacco} from "./re-sotto-scacco.mjs";
+import {problemiFen} from "./re-sotto-scacco.mjs";
 
 const args=process.argv.slice(2),motore=args.includes("--motore"),ids=args.filter(a=>!a.startsWith("--"));
 const A=JSON.parse(fs.readFileSync(new URL("../public/dati/biblioteca/argomenti.json",import.meta.url)));
@@ -18,7 +18,7 @@ for(const a of A){
     if(b.t!=="dia")continue;
     const v=new Chess().validate_fen(b.x.fen);
     if(!v.valid){console.error(`✗ ${a.id}: FEN non valida (${v.error}) ${b.x.fen}`);errori++;continue}
-    if(reSenzaTrattoSottoScacco(b.x.fen)){console.error(`✗ ${a.id}: il Re del lato che non ha il tratto è già sotto scacco ${b.x.fen}`);errori++;continue}
+    {const e=problemiFen(b.x.fen);if(e.length){console.error(`✗ ${a.id}: posizione impossibile (${e.join("; ")}) ${b.x.fen}`);errori++;continue}}
     try{(b.x.varianti||[0]).forEach((_,v)=>{const s=leggiDiagramma(b.x,v);
       /* la mossa scritta deve essere la SAN esatta: scacco +, matto #, niente lettere di troppo, giudizi (! ?) nel commento */
       const scritte=b.x.varianti?b.x.varianti[v]:b.x.mosse;s.pos.slice(1).forEach((p,i)=>{if(scritte[i]&&scritte[i].san!==p.san){console.error(`✗ ${a.id}: «${scritte[i].san}» va scritta «${p.san}»`);errori++}});

@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: Alfieri di colore opposto nel mediogioco."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Axc4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axc4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Ab2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Cxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Alfieri di colore opposto nel mediogioco",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: f6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: f6 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: le rotture centrali."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Ab4+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab4+ è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Cd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Tad1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tad1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Le rotture centrali",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: e5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: e5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

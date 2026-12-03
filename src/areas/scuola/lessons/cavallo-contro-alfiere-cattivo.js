@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: Cavallo buono contro Alfiere cattivo."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Ta2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ta2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Axg4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axg4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Cg5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cg5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Cavallo buono contro Alfiere cattivo",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rc6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rc6 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

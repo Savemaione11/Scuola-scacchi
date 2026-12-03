@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: i pedoni doppiati."
    ],
    "hintSq": "a2",
-   "ok": "Esatto: axb3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: axb3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Cdf1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cdf1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -165,7 +165,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a5",
-   "ok": "Esatto: Ab6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "I pedoni doppiati",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Axe3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Axe3 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

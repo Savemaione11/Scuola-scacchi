@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: l&#39;attività del re e la centralizzazione."
    ],
    "hintSq": "b6",
-   "ok": "Esatto: b5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: b5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Re2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Re2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Rc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rc2 è la scelta della partita. Il motore preferisce di poco Rd4."
   },
   {
    "kind": "Verifica",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "L'attività del Re e la centralizzazione",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: a5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: a5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

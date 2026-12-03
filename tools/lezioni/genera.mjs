@@ -51,7 +51,7 @@ function unita(a,partita,pos,info){
   const mc=(q,giusta,sbagliate,ok,bad,skill)=>{const opts=[giusta,...sbagliate];const sh=(a.id.length%3);const o=opts.slice(sh).concat(opts.slice(0,sh));return {type:'mc',skill,q,opts:o,answer:o.indexOf(giusta),ok,bad}};
   const play=(p,extra={})=>({type:'play',fen:p.fen,orient:lato(p.fen),line:[p.uci],...(p.alt.length?{alternative:p.alt}:{}),skill:a.titolo,...extra});
   const frase=p=>`Muove il ${nomeLato(p.fen)}. Qual è la mossa giusta? Pensa al tema della lezione.`;
-  const okp=p=>`Esatto: ${it(p.r.san)} è la scelta della partita, e anche quella del motore.`;
+  const okp=p=>`Esatto: ${it(p.r.san)} è la scelta della partita, e il motore la mette fra le migliori.`;
   /* esempio commentato: da 4 mosse prima della mossa annotata, oppure intorno alla seconda posizione */
   const note=partita.note||{};const chiavi=Object.keys(note).map(Number).filter(n=>n>=6&&n<info.length-1);
   const centro=chiavi.length?chiavi[0]:P3.i+1;const da=Math.max(0,Math.min(centro-4,info.length-8));const fin=Math.min(info.length,da+8);

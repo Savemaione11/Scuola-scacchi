@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: la struttura Scheveningen."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ca5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ca5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -105,7 +105,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: De3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: De3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -161,7 +161,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c7",
-   "ok": "Esatto: Db6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Db6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -190,7 +190,7 @@ export default {
      ],
      "skill": "La struttura Scheveningen",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Dxd7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dxd7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
