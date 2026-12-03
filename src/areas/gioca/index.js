@@ -40,13 +40,13 @@ const AVVERSARI = [
   { id: "deb-600", elo: 600, nome: "Sa muovere i pezzi", gruppo: "Principiante", d: "Mangia tutto quello che trova. Tutto.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
   { id: "deb-800", elo: 800, nome: "Apprendista", gruppo: "Apprendista", d: "Occhio alle forchette: ci casca sempre.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
   { id: "deb-1000", elo: 1000, nome: "Allievo", gruppo: "Allievo", d: "Gioca bene, ma ogni tanto regala un pezzo.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
-  { id: "maia-1100", elo: 1100, nome: "Maia", gruppo: "Giocatore di circolo", d: "Attacca a testa bassa, difende poco." },
-  { id: "maia-1300", elo: 1300, nome: "Maia", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nei tranelli." },
-  { id: "maia-1500", elo: 1500, nome: "Maia", gruppo: "Intermedio", d: "Brava in tattica, distratta nei finali." },
-  { id: "maia-1700", elo: 1700, nome: "Maia", gruppo: "Intermedio", d: "Solida e paziente: regali, pochi." },
-  { id: "maia-1900", elo: 1900, nome: "Maia", gruppo: "Avanzato", d: "Forte di club: per batterla serve sudare." },
-  { id: "sf-2200", elo: 2200, nome: "Stockfish", gruppo: "Esperto", d: "Nuota veloce e gioca mosse da computer." },
-  { id: "sf-2800", elo: 2800, nome: "Stockfish", gruppo: "Esperto", d: "Il re dell'acquario: forza da gran maestro." },
+  { id: "maia-1100", elo: 1100, nome: "Maia grintosa", gruppo: "Giocatore di circolo", d: "Attacca a testa bassa, difende poco." },
+  { id: "maia-1300", elo: 1300, nome: "Maia curiosa", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nei tranelli." },
+  { id: "maia-1500", elo: 1500, nome: "Maia studiosa", gruppo: "Intermedio", d: "Brava in tattica, distratta nei finali." },
+  { id: "maia-1700", elo: 1700, nome: "Maia paziente", gruppo: "Intermedio", d: "Solida e paziente: regali, pochi." },
+  { id: "maia-1900", elo: 1900, nome: "Maia laureata", gruppo: "Avanzato", d: "Forte di club: per batterla serve sudare." },
+  { id: "sf-2200", elo: 2200, nome: "Stockfish veloce", gruppo: "Esperto", d: "Nuota veloce e gioca mosse da computer." },
+  { id: "sf-2800", elo: 2800, nome: "Stockfish reale", gruppo: "Esperto", d: "Il re dell'acquario: forza da gran maestro." },
   { id: "sf-max", elo: 3300, nome: "Stockfish al massimo", gruppo: "Esperto", d: "Non perdona niente. Buona fortuna." },
 ];
 // Cadenze di gioco: minuti per giocatore + secondi di incremento a ogni mossa.
@@ -172,7 +172,7 @@ function menu(rich = null) {
         <div class="etich">Tempo</div>
         ${scelta("tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), sc.tempo)}
         <div class="etich">Avversario</div>
-        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: /^(Maia|Stockfish)$/.test(a.nome) ? `${a.nome} ${a.elo}` : a.nome, d: a.d, gruppo: a.gruppo, ico: ritratto(a.id) })), sc.opp)}
+        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: a.nome, d: a.d, gruppo: a.gruppo, ico: ritratto(a.id) })), sc.opp)}
         <p class="nota" id="oppd"></p>
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
@@ -580,7 +580,7 @@ async function nuovaPartita(sc, ripresa = null) {
   const t = ++token;
   const colore = sc.colore === "r" ? (Math.random() < 0.5 ? "w" : "b") : sc.colore;
   const base = AVVERSARI.find((a) => a.id === sc.opp);
-  const opp = { ...base, nome: /^(Maia|Stockfish)$/.test(base.nome) ? `${base.nome} ${base.elo}` : base.nome };
+  const opp = { ...base };
   const liv = opp.id.startsWith("maia-") ? +opp.id.slice(5) : null;
   store.set("gioca.avversario", opp.id);
   if (liv) store.set("gioca.livello", liv);
