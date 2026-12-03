@@ -13,7 +13,8 @@ import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } 
 import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, classeTb, VERSIONE as VERSIONE_REV } from "./review.js";
 import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
-import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile } from "./importa.js";
+import { prendiPgn } from "../../core/pgnarrivo.js";
+import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile, vociPgn, legaPgn } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { avviso } from "../../core/avviso.js";
@@ -306,7 +307,25 @@ function menuRevisione(importa = false) {
     $("#u-sito").value = r.sito; $("#u-nome").value = r.nome; cercaAccount(r.sito, r.nome);
   });
   $("#b-pgn").onclick = () => mostraPgn($("#pgn").value);
+  arrivoPgn();
 }
+
+/* PGN aperto o condiviso con l'app (vedi core/pgnarrivo.js). Se è solo il link di una partita Lichess
+   (il tasto Condividi dell'app Lichess manda il link), il PGN si chiede a Lichess. */
+async function arrivoPgn() {
+  let t = prendiPgn(); if (!t || !$("#importa")) return;
+  const li = !/\d\.\s*\S/.test(t) && /lichess\.org\/([A-Za-z0-9]{8})/.exec(t);
+  if (li) {
+    $("#err").textContent = "";
+    try {
+      const r = await fetch(`https://lichess.org/game/export/${li[1]}?clocks=true&evals=false&opening=false`, { headers: { Accept: "application/x-chess-pgn" } });
+      if (!r.ok) throw new Error(r.status); t = await r.text();
+    } catch { $("#err").textContent = "Non riesco a scaricare la partita da Lichess: riprova con Internet."; return; }
+  }
+  $("#pgn").value = t.length > 20000 ? "" : t;
+  mostraPgn(t);
+}
+window.addEventListener("pgn-arrivato", arrivoPgn);
 
 /* PGN incollato o da file: una partita si apre subito, più partite si elencano e si possono salvare tutte. */
 function mostraPgn(testo) {
@@ -607,10 +626,10 @@ function pannelloPartita(G, t) {
     <div class="moves" id="mv">${listaMosse(G)}</div>
     <div class="comment" id="com" aria-live="polite">${G.nota || ""}</div>
     <div class="actions">
-      ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tastoDoc("qdoc")}${tendina(PUNTINI, `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>`, "dx ico", "Altro")}` : `
+      ${G.finita ? `<button class="btn pri" id="riv">Analizza la partita</button>${tastoDoc("qdoc")}${tendina(PUNTINI, `<button type="button" id="rivi">Rivincita</button><button type="button" id="nuovap">Nuova partita</button>${vociPgn()}`, "dx ico", "Altro")}` : `
       ${tastoDoc("qdoc")}
       ${tendina(LAMPADINA, aiuto("live", "Analisi delle mie mosse", G.live) + aiuto("val", "Barra di valutazione", G.valuta) + aiuto("tbon", "Tablebase nei finali", G.tbOn), "dx aiuti ico", "Aiuti")}
-      ${tendina(PUNTINI, `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>`, "dx ico", "Altro")}`}
+      ${tendina(PUNTINI, `<button type="button" id="annulla" ${G.pensa || G.mosse.length < 2 ? "disabled" : ""}>Annulla la mossa</button><button type="button" id="resa">Abbandona la partita</button>${G.mosse.length ? vociPgn() : ""}`, "dx ico", "Altro")}`}
     </div>`;
   const sw = (id, fn) => $("#" + id)?.addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-checked") !== "true"; e.currentTarget.setAttribute("aria-checked", on); fn(on); });
   sw("tbon", (on) => { G.tbOn = on; accendiTablebase(on); setTimeout(() => pannelloPartita(G, t), 0); aggiornaTb(G, t); });
@@ -618,6 +637,7 @@ function pannelloPartita(G, t) {
   sw("live", (on) => { G.live = on; store.set("gioca.analisiLive", on); setTimeout(() => pannelloPartita(G, t), 0); if (on) prepara(G, t); });
   $("#eb").hidden = !G.valuta;
   $("#qdoc")?.addEventListener("click", () => apriAnalisi(G, t));
+  legaPgn(p, () => G.salvata || partitaInCorso(G));
   if (G.finita) {
     $("#riv").onclick = () => apriRevisione(G.salvata, true);
     $("#rivi").onclick = () => rivincita(G);
@@ -951,6 +971,12 @@ async function aggiornaBarra(G, t) {
   eb.title = parolaValutazione(g.turn() === "w" ? l.cp : -l.cp, l.matto != null ? (g.turn() === "w" ? l.matto : -l.matto) : null).replace("per te", "per il Bianco").replace("per l'avversario", "per il Nero");
 }
 
+/* la partita col bot com'è adesso, per copiarne il PGN prima della fine */
+function partitaInCorso(G) {
+  return { bianco: G.colore === "w" ? "Tu" : G.opp.nome, nero: G.colore === "w" ? G.opp.nome : "Tu", mosse: G.mosse.slice(), fenIniziale: G.inizio === START ? undefined : G.inizio,
+    risultato: "*", data: new Date().toISOString().slice(0, 10), origine: "Partita", tempi: G.tempi.map((ms) => Math.round(ms / 1000)), cadenza: G.cadenza };
+}
+
 function finePartita(G, risultato, testo, t) {
   G.finita = true; G.pensa = false; G.esito = testo; store.set("gioca.corso", null); { const m = $("#bmeta"); if (m) m.innerHTML = ""; } clearInterval(G.timer); disegnaOrologi(G);
   G.board.interactive = false; G.board.premoveColor = null; G.board.pre = null; G.board.arrows = []; G.board.render();
@@ -1085,7 +1111,7 @@ function mostraRevisione(R, t, { idx = -1 } = {}) {
   const pz = (c) => `<span><b>${cnt(c).precisione ?? "–"}%</b>${esc(nome(c))}</span>`;
   p.innerHTML = `<div class="rv-testa">
       <p class="rv-sum" aria-label="Precisione">${pz("w")}${pz("b")}<span class="${nErr ? "rv-err" : "rv-zero"}"><b>${nErr}</b>${nErr === 1 ? "errore" : "errori"}</span></p>
-      ${tendina("Altro", `<button type="button" id="pgn">Copia il PGN</button><button type="button" id="pgn-f">Scarica il PGN</button>`, "dx")}</div>
+      ${tendina("Altro", vociPgn(), "dx")}</div>
     ${(rev.prof || 0) < PROF_REV ? `<p class="nota rv-prof" id="rvprof">Analisi approfondita in corso…</p>` : ""}
     <div id="dett"></div>
     <div class="moves" id="mv"></div>
@@ -1099,9 +1125,7 @@ function mostraRevisione(R, t, { idx = -1 } = {}) {
     </div>`;
   $("#liv").onchange = (e) => { R.liv = +e.target.value; store.set("gioca.livello", R.liv); };
   p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); vediDettaglio(); });
-  const testoPgn = () => esportaPgn(R.partita, R.partita.risultato, rev);
-  $("#pgn").onclick = async () => { try { await navigator.clipboard.writeText(testoPgn()); $("#pgn").textContent = "Copiato"; } catch { $("#pgn").textContent = "Non riesco a copiare"; } };
-  $("#pgn-f").onclick = () => scaricaFile(`${[R.partita.bianco, R.partita.nero].join("-").replace(/[^\wÀ-ÿ-]+/g, "_")}${R.partita.data ? "-" + R.partita.data : ""}.pgn`, testoPgn());
+  legaPgn(p.querySelector(".rv-testa"), () => R.partita, () => rev);
   // barra sotto la scacchiera: andamento della partita da trascinare
   $("#sotto").innerHTML = grafico(rev);
   $("#turn").innerHTML = navRv();
@@ -1214,7 +1238,8 @@ function disegnaMosse(R, t) {
   R.rev.plies.forEach((p, i) => {
     if (p.col === "w") h += `${i ? "</span>" : ""}<span class="mp"><span class="n">${Math.floor(i / 2 + 1)}.</span>`;
     const c = CLASSI[p.classe];
-    h += `<button data-i="${i}" class="c-${p.classe}${R.idx === i ? " on" : ""}" title="${c.nome}${R.partita.tempi && Number.isFinite(R.partita.tempi[p.i]) ? " · " + durata(R.partita.tempi[p.i]) : ""}">${esc(it(p.san))}${c.simbolo && ["imprecisione", "errore", "grave"].includes(p.classe) ? esc(c.simbolo) : ""}</button>`;
+    const haNota = R.partita.note?.[i] || R.partita.varianti?.[i];
+    h += `<button data-i="${i}" class="c-${p.classe}${R.idx === i ? " on" : ""}${haNota ? " ha-n" : ""}" title="${c.nome}${R.partita.tempi && Number.isFinite(R.partita.tempi[p.i]) ? " · " + durata(R.partita.tempi[p.i]) : ""}">${esc(it(p.san))}${c.simbolo && ["imprecisione", "errore", "grave"].includes(p.classe) ? esc(c.simbolo) : ""}</button>`;
   });
   mv.innerHTML = h + (R.rev.plies.length ? "</span>" : "");
   mv.querySelectorAll("button").forEach((b) => b.onclick = () => { vai(R, +b.dataset.i, t); vediDettaglio(); });
@@ -1297,7 +1322,7 @@ function dettaglio(R, t) {
   const d = $("#dett"); if (!d) return; const p = R.rev.plies[R.idx];
   if (!p) {
     const e = primoErrore(R);
-    d.innerHTML = e >= 0 ? `<div class="actions"><button type="button" class="btn" id="primo">Vai al primo errore</button></div>` : "";
+    d.innerHTML = notePgnHtml(R, -1) + (e >= 0 ? `<div class="actions"><button type="button" class="btn" id="primo">Vai al primo errore</button></div>` : "");
     const b = $("#primo"); if (b) b.onclick = () => { vai(R, e, t); vediDettaglio(); };
     return;
   }
@@ -1307,14 +1332,15 @@ function dettaglio(R, t) {
   const eq = p.migliore === p.uci;
   d.innerHTML = `<div class="callout" style="margin-top:14px">
       <span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${c.nome}</span>
-      <b>${num} ${esc(it(p.san))}</b>
+      <b>${num} ${esc(it(p.san))}${esc(R.partita.segni?.[R.idx] || "")}</b>${orologioHtml(R)}
       ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b> · prima: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}</p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
-    </div>
+    </div>${notePgnHtml(R, R.idx, p.fenPrima)}
     <div class="actions">
       ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))}?</button>` : `<button class="btn" id="perche">Perché funziona?</button>`}
       ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="studia">Salva da studiare</button><button type="button" id="daqui">Gioca da qui</button>`, "dx")}
     </div>
     <div class="spiega" id="spiega" aria-live="polite"></div>`;
+  legaVarianti(R, d);
   $("#perche").onclick = () => chiediPerche(R, p, t);
   $("#mostra")?.addEventListener("click", () => { R.vista = "prima"; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = [[p.migliore.slice(0, 2), p.migliore.slice(2, 4)]]; R.board.render(); });
   $("#studia").onclick = () => {
@@ -1324,6 +1350,43 @@ function dettaglio(R, t) {
   };
   $("#daqui").onclick = () => { if (R.annulla) R.annulla.v = true; nuovaPartita({ colore: p.col, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen: p.fenPrima, titolo: "Dalla tua partita", tempo: "inf" }); };
   $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">Tocca a te: gioca la tua mossa.</p>`; };
+}
+
+/* Commenti e varianti di un PGN importato: la nota dopo la mossa k e le altre mosse possibili al posto della mossa k.
+   Ogni mossa di una variante è un tasto: la scacchiera mostra la posizione, le frecce riportano alla partita. */
+function notePgnHtml(R, k, fenPrima) {
+  const P = R.partita, nota = P.note?.[k], vv = k >= 0 ? P.varianti?.[k] || [] : [];
+  if (!nota && !vv.length) return "";
+  return `<div class="rv-pgn">${nota ? `<p class="rv-nota">${esc(nota)}</p>` : ""}${vv.map((v) => `<p class="rv-var">${lineaHtml(fenPrima, v)}</p>`).join("")}</div>`;
+}
+function lineaHtml(fen, L) {
+  const g = new Chess(fen); let h = "", num = true;
+  L.mosse.forEach((u, k) => {
+    const prima = g.fen(), m = giocaUci(g, u); if (!m) return;
+    const n = Math.floor(prima.split(" ")[5] || 1);
+    h += `<button type="button" class="rv-vm" data-fen="${esc(g.fen())}" data-u="${m.from}${m.to}">${m.color === "w" ? n + "." : num ? n + "…" : ""}${esc(it(m.san))}${esc(L.segni?.[k] || "")}</button> `;
+    num = false;
+    if (L.note?.[k]) { h += `<span class="rv-vn">${esc(L.note[k])}</span> `; num = true; }
+    for (const v of L.varianti?.[k] || []) { h += `<span class="rv-vs">(${lineaHtml(prima, v)})</span> `; num = true; }
+  });
+  return h.trim();
+}
+function legaVarianti(R, box) {
+  box.querySelectorAll(".rv-vm").forEach((b) => b.onclick = () => {
+    R.vista = "variante"; R.prova = false;
+    const u = b.dataset.u;
+    R.board.game = new Chess(b.dataset.fen); R.board.sel = null; R.board.pre = null; R.board.arrows = [];
+    R.board.interactive = false; R.board.last = [u.slice(0, 2), u.slice(2, 4)]; R.board.render();
+    Sound.play(/x/.test(b.textContent) ? "capture" : "move");
+    box.querySelector(".rv-vm.on")?.classList.remove("on"); b.classList.add("on");
+  });
+}
+/* tempo rimasto sull'orologio dopo la mossa, se il PGN lo aveva */
+function orologioHtml(R) {
+  const s = R.partita.orologi?.[R.idx];
+  if (!Number.isFinite(s)) return "";
+  const m = Math.floor(s / 60), h = Math.floor(m / 60), ss = String(Math.floor(s % 60)).padStart(2, "0");
+  return `<small class="rv-oro" title="Tempo rimasto sull'orologio">${h ? `${h}:${String(m % 60).padStart(2, "0")}` : m}:${ss}</small>`;
 }
 
 const paroleTb = (c) => ({ win: "vinta", "cursed-win": "vinta ma patta per la regola delle 50 mosse", draw: "patta", "blessed-loss": "persa ma patta per la regola delle 50 mosse", loss: "persa" }[c] || c);

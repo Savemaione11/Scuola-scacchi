@@ -480,3 +480,14 @@
 @keyframes rv-pop{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes rv-su{from{transform:scale(1.5)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.gioca .rv-pop,.gioca .rv-conta .su b{animation:none}}
+/* commenti e varianti di un PGN importato (revisione) */
+.gioca .moves button.ha-n::after{content:"";display:inline-block;width:4px;height:4px;margin-left:2px;border-radius:50%;background:currentColor;opacity:.55;vertical-align:.5em}
+.gioca .rv-pgn{margin:10px 0 0;font-size:var(--fs-s);line-height:1.6}
+.gioca .rv-pgn p{margin:0 0 6px}
+.gioca .rv-nota{color:var(--fg)}
+.gioca .rv-var{color:var(--muted)}
+.gioca .rv-vm{border:0;background:none;padding:0 3px;border-radius:5px;color:var(--fg);font:inherit;cursor:pointer}
+.gioca .rv-vm:hover{background:var(--surface-2)}
+.gioca .rv-vm.on{background:var(--accent-pieno);color:var(--accent-fg)}
+.gioca .rv-vn{font-style:italic}
+.gioca .rv-oro{margin-left:8px;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
