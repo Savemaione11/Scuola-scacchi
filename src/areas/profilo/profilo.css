@@ -237,7 +237,7 @@
 .as-opz .as-grid.as-sc,.as-opz .as-grid.as-pz{--p:5px;--E:calc(2*var(--p) + 2px);--G:8px;gap:var(--G);
   --t:calc((100cqw - (var(--col) - 2)*var(--gap) - 2*var(--E) - var(--G))/var(--col))}
 .as-g{--k1:min(var(--n),var(--col));flex:var(--k1) 1 calc(var(--k1)*var(--t) + (var(--k1) - 1)*var(--gap) + var(--E));
-  display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px var(--p) 3px}
+  display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px var(--p) 3px}
 .as-g .as-gr{grid-column:auto;margin:0 0 0 2px;font-size:var(--fs-s);font-weight:700;color:var(--fg);line-height:1.2;white-space:nowrap}
 /* le miniature non si allargano oltre la colonna di un riquadro a tutta riga (--c): un gruppo corto rimasto solo
    sulla riga tiene le miniature a sinistra, incolonnate con quelle del riquadro sopra */
