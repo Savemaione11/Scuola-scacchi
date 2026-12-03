@@ -8,15 +8,15 @@ export function menu(etichetta, voci, cls = "", aria = "") {
   return `<div class="mnu ${cls}"><button type="button" class="btn mnu-b" aria-haspopup="true" aria-expanded="false"${aria ? ` aria-label="${esc(aria)}" title="${esc(aria)}"` : ""}>${etichetta}<i class="mnu-c" aria-hidden="true"></i></button><div class="mnu-l" role="menu">${voci}</div></div>`;
 }
 
-/* voci: [{v, nome, d?, gruppo?}] */
+/* voci: [{v, nome, d?, gruppo?, ico?}]; ico = piccola immagine (SVG già pronto) davanti al nome, alta quanto il testo */
 export function scelta(id, voci, corrente) {
   let gruppo = null, out = "";
   for (const x of voci) {
     if (x.gruppo && x.gruppo !== gruppo) { gruppo = x.gruppo; out += `<div class="mnu-g">${esc(gruppo)}</div>`; }
-    out += `<button type="button" role="menuitemradio" class="mnu-o${x.v === corrente ? " on" : ""}" data-v="${esc(x.v)}"><b>${esc(x.nome)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ""}</button>`;
+    out += `<button type="button" role="menuitemradio" class="mnu-o${x.v === corrente ? " on" : ""}" data-v="${esc(x.v)}"><b>${x.ico ? `<i class="mnu-ico" aria-hidden="true">${x.ico}</i>` : ""}${esc(x.nome)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ""}</button>`;
   }
   const cur = voci.find((x) => x.v === corrente) || voci[0];
-  return `<div class="mnu sel" id="${id}" data-v="${esc(cur.v)}"><button type="button" class="mnu-b" aria-haspopup="listbox" aria-expanded="false"><span class="mnu-t">${esc(cur.nome)}</span><i class="mnu-c" aria-hidden="true"></i></button><div class="mnu-l" role="menu">${out}</div></div>`;
+  return `<div class="mnu sel" id="${id}" data-v="${esc(cur.v)}"><button type="button" class="mnu-b" aria-haspopup="listbox" aria-expanded="false"><span class="mnu-t">${cur.ico ? `<i class="mnu-ico" aria-hidden="true">${cur.ico}</i>` : ""}${esc(cur.nome)}</span><i class="mnu-c" aria-hidden="true"></i></button><div class="mnu-l" role="menu">${out}</div></div>`;
 }
 
 /* Cambia da codice la voce scelta (senza far scattare «change»). */
@@ -24,7 +24,7 @@ export function impostaScelta(m, v) {
   const o = [...m.querySelectorAll(".mnu-o")].find((x) => x.dataset.v === v);
   if (!o) return;
   m.dataset.v = v;
-  m.querySelector(".mnu-t").textContent = o.querySelector("b").textContent;
+  m.querySelector(".mnu-t").innerHTML = o.querySelector("b").innerHTML;
   m.querySelectorAll(".mnu-o").forEach((x) => x.classList.toggle("on", x === o));
 }
 
@@ -65,7 +65,7 @@ export function initMenu() {
     const o = e.target.closest(".mnu-o");
     if (o && m.classList.contains("sel")) {
       m.dataset.v = o.dataset.v;
-      m.querySelector(".mnu-t").textContent = o.querySelector("b").textContent;
+      m.querySelector(".mnu-t").innerHTML = o.querySelector("b").innerHTML;
       m.querySelectorAll(".mnu-o").forEach((x) => x.classList.toggle("on", x === o));
       m.dispatchEvent(new Event("change", { bubbles: true }));
     }

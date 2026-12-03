@@ -18,6 +18,7 @@ import { mostraFine } from "./fine.js";
 import { custodisci, libera } from "../../core/uscita.js";
 import { Sound } from "../../core/sound.js";
 import { vociPgn, legaPgn } from "./importa.js";
+import { mettiAvatar } from "../../core/avatar.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOME_COL = { w: "Bianco", b: "Nero" };
@@ -316,6 +317,8 @@ function disegnaOrologi(S) {
   const n = $("#ck-opp .cn");
   if (n) n.innerHTML = `<span class="pres ${st.presenti[altro] ? "si" : "no"}" title="${st.presenti[altro] ? "connesso" : "non connesso"}"></span>${esc(S.st.nomi[altro] || "In attesa dell'amico…")}`;
   const m = $("#ck-me .cn"); if (m) m.textContent = S.st.nomi[mio] ? `Tu · ${S.st.nomi[mio]}` : "Tu";
+  mettiAvatar($("#ck-opp"), { tipo: "iniziale", nome: S.st.nomi[altro] || "?" });
+  mettiAvatar($("#ck-me"), { tipo: "iniziale", nome: S.st.nomi[mio] || store.get("profilo.nome", "") || "Tu" });
   // bandierina: si chiede subito al server, che ha l'ultima parola
   if (st.minuti && st.orologio && !st.ris && restante(S, st.turno) <= 0 && Date.now() - S.ultimaForzatura > 1500) { S.ultimaForzatura = Date.now(); sonda(S, 0); }
 }
