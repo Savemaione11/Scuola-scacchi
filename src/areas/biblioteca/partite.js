@@ -3,7 +3,7 @@
    «note»: numero del semimove (1 = prima mossa del Bianco) → commento. */
 export const PARTITE=[
   {id:'legal-saint-brie-1750',titolo:'Il matto di Légal',bianco:'De Légal',nero:'Saint Brie',luogo:'Parigi',anno:1750,livello:2,temi:['Inchiodatura','Sacrificio','Matto'],
-   intro:"Il modello di tutte le trappole sull'inchiodatura. Il Bianco lascia prendere la Donna per dare matto con tre pezzi leggeri.",
+   intro:"Il modello di tutte le trappole sull'inchiodatura. Il Bianco lascia prendere la Donna per dare matto con tre pezzi leggeri. È una ricostruzione: la partita è tramandata in più versioni e questa è la più diffusa.",
    mosse:'e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#',
    note:{5:"L'Alfiere punta su f7, il punto debole del Nero.",6:"L'Alfiere nero inchioda il Cavallo f3 alla Donna: inchiodatura relativa.",9:"Il colpo: il Cavallo «inchiodato» si muove lo stesso e lascia la Donna in presa.",10:"Il Nero accetta l'offerta. Era meglio 5…dxe5, perdendo solo un pedone.",13:"Matto con tre pezzi leggeri: la Donna era soltanto un'esca."}},
   {id:'morphy-brunswick-1858',titolo:"La partita dell'Opera",bianco:'Paul Morphy',nero:'Duca di Brunswick e Conte Isouard',luogo:"Parigi, Opéra",anno:1858,livello:3,temi:['Sviluppo','Inchiodatura','Sacrificio'],
