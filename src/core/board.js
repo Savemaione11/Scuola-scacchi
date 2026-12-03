@@ -1,4 +1,5 @@
 /* Scacchiera condivisa: rendering, trascinamento, tocco, frecce, evidenziazioni. */
+import {Z} from "./scala.js";
 import {Chess} from "chess.js";
 import {Sound} from "./sound.js";
 import {pezzoUrl} from "./pezzi.js";
@@ -134,7 +135,7 @@ Board.prototype.down=function(e,sq){
   const bd=this.el.querySelector('.board'),size=(bd||this.el).clientWidth/8;
   const ghost=document.createElement('div');ghost.className='ghost '+p.color;ghost.style.backgroundImage='url("'+pezzoUrl(p.color,p.type)+'")';
   ghost.style.width=ghost.style.height=(size*.98)+'px';
-  const place=(x,y)=>{ghost.style.left=x+'px';ghost.style.top=y+'px'};
+  const place=(x,y)=>{ghost.style.left=x/Z()+'px';ghost.style.top=y/Z()+'px'};
   place(e.clientX,e.clientY);document.body.appendChild(ghost);
   this.sel=sq;this.dragging={sq,moved:false,x0:e.clientX,y0:e.clientY};this.render();
   let over=null;

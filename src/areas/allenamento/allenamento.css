@@ -180,7 +180,7 @@ a.al-bar:hover span:first-child{color:var(--accent)}
 .al-big .pips i{width:11px;height:11px}
 
 /* ---------- finestra per azzerare ---------- */
-.al-dlg{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--fg);padding:18px 20px;max-height:calc(100dvh - 24px);overflow-y:auto;width:min(460px,calc(100vw - 32px));box-sizing:border-box}
+.al-dlg{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--fg);padding:18px 20px;max-height:calc(calc(var(--vh1)*100) - 24px);overflow-y:auto;width:min(460px,calc(calc(var(--vw1)*100) - 32px));box-sizing:border-box}
 .al-dlg::backdrop{background:rgba(10,7,4,.7)}
 .al-dlg h2{font-size:var(--fs-xl);margin:0 0 8px}
 .al-dlg form{display:grid;gap:2px}
@@ -296,7 +296,7 @@ a.al-bar:hover span:first-child{color:var(--accent)}
    dello schermo, come la partita con un amico in Gioca. Niente cornice, niente riquadro attorno al testo:
    titolo sopra, turno, domanda, esito e pulsanti sotto, nello stesso schermo. Cede un poco solo sugli schermi bassi. */
 @media (max-width:900px){
-  .lesson.pz{--pzb:min(100vw,max(240px,calc(100dvh - 262px)));gap:6px}
+  .lesson.pz{--pzb:min(calc(var(--vw1)*100),max(240px,calc(calc(var(--vh1)*100) - 262px)));gap:6px}
   .lesson.pz>div:first-child{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
   .pzg-corpo .lesson.pz>div:first-child{margin-inline:-12px}
   html body .lesson.pz .boardbox{width:var(--pzb);max-width:none;margin-inline:auto;box-shadow:none;border-radius:0}

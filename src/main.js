@@ -1,3 +1,4 @@
+import {Z} from "./core/scala.js"; /* per primo: imposta la scala prima che le pagine si misurino */
 /* caratteri inclusi nel sito (licenza OFL), così funzionano anche senza Internet */
 import "@fontsource/noto-sans/400.css";
 import "@fontsource/noto-sans/400-italic.css";
@@ -144,13 +145,13 @@ function iconaTitolo(key,sub){
 let misuraInCorso=false;
 function misuraLezione(){
   /* scacchiera appena comparsa: si misura subito, così il primo disegno ha già la misura giusta (niente scacchiera che cresce) */
-  if(!app.style.getPropertyValue("--lt")){const l=app.querySelector(".lesson");if(l)app.style.setProperty("--lt",Math.round(l.getBoundingClientRect().top+window.scrollY)+"px")}
+  if(!app.style.getPropertyValue("--lt")){const l=app.querySelector(".lesson");if(l)app.style.setProperty("--lt",Math.round((l.getBoundingClientRect().top+window.scrollY)/Z())+"px")}
   if(misuraInCorso)return;
   misuraInCorso=true;
   requestAnimationFrame(()=>{
     misuraInCorso=false;
     const l=app.querySelector(".lesson");
-    if(l)app.style.setProperty("--lt",Math.round(l.getBoundingClientRect().top+window.scrollY)+"px");
+    if(l)app.style.setProperty("--lt",Math.round((l.getBoundingClientRect().top+window.scrollY)/Z())+"px");
     else app.style.removeProperty("--lt");
     aggiornaFade();
   });

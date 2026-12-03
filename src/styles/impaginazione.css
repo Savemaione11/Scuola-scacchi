@@ -41,7 +41,7 @@
 .al-eroe-b .boardbox{width:100%!important;max-width:none!important}
 .al-eroe-t{margin:0;font-size:var(--fs-s)}
 @media (min-width:901px){
-  html body{--eroe:clamp(320px,calc(100vh - 330px),520px)}
+  html body{--eroe:clamp(320px,calc(calc(var(--vh1)*100) - 330px),520px)}
   /* niente menu delle sezioni: si aprono dai riquadri, si torna col tasto «← Allenati» accanto al titolo */
   html body .al-shell{display:block!important}
   html body .al-main{width:auto!important;max-width:none!important;margin:0!important}
@@ -199,7 +199,7 @@ html body button.as-o[aria-checked="true"]{border-color:var(--accent)!important;
 /* PC stretti (901–1199px): la colonna di destra non ci sta accanto. Il blocco blu prende tutta la riga,
    con la scacchiera a sinistra e titolo e comandi a destra; sotto, i riquadri come sui PC larghi */
 @media (min-width:901px) and (max-width:1199px){
-  html body{--eroe:clamp(280px,calc(100vh - 420px),380px)}
+  html body{--eroe:clamp(280px,calc(calc(var(--vh1)*100) - 420px),380px)}
   html body .al-eroe{grid-template-columns:minmax(0,1fr)}
   html body .al-eroe>.al-big-c{display:grid!important;grid-template-columns:var(--eroe) minmax(0,1fr);grid-template-rows:1fr auto 1fr;column-gap:24px!important;row-gap:14px!important}
   html body .al-eroe>.al-big-c .al-eroe-b{grid-row:1/4;grid-column:1}

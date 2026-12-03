@@ -14,6 +14,7 @@ import {registra as registraVerifica,SOGLIA,capitolo} from "./verifiche.js";
 import {TUTTE} from "./curriculum.js";
 import {disponibile} from "./lessons/index.js";
 import {frecce} from "../../core/frecce.js";
+import {Z} from "../../core/scala.js";
 const $=s=>document.querySelector(s);
 const INIZIO='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 let app=null;
@@ -96,7 +97,7 @@ function adatta(pg){
   col.classList.remove('trabocca');
   const top=les.getBoundingClientRect().top+window.scrollY;
   const sotto=les.firstElementChild.lastElementChild.offsetHeight+12; /* riga sotto la scacchiera */
-  const H=Math.floor(window.innerHeight-top-24);
+  const H=Math.floor((window.innerHeight-top)/Z()-24); /* px «disegnati» (core/scala.js) */
   const B=Math.max(300,Math.min(640,H-sotto));
   const minB=Math.max(300,Math.round(B*.72));
   const prova=(bd,lk)=>{les.style.setProperty('--bd',bd+'px');les.style.setProperty('--lk',lk);return col.scrollHeight<=H};
