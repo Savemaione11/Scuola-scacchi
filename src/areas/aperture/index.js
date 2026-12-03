@@ -85,7 +85,7 @@ export function aggiungiPreferito(fb,col,mosse,nome){const rep=R.leggi();const r
 export function unmount(){timers.forEach(clearTimeout);timers=[];if(motore){motore.chiudi();motore=null};if(keyH)window.removeEventListener("keydown",keyH);keyH=null;el=null}
 
 /* Aperture che si giocano con il Nero (difese e sistemi da Nero); tutte le altre sono con il Bianco. */
-const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko","najdorf","drago","marshall","berlinese","winawer","indiana_re_classica","leningrado","grunfeld_cambi","nimzo_rubinstein","gdd_accettato","caro_avanzamento"]);
+const CON_IL_NERO=new Set(["petrov","siciliana","francese","caro_kann","scandinava","pirc","alekhine","slava","nimzo","indiana_re","grunfeld","philidor","olandese","indiana_donna","benoni","benko","najdorf","drago","marshall","berlinese","winawer","indiana_re_classica","leningrado","grunfeld_cambi","nimzo_rubinstein","gdd_accettato","caro_avanzamento","taimanov_kan"]);
 export const colDi=s=>CON_IL_NERO.has(s.id)?"b":"w";
 
 /** Messaggio dopo «aggiungi ai preferiti», con la possibilità di sostituire in caso di conflitto. */
