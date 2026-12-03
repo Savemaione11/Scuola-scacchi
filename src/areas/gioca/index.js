@@ -34,31 +34,31 @@ import { frecce } from "../../core/frecce.js";
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const LIVELLI = [1100, 1300, 1500, 1700, 1900];
-// Livelli con gli stessi nomi del percorso della Scuola. «Debole» = Stockfish a bassa profondità con errori umani.
+// Gruppi con gli stessi nomi dei livelli dell'app; nomi «nome + aggettivo», una riga senza punteggi (vecchi = nomi di prima, per le partite già salvate). «Debole» = Stockfish a bassa profondità con errori umani.
 const AVVERSARI = [
-  { id: "deb-400", elo: 400, nome: "Il primo giorno", gruppo: "Principiante", d: "Ha appena scoperto come muove il cavallo.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
-  { id: "deb-600", elo: 600, nome: "Sa muovere i pezzi", gruppo: "Principiante", d: "Mangia tutto quello che trova. Tutto.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
-  { id: "deb-800", elo: 800, nome: "Apprendista", gruppo: "Apprendista", d: "Occhio alle forchette: ci casca sempre.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
-  { id: "deb-1000", elo: 1000, nome: "Allievo", gruppo: "Allievo", d: "Gioca bene, ma ogni tanto regala un pezzo.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
+  { id: "deb-400", elo: 400, nome: "Tito pasticcione", vecchi: ["Il primo giorno"], gruppo: "Principiante", d: "Ha appena imparato le mosse.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
+  { id: "deb-600", elo: 600, nome: "Leo goloso", vecchi: ["Sa muovere i pezzi"], gruppo: "Principiante", d: "Mangia tutto quello che trova. Tutto.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
+  { id: "deb-800", elo: 800, nome: "Nico frettoloso", vecchi: ["Apprendista"], gruppo: "Apprendista", d: "Ha fretta: cade negli attacchi doppi.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
+  { id: "deb-1000", elo: 1000, nome: "Ale distratto", vecchi: ["Allievo"], gruppo: "Allievo", d: "Gioca bene, ma ogni tanto si distrae.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
   { id: "maia-1100", elo: 1100, nome: "Maia grintosa", gruppo: "Giocatore di circolo", d: "Attacca a testa bassa, difende poco." },
-  { id: "maia-1300", elo: 1300, nome: "Maia curiosa", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nei tranelli." },
-  { id: "maia-1500", elo: 1500, nome: "Maia studiosa", gruppo: "Intermedio", d: "Brava in tattica, distratta nei finali." },
-  { id: "maia-1700", elo: 1700, nome: "Maia paziente", gruppo: "Intermedio", d: "Solida e paziente: regali, pochi." },
-  { id: "maia-1900", elo: 1900, nome: "Maia laureata", gruppo: "Avanzato", d: "Forte di club: per batterla serve sudare." },
-  { id: "sf-2200", elo: 2200, nome: "Stockfish veloce", gruppo: "Esperto", d: "Nuota veloce e gioca mosse da computer." },
-  { id: "sf-2800", elo: 2800, nome: "Stockfish reale", gruppo: "Esperto", d: "Il re dell'acquario: forza da gran maestro." },
-  { id: "sf-max", elo: 3300, nome: "Stockfish al massimo", gruppo: "Esperto", d: "Non perdona niente. Buona fortuna." },
+  { id: "maia-1300", elo: 1300, nome: "Maia curiosa", gruppo: "Giocatore di circolo", d: "Parte bene, ma cade nei tranelli." },
+  { id: "maia-1500", elo: 1500, nome: "Maia studiosa", gruppo: "Intermedio", d: "Forte negli attacchi, debole nei finali." },
+  { id: "maia-1700", elo: 1700, nome: "Maia paziente", gruppo: "Intermedio", d: "Gioca con calma e regala pochissimo." },
+  { id: "maia-1900", elo: 1900, nome: "Maia laureata", gruppo: "Avanzato", d: "Veterana dei tornei: batterla è dura." },
+  { id: "sf-2200", elo: 2200, nome: "Stockfish veloce", gruppo: "Esperto", d: "A mezza forza, ed è già fortissimo." },
+  { id: "sf-2800", elo: 2800, nome: "Stockfish incoronato", vecchi: ["Stockfish reale"], gruppo: "Esperto", d: "Il re dell'acquario: gioca da campione." },
+  { id: "sf-max", elo: 3300, nome: "Stockfish spietato", vecchi: ["Stockfish al massimo"], gruppo: "Esperto", d: "Non perdona nulla. Buona fortuna." },
 ];
 // Cadenze di gioco: minuti per giocatore + secondi di incremento a ogni mossa.
 const TEMPI = [
   { v: "inf", nome: "Senza tempo", gruppo: "Libera", d: "Pensa quanto vuoi.", min: 0, inc: 0 },
   { v: "1+0", nome: "1 min", gruppo: "Bullet", d: "Un minuto a testa: si gioca d'istinto.", min: 1, inc: 0 },
-  { v: "3+2", nome: "3 min + 2 s", gruppo: "Blitz", d: "Tre minuti, due secondi in più a ogni mossa.", min: 3, inc: 2 },
+  { v: "3+2", nome: "3 min + 2 s", gruppo: "Blitz", d: "Tre minuti, più due secondi a mossa.", min: 3, inc: 2 },
   { v: "5+0", nome: "5 min", gruppo: "Blitz", d: "Cinque minuti a testa.", min: 5, inc: 0 },
-  { v: "10+0", nome: "10 min", gruppo: "Rapid", d: "Dieci minuti a testa: tempo per pensare.", min: 10, inc: 0 },
-  { v: "15+10", nome: "15 min + 10 s", gruppo: "Rapid", d: "Quindici minuti, dieci secondi a mossa.", min: 15, inc: 10 },
-  { v: "30+20", nome: "30 min + 20 s", gruppo: "Classica", d: "Mezz'ora e venti secondi a mossa: partita di torneo.", min: 30, inc: 20 },
-  { v: "60+30", nome: "60 min + 30 s", gruppo: "Classica", d: "Un'ora e trenta secondi a mossa.", min: 60, inc: 30 },
+  { v: "10+0", nome: "10 min", gruppo: "Rapid", d: "Dieci minuti: c'è tempo per pensare.", min: 10, inc: 0 },
+  { v: "15+10", nome: "15 min + 10 s", gruppo: "Rapid", d: "Quindici minuti, più dieci a mossa.", min: 15, inc: 10 },
+  { v: "30+20", nome: "30 min + 20 s", gruppo: "Classica", d: "Mezz'ora, più venti secondi a mossa.", min: 30, inc: 20 },
+  { v: "60+30", nome: "60 min + 30 s", gruppo: "Classica", d: "Un'ora, più trenta secondi a mossa.", min: 60, inc: 30 },
 ];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

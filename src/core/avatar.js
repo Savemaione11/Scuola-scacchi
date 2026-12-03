@@ -75,7 +75,7 @@ export function chiE(partita, colore, avversari = []) {
   if (nome !== "Tu" && (o === "Chess.com" || /chess\.com/i.test(sito))) return { tipo: "chesscom", nome };
   if (nome !== "Tu" && (o === "Lichess" || /lichess\.org/i.test(sito))) return { tipo: "lichess", nome };
   // bot: per nome, anche i vecchi nomi «Maia 1300»
-  if (o === "Partita" && nome !== "Tu") { const a = avversari.find((x) => x.nome === nome || `${x.id.split("-")[0] === "maia" ? "Maia" : "Stockfish"} ${x.elo}` === nome); if (a) return { tipo: "bot", nome, bot: a.id }; }
+  if (o === "Partita" && nome !== "Tu") { const a = avversari.find((x) => x.nome === nome || x.vecchi?.includes(nome) || `${x.id.split("-")[0] === "maia" ? "Maia" : "Stockfish"} ${x.elo}` === nome); if (a) return { tipo: "bot", nome, bot: a.id }; }
   if (nome === "Tu") return { tipo: "tu", nome };
   return { tipo: "iniziale", nome };
 }

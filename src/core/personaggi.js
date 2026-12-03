@@ -21,21 +21,21 @@ function pesce(corpo, pinna, extra = "", fondoC = "#d8ecf6", bocca = "") {
 }
 
 const P = {
-  // Il primo giorno: bambino col cappellino a elica
+  // Tito pasticcione: bambino col cappellino a elica
   "deb-400": () => fondo("#dcefd2") + busto("#6aa84f") + testa("#f2c9a0")
     + `<path d="M8.4 13.4a7.6 7.6 0 0 1 15.2 0z" fill="#e8574a"/><rect x="7.4" y="12.6" width="10" height="1.8" rx=".9" fill="#c9443a"/>`
     + `<rect x="15.4" y="3.6" width="1.2" height="2.6" fill="${INK}"/><path d="M11.5 3.6h9" stroke="#f2c230" stroke-width="1.8" stroke-linecap="round"/>`
     + occhi(1.35, 16.2) + sorriso(2),
-  // Sa muovere i pezzi: occhiali tondi e lentiggini
+  // Leo goloso: occhiali tondi e lentiggini
   "deb-600": () => fondo("#d6ecec") + busto("#4aa3a0") + testa("#e8b98f")
     + `<path d="M8.5 14c0-5 3.4-7.6 7.5-7.6s7.5 2.6 7.5 7.6c-1.6-2.6-4-3.6-7.5-3.6s-5.9 1-7.5 3.6z" fill="#6b4a2f"/>`
     + occhi(.9) + `<circle cx="13.2" cy="15.6" r="2.3" fill="none" stroke="${INK}" stroke-width="1"/><circle cx="18.8" cy="15.6" r="2.3" fill="none" stroke="${INK}" stroke-width="1"/><path d="M15.5 15.4h1" stroke="${INK}" stroke-width="1"/>`
     + `<g fill="#b9774f"><circle cx="11.6" cy="18.6" r=".45"/><circle cx="12.8" cy="19.2" r=".45"/><circle cx="20.4" cy="18.6" r=".45"/><circle cx="19.2" cy="19.2" r=".45"/></g>` + sorriso(1.2),
-  // Apprendista: berretto di lana con pon pon e sciarpa
+  // Nico frettoloso: berretto di lana con pon pon e sciarpa
   "deb-800": () => fondo("#dbe5f6") + busto("#4f8fd8") + testa("#f0c4a0")
     + `<path d="M8.4 13.6a7.6 7.6 0 0 1 15.2 0z" fill="#2f5fa8"/><rect x="8" y="12.4" width="16" height="2.4" rx="1.2" fill="#24508f"/><circle cx="16" cy="5.8" r="1.9" fill="#f3f1ea"/>`
     + occhi() + sorriso(1.4) + `<path d="M10.5 23.2q5.5 2.6 11 0v2.4q-5.5 2.4-11 0z" fill="#e8a33a"/><rect x="18" y="24.5" width="2.6" height="5" rx="1" fill="#e8a33a"/>`,
-  // Allievo: cuffie e capelli ricci
+  // Ale distratto: cuffie e capelli ricci
   "deb-1000": () => fondo("#d9def4") + busto("#3f5fb0") + testa("#c98f63")
     + `<g fill="#2a2420"><circle cx="10.6" cy="10.6" r="2.6"/><circle cx="14" cy="8.4" r="2.8"/><circle cx="18" cy="8.4" r="2.8"/><circle cx="21.4" cy="10.6" r="2.6"/></g>`
     + `<path d="M7.8 15.5a8.2 8.2 0 0 1 16.4 0" fill="none" stroke="${INK}" stroke-width="1.6"/><rect x="6.4" y="13.8" width="3" height="5" rx="1.4" fill="#e8574a"/><rect x="22.6" y="13.8" width="3" height="5" rx="1.4" fill="#e8574a"/>`
@@ -64,9 +64,9 @@ const P = {
     + occhi() + `<rect x="14" y="19" width="4" height="1.3" rx=".65" fill="${INK}"/>`,
   // Stockfish: pesce azzurro
   "sf-2200": () => pesce("#3f8fc9", "#2f6fa3"),
-  // Stockfish 2800: pesce rosso con la corona
+  // Stockfish incoronato: pesce rosso con la corona
   "sf-2800": () => pesce("#e8893a", "#c96a24", `<path d="M9 9.2l1.2-4 2.4 2.4L15 4l1.6 3.6 2.6-2.2.6 4z" fill="#f2c230" stroke="${INK}" stroke-width=".9" stroke-linejoin="round"/>`, "#f6e8d2"),
-  // Stockfish al massimo: squalo con i denti e lo sguardo cattivo
+  // Stockfish spietato: squalo con i denti e lo sguardo cattivo
   "sf-max": () => pesce("#b8322a", "#8c2620", `<path d="M7 12.4l5 1.6" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`, "#f6dad6",
     `<path d="M4.8 18.6h6.4" stroke="${INK}" stroke-width="1"/><path d="M5.2 18.6l.8 1.6.8-1.6.8 1.6.8-1.6.8 1.6.8-1.6.8 1.6.8-1.6" fill="#fff" stroke="${INK}" stroke-width=".6" stroke-linejoin="round"/>`),
 };
