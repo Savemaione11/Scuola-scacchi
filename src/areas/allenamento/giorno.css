@@ -44,3 +44,5 @@ html.pzg-aperta{overflow:hidden}
   html body .lesson.pz.pzg-mostra{--pzb:min(calc(var(--vw1)*100),calc(calc(var(--vh1)*100) - 310px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
   .pzg-mostra .pzg-sol{margin-bottom:8px}
 }
+/* chi muove ha una sua colonna accanto alla scacchiera: la finestra si allarga di quanto serve, il pannello resta largo come prima */
+@media (min-width:901px){.pzg-fin:has(.lesson>.chi-muove){width:min(1206px,100%)}}
