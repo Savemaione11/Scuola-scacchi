@@ -63,8 +63,8 @@ export default {
    "answer": "d4",
    "casaVuota": false,
    "skill": "Il sacrificio posizionale di pedone",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il sacrificio posizionale di pedone</b>.</p>",
-   "ok": "Esatto: Qxd4.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il sacrificio posizionale di pedone</b>.</p>",
+   "ok": "Esatto: Dxd4.",
    "hint": "Un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all&#39;avversario per neutralizzare la compensazione."
   },
   {
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "h1",
-   "ok": "Esatto: Rhe1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: The1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Rxe6+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txe6+ è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Il sacrificio posizionale di pedone»: Un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all'avversario per neutralizzare la compensazione."
+     "bad": "È «Il sacrificio posizionale di pedone»: un pedone dato compra tempi, una colonna o una casa: conta quanto tempo serve all'avversario per neutralizzare la compensazione."
     },
     {
      "type": "play",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Il sacrificio posizionale di pedone",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rhf8 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Thf8 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -206,7 +206,7 @@ export default {
      "casaVuota": true,
      "skill": "Il sacrificio posizionale di pedone",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Re8.",
+     "ok": "Esatto: Te8.",
      "bad": "Rileggi il tema della lezione."
     },
     {

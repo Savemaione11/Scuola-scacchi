@@ -63,8 +63,8 @@ export default {
    "answer": "e3",
    "casaVuota": true,
    "skill": "Il centro classico di pedoni",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il centro classico di pedoni</b>.</p>",
-   "ok": "Esatto: Be3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il centro classico di pedoni</b>.</p>",
+   "ok": "Esatto: Ae3.",
    "hint": "La coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata."
   },
   {
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Il centro classico di pedoni»: La coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata."
+     "bad": "È «Il centro classico di pedoni»: la coppia d4-e4 controlla il centro e dà spazio ai pezzi, ma va sostenuta e prima o poi attaccata."
     },
     {
      "type": "play",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "Il centro classico di pedoni",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rxd1 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txd1 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

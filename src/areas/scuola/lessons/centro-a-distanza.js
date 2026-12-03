@@ -63,7 +63,7 @@ export default {
    "answer": "g8",
    "casaVuota": true,
    "skill": "Controllare il centro a distanza",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>controllare il centro a distanza</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>controllare il centro a distanza</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Si sorvegliano le case centrali con pezzi e pedoni d&#39;ala invece di occuparle subito: i pedoni avversari diventano bersagli."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: controllare il centro a distanza."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Ne5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Nxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Controllare il centro a distanza»: Si sorvegliano le case centrali con pezzi e pedoni d'ala invece di occuparle subito: i pedoni avversari diventano bersagli."
+     "bad": "È «Controllare il centro a distanza»: si sorvegliano le case centrali con pezzi e pedoni d'ala invece di occuparle subito: i pedoni avversari diventano bersagli."
     },
     {
      "type": "play",

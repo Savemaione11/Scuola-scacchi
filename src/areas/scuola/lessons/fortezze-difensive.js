@@ -63,8 +63,8 @@ export default {
    "answer": "b3",
    "casaVuota": true,
    "skill": "Le fortezze difensive",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le fortezze difensive</b>.</p>",
-   "ok": "Esatto: Bb3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le fortezze difensive</b>.</p>",
+   "ok": "Esatto: Ab3.",
    "hint": "Una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d&#39;entrata coperte, pezzi che si muovono senza perdere il compito."
   },
   {
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: le fortezze difensive."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Bxh3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axh3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Rad8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tad8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: Rxd1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txd1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Le fortezze difensive»: Una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d'entrata coperte, pezzi che si muovono senza perdere il compito."
+     "bad": "È «Le fortezze difensive»: una posizione in cui chi ha più materiale non può progredire: pedoni fissi, case d'entrata coperte, pezzi che si muovono senza perdere il compito."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Le fortezze difensive",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qg6+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dg6+ è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "Le fortezze difensive",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nf6.",
+     "ok": "Esatto: Cf6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,7 +63,7 @@ export default {
    "answer": "c5",
    "casaVuota": true,
    "skill": "Cavallo buono contro Alfiere cattivo",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>cavallo buono contro alfiere cattivo</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>Cavallo buono contro Alfiere cattivo</b>.</p>",
    "ok": "Esatto: c5.",
    "hint": "Se i pedoni avversari sono fissi sul colore dell&#39;Alfiere, il Cavallo ha case sicure e bersagli che l&#39;Alfiere non attacca."
   },
@@ -79,10 +79,10 @@ export default {
    "skill": "Cavallo buono contro Alfiere cattivo",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: cavallo buono contro alfiere cattivo."
+    "Rileggi il tema: Cavallo buono contro Alfiere cattivo."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Ra2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ta2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Bxg4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axg4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -138,7 +138,7 @@ export default {
     "Ng4"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «cavallo buono contro alfiere cattivo»."
+    "4": "Una scelta tipica del tema «Cavallo buono contro Alfiere cattivo»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Ng5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cg5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Cavallo buono contro Alfiere cattivo»: Se i pedoni avversari sono fissi sul colore dell'Alfiere, il Cavallo ha case sicure e bersagli che l'Alfiere non attacca."
+     "bad": "È «Cavallo buono contro Alfiere cattivo»: se i pedoni avversari sono fissi sul colore dell'Alfiere, il Cavallo ha case sicure e bersagli che l'Alfiere non attacca."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Cavallo buono contro Alfiere cattivo",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Kc6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rc6 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

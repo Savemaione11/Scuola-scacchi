@@ -63,8 +63,8 @@ export default {
    "answer": "b3",
    "casaVuota": true,
    "skill": "La struttura Boleslavsky",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la struttura boleslavsky</b>.</p>",
-   "ok": "Esatto: Nb3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la struttura Boleslavsky</b>.</p>",
+   "ok": "Esatto: Cb3.",
    "hint": "Il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato."
   },
   {
@@ -83,10 +83,10 @@ export default {
    "skill": "La struttura Boleslavsky",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: la struttura boleslavsky."
+    "Rileggi il tema: la struttura Boleslavsky."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Nbd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cbd7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f2",
-   "ok": "Esatto: Qe3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: De3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -142,7 +142,7 @@ export default {
     "b3"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «la struttura boleslavsky»."
+    "4": "Una scelta tipica del tema «la struttura Boleslavsky»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: Qc7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «La struttura Boleslavsky»: Il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato."
+     "bad": "È «La struttura Boleslavsky»: il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato."
     },
     {
      "type": "play",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "La struttura Boleslavsky",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ng5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cg5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -206,7 +206,7 @@ export default {
      "casaVuota": false,
      "skill": "La struttura Boleslavsky",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qxg2+.",
+     "ok": "Esatto: Dxg2+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

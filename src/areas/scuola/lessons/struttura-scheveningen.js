@@ -63,8 +63,8 @@ export default {
    "answer": "e2",
    "casaVuota": true,
    "skill": "La struttura Scheveningen",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la struttura scheveningen</b>.</p>",
-   "ok": "Esatto: Be2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la struttura Scheveningen</b>.</p>",
+   "ok": "Esatto: Ae2.",
    "hint": "Pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4."
   },
   {
@@ -82,10 +82,10 @@ export default {
    "skill": "La struttura Scheveningen",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: la struttura scheveningen."
+    "Rileggi il tema: la struttura Scheveningen."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Na5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ca5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -105,7 +105,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Qe3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: De3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -141,7 +141,7 @@ export default {
     "Ne4"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «la struttura scheveningen»."
+    "4": "Una scelta tipica del tema «la struttura Scheveningen»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -161,7 +161,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c7",
-   "ok": "Esatto: Qb6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Db6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -179,7 +179,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «La struttura Scheveningen»: Pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4."
+     "bad": "È «La struttura Scheveningen»: pedoni neri in d6 ed e6 contro e4: centro piccolo ma solido, il Bianco attacca con f4 ed e5 o con g4."
     },
     {
      "type": "play",
@@ -190,7 +190,7 @@ export default {
      ],
      "skill": "La struttura Scheveningen",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qxd7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dxd7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -201,7 +201,7 @@ export default {
      "casaVuota": true,
      "skill": "La struttura Scheveningen",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nc6.",
+     "ok": "Esatto: Cc6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,7 +63,7 @@ export default {
    "answer": "h5",
    "casaVuota": true,
    "skill": "Le strutture Benoni",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le strutture benoni</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le strutture Benoni</b>.</p>",
    "ok": "Esatto: h5.",
    "hint": "Con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d&#39;ala come ...f5 o ...b5."
   },
@@ -83,10 +83,10 @@ export default {
    "skill": "Le strutture Benoni",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: le strutture benoni."
+    "Rileggi il tema: le strutture Benoni."
    ],
    "hintSq": "h1",
-   "ok": "Esatto: Rhf1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Thf1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -142,7 +142,7 @@ export default {
     "axb5"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «le strutture benoni»."
+    "4": "Una scelta tipica del tema «le strutture Benoni»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d6",
-   "ok": "Esatto: Nxe8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Le strutture Benoni»: Con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d'ala come ...f5 o ...b5."
+     "bad": "È «Le strutture Benoni»: con d5 contro c5-d6 il Bianco ha spazio; senza colonne centrali aperte si decide con rotture d'ala come ...f5 o ...b5."
     },
     {
      "type": "play",
@@ -209,7 +209,7 @@ export default {
      "casaVuota": true,
      "skill": "Le strutture Benoni",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qf5+.",
+     "ok": "Esatto: Df5+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

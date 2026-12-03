@@ -63,7 +63,7 @@ export default {
    "answer": "c5",
    "casaVuota": false,
    "skill": "Le strutture simmetriche",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le strutture simmetriche</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le strutture simmetriche</b>.</p>",
    "ok": "Esatto: dxc5.",
    "hint": "Senza debolezze nei pedoni decidono i pezzi: si migliora la posizione e poi si rompe la simmetria al momento giusto."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: le strutture simmetriche."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Nbd2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cbd2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Nxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "h8",
-   "ok": "Esatto: Rhc8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Thc8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Le strutture simmetriche»: Senza debolezze nei pedoni decidono i pezzi: si migliora la posizione e poi si rompe la simmetria al momento giusto."
+     "bad": "È «Le strutture simmetriche»: senza debolezze nei pedoni decidono i pezzi: si migliora la posizione e poi si rompe la simmetria al momento giusto."
     },
     {
      "type": "play",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Le strutture simmetriche",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rd4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Td4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -209,7 +209,7 @@ export default {
      "casaVuota": false,
      "skill": "Le strutture simmetriche",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bxb7.",
+     "ok": "Esatto: Axb7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

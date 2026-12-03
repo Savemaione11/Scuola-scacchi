@@ -63,8 +63,8 @@ export default {
    "answer": "e3",
    "casaVuota": true,
    "skill": "Scambiare i pezzi leggeri",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>scambiare i pezzi leggeri</b>.</p>",
-   "ok": "Esatto: Be3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>scambiare i pezzi leggeri</b>.</p>",
+   "ok": "Esatto: Ae3.",
    "hint": "Uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore."
   },
   {
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: scambiare i pezzi leggeri."
    ],
    "hintSq": "g4",
-   "ok": "Esatto: Bxf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axf3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g2",
-   "ok": "Esatto: Qg5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dg5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Qxf5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxf5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Scambiare i pezzi leggeri»: Uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore."
+     "bad": "È «Scambiare i pezzi leggeri»: uno scambio si giudica da ciò che resta in scacchiera, non da ciò che si dà: spesso conviene cedere il proprio pezzo migliore."
     },
     {
      "type": "play",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Scambiare i pezzi leggeri",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rb1+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tb1+ è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -198,7 +198,7 @@ export default {
      "casaVuota": true,
      "skill": "Scambiare i pezzi leggeri",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rhh8.",
+     "ok": "Esatto: Thh8.",
      "bad": "Rileggi il tema della lezione."
     },
     {

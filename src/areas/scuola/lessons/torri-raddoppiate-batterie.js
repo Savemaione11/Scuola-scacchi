@@ -63,8 +63,8 @@ export default {
    "answer": "d2",
    "casaVuota": false,
    "skill": "Torri raddoppiate e batterie",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>torri raddoppiate e batterie</b>.</p>",
-   "ok": "Esatto: Qxd2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>Torri raddoppiate e batterie</b>.</p>",
+   "ok": "Esatto: Dxd2.",
    "hint": "Pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L&#39;ordine decide chi si scambia per primo."
   },
   {
@@ -83,10 +83,10 @@ export default {
    "skill": "Torri raddoppiate e batterie",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: torri raddoppiate e batterie."
+    "Rileggi il tema: Torri raddoppiate e batterie."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Nbc6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cbc6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: Qf7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Df7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -139,7 +139,7 @@ export default {
     "h6"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «torri raddoppiate e batterie»."
+    "4": "Una scelta tipica del tema «Torri raddoppiate e batterie»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Rfc8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfc8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Torri raddoppiate e batterie»: Pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L'ordine decide chi si scambia per primo."
+     "bad": "È «Torri raddoppiate e batterie»: pezzi in fila sulla stessa linea: il primo attacca, gli altri sostengono. L'ordine decide chi si scambia per primo."
     },
     {
      "type": "play",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "Torri raddoppiate e batterie",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: R1c2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: T1c2 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -199,7 +199,7 @@ export default {
      "casaVuota": true,
      "skill": "Torri raddoppiate e batterie",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kd8.",
+     "ok": "Esatto: Rd8.",
      "bad": "Rileggi il tema della lezione."
     },
     {

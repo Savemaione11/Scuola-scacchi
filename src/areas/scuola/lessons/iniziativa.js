@@ -63,8 +63,8 @@ export default {
    "answer": "b3",
    "casaVuota": true,
    "skill": "L'iniziativa",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>l&#39;iniziativa</b>.</p>",
-   "ok": "Esatto: Bb3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>l&#39;iniziativa</b>.</p>",
+   "ok": "Esatto: Ab3.",
    "hint": "Costringere l&#39;avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione."
   },
   {
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Nxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «L'iniziativa»: Costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione."
+     "bad": "È «L'iniziativa»: costringere l'avversario a rispondere ai nostri piani: si mantiene concatenando minacce che migliorano anche la posizione."
     },
     {
      "type": "play",

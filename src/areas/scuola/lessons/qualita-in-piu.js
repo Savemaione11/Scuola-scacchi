@@ -63,8 +63,8 @@ export default {
    "answer": "e5",
    "casaVuota": false,
    "skill": "La qualità in più",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la qualità in più</b>.</p>",
-   "ok": "Esatto: Nxe5.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la qualità in più</b>.</p>",
+   "ok": "Esatto: Cxe5.",
    "hint": "Una Torre contro un pezzo leggero vale circa due pedoni, ma solo se trova linee aperte."
   },
   {
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: la qualità in più."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Nc6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Nxc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxc5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «La qualità in più»: Una Torre contro un pezzo leggero vale circa due pedoni, ma solo se trova linee aperte."
+     "bad": "È «La qualità in più»: una Torre contro un pezzo leggero vale circa due pedoni, ma solo se trova linee aperte."
     },
     {
      "type": "play",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "La qualità in più",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ne4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ce4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -199,7 +199,7 @@ export default {
      "casaVuota": true,
      "skill": "La qualità in più",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bd4.",
+     "ok": "Esatto: Ad4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,8 +63,8 @@ export default {
    "answer": "d4",
    "casaVuota": false,
    "skill": "Donna contro Torre e pezzo leggero",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>donna contro torre e pezzo leggero</b>.</p>",
-   "ok": "Esatto: Qxd4.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>Donna contro Torre e pezzo leggero</b>.</p>",
+   "ok": "Esatto: Dxd4.",
    "hint": "Contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti."
   },
   {
@@ -83,10 +83,10 @@ export default {
    "skill": "Donna contro Torre e pezzo leggero",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: donna contro torre e pezzo leggero."
+    "Rileggi il tema: Donna contro Torre e pezzo leggero."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Nc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d8",
-   "ok": "Esatto: Rd5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Td5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -139,7 +139,7 @@ export default {
     "Kg7"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «donna contro torre e pezzo leggero»."
+    "4": "Una scelta tipica del tema «Donna contro Torre e pezzo leggero»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Donna contro Torre e pezzo leggero»: Contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti."
+     "bad": "È «Donna contro Torre e pezzo leggero»: contano la coordinazione e i pedoni: la Donna punisce i pezzi sciolti, Torre e pezzo si difendono restando uniti."
     },
     {
      "type": "play",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "Donna contro Torre e pezzo leggero",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Kg7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rg7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

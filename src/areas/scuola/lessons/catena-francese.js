@@ -63,7 +63,7 @@ export default {
    "answer": "b5",
    "casaVuota": true,
    "skill": "La catena francese",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la catena francese</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la catena francese</b>.</p>",
    "ok": "Esatto: b5.",
    "hint": "d4-e5 contro e6-d5: il Bianco ha spazio sull&#39;ala di Re, il Nero deve attaccare la catena con ...c5 o ...f6."
   },
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Be7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ae7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "La catena francese",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rxa8 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txa8 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -203,7 +203,7 @@ export default {
      "casaVuota": false,
      "skill": "La catena francese",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qxd4.",
+     "ok": "Esatto: Dxd4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

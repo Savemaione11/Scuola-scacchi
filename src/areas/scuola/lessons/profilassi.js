@@ -5,7 +5,7 @@ export default {id:'profilassi',livello:5,titolo:'Profilassi',temi:['middlegame'
  copertina:{fen:SL,hl:['b5','a4'],arrows:[['a2','a4']]},
  passi:[
  {kind:'Teoria',title:'Che cosa vuole l\'avversario?',type:'theory',fen:SL,hl:['b7','b5'],arrows:[['b7','b5']],
-  html:`<p>La <span class="term">profilassi</span> è l'arte di <b>prevenire</b>: prima di giocare la tua mossa, ti chiedi <i>che cosa vuole l'avversario?</i> e se puoi impedirglielo con una mossa che migliora anche la tua posizione.</p>
+  html:`<p>La <span class="term">profilassi</span> è l'arte di <b>prevenire</b>: prima di giocare la tua mossa, ti chiedi <i>che cosa vuole l'avversario</i> e se puoi impedirglielo con una mossa che migliora anche la tua posizione.</p>
   <p>Qui il Nero ha preso in c4 e vuole difendere il pedone con ...b5. Una mossa di profilassi è <b>a4</b>: impedisce ...b5 e permette al Bianco di riprendere il pedone in c4 con comodo.</p>
   <div class="callout">La profilassi non è passività: la buona mossa preventiva migliora la tua posizione e peggiora i piani dell'avversario.</div>`},
  {kind:'Teoria',title:'Il metodo',type:'theory',fen:IT,hl:['g4','h3'],arrows:[['c8','g4']],

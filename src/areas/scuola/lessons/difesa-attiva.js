@@ -64,8 +64,8 @@ export default {
    "answer": "c3",
    "casaVuota": true,
    "skill": "Difendersi bene",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>difendersi bene</b>.</p>",
-   "ok": "Esatto: Nc3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>difendersi bene</b>.</p>",
+   "ok": "Esatto: Cc3.",
    "hint": "Difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema."
   },
   {
@@ -104,7 +104,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c8",
-   "ok": "Esatto: Kb8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rb8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Ba3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Aa3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Difendersi bene»: Difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema."
+     "bad": "È «Difendersi bene»: difendere non vuol dire solo ritirarsi: contromosse, mosse tranquille e contrattacchi che risolvono il problema."
     },
     {
      "type": "play",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "Difendersi bene",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nb2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cb2 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -207,7 +207,7 @@ export default {
      "casaVuota": false,
      "skill": "Difendersi bene",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxa6+.",
+     "ok": "Esatto: Txa6+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,8 +63,8 @@ export default {
    "answer": "h5",
    "casaVuota": true,
    "skill": "Passare da un piano all'altro",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>passare da un piano all&#39;altro</b>.</p>",
-   "ok": "Esatto: Nh5.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>passare da un piano all&#39;altro</b>.</p>",
+   "ok": "Esatto: Ch5.",
    "hint": "Un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto."
   },
   {
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "h4",
-   "ok": "Esatto: Qh5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dh5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -165,7 +165,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "g6",
-   "ok": "Esatto: Nf8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cf8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -183,7 +183,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Passare da un piano all'altro»: Un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto."
+     "bad": "È «Passare da un piano all'altro»: un piano vale finché risponde alla posizione: quando il settore si chiude o la struttura cambia, va rivisto."
     },
     {
      "type": "play",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Passare da un piano all'altro",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qe5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: De5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -205,7 +205,7 @@ export default {
      "casaVuota": true,
      "skill": "Passare da un piano all'altro",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rd8.",
+     "ok": "Esatto: Td8.",
      "bad": "Rileggi il tema della lezione."
     },
     {

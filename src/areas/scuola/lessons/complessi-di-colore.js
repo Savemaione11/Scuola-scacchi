@@ -63,8 +63,8 @@ export default {
    "answer": "c3",
    "casaVuota": false,
    "skill": "I complessi di colore",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>i complessi di colore</b>.</p>",
-   "ok": "Esatto: Bxc3.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>i complessi di colore</b>.</p>",
+   "ok": "Esatto: Axc3.",
    "hint": "Un gruppo di case dello stesso colore che nessun pedone controlla e che l&#39;Alfiere di quel colore non difende più."
   },
   {
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e3",
-   "ok": "Esatto: Bf4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Af4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Rf7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tf7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «I complessi di colore»: Un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più."
+     "bad": "È «I complessi di colore»: un gruppo di case dello stesso colore che nessun pedone controlla e che l'Alfiere di quel colore non difende più."
     },
     {
      "type": "play",
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "I complessi di colore",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kf4.",
+     "ok": "Esatto: Rf4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

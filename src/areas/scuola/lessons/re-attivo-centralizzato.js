@@ -63,8 +63,8 @@ export default {
    "answer": "d2",
    "casaVuota": false,
    "skill": "L'attività del Re e la centralizzazione",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>l&#39;attività del re e la centralizzazione</b>.</p>",
-   "ok": "Esatto: Kxd2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>l&#39;attività del re e la centralizzazione</b>.</p>",
+   "ok": "Esatto: Rxd2.",
    "hint": "Nel finale il Re diventa un pezzo d&#39;attacco: si porta al centro e poi dove c&#39;è lavoro da fare."
   },
   {
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Ke2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Re2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -139,7 +139,7 @@ export default {
     "Kd3"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «l'attività del re e la centralizzazione»."
+    "4": "Una scelta tipica del tema «l'attività del Re e la centralizzazione»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Kc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rc2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «L'attività del Re e la centralizzazione»: Nel finale il Re diventa un pezzo d'attacco: si porta al centro e poi dove c'è lavoro da fare."
+     "bad": "È «L'attività del Re e la centralizzazione»: nel finale il Re diventa un pezzo d'attacco: si porta al centro e poi dove c'è lavoro da fare."
     },
     {
      "type": "play",
@@ -199,7 +199,7 @@ export default {
      "casaVuota": true,
      "skill": "L'attività del Re e la centralizzazione",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kb1.",
+     "ok": "Esatto: Rb1.",
      "bad": "Rileggi il tema della lezione."
     },
     {

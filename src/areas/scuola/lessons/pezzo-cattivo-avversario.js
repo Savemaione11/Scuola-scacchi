@@ -63,8 +63,8 @@ export default {
    "answer": "e4",
    "casaVuota": true,
    "skill": "Il pezzo cattivo dell'avversario: non scambiarlo",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il pezzo cattivo dell&#39;avversario: non scambiarlo</b>.</p>",
-   "ok": "Esatto: Ne4.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il pezzo cattivo dell&#39;avversario: non scambiarlo</b>.</p>",
+   "ok": "Esatto: Ce4.",
    "hint": "Un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il pezzo cattivo dell&#39;avversario: non scambiarlo."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Nc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Nxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Il pezzo cattivo dell'avversario: non scambiarlo»: Un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta."
+     "bad": "È «Il pezzo cattivo dell'avversario: non scambiarlo»: un pezzo avversario chiuso è un problema suo: ogni scambio che lo coinvolge lo aiuta."
     },
     {
      "type": "play",
@@ -205,7 +205,7 @@ export default {
      "casaVuota": true,
      "skill": "Il pezzo cattivo dell'avversario: non scambiarlo",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bd4+.",
+     "ok": "Esatto: Ad4+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

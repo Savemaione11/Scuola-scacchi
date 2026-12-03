@@ -63,8 +63,8 @@ export default {
    "answer": "d3",
    "casaVuota": true,
    "skill": "Le colonne semiaperte",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le colonne semiaperte</b>.</p>",
-   "ok": "Esatto: Bd3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le colonne semiaperte</b>.</p>",
+   "ok": "Esatto: Ad3.",
    "hint": "Una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri."
   },
   {
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: le colonne semiaperte."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Bxf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axf6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Ne5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a7",
-   "ok": "Esatto: Ra5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ta5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Le colonne semiaperte»: Una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri."
+     "bad": "È «Le colonne semiaperte»: una colonna senza pedoni propri ma con un pedone avversario: quel pedone è il bersaglio naturale delle Torri."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Le colonne semiaperte",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rxb6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txb6 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -203,7 +203,7 @@ export default {
      "casaVuota": false,
      "skill": "Le colonne semiaperte",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxe7.",
+     "ok": "Esatto: Txe7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,8 +63,8 @@ export default {
    "answer": "d6",
    "casaVuota": false,
    "skill": "Il vantaggio di sviluppo",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il vantaggio di sviluppo</b>.</p>",
-   "ok": "Esatto: Bxd6.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il vantaggio di sviluppo</b>.</p>",
+   "ok": "Esatto: Axd6.",
    "hint": "Più pezzi pronti a partecipare, prima dell&#39;avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il vantaggio di sviluppo."
    ],
    "hintSq": "a6",
-   "ok": "Esatto: Bxd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axd3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Nh4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ch4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Il vantaggio di sviluppo»: Più pezzi pronti a partecipare, prima dell'avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo."
+     "bad": "È «Il vantaggio di sviluppo»: più pezzi pronti a partecipare, prima dell'avversario: è temporaneo e va usato aprendo il centro con minacce che guadagnano tempo."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Il vantaggio di sviluppo",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qd4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dd4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

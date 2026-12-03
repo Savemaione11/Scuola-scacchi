@@ -63,7 +63,7 @@ export default {
    "answer": "h6",
    "casaVuota": true,
    "skill": "Gioco su entrambe le ali e cambio d'ala",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>gioco su entrambe le ali e cambio d&#39;ala</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>gioco su entrambe le ali e cambio d&#39;ala</b>.</p>",
    "ok": "Esatto: h6.",
    "hint": "Si lega la difesa su un&#39;ala e si apre un secondo fronte sull&#39;altra con i pezzi liberati."
   },
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c4",
-   "ok": "Esatto: Bd5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d1",
-   "ok": "Esatto: Rxd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txd4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Gioco su entrambe le ali e cambio d'ala»: Si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati."
+     "bad": "È «Gioco su entrambe le ali e cambio d'ala»: si lega la difesa su un'ala e si apre un secondo fronte sull'altra con i pezzi liberati."
     },
     {
      "type": "play",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Gioco su entrambe le ali e cambio d'ala",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rxd4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txd4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -206,7 +206,7 @@ export default {
      "casaVuota": false,
      "skill": "Gioco su entrambe le ali e cambio d'ala",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxg4.",
+     "ok": "Esatto: Txg4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

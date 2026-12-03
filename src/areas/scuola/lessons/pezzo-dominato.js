@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Imprigionare o dominare un pezzo",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>imprigionare o dominare un pezzo</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>imprigionare o dominare un pezzo</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Un pezzo vale quanto le case che ha a disposizione: togliergliele lo rende inutile."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: imprigionare o dominare un pezzo."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Bf4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Af4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -167,7 +167,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d8",
-   "ok": "Esatto: Qd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dd7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -185,7 +185,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Imprigionare o dominare un pezzo»: Un pezzo vale quanto le case che ha a disposizione: togliergliele lo rende inutile."
+     "bad": "È «Imprigionare o dominare un pezzo»: un pezzo vale quanto le case che ha a disposizione: togliergliele lo rende inutile."
     },
     {
      "type": "play",
@@ -200,7 +200,7 @@ export default {
      ],
      "skill": "Imprigionare o dominare un pezzo",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bd2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ad2 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

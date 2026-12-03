@@ -63,7 +63,7 @@ export default {
    "answer": "g8",
    "casaVuota": true,
    "skill": "La struttura a Riccio",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la struttura a riccio</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la struttura a Riccio</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5."
   },
@@ -83,10 +83,10 @@ export default {
    "skill": "La struttura a Riccio",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: la struttura a riccio."
+    "Rileggi il tema: la struttura a Riccio."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Rac8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tac8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -139,7 +139,7 @@ export default {
     "Bxd5"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «la struttura a riccio»."
+    "4": "Una scelta tipica del tema «la struttura a Riccio»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Bxd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axd3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «La struttura a Riccio»: Il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5."
+     "bad": "È «La struttura a Riccio»: il Nero compatto con pedoni in a6, b6, d6, e6 aspetta il momento giusto per le rotture ...d5 o ...b5."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "La struttura a Riccio",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Kh3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rh3 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "La struttura a Riccio",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qe7.",
+     "ok": "Esatto: De7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

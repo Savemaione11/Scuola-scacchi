@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Il blocco del pedone passato",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il blocco del pedone passato</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il blocco del pedone passato</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove."
   },
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rad1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tad1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f7",
-   "ok": "Esatto: Kg7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rg7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Il blocco del pedone passato»: Un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove."
+     "bad": "È «Il blocco del pedone passato»: un pezzo sulla casa davanti al passato lo ferma, lo rende inoffensivo e libera tempo per giocare altrove."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Il blocco del pedone passato",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bxf4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Axf4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -203,7 +203,7 @@ export default {
      "casaVuota": true,
      "skill": "Il blocco del pedone passato",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kf2.",
+     "ok": "Esatto: Rf2.",
      "bad": "Rileggi il tema della lezione."
     },
     {

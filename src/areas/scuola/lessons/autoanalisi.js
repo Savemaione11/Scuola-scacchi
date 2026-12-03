@@ -23,7 +23,7 @@ export default {id:'autoanalisi',livello:6,titolo:'Analisi delle proprie partite
   hints:['Una cattura con scacco matto.'],hintSq:'c1',
   ok:'Matto: Dxe1#.'},
  {kind:'Esercizio guidato',title:'Pezzo in presa',type:'play',fen:'rn2r1k1/ppq2ppp/4b3/1Q1p4/8/2P1B3/PKP2PPP/3R1B1R w - - 5 16',line:['b5e8'],matto:true,libera:true,skill:'pezzo in presa',
-  html:`<p>Muove il Bianco. La Torre nera in e8 è debole: <b>puoi darle scacco matto</b>.</p>`,
+  html:`<p>Muove il Bianco. La Torre nera in e8 è debole: <b>prendila e dai scacco matto</b>.</p>`,
   hints:['Prendi la Torre.'],hintSq:'b5',
   ok:'Matto: Dxe8#.'},
  {kind:'Attenzione',title:'Non fidarti solo del motore',type:'theory',fen:A,arrows:[['c1','e1']],hl:['e1'],

@@ -63,8 +63,8 @@ export default {
    "answer": "e1",
    "casaVuota": true,
    "skill": "I pedoni doppiati",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>i pedoni doppiati</b>.</p>",
-   "ok": "Esatto: Re1.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>i pedoni doppiati</b>.</p>",
+   "ok": "Esatto: Te1.",
    "hint": "Due pedoni dello stesso colore sulla stessa colonna: né buoni né cattivi in sé, dipende da cosa si ottiene in cambio."
   },
   {
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Ndf1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cdf1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -165,7 +165,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a5",
-   "ok": "Esatto: Bb6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -183,7 +183,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «I pedoni doppiati»: Due pedoni dello stesso colore sulla stessa colonna: né buoni né cattivi in sé, dipende da cosa si ottiene in cambio."
+     "bad": "È «I pedoni doppiati»: due pedoni dello stesso colore sulla stessa colonna: né buoni né cattivi in sé, dipende da cosa si ottiene in cambio."
     },
     {
      "type": "play",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "I pedoni doppiati",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bxe3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Axe3 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -205,7 +205,7 @@ export default {
      "casaVuota": false,
      "skill": "I pedoni doppiati",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxd4.",
+     "ok": "Esatto: Txd4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

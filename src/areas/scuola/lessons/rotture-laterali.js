@@ -63,7 +63,7 @@ export default {
    "answer": "g8",
    "casaVuota": true,
    "skill": "Le rotture sull'ala",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le rotture sull&#39;ala</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le rotture sull&#39;ala</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "L&#39;avanzata di un pedone d&#39;ala contro la struttura avversaria, tipica quando il centro è fisso."
   },
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: le rotture sull&#39;ala."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Nxd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxd4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Nb5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cb5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Le rotture sull'ala»: L'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso."
+     "bad": "È «Le rotture sull'ala»: l'avanzata di un pedone d'ala contro la struttura avversaria, tipica quando il centro è fisso."
     },
     {
      "type": "play",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Le rotture sull'ala",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rxc7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txc7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -198,7 +198,7 @@ export default {
      "casaVuota": true,
      "skill": "Le rotture sull'ala",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nd7.",
+     "ok": "Esatto: Cd7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

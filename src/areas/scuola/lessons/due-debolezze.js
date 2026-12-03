@@ -63,8 +63,8 @@ export default {
    "answer": "g2",
    "casaVuota": true,
    "skill": "Il principio delle due debolezze",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il principio delle due debolezze</b>.</p>",
-   "ok": "Esatto: Bg2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il principio delle due debolezze</b>.</p>",
+   "ok": "Esatto: Ag2.",
    "hint": "Una debolezza sola raramente basta: ne serve una seconda, lontana, che i difensori non raggiungano in tempo."
   },
   {
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "h8",
-   "ok": "Esatto: Rf8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tf8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -155,7 +155,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Rf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tf6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -173,7 +173,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Il principio delle due debolezze»: Una debolezza sola raramente basta: ne serve una seconda, lontana, che i difensori non raggiungano in tempo."
+     "bad": "È «Il principio delle due debolezze»: una debolezza sola raramente basta: ne serve una seconda, lontana, che i difensori non raggiungano in tempo."
     },
     {
      "type": "play",
@@ -184,7 +184,7 @@ export default {
      ],
      "skill": "Il principio delle due debolezze",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bd5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ad5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -195,7 +195,7 @@ export default {
      "casaVuota": false,
      "skill": "Il principio delle due debolezze",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kxc5.",
+     "ok": "Esatto: Rxc5.",
      "bad": "Rileggi il tema della lezione."
     },
     {

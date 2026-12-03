@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Aprire o chiudere la posizione",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>aprire o chiudere la posizione</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>aprire o chiudere la posizione</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Si decide quali pezzi potranno agire dopo: aprire favorisce chi ha i pezzi pronti, chiudere dà tempo per riorganizzarsi."
   },
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Qf2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Df2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Aprire o chiudere la posizione»: Si decide quali pezzi potranno agire dopo: aprire favorisce chi ha i pezzi pronti, chiudere dà tempo per riorganizzarsi."
+     "bad": "È «Aprire o chiudere la posizione»: si decide quali pezzi potranno agire dopo: aprire favorisce chi ha i pezzi pronti, chiudere dà tempo per riorganizzarsi."
     },
     {
      "type": "play",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Aprire o chiudere la posizione",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qxe3+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dxe3+ è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -63,8 +63,8 @@ export default {
    "answer": "c5",
    "casaVuota": false,
    "skill": "Il controllo della settima traversa",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il controllo della settima traversa</b>.</p>",
-   "ok": "Esatto: Bxc5.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il controllo della settima traversa</b>.</p>",
+   "ok": "Esatto: Axc5.",
    "hint": "Una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava."
   },
   {
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il controllo della settima traversa."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Qxc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxc5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ne7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "g7",
-   "ok": "Esatto: Kg6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rg6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Il controllo della settima traversa»: Una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava."
+     "bad": "È «Il controllo della settima traversa»: una Torre in settima attacca di fianco i pedoni rimasti in casa e imprigiona il Re in ottava."
     },
     {
      "type": "play",
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "Il controllo della settima traversa",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rd3.",
+     "ok": "Esatto: Td3.",
      "bad": "Rileggi il tema della lezione."
     },
     {

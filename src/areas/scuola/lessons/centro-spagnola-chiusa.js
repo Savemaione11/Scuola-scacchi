@@ -63,8 +63,8 @@ export default {
    "answer": "b3",
    "casaVuota": true,
    "skill": "Il centro della Spagnola chiusa",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il centro della spagnola chiusa</b>.</p>",
-   "ok": "Esatto: Bb3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il centro della Spagnola chiusa</b>.</p>",
+   "ok": "Esatto: Ab3.",
    "hint": "Con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull&#39;ala di Donna."
   },
   {
@@ -79,7 +79,7 @@ export default {
    "skill": "Il centro della Spagnola chiusa",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: il centro della spagnola chiusa."
+    "Rileggi il tema: il centro della Spagnola chiusa."
    ],
    "hintSq": "d2",
    "ok": "Esatto: d4 è la scelta della partita, e anche quella del motore."
@@ -135,7 +135,7 @@ export default {
     "Rae3"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «il centro della spagnola chiusa»."
+    "4": "Una scelta tipica del tema «il centro della Spagnola chiusa»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Il centro della Spagnola chiusa»: Con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna."
+     "bad": "È «Il centro della Spagnola chiusa»: con d5 il centro si fissa: il Bianco ha spazio e manovra dietro i pedoni, il Nero cerca controgioco sull'ala di Donna."
     },
     {
      "type": "play",
@@ -198,7 +198,7 @@ export default {
      "casaVuota": true,
      "skill": "Il centro della Spagnola chiusa",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qf6.",
+     "ok": "Esatto: Df6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

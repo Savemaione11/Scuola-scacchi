@@ -63,7 +63,7 @@ export default {
    "answer": "c5",
    "casaVuota": false,
    "skill": "Le catene di pedoni",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le catene di pedoni</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le catene di pedoni</b>.</p>",
    "ok": "Esatto: dxc5.",
    "hint": "Una diagonale di pedoni che si difendono: si attacca dalla parte verso cui punta e si colpisce la base."
   },
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: le catene di pedoni."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Nd2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e5",
-   "ok": "Esatto: Bd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -155,7 +155,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: Bxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axe5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -173,7 +173,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Le catene di pedoni»: Una diagonale di pedoni che si difendono: si attacca dalla parte verso cui punta e si colpisce la base."
+     "bad": "È «Le catene di pedoni»: una diagonale di pedoni che si difendono: si attacca dalla parte verso cui punta e si colpisce la base."
     },
     {
      "type": "play",
@@ -195,7 +195,7 @@ export default {
      "casaVuota": false,
      "skill": "Le catene di pedoni",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qxd4.",
+     "ok": "Esatto: Dxd4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Il controllo delle lunghe diagonali",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il controllo delle lunghe diagonali</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il controllo delle lunghe diagonali</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Un Alfiere in b2 o g2 agisce sul centro e sull&#39;ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea."
   },
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g2",
-   "ok": "Esatto: Bh3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ah3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Nc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Il controllo delle lunghe diagonali»: Un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea."
+     "bad": "È «Il controllo delle lunghe diagonali»: un Alfiere in b2 o g2 agisce sul centro e sull'ala opposta, ma si ferma al primo ostacolo: va sgomberata la linea."
     },
     {
      "type": "play",
@@ -198,7 +198,7 @@ export default {
      "casaVuota": false,
      "skill": "Il controllo delle lunghe diagonali",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bxf5.",
+     "ok": "Esatto: Axf5.",
      "bad": "Rileggi il tema della lezione."
     },
     {

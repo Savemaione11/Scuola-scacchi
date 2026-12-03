@@ -63,8 +63,8 @@ export default {
    "answer": "c3",
    "casaVuota": true,
    "skill": "La morsa Maróczy",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la morsa maróczy</b>.</p>",
-   "ok": "Esatto: Nc3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la morsa Maróczy</b>.</p>",
+   "ok": "Esatto: Cc3.",
    "hint": "I pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione."
   },
   {
@@ -83,10 +83,10 @@ export default {
    "skill": "La morsa Maróczy",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: la morsa maróczy."
+    "Rileggi il tema: la morsa Maróczy."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: Qd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dd3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -139,7 +139,7 @@ export default {
     "Nd5"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «la morsa maróczy»."
+    "4": "Una scelta tipica del tema «la morsa Maróczy»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "g8",
-   "ok": "Esatto: Kxg7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rxg7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «La morsa Maróczy»: I pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione."
+     "bad": "È «La morsa Maróczy»: i pedoni bianchi in c4 ed e4 controllano d5 e frenano ...d5 e ...b5: vantaggio di spazio da trasformare con attenzione."
     },
     {
      "type": "play",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "La morsa Maróczy",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rad1 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tad1 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -199,7 +199,7 @@ export default {
      "casaVuota": true,
      "skill": "La morsa Maróczy",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Ne6.",
+     "ok": "Esatto: Ce6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

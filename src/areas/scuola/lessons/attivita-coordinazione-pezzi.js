@@ -63,8 +63,8 @@ export default {
    "answer": "c6",
    "casaVuota": false,
    "skill": "Attività e coordinazione dei pezzi",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>attività e coordinazione dei pezzi</b>.</p>",
-   "ok": "Esatto: Bxc6.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>attività e coordinazione dei pezzi</b>.</p>",
+   "ok": "Esatto: Axc6.",
    "hint": "Pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli."
   },
   {
@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: attività e coordinazione dei pezzi."
    ],
    "hintSq": "d6",
-   "ok": "Esatto: Nb7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cb7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Re8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Te8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rc1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Attività e coordinazione dei pezzi»: Pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli."
+     "bad": "È «Attività e coordinazione dei pezzi»: pezzi attivi che combinano le loro opzioni creano minacce che nessuno farebbe da solo: contano i ruoli."
     },
     {
      "type": "play",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Attività e coordinazione dei pezzi",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rxf5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txf5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -205,7 +205,7 @@ export default {
      "casaVuota": false,
      "skill": "Attività e coordinazione dei pezzi",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bxg7.",
+     "ok": "Esatto: Axg7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

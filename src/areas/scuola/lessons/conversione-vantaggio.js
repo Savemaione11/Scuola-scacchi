@@ -64,8 +64,8 @@ export default {
    "answer": "h4",
    "casaVuota": true,
    "skill": "Convertire un vantaggio",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>convertire un vantaggio</b>.</p>",
-   "ok": "Esatto: Bh4.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>convertire un vantaggio</b>.</p>",
+   "ok": "Esatto: Ah4.",
    "hint": "Come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta."
   },
   {
@@ -87,7 +87,7 @@ export default {
     "Rileggi il tema: convertire un vantaggio."
    ],
    "hintSq": "c4",
-   "ok": "Esatto: Bb3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -108,7 +108,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c2",
-   "ok": "Esatto: Qb3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Db3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -168,7 +168,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b3",
-   "ok": "Esatto: Qc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -186,7 +186,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Convertire un vantaggio»: Come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta."
+     "bad": "È «Convertire un vantaggio»: come trasformare un vantaggio in vittoria: semplificare nel modo giusto, evitare controgiochi, non avere fretta."
     },
     {
      "type": "play",

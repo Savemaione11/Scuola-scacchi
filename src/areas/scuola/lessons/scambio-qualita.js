@@ -63,7 +63,7 @@ export default {
    "answer": "d5",
    "casaVuota": false,
    "skill": "Il sacrificio di qualità",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il sacrificio di qualità</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il sacrificio di qualità</b>.</p>",
    "ok": "Esatto: cxd5.",
    "hint": "Dare la Torre per un pezzo leggero in cambio di pedoni, case e iniziativa: quando è giustificato."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il sacrificio di qualità."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Qc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rxa3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txa3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Il sacrificio di qualità»: Dare la Torre per un pezzo leggero in cambio di pedoni, case e iniziativa: quando è giustificato."
+     "bad": "È «Il sacrificio di qualità»: dare la Torre per un pezzo leggero in cambio di pedoni, case e iniziativa: quando è giustificato."
     },
     {
      "type": "play",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Il sacrificio di qualità",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qg4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dg4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

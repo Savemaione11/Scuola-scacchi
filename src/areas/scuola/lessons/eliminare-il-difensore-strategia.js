@@ -63,8 +63,8 @@ export default {
    "answer": "c4",
    "casaVuota": false,
    "skill": "Eliminare il difensore: la versione strategica",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>eliminare il difensore: la versione strategica</b>.</p>",
-   "ok": "Esatto: Bxc4.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>eliminare il difensore: la versione strategica</b>.</p>",
+   "ok": "Esatto: Axc4.",
    "hint": "Ogni difesa poggia su pochi pezzi precisi: si scambiano, si allontanano o si deviano per lasciare scoperto l&#39;obiettivo."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: eliminare il difensore: la versione strategica."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Qc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g4",
-   "ok": "Esatto: Bxf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axf3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Eliminare il difensore: la versione strategica»: Ogni difesa poggia su pochi pezzi precisi: si scambiano, si allontanano o si deviano per lasciare scoperto l'obiettivo."
+     "bad": "È «Eliminare il difensore: la versione strategica»: ogni difesa poggia su pochi pezzi precisi: si scambiano, si allontanano o si deviano per lasciare scoperto l'obiettivo."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Eliminare il difensore: la versione strategica",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rb6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tb6 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "Eliminare il difensore: la versione strategica",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bf7.",
+     "ok": "Esatto: Af7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

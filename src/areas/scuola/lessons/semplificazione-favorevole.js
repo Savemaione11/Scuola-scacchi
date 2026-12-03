@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "La semplificazione favorevole",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la semplificazione favorevole</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la semplificazione favorevole</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: la semplificazione favorevole."
    ],
    "hintSq": "f1",
-   "ok": "Esatto: Rfe1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfe1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c7",
-   "ok": "Esatto: Qxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxe5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «La semplificazione favorevole»: Si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali."
+     "bad": "È «La semplificazione favorevole»: si scambia per arrivare a una posizione migliore: il criterio non è quanti pezzi restano, ma quali."
     },
     {
      "type": "play",
@@ -199,7 +199,7 @@ export default {
      "casaVuota": false,
      "skill": "La semplificazione favorevole",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxc5.",
+     "ok": "Esatto: Txc5.",
      "bad": "Rileggi il tema della lezione."
     },
     {

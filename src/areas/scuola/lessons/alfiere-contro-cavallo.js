@@ -63,8 +63,8 @@ export default {
    "answer": "d3",
    "casaVuota": true,
    "skill": "L'Alfiere superiore al Cavallo",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>l&#39;alfiere superiore al cavallo</b>.</p>",
-   "ok": "Esatto: Bd3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>l&#39;alfiere superiore al cavallo</b>.</p>",
+   "ok": "Esatto: Ad3.",
    "hint": "In posizioni aperte con pedoni su entrambe le ali l&#39;Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro."
   },
   {
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: l&#39;alfiere superiore al cavallo."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Qxf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxf3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -135,7 +135,7 @@ export default {
     "Rf7"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «l'alfiere superiore al cavallo»."
+    "4": "Una scelta tipica del tema «l'Alfiere superiore al Cavallo»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -155,7 +155,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Kxe8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rxe8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -173,7 +173,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «L'Alfiere superiore al Cavallo»: In posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro."
+     "bad": "È «L'Alfiere superiore al Cavallo»: in posizioni aperte con pedoni su entrambe le ali l'Alfiere attraversa la scacchiera in una mossa, il Cavallo ne impiega tre o quattro."
     },
     {
      "type": "play",
@@ -184,7 +184,7 @@ export default {
      ],
      "skill": "L'Alfiere superiore al Cavallo",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ne3+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ce3+ è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -195,7 +195,7 @@ export default {
      "casaVuota": true,
      "skill": "L'Alfiere superiore al Cavallo",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rg7+.",
+     "ok": "Esatto: Tg7+.",
      "bad": "Rileggi il tema della lezione."
     },
     {
