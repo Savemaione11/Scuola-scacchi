@@ -100,6 +100,13 @@ export async function rivedi(motore, partita, opz = {}) {
     else if (gi.in_stalemate() || gi.in_draw()) analisi[i] = { terminale: 'patta' };
     else analisi[i] = { linee: await analisiGiudizio(motore, fens[i], { depth, linee: 1 }) };
     opz.onProgress?.(i, n);
+    // giudizio provvisorio della mossa appena valutata e valutazione per il Bianco, per chi mostra l'analisi dal vivo
+    if (opz.onPosizione) {
+      const a = analisi[i]; const tb = fens[i].split(' ')[1] === 'w';
+      const vb = a.terminale === 'matto' ? (tb ? 0 : 1) : a.terminale === 'patta' ? 0.5 : (tb ? prob(a.linee[0]) : 1 - prob(a.linee[0]));
+      const cl = i > 0 ? giudica(analisi[i - 1].linee, partita.mosse[i - 1], a.terminale ? a : a.linee[0]).classe : null;
+      opz.onPosizione(i, n, vb, cl);
+    }
   }
   const turno = (i) => fens[i].split(' ')[1];
   // probabilità di vittoria del Bianco nella posizione i (per il grafico)

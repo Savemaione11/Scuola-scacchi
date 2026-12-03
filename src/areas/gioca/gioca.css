@@ -468,10 +468,15 @@
   .gioca.gpartita.gtel .gwrap>.evalbar{margin-left:0}
 }
 
-/* attesa della Revisione: mossa che il motore guarda, curiosità che cambia */
-.gioca .rv-attesa h2{margin:0 0 4px}
-.gioca .rv-ora{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.gioca .rv-curio{margin:14px 0 0;color:var(--muted);min-height:3em}
-.gioca .rv-curio.on{animation:rv-curio .4s ease-out}
-@keyframes rv-curio{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.gioca .rv-curio.on{animation:none}}
+/* attesa della Revisione: giudizi dal vivo, contatori, mosse che si colorano */
+.gioca .rv-attesa h2{margin:0 0 8px}
+.gioca .rv-conta{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:12px 0;font-size:var(--fs-s)}
+.gioca .rv-conta>span{display:flex;align-items:center;gap:8px;min-width:0}
+.gioca .rv-conta .qb{flex:none;min-width:22px;height:22px;font-size:12px}
+.gioca .rv-conta b{margin-left:auto;font-variant-numeric:tabular-nums}
+.gioca .rv-conta .su b{animation:rv-su .3s ease-out}
+.gioca .rv-vive{max-height:9.5em;overflow:hidden}
+.gioca .rv-pop{animation:rv-pop .22s ease-out}
+@keyframes rv-pop{from{opacity:0;transform:translateY(4px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes rv-su{from{transform:scale(1.5)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.gioca .rv-pop,.gioca .rv-conta .su b{animation:none}}
