@@ -13,7 +13,7 @@ export const TEMI = {
   bishopEndgame: 'Finali di alfiere', knightEndgame: 'Finali di cavallo', queenEndgame: 'Finali di donna',
   middlegame: 'Mediogioco', opening: 'Apertura',
   teoriaMossa: 'Mossa di teoria', riconosciApertura: 'Che apertura è?', teoriaLinea: 'Gioca la linea', erroreApertura: 'Punisci l’errore', crushing: 'Vantaggio decisivo', advantage: 'Vantaggio',
-  equality: 'Parità', intermezzo: 'Mossa intermedia', doubleCheck: 'Scacco doppio',
+  equality: 'Parità', intermezzo: 'Mossa intermedia', doubleCheck: 'Doppio scacco',
   anastasiaMate: 'Matto di Anastasia', arabianMate: 'Matto arabo', hookMate: 'Matto ad uncino', bodenMate: 'Matto di Boden',
   dovetailMate: 'Matto di Cozio', doubleBishopMate: 'Matto dei due Alfieri', enPassant: 'Presa al varco',
   underPromotion: 'Sottopromozione', kingsideAttack: 'Attacco sul lato di Re', queensideAttack: 'Attacco sul lato di Donna', long: 'Combinazioni lunghe', veryLong: 'Combinazioni molto lunghe',
