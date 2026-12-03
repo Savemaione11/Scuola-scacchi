@@ -271,11 +271,10 @@ html body .gioca>.g-modo{display:none}
   html body .gioca #nuova .g-colpart .riga{margin-bottom:0}
   html body .gioca #amico .a-codice{margin:0}
 }
-/* il tasto principale resta subito sotto i campi (Saverio: «sono finiti giù a tutto»), alla stessa altezza
-   nelle due voci: sotto il codice si lascia lo spazio della riga di descrizione dell'avversario */
-@media (max-width:860px){
-  html body .gioca #amico .a-codice{margin-bottom:31px!important}
-}
+/* Online (Saverio 03/12): colore, tempo, «Crea la partita» subito sotto, poi «Hai ricevuto un codice?».
+   Niente «Il tuo nome» (si usa quello del Profilo) e nessuno spazio vuoto prima del tasto. */
+html body .gioca #amico>.actions{margin-top:14px;position:static}
+html body .gioca #amico>.actions+.etich{margin-top:22px}
 /* puzzle del giorno: chi muove, con il pallino, sulla riga del titolo (Saverio 02/12: niente tema prima di giocarlo) */
 html body .og-pzh{flex-wrap:wrap;align-items:center!important;row-gap:2px}
 html body .og-pzh .og-pzm{white-space:nowrap;font-size:calc(15px*var(--k,1));color:var(--fg);margin:0}

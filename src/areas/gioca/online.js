@@ -19,6 +19,7 @@ import { mostraFine } from "./fine.js";
 import { custodisci, libera } from "../../core/uscita.js";
 import { Sound } from "../../core/sound.js";
 import { vociPgn, legaPgn } from "./importa.js";
+import { mettiAvatar } from "../../core/avatar.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOME_COL = { w: "Bianco", b: "Nero" };
@@ -74,7 +75,8 @@ function ricorda(id, dati) {
   const ids = Object.keys(a).sort((x, y) => a[y].t - a[x].t).slice(0, 10);
   store.set("gioca.online", Object.fromEntries(ids.map((k) => [k, a[k]])));
 }
-const nomeSalvato = () => store.get("gioca.nomeOnline", "");
+/* il nome che vede l'amico è quello scelto nel Profilo (Saverio 03/12: niente campo a parte in Gioca) */
+const nomeSalvato = () => String(store.get("profilo.nome", "") || "").trim().slice(0, 20);
 
 /* ---------- stato dello schermo ---------- */
 let el = null, vivo = false, gen = 0, G = null;
@@ -96,17 +98,15 @@ export function htmlSfida(TEMPI, aperto = false) {
   const tm = TEMPI.some((x) => x.v === tempo) ? tempo : "10+0";
   return `<details class="panel" id="amico"${aperto ? " open" : ""}>
     <summary>Gioca online con un amico</summary>
-    <div class="etich">Il tuo nome</div>
-    <input type="text" id="a-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
     <div class="etich">Il tuo colore</div>
     <div class="riga" id="a-col">${[["r", "A caso"], ["w", "Bianco"], ["b", "Nero"]].map(([v, n]) => `<button class="chip${v === "r" ? " on" : ""}" data-v="${v}">${n}</button>`).join("")}</div>
     <div class="etich">Tempo</div>
     ${scelta("a-tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), tm)}
     <p class="errore-msg" id="a-err" role="alert"></p>
+    <div class="actions"><button class="btn pri" id="a-crea">Crea la partita</button></div>
     <div class="etich"><label for="a-cod">Hai ricevuto un codice?</label></div>
     <div class="riga a-codice"><input type="text" id="a-cod" maxlength="12" placeholder="es. F4AB ENMJ" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="btn" id="a-entra">Entra</button></div>
     <p class="errore-msg" id="a-cerr" role="alert"></p>
-    <div class="actions"><button class="btn pri" id="a-crea">Crea la partita</button></div>
     <div id="a-sospese"></div>
   </details>`;
 }
@@ -131,9 +131,9 @@ export function attivaSfida(root, TEMPI) {
   q("#a-cod")?.addEventListener("keydown", (e) => { if (e.key === "Enter") entraCodice(); });
   q("#a-crea")?.addEventListener("click", async () => {
     const btn = q("#a-crea"), err = q("#a-err"); err.textContent = "";
-    const nome = q("#a-nome").value.trim().slice(0, 20);
+    const nome = nomeSalvato();
     const tv = q("#a-tempo").dataset.v, tm = TEMPI.find((x) => x.v === tv) || TEMPI[0];
-    store.set("gioca.nomeOnline", nome); store.set("gioca.tempoAmico", tm.v);
+    store.set("gioca.tempoAmico", tm.v);
     btn.disabled = true; btn.textContent = "Creo la partita…";
     try {
       const tok = nuovoToken();
@@ -185,14 +185,12 @@ function schermataEntra(id, st, dep, mio) {
     <div class="panel" style="max-width:520px">
       <p><b>${esc(sfidante)}</b> ti sfida a scacchi.</p>
       <p class="nota">Giocherai con il <b>${NOME_COL[io]}</b> · ${esc(tempo)}${st.fen ? " · da una posizione scelta" : ""}.</p>
-      <div class="etich">Il tuo nome</div>
-      <input type="text" id="e-nome" maxlength="20" placeholder="come ti vedrà il tuo amico" autocomplete="off" value="${esc(nomeSalvato())}">
       <p class="errore-msg" id="e-err" role="alert"></p>
       <div class="actions"><button class="btn pri" id="e-via">Entra nella partita</button></div>
     </div></div>`;
   $("#indietro").onclick = dep.indietro;
   $("#e-via").onclick = async () => {
-    const nome = $("#e-nome").value.trim().slice(0, 20); store.set("gioca.nomeOnline", nome);
+    const nome = nomeSalvato();
     const b = $("#e-via"); b.disabled = true;
     try {
       const tok = nuovoToken();
@@ -330,6 +328,8 @@ function disegnaOrologi(S) {
   const n = $("#ck-opp .cn");
   if (n) n.innerHTML = `<span class="pres ${st.presenti[altro] ? "si" : "no"}" title="${st.presenti[altro] ? "connesso" : "non connesso"}"></span>${esc(S.st.nomi[altro] || "In attesa dell'amico…")}`;
   const m = $("#ck-me .cn"); if (m) m.textContent = S.st.nomi[mio] ? `Tu · ${S.st.nomi[mio]}` : "Tu";
+  mettiAvatar($("#ck-opp"), { tipo: "iniziale", nome: S.st.nomi[altro] || "?" });
+  mettiAvatar($("#ck-me"), { tipo: "tu", nome: "Tu" });
   // bandierina: si chiede subito al server, che ha l'ultima parola
   if (st.minuti && st.orologio && !st.ris && restante(S, st.turno) <= 0 && Date.now() - S.ultimaForzatura > 1500) { S.ultimaForzatura = Date.now(); sonda(S, 0); }
 }

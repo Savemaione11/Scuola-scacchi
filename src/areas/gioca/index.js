@@ -14,6 +14,8 @@ import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, cla
 import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { prendiPgn } from "../../core/pgnarrivo.js";
+import { mettiAvatar, chiE } from "../../core/avatar.js";
+import { ritratto } from "../../core/personaggi.js";
 import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile, vociPgn, legaPgn, orologiDi } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
@@ -34,18 +36,18 @@ const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const LIVELLI = [1100, 1300, 1500, 1700, 1900];
 // Livelli con gli stessi nomi del percorso della Scuola. «Debole» = Stockfish a bassa profondità con errori umani.
 const AVVERSARI = [
-  { id: "deb-400", elo: 400, nome: "Il primo giorno", gruppo: "Principiante", d: "Muove quasi a caso: lascia pezzi in presa e non vede i matti. Per chi ha appena imparato le regole.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
-  { id: "deb-600", elo: 600, nome: "Sa muovere i pezzi", gruppo: "Principiante", d: "Prende i pezzi che trova in presa, ma si dimentica di difendere i suoi.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
-  { id: "deb-800", elo: 800, nome: "Apprendista", gruppo: "Apprendista", d: "Vede le minacce di una mossa, non di due. Cade nelle forchette.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
-  { id: "deb-1000", elo: 1000, nome: "Allievo", gruppo: "Allievo", d: "Gioca decentemente, ma ogni tanto regala un pezzo.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
-  { id: "maia-1100", elo: 1100, nome: "Maia", gruppo: "Giocatore di circolo", d: "Gioca come una persona da circa 1100: attacca, ma lascia pezzi in presa." },
-  { id: "maia-1300", elo: 1300, nome: "Maia", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nelle trappole." },
-  { id: "maia-1500", elo: 1500, nome: "Maia", gruppo: "Intermedio", d: "Tattica discreta, qualche svista nei finali." },
-  { id: "maia-1700", elo: 1700, nome: "Maia", gruppo: "Intermedio", d: "Giocatore solido: pochi regali." },
-  { id: "maia-1900", elo: 1900, nome: "Maia", gruppo: "Avanzato", d: "Forte giocatore di club: sbaglia di rado." },
-  { id: "sf-2200", elo: 2200, nome: "Stockfish", gruppo: "Esperto", d: "Il motore con forza limitata: a volte gioca mosse che nessuna persona farebbe." },
-  { id: "sf-2800", elo: 2800, nome: "Stockfish", gruppo: "Esperto", d: "Livello da grande maestro." },
-  { id: "sf-max", elo: 3300, nome: "Stockfish al massimo", gruppo: "Esperto", d: "Non perdona nulla." },
+  { id: "deb-400", elo: 400, nome: "Il primo giorno", gruppo: "Principiante", d: "Ha appena scoperto come muove il cavallo.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
+  { id: "deb-600", elo: 600, nome: "Sa muovere i pezzi", gruppo: "Principiante", d: "Mangia tutto quello che trova. Tutto.", debole: { profondita: 1, rosa: 12, T: 400, svista: 0.18 } },
+  { id: "deb-800", elo: 800, nome: "Apprendista", gruppo: "Apprendista", d: "Occhio alle forchette: ci casca sempre.", debole: { profondita: 2, rosa: 10, T: 250, svista: 0.08 } },
+  { id: "deb-1000", elo: 1000, nome: "Allievo", gruppo: "Allievo", d: "Gioca bene, ma ogni tanto regala un pezzo.", debole: { profondita: 3, rosa: 8, T: 160, svista: 0.03 } },
+  { id: "maia-1100", elo: 1100, nome: "Maia grintosa", gruppo: "Giocatore di circolo", d: "Attacca a testa bassa, difende poco." },
+  { id: "maia-1300", elo: 1300, nome: "Maia curiosa", gruppo: "Giocatore di circolo", d: "Conosce i principi, cade nei tranelli." },
+  { id: "maia-1500", elo: 1500, nome: "Maia studiosa", gruppo: "Intermedio", d: "Brava in tattica, distratta nei finali." },
+  { id: "maia-1700", elo: 1700, nome: "Maia paziente", gruppo: "Intermedio", d: "Solida e paziente: regali, pochi." },
+  { id: "maia-1900", elo: 1900, nome: "Maia laureata", gruppo: "Avanzato", d: "Forte di club: per batterla serve sudare." },
+  { id: "sf-2200", elo: 2200, nome: "Stockfish veloce", gruppo: "Esperto", d: "Nuota veloce e gioca mosse da computer." },
+  { id: "sf-2800", elo: 2800, nome: "Stockfish reale", gruppo: "Esperto", d: "Il re dell'acquario: forza da gran maestro." },
+  { id: "sf-max", elo: 3300, nome: "Stockfish al massimo", gruppo: "Esperto", d: "Non perdona niente. Buona fortuna." },
 ];
 // Cadenze di gioco: minuti per giocatore + secondi di incremento a ogni mossa.
 const TEMPI = [
@@ -170,7 +172,7 @@ function menu(rich = null) {
         <div class="etich">Tempo</div>
         ${scelta("tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), sc.tempo)}
         <div class="etich">Avversario</div>
-        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: `${a.nome} · ~${a.elo}`, d: a.d, gruppo: a.gruppo })), sc.opp)}
+        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: a.nome, d: a.d, gruppo: a.gruppo, ico: ritratto(a.id) })), sc.opp)}
         <p class="nota" id="oppd"></p>
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
@@ -579,14 +581,14 @@ async function nuovaPartita(sc, ripresa = null) {
   const t = ++token;
   const colore = sc.colore === "r" ? (Math.random() < 0.5 ? "w" : "b") : sc.colore;
   const base = AVVERSARI.find((a) => a.id === sc.opp);
-  const opp = { ...base, nome: /^(Maia|Stockfish)$/.test(base.nome) ? `${base.nome} ${base.elo}` : base.nome };
+  const opp = { ...base };
   const liv = opp.id.startsWith("maia-") ? +opp.id.slice(5) : null;
   store.set("gioca.avversario", opp.id);
   if (liv) store.set("gioca.livello", liv);
   const inizio = sc.partenza === "inizio" ? START : sc.fen || START;
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
-  layoutPartita(`Contro ${esc(opp.nome)}`, true, "gtel");
+  layoutPartita("", true, "gtel");   // il nome dell'avversario è già nel suo riquadro
   passo("#gioca/partita");
   const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", false), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: tablebaseAccesa(), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i class="pal pal-${tt === "w" ? "w" : "b"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });
@@ -600,6 +602,8 @@ async function nuovaPartita(sc, ripresa = null) {
   }
   board.premoveColor = store.get("gioca.premove", true) ? colore : null;
   $("#ck-opp .cn").textContent = opp.nome;
+  mettiAvatar($("#ck-opp"), { tipo: "bot", nome: opp.nome, bot: opp.id });
+  mettiAvatar($("#ck-me"), { tipo: "tu", nome: "Tu" });
   avviaOrologio(G, t);
   $("#indietro").onclick = () => { if (!G.finita) salvaCorso(G); indietroPasso(menu); };   // la partita resta salvata: dal menu si riprende
   board.onMove = (f, to, mv) => muoviUtente(G, f, to, t, mv);
@@ -1016,7 +1020,8 @@ async function apriRevisione(partita, sostituisci = false) {
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
   R.board = board; R.orologi = oroRev?.some(Number.isFinite) ? oroRev : null;
-  { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = orient === "w" ? partita.nero : partita.bianco; if (giu) giu.textContent = orient === "w" ? partita.bianco : partita.nero; }
+  { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = orient === "w" ? partita.nero : partita.bianco; if (giu) giu.textContent = orient === "w" ? partita.bianco : partita.nero;
+    mettiAvatar($("#ck-opp"), chiE(partita, orient === "w" ? "b" : "w", AVVERSARI)); mettiAvatar($("#ck-me"), chiE(partita, orient, AVVERSARI)); }
   $("#eb").hidden = false;
   board.onMove = (f, to, mv) => provaMossa(R, f, to, t, mv);
   getMotore().avvia().catch(() => {});
