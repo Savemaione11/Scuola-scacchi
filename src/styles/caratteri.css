@@ -45,3 +45,6 @@ html body #app .riga button.chip{font-weight:700}
 }
 /* Pieghe chiuse (details): niente spazio sotto il titolo, così la scritta sta al centro del riquadro */
 html body #app details:not([open]){row-gap:0!important}
+/* Scuola, testata dei capitoli (Saverio 03/12): «Capitolo N» grande come un titolo di riquadro, il nome del capitolo piccolo sotto/accanto */
+html body #app .pc-h .pc-tt>small{font-size:var(--c-riq)!important;line-height:1.25;color:var(--fg)}
+html body #app .pc-h .pc-tt>h3{font-size:calc(13px*var(--k))!important;line-height:1.3;color:var(--muted)}
