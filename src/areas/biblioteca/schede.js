@@ -5,6 +5,7 @@ import {trovaSezione,epocaDi} from "./sezioni.js";
 import {trovaPartita} from "./partite.js";
 import {studiato,salvato} from "./dati.js";
 import {miniatura,anima,pigro} from "./mini.js";
+import {Z} from "../../core/scala.js";
 
 export const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -40,9 +41,9 @@ export function animaSchede(radice,D,pulisci){
     pop.style.setProperty("--sc",getComputedStyle(c).getPropertyValue("--sc"));
     pop.innerHTML=`${p?`<div class="bk-pb"></div>`:""}<div class="bk-pt">${testo}</div>`;
     if(p)ferma=anima(pop.querySelector(".bk-pb"),p);
-    const r=c.getBoundingClientRect(),W=Math.min(360,innerWidth-24);pop.style.width=W+"px";pop.classList.add("on");
-    const H=pop.offsetHeight,x=r.right+12+W<innerWidth?r.right+12:r.left-12-W>0?r.left-12-W:Math.max(12,r.left+(r.width-W)/2);
-    const y=Math.min(Math.max(12,r.top+(r.height-H)/2),innerHeight-H-12);pop.style.left=x+"px";pop.style.top=y+"px";
+    const z=Z(),q=c.getBoundingClientRect(),r={left:q.left/z,right:q.right/z,top:q.top/z,height:q.height/z},iw=innerWidth/z,ih=innerHeight/z,W=Math.min(360,iw-24);pop.style.width=W+"px";pop.classList.add("on");
+    const H=pop.offsetHeight,x=r.right+12+W<iw?r.right+12:r.left-12-W>0?r.left-12-W:Math.max(12,r.left+(r.width-W)/2);
+    const y=Math.min(Math.max(12,r.top+(r.height-H)/2),ih-H-12);pop.style.left=x+"px";pop.style.top=y+"px";
   };
   const su=e=>{const c=e.target.closest?.(".bk-card");if(!c||c===card)return;chiudi();card=c;t=setTimeout(()=>apri(c),380)};
   const via=e=>{const c=e.target.closest?.(".bk-card");if(c&&!c.contains(e.relatedTarget))chiudi()};

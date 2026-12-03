@@ -17,6 +17,7 @@ import {partiteGiocate} from "../gioca/api.js";
 import {testFatto,puzzleDelGiorno as caricaGiorno} from "../allenamento/api.js";
 import {apriGiorno,statoGiorno,seguiGiorno,turnoHtml} from "../allenamento/giorno.js";
 import {pianoPersonale,segnaPasso} from "./piano.js";
+import {Z} from "../../core/scala.js";
 
 const oggi=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -124,14 +125,13 @@ function pianoHtml(){
 const MINUTI=[10,15,20,30,45,60,90,120];
 const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+" minuti"}));
 export function unmount(){vivo=false}
-/* PC: la pagina è disegnata per 1280x720; sugli schermi più grandi cresce tutta insieme (testo, scacchiera, tasti)
-   invece di lasciare vuoto sotto o allargare le righe. --og-h = altezza utile in px "disegnati". */
+/* PC: tutta l'app cresce insieme con la finestra (core/scala.js); qui solo le misure per la scacchiera del puzzle,
+   in px «disegnati»: --og-h = altezza della finestra, --og-w = larghezza della pagina. */
 function scalaOggi(og){
   const fai=()=>{
     if(!og.isConnected){removeEventListener("resize",fai);return}
-    if(innerWidth<901){og.style.zoom="";og.style.removeProperty("--og-h");og.style.removeProperty("--og-w");return}
-    let z=Math.max(1,Math.min(1.4,innerHeight/720,(innerWidth-104)/1176));if(z<1.02)z=1;
-    og.style.zoom=z>1?String(z):"";
+    if(innerWidth<901){og.style.removeProperty("--og-h");og.style.removeProperty("--og-w");return}
+    const z=Z();
     og.style.setProperty("--og-h",Math.round(innerHeight/z)+"px");
     og.style.setProperty("--og-w",Math.round(og.getBoundingClientRect().width/z)+"px");
   };

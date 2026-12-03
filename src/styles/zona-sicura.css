@@ -11,12 +11,12 @@
   /* elementi che restano attaccati in alto: si fermano sotto la striscia */
   .ap-top{top:env(safe-area-inset-top,0px)}
   /* pagine che riempiono esattamente lo schermo: tolgono anche la zona alta, così restano in una schermata */
-  .lesson.pz{--pzb:min(100vw,max(240px,calc(100dvh - 262px - env(safe-area-inset-top,0px))))}
+  .lesson.pz{--pzb:min(calc(var(--vw1)*100),max(240px,calc(calc(var(--vh1)*100) - 262px - env(safe-area-inset-top,0px))))}
 }
 @media (max-width:900px){
   /* benvenuto a tutto schermo: la scheda non sale sotto l'ora sugli schermi bassi */
   .bv{padding-top:max(16px,env(safe-area-inset-top,0px))}
 }
 @media (max-width:640px){
-  html body .content>.og{min-height:calc(100dvh - 92px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}
+  html body .content>.og{min-height:calc(calc(var(--vh1)*100) - 92px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}
 }

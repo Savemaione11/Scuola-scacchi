@@ -86,7 +86,7 @@
 /* barra in alto della scheda: «Indietro» a sinistra, titolo al centro */
 .ap-barra{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-3)}
 .ap-barra .back{justify-self:start}
-.ap-mtit{text-align:center;font-size:var(--fs-xl);margin:0;max-width:60vw}
+.ap-mtit{text-align:center;font-size:var(--fs-xl);margin:0;max-width:calc(var(--vw1)*60)}
 @media (max-width:860px){.ap-barra{grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2)}.ap-barra span{display:none}.ap-mtit{font-size:var(--fs-l);max-width:none;text-align:center}}
 
 /* Scopri: scelta del colore, due sezioni separate */
@@ -102,7 +102,7 @@
 
 /* Menu a comparsa, accordion e controlli semplificati */
 .ap-host{position:relative;display:inline-flex}
-.ap-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:220px;max-width:min(320px,86vw);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:6px;box-shadow:var(--ombra-2);display:grid}
+.ap-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:220px;max-width:min(320px,calc(var(--vw1)*86));background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:6px;box-shadow:var(--ombra-2);display:grid}
 .ap-menu.sx{left:auto;right:0}
 .ap-menu.su{top:auto;bottom:calc(100% + 6px)}
 .ap-menu button,.ap-menu a{display:block;text-align:left;border:0;background:none;color:var(--fg);padding:11px 12px;min-height:var(--tap);border-radius:var(--r-sm);font:inherit;font-size:var(--fs-s);text-decoration:none;cursor:pointer}
@@ -147,7 +147,7 @@ a.ap-var{text-decoration:none}
 .ap-tabs2 button.on{background:var(--accent-pieno);border-color:var(--accent);color:var(--accent-fg)}
 .ap-tp{padding-top:10px}
 .ap-tp[hidden]{display:none}
-@media (min-width:901px){.ap-scheda{--bd:min(600px,max(300px,calc(100dvh - var(--lt,150px) - 24px - 64px - 56px)))}
+@media (min-width:901px){.ap-scheda{--bd:min(600px,max(300px,calc(calc(var(--vh1)*100) - var(--lt,150px) - 24px - 64px - 56px)))}
   .ap-scheda .ap-riga2{max-width:var(--bd)}}
 @media (max-width:860px){.ap-top{position:static}}
 

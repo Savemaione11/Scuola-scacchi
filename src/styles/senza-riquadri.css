@@ -106,7 +106,7 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
 @media (min-width:901px){
   /* 26px sopra (spazio della pagina) e 30px sotto: l'ultima riga di riquadri non tocca il bordo */
   /* solo quando ci sono i punti deboli: senza, la parte alta resta della sua misura (niente righe sparse) */
-  html body .og:has(>.og-pp){min-height:calc(100dvh - 56px);box-sizing:border-box}
+  html body .og:has(>.og-pp){min-height:calc(calc(var(--vh1)*100) - 56px);box-sizing:border-box}
   html body .og:has(>.og-pp)>.og-griglia{flex:3 1 auto}
   /* il piano arriva in fondo alla colonna, alla stessa altezza del puzzle accanto */
   html body .og-piano{flex:1 1 auto}
@@ -131,7 +131,7 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
    Se lo schermo è troppo basso (320x568) la pagina scorre invece di tagliare. */
 @media (max-width:640px){
   html body .content>.og{display:flex;flex-direction:column;gap:8px!important;box-sizing:border-box;
-    min-height:calc(100dvh - 92px - env(safe-area-inset-bottom,0px))}
+    min-height:calc(calc(var(--vh1)*100) - 92px - env(safe-area-inset-bottom,0px))}
   html body .og>.og-griglia,html body .og-griglia>.og-col{display:contents}
   html body .og-ora,html body .og-piano,html body .og-puz,html body .og-pp{margin:0!important}
   /* testata: la stessa delle altre pagine (titolo nello stesso punto), solo meno spazio sotto */
@@ -151,7 +151,7 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
   html body .og-lista b{font-size:15px}
   html body .og-lista .og-min{font-size:13px}
   /* puzzle del giorno: scacchiera a sinistra alta quanto lo spazio rimasto, titolo e tasto a destra */
-  html body .og-puz{flex:1 1 0;min-height:134px;max-height:calc((100vw - 62px)*.5 + 22px);box-sizing:border-box;container-type:size!important;contain:size layout!important;overflow:hidden!important;
+  html body .og-puz{flex:1 1 0;min-height:134px;max-height:calc((calc(var(--vw1)*100) - 62px)*.5 + 22px);box-sizing:border-box;container-type:size!important;contain:size layout!important;overflow:hidden!important;
     display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4px 14px!important;padding:10px 14px!important}
   html body .og-puz>.og-pzc{display:contents}
   html body .og-puz>.og-pzh{grid-column:2;grid-row:1;min-height:0!important;padding:0!important;border:0!important}
@@ -181,7 +181,7 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
    titolo e tasto; quello che avanza ancora si divide fra il piano di oggi e i punti deboli, le cui righe si allargano
    (come su PC), così in fondo non resta vuoto e la pagina non scorre. */
 @media (max-width:640px){
-  html body .og-puz{flex:50 1 0;max-height:calc(max((100vw - 62px)*.5,100vw - 62px - 150px) + 22px)}
+  html body .og-puz{flex:50 1 0;max-height:calc(max((calc(var(--vw1)*100) - 62px)*.5,calc(var(--vw1)*100) - 62px - 150px) + 22px)}
   html body .og-puz .og-pzb{width:min(100cqh,max(50cqw,100cqw - 150px))!important}
   html body .og-piano,html body .og-pp{flex:1 1 auto;display:flex!important;flex-direction:column}
   html body .og-lista,html body .og-pp-g,html body .og-pp-c,html body .og-pp .og-pp-l{flex:1 1 auto}
@@ -193,7 +193,7 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
      larga quanto il riquadro se l'altezza lo permette (sui telefoni stretti resta la scacchiera accanto al testo) */
 }
 @media (min-width:341px) and (max-width:640px){
-  html body .og:not(:has(>.og-pp)) .og-puz{max-height:calc(100vw - 62px + 88px);grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr);column-gap:10px!important}
+  html body .og:not(:has(>.og-pp)) .og-puz{max-height:calc(calc(var(--vw1)*100) - 62px + 88px);grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr);column-gap:10px!important}
   html body .og:not(:has(>.og-pp)) .og-puz .og-pzt{display:contents}
   html body .og:not(:has(>.og-pp)) .og-puz>.og-pzh{grid-column:1/4;grid-row:1;align-self:center}
   html body .og:not(:has(>.og-pp)) .og-puz .og-pzt .btn{grid-column:4;grid-row:1;margin:0!important;align-self:center}
@@ -222,10 +222,10 @@ html body .og-piano,html body .og-puz{border-radius:10px!important}
   html body .og-piano .og-lista a,html body .og-piano .og-lista li:first-child a{min-height:32px;padding:0!important;box-sizing:border-box}
   html body .og-pp{flex:2 1 auto;gap:12px!important}
   html body .og-pp-c{padding:16px 20px 12px!important;gap:6px!important}
-  html body .og-pp-c h3{font-size:clamp(19px,2.2dvh,23px)!important;line-height:1.25}
+  html body .og-pp-c h3{font-size:clamp(19px,calc(var(--vh1)*2.2),23px)!important;line-height:1.25}
   html body .og-pp-l a{padding:6px 0!important}
-  html body .og-pp-l a b{font-size:clamp(16.5px,1.8dvh,19px)}
-  html body .og-pp-l .og-min{font-size:clamp(14.5px,1.5dvh,16px)}
+  html body .og-pp-l a b{font-size:clamp(16.5px,calc(var(--vh1)*1.8),19px)}
+  html body .og-pp-l .og-min{font-size:clamp(14.5px,calc(var(--vh1)*1.5),16px)}
 }
 /* ---------- Gioca sul telefono: Offline / Online in alto, sotto solo la voce scelta (02/12) ----------
    Sopra 860px restano le due colonne affiancate e il selettore non c'è. */

@@ -12,7 +12,7 @@ html.pzg-aperta{overflow:hidden}
 .pzg-corpo [data-next]{display:flex;flex-wrap:wrap;gap:8px}
 /* su PC la scacchiera prende l'altezza della finestra, meno la testata e i margini */
 @media (min-width:901px){
-  .pzg-fin .lesson{--bd:min(680px,max(320px,calc(100dvh - 48px - 65px - 44px - 52px)))}
+  .pzg-fin .lesson{--bd:min(680px,max(320px,calc(calc(var(--vh1)*100) - 48px - 65px - 44px - 52px)))}
   .pzg-fin .lesson>:last-child{max-height:calc(var(--bd) + 52px)}
 }
 @media (max-width:900px){
@@ -41,6 +41,6 @@ html.pzg-aperta{overflow:hidden}
 .pzg-sp{margin:0;line-height:1.5}
 /* telefono: scacchiera, frecce, soluzione e spiegazione in una schermata senza scorrere */
 @media (max-width:900px){
-  html body .lesson.pz.pzg-mostra{--pzb:min(100vw,calc(100dvh - 310px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
+  html body .lesson.pz.pzg-mostra{--pzb:min(calc(var(--vw1)*100),calc(calc(var(--vh1)*100) - 310px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
   .pzg-mostra .pzg-sol{margin-bottom:8px}
 }
