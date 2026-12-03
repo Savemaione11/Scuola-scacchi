@@ -9,7 +9,11 @@
    Risposta:  { rev, voci: [[chiave, valore|null, ora], ...] }  (le voci cambiate dopo «dopo»)
    Eliminazione: POST /sinc { id, elimina: true }
 
-   Partite online con link (stesso Worker, stesso database): POST /partita { az, ... }, vedi più sotto. */
+   Partite online con link (stesso Worker, stesso database): POST /partita { az, ... }, vedi più sotto.
+
+   Su Cloudflare si incolla server/sinc-worker-da-incollare.js: è questo file con dentro chess.js
+   (lo prepara «npm run worker»). */
+import { Chess } from "chess.js";
 
 const ORIGINI = [
   "https://savemaione11.github.io",
@@ -47,10 +51,26 @@ function intestazioni(req) {
 const risposta = (req, corpo, stato = 200) =>
   new Response(JSON.stringify(corpo), { status: stato, headers: { ...intestazioni(req), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 
+/* Freno contro chi tempesta il server di richieste (il piano gratuito ne concede 100.000 al giorno a tutti insieme).
+   Conta in memoria, per indirizzo e per minuto: niente scritture nel database. Una partita online ne fa ~40 al minuto
+   per giocatore, quindi il limite resta lontano dall'uso normale anche con più persone dalla stessa rete di casa. */
+const MAX_AL_MINUTO = 300;
+const conti = new Map();
+function troppe(req) {
+  const ip = req.headers.get("CF-Connecting-IP") || "";
+  if (!ip) return false;
+  const min = Math.floor(Date.now() / 60_000);
+  if (conti.size > 5000) for (const [k, v] of conti) if (v.min !== min) conti.delete(k);
+  const c = conti.get(ip);
+  if (!c || c.min !== min) { conti.set(ip, { min, n: 1 }); return false; }
+  return ++c.n > MAX_AL_MINUTO;
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: intestazioni(req) });
+    if (troppe(req)) return risposta(req, { errore: "troppe richieste, riprova tra un minuto" }, 429);
     if (url.pathname === "/" && req.method === "GET") return risposta(req, { ok: true, servizio: "scuola-scacchi-sinc" });
     if (url.pathname === "/partita" && req.method === "POST") return partita(req, env);
     if (url.pathname !== "/sinc" || req.method !== "POST") return risposta(req, { errore: "non trovato" }, 404);
@@ -73,14 +93,15 @@ export default {
     const dopo = Number.isInteger(b.dopo) && b.dopo >= 0 ? b.dopo : 0;
     const voci = Array.isArray(b.voci) ? b.voci : [];
     if (voci.length > MAX_VOCI) return risposta(req, { errore: "troppe voci in una volta" }, 413);
-    const valide = [];
+    const valide = [], scartate = [];
     for (const x of voci) {
-      if (!Array.isArray(x) || x.length !== 3) continue;
-      const [k, v, t] = x;
+      if (!Array.isArray(x) || (x.length !== 3 && x.length !== 4)) continue;
+      const [k, v, t, base] = x;
       if (typeof k !== "string" || !CHIAVE.test(k)) continue;
-      if (v !== null && (typeof v !== "string" || v.length > MAX_VOCE)) continue;
+      if (v !== null && (typeof v !== "string" || v.length > MAX_VOCE)) { scartate.push(k); continue; }   // troppo grande: lo si dice al dispositivo
       if (!Number.isFinite(t) || t < 1) continue;
-      valide.push([k, v, Math.min(Math.floor(t), ora + 60_000)]);   // niente orologi nel futuro
+      // base = ora della versione del server da cui il dispositivo è partito: se nel frattempo è cambiata, non si sovrascrive
+      valide.push([k, v, Math.min(Math.floor(t), ora + 60_000), Number.isInteger(base) && base >= 0 ? base : null]);   // niente orologi nel futuro
     }
 
     if (valide.length) {
@@ -91,11 +112,12 @@ export default {
       const passi = [
         db.prepare("INSERT INTO conti (id, rev, creato, visto) VALUES (?, 1, ?, ?) ON CONFLICT(id) DO UPDATE SET rev = rev + 1, visto = excluded.visto").bind(id, ora, ora),
       ];
-      for (const [k, v, t] of valide) {
+      for (const [k, v, t, base] of valide) {
         passi.push(db.prepare(
           "INSERT INTO voci (id, k, v, t, rev) VALUES (?1, ?2, ?3, ?4, (SELECT rev FROM conti WHERE id = ?1)) " +
-          "ON CONFLICT(id, k) DO UPDATE SET v = excluded.v, t = excluded.t, rev = excluded.rev WHERE excluded.t > voci.t"
-        ).bind(id, k, v, t));
+          "ON CONFLICT(id, k) DO UPDATE SET v = excluded.v, t = excluded.t, rev = excluded.rev " +
+          "WHERE (?5 IS NULL AND excluded.t > voci.t) OR (?5 IS NOT NULL AND voci.t = ?5 AND excluded.t <> voci.t)"
+        ).bind(id, k, v, t, base));
       }
       await db.batch(passi);
     } else {
@@ -108,7 +130,7 @@ export default {
       db.prepare("SELECT k, v, t FROM voci WHERE id = ?1 AND (rev > ?2 OR k IN (SELECT value FROM json_each(?3)))").bind(id, dopo, JSON.stringify(valide.map((x) => x[0]))),
     ]);
     const rev = conto.results.length ? conto.results[0].rev : 0;
-    return risposta(req, { rev, voci: cambiate.results.map((r) => [r.k, r.v, r.t]) });
+    return risposta(req, { rev, voci: cambiate.results.map((r) => [r.k, r.v, r.t]), ...(scartate.length ? { scartate } : {}) });
   },
 };
 
@@ -132,7 +154,21 @@ const MAX_PLY = 800;
 const SCADENZA_GIORNI = 14;
 const PRESENZA_MS = 25_000;       // «connesso» se il suo browser ha chiamato negli ultimi 25 s
 const AGGIORNA_PRESENZA_MS = 10_000;
-const MOTIVI_FINE = new Set(["matto", "stallo", "materiale", "ripetizione", "cinquanta"]);
+/* Le regole le controlla il server con chess.js: una mossa illegale si rifiuta e la fine (matto, stallo,
+   materiale, 50 mosse) la decide lui. La triplice ripetizione si verifica rigiocando la partita, solo quando
+   il browser la segnala (per non consumare tempo di calcolo a ogni mossa). */
+function fenGiocabile(fen) {
+  const g = new Chess();
+  if (!g.validate_fen(fen).valid || !g.load(fen)) return false;
+  const pezzi = fen.split(" ")[0], righe = pezzi.split("/");
+  if (/[pP]/.test(righe[0] + righe[7])) return false;
+  return (pezzi.match(/K/g) || []).length === 1 && (pezzi.match(/k/g) || []).length === 1 && !g.game_over();
+}
+function partitaDa(r, mosse) {
+  const g = new Chess(r.fen || undefined);
+  for (const u of mosse) if (!g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || "q" })) return null;
+  return g;
+}
 
 let prontoPartite = false;
 async function preparaPartite(db) {
@@ -148,6 +184,8 @@ async function preparaPartite(db) {
   // colonna aggiunta dopo: decimi di secondo spesi per ogni semimossa (misurati dall'orologio del server).
   // Sui database creati prima l'ALTER la aggiunge; se c'è già dà errore e va bene così.
   try { await db.prepare("ALTER TABLE partite ADD COLUMN tempi TEXT NOT NULL DEFAULT ''").run(); } catch (e) { /* già presente */ }
+  // posizione dopo l'ultima mossa (FEN): il server controlla ogni mossa da qui senza rigiocare tutta la partita
+  try { await db.prepare("ALTER TABLE partite ADD COLUMN pos TEXT").run(); } catch (e) { /* già presente */ }
   prontoPartite = true;
 }
 
@@ -199,8 +237,8 @@ function controllaTempo(r, ora) {
 
 async function salva(db, r) {
   await db.prepare(
-    "UPDATE partite SET agg=?, tok_w=?, tok_b=?, nome_w=?, nome_b=?, visto_w=?, visto_b=?, mosse=?, tempi=?, ms_w=?, ms_b=?, ts=?, patta=?, ris=?, motivo=?, rev=? WHERE id=?"
-  ).bind(r.agg, r.tok_w, r.tok_b, r.nome_w, r.nome_b, r.visto_w, r.visto_b, r.mosse, r.tempi || "", r.ms_w, r.ms_b, r.ts, r.patta, r.ris, r.motivo, r.rev, r.id).run();
+    "UPDATE partite SET agg=?, tok_w=?, tok_b=?, nome_w=?, nome_b=?, visto_w=?, visto_b=?, mosse=?, tempi=?, pos=?, ms_w=?, ms_b=?, ts=?, patta=?, ris=?, motivo=?, rev=? WHERE id=?"
+  ).bind(r.agg, r.tok_w, r.tok_b, r.nome_w, r.nome_b, r.visto_w, r.visto_b, r.mosse, r.tempi || "", r.pos || null, r.ms_w, r.ms_b, r.ts, r.patta, r.ris, r.motivo, r.rev, r.id).run();
 }
 
 async function partita(req, env) {
@@ -218,7 +256,7 @@ async function partita(req, env) {
     if (!tok) return risposta(req, { errore: "codice non valido" }, 400);
     const minuti = Number.isInteger(b.minuti) && b.minuti >= 0 && b.minuti <= 180 ? b.minuti : 0;
     const inc = Number.isInteger(b.inc) && b.inc >= 0 && b.inc <= 60 ? b.inc : 0;
-    const fen = typeof b.fen === "string" && FEN.test(b.fen) ? b.fen : null;
+    const fen = typeof b.fen === "string" && FEN.test(b.fen) && fenGiocabile(b.fen) ? b.fen : null;
     const colore = b.colore === "b" ? "b" : b.colore === "w" ? "w" : crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? "w" : "b";
     await db.prepare("DELETE FROM partite WHERE agg < ?").bind(ora - SCADENZA_GIORNI * 86_400_000).run();
     for (let i = 0; i < 5; i++) {
@@ -263,6 +301,11 @@ async function partita(req, env) {
     if (r.ris || !completa(r) || mosse.length >= MAX_PLY) return risposta(req, { ...vista(r, tu, ora), rifiutata: true });
     // «n» = quante mosse aveva la partita secondo chi muove: evita doppioni e mosse fuori turno
     if (b.n !== mosse.length || chiMuove(r, mosse.length) !== tu || typeof b.uci !== "string" || !UCI.test(b.uci)) return risposta(req, { ...vista(r, tu, ora), rifiutata: true });
+    // la mossa deve essere legale nella posizione attuale
+    const g = r.pos ? new Chess(r.pos) : partitaDa(r, mosse);
+    const fatta = g && g.move({ from: b.uci.slice(0, 2), to: b.uci.slice(2, 4), promotion: b.uci[4] || "q" });
+    if (!fatta || (fatta.promotion && b.uci.length === 4) || (!fatta.promotion && b.uci.length === 5)) return risposta(req, { ...vista(r, tu, ora), rifiutata: true });
+    r.pos = g.fen();
     if (r.minuti && mosse.length >= 2) r["ms_" + tu] -= ora - r.ts;
     // tempo speso: dall'ultima mossa (o dall'inizio della partita) a questa, con l'ora del server
     const tempi = listaTempi(r);
@@ -272,9 +315,11 @@ async function partita(req, env) {
     mosse.push(b.uci); r.mosse = mosse.join(" "); r.tempi = tempi.join(" ");
     if (r.minuti && mosse.length > 2) r["ms_" + tu] += r.inc * 1000;
     if (r.minuti && r["ms_" + tu] <= 0) { r["ms_" + tu] = 0; r.ris = tu === "w" ? "0-1" : "1-0"; r.motivo = "tempo"; }
-    else if (b.fine && typeof b.fine === "object" && MOTIVI_FINE.has(b.fine.motivo)) {
-      r.motivo = b.fine.motivo;
-      r.ris = b.fine.motivo === "matto" ? (tu === "w" ? "1-0" : "0-1") : "1/2-1/2";
+    else {
+      let motivo = g.in_checkmate() ? "matto" : g.in_stalemate() ? "stallo" : g.insufficient_material() ? "materiale" : null;
+      if (!motivo && b.fine?.motivo === "ripetizione") { const tutta = partitaDa(r, mosse); if (tutta && tutta.in_threefold_repetition()) motivo = "ripetizione"; }
+      if (!motivo && Number(r.pos.split(" ")[4]) >= 100) motivo = "cinquanta";
+      if (motivo) { r.motivo = motivo; r.ris = motivo === "matto" ? (tu === "w" ? "1-0" : "0-1") : "1/2-1/2"; }
     }
     r.ts = ora; r.patta = null; r.rev++; r.agg = ora; cambiato = true;
   } else if (b.az === "abbandona") {

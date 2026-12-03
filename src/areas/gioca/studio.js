@@ -85,9 +85,9 @@ export function apriStudio(s0, dep) {
   };
   const mostraMia = () => { const g = new Chess(s.fen); if (s.mossa && giocaUci(g, s.mossa)) { board.setFen(g.fen()); board.last = [s.mossa.slice(0, 2), s.mossa.slice(2, 4)]; board.interactive = false; } else { board.setFen(s.fen); board.last = null; board.interactive = true; } board.render(); };
   mostraMia();
-  board.onMove = (f, to) => {
-    const g = new Chess(s.fen); const mv = g.moves({ square: f, verbose: true }).find((m) => m.to === to); if (!mv) return;
-    const u = f + to + (mv.promotion ? "q" : "");
+  board.onMove = (f, to, scelta) => {
+    const g = new Chess(s.fen); const mv = g.moves({ square: f, verbose: true }).find((m) => m.to === to && (!scelta?.promotion || m.promotion === scelta.promotion)); if (!mv) return;
+    const u = f + to + (mv.promotion || "");
     board.interactive = false; board.play(u);
     s = aggiorna(s.id, { mossa: u }) || s; disegnaMossa(); segnaSalvato();
   };

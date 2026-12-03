@@ -58,6 +58,12 @@ export function controllaFen(testo) {
   if (!g.load(completa)) return { errore: "Non riesco a caricare questa posizione." };
   const re = (c) => g.board().flat().filter((p) => p && p.type === "k" && p.color === c).length;
   if (re("w") !== 1 || re("b") !== 1) return { errore: "Servono esattamente un Re bianco e un Re nero." };
+  if (/[pP]/.test(completa.split(" ")[0].split("/")[0] + completa.split(" ")[0].split("/")[7])) return { errore: "Un pedone non può stare sulla prima o sull'ultima traversa." };
+  /* arrocchi possibili solo con Re e Torre ancora a casa: gli altri si tolgono (altrimenti si arrocca senza Torre) */
+  const casa = { K: ["e1", "h1", "w"], Q: ["e1", "a1", "w"], k: ["e8", "h8", "b"], q: ["e8", "a8", "b"] };
+  const ok = (f) => { const [r, t, c] = casa[f], pr = g.get(r), pt = g.get(t); return pr && pr.type === "k" && pr.color === c && pt && pt.type === "r" && pt.color === c; };
+  const p = completa.split(" "), arr = p[2] === "-" ? "" : [...p[2]].filter(ok).join("");
+  if ((arr || "-") !== p[2]) { p[2] = arr || "-"; return controllaFen(p.join(" ")); }
   const altro = completa.split(" ")[1] === "w" ? "b" : "w";
   const prova = new Chess(completa.replace(/ [wb] /, ` ${altro} `));
   if (prova.in_check()) return { errore: "Il Re di chi non muove è sotto scacco: posizione impossibile." };

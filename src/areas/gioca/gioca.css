@@ -496,3 +496,6 @@
 .gioca .rv-vm:hover{background:var(--surface-2)}
 .gioca .rv-vm.on{background:var(--accent-pieno);color:var(--accent-fg)}
 .gioca .rv-vn{font-style:italic}
+/* partite online rimaste aperte (pagina chiusa o ricaricata): «Riprendi» */
+.gioca .a-sosp{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.gioca .a-sosp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

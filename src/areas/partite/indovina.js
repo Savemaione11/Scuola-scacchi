@@ -65,7 +65,7 @@ export function avviaIndovina(cfg){
       bind();
       board.onMove=async(from,to,mv)=>{
         const uci=from+to+(mv.promotion||"");
-        if(uci.slice(0,4)===ucis[mosso].slice(0,4)){board.interactive=false;board.play(ucis[mosso]);esatta(mosso);return}
+        if(uci.slice(0,4)===ucis[mosso].slice(0,4)&&(ucis[mosso].length<5||!mv.promotion||mv.promotion===ucis[mosso][4])){board.interactive=false;board.play(ucis[mosso]);esatta(mosso);return}
         board.interactive=false;tent++;
         board.flashSq(to,"flashbad");
         msg("Controllo la tua mossa con Stockfish…");
