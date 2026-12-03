@@ -14,7 +14,8 @@ import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, cla
 import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { prendiPgn } from "../../core/pgnarrivo.js";
-import { mettiAvatar, chiE, robot, livelloBot } from "../../core/avatar.js";
+import { mettiAvatar, chiE } from "../../core/avatar.js";
+import { ritratto } from "../../core/personaggi.js";
 import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile, vociPgn, legaPgn, orologiDi } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
@@ -171,7 +172,7 @@ function menu(rich = null) {
         <div class="etich">Tempo</div>
         ${scelta("tempo", TEMPI.map((x) => ({ v: x.v, nome: x.nome, d: x.d, gruppo: x.gruppo })), sc.tempo)}
         <div class="etich">Avversario</div>
-        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: `${a.nome} · ~${a.elo}`, d: a.d, gruppo: a.gruppo, ico: robot(livelloBot(a.id)) })), sc.opp)}
+        ${scelta("opp", AVVERSARI.map((a) => ({ v: a.id, nome: /^(Maia|Stockfish)$/.test(a.nome) ? `${a.nome} ${a.elo}` : a.nome, d: a.d, gruppo: a.gruppo, ico: ritratto(a.id) })), sc.opp)}
         <p class="nota" id="oppd"></p>
         <div class="actions"><button class="btn pri" id="via">Inizia la partita</button></div>
       </div>
@@ -586,7 +587,7 @@ async function nuovaPartita(sc, ripresa = null) {
   const inizio = sc.partenza === "inizio" ? START : sc.fen || START;
   const tm = TEMPI.find((x) => x.v === sc.tempo) || TEMPI[0];
   store.set("gioca.tempo", tm.v);
-  layoutPartita(`Contro ${esc(opp.nome)}`, true, "gtel");
+  layoutPartita("", true, "gtel");   // il nome dell'avversario è già nel suo riquadro
   passo("#gioca/partita");
   const G = { sc, colore, opp, liv, fens: [inizio], mosse: [], tempi: [], tUltimo: Date.now(), cadenza: tm.v, finita: false, pensa: false, valuta: store.get("gioca.mostraValutazione", false), inizio, live: store.get("gioca.analisiLive", false), qual: {}, qhtml: "", cache: new Map(), titolo: inizio === START ? null : sc.titolo || null, tbOn: tablebaseAccesa(), tbhtml: "", tm, tempo: tm.min ? { w: tm.min * 60000, b: tm.min * 60000, inc: tm.inc * 1000, ts: null } : null };
   const board = new Board($("#board"), { fen: inizio, orient: colore, onRender: (b) => { const tt = b.game.turn(); const tx = $("#turn"); if (tx) tx.innerHTML = `<i class="pal pal-${tt === "w" ? "w" : "b"}"></i>Muove il ${tt === "w" ? "Bianco" : "Nero"}`; } });

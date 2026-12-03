@@ -66,8 +66,7 @@
 [data-scuro] .gioca .clk[data-col="w"] .cav{box-shadow:none}
 [data-scuro] .gioca .clk[data-col="b"] .cav{border-color:#0b0a09;box-shadow:0 0 0 1px #8a8276}
 .gioca .clk .cav img{width:100%;height:100%;object-fit:cover;display:block}
-.gioca .clk .cav.av-lichess{background:#fff}
-.gioca .clk .cav.av-lichess img{width:78%;height:78%;object-fit:contain}
+.gioca .clk .cav.av-lichess{background:#fff;color:#161512}
 .gioca .clk .cav.av-bot{background:var(--surface)}
 .gioca .clk .cav .av-bot{width:100%;height:100%}
 .gioca .clk .cav.av-iniziale span{font-weight:700;font-style:normal;font-size:15px;line-height:1;color:var(--fg)}
