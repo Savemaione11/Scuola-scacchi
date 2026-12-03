@@ -107,6 +107,10 @@
   "ap-najdorf",
   "ap-drago",
   "ap-sveshnikov",
+  "ap-alapin",
+  "ap-rossolimo",
+  "ap-moscovita",
+  "ap-taimanov_kan",
   "ap-gambetto_donna",
   "ap-gdd_accettato",
   "ap-slava",
@@ -186,6 +190,7 @@
  "piani": [
   "medio-gioco-piano",
   "valutare",
+  "criteri-in-conflitto",
   "vantaggio-di-sviluppo",
   "iniziativa",
   "profilassi",

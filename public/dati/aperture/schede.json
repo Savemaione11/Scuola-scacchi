@@ -2577,6 +2577,268 @@
    ],
    "celebri": "Fu inventato dal capitano gallese William Evans nel 1827.",
    "trappole": []
+  },
+  {
+   "id": "alapin",
+   "approfondisce": "siciliana",
+   "cat": "semiaperte",
+   "t": "Siciliana Alapin",
+   "m": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6",
+   "stile": [
+    "posizionale",
+    "poca teoria"
+   ],
+   "diff": 2,
+   "slogan": "Il Bianco prepara d4 con un pedone, non con un pezzo.",
+   "per": "Chi gioca il Bianco e vuole una Siciliana con piani chiari, senza la teoria delle linee aperte.",
+   "idea": "Con 2.c3 il Bianco prepara d4 e, dopo ...cxd4, riprende di pedone: il centro resta suo e il Cavallo non finisce in d4 esposto ai colpi. Il Nero reagisce subito contro e4, con ...Cf6 o con ...d5.",
+   "perche": "Si sceglie l'Alapin per giocare contro la Siciliana con un centro di pedoni e con poche linee da imparare. Il prezzo è lento: la casa c3 non è più del Cavallo.",
+   "forza": [
+    "Il Bianco ottiene spesso il centro c3-d4-e4.",
+    "Le linee sono poche e i piani si capiscono dalla struttura.",
+    "Porta in posizioni con pedone isolato che il Bianco può studiare a fondo."
+   ],
+   "deboli": [
+    "2.c3 non sviluppa un pezzo e toglie c3 al Cavallo.",
+    "Contro ...d5 la Donna nera si piazza al centro senza essere cacciata.",
+    "Il pedone e5, dopo ...Cf6, può diventare un bersaglio."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "La Siciliana: il pedone c controlla d4.",
+    "L'Alapin: il Bianco prepara d4 con un pedone.",
+    "Il Nero attacca subito e4.",
+    "Il pedone avanza e caccia il Cavallo.",
+    "Il Cavallo si centralizza in d5, dove nessun pedone bianco può attaccarlo.",
+    "Il Bianco spinge d4 e sostiene e5.",
+    "Il Nero cambia prima che il Bianco riprenda con c3.",
+    "Il Bianco sviluppa prima di riprendere: il pedone d4 non scappa.",
+    "Il Nero sviluppa e mette pressione su d4 ed e5."
+   ],
+   "bianco": [
+    "Tenere il pedone e5 e sviluppare con Ac4, Cc3, 0-0.",
+    "Se il centro si apre, giocare con il pedone isolato in d4: pezzi attivi e attacco sul lato di Re.",
+    "Contro ...d5, sviluppare con Cf3, Ae2 o Ad3, 0-0 e Ae3."
+   ],
+   "nero": [
+    "Colpire e5 con ...d6 e cambiare i pezzi che lo difendono.",
+    "Mettere pressione su d4 con ...Cc6, ...Ag4 e la colonna c.",
+    "Contro il pedone isolato, bloccare d5 e cambiare i pezzi."
+   ],
+   "strutture": "Con ...Cf6 nasce un pedone bianco in e5 contro un Cavallo nero in d5; con ...d5 nasce spesso un pedone isolato in d4, del Bianco.",
+   "varianti": [
+    {
+     "t": "2...d5",
+     "m": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6",
+     "d": "La Donna nera in d5 non può essere scacciata da Cc3."
+    },
+    {
+     "t": "Ripresa subito con 5.cxd4",
+     "m": "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6",
+     "d": "Il Bianco riprende subito; il Nero attacca e5 con ...d6."
+    }
+   ],
+   "trappole": [],
+   "celebri": "Porta il nome di Semyon Alapin, che la giocava alla fine dell'Ottocento."
+  },
+  {
+   "id": "rossolimo",
+   "approfondisce": "siciliana",
+   "cat": "semiaperte",
+   "t": "Siciliana Rossolimo",
+   "m": "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7",
+   "stile": [
+    "posizionale",
+    "strutture asimmetriche"
+   ],
+   "diff": 2,
+   "slogan": "Un Alfiere per il Cavallo, e i pedoni neri cambiano forma.",
+   "per": "Chi gioca il Bianco e preferisce strutture da capire più che varianti da ricordare.",
+   "idea": "Dopo 2...Cc6 il Bianco non apre il centro: con 3.Ab5 minaccia di cambiare l'Alfiere per il Cavallo e lasciare al Nero pedoni doppiati sulla colonna c. Tutto dipende da come il Nero riprende.",
+   "perche": "Si sceglie la Rossolimo per evitare la Sveshnikov e le linee aperte dopo 2...Cc6, con un gioco lento in cui conta la struttura.",
+   "forza": [
+    "Evita gran parte della teoria dopo 2...Cc6.",
+    "I pedoni doppiati neri danno al Bianco un bersaglio duraturo.",
+    "Il Bianco sceglie quando cambiare: subito o dopo l'arrocco."
+   ],
+   "deboli": [
+    "Il Bianco cede la coppia degli Alfieri.",
+    "Se il Nero completa lo sviluppo, i suoi Alfieri diventano forti.",
+    "Il Bianco deve giocare per piccoli vantaggi."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "La Siciliana.",
+    "Il Cavallo sviluppa.",
+    "Il Nero controlla d4 con il Cavallo.",
+    "La Rossolimo: l'Alfiere inchioda e minaccia di cambiare in c6.",
+    "Il Nero prepara il fianchetto: l'Alfiere in g7 lavorerà sulla diagonale lunga.",
+    "Il Bianco cambia subito: il Nero avrà due pedoni sulla colonna c.",
+    "Il Nero riprende verso il centro: apre la colonna d e libera l'Alfiere c8.",
+    "Il Bianco tiene il centro con un pedone e libera l'Alfiere c1.",
+    "Il Nero completa il fianchetto."
+   ],
+   "bianco": [
+    "Cambiare in c6 e puntare sui pedoni c doppiati.",
+    "Con la ripresa ...dxc6: h3, Cc3, Ae3, Dd2 e magari b3 e Cc4 o Ca4 contro c5.",
+    "Con la ripresa ...bxc6: 0-0, Te1, c3 e d4 per aprire il centro; a volte e5 per bloccare l'Alfiere g7."
+   ],
+   "nero": [
+    "Con ...dxc6: ...e5, ...Cf6-d7 e ...0-0, controllando d4 e la colonna d.",
+    "Con ...bxc6: ...d6 o ...d5 per un centro di pedoni, e la colonna b per la Torre.",
+    "In ogni caso, aprire il gioco per i due Alfieri."
+   ],
+   "strutture": "Pedoni neri doppiati in c6 e c5. Con ...dxc6 il Nero ha la colonna d aperta e un gioco facile; con ...bxc6 tiene i pedoni centrali e apre la colonna b.",
+   "varianti": [
+    {
+     "t": "3...e6",
+     "m": "e4 c5 Nf3 Nc6 Bb5 e6 Bxc6 bxc6 d3 Ne7",
+     "d": "Il Nero tiene ...d5 come rottura centrale."
+    },
+    {
+     "t": "Ripresa con il pedone b",
+     "m": "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 bxc6 O-O Bg7 Re1",
+     "d": "Il Nero tiene i pedoni centrali; il Bianco prepara c3 e d4."
+    },
+    {
+     "t": "Senza cambiare: 4.0-0",
+     "m": "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5",
+     "d": "Il Bianco rimanda il cambio e prepara c3 e d4."
+    }
+   ],
+   "trappole": [],
+   "celebri": "Porta il nome di Nicolas Rossolimo; la giocano spesso i campioni del mondo moderni."
+  },
+  {
+   "id": "moscovita",
+   "approfondisce": "siciliana",
+   "cat": "semiaperte",
+   "t": "Siciliana Moscovita",
+   "m": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nc6",
+   "stile": [
+    "posizionale",
+    "semplice"
+   ],
+   "diff": 2,
+   "slogan": "Uno scacco, un cambio, e la Najdorf non arriva più.",
+   "per": "Chi gioca il Bianco e vuole evitare la Najdorf e il Drago con un sistema semplice.",
+   "idea": "Dopo 2...d6 il Bianco dà scacco in b5 e cambia l'Alfiere chiaro. Poi costruisce con c4 ed e4 un muro di pedoni che frena la rottura ...d5. Il Nero ha una posizione solida e deve scegliere un'altra rottura.",
+   "perche": "Si sceglie la Moscovita per evitare le varianti più teoriche dopo 2...d6 e giocare una struttura che si ripete quasi sempre uguale.",
+   "forza": [
+    "Evita Najdorf, Drago e Scheveningen.",
+    "Il cambio degli Alfieri chiari semplifica il gioco.",
+    "Con c4 ed e4 il Bianco frena ...d5 per molte mosse."
+   ],
+   "deboli": [
+    "Il Nero pareggia lo sviluppo facilmente.",
+    "Il cambio degli Alfieri toglie al Bianco un pezzo d'attacco.",
+    "La casa d4 può diventare debole dopo c4."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "La Siciliana.",
+    "Il Cavallo sviluppa.",
+    "Il Nero prepara lo sviluppo e controlla e5.",
+    "La Moscovita: scacco con l'Alfiere.",
+    "Il Nero si copre con l'Alfiere e lo offre in cambio.",
+    "Il Bianco cambia gli Alfieri chiari.",
+    "La Donna riprende e resta sulla colonna d.",
+    "Il pedone c4 forma con e4 il muro che frena ...d5.",
+    "Il Nero sviluppa e guarda d4."
+   ],
+   "bianco": [
+    "c4, Cc3, d4 e un centro largo con i pedoni c4 ed e4.",
+    "Dopo d4 e la ripresa di Cavallo, Ae3, f3 e Dd2: la struttura della morsa Maróczy.",
+    "Tenere sotto controllo d5 e preparare un gioco lento."
+   ],
+   "nero": [
+    "Fianchetto con ...g6 e ...Ag7, poi ...0-0.",
+    "Preparare una rottura laterale: ...b5 o ...f5.",
+    "Puntare su d4 con ...Cc6 ed ...e6 o ...e5."
+   ],
+   "strutture": "Pedoni bianchi in c4 ed e4 contro pedoni neri in d6 (ed e6 o e7): è la struttura della morsa Maróczy, con gli Alfieri chiari già cambiati.",
+   "varianti": [
+    {
+     "t": "3...Cd7",
+     "m": "e4 c5 Nf3 d6 Bb5+ Nd7 O-O a6 Bd3 Ngf6",
+     "d": "Il Nero tiene gli Alfieri ma il Cavallo d7 chiude la sua Donna."
+    },
+    {
+     "t": "3...Cc6",
+     "m": "e4 c5 Nf3 d6 Bb5+ Nc6 O-O Bd7 Re1 a6 Bxc6 Bxc6 d4",
+     "d": "Il Nero copre con il Cavallo: il Bianco apre il centro."
+    }
+   ],
+   "trappole": [],
+   "celebri": "Il nome viene dai giocatori moscoviti che la resero popolare."
+  },
+  {
+   "id": "taimanov_kan",
+   "approfondisce": "siciliana",
+   "cat": "semiaperte",
+   "t": "Siciliana Taimanov e Kan",
+   "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7",
+   "stile": [
+    "flessibile",
+    "dinamica"
+   ],
+   "diff": 3,
+   "slogan": "Pedone in e6, mosse ancora libere.",
+   "per": "Chi gioca il Nero e vuole una Siciliana flessibile, meno teorica della Najdorf.",
+   "idea": "Con ...e6 il Nero rimanda la scelta del pedone d: può restare in d7, andare in d6 o arrivare in d5 in una sola mossa. Il Taimanov sviluppa ...Cc6, il Kan gioca prima ...a6. In entrambi il Nero tiene ...d5 come rottura per liberarsi.",
+   "perche": "Si sceglie la Taimanov o la Kan per una Siciliana flessibile, con molte strutture possibili e la rottura ...d5 sempre pronta.",
+   "forza": [
+    "Molto flessibile: lo sviluppo si decide in base alle mosse del Bianco.",
+    "La rottura ...d5 libera il gioco in una mossa.",
+    "Meno teoria della Najdorf e del Drago."
+   ],
+   "deboli": [
+    "La casa d6 resta debole finché il pedone d è in d7.",
+    "Contro Cb5 e c4 il Nero può finire schiacciato.",
+    "Il Nero arrocca tardi."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "La Siciliana.",
+    "Il Cavallo sviluppa.",
+    "Il Nero apre la diagonale dell'Alfiere f8 e controlla d5.",
+    "Il Bianco apre il centro.",
+    "Il Nero cambia il pedone laterale per uno centrale.",
+    "Il Cavallo riprende al centro.",
+    "Il Taimanov: il Nero sviluppa il Cavallo e attacca d4.",
+    "Il Bianco difende e sviluppa.",
+    "La Donna controlla e5 e la colonna c, e copre la casa d6."
+   ],
+   "bianco": [
+    "Attacco Inglese: Ae3, Dd2 e arrocco lungo, poi f3 e g4.",
+    "Con Cb5 e c4 togliere al Nero lo spazio: è il piano più posizionale.",
+    "Contro la Kan, c4 o Ad3 e 0-0 tengono sotto controllo d5 ed e4."
+   ],
+   "nero": [
+    "...a6 per togliere b5 ai Cavalli bianchi.",
+    "...b5 e ...Ab7 per la pressione su e4.",
+    "La rottura ...d5 appena i pezzi bianchi non controllano più d5."
+   ],
+   "strutture": "Pedone nero in e6 con il pedone d ancora mobile: da qui nascono strutture Scheveningen (...d6), pedone isolato dopo ...d5, o posizioni con pedoni a6-b5.",
+   "varianti": [
+    {
+     "t": "Kan (4...a6)",
+     "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7",
+     "d": "Il Nero gioca prima ...a6 e tiene libero il Cavallo b8."
+    },
+    {
+     "t": "Con 5.Cb5",
+     "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3",
+     "d": "Il Bianco prende spazio con c4; il Cavallo finisce in a3."
+    },
+    {
+     "t": "Attacco Inglese",
+     "m": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O",
+     "d": "Arrocchi opposti: il Bianco attacca con f3 e g4."
+    }
+   ],
+   "trappole": [],
+   "celebri": "Portano il nome di Mark Taimanov e di Ilya Kan; il pedone in e6 con ...a6 si chiama anche sistema Paulsen."
   }
  ]
 }
