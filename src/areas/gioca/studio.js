@@ -51,7 +51,7 @@ export function moduloSalva(box, { fen, origine, tema, apri }) {
 }
 
 /**
- * Apre una posizione da studiare. dep: { el, layout(titolo), motore(), maia(liv)?, indietro(), giocaDa(fen, colore), vivo() }
+ * Apre una posizione da studiare. dep: { el, layout(titolo), motore(), indietro(), giocaDa(fen, colore), vivo() }
  */
 export function apriStudio(s0, dep) {
   let s = s0;
@@ -140,7 +140,7 @@ export function apriStudio(s0, dep) {
         const k = linee.findIndex((l) => l.uci === s.mossa);
         if (k === 0) mia = { rank: 1 };
         else {
-          const sp = await spiega(mot, s.fen, linee[0].uci, s.mossa, { maia: dep.maia, depth: 14 });
+          const sp = await spiega(mot, s.fen, linee[0].uci, s.mossa, { depth: 14 });
           if (!dep.vivo()) return;
           par = sp.paragrafi || [];
           mia = { rank: k >= 0 ? k + 1 : null, lezione: sp.lezione || null };

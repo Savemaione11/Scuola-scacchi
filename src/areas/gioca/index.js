@@ -33,7 +33,6 @@ import { frecce } from "../../core/frecce.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-const LIVELLI = [1100, 1300, 1500, 1700, 1900];
 // Gruppi con gli stessi nomi dei livelli dell'app; nomi «nome + aggettivo», una riga senza punteggi (vecchi = nomi di prima, per le partite già salvate). «Debole» = Stockfish a bassa profondità con errori umani.
 const AVVERSARI = [
   { id: "deb-400", elo: 400, nome: "Tito pasticcione", vecchi: ["Il primo giorno"], gruppo: "Principiante", d: "Ha appena imparato le mosse.", debole: { profondita: 1, rosa: 20, T: 700, svista: 0.35 } },
@@ -73,7 +72,6 @@ function rete(liv) {
   if (!reti[liv]) reti[liv] = caricaPesi(`${BASE}dati/gioca/maia/maia-${liv}.bin`).catch((e) => { delete reti[liv]; throw e; });
   return reti[liv];
 }
-const livelloUtente = () => store.get("gioca.livello", 1500);
 const partite = () => store.get("gioca.partite", []);
 const revisioni = () => store.get("gioca.revisioni", {});
 
@@ -361,7 +359,6 @@ function studia(s, partita = null) {
   passo("#revisione/studio/" + encodeURIComponent(s.id));
   apriStudio(s, {
     el, layout: (tit) => layoutPartita(tit), motore: getMotore, vivo: () => vivi(t),
-    maia: (fen) => rete(livelloUtente()).then((n) => probabilita(n, new Chess(fen), null)),
     indietro: () => indietroPasso(partita ? () => apriRevisione(partita) : tornaMenu),
     giocaDa: (fen, colore) => nuovaPartita({ colore, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen, titolo: "Posizione da studiare", tempo: "inf" }),
   });
@@ -805,7 +802,7 @@ async function qPerche(G, t) {
   const box = document.getElementById("qsp"); if (!box || !G.q) return;
   box.innerHTML = `<p class="nota carica">Sto confrontando le due mosse…</p>`;
   try {
-    const sp = await spiega(getMotore(), G.q.fenPrima, G.q.migliore, G.q.uci, { maia: (f) => rete(G.liv || 1500).then((n) => probabilita(n, new Chess(f), null)), livelloMaia: G.liv || 1500 });
+    const sp = await spiega(getMotore(), G.q.fenPrima, G.q.migliore, G.q.uci);
     if (!vivi(t)) return;
     const l = sp.lezione;
     const qsp = document.getElementById("qsp"); if (!qsp) return;
@@ -1034,7 +1031,7 @@ async function apriRevisione(partita, sostituisci = false) {
   layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, true, "grev");
   $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; if (R.annulla2) R.annulla2.v = true; indietroPasso(); };
   const orient = mio === "b" ? "b" : "w";
-  const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
+  const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
   R.board = board; R.orologi = oroRev?.some(Number.isFinite) ? oroRev : null;
   { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = orient === "w" ? partita.nero : partita.bianco; if (giu) giu.textContent = orient === "w" ? partita.bianco : partita.nero;
@@ -1149,11 +1146,7 @@ function mostraRevisione(R, t, { idx = -1 } = {}) {
       ${parereHtml(parere(rev, R.mio, R.partita.risultato), esc, disponibile).replace('<details class="ms" open>', '<details class="ms rv-p">')}
       ${tempoHtml(R)}
       ${ric.length ? `<details class="ms rv-p"><summary>Errori ricorrenti</summary><div class="lista">${ric.map((x) => rigaTema(x, "")).join("")}</div></details>` : ""}
-      <details class="ms rv-p"><summary>Il tuo livello</summary>
-        <label class="rv-liv">Confronta con un giocatore da
-        <select id="liv">${LIVELLI.map((l) => `<option value="${l}"${l === R.liv ? " selected" : ""}>${l}</option>`).join("")}</select></label></details>
     </div>`;
-  $("#liv").onchange = (e) => { R.liv = +e.target.value; store.set("gioca.livello", R.liv); };
   p.querySelectorAll("[data-vai]").forEach((b) => b.onclick = () => { vai(R, +b.dataset.vai, t); vediDettaglio(); });
   legaPgn(p.querySelector(".rv-testa"), () => R.partita, () => rev);
   // barra sotto la scacchiera: andamento della partita da trascinare
@@ -1432,8 +1425,6 @@ function orologiRevisione(R) {
 const paroleTb = (c) => ({ win: "vinta", "cursed-win": "vinta ma patta per la regola delle 50 mosse", draw: "patta", "blessed-loss": "persa ma patta per la regola delle 50 mosse", loss: "persa" }[c] || c);
 function sanDa(fen, uci) { const g = new Chess(fen); const m = giocaUci(g, uci); return m ? m.san : null; }
 
-function maiaPer(R) { return (fen) => rete(R.liv).then((n) => probabilita(n, new Chess(fen), null)); }
-
 async function chiediPerche(R, p, t) {
   const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
   const a = p.migliore, b = p.uci;
@@ -1446,10 +1437,10 @@ async function chiediPerche(R, p, t) {
       const alt = r.linee[1];
       const par = [`${esc(it(p.san))} ${esc(descriviMossa(car) || "mantiene la posizione sotto controllo")}.`, `Linea probabile: ${esc(lineaTesto(p.fenPrima, p.lineaMigliore, 6))}.`];
       box.innerHTML = par.map((x) => `<p>${x}</p>`).join("");
-      if (alt) { const sp = await spiega(getMotore(), p.fenPrima, p.uci, alt.mosse[0], { maia: maiaPer(R), livelloMaia: R.liv }); if (!vivi(t)) return; mostraSpiegazione(box, sp, true); }
+      if (alt) { const sp = await spiega(getMotore(), p.fenPrima, p.uci, alt.mosse[0]); if (!vivi(t)) return; mostraSpiegazione(box, sp, true); }
       return;
     }
-    const sp = await spiega(getMotore(), p.fenPrima, a, b, { maia: maiaPer(R), livelloMaia: R.liv });
+    const sp = await spiega(getMotore(), p.fenPrima, a, b);
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
   } catch (e) { console.error(e); if (vivi(t)) box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
@@ -1473,7 +1464,7 @@ async function provaMossa(R, da, a, t, scelta) {
   const ref = p.migliore || p.uci;
   if (uci === ref) { box.innerHTML = `<p><b>Esatto:</b> è la mossa migliore.</p>`; R.board.interactive = false; return; }
   try {
-    const sp = await spiega(getMotore(), p.fenPrima, ref, uci, { maia: maiaPer(R), livelloMaia: R.liv });
+    const sp = await spiega(getMotore(), p.fenPrima, ref, uci);
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
     box.insertAdjacentHTML("beforeend", `<div class="actions"><button class="btn" id="ancora">Prova un'altra mossa</button></div>`);
