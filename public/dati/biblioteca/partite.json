@@ -18,7 +18,7 @@
    "9": "Il Bianco prende il tempo per portare la Donna su d3 e sviluppare in fretta: ha già pezzi pronti sulla colonna d.",
    "15": "L'arrocco lungo mette la Torre in d1 e prepara la combinazione. Il Nero, preso il pedone, ha pensato a un'offerta di materiale, non al sacrificio che segue.",
    "17": "Il colpo: la Donna va in d8 con scacco e il Re nero è costretto a catturare.",
-   "19": "Scacco doppio con l'Alfiere e la Torre in d1: il Re può solo spostarsi.",
+   "19": "Doppio scacco con l'Alfiere e la Torre in d1: il Re può solo spostarsi.",
    "21": "Matto con l'Alfiere. Tre pezzi hanno dato il colpo finale: la Donna era soltanto un'esca."
   },
   "fonte": "Sequenza di mosse (fatto storico). Legalità e matto finale verificati con chess.js. Presentazione e commenti scritti per il progetto."

@@ -12,7 +12,7 @@
  {
   "id": "reti-matto-in-2",
   "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
-  "titolo": "Scacco doppio e matto",
+  "titolo": "Doppio scacco e matto",
   "tema": "mateIn2",
   "livello": 3,
   "soluzione": "d2g5 d8c7 g5d8",
@@ -3932,7 +3932,7 @@
  {
   "id": "tac-103",
   "fen": "2r2rk1/p4Rpp/1p1b2q1/8/8/PQ4P1/1P4PP/5R1K w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f7f8",
@@ -3942,7 +3942,7 @@
  {
   "id": "tac-104",
   "fen": "r2q1rk1/1pp2Rpp/p1n5/4P3/2B5/P1N1n3/1PP3PP/5RK1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f7f8",
@@ -3952,7 +3952,7 @@
  {
   "id": "tac-105",
   "fen": "8/pp2rpk1/2p3p1/6P1/3Pp1B1/8/PPPK1R2/8 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e4e3 d2e1 e3f2",
@@ -3962,7 +3962,7 @@
  {
   "id": "tac-106",
   "fen": "3r1rk1/pp1b1pp1/n6p/8/8/2N1PN1P/PP2PbP1/R1BK1B1R b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d7a4",
@@ -3972,7 +3972,7 @@
  {
   "id": "tac-107",
   "fen": "r1bk4/ppp2p1p/2p5/8/2nB4/5P2/PPP3rP/2KR2NR w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d4f6 d8e8 d1d8",
@@ -3982,7 +3982,7 @@
  {
   "id": "tac-108",
   "fen": "2r1r2k/pp3p2/2n3p1/5q2/3P3B/2P1p2R/PP3P2/R4BK1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "h4f6 h8g8 h3h8",
@@ -3992,7 +3992,7 @@
  {
   "id": "tac-109",
   "fen": "5rk1/5R1p/5Kp1/4P3/2Q2P2/8/5q2/1q6 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f7f8 g8f8 c4f7",
@@ -4002,7 +4002,7 @@
  {
   "id": "tac-110",
   "fen": "r2q1r1k/1b1p1p2/1p2p1p1/p3R3/6p1/8/PBP2P1P/6K1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e5h5 h8g8 h5h8",
@@ -4012,7 +4012,7 @@
  {
   "id": "tac-111",
   "fen": "r3k2r/p4pp1/2p5/3p3n/3Np1p1/1PN1PP2/PBP2QP1/R6K b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "h5g3 h1g1 h8h1",
@@ -4022,7 +4022,7 @@
  {
   "id": "tac-112",
   "fen": "5r1k/2pb2p1/7p/pp1Pq3/4N3/P6P/1PB5/5R1K w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f1f8 h8h7 e4g5",
@@ -4032,7 +4032,7 @@
  {
   "id": "tac-113",
   "fen": "3Q1N1k/5qp1/5p1p/4pP2/3pP3/3b2PP/8/1r3BK1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f8g6 h8h7 d8h8",
@@ -4042,7 +4042,7 @@
  {
   "id": "tac-114",
   "fen": "4r1k1/p4pP1/6pp/2R5/4NKP1/2B4r/8/8 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e4f6 g8g7 f6e8",
@@ -4052,7 +4052,7 @@
  {
   "id": "tac-115",
   "fen": "8/pp1r2k1/7p/8/3q1p2/P1QNpP2/1P4KP/4R3 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d4c3 b2c3 d7d3",
@@ -4062,7 +4062,7 @@
  {
   "id": "tac-116",
   "fen": "r4b1r/1p6/pkbRP2p/3BP3/5p2/1P3N2/P4PPP/2R3K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f8d6 e5d6 c6d5",
@@ -4072,7 +4072,7 @@
  {
   "id": "tac-117",
   "fen": "2r2rk1/3q1ppp/R2bp3/1Q1pn3/8/1P2B3/1PP2PPP/R5K1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "b5d7 e5d7 a6d6",
@@ -4082,7 +4082,7 @@
  {
   "id": "tac-118",
   "fen": "4rrk1/1p1n1ppp/p3b3/2p5/3N4/1PP2N1P/P4KP1/R2R4 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d4e6 e8e6 d1d7",
@@ -4092,7 +4092,7 @@
  {
   "id": "tac-119",
   "fen": "r1q3k1/1p1n2pp/2p1N3/p2nR3/3P4/P5P1/1P3P1P/R2Q2K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d7e5 d4e5 c8e6",
@@ -4102,7 +4102,7 @@
  {
   "id": "tac-120",
   "fen": "6k1/6bp/4p1p1/p2pP3/q2Q2P1/P6P/1P1R3K/8 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "a4d4 d2d4 g7e5 h2g2",
@@ -4112,7 +4112,7 @@
  {
   "id": "tac-121",
   "fen": "5k2/8/1p1p3p/r1pP2p1/PpP5/R6P/4RPK1/8 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "b4a3 e2a2 a5a4",
@@ -4122,7 +4122,7 @@
  {
   "id": "tac-122",
   "fen": "2rq1rk1/p4ppp/2n1p3/2Rp4/3P4/5N1P/PP2QPP1/3R2K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "c6d4 f3d4 c8c5",
@@ -4132,7 +4132,7 @@
  {
   "id": "tac-123",
   "fen": "1r1q1rk1/p4ppp/2p1p3/2PpP1B1/2bP2Pn/P4N2/5P1P/R2QR1K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "h4f3 d1f3 d8g5",
@@ -4142,7 +4142,7 @@
  {
   "id": "tac-124",
   "fen": "r4rk1/1p3ppp/p1qbp3/3p1b2/Q2P1B2/2P1PN2/P4PPP/R4RK1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "a4c6 b7c6 f4d6",
@@ -4152,7 +4152,7 @@
  {
   "id": "tac-125",
   "fen": "r2n2k1/p3q2p/4bpp1/1p2p3/1Q6/PNP1P1BP/5PP1/R5K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e7b4 a3b4 e6b3",
@@ -4162,7 +4162,7 @@
  {
   "id": "tac-126",
   "fen": "r3r1k1/1p3ppp/p4q2/b1pPn3/P3P1b1/2N2N2/1PQ1B1PP/R4RK1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f3e5 f6e5 e2g4",
@@ -4172,7 +4172,7 @@
  {
   "id": "tac-127",
   "fen": "r1bqk2r/1p2bppp/p1np1n2/6B1/4N3/1N1BP3/PPPQ1PPP/R3K2R b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f6e4 d3e4 e7g5",
@@ -4182,7 +4182,7 @@
  {
   "id": "tac-128",
   "fen": "r5k1/p2r2pp/4pp2/Bp6/1P1b1P2/7P/P3NnPK/R4R2 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e2d4 d7d4 f1f2",
@@ -4192,7 +4192,7 @@
  {
   "id": "tac-129",
   "fen": "r1bqr1k1/pp1nbpp1/2p1p2p/4N3/2PP2Q1/3BB3/PP3PPP/R4RK1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d7e5 d4e5 d8d3",
@@ -4202,7 +4202,7 @@
  {
   "id": "tac-130",
   "fen": "8/6b1/4k1p1/3p1p1p/1p1P1P1P/rp1K1PP1/1B6/1R6 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "b2a3 b4a3 b1b3",
@@ -4212,7 +4212,7 @@
  {
   "id": "tac-131",
   "fen": "1n2r1k1/R1r2pp1/2pq3p/1pQp4/1P1P2B1/4P2P/5PP1/2R3K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d6c5 c1c5 c7a7",
@@ -4222,7 +4222,7 @@
  {
   "id": "tac-132",
   "fen": "rn4k1/p3qppp/1ppb4/8/3PQB2/2N4P/PP3PP1/R5K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e7e4 c3e4 d6f4",
@@ -4232,7 +4232,7 @@
  {
   "id": "tac-133",
   "fen": "4r3/3Q1pkp/6p1/1P2Np2/3P4/P6P/6P1/3qbR1K b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e8e5 d4e5 d1d7",
@@ -4242,7 +4242,7 @@
  {
   "id": "tac-134",
   "fen": "6k1/1b1q1pb1/p2p2p1/2pP2Nn/2P2BQ1/P2B3P/5PP1/6K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "d7g4 h3g4 h5f4",
@@ -4252,7 +4252,7 @@
  {
   "id": "tac-135",
   "fen": "3qr1k1/1p3npp/p7/2P5/1P1BRp2/PQ3P2/6PP/6K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e8e4 f3e4 d8d4",
@@ -4262,7 +4262,7 @@
  {
   "id": "tac-136",
   "fen": "6k1/5pp1/5b1p/1pq1pP2/7P/1P1BQ1PK/3r1P2/1R6 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "c5e3 f2e3 d2d3",
@@ -4272,7 +4272,7 @@
  {
   "id": "tac-137",
   "fen": "6k1/1p3p1p/6p1/1P1p1b2/8/7P/2rp1PP1/3RN1K1 w - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "e1c2 f5c2 d1d2",
@@ -4282,7 +4282,7 @@
  {
   "id": "tac-138",
   "fen": "8/3kq3/p2pNnnp/1p1B4/P7/2Q2N2/2P3PP/6K1 b - - 0 1",
-  "titolo": "Scacco doppio",
+  "titolo": "Doppio scacco",
   "tema": "discoveredAttack",
   "livello": 4,
   "soluzione": "f6d5 c3d4 e7e6",
@@ -10124,7 +10124,7 @@
   "tema": "mateIn3",
   "livello": 5,
   "soluzione": "e1e7 c7c6 b7b8q c6c5 b8c7",
-  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Txe7 Rxc6 b8=Q Rxc5 Dc7#.",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Txe7 Rxc6 b8=D Rxc5 Dc7#.",
   "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
  },
  {
@@ -10523,7 +10523,7 @@
   "tema": "mateIn3",
   "livello": 5,
   "soluzione": "c3h8 h2g1q h4g3 g1h2 h8h2",
-  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh8 hxg1=Q Ag3+ Dh2 Dxh2#.",
+  "spiegazione": "Il Bianco muove e dà matto in 3. In un problema di matto la prima mossa (la «chiave») spesso non è uno scacco e sembra tranquilla: cerca la mossa che toglie ogni difesa all'avversario, poi controlla tutte le sue risposte. La linea mostrata è una delle varianti: Dh8 hxg1=D Ag3+ Dh2 Dxh2#.",
   "fonte": "Posizione (fatto) da problema di un libro storico; chiave verificata con motore e chess.js. Spiegazione scritta per il progetto."
  },
  {
