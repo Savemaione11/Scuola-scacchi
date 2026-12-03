@@ -412,7 +412,7 @@ function voce(p) {
 function chiGioca(p, mio) {
   if (mio !== "w" && mio !== "b") return `${esc(p.bianco)} – ${esc(p.nero)}`;
   const [a, b] = mio === "w" ? [p.bianco, p.nero] : [p.nero, p.bianco], lui = mio === "w" ? "b" : "w";
-  const pal = (c) => `<i class="g-pal g-pal-${c}" title="${c === "w" ? "Bianco" : "Nero"}" aria-label="${c === "w" ? "col Bianco" : "col Nero"}" role="img"></i>`;
+  const pal = (c) => `<i class="pal pal-${c} g-pal" title="${c === "w" ? "Bianco" : "Nero"}" aria-label="${c === "w" ? "col Bianco" : "col Nero"}" role="img"></i>`;
   // pallino e nome restano insieme: se la riga va a capo, va a capo tutto il nome dell'avversario
   return `<span class="g-gioc">${pal(mio)}${esc(a)} –</span> <span class="g-gioc">${pal(lui)}${esc(b)}</span>`;
 }
