@@ -15,6 +15,7 @@ import { spiega, parolaValutazione } from "./spiega.js";
 import { caratteristiche, descriviMossa, giocaUci, temaErrore } from "./motivi.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const MS_SF = 800;           // ricerca della risposta di Stockfish (piena forza): la mossa non aspetta il giudizio
 const ATTESA_MIN = 650;      // la risposta non arriva mai di colpo: si vede che «pensa»
 const SBAGLIATE = ["imprecisione", "errore", "grave"];
 const FRASE_TEMA = {
@@ -43,7 +44,7 @@ export function giocaDaQui(R, fen, dip) {
   const { $, vivi, t, motore, torna } = dip;
   const b = R.board;
   const col = new Chess(fen).turn();
-  const G = { fen0: fen, col, mosse: [], vis: -1, pensa: false, fine: null, k: 0, v0: null, cache: new Map(), via: false };
+  const G = { fen0: fen, col, mosse: [], vis: -1, pensa: false, fine: null, k: 0, v0: null, cache: new Map(), semi: new Set(), via: false };
   R.gp = G;
   const ok = () => vivi(t) && !G.via && R.gp === G;
 
@@ -59,10 +60,12 @@ export function giocaDaQui(R, fen, dip) {
   const prof = dip.prof || 18;
   for (const q of R.rev?.plies || []) {
     const mosse = q.lineaMigliore?.length ? q.lineaMigliore : q.migliore ? [q.migliore] : null;
-    if (mosse && (q.cpPrima != null || q.mattoPrima != null)) G.cache.set(q.fenPrima, Promise.resolve([{ pv: 1, depth: prof, cp: q.cpPrima, matto: q.mattoPrima, mosse }]));
+    if (mosse && (q.cpPrima != null || q.mattoPrima != null)) G.semi.add(q.fenPrima), G.cache.set(q.fenPrima, Promise.resolve([{ pv: 1, depth: prof, cp: q.cpPrima, matto: q.mattoPrima, mosse }]));
   }
+  /* le analisi per il giudizio girano sul secondo motore: il primo resta libero per le risposte di Stockfish */
+  const analista = dip.analista || motore;
   const analisi = (f) => {
-    if (!G.cache.has(f)) G.cache.set(f, analisiGiudizio(motore(), f, { depth: prof, linee: 1 }));
+    if (!G.cache.has(f)) G.cache.set(f, analisiGiudizio(analista(), f, { depth: prof, linee: 1 }));
     return G.cache.get(f);
   };
   const ultima = () => G.mosse.length - 1;
@@ -71,8 +74,10 @@ export function giocaDaQui(R, fen, dip) {
   const tocca = () => { const g = new Chess(fenVista()); return g.turn() === col && !g.game_over() && !(G.vis === ultima() && G.pensa); };
 
   /* ---------- disegno ---------- */
-  function mostra(anima = false) {
+  // soloTesto: arriva un giudizio o un commento, la scacchiera non si tocca (magari stai già scegliendo la mossa)
+  function mostra(anima = false, soloTesto = false) {
     if (!ok()) return;
+    if (soloTesto) { stato(); dettaglio(); mosse(); barra(); grafico(); return; }
     const e = G.mosse[G.vis];
     b.game = new Chess(fenVista()); b.sel = null; b.pre = null; b.arrows = [];
     b.last = e ? [e.uci.slice(0, 2), e.uci.slice(2, 4)] : null;
@@ -222,22 +227,18 @@ export function giocaDaQui(R, fen, dip) {
     Sound.play(m.captured ? "capture" : "move");
     mostra(true);
     const inizio = Date.now();
+    /* Saverio 03/12: Stockfish non aspetta il giudizio. Il giudizio della tua mossa (profondità 18, come in Revisione)
+       gira sul secondo motore e compare appena è pronto; intanto il primo motore sceglie la risposta. */
+    giudizio(e, k, fineB);
+    if (fineB) return;
     try {
-      const la = await analisi(fenA);
-      // la posizione dopo, alla stessa profondità: serve per il giudizio e dà la risposta di Stockfish (la sua prima scelta)
-      const lB = fineB ? null : (await analisi(e.fenDopo))[0];
+      let uci, base;
+      if (G.semi.has(e.fenDopo)) { const l = (await G.cache.get(e.fenDopo))[0]; uci = l.mosse[0]; base = l; }   // posizione della partita: la mossa già calcolata
+      else { const r = await motore().analizza(e.fenDopo, { movetime: MS_SF, multipv: 1, nuova: false }); uci = r.migliore; base = r.linee[0]; }
       if (!ok() || k !== G.k) return;
-      const gd = giudica(la, uci) || giudica(la, uci, fineB ? { terminale: fineB } : lB);
-      e.classe = gd.classe;
-      e.val = fineB ? { p: fineB === "matto" ? (col === "w" ? 1 : 0) : 0.5, cp: 0, matto: null } : valDa(e.fenDopo, lB);
-      e.testo = commentoMio(e, gd, lB);
-      if (SBAGLIATE.includes(gd.classe)) e.spDa = { fen: fenA, migliore: gd.migliore };
-      mostra();
-      if (fineB) { perche(e, k); return; }
       const resto = ATTESA_MIN - (Date.now() - inizio); if (resto > 0) await new Promise((r) => setTimeout(r, resto));
       if (!ok() || k !== G.k) return;
-      await rispostaSf(lB?.mosse?.[0], k);
-      perche(e, k);
+      await rispostaSf(uci, k, base);
     } catch (err) {
       console.error(err);
       if (!ok() || k !== G.k) return;
@@ -245,8 +246,26 @@ export function giocaDaQui(R, fen, dip) {
     }
   }
 
+  async function giudizio(e, k, fineB) {
+    try {
+      const la = await analisi(e.fenPrima);
+      const lB = fineB ? null : (await analisi(e.fenDopo))[0];
+      if (!ok() || k !== G.k) return;
+      const gd = giudica(la, e.uci) || giudica(la, e.uci, fineB ? { terminale: fineB } : lB);
+      e.classe = gd.classe;
+      e.val = fineB ? { p: fineB === "matto" ? (col === "w" ? 1 : 0) : 0.5, cp: 0, matto: null } : valDa(e.fenDopo, lB);
+      e.testo = commentoMio(e, gd, lB);
+      if (SBAGLIATE.includes(gd.classe)) e.spDa = { fen: e.fenPrima, migliore: gd.migliore };
+      mostra(false, true);
+      perche(e, k);
+    } catch (err) {
+      console.error(err);
+      if (ok() && k === G.k) { e.testo = e.testo || ["Giudizio non riuscito."]; mostra(false, true); }
+    }
+  }
+
   // Stockfish gioca la sua prima scelta; poi si guarda che cosa minaccia e si prepara l'analisi della posizione per la tua mossa
-  async function rispostaSf(uci, k) {
+  async function rispostaSf(uci, k, base) {
     const fenB = fenVista();
     const g = new Chess(fenB); const m = giocaUci(g, uci);
     if (!m) { G.pensa = false; mostra(); return; }
@@ -258,14 +277,13 @@ export function giocaDaQui(R, fen, dip) {
     if (fine) e.val = { p: fine === "matto" ? (m.color === "w" ? 1 : 0) : 0.5, cp: 0, matto: null };
     mostra(segue);
     if (fine) { e.testo = [esc(G.fine)]; mostra(); return; }
-    // analisi della nuova posizione (servirà per giudicare la tua mossa) e minaccia di Stockfish
+    // prima la minaccia (ricerca breve) e il commento, poi l'analisi della nuova posizione (servirà per giudicare la tua mossa)
+    const min = await minaccia(e.fenDopo, base).catch(() => null);
+    if (!ok() || k !== G.k) return;
+    e.testo = commentoSf(e, null, min); mostra(false, true);
     const la = await analisi(e.fenDopo).catch(() => null);
     if (!ok() || k !== G.k) return;
-    if (la?.[0]) e.val = valDa(e.fenDopo, la[0]);
-    const min = await minaccia(e.fenDopo).catch(() => null);
-    if (!ok() || k !== G.k) return;
-    e.testo = commentoSf(e, la?.[0], min);
-    mostra();
+    if (la?.[0]) { e.val = valDa(e.fenDopo, la[0]); e.testo = commentoSf(e, la[0], min); mostra(false, true); }
   }
 
   // valutazione di una posizione: probabilità del Bianco e cifra dal lato del Bianco
@@ -305,14 +323,14 @@ export function giocaDaQui(R, fen, dip) {
 
   /* Che cosa minaccia Stockfish: se potesse muovere ancora, quale mossa farebbe e quanto guadagnerebbe.
      Si segnala solo una minaccia vera (matto o guadagno netto rispetto alla posizione di adesso). */
-  async function minaccia(f) {
+  async function minaccia(f, base) {
     const g = new Chess(f); if (g.in_check()) return null;
     const parti = f.split(" "); parti[1] = parti[1] === "w" ? "b" : "w"; parti[3] = "-";
     const fn = parti.join(" "); let gn; try { gn = new Chess(fn); if (!gn.moves().length) return null; } catch { return null; }
     const r = await motore().analizza(fn, { depth: 10, multipv: 1, nuova: false });
     const l = r.linee[0]; if (!l?.mosse?.length) return null;
-    const ora = G.cache.has(f) ? (await G.cache.get(f))?.[0] : null;
-    const cpOra = ora ? -(ora.matto != null ? (ora.matto > 0 ? 10000 : -10000) : ora.cp) : 0;   // per chi minaccia
+    // base: valutazione per chi ha appena mosso (la ricerca da cui è uscita la sua mossa)
+    const cpOra = base ? (base.matto != null ? (base.matto > 0 ? 10000 : -10000) : base.cp ?? 0) : 0;
     const cpMin = l.matto != null ? (l.matto > 0 ? 10000 : -10000) : l.cp;
     if (!(l.matto != null && l.matto > 0) && cpMin - cpOra < 150) return null;
     const c = caratteristiche(fn, l.mosse[0]); if (!c) return null;
@@ -324,7 +342,7 @@ export function giocaDaQui(R, fen, dip) {
     if (!e.spDa) return;
     e.sp = "carica"; if (G.mosse[G.vis] === e) dettaglio();
     try {
-      const sp = await spiega((dip.analista || motore)(), e.spDa.fen, e.spDa.migliore, e.uci);
+      const sp = await spiega(analista(), e.spDa.fen, e.spDa.migliore, e.uci);
       if (!ok() || k !== G.k) return;
       e.sp = sp;
     } catch (err) { console.error(err); e.sp = null; }
