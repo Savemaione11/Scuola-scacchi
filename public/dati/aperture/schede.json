@@ -2839,6 +2839,210 @@
    ],
    "trappole": [],
    "celebri": "Portano il nome di Mark Taimanov e di Ilya Kan; il pedone in e6 con ...a6 si chiama anche sistema Paulsen."
+  },
+  {
+   "id": "spagnola_cambio",
+   "approfondisce": "spagnola",
+   "cat": "aperte",
+   "t": "Spagnola: Variante di Cambio",
+   "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6",
+   "stile": [
+    "posizionale",
+    "finale"
+   ],
+   "diff": 2,
+   "slogan": "Un Alfiere in cambio di una maggioranza sana.",
+   "per": "Chi gioca il Bianco e ama i finali, o chi con il Nero vuole capire come giocare con la coppia degli Alfieri.",
+   "idea": "Il Bianco cambia l'Alfiere in c6 e lascia al Nero pedoni doppiati sulla colonna c. Se si arriva a un finale di soli pedoni, la maggioranza bianca sul lato di Re crea un pedone passato e quella nera, doppiata, no. Il Nero ha in cambio la coppia degli Alfieri e uno sviluppo facile.",
+   "perche": "Si sceglie la Variante di Cambio per evitare la teoria della Spagnola chiusa e giocare per un vantaggio di struttura che dura fino al finale.",
+   "forza": [
+    "La struttura bianca è sana: quattro pedoni contro tre sul lato di Re.",
+    "Poca teoria: i piani si capiscono dalla struttura.",
+    "Ogni cambio avvicina il finale favorevole al Bianco."
+   ],
+   "deboli": [
+    "Il Bianco cede la coppia degli Alfieri.",
+    "Il Nero sviluppa i pezzi con facilità e a volte attacca.",
+    "In mediogioco il vantaggio di struttura conta poco."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "Il Nero risponde al centro.",
+    "Il Cavallo attacca e5.",
+    "Il Nero difende e5.",
+    "La Spagnola: l'Alfiere attacca il difensore di e5.",
+    "La Difesa Morphy: il Nero chiede all'Alfiere che cosa vuole fare.",
+    "La Variante di Cambio: l'Alfiere si cambia subito.",
+    "Il Nero riprende verso il centro e apre la colonna d.",
+    "Il Bianco arrocca: ora minaccia davvero di prendere e5.",
+    "Il Nero difende e5 con il pedone f e tiene i pezzi liberi."
+   ],
+   "bianco": [
+    "d4 per cambiare il pedone e5 e liberare la maggioranza sul lato di Re.",
+    "Cambiare i pezzi, soprattutto le Donne, e andare verso il finale.",
+    "Nel mediogioco, f4-f5 per togliere case agli Alfieri neri."
+   ],
+   "nero": [
+    "Usare la coppia degli Alfieri: ...Ag4, ...Ad6 o ...Ac5.",
+    "Evitare i finali di soli pedoni; tenere pezzi e cercare iniziativa.",
+    "A volte arroccare lungo e attaccare con i pedoni g e h."
+   ],
+   "strutture": "Pedoni bianchi a2, b2, c2 e f2, g2, h2 con e4: quattro contro tre sul lato di Re. Pedoni neri doppiati in c7 e c6: sul lato di Donna il Nero ha quattro pedoni ma non può creare un passato.",
+   "varianti": [
+    {
+     "t": "5.d4 subito",
+     "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4",
+     "d": "Le Donne si cambiano presto: si va subito verso il finale."
+    },
+    {
+     "t": "5...Ag4",
+     "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Bg4 h3 h5",
+     "d": "Il Nero inchioda il Cavallo e offre l'Alfiere: se hxg4, la colonna h si apre."
+    },
+    {
+     "t": "5...Dd6",
+     "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Qd6 d3",
+     "d": "La Donna prepara ...Ae6 e l'arrocco lungo."
+    }
+   ],
+   "trappole": [],
+   "celebri": "La giocavano Lasker e, molto più tardi, Fischer."
+  },
+  {
+   "id": "francese_tarrasch",
+   "approfondisce": "francese",
+   "cat": "semiaperte",
+   "t": "Francese: Variante Tarrasch",
+   "m": "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 c3 c5",
+   "stile": [
+    "posizionale",
+    "solida"
+   ],
+   "diff": 2,
+   "slogan": "Il Cavallo in d2 non si può inchiodare.",
+   "per": "Chi gioca il Bianco e vuole evitare la Winawer, oppure chi con il Nero vuole imparare le strutture della Francese.",
+   "idea": "Con 3.Cd2 il Bianco sostiene e4 senza esporre il Cavallo all'inchiodatura ...Ab4 e tiene libera la spinta c3. Il Nero deve scegliere subito che struttura vuole: chiusa con ...Cf6, aperta con ...c5 e un pedone isolato, oppure il cambio in e4.",
+   "perche": "Si sceglie la Tarrasch per giocare contro la Francese con un piano semplice e solido: centro sostenuto da c3, poi attacco o pressione sul pedone isolato.",
+   "forza": [
+    "Evita la Winawer e l'inchiodatura in c3.",
+    "c3 sostiene d4 contro ...c5.",
+    "Le strutture sono poche e si ripetono."
+   ],
+   "deboli": [
+    "Il Cavallo d2 chiude l'Alfiere c1 per qualche mossa.",
+    "Il Nero ottiene un gioco attivo con ...c5 e ...f6.",
+    "Il Bianco ha meno pressione su d5 che con Cc3."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "La Francese: il Nero prepara ...d5.",
+    "Il Bianco prende tutto il centro.",
+    "Il Nero attacca e4.",
+    "La Tarrasch: il Cavallo difende e4 da d2, dove non può essere inchiodato.",
+    "Il Nero attacca e4 con un pezzo: è la scelta chiusa.",
+    "Il pedone avanza e caccia il Cavallo.",
+    "Il Cavallo si ritira e prepara ...c5 e ...f6.",
+    "Il Bianco sostiene d4 con un pedone.",
+    "Il Nero colpisce subito la catena alla base."
+   ],
+   "bianco": [
+    "Tenere d4 con c3, Ad3, Ce2 e Cf3.",
+    "Se il Nero prende in d4, giocare con il pedone isolato o con i pezzi sul lato di Re.",
+    "Contro ...f6, cambiare in f6 e usare la casa e5."
+   ],
+   "nero": [
+    "...c5, ...Cc6, ...Db6 contro d4.",
+    "...f6 per colpire anche la punta della catena.",
+    "Nella linea con ...c5 e il pedone isolato, giocare con pezzi attivi."
+   ],
+   "strutture": "Con ...Cf6 nasce la catena bianca d4-e5 contro e6-d5, poi spesso un pedone isolato in d4 dopo i cambi; con 3...c5 nasce un pedone isolato nero in d5.",
+   "varianti": [
+    {
+     "t": "3...c5",
+     "m": "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nf6",
+     "d": "Il Nero accetta un pedone isolato in d5 in cambio di pezzi attivi."
+    },
+    {
+     "t": "3...Ae7",
+     "m": "e4 e6 d4 d5 Nd2 Be7 Ngf3 Nf6 e5 Nfd7",
+     "d": "Il Nero aspetta e vede dove va il Cavallo g1."
+    },
+    {
+     "t": "3...dxe4",
+     "m": "e4 e6 d4 d5 Nd2 dxe4 Nxe4 Nd7 Nf3 Ngf6",
+     "d": "Il Nero cede il centro e cerca una posizione solida."
+    }
+   ],
+   "trappole": [],
+   "celebri": "Porta il nome di Siegbert Tarrasch, il grande teorico tedesco."
+  },
+  {
+   "id": "panov",
+   "approfondisce": "caro_kann",
+   "cat": "semiaperte",
+   "t": "Caro-Kann: Attacco Panov",
+   "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6",
+   "stile": [
+    "dinamica",
+    "di attacco"
+   ],
+   "diff": 2,
+   "slogan": "La Caro-Kann diventa una partita con il pedone isolato.",
+   "per": "Chi gioca il Bianco e vuole pezzi attivi contro la Caro-Kann; chi gioca il Nero e deve saper bloccare un pedone isolato.",
+   "idea": "Dopo il cambio in d5 il Bianco spinge c4. Quando il pedone c4 si cambia in d5, il Bianco resta con un pedone isolato in d4: in cambio ha spazio, case e4 ed e5 e pezzi attivi. Il Nero blocca d5 e cerca i cambi.",
+   "perche": "Si sceglie il Panov per evitare le posizioni lente della Caro-Kann e giocare un mediogioco aperto, con piani chiari per entrambi.",
+   "forza": [
+    "Il Bianco ha spazio e case centrali per i Cavalli.",
+    "La rottura d5 e l'attacco sul lato di Re sono sempre possibili.",
+    "Le strutture si collegano alla Semi-Tarrasch e al Gambetto di Donna."
+   ],
+   "deboli": [
+    "Il pedone isolato d4 diventa debole nel finale.",
+    "Se il Nero blocca d5 e cambia i pezzi, il Bianco non ha più compenso.",
+    "Il Bianco deve giocare in modo attivo: aspettare non serve."
+   ],
+   "spiega": [
+    "Il Bianco occupa il centro.",
+    "La Caro-Kann: il Nero prepara ...d5.",
+    "Il Bianco prende il centro.",
+    "Il Nero attacca e4.",
+    "Il Bianco cambia in d5.",
+    "Il Nero riprende di pedone: struttura simmetrica.",
+    "Il Panov: il Bianco attacca d5 con il pedone c.",
+    "Il Cavallo difende d5.",
+    "Il Bianco aggiunge pressione su d5.",
+    "Il Nero sostiene d5 e libera l'Alfiere f8."
+   ],
+   "bianco": [
+    "Pezzi attivi: Cf3, Ad3, 0-0, Te1 e Dc2 o De2.",
+    "Usare le case e5 ed e4 per i Cavalli.",
+    "La rottura d5 per aprire il gioco quando i pezzi sono pronti."
+   ],
+   "nero": [
+    "Bloccare il pedone con un pezzo in d5, poi ...b6 e ...Ab7.",
+    "Cambiare i pezzi: ogni cambio rende il pedone isolato più debole.",
+    "Evitare di lasciare il Re al centro quando il Bianco può spingere d5."
+   ],
+   "strutture": "Pedone bianco isolato in d4 contro pedone nero in e6 (o pedoni a7, b7, f7, g7, h7): è la struttura del pedone di Donna isolato.",
+   "varianti": [
+    {
+     "t": "5...Cc6",
+     "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5 Qb3",
+     "d": "Il Nero sviluppa il Cavallo e inchioda in f3; il Bianco attacca b7 e d5."
+    },
+    {
+     "t": "5...g6",
+     "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 Qb3 Bg7 cxd5 O-O",
+     "d": "Il Nero dà un pedone per lo sviluppo con il fianchetto."
+    },
+    {
+     "t": "Struttura con il pedone isolato",
+     "m": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1",
+     "d": "La posizione tipica: pezzi bianchi attivi, blocco nero in d5."
+    }
+   ],
+   "trappole": [],
+   "celebri": "Porta il nome di Vasily Panov; lo giocò spesso Botvinnik."
   }
  ]
 }
