@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: le fortezze difensive."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Axh3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axh3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Tad8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tad8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: Txd1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txd1 è la scelta della partita. Il motore preferisce di poco Cc3 (vale anche quella)."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Le fortezze difensive",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Dg6+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dg6+ è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

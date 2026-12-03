@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: le maggioranze di pedoni."
    ],
    "hintSq": "c8",
-   "ok": "Esatto: Ae6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ae6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Dxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxe4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a6",
-   "ok": "Esatto: T6a3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: T6a3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Le maggioranze di pedoni",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ta7+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ta7+ è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

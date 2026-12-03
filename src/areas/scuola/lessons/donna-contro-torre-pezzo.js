@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: Donna contro Torre e pezzo leggero."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Cc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d8",
-   "ok": "Esatto: Td5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Td5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: c4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: c4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "Donna contro Torre e pezzo leggero",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rg7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rg7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

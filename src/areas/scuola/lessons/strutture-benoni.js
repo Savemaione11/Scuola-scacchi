@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: le strutture Benoni."
    ],
    "hintSq": "h1",
-   "ok": "Esatto: Thf1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Thf1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g3",
-   "ok": "Esatto: gxf4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: gxf4 è la scelta della partita. Il motore preferisce di poco Txf4 (vale anche quella)."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d6",
-   "ok": "Esatto: Cxe8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Le strutture Benoni",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: fxg6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: fxg6 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

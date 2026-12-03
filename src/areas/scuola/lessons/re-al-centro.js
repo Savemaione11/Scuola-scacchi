@@ -87,7 +87,7 @@ export default {
     "Rileggi il tema: attaccare il Re al centro."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Tc1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc1 è la scelta della partita. Il motore preferisce di poco O-O (vale anche quella)."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e3",
-   "ok": "Esatto: e4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: e4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b5",
-   "ok": "Esatto: Axc6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axc6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Attaccare il Re al centro",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cxe3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cxe3 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

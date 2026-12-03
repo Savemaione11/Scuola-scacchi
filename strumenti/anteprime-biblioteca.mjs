@@ -6,7 +6,7 @@ import ChessMod from "chess.js";
 import {PARTITE} from "../src/areas/biblioteca/partite.js";
 import {sezioneDi,epocaDi} from "../src/areas/biblioteca/sezioni.js";
 import {blocchi,leggiDiagramma} from "../src/areas/biblioteca/testo.js";
-import {reSenzaTrattoSottoScacco} from "./re-sotto-scacco.mjs";
+import {problemiFen} from "./re-sotto-scacco.mjs";
 const Chess=ChessMod.Chess||ChessMod;
 const D="public/dati/biblioteca/";
 const A=JSON.parse(fs.readFileSync(D+"argomenti.json","utf8"));
@@ -86,7 +86,7 @@ const MANUALI={
   "arrocco-sicurezza":{f:"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",m:["e1g1","e8g8"]},
 };
 /* le anteprime scritte a mano devono partire da una posizione legale */
-for(const [id,x] of Object.entries(MANUALI))if(reSenzaTrattoSottoScacco(x.f))throw new Error(`anteprima ${id}: il Re del lato che non ha il tratto è già sotto scacco (${x.f})`);
+for(const [id,x] of Object.entries(MANUALI)){const e=problemiFen(x.f);if(e.length)throw new Error(`anteprima ${id}: posizione impossibile, ${e.join("; ")} (${x.f})`)}
 /* argomenti la cui scheda usa il disegno della sezione invece della scacchiera (la posizione iniziale si ripeterebbe) */
 const ARTE=new Set([]);
 /* Puzzle Lichess (CC0) scelti per argomenti senza un tema Lichess nei file di Allenamento. */

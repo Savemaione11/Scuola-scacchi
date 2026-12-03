@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: le rotture sull&#39;ala."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Cxd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxd4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Cb5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cb5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f7",
-   "ok": "Esatto: fxe6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: fxe6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Le rotture sull'ala",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Txc7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txc7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

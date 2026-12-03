@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: dominio e zugzwang."
    ],
    "hintSq": "h2",
-   "ok": "Esatto: h4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: h4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f7",
-   "ok": "Esatto: f6+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: f6+ è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -165,7 +165,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e8",
-   "ok": "Esatto: Cf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cf6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Dominio e zugzwang",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cf6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cf6 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -52,7 +52,7 @@ export default {
    "hl": [
     "e3"
    ],
-   "html": "<p>Tutta la lotta ruota intorno a d5. Il Bianco deve eliminare o deviare i difensori di quella casa, l&#39;Alfiere in e6 e i Cavalli, prima di installarvi un pezzo: se la occupa troppo presto, il Nero scambia e non resta nulla. Il Nero prepara ...d5: se riesce a farlo in buone condizioni, la debolezza sparisce e il pedone e diventa una forza.</p><div class=\"callout\">Il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato.</div>"
+   "html": "<p>Tutta la lotta ruota intorno a d5. Il Bianco deve eliminare o deviare i difensori di quella casa, l&#39;Alfiere dei campi chiari e i Cavalli, prima di installarvi un pezzo: se la occupa troppo presto, il Nero scambia e non resta nulla. Il Nero prepara ...d5: se riesce a farlo in buone condizioni, la debolezza sparisce e il pedone e diventa una forza.</p><div class=\"callout\">Il Nero gioca ...e5 con il pedone ancora in d6: guadagna spazio, ma accetta la casa d5 debole e il pedone d6 arretrato.</div>"
   },
   {
    "kind": "Riconosci",
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: la struttura Boleslavsky."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Cbd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cbd7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f2",
-   "ok": "Esatto: De3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: De3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: Dc7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "La struttura Boleslavsky",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cg5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cg5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

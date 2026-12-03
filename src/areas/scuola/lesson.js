@@ -142,8 +142,10 @@ function playTask(s,P,head,done,opts){
     const exp=s.line[k];const uci=from+to;
     const alt=(s.alternative&&k===0)?s.alternative:[];/* mosse equivalenti accettate alla prima mossa */
     const pezzoOk=exp.length<5||!mv||!mv.promotion||mv.promotion===exp[4];/* promozione: conta anche il pezzo scelto */
-    if((uci===exp.slice(0,4)&&pezzoOk)||alt.includes(uci)){
-      b.hl=[];b.arrows=[];b.play(exp.slice(0,4)===uci?exp:uci+(mv&&mv.promotion||''));k++;
+    /* ogni matto vale, anche se diverso da quello previsto (come nei puzzle di Allenati) */
+    const prova=new Chess(b.game.fen());const pm=prova.move({from,to,promotion:(mv&&mv.promotion)||'q'});const matto=!!pm&&prova.in_checkmate();
+    if((uci===exp.slice(0,4)&&pezzoOk)||alt.includes(uci)||matto){
+      b.hl=[];b.arrows=[];b.play(exp.slice(0,4)===uci&&pezzoOk?exp:uci+(mv&&mv.promotion||''));k=matto?s.line.length:k+1;
       if(k>=s.line.length){b.interactive=false;b.render();fb('ok',s.ok);done(first);
         if(opts.inline)opts.after(first);else{$('#nx').innerHTML=nextBtn();bindNext()}return}
       fb('ok','Bene, continua…');b.interactive=false;b.render();

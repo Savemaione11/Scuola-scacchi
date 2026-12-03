@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: finali di Torre pratici."
    ],
    "hintSq": "e1",
-   "ok": "Esatto: Ta1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ta1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g3",
-   "ok": "Esatto: Rh4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rh4 è la scelta della partita. Il motore preferisce di poco gxh5 (vale anche quella)."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a3",
-   "ok": "Esatto: Txa7+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txa7+ è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "Finali di Torre pratici",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Tf3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tf3 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

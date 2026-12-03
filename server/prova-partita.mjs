@@ -115,8 +115,8 @@ p = await chiama({ az: "stato", id: "no" }); assert.equal(p.stato, 400);
   r = await c({ az: "muovi", id: h, tok: A, n: 0, uci: "a7a8n" }); assert.deepEqual(r.mosse, ["a7a8n"]);
   r = await c({ az: "crea", tok: A, minuti: 0, colore: "w", fen: "8/8/8/8/8/8/8/K7 w - - 0 1" }); assert.equal(r.fen, null); // senza Re nero: si parte dall'inizio
   // stallo deciso dal server anche se il browser non lo dice
-  r = await c({ az: "crea", tok: A, minuti: 0, colore: "w", fen: "7k/8/5QK1/8/8/8/8/8 w - - 0 1" }); const s = r.id;
+  r = await c({ az: "crea", tok: A, minuti: 0, colore: "w", fen: "7k/8/4Q1K1/8/8/8/8/8 w - - 0 1" }); const s = r.id;
   await c({ az: "entra", id: s, tok: B });
-  r = await c({ az: "muovi", id: s, tok: A, n: 0, uci: "f6f7" }); assert.equal(r.ris, "1/2-1/2"); assert.equal(r.motivo, "stallo");
+  r = await c({ az: "muovi", id: s, tok: A, n: 0, uci: "e6f7" }); assert.equal(r.ris, "1/2-1/2"); assert.equal(r.motivo, "stallo");
 }
 console.log("Partite online: tutte le prove superate.");

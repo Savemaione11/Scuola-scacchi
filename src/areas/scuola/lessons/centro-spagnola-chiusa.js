@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il centro della Spagnola chiusa."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: d4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: d4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: d5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: d5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b5",
-   "ok": "Esatto: bxa4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: bxa4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Il centro della Spagnola chiusa",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: c3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: c3 è la scelta della partita. Il motore preferisce di poco Txh6.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

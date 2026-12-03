@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: la coppia degli Alfieri."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Axg4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axg4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: b6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: b6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e8",
-   "ok": "Esatto: Txd8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txd8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "La coppia degli Alfieri",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ac4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ac4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

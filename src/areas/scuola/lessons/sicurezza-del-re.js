@@ -83,7 +83,7 @@ export default {
     "Rileggi il tema: la sicurezza del Re."
    ],
    "hintSq": "e1",
-   "ok": "Esatto: O-O è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: O-O è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Ac5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ac5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: cxd5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: cxd5 è la scelta della partita. Il motore preferisce di poco Txd5 (vale anche quella)."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "La sicurezza del Re",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Txb6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txb6 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

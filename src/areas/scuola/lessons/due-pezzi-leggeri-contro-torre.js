@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: due pezzi leggeri contro una Torre."
    ],
    "hintSq": "d5",
-   "ok": "Esatto: dxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: dxe4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c8",
-   "ok": "Esatto: Ae6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ae6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "g6",
-   "ok": "Esatto: gxf5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: gxf5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Due pezzi leggeri contro una Torre",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Thg8 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Thg8 è la scelta della partita. Il motore preferisce di poco h3.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

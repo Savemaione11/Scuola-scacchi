@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: contrattacco centrale contro l&#39;attacco d&#39;ala."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Ce2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f4",
-   "ok": "Esatto: f5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: f5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f2",
-   "ok": "Esatto: Dh4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dh4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Contrattacco centrale contro l'attacco d'ala",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cxf7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cxf7 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

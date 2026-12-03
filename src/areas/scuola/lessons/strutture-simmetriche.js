@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: le strutture simmetriche."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Cbd2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cbd2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Cxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "h8",
-   "ok": "Esatto: Thc8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Thc8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Le strutture simmetriche",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Td4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Td4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: il centro chiuso."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ce7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f1",
-   "ok": "Esatto: Txf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txf3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d5",
-   "ok": "Esatto: dxc6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: dxc6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -187,7 +187,7 @@ export default {
      ],
      "skill": "Il centro chiuso",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: cxb6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: cxb6 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

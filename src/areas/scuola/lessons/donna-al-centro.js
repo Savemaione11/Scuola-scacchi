@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: centralizzare la Donna."
    ],
    "hintSq": "d1",
-   "ok": "Esatto: Dc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e5",
-   "ok": "Esatto: exd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: exd4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Db2+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Db2+ è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Centralizzare la Donna",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Axg2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Axg2 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

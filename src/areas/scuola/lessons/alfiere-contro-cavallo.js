@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: l&#39;alfiere superiore al cavallo."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Dxf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxf3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g7",
-   "ok": "Esatto: g6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: g6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -155,7 +155,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Rxe8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rxe8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "skill": "L'Alfiere superiore al Cavallo",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ce3+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ce3+ è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

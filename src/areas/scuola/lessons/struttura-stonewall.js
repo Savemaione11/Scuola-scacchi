@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: la struttura Stonewall."
    ],
    "hintSq": "c4",
-   "ok": "Esatto: cxd5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: cxd5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Cd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -167,7 +167,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Tag8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tag8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -200,7 +200,7 @@ export default {
      ],
      "skill": "La struttura Stonewall",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: h3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: h3 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

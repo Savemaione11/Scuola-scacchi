@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: i pedoni sospesi."
    ],
    "hintSq": "f1",
-   "ok": "Esatto: Aa6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Aa6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Ab4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -167,7 +167,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Tc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc2 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -200,7 +200,7 @@ export default {
      ],
      "skill": "I pedoni sospesi",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Tc5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tc5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

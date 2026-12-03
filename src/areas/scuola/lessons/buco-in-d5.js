@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il buco in d5."
    ],
    "hintSq": "g4",
-   "ok": "Esatto: g5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: g5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "h3",
-   "ok": "Esatto: h4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: h4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b6",
-   "ok": "Esatto: Dd8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dd8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Il buco in d5",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Dxf4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dxf4 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il centro classico di pedoni."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: exd5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: exd5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: b5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: b5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a4",
-   "ok": "Esatto: a5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: a5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "Il centro classico di pedoni",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Txd1 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txd1 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

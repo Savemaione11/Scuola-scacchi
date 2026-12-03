@@ -37,7 +37,7 @@ export default {id:'valore-pezzi',livello:1,titolo:'Valore dei pezzi',temi:['adv
   segni:{10:'!!',12:'#'},
   html:`<p>Il Bianco è sotto di una montagna di materiale: due Torri e una Donna rispetto al Nero. Eppure vince, perché il Re nero è esposto e i suoi pezzi sono lontani. È l'esempio perfetto di come il valore dei pezzi sia un punto di partenza, non l'ultima parola.</p>`},
  {kind:'Giocala tu',title:'Dai il matto come Anderssen',type:'play',fen:IMM2,line:['e4e5','b2a1','f1e2','b8a6','f5g7','e8d8','f3f6','g8f6','d6e7'],matto:true,libera:true,skill:'il valore dipende dalla posizione',
-  html:`<p>Il Nero ha preso la seconda Torre. Muove il Bianco: sacrifica ancora e vinci in sette mosse.</p>`,
+  html:`<p>Il Nero ha preso la seconda Torre. Muove il Bianco: sacrifica ancora e rigioca il finale della partita, cinque mosse fino al matto. Il Nero risponde come nella partita: oggi sappiamo che con la difesa migliore si sarebbe salvato.</p>`,
   replies:{'b2a1':'19…Dxa1+','b8a6':'20…Ca6','e8d8':'21…Rd8','g8f6':'22…Cxf6'},
   hints:['Avanza il pedone di Re: apre la diagonale del tuo Alfiere.','Dopo lo scacco il Re si sposta in e2.','Il Cavallo prende in g7 con scacco.','Donna in f6 con scacco: il Nero deve prenderla.','Alfiere in e7: matto.'],
   ok:'Ae7#. Hai ripetuto una delle combinazioni più famose di sempre.'},

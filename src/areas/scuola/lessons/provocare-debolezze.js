@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: provocare debolezze."
    ],
    "hintSq": "e1",
-   "ok": "Esatto: O-O è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: O-O è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Cec5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cec5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -165,7 +165,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d6",
-   "ok": "Esatto: d5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: d5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Provocare debolezze",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Cd5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cd5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

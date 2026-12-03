@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: attività e coordinazione dei pezzi."
    ],
    "hintSq": "d6",
-   "ok": "Esatto: Cb7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cb7 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Te8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Te8 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Tc1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Attività e coordinazione dei pezzi",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Txf5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txf5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

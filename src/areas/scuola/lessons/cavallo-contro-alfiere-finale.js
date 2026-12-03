@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: finali Cavallo contro Alfiere."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Tc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Tc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f7",
-   "ok": "Esatto: f5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: f5 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Finali Cavallo contro Alfiere",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: g5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: g5 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

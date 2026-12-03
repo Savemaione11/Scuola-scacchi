@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: fissare le debolezze."
    ],
    "hintSq": "e8",
-   "ok": "Esatto: O-O è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: O-O è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "h4",
-   "ok": "Esatto: Cf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cf3 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Ce4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce4 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Fissare le debolezze",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Axc2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Axc2 è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

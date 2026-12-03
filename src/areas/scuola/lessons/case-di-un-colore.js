@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: attaccare le case di un colore."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Cxa6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxa6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Tae1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tae1 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Cxf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxf6 è la scelta della partita, e il motore la mette fra le migliori."
   },
   {
    "kind": "Verifica",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Attaccare le case di un colore",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ch5+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ch5+ è la scelta della partita, e il motore la mette fra le migliori.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
