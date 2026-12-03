@@ -4,7 +4,6 @@ import {Chess} from "chess.js";
 import {Sound} from "./sound.js";
 import {pezzoUrl} from "./pezzi.js";
 import {abbina,scarto,calmo,DURATA,CURVA,CURVA_VIA} from "./scivolo.js";
-export const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 export const FILES='abcdefgh';
 export function Board(el,opts){
   this.el=el;this.opts=opts||{};this.game=new Chess(this.opts.fen);this.orient=this.opts.orient||'w';
@@ -119,7 +118,6 @@ Board.prototype.mostraPromo=function(){
   this.el.appendChild(ov);
 };
 /* mossa in formato UCI con la promozione scelta (e7e8n); senza lettera vale la Donna */
-export const uciDi=mv=>mv.from+mv.to+(mv.promotion||'');
 /* trascinamento: il pezzo resta "in mano" finché non si rilascia */
 /* da qui in poi la scacchiera è «in gioco»: niente più scorrimento della pagina sopra di lei */
 Board.prototype.mioPezzo=function(sq){if(!(this.interactive||this.inPre())||this.onClick)return false;const src=this.src(),p=src.get(sq);return !!p&&p.color===src.turn()};

@@ -87,4 +87,3 @@ export function materiale(F) {
   for (const p of F.values()) m[p.color] += VAL[p.type];
   return m;
 }
-export const numeroPezzi = (F) => F.size;

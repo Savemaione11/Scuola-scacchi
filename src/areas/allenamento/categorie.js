@@ -54,7 +54,6 @@ export const ESERCIZI = [
   { id: 'ripasso', emoji: '🔁', nome: 'Ripasso', colore: '#e9b04a', breve: 'Errori e lezioni da rivedere oggi' },
 ];
 
-export const RIEPILOGO = { id: '', emoji: '🏠', nome: 'Riepilogo' };
 /* Niente fila di schede delle sezioni (Saverio 02/12): si entra dai riquadri di Allenati e da ogni sezione si torna
    col tasto a sinistra del titolo (sul telefono solo la freccia). */
 export const indietroHtml = (href = '#allenamento', nome = 'Allenati') =>

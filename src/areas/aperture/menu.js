@@ -5,7 +5,6 @@ function chiudi(){if(aperto){aperto.m.remove();aperto.b.setAttribute("aria-expan
 document.addEventListener("click",e=>{if(aperto&&!aperto.m.contains(e.target)&&e.target!==aperto.b&&!aperto.b.contains(e.target))chiudi()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")chiudi()});
 
-export const chiudiMenu=chiudi;
 /* posizione fissa rispetto alla finestra: l'elenco non resta tagliato dai riquadri con scorrimento */
 function posiziona(m,btn){
   const z=Z(),q=btn.getBoundingClientRect(),bb={left:q.left/z,right:q.right/z,top:q.top/z,bottom:q.bottom/z},iw=innerWidth/z,fondo=innerHeight/z-(document.getElementById("bottomnav")?.offsetHeight||0)-8;

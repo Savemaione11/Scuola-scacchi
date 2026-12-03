@@ -3,7 +3,6 @@ import { Chess } from 'chess.js';
 import { VAL, NOME_ART, foto, attacca, attaccanti, inPresa, inchiodati, trovaRe, materiale } from './scacchi.js';
 
 const altro = (c) => (c === 'w' ? 'b' : 'w');
-export const nomeCol = (c) => (c === 'w' ? 'il Bianco' : 'il Nero');
 
 export function giocaUci(g, uci) {
   return g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || 'q' });

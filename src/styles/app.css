@@ -617,7 +617,6 @@ body .al-tile{background:color-mix(in srgb,var(--c) 9%,var(--surface))}
 body .al-consiglio{background:color-mix(in srgb,var(--c) 11%,var(--surface))}
 body .pz-gr{background:color-mix(in srgb,var(--c) 8%,var(--surface))}
 body .bk-th.art{background:color-mix(in srgb,var(--sc) 28%,var(--surface))}
-body .hm-med{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
 body .hm .hm-lez{background:color-mix(in srgb,var(--accent) 9%,var(--surface))!important}
 
 /* ---------- Menu: indicatore che scivola, passaggio e pressione, ingresso a cascata ---------- */
@@ -694,10 +693,6 @@ body .hm .hm-lez{background:color-mix(in srgb,var(--accent) 9%,var(--surface))!i
 /* lente disegnata nelle caselle di ricerca della Biblioteca e delle Partite (prima era un'emoji) */
 .bk-search>svg{flex:none;color:var(--muted)}
 .bk-search:focus-within>svg{color:var(--accent)}
-/* Traguardi di Oggi: su PC i prossimi tre (lezioni, giorni, capitoli) riempiono la scheda; su telefono solo il primo */
-.hm-trag .hm-pross .hm-med{width:32px;height:32px;font-size:calc(17px*var(--k))}
-body .hm-med:not(.muto){background:color-mix(in srgb,var(--accent) 26%,var(--surface-2))}
-@media (max-width:900px){.hm-trag .hm-pross+.hm-pross{display:none}}
 /* Telefono, lezioni ed esercizi: scacchiera, domanda, esito e pulsanti nello stesso schermo (390×800) senza scorrere.
    Titolo su una riga accanto a «←», niente etichetta del passo (c'è già sopra il pannello), scacchiera che cede
    un poco in altezza sugli schermi bassi. */

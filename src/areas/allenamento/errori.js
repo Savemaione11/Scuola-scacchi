@@ -66,7 +66,7 @@ function sessione(main, primo, vivo, setFerma) {
       spiegazione: esc(`${quando(e)}, alla mossa ${e.mossa} hai giocato ${it(e.sanGiocata)}. Era meglio ${it(meglio)}${seguito ? `, con il seguito ${seguito}` : ''}.`),
     };
     setFerma(giocaPuzzle(area, pz, {
-      etichetta: `${quando(e)} · mossa ${e.mossa}`, mostraTemi: false,
+      etichetta: esc(`${quando(e)} · mossa ${e.mossa}`), mostraTemi: false,
       fine: r => {
         fatti++; if (r.giusto) giusti++;
         const cs = leggiCarte(), k = 'e:' + e.id;

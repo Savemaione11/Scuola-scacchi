@@ -157,7 +157,7 @@ function collegaAnteprime(el) {
       const pz = piuVicino(elenco, r, new Set());
       if (!pz) { box.remove(); return; }
       let fen = pz.fen, lato;
-      if (!pz.subito) { const { Chess } = await import('chess.js'); const g = new Chess(pz.fen); const m = pz.mosse[0]; g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = g.fen(); }
+      if (!pz.subito) { const g = new Chess(pz.fen); const m = pz.mosse[0]; g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); fen = g.fen(); }
       lato = fen.split(' ')[1];
       box.innerHTML = `${mini(fen, lato)}<span>Muove il ${lato === 'w' ? 'Bianco' : 'Nero'} · clicca per provare</span>`;
       box.classList.add('pronta');
