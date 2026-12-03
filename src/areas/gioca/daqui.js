@@ -13,6 +13,7 @@ import { chiudiConIndietro } from "../allenamento/giorno.js";
 import { analisiGiudizio, giudica, CLASSI, prob } from "./review.js";
 import { spiega, parolaValutazione } from "./spiega.js";
 import { caratteristiche, descriviMossa, giocaUci, temaErrore } from "./motivi.js";
+import { rigaChiMuove, scriviChiMuove } from "../../core/chimuove.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MS_SF = 800;           // ricerca della risposta di Stockfish (piena forza): la mossa non aspetta il giudizio
@@ -88,12 +89,12 @@ export function giocaDaQui(R, fen, dip) {
   }
   function stato() {
     const pos = $("#rv-pos"); if (!pos) return;
-    if (G.vis < ultima()) pos.textContent = G.vis < 0 ? "Inizio" : `Mossa ${parseInt(G.mosse[G.vis].fenPrima.split(" ")[5] || "1", 10)}`;
-    else {
-      const turno = new Chess(fenVista()).turn();
-      const txt = G.fine ? "Fine" : G.pensa ? "Pensa…" : turno === col ? "Tocca a te" : "";
-      pos.innerHTML = `${!G.fine && txt ? `<i class="pal pal-${turno} chi-pal" aria-hidden="true"></i>` : ""}${esc(txt)}`;
-    }
+    /* fra le frecce solo il punto della linea; chi muove sta nel componente unico accanto alla scacchiera */
+    pos.textContent = G.vis < 0 ? "Inizio" : `Mossa ${parseInt(G.mosse[G.vis].fenPrima.split(" ")[5] || "1", 10)}`;
+    const turno = new Chess(fenVista()).turn();
+    if (G.vis < ultima()) scriviChiMuove($("#gq-chi"), turno);
+    else if (G.fine) scriviChiMuove($("#gq-chi"), null, "Fine");
+    else scriviChiMuove($("#gq-chi"), turno, G.pensa ? "Pensa…" : turno === col ? "Tocca a te" : undefined);
     const ind = $("#rv-ind"), av = $("#rv-av");
     if (ind) ind.disabled = G.vis < 0; if (av) av.disabled = G.vis >= ultima();
   }
@@ -163,6 +164,7 @@ export function giocaDaQui(R, fen, dip) {
 
   /* ---------- pannello ---------- */
   const p = $("#pannello");
+  if (!$("#gq-chi")) p.insertAdjacentHTML("beforebegin", rigaChiMuove('id="gq-chi"'));
   p.innerHTML = `<div class="rv-testa gp-testa"><button type="button" class="btn" id="gp-torna">Torna alla partita</button>
       ${tendina("Altro", `<button type="button" id="gp-annulla">Annulla la mia ultima mossa</button><button type="button" id="gp-ricomincia">Ricomincia da qui</button>`, "dx")}</div>
     <p class="gp-chi">Tu con il ${col === "w" ? "Bianco" : "Nero"}; per ${esc(avv)} muove Stockfish al massimo.</p>
@@ -196,6 +198,7 @@ export function giocaDaQui(R, fen, dip) {
     b.orient = salva.orient;
     if (salva.opp != null && $("#ck-opp")) $("#ck-opp").innerHTML = salva.opp;
     if (salva.me != null && $("#ck-me")) $("#ck-me").innerHTML = salva.me;
+    $("#gq-chi")?.remove();
     torna();
   }
   G.esci = esci;

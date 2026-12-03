@@ -163,5 +163,3 @@ a.ap-var{text-decoration:none}
 .ap-riga2 .mnu.sel .mnu-b{width:100%}
 .ap-fl{color:var(--muted);font-size:var(--fs-s)}
 .ap-form .mnu.sel{min-width:200px}
-.ap-chi{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-html body .ap-chi>.chi-muove{margin:0}

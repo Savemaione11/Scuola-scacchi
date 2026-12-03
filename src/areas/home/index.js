@@ -145,7 +145,7 @@ async function puzzleDelGiorno(box){
   if(!g){box.innerHTML=`<div class="og-pzh"><h2>Puzzle del giorno</h2></div><p class="muted">Non disponibile. <a href="#allenamento">Puzzle</a></p>`;return}
   const turno=new Chess(g.pz.fen).turn();
   /* chi muove (pallino pieno, come in Revisione) sta sulla riga del titolo; il tema del puzzle non si dice prima */
-  box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2><span class="turn og-pzm chi-muove" id="hmPm"></span></div>
+  box.innerHTML=`<div class="og-pzh"><h2 id="ogPz">Puzzle del giorno</h2><span class="turn og-pzm" id="hmPm"></span></div>
    <div class="og-pzc">
     <div class="og-pzb" aria-hidden="true"><div class="boardbox" id="hmPb"></div></div>
    </div>`;

@@ -16,8 +16,8 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
   const g = new Chess(pz.fen);
   const lato = pz.orient || (pz.subito ? g.turn() : (g.turn() === 'w' ? 'b' : 'w')); // chi risolve; nei puzzle Lichess muove dopo l'avversario
   const scelta = Array.isArray(pz.scelte) && pz.scelte.length > 1; // domanda a scelta multipla (che apertura è?)
-  el.innerHTML = `<div class="lesson pz"><div><div class="boardbox" data-b></div></div>
-    <div class="sidecol">${turno ? '' : rigaChiMuove('data-turno')}<div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
+  el.innerHTML = `<div class="lesson pz"><div><div class="boardbox" data-b></div></div>${turno ? '' : rigaChiMuove('data-turno')}
+    <div class="sidecol"><div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
     ${pz.domanda ? `<p class="pz-dom">${pz.domanda}</p>` : ''}
     ${scelta ? `<div class="mc pz-scelte" role="group" aria-label="Risposte">${pz.scelte.map((t, i) => `<button type="button" class="pz-sc" data-i="${i}">${t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</button>`).join('')}</div>` : ''}
     <div data-fb aria-live="polite"></div>

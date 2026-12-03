@@ -102,8 +102,8 @@ export function giocaFinale(el, id) {
   el.innerHTML = `<section class="fn-gioco">
     <div class="lhead"><a class="back" href="#allenamento/finali">&larr; Finali</a><h1>${esc(f.titolo)}</h1></div>
     <div class="lesson pz"><div><div class="boardbox" data-b></div>
-      <div class="underboard"><span data-conta></span></div></div>
-      <div class="sidecol">${rigaChiMuove('data-turno')}<div class="panel">
+      <div class="underboard"><span data-conta></span></div></div>${rigaChiMuove('data-turno')}
+      <div class="sidecol"><div class="panel">
         <span class="kind">${esc(f.compito)} col ${io === 'w' ? 'Bianco' : 'Nero'}</span>
         <h2 data-titolo>${esc(f.breve)}</h2>
         <p class="fn-stato" data-stato aria-live="polite">Controllo la posizione…</p>
