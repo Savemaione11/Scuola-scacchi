@@ -1375,7 +1375,7 @@ function dettaglio(R, t) {
   };
   /* «Gioca da qui» (prima c'erano anche «Prova un'altra mossa» e il salto in Gioca): si continua sulla stessa scacchiera
      contro Stockfish al massimo, con il commento di ogni mossa; «Torna alla partita» riporta qui (daqui.js) */
-  $("#daqui").onclick = () => giocaDaQui(R, p.fenPrima, { $, vivi, t, motore: getMotore, orig: { san: p.san, classe: p.classe }, torna: () => { R.board.onMove = null; mostraRevisione(R, t, { idx: R.idx }); } });
+  $("#daqui").onclick = () => giocaDaQui(R, p.fenPrima, { $, vivi, t, motore: getMotore, analista: getAnalista, prof: PROF_REV, orig: { san: p.san, classe: p.classe }, torna: () => { R.board.onMove = null; mostraRevisione(R, t, { idx: R.idx }); } });
 }
 
 /* Commenti e varianti di un PGN importato: la nota dopo la mossa k e le altre mosse possibili al posto della mossa k.

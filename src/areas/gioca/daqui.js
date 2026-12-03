@@ -10,13 +10,11 @@ import { it } from "../../core/notation.js";
 import { frecce } from "../../core/frecce.js";
 import { menu as tendina } from "../../core/menu.js";
 import { chiudiConIndietro } from "../allenamento/giorno.js";
-import { mettiAvatar } from "../../core/avatar.js";
 import { analisiGiudizio, giudica, CLASSI, prob } from "./review.js";
 import { spiega, parolaValutazione } from "./spiega.js";
 import { caratteristiche, descriviMossa, giocaUci, temaErrore } from "./motivi.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const MS_SF = 1500;          // tempo di riflessione di Stockfish (piena forza, un thread)
 const ATTESA_MIN = 650;      // la risposta non arriva mai di colpo: si vede che «pensa»
 const SBAGLIATE = ["imprecisione", "errore", "grave"];
 const FRASE_TEMA = {
@@ -49,20 +47,28 @@ export function giocaDaQui(R, fen, dip) {
   R.gp = G;
   const ok = () => vivi(t) && !G.via && R.gp === G;
 
-  // la scacchiera dal lato di chi gioca; nomi sopra e sotto: Stockfish e Tu (si rimettono uscendo)
+  /* nomi e immagini restano quelli della partita (Saverio 03/12: l'avversario è quello di allora, anche se a muovere è
+     Stockfish). Se giochi il colore che stava in alto la scacchiera si gira e i due nomi si scambiano. */
   const salva = { orient: b.orient, opp: $("#ck-opp")?.innerHTML, me: $("#ck-me")?.innerHTML };
-  b.orient = col;
-  { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = "Stockfish spietato"; if (giu) giu.textContent = "Tu";
-    mettiAvatar($("#ck-opp"), { tipo: "bot", nome: "Stockfish spietato", bot: "sf-max" }); mettiAvatar($("#ck-me"), { tipo: "tu", nome: "Tu" }); }
+  if (b.orient !== col) { b.orient = col; const su = $("#ck-opp"), giu = $("#ck-me"); if (su && giu) { su.innerHTML = salva.me; giu.innerHTML = salva.opp; } }
+  const avv = (col === "w" ? R.partita.nero : R.partita.bianco) || "L'avversario";
   for (const id of ["#ck-opp", "#ck-me"]) { const e = $(id); if (e) { e.classList.add("senza"); e.classList.remove("on", "low"); const v = e.querySelector(".cv"); if (v) v.textContent = ""; } }
 
+  /* Stesse analisi della Revisione: profondità 18, una linea (rivedi in review.js). Le posizioni della partita originale
+     riusano l'analisi già fatta, così la stessa posizione ha sempre lo stesso giudizio e la stessa mossa migliore. */
+  const prof = dip.prof || 18;
+  for (const q of R.rev?.plies || []) {
+    const mosse = q.lineaMigliore?.length ? q.lineaMigliore : q.migliore ? [q.migliore] : null;
+    if (mosse && (q.cpPrima != null || q.mattoPrima != null)) G.cache.set(q.fenPrima, Promise.resolve([{ pv: 1, depth: prof, cp: q.cpPrima, matto: q.mattoPrima, mosse }]));
+  }
   const analisi = (f) => {
-    if (!G.cache.has(f)) G.cache.set(f, analisiGiudizio(motore(), f));
+    if (!G.cache.has(f)) G.cache.set(f, analisiGiudizio(motore(), f, { depth: prof, linee: 1 }));
     return G.cache.get(f);
   };
   const ultima = () => G.mosse.length - 1;
   const fenVista = () => (G.vis >= 0 ? G.mosse[G.vis].fenDopo : G.fen0);
-  const tocca = () => !G.fine && !G.pensa && G.vis === ultima() && new Chess(fenVista()).turn() === col;
+  /* si può giocare da ogni posizione della linea in cui tocca a te: una mossa nuova sostituisce il seguito */
+  const tocca = () => { const g = new Chess(fenVista()); return g.turn() === col && !g.game_over() && !(G.vis === ultima() && G.pensa); };
 
   /* ---------- disegno ---------- */
   function mostra(anima = false) {
@@ -80,7 +86,7 @@ export function giocaDaQui(R, fen, dip) {
     if (G.vis < ultima()) pos.textContent = G.vis < 0 ? "Inizio" : `Mossa ${parseInt(G.mosse[G.vis].fenPrima.split(" ")[5] || "1", 10)}`;
     else {
       const turno = new Chess(fenVista()).turn();
-      const txt = G.fine ? "Fine" : G.pensa ? "Stockfish pensa…" : turno === col ? "Tocca a te" : "";
+      const txt = G.fine ? "Fine" : G.pensa ? "Pensa…" : turno === col ? "Tocca a te" : "";
       pos.innerHTML = `${!G.fine && txt ? `<i class="pal pal-${turno}" aria-hidden="true"></i>` : ""}${esc(txt)}`;
     }
     const ind = $("#rv-ind"), av = $("#rv-av");
@@ -95,7 +101,7 @@ export function giocaDaQui(R, fen, dip) {
       return;
     }
     const c = e.classe ? CLASSI[e.classe] : null;
-    const tag = !e.mia ? `<span class="tag">Stockfish</span>` : c ? `<span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${esc(c.nome)}</span>` : `<span class="tag">…</span>`;
+    const tag = !e.mia ? `<span class="tag">${esc(avv)}</span>` : c ? `<span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${esc(c.nome)}</span>` : `<span class="tag">…</span>`;
     const testo = e.testo ? e.testo.map((x) => `<p>${x}</p>`).join("") : `<p class="nota carica">${e.mia ? "Analisi in corso…" : "Guardo che cosa minaccia…"}</p>`;
     const l = e.sp?.lezione;
     const sp = e.sp === "carica" ? `<p class="nota carica">Ti spiego perché…</p>`
@@ -154,7 +160,7 @@ export function giocaDaQui(R, fen, dip) {
   const p = $("#pannello");
   p.innerHTML = `<div class="rv-testa gp-testa"><button type="button" class="btn" id="gp-torna">Torna alla partita</button>
       ${tendina("Altro", `<button type="button" id="gp-annulla">Annulla la mia ultima mossa</button><button type="button" id="gp-ricomincia">Ricomincia da qui</button>`, "dx")}</div>
-    <p class="gp-chi">Tu con il ${col === "w" ? "Bianco" : "Nero"}, Stockfish al massimo con il ${col === "w" ? "Nero" : "Bianco"}.</p>
+    <p class="gp-chi">Tu con il ${col === "w" ? "Bianco" : "Nero"}; per ${esc(avv)} muove Stockfish al massimo.</p>
     <div id="dett"></div>
     <div class="moves" id="mv"></div>`;
   $("#turn").innerHTML = frecce({ tasti: ["ind", "av"], attr: { ind: 'id="rv-ind"', av: 'id="rv-av"' }, mezzo: '<span id="rv-pos" class="frc-pos" aria-live="polite"></span>' });
@@ -205,6 +211,7 @@ export function giocaDaQui(R, fen, dip) {
   };
 
   async function mossaMia(uci) {
+    if (G.vis < ultima()) { G.mosse.length = G.vis + 1; G.k++; G.pensa = false; G.fine = null; motore().stop(); }   // nuova strada: il seguito si toglie
     const k = G.k;
     const fenA = fenVista();
     const g = new Chess(fenA); const m = giocaUci(g, uci); if (!m) return;
@@ -217,8 +224,8 @@ export function giocaDaQui(R, fen, dip) {
     const inizio = Date.now();
     try {
       const la = await analisi(fenA);
-      let lB = null, rB = null;
-      if (!fineB) { rB = await motore().analizza(e.fenDopo, { movetime: MS_SF, multipv: 1, nuova: false }); lB = rB.linee[0]; }
+      // la posizione dopo, alla stessa profondità: serve per il giudizio e dà la risposta di Stockfish (la sua prima scelta)
+      const lB = fineB ? null : (await analisi(e.fenDopo))[0];
       if (!ok() || k !== G.k) return;
       const gd = giudica(la, uci) || giudica(la, uci, fineB ? { terminale: fineB } : lB);
       e.classe = gd.classe;
@@ -229,7 +236,7 @@ export function giocaDaQui(R, fen, dip) {
       if (fineB) { perche(e, k); return; }
       const resto = ATTESA_MIN - (Date.now() - inizio); if (resto > 0) await new Promise((r) => setTimeout(r, resto));
       if (!ok() || k !== G.k) return;
-      await rispostaSf(rB, k);
+      await rispostaSf(lB?.mosse?.[0], k);
       perche(e, k);
     } catch (err) {
       console.error(err);
@@ -239,8 +246,8 @@ export function giocaDaQui(R, fen, dip) {
   }
 
   // Stockfish gioca la sua prima scelta; poi si guarda che cosa minaccia e si prepara l'analisi della posizione per la tua mossa
-  async function rispostaSf(rB, k) {
-    const fenB = fenVista(); const uci = rB.migliore;
+  async function rispostaSf(uci, k) {
+    const fenB = fenVista();
     const g = new Chess(fenB); const m = giocaUci(g, uci);
     if (!m) { G.pensa = false; mostra(); return; }
     const e = { uci, san: m.san, col: m.color, fenPrima: fenB, fenDopo: g.fen(), mia: false, classe: "migliore", testo: null, val: null };
@@ -302,7 +309,7 @@ export function giocaDaQui(R, fen, dip) {
     const g = new Chess(f); if (g.in_check()) return null;
     const parti = f.split(" "); parti[1] = parti[1] === "w" ? "b" : "w"; parti[3] = "-";
     const fn = parti.join(" "); let gn; try { gn = new Chess(fn); if (!gn.moves().length) return null; } catch { return null; }
-    const r = await motore().analizza(fn, { depth: 10, multipv: 1 });
+    const r = await motore().analizza(fn, { depth: 10, multipv: 1, nuova: false });
     const l = r.linee[0]; if (!l?.mosse?.length) return null;
     const ora = G.cache.has(f) ? (await G.cache.get(f))?.[0] : null;
     const cpOra = ora ? -(ora.matto != null ? (ora.matto > 0 ? 10000 : -10000) : ora.cp) : 0;   // per chi minaccia
@@ -317,7 +324,7 @@ export function giocaDaQui(R, fen, dip) {
     if (!e.spDa) return;
     e.sp = "carica"; if (G.mosse[G.vis] === e) dettaglio();
     try {
-      const sp = await spiega(motore(), e.spDa.fen, e.spDa.migliore, e.uci);
+      const sp = await spiega((dip.analista || motore)(), e.spDa.fen, e.spDa.migliore, e.uci);
       if (!ok() || k !== G.k) return;
       e.sp = sp;
     } catch (err) { console.error(err); e.sp = null; }
