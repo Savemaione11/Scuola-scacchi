@@ -3,8 +3,6 @@
    Niente giudizi inventati: solo fatti (secondi e classe della mossa) e la mossa che Stockfish preferiva. */
 const ERRORI = ["errore", "grave"];
 export const durata = (s) => { s = Math.round(s); const m = Math.floor(s / 60); return m ? `${m}:${String(s % 60).padStart(2, "0")}` : `${s} s`; };
-const numero = (p) => `${Math.floor(p.i / 2) + 1}${p.col === "w" ? "." : "…"}`;
-export const etichettaMossa = (p) => `${numero(p)}`;
 
 /** { tot, medio, piuLunga, barre, aperturaPerc, lenteSbagliate, fretta, budget, usoPerc } oppure null se mancano i dati. */
 export function analisiTempo(rev, tempi, mio, cadenza, perTempo) {

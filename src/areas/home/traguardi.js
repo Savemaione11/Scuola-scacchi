@@ -19,7 +19,6 @@ const ELENCO=[
   {id:"gio100",e:"💎",t:"Cento giorni di fila",k:"giorni",n:100},
   {id:"cap14",e:"👑",t:"Tutto il percorso",k:"capitoli",n:14}
 ];
-const UNITA={lezioni:["lezione","lezioni"],giorni:["giorno","giorni"],capitoli:["capitolo","capitoli"]};
 
 /* valori: {lezioni, giorni, capitoli} → {presi:[...], nuovi:[...], prossimo:{...,v}} */
 export function traguardi(valori){
@@ -34,16 +33,6 @@ export function traguardi(valori){
   const prossimi=["lezioni","giorni","capitoli"].map(k=>ELENCO.find(t=>t.k===k&&!presi.includes(t))).filter(Boolean)
     .sort((a,b)=>ELENCO.indexOf(a)-ELENCO.indexOf(b)).map(p=>({...p,v:Math.min(valori[p.k]||0,p.n)}));
   return {presi,nuovi,prossimo:prossimi[0]||null,prossimi};
-}
-
-export function vetrina({presi,prossimi=[]}){
-  const medaglie=presi.slice(-6).map(t=>`<span class="hm-med" title="${t.t}" aria-label="${t.t}">${t.e}</span>`).join("");
-  /* su telefono si vede solo il primo (home.css), su PC tutti e tre riempiono la scheda */
-  const pr=prossimi.map(p=>`<div class="hm-pross"><span class="hm-med muto" aria-hidden="true">${p.e}</span>
-     <span class="hm-pt"><span><b>${p.t}</b> <span class="muted">${p.v}/${p.n} ${UNITA[p.k][p.n===1?0:1]}</span></span>
-     <span class="bar"><i style="width:${p.v/p.n*100}%"></i></span></span></div>`).join("");
-  return `<div class="hm-trag"><h2>Traguardi${presi.length?` <span class="muted">${presi.length}/${ELENCO.length}</span>`:""}</h2>
-    ${medaglie?`<div class="hm-meds">${medaglie}</div>`:""}${pr}</div>`;
 }
 
 /* Un traguardo appena raggiunto si festeggia una volta, con una medaglia che compare e svanisce. */

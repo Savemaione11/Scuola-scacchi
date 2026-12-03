@@ -20,15 +20,6 @@ export function scelta(id, voci, corrente) {
   return `<div class="mnu sel" id="${id}" data-v="${esc(cur.v)}"><button type="button" class="mnu-b" aria-haspopup="listbox" aria-expanded="false"><span class="mnu-t">${cur.ico ? `<i class="mnu-ico" aria-hidden="true">${cur.ico}</i>` : ""}${esc(cur.nome)}</span><i class="mnu-c" aria-hidden="true"></i></button><div class="mnu-l" role="menu">${out}</div></div>`;
 }
 
-/* Cambia da codice la voce scelta (senza far scattare «change»). */
-export function impostaScelta(m, v) {
-  const o = [...m.querySelectorAll(".mnu-o")].find((x) => x.dataset.v === v);
-  if (!o) return;
-  m.dataset.v = v;
-  m.querySelector(".mnu-t").innerHTML = o.querySelector("b").innerHTML;
-  m.querySelectorAll(".mnu-o").forEach((x) => x.classList.toggle("on", x === o));
-}
-
 /* L'elenco si posiziona rispetto alla finestra (position: fixed), così non resta tagliato né coperto
    dai riquadri con scorrimento: si apre sotto il pulsante, o sopra se sotto non c'è posto. */
 function azzera(m) { const l = m.querySelector(".mnu-l"); if (l) l.removeAttribute("style"); m.classList.remove("up"); }

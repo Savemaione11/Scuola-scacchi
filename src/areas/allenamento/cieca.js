@@ -21,7 +21,6 @@ const MIN = 2, MAX = 12;
 /* ---------- statistiche ---------- */
 const leggi = () => archivio.get('cieca', { n: 3, migliore: 0, giuste: 0, prove: 0, colori: 0 });
 const salva = v => archivio.set('cieca', v);
-export const statoCieca = () => { const s = leggi(); return s.prove ? `Livello attuale: ${s.n} mosse` : 'Mai provato'; };
 
 /* ---------- partite ---------- */
 let partite = null;

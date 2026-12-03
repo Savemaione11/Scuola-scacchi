@@ -86,7 +86,9 @@ export async function leggiCodice(testo) {
     try { u8 = await trasforma(corpo, new DecompressionStream("deflate-raw")); }
     catch (e) { throw new Error("Il codice è incompleto: copialo di nuovo per intero."); }
   }
-  return valida(JSON.parse(new TextDecoder().decode(u8)));
+  let dati;
+  try { dati = JSON.parse(new TextDecoder().decode(u8)); } catch (e) { throw new Error("Il codice è incompleto: copialo di nuovo per intero."); }
+  return valida(dati);
 }
 
 export async function leggiFile(file) {

@@ -56,4 +56,3 @@ function ordina(A,per,ordine={}){
 
 /* Novità: le voci nuove (public/dati/biblioteca/novita.json, la più recente per prima). Chi chiude il riquadro le segna come viste. */
 export const novitaViste=()=>lista("novitaViste");
-export const segnaNovitaViste=ids=>store.set("biblioteca.novitaViste",[...new Set([...novitaViste(),...ids])]);

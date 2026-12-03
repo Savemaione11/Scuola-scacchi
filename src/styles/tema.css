@@ -301,7 +301,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
   .og-case i{transition:background-color .3s ease,opacity .3s ease}
 }
 @keyframes tm-entra{from{opacity:0}}
-.bv-e,.rc-v>i,.bk-th.art span,.hm-med,.hm-festa-e,.bk-strip i,.pt-strip i{display:none!important}
+.bv-e,.rc-v>i,.bk-th.art span,.hm-festa-e,.bk-strip i,.pt-strip i{display:none!important}
 .lz-n svg,.cap-n svg{display:block}
 
 /* ---------- titoli: carattere elegante, solo su titoli veri ---------- */

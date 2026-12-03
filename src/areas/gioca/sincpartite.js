@@ -31,7 +31,6 @@ const SITI = {
   chesscom: { nome: 'Chess.com', chiave: 'gioca.utente.chesscom', pre: 'cc-' },
 };
 const leggi = () => store.get(K, {}) || {};
-export const statoSinc = leggi;
 export const autoAccesa = () => store.get(K_AUTO, true) !== false;
 export const accendiAuto = (on) => store.set(K_AUTO, !!on);
 export const nomi = () => Object.fromEntries(Object.entries(SITI).map(([s, x]) => [s, String(store.get(x.chiave, '') || '').trim()]));
