@@ -30,6 +30,7 @@ import { disponibile } from "../scuola/lessons/index.js";
 import { htmlSfida, attivaSfida, apriOnline, chiudiOnline } from "./online.js";
 import { mostraFine, chiudiFine, motivoDaTesto } from "./fine.js";
 import { frecce } from "../../core/frecce.js";
+import { giocaDaQui } from "./daqui.js";
 
 const BASE = import.meta.env?.BASE_URL ?? "/";
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
@@ -1029,15 +1030,14 @@ async function apriRevisione(partita, sostituisci = false) {
   const mio = partita.mio || indovinaColore(partita);
   const oroRev = orologiDi(partita);
   layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, true, "grev");
-  $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; if (R.annulla2) R.annulla2.v = true; indietroPasso(); };
+  $("#indietro").onclick = () => { if (R.gp) { R.gp.esci(); return; } if (R.annulla) R.annulla.v = true; if (R.annulla2) R.annulla2.v = true; indietroPasso(); };
   const orient = mio === "b" ? "b" : "w";
-  const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false };
+  const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", gp: null };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
   R.board = board; R.orologi = oroRev?.some(Number.isFinite) ? oroRev : null;
   { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = orient === "w" ? partita.nero : partita.bianco; if (giu) giu.textContent = orient === "w" ? partita.bianco : partita.nero;
     mettiAvatar($("#ck-opp"), chiE(partita, orient === "w" ? "b" : "w", AVVERSARI)); mettiAvatar($("#ck-me"), chiE(partita, orient, AVVERSARI)); }
   $("#eb").hidden = false;
-  board.onMove = (f, to, mv) => provaMossa(R, f, to, t, mv);
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); approfondisci(R, t); return; }
   /* attesa viva: la scacchiera rigioca la partita al ritmo del motore e a ogni mossa compare il giudizio,
@@ -1109,7 +1109,7 @@ async function approfondisci(R, t) {
   if (!rev) { nota(""); return; }
   rev.mio = R.mio; R.rev = rev;
   salvaRevisione(R.partita.id, comprimi(rev));
-  mostraRevisione(R, t, { idx: R.idx });
+  if (!R.gp) mostraRevisione(R, t, { idx: R.idx });   // mentre si gioca da qui si aggiorna al ritorno
 }
 
 function indovinaColore(p) {
@@ -1283,7 +1283,7 @@ function suonoMossa(R, prima, i, veloce) {
 
 function vai(R, i, t, { veloce = false } = {}) {
   const prima = R.idx;
-  R.idx = i; R.vista = "dopo"; R.prova = false;
+  R.idx = i; R.vista = "dopo";
   const b = R.board; const p = R.rev.plies[i];
   b.interactive = false; b.arrows = [];
   if (p) {
@@ -1361,7 +1361,8 @@ function dettaglio(R, t) {
     </div>${notePgnHtml(R, R.idx, p.fenPrima)}
     <div class="actions">
       ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))}?</button>` : `<button class="btn" id="perche">Perché funziona?</button>`}
-      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la migliore</button>` : ""}<button type="button" id="prova">Prova un'altra mossa</button><button type="button" id="studia">Salva da studiare</button><button type="button" id="daqui">Gioca da qui</button>`, "dx")}
+      <button class="btn" id="daqui">Gioca da qui</button>
+      ${tendina("Altro", `${!eq && miglioreSan ? `<button type="button" id="mostra">Mostra la migliore</button>` : ""}<button type="button" id="studia">Salva da studiare</button>`, "dx")}
     </div>
     <div class="spiega" id="spiega" aria-live="polite"></div>`;
   legaVarianti(R, d);
@@ -1372,8 +1373,9 @@ function dettaglio(R, t) {
     moduloSalva($("#spiega"), { fen: p.fenPrima, origine, tema: ["errore", "grave", "imprecisione"].includes(p.classe) && p.tema && p.tema !== "generico" ? p.tema : null, apri: (s) => { if (R.annulla) R.annulla.v = true; studia(s, R.partita); } });
     $("#spiega").scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
-  $("#daqui").onclick = () => { if (R.annulla) R.annulla.v = true; nuovaPartita({ colore: p.col, opp: store.get("gioca.avversario", "deb-800"), partenza: "fen", fen: p.fenPrima, titolo: "Dalla tua partita", tempo: "inf" }); };
-  $("#prova").onclick = () => { R.prova = true; R.board.setFen(p.fenPrima); R.board.last = null; R.board.arrows = []; R.board.interactive = true; R.board.render(); $("#spiega").innerHTML = `<p class="nota">Tocca a te: gioca la tua mossa.</p>`; };
+  /* «Gioca da qui» (prima c'erano anche «Prova un'altra mossa» e il salto in Gioca): si continua sulla stessa scacchiera
+     contro Stockfish al massimo, con il commento di ogni mossa; «Torna alla partita» riporta qui (daqui.js) */
+  $("#daqui").onclick = () => giocaDaQui(R, p.fenPrima, { $, vivi, t, motore: getMotore, orig: { san: p.san, classe: p.classe }, torna: () => { R.board.onMove = null; mostraRevisione(R, t, { idx: R.idx }); } });
 }
 
 /* Commenti e varianti di un PGN importato: la nota dopo la mossa k e le altre mosse possibili al posto della mossa k.
@@ -1397,7 +1399,7 @@ function lineaHtml(fen, L) {
 }
 function legaVarianti(R, box) {
   box.querySelectorAll(".rv-vm").forEach((b) => b.onclick = () => {
-    R.vista = "variante"; R.prova = false;
+    R.vista = "variante";
     const u = b.dataset.u;
     R.board.game = new Chess(b.dataset.fen); R.board.sel = null; R.board.pre = null; R.board.arrows = [];
     R.board.interactive = false; R.board.last = [u.slice(0, 2), u.slice(2, 4)]; R.board.render();
@@ -1440,25 +1442,6 @@ function mostraSpiegazione(box, sp, aggiungi = false) {
   const l = sp.lezione;
   const link = l ? `<p class="callout">${l.href ? `<a class="lnk" href="${l.href}">Lezione: ${esc(l.titolo)}</a>` : `Tema: ${esc(l.titolo)}`}${l.puzzle ? ` · <a class="lnk" href="${l.puzzle}">Esercizi su questo tema</a>` : ""}</p>` : "";
   box.innerHTML = (aggiungi ? box.innerHTML : "") + html + link;
-}
-
-async function provaMossa(R, da, a, t, scelta) {
-  if (!vivi(t) || !R.prova) return;
-  const p = R.rev.plies[R.idx]; if (!p) return;
-  const g = R.board.game; const mv = g.moves({ square: da, verbose: true }).find((m) => m.to === a && (!scelta?.promotion || m.promotion === scelta.promotion)); if (!mv) return;
-  const uci = da + a + (mv.promotion || "");
-  R.board.interactive = false;
-  const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
-  R.board.play(uci); R.board.arrows = [];
-  const ref = p.migliore || p.uci;
-  if (uci === ref) { box.innerHTML = `<p><b>Esatto:</b> è la mossa migliore.</p>`; R.board.interactive = false; return; }
-  try {
-    const sp = await spiega(getMotore(), p.fenPrima, ref, uci);
-    if (!vivi(t)) return;
-    mostraSpiegazione(box, sp);
-    box.insertAdjacentHTML("beforeend", `<div class="actions"><button class="btn" id="ancora">Prova un'altra mossa</button></div>`);
-    $("#ancora").onclick = () => { R.board.setFen(p.fenPrima); R.board.last = null; R.board.interactive = true; R.board.render(); box.innerHTML = ""; };
-  } catch (e) { console.error(e); box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
 }
 
 /* Chiamata all'avvio, quando l'app è ferma: prepara l'elenco delle aperture da cui partire, così Gioca compare già completa */
