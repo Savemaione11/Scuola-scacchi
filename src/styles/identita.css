@@ -79,3 +79,12 @@ html body :is(.ms,.tm)[open]>summary::after{transform:rotate(225deg)}
 /* Biblioteca su PC (sezioni e Partite dei maestri): il titolo sta alla stessa altezza delle altre pagine
    e sotto non restano 44px vuoti prima dei filtri o della ricerca */
 @media (min-width:861px){html body .bk-main>.bk-sec.ahead{padding:23px 18px 0!important;margin-bottom:0!important}}
+
+/* telefono stretto (320): «Più facile / Adatto a te / Più difficile» su una riga sola invece di andare a capo;
+   Revisione › Analizza un'altra partita: il sito sopra, nome e «Cerca» sotto (prima il campo restava largo due lettere) */
+@media (max-width:360px){
+  html body #app .al-actions>.al-seg button{font-size:13px!important;padding:2px 4px!important;white-space:nowrap!important}
+  html body .gioca.rev .g-acc{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  html body .gioca.rev .g-acc>select{grid-column:1/-1;width:100%}
+  html body .gioca.rev .g-acc>input{width:auto}
+}
