@@ -25,6 +25,7 @@ import "./styles/moto-icone.css";
 import "./styles/zona-sicura.css";
 import "./styles/caratteri.css";
 import "./styles/frecce.css";
+import "./styles/chimuove.css";
 import {icoLinea,ICONE_LINEA,LENTE} from "./core/icons.js";
 import {initMenu} from "./core/menu.js";
 import {apertura} from "./core/apertura.js";

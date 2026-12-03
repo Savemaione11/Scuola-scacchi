@@ -12,6 +12,7 @@ import { trovaPassaggi } from "../../core/passaggi.js";
 import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
 import { giocaUci, ETICHETTE_TEMI } from "./motivi.js";
 import { miniScacchiera } from "./posizioni.js";
+import { rigaChiMuove, scriviChiMuove } from "../../core/chimuove.js";
 
 const CHIAVE = "gioca.studi", MAX = 60, VICINA = .58;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -59,10 +60,10 @@ export function apriStudio(s0, dep) {
   dep.layout("Posizione da studiare");
   $("#indietro").onclick = () => dep.indietro();
   const g0 = new Chess(s.fen), col = g0.turn();
-  const board = new Board($("#board"), { fen: s.fen, orient: col, onRender: (b) => { const tx = $("#turn"); if (tx) tx.innerHTML = `<i class="pal pal-${b.game.turn() === "w" ? "w" : "b"}"></i>Muove il ${b.game.turn() === "w" ? "Bianco" : "Nero"}`; } });
+  const board = new Board($("#board"), { fen: s.fen, orient: col, onRender: (b) => scriviChiMuove($("#st-chi"), b.game.turn()) });
   board.interactive = true; board.render();
   const da = s.origine ? `${esc(s.origine.titolo || "")}${s.origine.mossa ? `, prima di ${esc(s.origine.mossa)}` : ""}` : "";
-  $("#pannello").innerHTML = `${da ? `<p class="nota st-da">Dalla partita ${da}${s.tema && ETICHETTE_TEMI[s.tema] ? ` · tema: ${esc(ETICHETTE_TEMI[s.tema])}` : ""}</p>` : ""}
+  $("#pannello").innerHTML = `${rigaChiMuove('id="st-chi"')}${da ? `<p class="nota st-da">Dalla partita ${da}${s.tema && ETICHETTE_TEMI[s.tema] ? ` · tema: ${esc(ETICHETTE_TEMI[s.tema])}` : ""}</p>` : ""}
     <label class="etich" for="st-dom">La tua domanda</label>
     <textarea id="st-dom" rows="2" placeholder="Che cosa non ti è chiaro in questa posizione?">${esc(s.domanda)}</textarea>
     <section class="st-sez"><h2>Che cosa dice la Biblioteca</h2><div id="st-bib" aria-live="polite"></div></section>

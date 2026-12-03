@@ -21,6 +21,7 @@ import { custodisci, libera } from "../../core/uscita.js";
 import { Sound } from "../../core/sound.js";
 import { vociPgn, legaPgn } from "./importa.js";
 import { mettiAvatar } from "../../core/avatar.js";
+import { chiMuoveHtml } from "../../core/chimuove.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOME_COL = { w: "Bianco", b: "Nero" };
@@ -212,7 +213,7 @@ function gioca(id, st, dep, mio) {
   attivaInvito(S);
   const iniz = st.fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
   S.inizio = iniz;
-  S.board = new Board($("#board"), { fen: iniz, orient: tu, onRender: (b) => { const tx = $("#turn"); if (!tx) return; const t = b.game.turn(); tx.innerHTML = `<i class="pal pal-${t === "w" ? "w" : "b"}"></i>Muove il ${NOME_COL[t]}`; } });
+  S.board = new Board($("#board"), { fen: iniz, orient: tu });
   S.board.onMove = (da, a, mv) => muoviIo(S, da, a, mv);
   S.board.premoveColor = store.get("gioca.premove", true) ? tu : null;
   $("#indietro").onclick = dep.indietro;
@@ -392,7 +393,6 @@ function fine(S, primo = false) {
   S.finita = true; clearInterval(S.orologio);
   S.esito = testoEsito(S);
   S.board.interactive = false; S.board.premoveColor = null; S.board.pre = null; S.board.arrows = []; S.board.render();
-  { const tx = $("#turn"); if (tx) tx.textContent = ""; }
   ricorda(S.id, { fine: true });
   chiudiAttesa();
   if (S.st.motivo === "annullata" && !primo && !S.annullo) return finestraAnnullata(S);
@@ -466,7 +466,7 @@ function pannello(S) {
     azioni = tastoDoc() + tendina(PUNTINI, `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>${S.mosse.length ? vociPgn() : ""}`, "dx ico", "Altro");
   }
   p.innerHTML = `<span class="kind">Con un amico · ${esc(parole(st))}</span>
-    <p class="stato" id="stato" aria-live="polite">${via(S) && !S.finita ? `<i class="pal pal-${st.turno}" aria-hidden="true"></i>` : ""}${esc(stato)}</p>
+    <p class="stato chi-muove" id="stato" aria-live="polite">${via(S) && !S.finita ? chiMuoveHtml(st.turno, esc(stato)) : `<span>${esc(stato)}</span>`}</p>
     ${S.avviso ? `<p class="errore-msg" role="alert">${esc(S.avviso)}</p>` : ""}
     ${corpo}
     <div class="moves" id="mv">${elencoMosse(S)}</div>

@@ -6,6 +6,7 @@ import { Sound } from '../../core/sound.js';
 import { it } from '../../core/notation.js';
 import { TEMI } from './profilo.js';
 import { seguiEsito } from '../../core/esito.js';
+import { rigaChiMuove, scriviChiMuove } from '../../core/chimuove.js';
 
 const PAUSA = 600;
 
@@ -15,14 +16,13 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
   const g = new Chess(pz.fen);
   const lato = pz.orient || (pz.subito ? g.turn() : (g.turn() === 'w' ? 'b' : 'w')); // chi risolve; nei puzzle Lichess muove dopo l'avversario
   const scelta = Array.isArray(pz.scelte) && pz.scelte.length > 1; // domanda a scelta multipla (che apertura è?)
-  el.innerHTML = `<div class="lesson pz"><div><div class="boardbox" data-b></div>
-    ${turno ? '' : '<div class="underboard"><span class="turn" data-turno></span></div>'}</div>
-    <div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
+  el.innerHTML = `<div class="lesson pz"><div><div class="boardbox" data-b></div></div>
+    <div class="sidecol">${turno ? '' : rigaChiMuove('data-turno')}<div class="panel"><span class="kind">${etichetta || 'Puzzle'}</span><h2 data-titolo>Guarda la posizione…</h2>
     ${pz.domanda ? `<p class="pz-dom">${pz.domanda}</p>` : ''}
     ${scelta ? `<div class="mc pz-scelte" role="group" aria-label="Risposte">${pz.scelte.map((t, i) => `<button type="button" class="pz-sc" data-i="${i}">${t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))}</button>`).join('')}</div>` : ''}
     <div data-fb aria-live="polite"></div>
     <div class="actions"><button class="btn" data-hint ${senzaAiuti ? 'hidden' : ''}>Suggerimento</button>
-    <button class="btn" data-sol>${senzaAiuti ? 'Non lo so' : 'Mostra soluzione'}</button><span data-next></span></div></div></div>`;
+    <button class="btn" data-sol>${senzaAiuti ? 'Non lo so' : 'Mostra soluzione'}</button><span data-next></span></div></div></div></div>`;
   const q = s => el.querySelector(s);
   /* con `turno` (puzzle del giorno) chi muove è già scritto accanto al titolo: niente «Tocca a te», resta solo l'esito */
   const titolo = t => { const h = q('[data-titolo]'); h.textContent = t; h.hidden = !!turno && !chiuso; };
@@ -32,7 +32,7 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
   const board = new Board(q('[data-b]'), {
     fen: pz.fen, orient: lato,
     /* pallino pieno del colore di chi muove, come in Revisione: bianco o nero anche nel tema scuro */
-    onRender: b => { const el = turno || q('[data-turno]'); if (!el) return; if (turno && chiuso) { el.innerHTML = ''; return; } const t = b.game.turn(); el.innerHTML = `<i class="pal pal-${t === 'w' ? 'w' : 'b'}"></i>Muove il ${t === 'w' ? 'Bianco' : 'Nero'}`; },
+    onRender: b => { const el = turno || q('[data-turno]'); if (!el) return; if (turno && chiuso) { el.innerHTML = ''; return; } scriviChiMuove(el, b.game.turn()); },
   });
 
   const termina = giusto => {

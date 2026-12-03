@@ -11,6 +11,7 @@ import { interrogaTablebase, invertiTb, Motore, giocaPosizione } from '../gioca/
 import { ripassa, inScadenza } from './fsrs.js';
 import { archivio } from './archivio.js';
 import { FINALI, GRUPPI, TIENI, trova } from './finali-dati.js';
+import { rigaChiMuove, scriviChiMuove } from '../../core/chimuove.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PAUSA = 450;
@@ -101,8 +102,8 @@ export function giocaFinale(el, id) {
   el.innerHTML = `<section class="fn-gioco">
     <div class="lhead"><a class="back" href="#allenamento/finali">&larr; Finali</a><h1>${esc(f.titolo)}</h1></div>
     <div class="lesson pz"><div><div class="boardbox" data-b></div>
-      <div class="underboard"><span class="turn" data-turno></span><span data-conta></span></div></div>
-      <div class="sidecol"><div class="panel">
+      <div class="underboard"><span data-conta></span></div></div>
+      <div class="sidecol">${rigaChiMuove('data-turno')}<div class="panel">
         <span class="kind">${esc(f.compito)} col ${io === 'w' ? 'Bianco' : 'Nero'}</span>
         <h2 data-titolo>${esc(f.breve)}</h2>
         <p class="fn-stato" data-stato aria-live="polite">Controllo la posizione…</p>
@@ -115,7 +116,7 @@ export function giocaFinale(el, id) {
   const q = s => el.querySelector(s);
   const board = new Board(q('[data-b]'), {
     fen: f.fen, orient: io,
-    onRender: b => { const t = b.game.turn(), n = q('[data-turno]'); if (n) n.innerHTML = `<i style="background:${t === 'w' ? 'var(--fg)' : 'var(--bg)'}"></i>${t === io ? 'Tocca a te' : 'Risponde la tablebase…'}`; },
+    onRender: b => { const t = b.game.turn(), n = q('[data-turno]'); scriviChiMuove(n, t, t === io ? 'Tocca a te' : 'Risponde la tablebase…'); },
   });
 
   let storia, sans, corrente, errori, aiuti, chiuso, attesa, mieMosse;

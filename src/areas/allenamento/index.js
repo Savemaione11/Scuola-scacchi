@@ -324,7 +324,7 @@ function mettiGiorno(main, g) {
     if (u) { const m = b.game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); if (m) b.last = [m.from, m.to]; }
     b.interactive = false; b.render();
     const s = statoGiorno(g, turno);
-    if (g.fatto) { txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls; } else { txt.innerHTML = turnoHtml(turno); txt.className = 'turn'; }
+    if (g.fatto) { txt.textContent = s.testo; txt.className = 'pzg-stato ' + s.cls; } else { txt.innerHTML = turnoHtml(turno); txt.className = 'turn chi-muove'; }
   };
   disegna();
   seguiGiorno(a, g, disegna);
