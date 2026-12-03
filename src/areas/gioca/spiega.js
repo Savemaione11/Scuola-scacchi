@@ -49,7 +49,7 @@ async function valuta(motore, fenDopo, depth) {
  * @param {Motore} motore
  * @param {string} fen posizione prima delle mosse
  * @param {string} a mossa «migliore» (UCI)   @param {string} b mossa «alternativa» (UCI)
- * @param {{maia?: Function, depth?: number}} opz  maia(fen) -> Promise<[{uci,p}]>
+ * @param {{depth?: number}} opz
  */
 export async function spiega(motore, fen, a, b, opz = {}) {
   const depth = opz.depth ?? 14;
@@ -115,20 +115,6 @@ export async function spiega(motore, fen, a, b, opz = {}) {
     else if (meglio.v.pv.length) par.push(`${meglio.s} tiene la posizione sotto controllo. Linea probabile: ${lineaTesto(meglio.fen, meglio.v.pv, 5)}.`);
   }
 
-  // 4) Maia: quanto è «naturale» ciascuna mossa per una persona
-  let umana = null;
-  if (opz.maia) {
-    try {
-      const pr = await opz.maia(fen);
-      const pa = pr.find((x) => x.uci === a)?.p ?? 0, pb = pr.find((x) => x.uci === b)?.p ?? 0;
-      umana = { a: pa, b: pb, livello: opz.livelloMaia };
-      const liv = { 1100: 'un giocatore di circolo', 1300: 'un giocatore di circolo', 1500: 'un giocatore intermedio', 1700: 'un giocatore intermedio', 1900: 'un giocatore avanzato' }[opz.livelloMaia] || 'un giocatore del tuo livello';
-      if (pb > 0.25 && dif > 0.1 && peggio.m === b) par.push(`Attenzione: è una mossa molto naturale. ${liv[0].toUpperCase() + liv.slice(1)} sceglie ${sb} nel ${pc(pb)} dei casi e ${sa} solo nel ${pc(pa)}. È una trappola in cui si cade spesso.`);
-      else if (pa < 0.08 && dif > 0.1 && meglio.m === a) par.push(`${sa} non è facile da trovare: ${liv} la gioca solo nel ${pc(pa)} dei casi. Vale la pena ricordare perché funziona.`);
-      else par.push(`Per confronto, ${liv} gioca ${sa} nel ${pc(pa)} dei casi e ${sb} nel ${pc(pb)}.`);
-    } catch { /* senza Maia la spiegazione resta valida */ }
-  }
-
   const lezione = tema ? lezionePerTema(tema) : null;
-  return { paragrafi: par, tema, lezione, a: { san: sa, ...va }, b: { san: sb, ...vb }, differenza: dif, umana };
+  return { paragrafi: par, tema, lezione, a: { san: sa, ...va }, b: { san: sb, ...vb }, differenza: dif };
 }

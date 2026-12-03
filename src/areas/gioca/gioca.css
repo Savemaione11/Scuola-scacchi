@@ -259,7 +259,6 @@
 .gioca .rv-sum b{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;line-height:1.2}
 .gioca .rv-sum .rv-err b{color:var(--bad)}
 .gioca .rv-sum .rv-zero b{color:var(--ok)}
-.gioca .rv-liv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 0}
 .grev #dett .callout{margin-top:12px}
 .grev #dett .callout p{margin:6px 0 0}
 .grev .moves{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
