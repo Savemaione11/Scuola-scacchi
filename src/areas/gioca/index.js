@@ -1357,7 +1357,7 @@ function dettaglio(R, t) {
   d.innerHTML = `<div class="callout" style="margin-top:14px">
       <span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${c.nome}</span>
       <b>${num} ${esc(it(p.san))}${esc(R.partita.segni?.[R.idx] || "")}</b>
-      ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b> · prima: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}</p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
+      ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b></p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
     </div>${notePgnHtml(R, R.idx, p.fenPrima)}
     <div class="actions">
       ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))}?</button>` : `<button class="btn" id="perche">Perché funziona?</button>`}
