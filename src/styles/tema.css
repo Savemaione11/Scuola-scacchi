@@ -432,15 +432,19 @@ details.cap[open]{border-color:var(--line)}
 
 /* percorso della Scuola */
 .caps.percorso{gap:22px}
-.tp{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.pc-h{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;background:var(--pc);color:#fffdf7}
-.pc-n{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:rgba(0,0,0,.16);font:700 18px/1 var(--font-display)}
+/* tutti i capitoli dello stesso blu (03/12: niente arcobaleno); testata piatta, il blu solo nel numero e nelle tappe */
+.tp{--pc:var(--accent-pieno);background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pc-h{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 16px;background:var(--surface);color:var(--fg);border-bottom:1px solid var(--line)}
+.tp.chiuso .pc-h{border-bottom:0}
+.pc-n{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--pc);color:var(--accent-fg);font:700 18px/1 var(--font-display)}
+.pc-tt small{color:var(--muted)}
+.pc-tt p{color:var(--muted)}
 .pc-n svg{width:18px;height:18px}
 .pc-tt small{display:block;font-size:12px;font-weight:700}
 .pc-tt h3{margin:0;font-size:calc(19px*var(--k)*var(--tk));color:inherit}
 .pc-tt p{margin:2px 0 0;font-size:14px}
 .pc-c{font-variant-numeric:tabular-nums;font-size:15px}
-.tp.bloccato .pc-h{background:#6e675b}
+.tp.bloccato .pc-n{background:var(--surface-2);color:var(--muted)}
 .sc-pt{--pp:max(8px,calc(50% - 300px));position:relative;padding:12px var(--pp);background:repeating-conic-gradient(var(--surface) 0 25%,color-mix(in srgb,var(--surface-2) 45%,var(--surface)) 0 50%) 0 0/56px 56px}
 .pt-l{position:absolute;left:var(--pp);top:12px;width:calc(100% - 2*var(--pp));height:calc(100% - 24px);overflow:visible}
 .pt-l polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
@@ -479,7 +483,7 @@ a.nd:hover .nd-c{filter:brightness(1.06)}
   .caps.percorso>.tp:not(.chiuso){margin-block:12px}
   .caps.percorso>.tp:not(.chiuso):first-child{margin-top:0}
   .pc-h{grid-template-columns:auto 1fr auto auto;cursor:pointer;user-select:none}
-  .pc-h:hover{filter:brightness(1.07)}
+  .pc-h:hover{background:var(--tasto-su)}
   .pc-h:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
   .pc-fr{display:block;width:22px;height:22px;transition:transform .18s ease-out}
   .chiuso>header .pc-fr{transform:rotate(-90deg)}
