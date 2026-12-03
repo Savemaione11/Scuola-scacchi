@@ -557,9 +557,9 @@ function layoutPartita(titolo, orologi = false, cls = "") {
     <div class="lhead"><button class="back" id="indietro">← Indietro</button><h1>${titolo}</h1></div>
     <div class="lesson">
       <div>
-        ${orologi ? `<div class="clk" id="ck-opp"><span class="cn"></span><b class="ct">–</b></div>` : ""}
+        ${orologi ? `<div class="clk" id="ck-opp"><i class="cav" aria-hidden="true"></i><span class="cn"></span><b class="ct"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg><span class="cv"></span></b></div>` : ""}
         <div class="gwrap"><div class="evalbar" id="eb" hidden><i style="height:50%"></i><b class="ev-n" aria-hidden="true"></b></div><div class="boardbox" id="board"></div></div>
-        ${orologi ? `<div class="clk" id="ck-me"><span class="cn">Tu</span><b class="ct">–</b></div>` : ""}
+        ${orologi ? `<div class="clk" id="ck-me"><i class="cav" aria-hidden="true"></i><span class="cn">Tu</span><b class="ct"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/></svg><span class="cv"></span></b></div>` : ""}
         <div class="underboard"><span class="turn" id="turn"></span><span id="bmeta"></span></div>
         <div id="sotto"></div>
       </div>
@@ -675,7 +675,7 @@ function disegnaOrologi(G) {
   for (const [id, c] of [["#ck-me", mio], ["#ck-opp", altro]]) {
     const e = $(id); if (!e) continue;
     const ms = G.tempo ? G.tempo[c] : null;
-    e.querySelector(".ct").textContent = G.tempo ? fmt(ms) : "";
+    e.dataset.col = c; e.querySelector(".cv").textContent = G.tempo ? fmt(ms) : ""; e.classList.toggle("senza", !G.tempo);
     e.classList.toggle("on", !G.finita && turno === c);
     e.classList.toggle("low", !!G.tempo && ms < 20000);
   }
@@ -1009,12 +1009,12 @@ async function apriRevisione(partita, sostituisci = false) {
   const salvata = revisioni()[partita.id]?.v === VERSIONE_REV ? revisioni()[partita.id] : null;
   const mio = partita.mio || indovinaColore(partita);
   const oroRev = orologiDi(partita);
-  layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, !!oroRev?.some(Number.isFinite), "grev");
+  layoutPartita(`${esc(partita.bianco)} – ${esc(partita.nero)}`, true, "grev");
   $("#indietro").onclick = () => { if (R.annulla) R.annulla.v = true; if (R.annulla2) R.annulla2.v = true; indietroPasso(); };
   const orient = mio === "b" ? "b" : "w";
   const R = { partita, mio, idx: -1, annulla: { v: false }, rev: null, vista: "dopo", prova: false, liv: livelloUtente() };
   const board = new Board($("#board"), { fen: partita.fenIniziale || START, orient, });
-  R.board = board; R.orologi = oroRev;
+  R.board = board; R.orologi = oroRev?.some(Number.isFinite) ? oroRev : null;
   { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = orient === "w" ? partita.nero : partita.bianco; if (giu) giu.textContent = orient === "w" ? partita.bianco : partita.nero; }
   $("#eb").hidden = false;
   board.onMove = (f, to) => provaMossa(R, f, to, t);
@@ -1387,15 +1387,16 @@ function legaVarianti(R, box) {
 /* Orologi sopra e sotto la scacchiera in revisione: il tempo che ciascuno aveva alla mossa mostrata
    (l'ultimo valore del suo orologio fino a lì; all'inizio la cadenza). Acceso quello di chi deve muovere. */
 function orologiRevisione(R) {
-  const O = R.orologi; if (!O || !$("#ck-me")) return;
+  const O = R.orologi; if (!$("#ck-me")) return;
   const ini = /^(\d+)\+/.exec(R.partita.cadenza || "");
-  const resta = (c) => { for (let k = R.idx; k >= 0; k--) if (R.rev.plies[k]?.col === c && Number.isFinite(O[k])) return O[k]; return ini && +ini[1] ? +ini[1] * 60 : null; };
+  const resta = (c) => { if (!O) return null; for (let k = R.idx; k >= 0; k--) if (R.rev.plies[k]?.col === c && Number.isFinite(O[k])) return O[k]; return ini && +ini[1] ? +ini[1] * 60 : null; };
   const turno = R.rev.plies[R.idx + 1]?.col ?? (R.rev.plies[R.idx]?.col === "w" ? "b" : "w");
   const giu = R.board.orient === "b" ? "b" : "w";
   for (const [id, c] of [["#ck-me", giu], ["#ck-opp", giu === "w" ? "b" : "w"]]) {
     const e = $(id), s = resta(c);
-    e.querySelector(".ct").textContent = s == null ? "–" : fmt(s * 1000);
-    e.classList.toggle("on", turno === c);
+    e.dataset.col = c; e.classList.toggle("senza", !O);
+    e.querySelector(".cv").textContent = !O ? "" : s == null ? "–" : fmt(s * 1000);
+    e.classList.toggle("on", !!O && turno === c);
     e.classList.toggle("low", s != null && s < 20);
   }
 }
