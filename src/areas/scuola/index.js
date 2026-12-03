@@ -90,11 +90,10 @@ function renderMap(app){
     const d=fatta(id),nx=prossima&&id===prossima.id;
     return `<li><a class="lz${d?' done':nx?' next':''}" href="#scuola/${id}"><span class="lz-n">${d?'✓':num[id]}</span><span class="lz-t">${nome}</span><small>${d?'ripeti':nx?(passo>0?'riprendi':'prossima'):''}</small></a></li>`;
   };
-  /* Ogni capitolo è un tratto di percorso: tappe tonde a zig-zag collegate da una linea, nel colore del capitolo.
+  /* Ogni capitolo è un tratto di percorso: tappe tonde a zig-zag collegate da una linea, tutte nel blu dell'app (--pc in tema.css).
      Fatte = piene con ✓, la prossima = grande e pulsante, chiuse = grigie con il lucchetto. */
   const ZIG=[50,74,50,26],ALTO=78;
-  const COLORI=["#427332","#18528d","#86611f","#a84c36","#7a4f86","#2b7270","#a05323"];/* scuri abbastanza per il testo bianco e per i numeri sul tasto chiaro (contrasto AA) */
-  const tappa=([nome,id],i,bl,col)=>{
+  const tappa=([nome,id],i,bl)=>{
     const x=ZIG[i%ZIG.length],dx=x>55?' dx':'';
     const st=bl?'chiusa':!disponibile(id)?'presto':fatta(id)?'fatta':prossima&&id===prossima.id?'next':'aperta';
     const cerchio=st==='chiusa'?LUCCHETTO:st==='fatta'?'✓':num[id];
@@ -112,16 +111,16 @@ function renderMap(app){
   const capitolo=c=>{
     const ok=c.u.filter(([,id])=>fatta(id)).length,cur=prossima&&prossima.cap===c.n,tutto=ok===c.u.length;
     const bl=!sbloccato(c,progress),vs=leggiVerifiche()[c.n],succ=CAPITOLI.find(x=>x.n===c.n+1);
-    const prec=CAPITOLI.find(x=>x.n===c.n-1),col=COLORI[(c.n-1)%COLORI.length];
+    const prec=CAPITOLI.find(x=>x.n===c.n-1);
     /* tappe fatte di fila dall'inizio: la linea piena arriva fin lì */
     let fila=0;while(fila<c.u.length&&fatta(c.u[fila][1]))fila++;
     const verifica=!haVerifica(c)?'':bl?''
       :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} esercizi nuovi, da ${Math.ceil(QUESTE*SOGLIA)} giusti per superarla${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
     const ap=aperto(c.n,c.n===qui);
-    return `<section class="tp${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}${ap?'':' chiuso'}" style="--pc:${col}" id="cap-${c.n}">
+    return `<section class="tp${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}${ap?'':' chiuso'}" id="cap-${c.n}">
       <header class="pc-h" data-ap="${c.n}" aria-expanded="${ap}"><span class="pc-n">${bl?LUCCHETTO:tutto?'✓':c.n}</span><span class="pc-tt"><small>Capitolo ${c.n}</small><h3>${c.t}</h3><p>${c.d}</p></span><b class="pc-c">${ok}/${c.u.length}</b>${FRECCIA}</header>
-      <div class="sc-pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl,col)).join('')}</ol></div>${verifica}</section>`;
+      <div class="sc-pt">${linea(c.u.length,fila)}<ol>${c.u.map((u,i)=>tappa(u,i,bl)).join('')}</ol></div>${verifica}</section>`;
   };
   /* Su PC la pagina è compatta: aperto solo il capitolo in corso; tutti gli altri (fatti, sbloccati e bloccati)
      chiusi in una riga ciascuno. Le scelte di chi apre e chiude restano salvate. */
