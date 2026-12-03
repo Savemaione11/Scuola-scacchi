@@ -29,6 +29,7 @@ import {initMenu} from "./core/menu.js";
 import {apertura} from "./core/apertura.js";
 import {logoSvg} from "./core/logo.js";
 import {avviaOffline} from "./core/offline.js";
+import {preparaArrivoPgn} from "./core/pgnarrivo.js";
 import {avviso} from "./core/avviso.js";
 import {avviaSinc} from "./core/sinc.js";
 import {benvenuto} from "./core/benvenuto.js";
@@ -227,6 +228,7 @@ try{history.scrollRestoration="manual"}catch(e){}
 window.addEventListener("hashchange",route);
 {const mk=document.querySelector(".brand .mk");if(mk)mk.innerHTML=logoSvg();}
 apertura();
+preparaArrivoPgn();   // file .pgn aperti o condivisi con l'app: si va in Revisione › Analizza un'altra partita
 route();
 benvenuto();
 /* i dati di Allenati (primo puzzle, puzzle del giorno) si preparano appena l'app è ferma: aprendola, la pagina compare tutta insieme; */

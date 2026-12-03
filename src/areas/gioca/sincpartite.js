@@ -11,7 +11,7 @@
    «ultimo» = ora (ms) dell'ultima partita già presa: la volta dopo si chiede solo da lì in avanti. */
 import { store } from '../../core/store.js';
 import { avviso } from '../../core/avviso.js';
-import { leggiPgn } from './importa.js';
+import { leggiPgn, tempoDi } from './importa.js';
 import { Motore } from './engine.js';
 import { rivedi, comprimi } from './review.js';
 
@@ -72,7 +72,7 @@ const momento = (p) => p.quando || +((/^[a-z]+-(\d{12,})/.exec(p.id || '') || []
 const vale = (p) => p && p.mosse.length >= 2;
 const ridotta = (p, extra) => ({
   id: extra.id, origine: extra.origine, auto: true, bianco: p.bianco, nero: p.nero, risultato: p.risultato, data: p.data,
-  mosse: p.mosse, fenIniziale: p.fenIniziale, mio: extra.mio, quando: extra.quando, cadenza: extra.cadenza,
+  mosse: p.mosse, fenIniziale: p.fenIniziale, mio: extra.mio, quando: extra.quando, cadenza: extra.cadenza, ...tempoDi(p),
   intestazioni: { Event: p.intestazioni.Event || '', Site: p.intestazioni.Site || '' },
 });
 const colore = (p, u) => (String(p.bianco).toLowerCase() === u.toLowerCase() ? 'w' : String(p.nero).toLowerCase() === u.toLowerCase() ? 'b' : undefined);
@@ -80,7 +80,7 @@ const colore = (p, u) => (String(p.bianco).toLowerCase() === u.toLowerCase() ? '
 const cadenzaDa = (tc) => { const m = /^(\d+)(?:\+(\d+))?$/.exec(tc || ''); return m && +m[1] % 60 === 0 ? `${+m[1] / 60}+${+m[2] || 0}` : undefined; };
 
 async function daLichess(u, ultimo) {
-  const q = new URLSearchParams({ max: String(ultimo ? PER_VOLTA : PRIMA_VOLTA), pgnInJson: 'true', opening: 'false', clocks: 'false', evals: 'false', finished: 'true' });
+  const q = new URLSearchParams({ max: String(ultimo ? PER_VOLTA : PRIMA_VOLTA), pgnInJson: 'true', opening: 'false', clocks: 'true', evals: 'false', finished: 'true' });
   if (ultimo) q.set('since', String(ultimo + 1));
   const r = await chiedi(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?${q}`, 'Lichess', { headers: { Accept: 'application/x-ndjson' } });
   const out = [];

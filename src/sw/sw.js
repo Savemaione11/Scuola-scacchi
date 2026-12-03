@@ -91,8 +91,23 @@ async function file(r, req) {
   return resp;
 }
 
+/* Condivisione da un'altra app (Android): il PGN (file o testo) si mette da parte e si riapre l'app,
+   che lo porta in Revisione › Analizza un'altra partita (src/core/pgnarrivo.js). */
+async function condiviso(req) {
+  try {
+    const d = await req.formData();
+    const testi = [];
+    for (const f of d.getAll("pgn")) if (f && typeof f.text === "function" && f.size < 5e6) testi.push(await f.text());
+    for (const k of ["text", "url", "title"]) { const v = d.get(k); if (typeof v === "string" && v.trim() && !testi.length) testi.push(v); }
+    const c = await caches.open("pgn-condiviso");
+    await c.put("ultimo", new Response(testi.join("\n\n"), { headers: { "content-type": "text/plain; charset=utf-8" } }));
+  } catch (err) { /* si apre comunque l'app */ }
+  return Response.redirect(indirizzo("./?condiviso=1#revisione/importa"), 303);
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
+  if (req.method === "POST" && rel(req.url) === "condividi-pgn") { e.respondWith(condiviso(req)); return; }
   if (req.method !== "GET" || req.headers.has("range")) return;
   const r = rel(req.url);
   if (r === null) return;                       // altri siti (Lichess, Chess.com): sempre dalla rete

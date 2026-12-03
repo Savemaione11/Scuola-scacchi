@@ -17,6 +17,7 @@ import { giocaUci } from "./motivi.js";
 import { mostraFine } from "./fine.js";
 import { custodisci, libera } from "../../core/uscita.js";
 import { Sound } from "../../core/sound.js";
+import { vociPgn, legaPgn } from "./importa.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const NOME_COL = { w: "Bianco", b: "Nero" };
@@ -428,13 +429,19 @@ function elencoMosse(S) {
   return h || `<span class="nota">Nessuna mossa ancora.</span>`;
 }
 
+/* la partita online com'è adesso, per copiarne il PGN prima della fine */
+function partitaOnline(S) {
+  const altro = avversario(S), cont = S.tu === "w" ? ["Tu", altro] : [altro, "Tu"];
+  return { bianco: cont[0], nero: cont[1], mosse: S.mosse.slice(), fenIniziale: S.st.fen || undefined, risultato: S.st.ris || "*", data: new Date().toISOString().slice(0, 10), origine: "Online", evento: "Partita online su Chess.o" };
+}
+
 function pannello(S) {
   const p = $("#pannello"); if (!p || G !== S) return;
   const st = S.st, altro = avversario(S), mioTurno = st.turno === S.tu;
   let stato, corpo = "", azioni = "";
   if (S.finita) {
     stato = S.esito;
-    azioni = `${S.salvata ? `<button class="btn pri" id="riv">Analizza la partita</button>` : ""}<button class="btn${S.salvata ? "" : " pri"}" id="torna">Torna a Gioca</button>${tastoDoc()}`;
+    azioni = `${S.salvata ? `<button class="btn pri" id="riv">Analizza la partita</button>` : ""}<button class="btn${S.salvata ? "" : " pri"}" id="torna">Torna a Gioca</button>${tastoDoc()}${S.mosse.length ? tendina(PUNTINI, vociPgn(), "dx ico", "Altro") : ""}`;
   } else if (!st.completa) {
     stato = "In attesa del tuo amico…";
     corpo = `<p class="nota">Codice <b class="gl-mini">${esc(codiceLeggibile(S.id))}</b> · <button type="button" class="gl-link" id="rimanda">${navigator.share ? "Rimandalo" : "Copia il link"}</button></p>`;
@@ -449,7 +456,7 @@ function pannello(S) {
     if (st.patta && st.patta !== S.tu) corpo += `<div class="offerta"><b>${esc(altro)} propone la patta.</b><div class="riga"><button class="btn pri" id="p-si">Accetta</button><button class="btn" id="p-no">Rifiuta</button></div></div>`;
     else if (st.patta === S.tu) corpo += `<div class="offerta"><span>Hai proposto la patta: aspetto la risposta.</span><button class="btn" id="p-ritira">Ritira</button></div>`;
     if (!st.presenti[S.tu === "w" ? "b" : "w"]) corpo += `<p class="nota">${esc(altro)} non risulta connesso.</p>`;
-    azioni = tastoDoc() + tendina(PUNTINI, `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>`, "dx ico", "Altro");
+    azioni = tastoDoc() + tendina(PUNTINI, `<button type="button" id="patta" ${st.patta || S.mosse.length < 2 ? "disabled" : ""}>Proponi la patta</button><button type="button" id="resa">${S.mosse.length < 2 ? "Annulla la partita" : "Abbandona la partita"}</button>${S.mosse.length ? vociPgn() : ""}`, "dx ico", "Altro");
   }
   p.innerHTML = `<span class="kind">Con un amico · ${esc(parole(st))}</span>
     <p class="stato" id="stato" aria-live="polite">${via(S) && !S.finita ? `<i class="pal pal-${st.turno}" aria-hidden="true"></i>` : ""}${esc(stato)}</p>
@@ -458,6 +465,7 @@ function pannello(S) {
     <div class="moves" id="mv">${elencoMosse(S)}</div>
     <div class="actions">${azioni}</div>`;
   const mv = $("#mv"); if (mv) { mv.scrollTop = mv.scrollHeight; mv.scrollLeft = mv.scrollWidth; }
+  legaPgn(p, () => S.salvata || partitaOnline(S));
   $("#gdoc")?.addEventListener("click", () => apriDocumento(`<div class="gq-testa"><h2>Mosse</h2></div><div class="gq-corpo"><div class="moves gq-mosse">${elencoMosse(S)}</div></div>`));
   $("#rimanda")?.addEventListener("click", (e) => condividi(S, e.currentTarget));
   $("#annulla")?.addEventListener("click", S.dep.indietro);   // uscire annulla la partita (nessuno ha ancora mosso)
