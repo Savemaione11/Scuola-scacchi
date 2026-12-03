@@ -1,4 +1,5 @@
 /* Menu a comparsa: un solo pulsante che apre un elenco di azioni. Si chiude con un clic fuori o con Esc. */
+import {Z} from "../../core/scala.js";
 let aperto=null;
 function chiudi(){if(aperto){aperto.m.remove();aperto.b.setAttribute("aria-expanded","false");aperto=null}}
 document.addEventListener("click",e=>{if(aperto&&!aperto.m.contains(e.target)&&e.target!==aperto.b&&!aperto.b.contains(e.target))chiudi()});
@@ -7,10 +8,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")chiudi()});
 export const chiudiMenu=chiudi;
 /* posizione fissa rispetto alla finestra: l'elenco non resta tagliato dai riquadri con scorrimento */
 function posiziona(m,btn){
-  const bb=btn.getBoundingClientRect(),fondo=innerHeight-(document.getElementById("bottomnav")?.offsetHeight||0)-8;
+  const z=Z(),q=btn.getBoundingClientRect(),bb={left:q.left/z,right:q.right/z,top:q.top/z,bottom:q.bottom/z},iw=innerWidth/z,fondo=innerHeight/z-(document.getElementById("bottomnav")?.offsetHeight||0)-8;
   m.style.cssText="position:fixed;top:0;left:0;right:auto;bottom:auto";
   const w=m.offsetWidth,h=m.offsetHeight,sotto=fondo-bb.bottom-6,su=h>sotto&&bb.top-8>sotto;
-  m.style.left=Math.max(8,Math.min(bb.left+w>innerWidth-8?bb.right-w:bb.left,innerWidth-w-8))+"px";
+  m.style.left=Math.max(8,Math.min(bb.left+w>iw-8?bb.right-w:bb.left,iw-w-8))+"px";
   m.style.top=(su?Math.max(8,bb.top-6-h):bb.bottom+6)+"px";
   m.style.maxHeight=Math.max(120,su?bb.top-14:sotto)+"px";m.style.overflowY="auto";
 }

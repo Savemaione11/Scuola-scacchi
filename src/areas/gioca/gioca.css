@@ -96,7 +96,7 @@
 .gioca .moves button:disabled{opacity:1;cursor:default}
 @media (min-width:901px){
   /* la colonna di destra non scorre: scorre solo l'elenco delle mosse, e solo se è lungo */
-  .gioca .lesson{--bd:min(600px,max(320px,calc(100dvh - var(--lt,150px) - 24px - 150px)))}
+  .gioca .lesson{--bd:min(600px,max(320px,calc(calc(var(--vh1)*100) - var(--lt,150px) - 24px - 150px)))}
   .gioca .lesson>:last-child{max-height:none;overflow:visible;padding:20px 22px;-webkit-mask-image:none;mask-image:none}
   .gioca .gpartita .lesson>.panel{display:flex;flex-direction:column;min-height:0;height:calc(var(--bd) + 150px)}
   .gioca .gpartita .lesson>.panel .moves{flex:1 1 auto;min-height:72px;overflow-y:auto;align-content:flex-start;scrollbar-width:thin}
@@ -144,7 +144,7 @@
 .gioca .tm-v{border:0;background:var(--surface);color:var(--fg);border-radius:var(--r-sm);padding:1px 7px;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted}
 .gioca .tm>summary small{font-weight:400;color:var(--muted)}
 /* Finestra di fine partita (fine.js): sta nel body, quindi non eredita .gioca */
-.gf{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:var(--radius);background:var(--surface);color:var(--fg);padding:0;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow-y:auto;box-sizing:border-box;box-shadow:var(--ombra-3);animation:gf-pop .35s cubic-bezier(.2,.7,.3,1)}
+.gf{border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:var(--radius);background:var(--surface);color:var(--fg);padding:0;width:min(380px,calc(calc(var(--vw1)*100) - 32px));max-height:calc(calc(var(--vh1)*100) - 24px);overflow-y:auto;box-sizing:border-box;box-shadow:var(--ombra-3);animation:gf-pop .35s cubic-bezier(.2,.7,.3,1)}
 .gf::backdrop{background:rgba(10,7,4,.55);animation:gf-sfondo .3s ease}
 .gf-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:calc(18px*var(--k));cursor:pointer}
 .gf-x:hover,.gf-x:focus-visible{background:var(--surface-2);color:var(--fg)}
@@ -294,11 +294,11 @@
 @media (max-width:900px){
   /* telefono: la scacchiera lascia libero a destra lo stesso spazio della barra a sinistra, così resta al centro */
   /* .gwrap prende la misura della scacchiera (stesso limite d'altezza di app.css), così la barra le sta accanto */
-  .gioca:not(.grev) .gwrap:has(>.evalbar:not([hidden])){max-width:min(560px,calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(100dvh - 470px)))}
+  .gioca:not(.grev) .gwrap:has(>.evalbar:not([hidden])){max-width:min(560px,calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(calc(var(--vh1)*100) - 470px)))}
   .gioca:not(.grev) .lesson .gwrap:has(>.evalbar:not([hidden])) .boardbox{max-width:none}
   .gpartita.grev{--evw:16px;--evg:6px}
   /* lato della scacchiera: sugli schermi bassi si stringe (fino a 270px) perché sotto entrino barra, riepilogo e giudizio */
-  .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(100dvh - 470px)))}
+  .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(270px,calc(calc(var(--vh1)*100) - 470px)))}
   .gpartita.grev .gwrap{width:var(--rvb);max-width:none;margin-inline:auto}
   .gpartita.grev .lesson .gwrap .boardbox{flex:1;margin:0;width:100%;max-width:none}
   /* grafico e frecce larghi e centrati come la scacchiera; il grafico parte dove parte la scacchiera,
@@ -312,7 +312,7 @@
 .gioca.rev .g-acc .btn{flex:none}
 /* Niente flex dentro la finestra: Safari (iPhone) calcola male l'altezza «fit-content» di una colonna flex con
    figli flex:1 e la schiacciava a una fascia. Ora scorre la finestra intera; testata (con la X) e «Altre» restano ferme. */
-.ga{position:fixed;inset:0;margin:auto;width:min(560px,calc(100vw - 32px));height:fit-content;max-height:min(680px,calc(100vh - 48px));max-height:min(680px,calc(100dvh - 48px));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:block}
+.ga{position:fixed;inset:0;margin:auto;width:min(560px,calc(calc(var(--vw1)*100) - 32px));height:fit-content;max-height:min(680px,calc(calc(var(--vh1)*100) - 48px));max-height:min(680px,calc(calc(var(--vh1)*100) - 48px));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:block}
 .ga:not([open]){display:none}
 .ga-testa{position:sticky;top:0;z-index:2;display:flex;align-items:baseline;gap:10px;padding:16px 52px 12px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
 .ga-testa .gf-x{top:50%;right:8px;margin-top:-18px}
@@ -336,7 +336,7 @@
 .ga-err:empty{display:none}
 .ga-az{position:sticky;bottom:0;z-index:2;display:flex;justify-content:center;padding:12px 20px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .ga-az[hidden]{display:none}
-@media (max-width:600px){.ga{width:calc(100vw - 24px);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px)}.ga-lista,.ga-testa{padding-left:12px;padding-right:12px}.ga-testa{padding-right:52px}.ga-az{padding:10px 12px 12px}.ga-v b{white-space:normal;overflow-wrap:anywhere}.ga-v{padding:8px 6px 8px 10px;gap:8px}}
+@media (max-width:600px){.ga{width:calc(calc(var(--vw1)*100) - 24px);max-height:calc(calc(var(--vh1)*100) - 140px);max-height:calc(calc(var(--vh1)*100) - 140px)}.ga-lista,.ga-testa{padding-left:12px;padding-right:12px}.ga-testa{padding-right:52px}.ga-az{padding:10px 12px 12px}.ga-v b{white-space:normal;overflow-wrap:anywhere}.ga-v{padding:8px 6px 8px 10px;gap:8px}}
 .gioca.rev #err-acc{margin:6px 0 0}.gioca.rev #err-acc:empty{display:none}
 .gioca.rev .g-recenti:empty{display:none}
 .gioca.rev .g-rec{display:flex;flex-wrap:wrap;gap:6px}
@@ -407,7 +407,7 @@
   .gpartita.gtel #pannello .moves>*{flex:none}
   .gpartita.gtel #pannello .moves:has(>.nota:only-child){display:none}
   /* la pagina è alta quanto lo schermo: se gli aiuti accesi scrivono molto, scorre solo il pannello sotto la scacchiera */
-  .content:has(>.gpartita.gtel){height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+  .content:has(>.gpartita.gtel){height:calc(var(--vh1)*100);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
   .gpartita.gtel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   .gpartita.gtel .lesson{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch}
   .gpartita.gtel .lesson>:first-child{flex:none}
@@ -423,7 +423,7 @@
 .mnu-l>.mnu-sw{display:flex;align-items:center;gap:14px;min-height:var(--tap);padding:4px 8px 4px 12px;font-size:var(--fs-m);font-weight:700;color:var(--fg);border-radius:var(--r-sm)}
 .mnu-l>.mnu-sw>span{flex:1;min-width:0}
 .mnu-l>.mnu-sw+.mnu-sw{border-top:1px solid var(--line);border-radius:0}
-.gioca .mnu.aiuti .mnu-l{min-width:min(300px,calc(100vw - 32px))}
+.gioca .mnu.aiuti .mnu-l{min-width:min(300px,calc(calc(var(--vw1)*100) - 32px))}
 .gioca .gl-link{font:inherit;color:var(--accent);font-weight:700;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .gioca .a-codice input{flex:1 1 150px;width:auto;max-width:280px}
 @media (max-width:860px) and (max-height:600px){
@@ -440,7 +440,7 @@
   .gpartita.grev #dett .callout{margin-top:8px!important;margin-bottom:8px;padding:8px 12px;line-height:1.4}
   .gpartita.grev #dett .callout p{display:inline;margin:0 0 0 6px;font-size:var(--fs-s)}
   /* lato della scacchiera: sugli schermi bassi si stringe (fino a 230px) perché sotto entrino barra, riepilogo e giudizio */
-  .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(230px,calc(100dvh - 412px)))}
+  .gpartita.grev{--rvb:min(calc(100% - 2 * (var(--evw) + var(--evg))),max(230px,calc(calc(var(--vh1)*100) - 412px)))}
 }
 /* Giudizio breve della mia mossa: una riga sola sotto la scacchiera; il testo completo è nella finestra del tasto documento */
 .gioca .qcard.qbreve{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;padding:6px 12px}
@@ -453,7 +453,7 @@
 .gioca .mnu.ico .mnu-c{display:none}
 .gioca .mnu.ico.open>.mnu-b{color:var(--accent)}
 .gioca #pannello .stato{display:flex;align-items:center;gap:8px;min-width:0}
-.gq .gq-mosse{margin:0;max-height:min(50vh,360px);overflow-y:auto}
+.gq .gq-mosse{margin:0;max-height:min(calc(var(--vh1)*50),360px);overflow-y:auto}
 .gq .gq-mosse button:disabled{opacity:1;cursor:default}
 .gq .gq-mosse button.c-migliore,.gq .gq-mosse button.c-ottima{color:var(--ok)}
 .gq .gq-mosse button.c-imprecisione{color:var(--warn)}

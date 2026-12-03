@@ -1,6 +1,7 @@
 /* Menu a comparsa e scelte a tendina, uguali in tutta l'app.
    menu(): un pulsante «Altro» che apre un elenco di azioni.
    scelta(): sceglie una voce da un elenco (con una riga di spiegazione per voce) e lancia l'evento "change". */
+import {Z} from "./scala.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* aria: nome del tasto quando l'etichetta è solo un'icona */
@@ -34,15 +35,16 @@ function azzera(m) { const l = m.querySelector(".mnu-l"); if (l) l.removeAttribu
 function posiziona(m) {
   const l = m.querySelector(".mnu-l"), b = m.querySelector(".mnu-b");
   if (!l || !b) return;
-  const r = b.getBoundingClientRect(), sel = m.classList.contains("sel");
+  const z = Z(), q = b.getBoundingClientRect(), r = {left:q.left/z,right:q.right/z,top:q.top/z,bottom:q.bottom/z,width:q.width/z}, sel = m.classList.contains("sel");
   const fondo = (document.getElementById("bottomnav")?.offsetHeight || 0) + 8;
   l.style.cssText = `position:fixed;right:auto;bottom:auto;top:0;left:0;max-height:none;min-width:${r.width}px;${sel ? `width:${r.width}px;max-width:none;` : ""}`;
   const w = l.offsetWidth, h = l.scrollHeight + 2;
-  const sotto = innerHeight - fondo - r.bottom - 8, sopra = r.top - 8;
+  const iw = innerWidth / z, ih = innerHeight / z;
+  const sotto = ih - fondo - r.bottom - 8, sopra = r.top - 8;
   const su = h > sotto && sopra > sotto;
-  const max = Math.max(120, Math.min(innerHeight * 0.7, su ? sopra : sotto));
+  const max = Math.max(120, Math.min(ih * 0.7, su ? sopra : sotto));
   const hh = Math.min(h, max);
-  const x = Math.max(8, Math.min(m.classList.contains("dx") ? r.right - w : r.left, innerWidth - w - 8));
+  const x = Math.max(8, Math.min(m.classList.contains("dx") ? r.right - w : r.left, iw - w - 8));
   l.style.maxHeight = max + "px";
   l.style.left = x + "px";
   l.style.top = (su ? Math.max(8, r.top - 6 - hh) : r.bottom + 6) + "px";

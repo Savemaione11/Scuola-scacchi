@@ -55,14 +55,14 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 /* ---------- Oggi ---------- */
 .og{display:flex;flex-direction:column;gap:28px;max-width:1080px;margin:0 auto}
 .og-testa{display:flex;flex-direction:column;gap:4px}
-.og-testa h1{font-size:clamp(32px,4vw,44px)}
+.og-testa h1{font-size:clamp(32px,calc(var(--vw1)*4),44px)}
 .og-testa p{margin:0;color:var(--muted);font-size:var(--fs-s)}
 .og-fila{font-variant-numeric:tabular-nums}
 .og-griglia{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
 .og-col{display:flex;flex-direction:column;gap:36px;min-width:0}
 .og-ora{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-top:20px;border-top:2px solid var(--fg)}
 .og-k{margin:0;font-size:var(--fs-s);color:var(--muted);font-weight:400}
-.og-ora h2{font-size:clamp(28px,3.2vw,38px);line-height:1.15}
+.og-ora h2{font-size:clamp(28px,calc(var(--vw1)*3.2),38px);line-height:1.15}
 .og-dove{margin:0;color:var(--muted)}
 .og-cap{display:flex;align-items:center;gap:12px;font-size:var(--fs-s);color:var(--muted);font-variant-numeric:tabular-nums;width:100%;max-width:320px;margin-top:4px}
 .og-cap .bar{flex:1;height:4px;background:var(--surface-2)}
@@ -107,7 +107,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 /* ---------- Biblioteca: indice ---------- */
 .bk-indice{display:block;max-width:900px;margin:0 auto}
 .ix-testa{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
-.ix-testa h1{font-size:clamp(32px,4vw,44px)}
+.ix-testa h1{font-size:clamp(32px,calc(var(--vw1)*4),44px)}
 .bk-indice .bk-search{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted)}
 .bk-indice .bk-search input{flex:1;border:0;background:none;font:inherit;color:var(--fg);min-width:0;outline:none}
 .bk-indice .bk-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
@@ -117,7 +117,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .ix-evb .mini{width:100%}
 .ix-evb .cds{display:none}
 .ix-k{margin:0 0 4px;color:var(--muted);font-size:var(--fs-s)}
-.ix-evt h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin-bottom:6px}
+.ix-evt h2{font-size:clamp(22px,calc(var(--vw1)*2.6),30px);line-height:1.2;margin-bottom:6px}
 .ix-evt p{margin:0 0 8px;color:var(--muted)}
 .ix-evt .ix-k{margin:0 0 4px}
 .ix-vai{color:var(--accent);font-weight:700;font-size:var(--fs-s)}
@@ -142,7 +142,7 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .bk-topic>.bk-crumb{max-width:1080px}
 .bk-tg{grid-template-columns:minmax(0,1fr);max-width:1080px;margin-inline:auto}
 .bk-th1{border-left:0;padding-left:0}
-.bk-th1 h1{font-size:clamp(30px,3.6vw,42px);max-width:22ch}
+.bk-th1 h1{font-size:clamp(30px,calc(var(--vw1)*3.6),42px);max-width:22ch}
 .bk-lead{font-family:var(--font-body);font-weight:400;font-size:calc(20px*var(--k));color:var(--muted);line-height:1.5}
 .bk-tog{border-radius:6px;font-weight:400}
 .bk-meta{gap:8px 14px}
@@ -185,11 +185,11 @@ h1,h2,h3{font-weight:var(--tw);letter-spacing:0}
 .bk-tg{margin-inline:0}
 .bk-lv .pips i.on,.bk-topic .pips i.on{background:var(--accent-pieno)}
 .og{gap:20px}
-.og-testa h1{font-size:clamp(30px,3.4vw,38px)}
+.og-testa h1{font-size:clamp(30px,calc(var(--vw1)*3.4),38px)}
 .og-griglia{gap:48px}
 .og-col{gap:24px}
 .og-ora{padding-top:16px;gap:6px}
-.og-ora h2{font-size:clamp(26px,2.8vw,34px)}
+.og-ora h2{font-size:clamp(26px,calc(var(--vw1)*2.8),34px)}
 .og-ora .btn.big{margin-top:8px;min-height:48px}
 .og-lista a{padding:9px 0}
 .hm-festa-e{display:none}
@@ -386,9 +386,9 @@ details.panel[open],details.info[open]{box-shadow:none}
 details.cap[open]{border-color:var(--line)}
 
 /* ---------- ricerca: finestra sospesa, la pagina resta visibile dietro (anche su telefono) ---------- */
-.rc-ov{background:rgba(39,35,29,.22)!important;padding:10vh 16px 16px!important;align-items:flex-start!important}
-.rc-pan{width:min(640px,100%)!important;height:auto!important;max-height:min(70vh,560px)!important;background:var(--tasto)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:0 18px 50px rgba(39,35,29,.35),0 2px 0 var(--bordo-giu)!important;padding-top:0!important}
-@media (max-width:900px){.rc-ov{padding:max(12px,env(safe-area-inset-top)) 10px 10px!important}.rc-pan{max-height:62vh!important}}
+.rc-ov{background:rgba(39,35,29,.22)!important;padding:calc(var(--vh1)*10) 16px 16px!important;align-items:flex-start!important}
+.rc-pan{width:min(640px,100%)!important;height:auto!important;max-height:min(calc(var(--vh1)*70),560px)!important;background:var(--tasto)!important;border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:0 18px 50px rgba(39,35,29,.35),0 2px 0 var(--bordo-giu)!important;padding-top:0!important}
+@media (max-width:900px){.rc-ov{padding:max(12px,env(safe-area-inset-top)) 10px 10px!important}.rc-pan{max-height:calc(var(--vh1)*62)!important}}
 @media (max-width:900px){.bn-altro .ni,.bn-altro .ni .ico{width:22px;height:22px}}
 /* sei voci sui telefoni stretti (320-360): «Revisione» deve entrare intera */
 @media (max-width:360px){.bottomnav{padding:4px!important}.bottomnav a span,.bn-altro span{font-size:11px!important;letter-spacing:-.2px}}
@@ -1042,7 +1042,8 @@ a.al-tile>.al-chips:empty{display:none}
 .al-giorno h2{grid-column:2;grid-row:1;margin:0}
 .al-giorno-b{grid-column:1;grid-row:1/3;width:84px!important;max-width:none}
 .al-giorno small{grid-column:2;grid-row:2}
-@media (max-width:1500px){.al-pz3{grid-template-columns:1fr 1fr!important}.al-pz3>.al-big-c{grid-column:1/-1}}
+@media (max-width:1500px){html:not([data-scala]) .al-pz3{grid-template-columns:1fr 1fr!important}html:not([data-scala]) .al-pz3>.al-big-c{grid-column:1/-1}}
+html[data-stretta] .al-pz3{grid-template-columns:1fr 1fr!important}html[data-stretta] .al-pz3>.al-big-c{grid-column:1/-1}
 @media (max-width:640px){.al-pz3{grid-template-columns:1fr!important}.al-giorno{grid-template-columns:84px 1fr}.al-giorno-b{width:84px!important}}
 @media (max-width:640px){
   .al-big-az{gap:8px}
@@ -1215,3 +1216,8 @@ a.al-tile:not(:has(>.st))>b{grid-row:1/3;align-self:center}
 .al-test{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
 .al-test>div{flex:1 1 auto!important}
 .al-giorno{align-content:center!important}
+
+/* ================= Scala dell'app su PC (03/12, core/scala.js) =================
+   Finestra più grande di 1280x720 o zoom del browser ridotto: l'app intera e le finestre sovrapposte
+   crescono insieme (fino a 1,4 volte). La finestra d'apertura resta fuori: si misura da sola. */
+html[data-scala] .shell,html[data-scala] body>:not(.shell,.ap,svg,script,a){zoom:var(--z)}
