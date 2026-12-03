@@ -11,7 +11,7 @@ import { caricaPesi, probabilita } from "./maia.js";
 import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
 import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
 import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, classeTb, VERSIONE as VERSIONE_REV } from "./review.js";
-import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa, memoAnalisi, salvaMemo, chiudiMemo } from "./sincpartite.js";
+import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa, memoAnalisi, salvaMemo, chiudiMemo, salvaRevisione } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { prendiPgn } from "../../core/pgnarrivo.js";
 import { mettiAvatar, chiE } from "../../core/avatar.js";
@@ -1082,7 +1082,7 @@ async function apriRevisione(partita, sostituisci = false) {
     },
   }).catch((e) => { console.error(e); return null; });
   if (!vivi(t)) {   // uscendo a metà, quello che è fatto resta: si riprende dopo (anche in sottofondo); se era finita si salva
-    if (rev) { chiudiMemo(partita.id); rev.mio = mio; store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).filter(([k]) => k !== partita.id).slice(-(MAX_REVISIONI - 1))), [partita.id]: comprimi(rev) }); }
+    if (rev) { chiudiMemo(partita.id); rev.mio = mio; salvaRevisione(partita.id, comprimi(rev)); }
     else salvaMemo(true);
     return;
   }
@@ -1091,8 +1091,8 @@ async function apriRevisione(partita, sostituisci = false) {
   if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Ricarica la pagina e riprova.</p>`; return; }
   rev.mio = mio;
   R.rev = rev;
-  store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).slice(-(MAX_REVISIONI - 1))), [partita.id]: comprimi(rev) });
   if (!partite().some((p) => p.id === partita.id)) store.set("gioca.partite", tieni([{ ...partita, mio }, ...partite()]));
+  salvaRevisione(partita.id, comprimi(rev));
   mostraRevisione(R, t);
   approfondisci(R, t);
 }
@@ -1111,7 +1111,7 @@ async function approfondisci(R, t) {
   if (!vivi(t) || ann.v) return;
   if (!rev) { nota(""); return; }
   rev.mio = R.mio; R.rev = rev;
-  store.set("gioca.revisioni", { ...Object.fromEntries(Object.entries(revisioni()).filter(([k]) => k !== R.partita.id).slice(-(MAX_REVISIONI - 1))), [R.partita.id]: comprimi(rev) });
+  salvaRevisione(R.partita.id, comprimi(rev));
   mostraRevisione(R, t, { idx: R.idx });
 }
 
