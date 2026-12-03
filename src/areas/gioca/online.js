@@ -1,7 +1,8 @@
 /* Partite online con un amico, con un link. Nessun account: ogni browser ha un codice segreto per ogni partita
-   (salvato in «gioca.online», solo su questo dispositivo: non va nel salvataggio automatico).
-   Uscire dalla schermata con il menu o Indietro chiede conferma e poi abbandona (o annulla se nessuno ha mosso).
-   Ricaricare o chiudere la pagina NON abbandona: riaprendo il link (o «Riprendi» in Gioca) si torna al proprio posto.
+   (salvato in «gioca.online», solo su questo dispositivo: non va nel salvataggio automatico, così aprire Gioca
+   su un altro dispositivo non tocca le partite di questo). Regola voluta da Saverio (02/12, confermata 03/12):
+   una partita vive solo finché si resta sulla sua schermata. Uscire (menu, Indietro, chiusura o ricarica della pagina)
+   abbandona, o annulla se nessuno ha ancora mosso. Niente partite in sospeso e niente «Riprendi» (c'è solo contro il computer).
    Le mosse passano dal server (server/sinc-worker.js, rotta /partita) con un controllo periodico:
    piano gratuito, nessun servizio in più. L'orologio lo tiene il server.
    Prima della partita: chi la crea vede il codice da mandare (pre-lobby), poi la scacchiera con l'avversario «in attesa»;
@@ -48,22 +49,14 @@ async function chiama(corpo) {
 function lascia(id, tok) {
   if (!id || !tok) return;
   ricorda(id, { fine: true });
-  try { fetch(`${server()}/partita`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ az: "abbandona", id, tok }), keepalive: true, cache: "no-store" }).catch(() => {}); } catch { /* niente rete */ }
+  const corpo = JSON.stringify({ az: "abbandona", id, tok });
+  // sendBeacon parte anche mentre la pagina si chiude o si ricarica; fetch con keepalive come riserva
+  try { if (navigator.sendBeacon?.(`${server()}/partita`, new Blob([corpo], { type: "text/plain;charset=UTF-8" }))) return; } catch { /* si prova con fetch */ }
+  try { fetch(`${server()}/partita`, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpo, keepalive: true, cache: "no-store" }).catch(() => {}); } catch { /* niente rete */ }
 }
-/* Partite rimaste aperte (pagina chiusa o ricaricata): in Gioca compare «Riprendi». Si chiudono da sole solo
-   le partite in cui l'amico non è mai entrato, dopo un'ora; le altre finiscono con l'orologio o con «Abbandona». */
-const UN_ORA = 3_600_000;
-async function partiteSospese() {
-  const out = [];
-  for (const [id, d] of Object.entries(archivio())) {
-    if (d.fine || !d.tok) continue;
-    let st;
-    try { st = await chiama({ az: "stato", id, tok: d.tok }); } catch (e) { if (e.assente) ricorda(id, { fine: true }); continue; }
-    if (st.ris || !st.tu) { ricorda(id, { fine: true }); continue; }
-    if (!st.completa) { if (Date.now() - (d.t || 0) > UN_ORA) lascia(id, d.tok); continue; }
-    out.push({ id, vs: st.nomi[st.tu === "w" ? "b" : "w"] || d.vs || "il tuo amico", mosse: st.mosse.length });
-  }
-  return out;
+// partite rimaste aperte (pagina chiusa di colpo, versioni vecchie dell'app): si chiudono appena si torna in Gioca
+function chiudiSospese() {
+  for (const [id, d] of Object.entries(archivio())) if (!d.fine && d.tok) lascia(id, d.tok);
 }
 const nuovoToken = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
 const linkPartita = (id) => `${location.origin}${location.pathname}#gioca/online/${id}`;
@@ -86,7 +79,7 @@ export function chiudiOnline() {
   vivo = false; gen++; chiudiAttesa(); chiudiDocumento();
   if (G) {
     clearTimeout(G.poll); clearInterval(G.orologio); document.removeEventListener("visibilitychange", G.vis); removeEventListener("online", G.vis);
-    libera(G.custode);
+    removeEventListener("pagehide", G.esci); removeEventListener("beforeunload", G.avvisa); libera(G.custode);
     if (!G.finita && !G.lasciata) lascia(G.id, G.tok);
   }
   G = null; el = null;
@@ -107,7 +100,6 @@ export function htmlSfida(TEMPI, aperto = false) {
     <div class="etich"><label for="a-cod">Hai ricevuto un codice?</label></div>
     <div class="riga a-codice"><input type="text" id="a-cod" maxlength="12" placeholder="es. F4AB ENMJ" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="btn" id="a-entra">Entra</button></div>
     <p class="errore-msg" id="a-cerr" role="alert"></p>
-    <div id="a-sospese"></div>
   </details>`;
 }
 
@@ -118,10 +110,7 @@ export function attivaSfida(root, TEMPI) {
     const b = e.target.closest(".chip"); if (!b) return;
     colore = b.dataset.v; q("#a-col").querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
   });
-  partiteSospese().then((L) => {
-    const box = q("#a-sospese"); if (!box || !box.isConnected || !L.length) return;
-    box.innerHTML = `<div class="etich">Partite in corso</div>` + L.map((p) => `<div class="riga a-sosp"><span>Con ${esc(p.vs)} · ${p.mosse < 2 ? "appena cominciata" : p.mosse < 3 ? "una mossa" : `${Math.ceil(p.mosse / 2)} mosse`}</span><a class="btn" href="#gioca/online/${p.id}">Riprendi</a></div>`).join("");
-  }).catch(() => {});
+  chiudiSospese();
   const entraCodice = () => {
     const c = codiceDaTesto(q("#a-cod").value);
     if (!/^[a-z0-9]{8}$/.test(c)) { q("#a-cerr").textContent = "Il codice ha 8 tra lettere e numeri, come F4AB ENMJ."; return; }
@@ -163,6 +152,8 @@ export async function apriOnline(root, id, dep) {
     if (!attivo()) return;
     return schermataMessaggio(e.assente ? "Partita non trovata" : "Non riesco a collegarmi", e.assente ? "Questa partita non esiste più, oppure il codice o il link è sbagliato. Le partite online si cancellano dopo due settimane." : "Controlla la connessione e riprova.", dep, e.assente ? null : () => apriOnline(root, id, dep));
   }
+  // partita lasciata chiudendo o ricaricando la pagina: se l'abbandono non era arrivato al server, si manda adesso
+  if (mia?.fine && st.tu && !st.ris) { try { st = await chiama({ az: "abbandona", id, tok: mia.tok }); } catch { /* si riprova tornando in Gioca */ } }
   if (!attivo()) return;
   if (st.tu) return gioca(id, st, dep, mio);
   if (st.completa) return schermataMessaggio("La partita è al completo", "Questa partita ha già due giocatori. Chiedi al tuo amico un nuovo link, oppure creane una tu da Gioca.", dep);
@@ -231,7 +222,9 @@ function gioca(id, st, dep, mio) {
   // uscire dalla schermata chiude la partita: con mosse già giocate si chiede prima conferma
   const giocata = () => !S.finita && S.st.completa && S.mosse.length >= 2;
   S.custode = () => !giocata() || confirm(`Se esci dalla partita, abbandoni e vince ${avversario(S)}. Vuoi uscire?`);
-  custodisci(S.custode);
+  S.esci = () => { if (G === S && !S.finita && !S.lasciata) { S.lasciata = true; lascia(S.id, S.tok); } };
+  S.avvisa = (e) => { if (giocata()) { e.preventDefault(); e.returnValue = ""; } };
+  custodisci(S.custode); addEventListener("pagehide", S.esci); addEventListener("beforeunload", S.avvisa);
   applica(S, st, true);
   sonda(S, st.completa && !st.ris ? 1500 : 2000);
 }
