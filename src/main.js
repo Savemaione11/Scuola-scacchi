@@ -207,10 +207,11 @@ function route(){
   /* partita con un amico: scacchiera a tutto schermo sul telefono, dalla pre-lobby alla fine */
   const online=key==="gioca"&&/^online\//.test(sub);
   document.body.classList.toggle("focus",(key==="scuola"&&sub!=="")||esercizio||online);
-  if(current&&current.unmount)current.unmount();
+  try{if(current&&current.unmount)current.unmount()}catch(e){console.error(e)}
   current=AREAS[key];
   app.innerHTML="";
-  current.mount(app,{sub});
+  /* se una pagina si rompe (dati salvati strani, file mancante) non resta una pagina bianca */
+  try{current.mount(app,{sub})}catch(e){console.error(e);app.innerHTML=`<section class="area"><h1>Qualcosa non ha funzionato</h1><p class="lead">Questa pagina non si è aperta. Ricarica, oppure torna a <a class="lnk" href="#home">Oggi</a>.</p></section>`}
   /* titolo di pagina di ogni area (non Scuola, non le pagine già col titolo illustrato): icona 3D dell'area.
      Alcune aree disegnano la pagina dopo un caricamento: si guarda per qualche secondo. */
   iconaTitolo(key,sub);
