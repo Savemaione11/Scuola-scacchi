@@ -9,10 +9,14 @@ export class Motore {
     this.listeners = new Set();
     this.pronto = null;
     this.coda = Promise.resolve();     // le richieste al motore si eseguono una alla volta
+    this.gen = 0;                      // cresce a ogni chiudi(): le richieste in coda da prima non riaccendono il motore
+    this.inCorso = new Set();          // ricerche in corso: chiudi() le chiude con un errore invece di lasciarle appese
   }
 
   #serie(fn) {
-    const r = this.coda.then(fn, fn);
+    const gen = this.gen;
+    const esegui = () => (gen === this.gen ? fn() : Promise.reject(new Error('motore chiuso')));
+    const r = this.coda.then(esegui, esegui);
     this.coda = r.then(() => {}, () => {});
     return r;
   }
@@ -24,21 +28,24 @@ export class Motore {
       const riga = typeof e.data === 'string' ? e.data : '';
       for (const l of [...this.listeners]) l(riga);
     };
-    this.pronto = new Promise((ok) => {
-      const l = (r) => { if (r === 'uciok') { this.listeners.delete(l); ok(); } };
-      this.listeners.add(l);
-      this.w.postMessage('uci');
-    }).then(() => this.#isready());
+    // il file del motore non si carica (offline e non salvato, memoria finita sul telefono): si chiude con un errore,
+    // così chi aspetta passa al suo piano B invece di restare fermo su «Pensa…» per sempre
+    this.w.onerror = (e) => { console.error('Stockfish:', e?.message || e); this.chiudi(); };
+    this.pronto = this.#attendi('uci', 'uciok').then(() => this.#isready());
+    this.pronto.catch(() => {});
     return this.pronto;
   }
 
-  #isready() {
-    return new Promise((ok) => {
-      const l = (r) => { if (r === 'readyok') { this.listeners.delete(l); ok(); } };
-      this.listeners.add(l);
-      this.w.postMessage('isready');
+  // manda un comando e aspetta la riga di risposta; chiudi() la chiude con un errore
+  #attendi(comando, risposta) {
+    return new Promise((ok, no) => {
+      const l = (r) => { if (r === risposta) { this.listeners.delete(l); this.inCorso.delete(no); ok(); } };
+      this.listeners.add(l); this.inCorso.add(no);
+      this.w.postMessage(comando);
     });
   }
+
+  #isready() { return this.#attendi('isready', 'readyok'); }
 
   #invia(c) { this.w.postMessage(c); }
 
@@ -95,7 +102,7 @@ export class Motore {
   }
 
   #cerca(fen, { depth, movetime, mosse, onInfo, nuova = true }) {
-    return new Promise((ok) => {
+    return new Promise((ok, no) => {
       const linee = new Map();
       const storia = [];   // prima mossa della linea principale a ogni profondità (per sapere se è stabile)
       const l = (r) => {
@@ -116,19 +123,24 @@ export class Motore {
           if (pv === 1) storia.push({ depth: d, mossa: linea.mosse[0] });
           if (onInfo) onInfo(linea);
         } else if (r.startsWith('bestmove')) {
-          this.listeners.delete(l);
+          this.listeners.delete(l); this.inCorso.delete(no);
           const ord = [...linee.values()].sort((a, b) => a.pv - b.pv);
           ok({ migliore: r.split(' ')[1], linee: ord, storia });
         }
       };
-      this.listeners.add(l);
+      this.listeners.add(l); this.inCorso.add(no);
       if (nuova) this.#invia('ucinewgame');
       this.#invia(`position fen ${fen}` + (mosse ? ` moves ${mosse.join(' ')}` : ''));
       this.#invia(movetime ? `go movetime ${movetime}` : `go depth ${depth}`);
     });
   }
 
-  chiudi() { this.w?.terminate(); this.w = null; this.pronto = null; this.listeners.clear(); this.coda = Promise.resolve(); }
+  chiudi() {
+    this.gen++;
+    this.w?.terminate(); this.w = null; this.pronto = null; this.listeners.clear(); this.coda = Promise.resolve();
+    const aperte = [...this.inCorso]; this.inCorso.clear();
+    for (const no of aperte) no(new Error('motore chiuso'));
+  }
 }
 
 // Probabilità di vittoria (0-1) per chi muove, da centipawn (formula di Lichess).

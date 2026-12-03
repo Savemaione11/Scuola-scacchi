@@ -93,11 +93,16 @@ export async function rivedi(motore, partita, opz = {}) {
   for (const u of partita.mosse) { const m = giocaUci(g, u); if (!m) break; sanl.push(m.san); fens.push(g.fen()); }
   const n = sanl.length;
   const analisi = new Array(n + 1);   // per ogni posizione: { terminale } oppure { linee }
+  // triplice ripetizione: dalla sola FEN non si vede, si contano le posizioni della partita (pezzi, turno, arrocchi, en passant)
+  const viste = new Map();
+  const ripetuta = fens.map((f) => { const k = f.split(' ').slice(0, 4).join(' '); viste.set(k, (viste.get(k) || 0) + 1); return viste.get(k) >= 3; });
   for (let i = 0; i <= n; i++) {
     if (opz.annulla?.v) return null;
     const gi = new Chess(fens[i]);
     if (gi.in_checkmate()) analisi[i] = { terminale: 'matto' };
-    else if (gi.in_stalemate() || gi.in_draw()) analisi[i] = { terminale: 'patta' };
+    // patta per regola (50 mosse, materiale, ripetizione) solo a fine partita: se la partita è andata avanti
+    // (patta non reclamata) la posizione si analizza, altrimenti la mossa dopo non avrebbe linee e l'analisi si romperebbe
+    else if (gi.in_stalemate() || (i === n && (gi.in_draw() || ripetuta[i]))) analisi[i] = { terminale: 'patta' };
     // opz.memo: posizioni già analizzate (stessa partita, stessa profondità) da un'analisi interrotta: si riprende da lì
     else if (opz.memo?.[i]?.linee?.length) analisi[i] = opz.memo[i];
     else { analisi[i] = { linee: await analisiGiudizio(motore, fens[i], { depth, linee: 1 }) }; if (opz.memo) { opz.memo[i] = analisi[i]; opz.onMemo?.(); } }

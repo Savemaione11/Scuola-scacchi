@@ -7,7 +7,7 @@ import {disponibile,carica} from "./lessons/index.js";
 import {startLesson} from "./lesson.js";
 import {proponi} from "../allenamento/api.js";
 import {partitaDaRivedere} from "../gioca/api.js";
-import {sbloccato,superata,haVerifica,completo,verificaPronta,leggi as leggiVerifiche,componi,capitolo,SOGLIA,QUESTE} from "./verifiche.js";
+import {sbloccato,haVerifica,completo,verificaPronta,leggi as leggiVerifiche,componi,capitolo,SOGLIA,QUESTE} from "./verifiche.js";
 export {verificaPronta};
 
 export function mount(el,ctx){
@@ -73,8 +73,6 @@ export function componiSessione(minuti,{lezioneFinita=false,passo=0,unita={id:'i
 
 const STATO="scuola.aperti",PC=matchMedia('(min-width:901px)');
 const FRECCIA=`<svg class="pc-fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
-const MINUTI=[10,15,20,30,45,60,90,120];
-const vociTempo=m=>(MINUTI.includes(m)?MINUTI:[...MINUTI,m].sort((a,b)=>a-b)).map(x=>({v:String(x),nome:x+' minuti'}));
 
 function renderMap(app){
   const progress=store.get("scuola.progress",{done:[],reviews:{}});
@@ -84,12 +82,7 @@ function renderMap(app){
   const prossima=prossimaUnita(progress),passo=prossima?store.get("scuola.passo."+prossima.id,0):0;
   const num=Object.fromEntries(TUTTE.map(x=>[x.id,x.num]));
   /* una riga per lezione: numero, titolo e stato. Solo la prossima è piena di colore. */
-  const riga=([nome,id],bloccato)=>{
-    if(bloccato)return `<li class="lz soon" title="Supera la verifica del capitolo precedente"><span class="lz-n">${LUCCHETTO}</span><span class="lz-t">${nome}</span></li>`;
-    if(!disponibile(id))return `<li class="lz soon" title="In preparazione"><span class="lz-n">${num[id]}</span><span class="lz-t">${nome}</span><small>presto</small></li>`;
-    const d=fatta(id),nx=prossima&&id===prossima.id;
-    return `<li><a class="lz${d?' done':nx?' next':''}" href="#scuola/${id}"><span class="lz-n">${d?'✓':num[id]}</span><span class="lz-t">${nome}</span><small>${d?'ripeti':nx?(passo>0?'riprendi':'prossima'):''}</small></a></li>`;
-  };
+
   /* Ogni capitolo è un tratto di percorso: tappe tonde a zig-zag collegate da una linea, tutte nel blu dell'app (--pc in tema.css).
      Fatte = piene con ✓, la prossima = grande e pulsante, chiuse = grigie con il lucchetto. */
   const ZIG=[50,74,50,26],ALTO=78;
@@ -110,8 +103,7 @@ function renderMap(app){
   };
   const capitolo=c=>{
     const ok=c.u.filter(([,id])=>fatta(id)).length,cur=prossima&&prossima.cap===c.n,tutto=ok===c.u.length;
-    const bl=!sbloccato(c,progress),vs=leggiVerifiche()[c.n],succ=CAPITOLI.find(x=>x.n===c.n+1);
-    const prec=CAPITOLI.find(x=>x.n===c.n-1);
+    const bl=!sbloccato(c,progress),vs=leggiVerifiche()[c.n];
     /* tappe fatte di fila dall'inizio: la linea piena arriva fin lì */
     let fila=0;while(fila<c.u.length&&fatta(c.u[fila][1]))fila++;
     const verifica=!haVerifica(c)?'':bl?''
