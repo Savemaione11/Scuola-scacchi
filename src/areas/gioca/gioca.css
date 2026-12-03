@@ -97,6 +97,9 @@
 @media (min-width:901px){
   /* la colonna di destra non scorre: scorre solo l'elenco delle mosse, e solo se è lungo */
   .gioca .lesson{--bd:min(600px,max(320px,calc(calc(var(--vh1)*100) - var(--lt,150px) - 24px - 150px)))}
+  /* Revisione: sopra la scacchiera il nome del Nero, sotto il Bianco, le frecce e il grafico (circa 240px in tutto):
+     la scacchiera si stringe perché tutto stia nella finestra senza uscire dal fondo (Saverio 03/12) */
+  .gioca.grev .lesson{--bd:min(600px,max(280px,calc(calc(var(--vh1)*100) - var(--lt,150px) - 24px - 240px)))}
   .gioca .lesson>:last-child{max-height:none;overflow:visible;padding:20px 22px;-webkit-mask-image:none;mask-image:none}
   .gioca .gpartita .lesson>.panel{display:flex;flex-direction:column;min-height:0;height:calc(var(--bd) + 150px)}
   .gioca .gpartita .lesson>.panel .moves{flex:1 1 auto;min-height:72px;overflow-y:auto;align-content:flex-start;scrollbar-width:thin}
