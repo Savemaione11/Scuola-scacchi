@@ -508,3 +508,18 @@
 .gioca .rv-vm:hover{background:var(--surface-2)}
 .gioca .rv-vm.on{background:var(--accent-pieno);color:var(--accent-fg)}
 .gioca .rv-vn{font-style:italic}
+/* «Gioca da qui» dentro la Revisione (daqui.js): stesso pannello, commento di ogni mossa nel riquadro del giudizio */
+.gioca .gp-testa{align-items:center}
+.gioca .gp-testa>.btn{min-height:36px;padding:0 14px;font-size:var(--fs-s)}
+.gioca .gp-chi{margin:10px 0 0;font-size:var(--fs-s);color:var(--muted)}
+.grev #dett .gp-c p{margin:6px 0 0}
+.grev #dett .gp-c .gp-orig{color:var(--muted);font-size:var(--fs-s)}
+.grev #dett .gp-perche{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.grev #dett .gp-perche .gp-pt{margin:0;font-weight:700}
+.grev .gp-fine{margin:10px 0 0;font-weight:700}
+.gpartita.grev .frc-pos .pal{vertical-align:-1px;margin-right:6px}
+@media (max-width:640px){
+  .gpartita.grev #dett .gp-c p{display:block;margin:4px 0 0}
+  .gioca .gp-chi{margin-top:8px}
+}
+@media (max-width:640px){ .gioca .gp-chi{display:none} } /* sul telefono i nomi sopra e sotto la scacchiera bastano: il commento sale */
