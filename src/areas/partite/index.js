@@ -29,12 +29,12 @@ const anni=e=>!e.da?`fino al ${e.a}`:e.a>3000?`dal ${e.da} a oggi`:`${e.da}–${
 const dellEpoca=(D,e)=>D.partite.filter(p=>epocaDi(p.anno)?.id===e.id).sort((a,b)=>a.anno-b.anno);
 
 export async function mount(el,ctx){
-  const [pagina,id]=(ctx.sub||"").split("/");
+  const [pagina,id,mossa]=(ctx.sub||"").split("/");
   el.innerHTML=`<section class="bib"><p class="muted carica">Apro l'archivio delle partite…</p></section>`;
   let D;
   try{D=await carica()}catch(e){el.innerHTML=`<section class="bib"><h1>Partite</h1><p class="muted">Impossibile caricare le partite. Controlla la connessione e riprova.</p></section>`;return}
   if(!el.isConnected)return;
-  if(pagina==="p"&&trovaPartita(id))return vediPartita(el,trovaPartita(id),D);
+  if(pagina==="p"&&trovaPartita(id))return vediPartita(el,trovaPartita(id),D,+mossa||0);
   if(pagina==="temi")return temi(el,D);
   if(pagina==="tema"&&D.per[id])return tema(el,D,D.per[id]);
   const e=EPOCHE.find(x=>x.id===pagina);
@@ -114,7 +114,7 @@ function epoca(el,D,e){
 }
 
 /* ---------- Una partita ---------- */
-function vediPartita(el,p,D){
+function vediPartita(el,p,D,inizio=0){
   const g=new Chess(),fens=[g.fen()],sans=[],ucis=[],cattura=[];
   for(const m of p.mosse.split(" ")){const r=g.move(m);if(!r)break;sans.push(r.san);ucis.push(r.from+r.to+(r.promotion||""));cattura.push(!!r.captured);fens.push(g.fen())}
   const pgn=`[White "${p.bianco}"]\n[Black "${p.nero}"]\n[Site "${p.luogo}"]\n[Date "${p.anno}.??.??"]\n\n${p.mosse} *`;
@@ -123,7 +123,9 @@ function vediPartita(el,p,D){
   let da=null;try{da=sessionStorage.getItem("biblioteca.da")}catch(x){}
   const indietro=da&&D.per[da]?{h:"#biblioteca/a/"+da,t:D.per[da].titolo}:e?{h:"#biblioteca/partite/"+e.id,t:e.nome}:{h:"#biblioteca/partite",t:"Partite"};
   const note=p.note||{};
-  let pos=0;
+  let pos=Math.min(inizio,sans.length);
+  /* aperta a un bivio: le mosse successive restano nascoste finché non ci si arriva */
+  let visto=pos||sans.length;
   el.innerHTML=`<section class="bib game">
    <nav class="bk-crumb pt-crumb"><a href="#biblioteca">Biblioteca</a><span aria-hidden="true">›</span>${indietro.h.startsWith("#biblioteca/a/")?"":`<a href="#biblioteca/partite">Partite dei maestri</a><span aria-hidden="true">›</span>`}<a href="${indietro.h}">${esc(indietro.t)}</a></nav>
    <div class="lesson">
@@ -148,11 +150,13 @@ function vediPartita(el,p,D){
   function disegna(suono){
     board.game=new Chess(fens[pos]);board.last=pos?[ucis[pos-1].slice(0,2),ucis[pos-1].slice(2,4)]:null;board.arrows=[];board.hl=[];board.render();
     if(suono&&pos)Sound.play(cattura[pos-1]?"capture":"move");
-    let h="";sans.forEach((s,i)=>{if(i%2===0)h+=`<span class="n">${i/2+1}.</span>`;h+=`<button class="${i+1===pos?"on":""}" data-p="${i+1}">${it(s)}${note[i+1]?" ★":""}</button>`});
+    visto=Math.max(visto,pos);
+    let h="";sans.slice(0,visto).forEach((s,i)=>{if(i%2===0)h+=`<span class="n">${i/2+1}.</span>`;h+=`<button class="${i+1===pos?"on":""}" data-p="${i+1}">${it(s)}${note[i+1]?" ★":""}</button>`});if(visto<sans.length)h+=`<span class="n">…</span>`;
     $("#mv").innerHTML=h;$("#mv").querySelectorAll("button").forEach(b=>b.onclick=()=>{pos=+b.dataset.p;disegna(true)});
     const on=$("#mv .on");if(on)on.scrollIntoView({block:"nearest"});
-    $("#cm").textContent=pos?(note[pos]||""):"Premi → o la freccia della tastiera per avanzare. Le mosse con ★ hanno un commento.";
-    $("#cm").hidden=pos>0&&!note[pos];
+    const bivio=pos>0&&pos===inizio&&visto===inizio;
+    $("#cm").textContent=bivio?"Che cosa giocheresti qui? Scegli la tua mossa, poi premi → per vedere quella della partita.":pos?(note[pos]||""):"Premi → o la freccia della tastiera per avanzare. Le mosse con ★ hanno un commento.";
+    $("#cm").hidden=pos>0&&!note[pos]&&!bivio;
     $("#perche").disabled=pos===0;$("#box").innerHTML="";
     $("#avanti").disabled=$("#fine").disabled=pos>=sans.length;$("#ind").disabled=$("#ini").disabled=pos===0;
   }

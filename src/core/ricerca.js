@@ -12,7 +12,7 @@ import {partitePerRicerca} from "../areas/gioca/api.js";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ");
 /* testo lungo senza i segni di formattazione (grassetto, titoletti, riquadri) e senza i diagrammi */
-const pulito=s=>String(s??"").split(/\n\s*\n/).filter(p=>!p.trim().startsWith("@ ")).join(" ").replace(/(^|\n)\s*(!?>|##|-)\s/g," ").replace(/\[([^\]]+)\]\((?:p:)?[a-z0-9_-]+\)/g,"$1").replace(/[*_`]+/g,"").replace(/\s+/g," ").trim();
+const pulito=s=>String(s??"").split(/\n\s*\n/).filter(p=>!p.trim().startsWith("@ ")).join(" ").replace(/(^|\n)\s*(!?>|##|-)\s/g," ").replace(/\[([^\]]+)\]\((?:p:)?[a-z0-9_-]+(?:@\d+)?\)/g,"$1").replace(/[*_`]+/g,"").replace(/\s+/g," ").trim();
 const SPUNTI=["Quando sacrifico la Torre?","Come si para un'inchiodatura?","siciliana","Morphy","Lucena","pedone isolato"];
 /* sotto questa somiglianza la domanda più vicina non si mostra nemmeno come «la più vicina» */
 const VICINA=.58;

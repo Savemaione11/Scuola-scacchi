@@ -16,7 +16,7 @@ function caricaPezzi(){
           if(b.t==="h"){cur={voce:a,titolo:b.x,id:arg.titoloId(b.x,i),par:[]};sez.push(cur);return}
           if(b.t==="dia")return;
           const x=b.t==="ul"?b.x.join(" · "):b.t==="warn"&&b.li?b.x+": "+b.li.join(" · "):b.x;
-          cur.par.push(String(x).replace(/\[([^\]]+)\]\((?:p:)?[a-z0-9_-]+\)/g,"$1").replace(/[*_`]+/g,""));
+          cur.par.push(String(x).replace(/\[([^\]]+)\]\((?:p:)?[a-z0-9_-]+(?:@\d+)?\)/g,"$1").replace(/[*_`]+/g,""));
         });
         for(const s of sez)if(s.par.length)out.push({...s,nt:norm(a.titolo+" "+(a.temi||[]).join(" ")),ns:norm(s.titolo),np:s.par.map(norm)});
       }
