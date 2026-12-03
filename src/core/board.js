@@ -10,10 +10,10 @@ export function Board(el,opts){
   this.sel=null;this.last=null;this.hl=[];this.arrows=[];this.interactive=false;this.flash=null;this.premoveColor=null;this.pre=null;this.onMove=null;this.onClick=null;
   this.render();
 }
-Board.prototype.setFen=function(f){this.game=new Chess(f);this.last=null;this.sel=null;this.pre=null;this.render()};
+Board.prototype.setFen=function(f){this.game=new Chess(f);this.last=null;this.sel=null;this.pre=null;this._promo=null;this.render()};
 /* Mossa anticipata: mentre tocca all'avversario si può scegliere in anticipo la propria mossa (premoveColor = il mio colore). */
 /* il dito può scorrere la pagina sopra la scacchiera, tranne quando i pezzi si possono muovere */
-Object.defineProperty(Board.prototype,'interactive',{configurable:true,get(){return !!this._int},set(v){this._int=!!v;const b=this.el&&this.el.querySelector&&this.el.querySelector('.board');if(b)b.classList.toggle('jouable',this._int||(typeof this.inPre==='function'&&this.inPre()))}});
+Object.defineProperty(Board.prototype,'interactive',{configurable:true,get(){return !!this._int},set(v){this._int=!!v;if(!this._int&&this._promo){this._promo=null;const o=this.el&&this.el.querySelector&&this.el.querySelector('.promo');if(o)o.remove()}const b=this.el&&this.el.querySelector&&this.el.querySelector('.board');if(b)b.classList.toggle('jouable',this._int||(typeof this.inPre==='function'&&this.inPre()))}});
 Board.prototype.inPre=function(){return !this.interactive&&!this.onClick&&!!this.premoveColor&&this.game.turn()!==this.premoveColor};
 /* la posizione vista come se toccasse a me (senza presa al varco), per sapere dove posso pre-muovere */
 Board.prototype.src=function(){
@@ -30,7 +30,10 @@ Board.prototype.takePre=function(){
   return mv?p[0]+p[1]+(mv.promotion?'q':''):null;
 };
 Board.prototype.commit=function(from,to,mv){
-  if(this.interactive){if(this.onMove)this.onMove(from,to,mv);return}
+  if(this.interactive){
+    /* pedone in fondo: prima si sceglie il pezzo (Donna, Cavallo, Torre, Alfiere), poi la mossa parte */
+    if(mv&&mv.promotion&&this.onMove){this._promo={from,to,color:mv.color};this.sel=null;this.render();return}
+    if(this.onMove)this.onMove(from,to,mv);return}
   this.pre=[from,to];this.sel=null;this.render();
 };
 Board.prototype.squares=function(){const out=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){const rank=this.orient==='w'?8-r:r+1;const file=this.orient==='w'?c:7-c;out.push(FILES[file]+rank)}return out};
@@ -87,8 +90,35 @@ Board.prototype.render=function(){
      per scorrere di nuovo si tocca fuori dalla scacchiera. */
   const gr=this.el.querySelector('.board'),sc=document.scrollingElement||document.documentElement;
   if(gr)requestAnimationFrame(()=>{gr.style.touchAction=self.inGioco||sc.scrollHeight<=window.innerHeight+8?'none':'pan-y'});
+  if(this._promo&&this.interactive)this.mostraPromo();else{this._promo=null;if(this._promoEsc){removeEventListener('keydown',this._promoEsc);this._promoEsc=null}}
   if(this.opts.onRender)this.opts.onRender(this);
 };
+/* Scelta del pezzo per la promozione: i quattro pezzi compaiono in colonna sulla casa d'arrivo, verso il centro.
+   Un tocco su un pezzo gioca la mossa; un tocco fuori (o Esc) la annulla e il pedone resta dov'era. */
+const NOMI_PROMO={q:'Donna',n:'Cavallo',r:'Torre',b:'Alfiere'};
+Board.prototype.mostraPromo=function(){
+  const P=this._promo,self=this;if(!P)return;
+  if(getComputedStyle(this.el).position==='static')this.el.style.position='relative';
+  const [x,y]=this.center(P.to),giu=y<4;
+  const ov=document.createElement('div');ov.className='promo';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Scegli il pezzo della promozione');
+  ov.innerHTML=['q','n','r','b'].map((t,i)=>`<button type="button" class="promo-p ${P.color}" data-t="${t}" aria-label="${NOMI_PROMO[t]}" style="left:${(x-.5)*12.5}%;top:${((giu?y-.5+i:y-.5-i))*12.5}%;background-image:url(&quot;${pezzoUrl(P.color,t)}&quot;)"></button>`).join('');
+  const chiudi=()=>{self._promo=null;self.render()};
+  const esc=e=>{if(e.key==='Escape'){e.preventDefault();chiudi()}};
+  if(this._promoEsc)removeEventListener('keydown',this._promoEsc);
+  this._promoEsc=esc;addEventListener('keydown',esc);
+  ov.addEventListener('pointerdown',e=>e.stopPropagation());
+  ov.addEventListener('click',e=>{
+    e.stopPropagation();
+    const b=e.target.closest('[data-t]');if(!b){chiudi();return}
+    const mv=self.game.moves({square:P.from,verbose:true}).find(m=>m.to===P.to&&m.promotion===b.dataset.t);
+    self._promo=null;
+    removeEventListener('keydown',esc);self._promoEsc=null;
+    if(mv&&self.interactive&&self.onMove)self.onMove(P.from,P.to,mv);else self.render();
+  });
+  this.el.appendChild(ov);
+};
+/* mossa in formato UCI con la promozione scelta (e7e8n); senza lettera vale la Donna */
+export const uciDi=mv=>mv.from+mv.to+(mv.promotion||'');
 /* trascinamento: il pezzo resta "in mano" finché non si rilascia */
 /* da qui in poi la scacchiera è «in gioco»: niente più scorrimento della pagina sopra di lei */
 Board.prototype.mioPezzo=function(sq){if(!(this.interactive||this.inPre())||this.onClick)return false;const src=this.src(),p=src.get(sq);return !!p&&p.color===src.turn()};
@@ -141,7 +171,7 @@ Board.prototype.click=function(sq){
   if(pm&&this.pre)this.pre=null;   // un tocco altrove annulla la mossa anticipata
   this.sel=(p&&p.color===g.turn()&&this.sel!==sq)?sq:null;this.render();
 };
-Board.prototype.play=function(uci){const m=this.game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:'q'});if(m){this.last=[m.from,m.to];if(this.suppress)this._mano=[m.from,m.to,performance.now()];Sound.play(m.captured?'capture':'move')}this.render();return m};
+Board.prototype.play=function(uci){const m=this.game.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(m){this.last=[m.from,m.to];if(this.suppress)this._mano=[m.from,m.to,performance.now()];Sound.play(m.captured?'capture':'move')}this.render();return m};
 Board.prototype.flashSq=function(sq,cls){this.flash=[sq,cls];this.render();setTimeout(()=>{this.flash=null;this.render()},600)};
 
 

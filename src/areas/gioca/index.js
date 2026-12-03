@@ -332,7 +332,8 @@ window.addEventListener("pgn-arrivato", arrivoPgn);
 /* PGN incollato o da file: una partita si apre subito, più partite si elencano e si possono salvare tutte. */
 function mostraPgn(testo) {
   const err = $("#err"), out = $("#trovate"); err.textContent = ""; out.innerHTML = "";
-  const { partite: L, scartate } = leggiPgnMulti(testo);
+  let L = [], scartate = 0;
+  try { ({ partite: L, scartate } = leggiPgnMulti(testo)); } catch (e) { console.error(e); }
   if (!L.length) { err.textContent = "Non riesco a leggere questo PGN. Controlla di aver incollato tutta la partita."; return; }
   const ora = Date.now();
   imp = L.map((p, i) => ({ ...p, id: `pgn-${ora}-${i}`, origine: "PGN" }));
@@ -605,7 +606,7 @@ async function nuovaPartita(sc, ripresa = null) {
   mettiAvatar($("#ck-me"), { tipo: "tu", nome: "Tu" });
   avviaOrologio(G, t);
   $("#indietro").onclick = () => { if (!G.finita) salvaCorso(G); indietroPasso(menu); };   // la partita resta salvata: dal menu si riprende
-  board.onMove = (f, to) => muoviUtente(G, f, to, t);
+  board.onMove = (f, to, mv) => muoviUtente(G, f, to, t, mv);
   if (liv) rete(liv).catch(() => {});   // scarica i pesi mentre si guarda la scacchiera
   getMotore().avvia().catch(() => {});
   pannelloPartita(G, t);
@@ -867,12 +868,12 @@ async function valutaConTb(G, t, fenPrima, uci, fenDopo, indice) {
   return true;
 }
 
-function muoviUtente(G, da, a, t) {
+function muoviUtente(G, da, a, t, scelta) {
   if (!vivi(t) || G.finita || G.pensa) return;
   const g = G.board.game;
-  const mv = g.moves({ square: da, verbose: true }).find((m) => m.to === a);
+  const mv = g.moves({ square: da, verbose: true }).find((m) => m.to === a && (!scelta?.promotion || m.promotion === scelta.promotion));
   if (!mv) return;
-  eseguiMossa(G, da + a + (mv.promotion ? "q" : ""), t);
+  eseguiMossa(G, da + a + (mv.promotion || ""), t);
 }
 
 function eseguiMossa(G, uci, t) {
@@ -1022,7 +1023,7 @@ async function apriRevisione(partita, sostituisci = false) {
   { const su = $("#ck-opp .cn"), giu = $("#ck-me .cn"); if (su) su.textContent = orient === "w" ? partita.nero : partita.bianco; if (giu) giu.textContent = orient === "w" ? partita.bianco : partita.nero;
     mettiAvatar($("#ck-opp"), chiE(partita, orient === "w" ? "b" : "w", AVVERSARI)); mettiAvatar($("#ck-me"), chiE(partita, orient, AVVERSARI)); }
   $("#eb").hidden = false;
-  board.onMove = (f, to) => provaMossa(R, f, to, t);
+  board.onMove = (f, to, mv) => provaMossa(R, f, to, t, mv);
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); approfondisci(R, t); return; }
   /* attesa viva: la scacchiera rigioca la partita al ritmo del motore e a ogni mossa compare il giudizio,
@@ -1439,11 +1440,11 @@ function mostraSpiegazione(box, sp, aggiungi = false) {
   box.innerHTML = (aggiungi ? box.innerHTML : "") + html + link;
 }
 
-async function provaMossa(R, da, a, t) {
+async function provaMossa(R, da, a, t, scelta) {
   if (!vivi(t) || !R.prova) return;
   const p = R.rev.plies[R.idx]; if (!p) return;
-  const g = R.board.game; const mv = g.moves({ square: da, verbose: true }).find((m) => m.to === a); if (!mv) return;
-  const uci = da + a + (mv.promotion ? "q" : "");
+  const g = R.board.game; const mv = g.moves({ square: da, verbose: true }).find((m) => m.to === a && (!scelta?.promotion || m.promotion === scelta.promotion)); if (!mv) return;
+  const uci = da + a + (mv.promotion || "");
   R.board.interactive = false;
   const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
   R.board.play(uci); R.board.arrows = [];

@@ -17,7 +17,9 @@ function tokenizza(t) {
     if (c === ';') { const j = t.indexOf('\n', i); const fine = j < 0 ? t.length : j; out.push({ t: 'c', v: t.slice(i + 1, fine) }); i = fine; continue; }
     if (c === '(' || c === ')') { out.push({ t: c }); i++; continue; }
     if (c === '$') { const m = /^\$(\d+)/.exec(t.slice(i)); if (m) { out.push({ t: 'n', v: NAG[m[1]] || '' }); i += m[0].length; continue; } i++; continue; }
-    const m = /^[^\s{}();$]+/.exec(t.slice(i)); i += m[0].length;
+    const m = /^[^\s{}();$]+/.exec(t.slice(i));
+    if (!m) { i++; continue; }                          // carattere fuori posto (per esempio una «}» di troppo): si salta
+    i += m[0].length;
     let w = m[0];
     if (RIS_RE.test(w)) { out.push({ t: 'r', v: w }); continue; }
     w = w.replace(/^\d+\.+/, '');                       // «12.», «12...», «1.e4»
@@ -53,8 +55,12 @@ function leggiLinea(tok, st, fen, radice) {
       if (tok[st.i]?.t === ')') st.i++;
       if (sub.mosse.length) (L.varianti[k] ||= []).push(sub);
     } else if (x.t === 'm') {
+      // mossa nulla («--», usata nelle analisi): la linea si ferma lì, il resto della partita si tiene
+      if (x.v === '--' || x.v === 'Z0' || x.v === '0000') { if (radice) break; salta(); return L; }
+      if (!SEMBRA_MOSSA.test(x.v)) continue;
       const prima = g.fen();
-      const m = g.move(x.v, { sloppy: true });
+      const w = x.v.replace(/^[nqrk](?=[a-h1-8x])/, (c) => c.toUpperCase());   // «nf3» scritto in minuscolo
+      const m = g.move(st.it ? italiana(w) : w, { sloppy: true });
       if (!m) { if (radice) { st.rotta = true; break; } salta(); return L; }
       fenPrima = prima;
       L.mosse.push(m.from + m.to + (m.promotion || ''));
@@ -89,6 +95,14 @@ function tempiDaOrologi(orologi, n, tc) {
   return out.some((x) => x != null) ? out : null;
 }
 
+/* Notazione italiana (R Re, D Donna, T Torre, A Alfiere, C Cavallo): si riconosce da C, A, T o D in testa a una mossa,
+   lettere che in inglese non esistono; allora R vuol dire Re e non Torre. */
+const IT = { R: 'K', D: 'Q', T: 'R', A: 'B', C: 'N' };
+const italiana = (w) => w.replace(/^[RDTAC]/, (c) => IT[c]).replace(/=([DTAC])/, (_, c) => '=' + IT[c]);
+const inItaliano = (tok) => tok.some((x) => x.t === 'm' && (/^[CATD][a-h1-8x]/.test(x.v) || /=[CATD]/.test(x.v)));
+/* parola che sembra una mossa (inglese o italiana); le altre (testo sfuggito ai commenti) si saltano */
+const SEMBRA_MOSSA = /^([KQRBNDTAC]?[a-h]?[1-8]?[x:-]?[a-h][1-8](=?[QRBNDTAC])?|O-O(-O)?|[a-h]x[a-h][1-8]?(e\.?p\.?)?)[+#]?$/i;
+
 // Estrae mosse UCI, intestazioni, commenti, varianti e tempi da un PGN. Restituisce null se non valido.
 export function leggiPgn(pgn) {
   const testo = String(pgn || '').replace(/\r/g, '').replace(/^\uFEFF/, '');
@@ -96,7 +110,7 @@ export function leggiPgn(pgn) {
   const corpo = testo.replace(/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/gm, (_, k, v) => { h[k] = v.replace(/\\(["\\])/g, '$1'); return ''; });
   let fen = h.FEN && h.SetUp !== '0' ? h.FEN : undefined;
   if (fen && !new Chess().validate_fen(fen).valid) return null;
-  const tok = tokenizza(corpo); const st = { i: 0 };
+  const tok = tokenizza(corpo); const st = { i: 0, it: inItaliano(tok) };
   const L = leggiLinea(tok, st, fen || new Chess().fen(), true);
   if (st.rotta || !L.mosse.length) return null;
   const n = L.mosse.length;
@@ -130,8 +144,10 @@ export function leggiPgnMulti(testo) {
     cur.push(r);
   }
   if (cur.join('').trim()) blocchi.push(cur.join('\n'));
+  // partite senza intestazioni una dopo l'altra: si separano dopo il risultato, se sotto ricomincia «1.»
+  const tutti = blocchi.flatMap((b) => b.split(/(?<=(?:^|\s)(?:1-0|0-1|1\/2-1\/2|\*))\s*\n\s*\n(?=\s*1\.)/));
   const partite = []; let scartate = 0;
-  for (const b of blocchi) { const p = leggiPgn(b); if (p) partite.push(p); else if (b.trim()) scartate++; }
+  for (const b of tutti) { const p = leggiPgn(b); if (p) partite.push(p); else if (b.trim()) scartate++; }
   return { partite, scartate };
 }
 

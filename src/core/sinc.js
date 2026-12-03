@@ -6,6 +6,7 @@
    Unione: per ogni chiave vince la modifica più recente. Per saperlo si annota l'ora di ogni
    scrittura nell'archivio (le chiavi «sinc.*» non fanno parte dei progressi e non si esportano). */
 import {nostra, salvaCopia} from "./backup.js";
+import {unisci} from "./unione.js";
 
 /* Indirizzo del server. Vuoto = funzione non ancora disponibile.
    Per le prove si può impostare a mano: localStorage["sinc.server"] = "http://localhost:8787". */
@@ -30,7 +31,7 @@ let timer = 0, timerTempi = 0, inCorso = null, ancora = false, ritenta = 0, suCa
 export const server = () => { try { return leggi.call(ls, "sinc.server") || SERVER_PREDEFINITO; } catch (e) { return SERVER_PREDEFINITO; } };
 export const disponibile = () => !!server() && !!(window.crypto && crypto.subtle) && !!ls;
 export const attivo = () => !!(stato && stato.codice);
-export const info = () => stato ? {codice: stato.codice, ultima: stato.ultima || 0, errore: stato.errore || "", offline: !!stato.offline, inAttesa: (stato.sporche || []).length, inCorso: !!inCorso} : null;
+export const info = () => stato ? {codice: stato.codice, ultima: stato.ultima || 0, errore: stato.errore || "", offline: !!stato.offline, inAttesa: (stato.sporche || []).length, inCorso: !!inCorso, troppoGrandi: stato.troppoGrandi || []} : null;
 /* codice dell'ultimo collegamento spento: riaccendendo si riprende lo stesso, non uno nuovo */
 export const ultimoCodice = () => { try { return leggi.call(ls, K_ULTIMO) || ""; } catch (e) { return ""; } };
 /* «Salvato alle 15:20», «Salvato ieri alle 9:05», «Salvato il 30 novembre» */
@@ -82,7 +83,7 @@ function nuovoCodice() {
 /* Accetta il codice da solo, con o senza trattini e spazi, o dentro un link. */
 export function normalizza(testo) {
   const t = String(testo || "").toUpperCase();
-  const m = t.match(/#PROFILO\/SINC\/([A-Z0-9-]+)/);
+  const m = t.match(/#(?:PROFILO|IMPOSTAZIONI)\/SINC\/([A-Z0-9-]+)/);
   const nudo = (m ? m[1] : t).replace(/[^A-Z0-9]/g, "");
   if (nudo.length !== 16 || [...nudo].some((c) => !ALFABETO.includes(c))) return null;
   return nudo.match(/.{4}/g).join("-");
@@ -102,7 +103,7 @@ function tutteLeChiavi() {
 /* Attiva su questo dispositivo con un codice nuovo: tutto quello che c'è va sul server. */
 export async function attiva() {
   const codice = nuovoCodice();
-  stato = {codice, id: await impronta(codice), rev: 0, sporche: tutteLeChiavi(), ultima: 0, errore: ""};
+  stato = {codice, id: await impronta(codice), rev: 0, sporche: tutteLeChiavi(), ultima: 0, errore: "", basi: {}};
   salvaStato(); avvisa();
   return sincronizza("attivazione");
 }
@@ -112,7 +113,7 @@ export async function collega(testo) {
   const codice = normalizza(testo);
   if (!codice) throw new Error("Il codice non è valido: sono 16 caratteri, per esempio ABCD-EFGH-JKMN-PQRS.");
   salvaCopia();
-  stato = {codice, id: await impronta(codice), rev: 0, sporche: tutteLeChiavi(), ultima: 0, errore: ""};
+  stato = {codice, id: await impronta(codice), rev: 0, sporche: tutteLeChiavi(), ultima: 0, errore: "", basi: {}};
   salvaStato(); avvisa();
   return sincronizza("collegamento");
 }
@@ -148,28 +149,45 @@ export function sincronizza(motivo) {
   clearTimeout(timer);
   inCorso = (async () => {
     const s = stato;
-    /* a blocchi: al massimo 300 voci e 2,5 MB per volta, il resto parte subito dopo */
+    /* a blocchi: al massimo 300 voci e 2,5 MB per volta, il resto parte subito dopo.
+       Ogni voce porta la «base»: l'ora della versione del server da cui è partita la modifica. Se nel frattempo
+       un altro dispositivo l'ha cambiata, il server non sovrascrive e rimanda la sua: qui le due si uniscono. */
+    const basi = s.basi || (s.basi = {});
     const voci = []; let peso = 0;
     for (const k of s.sporche) {
       let v = null; try { v = leggi.call(ls, k); } catch (e) {}
       const p = (v ? v.length : 0) + k.length + 20;
       if (voci.length && (voci.length >= 300 || peso + p > MAX_INVIO)) break;
-      voci.push([k, v, tempi[k] || 1]); peso += p;
+      voci.push(k in basi ? [k, v, tempi[k] || 1, basi[k]] : [k, v, tempi[k] || 1]); peso += p;
     }
     try {
       const j = await chiama({id: s.id, dopo: s.rev || 0, voci}, motivo === "uscita");
       if (stato !== s) return false;                                     // scollegato nel frattempo
       const mandate = new Map(voci.map(([k, , t]) => [k, t]));
-      s.sporche = s.sporche.filter((k) => !mandate.has(k) || (tempi[k] || 1) !== mandate.get(k));
-      const cambiate = [];
+      const daRimandare = new Set(), cambiate = [];
       for (const [k, v, t] of j.voci || []) {
-        if (!nostra(k) || !(t > (tempi[k] || 0))) continue;             // qui c'è già una versione uguale o più recente
+        if (!nostra(k)) continue;
+        if (mandate.get(k) === t) { basi[k] = t; continue; }             // è la nostra: il server l'ha presa
         const ora = leggi.call(ls, k);
+        if (ora === v) { basi[k] = t; tempi[k] = Math.max(tempi[k] || 0, t); s.sporche = s.sporche.filter((x) => x !== k); continue; }
+        if (s.sporche.includes(k)) {
+          /* cambiata qui e là: se è un elenco si uniscono, altrimenti vince la più recente */
+          basi[k] = t;
+          const unito = unisci(k, ora, v);
+          if (unito !== null) {
+            if (unito !== ora) { try { scrivi.call(ls, k, unito); cambiate.push(k); } catch (e) { continue; } }
+            tempi[k] = Math.max(Date.now(), t + 1); daRimandare.add(k); continue;
+          }
+          if ((tempi[k] || 0) > t) { daRimandare.add(k); continue; }    // la nostra è più recente: riparte sopra quella del server
+        } else if (!(t > (tempi[k] || 0))) continue;                      // qui c'è già una versione più recente
         try { if (v === null) togli.call(ls, k); else scrivi.call(ls, k, v); } catch (e) { continue; }
-        tempi[k] = t;
+        tempi[k] = t; basi[k] = t;
         s.sporche = s.sporche.filter((x) => x !== k);
         if (ora !== v) cambiate.push(k);
       }
+      s.sporche = s.sporche.filter((k) => daRimandare.has(k) || !mandate.has(k) || (tempi[k] || 1) !== mandate.get(k));
+      /* voci troppo grandi per il server: restano solo qui, e lo si dice in Impostazioni › Salvataggi */
+      s.troppoGrandi = Array.isArray(j.scartate) ? j.scartate.filter((k) => nostra(k)) : [];
       s.rev = j.rev; s.ultima = Date.now(); s.errore = ""; s.offline = false; ritenta = 0;
       salvaTempi(); salvaStato();
       if (cambiate.length && suCambio) suCambio(cambiate, motivo);

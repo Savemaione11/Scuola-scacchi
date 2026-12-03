@@ -221,6 +221,17 @@ initMenu();
 avviaRicerca();
 avviaMovimento(app);
 avviaOffline(avviso);
+/* Dopo un aggiornamento del sito una pagina rimasta aperta può chiedere file che non esistono più
+   (per esempio una lezione): si ricarica da sola, una volta sola, e prende la versione nuova. */
+function ricaricaPerAggiornamento(e){
+  try{if(sessionStorage.getItem("ricaricata-per-aggiornamento"))return;sessionStorage.setItem("ricaricata-per-aggiornamento","1")}catch(x){return}
+  e?.preventDefault?.();location.reload();
+}
+addEventListener("vite:preloadError",ricaricaPerAggiornamento);
+addEventListener("unhandledrejection",e=>{if(/dynamically imported module|Importing a module script failed|error loading dynamically imported/i.test(String(e.reason?.message||e.reason)))ricaricaPerAggiornamento(e)});
+setTimeout(()=>{try{sessionStorage.removeItem("ricaricata-per-aggiornamento")}catch(x){}},30000);
+/* archivio del browser pieno: i progressi non si salvano più, lo si dice una volta */
+addEventListener("archivio-pieno",()=>avviso("La memoria del browser per l'app è piena: gli ultimi progressi non si sono salvati. Togli qualche partita salvata in Revisione.",null,null,12000),{once:true});
 /* salvataggio automatico (se acceso): arrivando progressi da un altro dispositivo si ridisegna la pagina */
 avviaSinc((chiavi,motivo)=>{applicaScuro();applicaAspetto();avviso("Progressi aggiornati da un altro dispositivo.","Aggiorna",()=>location.reload(),12000)});
 /* ogni pagina parte dall'inizio: il browser non rimette lo scorrimento della pagina di prima */

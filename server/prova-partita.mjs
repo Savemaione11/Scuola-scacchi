@@ -101,4 +101,22 @@ p = await chiama({ az: "stato", id: "no" }); assert.equal(p.stato, 400);
   v = await c2({ az: "muovi", id: "abcdefgh", tok: B, n: 1, uci: "e7e5" });
   assert.equal(v.tempi.length, 2); assert.equal(v.tempi[0], null); assert.ok(Math.abs(v.tempi[1] - 3) < 0.5);
 }
+// regole controllate dal server: mosse illegali rifiutate, matto finto ignorato, sottopromozione accettata
+{
+  const c = async (x) => chiama(x);
+  let r = await c({ az: "crea", tok: A, minuti: 0, colore: "w" }); const g = r.id;
+  await c({ az: "entra", id: g, tok: B });
+  r = await c({ az: "muovi", id: g, tok: A, n: 0, uci: "e2e5" }); assert.equal(r.rifiutata, true);           // pedone di tre case
+  r = await c({ az: "muovi", id: g, tok: A, n: 0, uci: "e2e4", fine: { motivo: "matto" } });                  // «matto» inventato
+  assert.equal(r.ris, null); assert.deepEqual(r.mosse, ["e2e4"]);
+  r = await c({ az: "muovi", id: g, tok: B, n: 1, uci: "e8e6" }); assert.equal(r.rifiutata, true);           // Re che salta
+  r = await c({ az: "crea", tok: A, minuti: 0, colore: "w", fen: "8/P6k/8/8/8/8/8/K7 w - - 0 1" }); const h = r.id;
+  await c({ az: "entra", id: h, tok: B });
+  r = await c({ az: "muovi", id: h, tok: A, n: 0, uci: "a7a8n" }); assert.deepEqual(r.mosse, ["a7a8n"]);
+  r = await c({ az: "crea", tok: A, minuti: 0, colore: "w", fen: "8/8/8/8/8/8/8/K7 w - - 0 1" }); assert.equal(r.fen, null); // senza Re nero: si parte dall'inizio
+  // stallo deciso dal server anche se il browser non lo dice
+  r = await c({ az: "crea", tok: A, minuti: 0, colore: "w", fen: "7k/8/5QK1/8/8/8/8/8 w - - 0 1" }); const s = r.id;
+  await c({ az: "entra", id: s, tok: B });
+  r = await c({ az: "muovi", id: s, tok: A, n: 0, uci: "f6f7" }); assert.equal(r.ris, "1/2-1/2"); assert.equal(r.motivo, "stallo");
+}
 console.log("Partite online: tutte le prove superate.");

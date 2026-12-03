@@ -139,8 +139,9 @@ function playTask(s,P,head,done,opts){
   b.onMove=(from,to,mv)=>{
     const exp=s.line[k];const uci=from+to;
     const alt=(s.alternative&&k===0)?s.alternative:[];/* mosse equivalenti accettate alla prima mossa */
-    if(uci===exp.slice(0,4)||alt.includes(uci)){
-      b.hl=[];b.arrows=[];b.play(exp.slice(0,4)===uci?exp:uci+(exp.length>4?exp.slice(4):''));k++;
+    const pezzoOk=exp.length<5||!mv||!mv.promotion||mv.promotion===exp[4];/* promozione: conta anche il pezzo scelto */
+    if((uci===exp.slice(0,4)&&pezzoOk)||alt.includes(uci)){
+      b.hl=[];b.arrows=[];b.play(exp.slice(0,4)===uci?exp:uci+(mv&&mv.promotion||''));k++;
       if(k>=s.line.length){b.interactive=false;b.render();fb('ok',s.ok);done(first);
         if(opts.inline)opts.after(first);else{$('#nx').innerHTML=nextBtn();bindNext()}return}
       fb('ok','Bene, continua…');b.interactive=false;b.render();

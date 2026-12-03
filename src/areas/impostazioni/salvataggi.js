@@ -74,7 +74,10 @@ function sincHtml(){
     :i.errore?`<p class="pf-st"><i class="wait"></i>${esc(i.errore)} Riprovo da solo.</p>`
     :i.ultima?`<p class="pf-st"><i class="ok"></i>Salvato ${S.quando(i.ultima)}</p>`
     :`<p class="pf-st"><i class="wait"></i>Primo salvataggio…</p>`;
-  return `${sw}${st}
+  const NOMI_GRANDI={"gioca.revisioni":"le analisi delle partite","gioca.partite":"le partite"};
+  const grandi=[...new Set((i.troppoGrandi||[]).map(k=>NOMI_GRANDI[k]||"alcuni dati"))];
+  const avvGrandi=grandi.length?`<p class="pf-st"><i class="wait"></i>${esc(grandi.join(" e ").replace(/^./,c=>c.toUpperCase()))}: troppo grandi per il salvataggio online, restano solo su questo dispositivo.</p>`:"";
+  return `${sw}${st}${avvGrandi}
     <p class="muted">Codice <b class="pf-cod" id="pfCod">${esc(i.codice)}</b>: scrivilo su un altro dispositivo per ritrovare tutto. Tienilo per te.</p>
     <div class="pf-row"><button type="button" class="btn" id="pfCopCod">Copia il codice</button><button type="button" class="btn" id="pfCopLink">Copia il link</button><button type="button" class="pf-lk pf-lk-m" id="pfDel">Cancella i dati online</button></div>`;
 }

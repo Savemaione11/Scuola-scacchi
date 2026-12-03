@@ -127,7 +127,7 @@ function vistaEsplora(box,cat,arg){
    </div></div>`;
   const board=new Board(box.querySelector("#bd"),{orient});
   board.interactive=true;
-  board.onMove=(from,to)=>{const g=replay(mosse).g;const m=g.move({from,to,promotion:"q"});if(m){mosse=[...mosse,m.san];draw()}};
+  board.onMove=(from,to,mv)=>{const g=replay(mosse).g;const m=g.move({from,to,promotion:mv?.promotion||"q"});if(m){mosse=[...mosse,m.san];draw()}};
   /* la linea più lunga vista: le frecce → e ⇥ rimettono le mosse tolte con ← e ⇤ */
   let lunga=[...mosse];
   function draw(){
@@ -288,14 +288,14 @@ function vistaRipasso(box,cat,tutto){
       const g=board.game;
       box.querySelector("#turn").innerHTML=`<i class="pal pal-${g.turn()==="w" ? "w" : "b"}"></i> ${ply%2===mio?"Tocca a te":"Risponde l'avversario"}`;
       if(ply%2!==mio){board.interactive=false;
-        if(dev&&ply===dev.ply){later(()=>{if(!el)return;const m=g.move(dev.san);g.undo();board.play(m.from+m.to);devia(l,dev)},ply===0?300:550);return}
-        later(()=>{if(!el)return;const m=g.move(l.mosse[ply]);g.undo();board.play(m.from+m.to);ply++;passo()},ply===0?300:550);return}
+        if(dev&&ply===dev.ply){later(()=>{if(!el)return;const m=g.move(dev.san);g.undo();board.play(m.from+m.to+(m.promotion||""));devia(l,dev)},ply===0?300:550);return}
+        later(()=>{if(!el)return;const m=g.move(l.mosse[ply]);g.undo();board.play(m.from+m.to+(m.promotion||""));ply++;passo()},ply===0?300:550);return}
       const atteso=l.mosse[ply],chiave=l.colore+"|"+epdDi(g),dovuta=tutto||S.scaduta(carte[chiave],ora);
       errori=0;board.interactive=true;board.arrows=[];board.render();
       msg(ply<2?"Fai la prima mossa.":"La tua mossa?");
       board.onMove=(from,to,mv)=>{
         if(mv.san===atteso){
-          board.interactive=false;board.arrows=[];board.play(from+to);
+          board.interactive=false;board.arrows=[];board.play(from+to+(mv.promotion||""));
           if(errori===0){res.ok++;if(dovuta&&!tutto)carte[chiave]=S.esito(carte[chiave],true)}
           store.set(KC,carte);ply++;msg(errori?"Ora sì.":"Giusto!","ok");later(passo,350);
         }else{
