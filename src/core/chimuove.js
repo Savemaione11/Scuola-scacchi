@@ -15,7 +15,29 @@ export const rigaChiMuove = (attr = "") => `<p class="chi-muove" data-chi aria-l
 /* t = "w" | "b"; senza t (o con testo senza pallino: t = null) la riga mostra solo il testo o si nasconde */
 export function scriviChiMuove(el, t, testo) {
   if (!el) return;
+  allinea(el);
   if (t == null && !testo) { el.innerHTML = ""; el.hidden = true; return; }
   el.hidden = false;
   el.innerHTML = t == null ? `<span>${testo}</span>` : chiMuoveHtml(t, testo);
+}
+
+/* PC: la riga è una colonna accanto alla scacchiera (styles/chimuove.css) e il testo sta a metà della sua altezza.
+   Altezza e distanza dall'alto si prendono dalla scacchiera vera, così resta centrato anche quando sopra
+   la scacchiera c'è altro (la riga del giocatore in Revisione) o la scacchiera è più piccola della colonna. */
+const PC = typeof matchMedia === "function" ? matchMedia("(min-width:901px)") : null;
+function allinea(el) {
+  if (el._allinea || typeof ResizeObserver !== "function") return;
+  const les = el.parentElement;
+  if (!les?.classList.contains("lesson")) return;
+  const fit = () => {
+    const bb = les.querySelector(".boardbox");
+    if (!bb || !PC?.matches) { el.style.removeProperty("margin-top"); el.style.removeProperty("height"); return; }
+    const a = bb.getBoundingClientRect(), l = les.getBoundingClientRect();
+    el.style.marginTop = Math.max(0, Math.round(a.top - l.top)) + "px";
+    el.style.height = Math.round(a.height) + "px";
+  };
+  el._allinea = new ResizeObserver(fit);
+  el._allinea.observe(les);
+  const bb = les.querySelector(".boardbox"); if (bb) el._allinea.observe(bb);
+  fit();
 }

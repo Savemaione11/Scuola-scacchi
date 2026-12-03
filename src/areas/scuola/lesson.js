@@ -30,8 +30,8 @@ export function startLesson(el,unit,ctx={}){
   L={i:0,results:{},board:null};
   const primo=STEPS.find(s=>s.fen)||{fen:INIZIO};
   app.innerHTML=`<div class="lhead"><a class="back" href="#scuola">&larr; Scuola</a><div>${U.verifica?`<div class="eyebrow">Verifica · Capitolo ${U.verifica.cap}</div>`:X.info?`<div class="eyebrow">Lezione ${X.info.num} · Capitolo ${X.info.cap}, ${X.info.capitolo}</div>`:''}<h1>${U.titolo}</h1></div></div>
-   <div class="lesson sl"><div><div class="boardbox" id="board"></div><div class="underboard"><span id="bmeta"></span></div></div>
-   <div class="sidecol">${rigaChiMuove('id="turn"')}<div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
+   <div class="lesson sl"><div><div class="boardbox" id="board"></div><div class="underboard"><span id="bmeta"></span></div></div>${rigaChiMuove('id="turn"')}
+   <div class="sidecol"><div class="steps" id="steps"></div><div class="stp-mini" id="stpm"></div><div class="panel" id="panel"></div></div></div>`;
   L.board=new Board($('#board'),{fen:primo.fen,onRender:b=>scriviChiMuove($('#turn'),b.game.turn())});
   seguiEsito($('#panel'));
   /* lezione lasciata a metà: si riparte dal passo in cui eri, con gli esiti già ottenuti (non per le verifiche di capitolo né per le lezioni già finite) */

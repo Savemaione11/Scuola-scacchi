@@ -1,4 +1,7 @@
 /* «Chi muove» (src/core/chimuove.js): uguale in ogni sezione, nel tema chiaro e scuro.
+   Nelle scacchiere aperte è un figlio di .lesson fra la colonna della scacchiera e quella di destra:
+   su PC è una colonna stretta a fianco della scacchiera, centrata sulla sua altezza; sul telefono sta sotto la scacchiera.
+   Le anteprime del Puzzle del giorno (Oggi, Allenati) tengono il loro «Muove…» piccolo accanto al titolo, come prima.
    Testo della misura dei tasti, in grassetto e col colore del testo (non grigio); pallino più grande con bordino. */
 html body .chi-muove{display:flex;align-items:center;gap:9px;margin:0 0 12px;min-height:24px;font-size:calc(16px*var(--k,1));font-weight:700;line-height:1.25;color:var(--fg);letter-spacing:0}
 html body .chi-muove[hidden]{display:none}
@@ -6,6 +9,12 @@ html body .chi-muove>span{min-width:0}
 html body .chi-muove .pal,html body .chi-pal{width:17px!important;height:17px!important;border-width:1.5px!important}
 /* la riga sotto la scacchiera resta solo se ha ancora qualcosa (frecce, contatori) */
 html body .underboard:not(:has(>:not(:empty))){display:none}
-html body .sidecol>.chi-muove{margin:0}
+html body .lesson>.chi-muove{margin:0}
+@media (min-width:901px){
+  html body .lesson:has(>.chi-muove:not([hidden])){grid-template-columns:var(--bd) 108px minmax(0,1fr)!important;column-gap:18px!important}
+  html body .lesson>.chi-muove{align-self:start;height:var(--bd);/* altezza e margine esatti li mette chimuove.js */flex-direction:column;justify-content:center;gap:8px;text-align:center;overflow-wrap:anywhere}
+}
+/* finestra del Puzzle del giorno: chi muove sulla riga del titolo, senza spazi in più */
+html body .pzg-testa .chi-muove{margin:0;min-height:0}
 /* Gioca (computer, amico): la riga di stato del pannello è lo stesso componente, anche sul telefono */
 html body .gioca #pannello .stato.chi-muove{font-size:calc(16px*var(--k,1));font-weight:700;color:var(--fg)}

@@ -129,8 +129,8 @@ function vediPartita(el,p,D){
    <div class="lesson">
     <div><div class="boardbox" id="bb"></div>
      <div class="underboard">
-      ${frecce({ attr: { ini: 'id="ini"', ind: 'id="ind"', av: 'id="avanti"', fine: 'id="fine"' } })}</div></div>
-    <div class="sidecol">${rigaChiMuove('id="turno"')}
+      ${frecce({ attr: { ini: 'id="ini"', ind: 'id="ind"', av: 'id="avanti"', fine: 'id="fine"' } })}</div></div>${rigaChiMuove('id="turno"')}
+    <div class="sidecol">
      <div class="panel"><span class="kind">${p.anno}</span><h2>${esc(p.titolo)}</h2>
       <p class="muted" style="margin:0 0 6px">${p.titolo===`${p.bianco} – ${p.nero}`?"":`${esc(p.bianco)} – ${esc(p.nero)} · `}${esc(p.luogo)}, ${p.anno}</p>
       <p>${esc(p.intro||"")}</p>

@@ -120,8 +120,8 @@ function vistaEsplora(box,cat,arg){
   }
   let orient=stato.orient;
   box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div>
-     <div class="underboard">${frecce({attr:{ini:'id="pi"',ind:'id="pb"',av:'id="pa"',fine:'id="pf"'}})}</div></div>
-   <div class="sidecol"><div class="ap-chi">${rigaChiMuove('id="turn"')}<span class="ap-host"><button class="btn ap-mn" id="mn" aria-label="Altre azioni">&#8943;</button></span></div><div class="panel">
+     <div class="underboard">${frecce({attr:{ini:'id="pi"',ind:'id="pb"',av:'id="pa"',fine:'id="pf"'}})}<span class="ap-host"><button class="btn ap-mn" id="mn" aria-label="Altre azioni">&#8943;</button></span></div></div>${rigaChiMuove('id="turn"')}
+   <div class="sidecol"><div class="panel">
      <input class="ap-cerca" id="q" type="search" placeholder="Cerca un'apertura: siciliana, najdorf, B90, gambetto…" autocomplete="off">
      <div class="ap-ris" id="ris"></div>
      <div id="info"></div>
@@ -229,8 +229,8 @@ function vistaRipasso(box,cat,tutto){
       <div class="actions"><a class="btn pri" href="#aperture/ripasso/tutto">Allenati comunque su tutto</a></div></div>`;return}
   const res={ok:0,ko:0,linee:0,dev:0,devOk:0};
   const senzaDev=store.get("aperture.senzaDeviazioni",false);
-  box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div><div class="underboard"><span id="cnt"></span></div></div>
-    <div class="sidecol">${rigaChiMuove('id="turn"')}<div class="panel" id="pn"></div></div></div>`;
+  box.innerHTML=`<div class="lesson"><div><div class="boardbox" id="bd"></div><div class="underboard"><span id="cnt"></span></div></div>${rigaChiMuove('id="turn"')}
+    <div class="sidecol"><div class="panel" id="pn"></div></div></div>`;
   const board=new Board(box.querySelector("#bd"),{});
   const pn=box.querySelector("#pn");
   let li=0;
