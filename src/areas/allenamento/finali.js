@@ -118,7 +118,7 @@ export function giocaFinale(el, id) {
     onRender: b => { const t = b.game.turn(), n = q('[data-turno]'); if (n) n.innerHTML = `<i style="background:${t === 'w' ? 'var(--fg)' : 'var(--bg)'}"></i>${t === io ? 'Tocca a te' : 'Risponde la tablebase…'}`; },
   });
 
-  let storia, sans, corrente, errori, aiuti, chiuso, attesa, mieMosse, catIniziale;
+  let storia, sans, corrente, errori, aiuti, chiuso, attesa, mieMosse;
   const fb = (c, t, extra = '') => { q('[data-fb]').innerHTML = t ? `<div class="fb ${c}">${t}${extra}</div>` : ''; };
   const descr = v => {
     if (!v) return '';
@@ -142,7 +142,7 @@ export function giocaFinale(el, id) {
     fb('', ''); mostraMosse(); q('[data-titolo]').textContent = f.breve;
     q('[data-stato]').textContent = 'Controllo la posizione…';
     corrente = await giudice.valuta(f.fen); if (!vivo) return;
-    catIniziale = corrente.cat;
+
     q('[data-stato]').innerHTML = descr(corrente);
     board.interactive = true; board.render();
   }

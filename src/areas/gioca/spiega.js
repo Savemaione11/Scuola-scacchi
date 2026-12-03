@@ -5,7 +5,7 @@
 import { Chess } from 'chess.js';
 import { winProb } from './engine.js';
 import { caratteristiche, descriviMossa, riassumiLinea, temaErrore, giocaUci, elenco } from './motivi.js';
-import { NOME, NOME_ART, VAL, foto, inPresa, materiale } from './scacchi.js';
+import { NOME_ART, VAL, foto, inPresa } from './scacchi.js';
 import { it } from '../../core/notation.js';
 import { lezionePerTema } from './temi.js';
 
@@ -20,7 +20,7 @@ export function parolaValutazione(cp, matto) {
 // «12. Cxe5 Cxe5 13. d4» a partire da una FEN
 export function lineaTesto(fen, pv, n = 6) {
   const g = new Chess(fen); const num0 = parseInt(fen.split(' ')[5] || '1', 10);
-  let n_ = num0, turno = g.turn(); const out = [];
+  let n_ = num0; const out = [];
   for (const u of pv.slice(0, n)) {
     const m = giocaUci(g, u); if (!m) break;
     const pre = m.color === 'w' ? `${n_}. ` : (out.length === 0 ? `${n_}… ` : '');
@@ -31,7 +31,6 @@ export function lineaTesto(fen, pv, n = 6) {
 }
 
 const COL = { w: 'il Bianco', b: 'il Nero' };
-const AL = { w: 'al Bianco', b: 'al Nero' };
 const avv = (c) => (c === 'w' ? 'b' : 'w');
 const pron = (t) => (t === 'q' || t === 'r' ? 'la' : 'lo');
 const soloRePedoni = (fen) => !/[nbrqNBRQ]/.test(fen.split(' ')[0]);
@@ -147,7 +146,7 @@ function percheMeglio(fen, M, P, col) {
  * @param {Motore} motore
  * @param {string} fen posizione prima delle mosse
  * @param {string} a mossa «migliore» (UCI)   @param {string} b mossa «alternativa» (UCI), di solito quella giocata
- * @param {{depth?: number}} opz
+ * @param {{depth?: number, sbagliata?: boolean}} opz
  * @returns {{paragrafi: string[], tema, lezione, a, b, differenza}}
  */
 export async function spiega(motore, fen, a, b, opz = {}) {
@@ -162,11 +161,13 @@ export async function spiega(motore, fen, a, b, opz = {}) {
   const dif = va.vittoria - vb.vittoria;
   const A = { m: a, s: sa, v: va, c: caratteristiche(fen, a), fen: ga.fen() };
   const B = { m: b, s: sb, v: vb, c: caratteristiche(fen, b), fen: gb.fen() };
-  const [meglio, peggio] = dif >= 0 ? [A, B] : [B, A];
+  /* opz.sbagliata: il giudizio (più profondo) ha già detto che b è un errore: la spiegazione non lo contraddice
+     con «la differenza non conta» né scambia le due mosse per il rumore fra due ricerche diverse */
+  const [meglio, peggio] = dif >= 0 || opz.sbagliata ? [A, B] : [B, A];
   const par = [];
   let tema = null, concreto = false;
 
-  if (Math.abs(dif) < 0.03) {
+  if (Math.abs(dif) < 0.03 && !opz.sbagliata) {
     const fb = B.c && descriviMossa(B.c);
     par.push(`Va bene anche ${sb}${fb ? `, che ${fb}` : ''}: il motore preferisce di poco ${sa}, ma la differenza non conta. Scegli la mossa che capisci meglio.`);
   } else {
@@ -210,7 +211,7 @@ export async function spiegaMossa(motore, fen, uci, opz = {}) {
   const car = caratteristiche(fen, uci);
   if (!car) return { paragrafi: ['Mossa non valida in questa posizione.'] };
   const s = it(car.san);
-  if (migliore && migliore !== uci) return spiega(motore, fen, migliore, uci, { depth });
+  if (migliore && migliore !== uci) return spiega(motore, fen, migliore, uci, { depth, sbagliata: opz.sbagliata });
 
   // è la mossa migliore
   if (car.matto) return { paragrafi: [`${s} è scacco matto: la partita finisce qui.`] };

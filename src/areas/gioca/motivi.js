@@ -1,7 +1,6 @@
 // Riconoscimento dei motivi tattici con regole semplici su chess.js: nessuna AI generativa, nessun costo.
 import { Chess } from 'chess.js';
-import { VAL, NOME, NOME_ART, foto, attacca, attaccanti, inPresa, inchiodati, trovaRe, materiale } from './scacchi.js';
-import { it } from '../../core/notation.js';
+import { VAL, NOME_ART, foto, attacca, attaccanti, inPresa, inchiodati, trovaRe, materiale } from './scacchi.js';
 
 const altro = (c) => (c === 'w' ? 'b' : 'w');
 export const nomeCol = (c) => (c === 'w' ? 'il Bianco' : 'il Nero');

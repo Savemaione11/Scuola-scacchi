@@ -10,7 +10,7 @@ import {Board} from "../../core/board.js";
 import {Sound} from "../../core/sound.js";
 import {it} from "../../core/notation.js";
 import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
-import {carica,trovaPartita,EPOCHE,epocaDi,trovaSezione,schedaPartita,animaSchede as anima_,esc} from "../biblioteca/api.js";
+import {carica,trovaPartita,EPOCHE,epocaDi,schedaPartita,animaSchede as anima_,esc} from "../biblioteca/api.js";
 import "../biblioteca/biblioteca.css";
 import {avviaIndovina,record} from "./indovina.js";
 import {htmlArticolo,avviaArticolo} from "../biblioteca/argomento.js";
@@ -84,7 +84,7 @@ function temi(el,D){
   const main=guscio(el,D,"temi",`
    <header class="ahead bk-sec" style="--sc:var(--c-oro)"><i class="bk-ico" aria-hidden="true">${iconaSezione("maestri")}</i><div><h1>Partite per tema</h1></div></header>
    <header class="bk-hero pt-cerca"><label class="bk-search">${LENTE}<input id="q" type="search" placeholder="Cerca un tema, per esempio «pedone isolato»" autocomplete="off"></label></header>
-   <div id="elenco">${ordine.map(g=>`<h2 class="bk-rt">${esc(g)}</h2><div class="bk-tiles big" data-g>${gruppi[g].map(a=>{const n=diTema(D,a).length;
+   <div id="elenco">${ordine.map(g=>`<h2 class="bk-rt">${esc(g)}</h2><div class="bk-tiles big" data-g>${gruppi[g].map(a=>{
      return `<a href="#biblioteca/partite/tema/${a.id}" style="--sc:var(--c-oro)" data-t="${esc(norm(a.titolo))}"><i class="pt-ti" aria-hidden="true">${iconaSezione(a.sez)}</i><b>${esc(a.titolo)}</b><span>${esc((a.descrizione||"").split(/(?<=\.)\s/)[0])}</span></a>`}).join("")}</div>`).join("")}</div>`,{striscia:true});
   const q=main.querySelector("#q");
   q.addEventListener("input",()=>{const t=norm(q.value.trim());

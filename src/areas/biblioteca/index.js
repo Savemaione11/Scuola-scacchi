@@ -11,9 +11,9 @@ import {svgPosizione} from "./mini.js";
 import {moto} from "../../core/moto-icone.js";
 import {store} from "../../core/store.js";
 import {LENTE} from "../../core/icons.js";
-import {nomeLivello,pips} from "../../core/livelli.js";
+import {nomeLivello} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
-import {carica,giaPronti,studiati,salvati,recenti,novitaViste,segnaNovitaViste} from "./dati.js";
+import {carica,giaPronti,studiati,salvati,recenti} from "./dati.js";
 import {paginaArgomento} from "./argomento.js";
 import {scheda,animaSchede as anima_,esc} from "./schede.js";
 import "./biblioteca.css";
@@ -43,7 +43,6 @@ let conPartite=false;
 export function unmount(){if(conPartite){conPartite=false;partite.unmount()}pulizia.forEach(f=>{try{f()}catch(e){}});pulizia=[]}
 
 const fatti=(D,s)=>{const st=studiati();return D.A.filter(a=>a.sez===s.id&&st.includes(a.id)).length};
-const perLivello=(x,y)=>x.livello-y.livello||x.titolo.localeCompare(y.titolo,"it");
 
 /* ---------- Guscio: menu delle sezioni a sinistra (PC) o striscia scorrevole (telefono) ---------- */
 function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
@@ -96,14 +95,6 @@ function panoramica(el,D){
 }
 
 /* Riquadro «Novità» in alto a destra: le ultime voci aggiunte, in piccolo; si chiude e torna solo con voci nuove. */
-function novita(D){
-  const viste=novitaViste(),v=(D.nuove||[]).filter(a=>!viste.includes(a.id));
-  if(!v.length)return "";
-  return `<aside class="bk-news" aria-label="Novità della biblioteca"><div class="bk-news-h"><b>Novità</b><button type="button" class="bk-news-x" aria-label="Segna le novità come viste" title="Segna come viste">×</button></div>
-   <ul>${v.slice(0,3).map(a=>{const s=trovaSezione(a.sez);return `<li><a href="#biblioteca/a/${a.id}" title="${esc(a.titolo)}${s?" · "+esc(s.nome):""}"><span>${esc(a.titolo)}</span></a></li>`}).join("")}</ul>
-   ${v.length>3?`<p class="bk-news-m">e altre ${v.length-3}</p>`:""}</aside>`;
-}
-
 /* ---------- Sezione ---------- */
 function sezione(el,D,s){
   const v=D.A.filter(a=>a.sez===s.id).sort((x,y)=>x.num-y.num),liv=[...new Set(v.map(a=>a.livello))];

@@ -8,10 +8,10 @@ import { store } from "../../core/store.js";
 import { it } from "../../core/notation.js";
 import { Motore, winProb } from "./engine.js";
 import { caricaPesi, probabilita } from "./maia.js";
-import { spiega, spiegaMossa, parolaValutazione, lineaTesto } from "./spiega.js";
-import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
+import { spiega, spiegaMossa, parolaValutazione } from "./spiega.js";
+import { ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
 import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, classeTb, VERSIONE as VERSIONE_REV } from "./review.js";
-import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa, memoAnalisi, salvaMemo, chiudiMemo, salvaRevisione } from "./sincpartite.js";
+import { tieni, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa, memoAnalisi, salvaMemo, chiudiMemo, salvaRevisione } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { prendiPgn } from "../../core/pgnarrivo.js";
 import { mettiAvatar, chiE } from "../../core/avatar.js";
@@ -803,7 +803,7 @@ async function qPerche(G, t) {
   const box = document.getElementById("qsp"); if (!box || !G.q) return;
   box.innerHTML = `<p class="nota carica">Sto confrontando le due mosse…</p>`;
   try {
-    const sp = await spiega(getMotore(), G.q.fenPrima, G.q.migliore, G.q.uci);
+    const sp = await spiega(getMotore(), G.q.fenPrima, G.q.migliore, G.q.uci, { sbagliata: true });
     if (!vivi(t)) return;
     const l = sp.lezione;
     const qsp = document.getElementById("qsp"); if (!qsp) return;
@@ -983,9 +983,11 @@ async function aggiornaBarra(G, t) {
   const eb = $("#eb"); if (!eb) return;
   const fen = G.board.game.fen();
   const g = new Chess(fen); if (g.game_over()) return;
-  let r; try { r = await getMotore().analizza(fen, { depth: 10 }); } catch { return; }
-  if (!vivi(t) || !$("#eb") || G.board.game.fen() !== fen || !r.linee[0]) return;
-  const l = r.linee[0]; const p = winProb(l.cp ?? 0, l.matto); const bianco = g.turn() === "w" ? p : 1 - p;
+  /* stessa analisi del giudizio (profondità 14, secondo Stockfish, stessa memoria): la barra e il giudizio della mossa
+     dicono la stessa cosa. Prima la barra faceva una ricerca a parte a profondità 10 e ogni tanto non coincidevano. */
+  let l; try { l = g.turn() === G.colore ? (await analisiPos(G, fen)).linee?.[0] : await analisiDopo(G, fen); } catch { return; }
+  if (!vivi(t) || !$("#eb") || G.board.game.fen() !== fen || !l) return;
+  const p = winProb(l.cp ?? 0, l.matto); const bianco = g.turn() === "w" ? p : 1 - p;
   const h = $("#eb i"); const orient = G.colore === "w";
   h.style.height = pc(orient ? bianco : 1 - bianco) + "%";
   eb.title = parolaValutazione(g.turn() === "w" ? l.cp : -l.cp, l.matto != null ? (g.turn() === "w" ? l.matto : -l.matto) : null).replace("per te", "per il Bianco").replace("per l'avversario", "per il Nero");
@@ -1424,14 +1426,14 @@ function orologiRevisione(R) {
   }
 }
 
-const paroleTb = (c) => ({ win: "vinta", "cursed-win": "vinta ma patta per la regola delle 50 mosse", draw: "patta", "blessed-loss": "persa ma patta per la regola delle 50 mosse", loss: "persa" }[c] || c);
+const paroleTb = (c) => ({ win: "vinta", "maybe-win": "vinta", "maybe-loss": "persa", "cursed-win": "vinta ma patta per la regola delle 50 mosse", draw: "patta", "blessed-loss": "persa ma patta per la regola delle 50 mosse", loss: "persa" }[c] || c);
 function sanDa(fen, uci) { const g = new Chess(fen); const m = giocaUci(g, uci); return m ? m.san : null; }
 
 async function chiediPerche(R, p, t) {
   const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
   try {
     // stesse parole ovunque: che cosa succede, che cosa era meglio, in sintesi (spiegaMossa in spiega.js)
-    const sp = await spiegaMossa(getMotore(), p.fenPrima, p.uci, { migliore: p.migliore, lineaMigliore: p.lineaMigliore });
+    const sp = await spiegaMossa(getMotore(), p.fenPrima, p.uci, { migliore: p.migliore, lineaMigliore: p.lineaMigliore, sbagliata: ["imprecisione", "errore", "grave"].includes(p.classe) });
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
   } catch (e) { console.error(e); if (vivi(t)) box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }

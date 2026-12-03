@@ -1,7 +1,7 @@
 /* Schede (riquadri) della Biblioteca e delle Partite: argomento, partita, miniature pigre e anteprima al passaggio del mouse.
    Le usa anche l'area Partite (attraverso api.js). */
 import {nomeLivello,pips} from "../../core/livelli.js";
-import {trovaSezione,epocaDi} from "./sezioni.js";
+import {trovaSezione} from "./sezioni.js";
 import {trovaPartita} from "./partite.js";
 import {studiato,salvato} from "./dati.js";
 import {miniatura,anima,pigro} from "./mini.js";
@@ -17,7 +17,7 @@ export function scheda(a,D,{grande=false}={}){
     <span class="bk-cb"><b>${esc(a.titolo)}</b><span class="bk-lv">${pips(a.livello)} ${nomeLivello(a.livello)}</span></span></a>`;
 }
 export function schedaPartita(p){
-  const e=epocaDi(p.anno),chi=`${p.bianco} – ${p.nero}`;
+  const chi=`${p.bianco} – ${p.nero}`;
   return `<a class="bk-card gm" href="#biblioteca/partite/p/${p.id}" data-g="${p.id}" style="--sc:var(--c-oro)">
     <div class="bk-th" data-mini="g:${p.id}"></div>
     <span class="bk-cb"><b>${esc(p.titolo)}</b>${p.titolo===chi?"":`<span class="bk-who">${esc(chi)}</span>`}<span class="bk-lv">${esc(p.luogo)}, ${p.anno}</span></span></a>`;

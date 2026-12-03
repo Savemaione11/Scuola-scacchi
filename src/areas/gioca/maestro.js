@@ -50,7 +50,6 @@ const media = (l) => (l.length ? Math.round(l.reduce((s, p) => s + p.precisione,
  */
 export function parere(rev, mio, risultato) {
   const col = mio || 'w';
-  const tu = mio ? 'tu' : (col === 'w' ? 'il Bianco' : 'il Nero');
   const miei = rev.plies.filter((p) => p.col === col);
   const loro = rev.plies.filter((p) => p.col !== col);
   const out = { verdetto: [], fasi: [], momenti: [], consiglio: null };

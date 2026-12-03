@@ -8,10 +8,10 @@ import {it} from "../../core/notation.js";
 import "./aperture.css";
 import {caricaCatalogo,nomePosizione,seguiti,ideaPer,schedaPer,ECO,cerca,famiglie,nodo} from "./catalogo.js";
 import {menu} from "./menu.js";
-import {scelta,impostaScelta} from "../../core/menu.js";
+import {scelta} from "../../core/menu.js";
 import * as R from "./repertorio.js";
 import * as S from "./srs.js";
-import {giocaPosizione,Motore} from "../gioca/api.js";
+import {Motore} from "../gioca/api.js";
 import {frecce} from "../../core/frecce.js";
 
 const BASE=import.meta.env.BASE_URL;

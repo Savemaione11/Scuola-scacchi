@@ -58,7 +58,6 @@ export function salvataggiHtml(){
 }
 
 /* ---- salvataggio automatico ---- */
-const ora=ms=>new Date(ms).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 function sincHtml(){
   if(!S.disponibile())return `<h3>Salvataggio automatico</h3><p class="muted">Non disponibile su questo browser: usa il file o il link.</p>`;
   const i=S.info();

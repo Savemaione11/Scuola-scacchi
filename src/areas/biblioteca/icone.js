@@ -26,7 +26,6 @@ const FIG={
   preferiti:'<path d="M22.5 7l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3-9.3-4.9-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z"/>',
   maestri:'<path d="M14 10H8c0 6 2 10 7 11M31 10h6c0 6-2 10-7 11" fill="none"/><path d="M14 7.500h17V17c0 6-4 10-8.5 10S14 23 14 17z"/><path d="M20.5 27h4v6h-4z"/><path d="M15 33h15v5.500H15z"/>'
 };
-const ORD=Object.keys(FIG);
 /* colori delle icone: toni pieni e caldi, uno per argomento, ripresi anche in Allenamento */
 export const COLORE={fondamenti:"#4f8a3c",aperture:"#1c5c9c",tattica:"#b5523b",matti:"#b8862b",calcolo:"#2f7d7a",pedoni:"#6b7b3a",
   case:"#c9692c",pezzi:"#4d6b7a",centro:"#8a5a3c",piani:"#7a4f86",attacco:"#c2412f",finali:"#3f7a4f",composizione:"#5b5f9a",

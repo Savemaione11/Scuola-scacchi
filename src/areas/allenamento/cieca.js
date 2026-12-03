@@ -171,7 +171,7 @@ export function seguireMosse(el) {
 
 /* ---------- Colore delle case ---------- */
 export function coloriCase(el) {
-  const NQ = 10; let i = 0, giuste = 0, t0 = 0, chiuso = false;
+  const NQ = 10; let i = 0, giuste = 0, chiuso = false;
   el.innerHTML = `<section class="fn-gioco"><div class="lhead"><a class="back" href="#allenamento/calcolo">&larr; Calcolo</a><h1>Colore delle case</h1></div>
     <div class="panel fn-col"><span class="kind" data-kind>Domanda 1 di ${NQ}</span><div class="al-prog" data-prog></div>
       <div class="fn-casa" data-casa></div><h2>Di che colore è questa casa?</h2>
@@ -184,7 +184,7 @@ export function coloriCase(el) {
   let sq = '', col = '';
   const nuova = () => {
     const f = rnd(8), r = 1 + rnd(8); sq = 'abcdefgh'[f] + r; col = (f + 1 + r) % 2 === 0 ? 'd' : 'l';
-    q('[data-casa]').textContent = sq; q('[data-kind]').textContent = `Domanda ${i + 1} di ${NQ}`; q('[data-fb]').innerHTML = ''; barra(); t0 = Date.now();
+    q('[data-casa]').textContent = sq; q('[data-kind]').textContent = `Domanda ${i + 1} di ${NQ}`; q('[data-fb]').innerHTML = ''; barra();
     el.querySelectorAll('[data-c]').forEach(b => { b.disabled = false; });
   };
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {

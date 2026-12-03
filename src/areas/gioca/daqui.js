@@ -342,7 +342,7 @@ export function giocaDaQui(R, fen, dip) {
     if (!e.spDa) return;
     e.sp = "carica"; if (G.mosse[G.vis] === e) dettaglio();
     try {
-      const sp = await spiega(analista(), e.spDa.fen, e.spDa.migliore, e.uci);
+      const sp = await spiega(analista(), e.spDa.fen, e.spDa.migliore, e.uci, { sbagliata: true });
       if (!ok() || k !== G.k) return;
       e.sp = sp;
     } catch (err) { console.error(err); e.sp = null; }

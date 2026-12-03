@@ -31,7 +31,7 @@ export function mount(e,ctx){
 export function unmount(){vivo=false;el=null}
 
 function testa(){
-  const p=leggiProfilo(),pr=store.get("scuola.progress",{done:[]}),s=serie();
+  const s=serie();
   const nome=store.get("profilo.nome","");
   const bits=[];
   if(s.n)bits.push(`<span class="pf-fire"><span data-conta>${s.n}</span> ${s.n===1?"giorno":"giorni"} di fila</span>`);
