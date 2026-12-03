@@ -45,7 +45,7 @@
     {
      "t": "Variante dei Cambi",
      "m": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6",
-     "d": "Il Bianco cambia l'Alfiere per il Cavallo e rovina i pedoni neri; il Nero ha però la coppia degli alfieri."
+     "d": "Il Bianco cambia l'Alfiere per il Cavallo e rovina i pedoni neri; il Nero ha però la coppia degli Alfieri."
     }
    ],
    "trappole": [
@@ -1425,7 +1425,7 @@
     {
      "t": "La trappola di Légal",
      "m": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#",
-     "d": "Se il Nero prende la Donna, il Bianco dà matto con i pezzi minori."
+     "d": "Se il Nero prende la Donna, il Bianco dà matto con i pezzi leggeri."
     }
    ],
    "celebri": "Porta il nome di Philidor, il più forte giocatore del Settecento."
