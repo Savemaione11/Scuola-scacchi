@@ -139,7 +139,7 @@ const q = (s) => String(s ?? '').replace(/[\\"]/g, (c) => '\\' + c);
 const RISULTATI = new Set(['1-0', '0-1', '1/2-1/2', '*']);
 const orologio = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 /* orologio dopo ogni mossa: quello letto dal PGN o, per le partite giocate qui, ricostruito da cadenza e tempi */
-function orologiDi(partita) {
+export function orologiDi(partita) {
   if (Array.isArray(partita.orologi)) return partita.orologi;
   const m = /^(\d+)\+(\d+)$/.exec(partita.cadenza || '');
   if (!m || !+m[1] || !Array.isArray(partita.tempi)) return null;

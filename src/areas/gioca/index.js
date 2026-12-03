@@ -14,7 +14,7 @@ import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, cla
 import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa } from "./sincpartite.js";
 import { lezionePerTema } from "./temi.js";
 import { prendiPgn } from "../../core/pgnarrivo.js";
-import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile, vociPgn, legaPgn } from "./importa.js";
+import { leggiPgn, leggiPgnMulti, lettoreAccount, erroreAccount, esportaPgn, scaricaFile, vociPgn, legaPgn, orologiDi } from "./importa.js";
 import { studi, rigaStudio, moduloSalva, apriStudio } from "./studio.js";
 import { leggiRichiesta } from "./api.js";
 import { avviso } from "../../core/avviso.js";
@@ -1383,7 +1383,8 @@ function legaVarianti(R, box) {
 }
 /* tempo rimasto sull'orologio dopo la mossa, se il PGN lo aveva */
 function orologioHtml(R) {
-  const s = R.partita.orologi?.[R.idx];
+  if (R.orologi === undefined) R.orologi = orologiDi(R.partita);   // dal PGN o, per le partite giocate qui, da cadenza e tempi
+  const s = R.orologi?.[R.idx];
   if (!Number.isFinite(s)) return "";
   const m = Math.floor(s / 60), h = Math.floor(m / 60), ss = String(Math.floor(s % 60)).padStart(2, "0");
   return `<small class="rv-oro" title="Tempo rimasto sull'orologio">${h ? `${h}:${String(m % 60).padStart(2, "0")}` : m}:${ss}</small>`;
