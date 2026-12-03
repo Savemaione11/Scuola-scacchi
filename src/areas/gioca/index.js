@@ -743,7 +743,7 @@ function analisiDopo(G, fen) {
   const k = "d:" + fen;
   if (!G.cache.has(k)) {
     const g = new Chess(fen);
-    G.cache.set(k, g.game_over() ? Promise.resolve({ terminale: g.in_checkmate() ? "matto" : "patta" }) : getAnalista().analizza(fen, { depth: 14, multipv: 1, nuova: false }).then((r) => r.linee[0]));
+    G.cache.set(k, g.game_over() ? Promise.resolve({ terminale: g.in_checkmate() ? "matto" : "patta" }) : getAnalista().analizza(fen, { depth: 14, multipv: 1, nuova: true }).then((r) => r.linee[0]));
   }
   return G.cache.get(k);
 }

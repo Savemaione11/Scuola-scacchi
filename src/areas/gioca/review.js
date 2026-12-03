@@ -36,7 +36,10 @@ export function classifica(perdita, primaScelta) {
 // Analisi della posizione prima della mossa a profondità 14; se la prima scelta è cambiata
 // nelle ultime due profondità si scava ancora di 2 (la mossa «migliore» non era ancora sicura).
 export async function analisiGiudizio(motore, fen, { depth = PROFONDITA, linee = LINEE } = {}) {
-  let r = await motore.analizza(fen, { depth, multipv: linee, nuova: false });
+  /* memoria del motore svuotata prima di ogni posizione: il risultato dipende solo da posizione, profondità e linee,
+     non da che cosa il motore ha calcolato prima. Senza, la stessa partita dava «Migliore» o «Ottima» a seconda che
+     l'analisi partisse su un motore nuovo, su uno già usato o ripartisse a metà (misurato 03/12: 6 mosse su 40). */
+  let r = await motore.analizza(fen, { depth, multipv: linee, nuova: true });
   const top = r.linee[0]?.mosse?.[0];
   const stabile = (r.storia || []).filter((s) => s.depth >= depth - 2).every((s) => s.mossa === top);
   if (!stabile) r = await motore.analizza(fen, { depth: depth + 2, multipv: linee, nuova: false });
