@@ -37,9 +37,15 @@ export function caratteristiche(fen, uci) {
     const dif = attaccanti(dopo, s, p.color).length;
     return VAL[p.type] > VAL[m.piece] || dif === 0;
   });
-  if (bers.length >= 2 && m.piece !== 'k') {
+  // il pezzo che si sacrifica non fa una forchetta (Db8+ Cxb8 non «attacca il Re e a7»): conta solo se resta al sicuro;
+  // e Re + soli pedoni non è una forchetta che valga la pena di nominare
+  const mossoInPresa = inPresa(dopo, col).some((x) => x.casa === m.to);
+  const soloReEPedoni = bers.every((s) => ['k', 'p'].includes(dopo.get(s).type));
+  if (bers.length >= 2 && m.piece !== 'k' && !mossoInPresa && !soloReEPedoni) {
     out.motivi.push({ t: 'forchetta', bersagli: bers.map((s) => ({ casa: s, tipo: dopo.get(s).type })) });
   }
+  // sacrificio: il pezzo mosso (almeno un Cavallo) resta dove l'avversario può prenderlo guadagnando materiale
+  if (mossoInPresa && VAL[m.piece] >= 3 && !g.in_checkmate() && VAL[m.piece] > (m.captured ? VAL[m.captured] : 0)) out.sacrificio = m.piece;
   // inchiodatura nuova
   const prima_inch = new Set(inchiodati(prima, altro(col)).map((x) => x.casa));
   for (const x of inchiodati(dopo, altro(col))) {
@@ -55,6 +61,24 @@ export function caratteristiche(fen, uci) {
   // pezzi che restano in presa dopo la mossa
   out.miInPresa = inPresa(dopo, col).filter((x) => x.casa !== undefined);
   out.loInPresa = inPresa(dopo, altro(col));
+
+  // idee semplici di posizione, per spiegare anche le mosse tranquille
+  const primaMie = inPresa(prima, col);
+  out.difende = primaMie.filter((x) => x.casa !== m.from && !out.miInPresa.some((y) => y.casa === x.casa)).map((x) => ({ casa: x.casa, tipo: x.tipo }));
+  const giaAttaccati = new Set(inPresa(prima, altro(col)).map((x) => x.casa));
+  out.minaccia = out.loInPresa.filter((x) => !giaAttaccati.has(x.casa) && attacca(dopo, m.to).includes(x.casa)).map((x) => ({ casa: x.casa, tipo: x.tipo }));
+  const traversa0 = col === 'w' ? '1' : '8';
+  if ((m.piece === 'n' || m.piece === 'b') && m.from[1] === traversa0 && !m.captured) out.sviluppo = m.piece;
+  if (m.piece === 'p' && ['d4', 'e4', 'd5', 'e5'].includes(m.to)) out.centro = true;
+  // finale: il Re che si avvicina al centro diventa un pezzo che attacca
+  if (m.piece === 'k' && !out.arrocco && [...dopo.values()].filter((p) => p.type !== 'k' && p.type !== 'p').length <= 2) {
+    const centro = (sq) => Math.max(Math.abs('abcdefgh'.indexOf(sq[0]) - 3.5), Math.abs(+sq[1] - 4.5));
+    if (centro(m.to) < centro(m.from)) out.reAttivo = true;
+  }
+  if (m.piece === 'r' && m.from[0] !== m.to[0]) {
+    const pedoni = [...dopo].filter(([s, p]) => p.type === 'p' && s[0] === m.to[0]);
+    if (!pedoni.length) out.colonnaAperta = true;
+  }
   return out;
 }
 
@@ -93,8 +117,15 @@ export function descriviMossa(c) {
     if (m.t === 'doppio-scacco') f.push('è un doppio scacco');
   }
   if (c.scacco && !f.length) f.push('dà scacco');
-  if (c.arrocco) f.push('porta il Re al sicuro con l\'arrocco');
-  return f.length ? f.join(' e ') : null;
+  if (c.arrocco) f.push('mette il Re al sicuro con l\'arrocco');
+  // mosse tranquille: che cosa prepara o difende
+  if (!f.length && c.minaccia?.length) f.push('attacca ' + elenco(c.minaccia.slice(0, 2).map((x) => `${NOME_ART[x.tipo]} in ${x.casa}`)));
+  if (f.length < 2 && c.difende?.length) f.push('difende ' + elenco(c.difende.slice(0, 2).map((x) => `${NOME_ART[x.tipo]} in ${x.casa}`)));
+  if (f.length < 2 && c.sviluppo) f.push(`fa uscire ${NOME_ART[c.sviluppo]} dalla casa di partenza`);
+  if (f.length < 2 && c.centro) f.push('occupa il centro con un pedone');
+  if (f.length < 2 && c.reAttivo) f.push('porta il Re verso il centro, dove nel finale è più forte');
+  if (f.length < 2 && c.colonnaAperta) f.push('porta la Torre su una colonna senza pedoni');
+  return f.length ? f.slice(0, 2).join(' e ') : null;
 }
 
 export function elenco(a) {

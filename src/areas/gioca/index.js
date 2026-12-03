@@ -8,7 +8,7 @@ import { store } from "../../core/store.js";
 import { it } from "../../core/notation.js";
 import { Motore, winProb } from "./engine.js";
 import { caricaPesi, probabilita } from "./maia.js";
-import { spiega, parolaValutazione, lineaTesto } from "./spiega.js";
+import { spiega, spiegaMossa, parolaValutazione, lineaTesto } from "./spiega.js";
 import { caratteristiche, descriviMossa, ETICHETTE_TEMI, giocaUci, temaErrore } from "./motivi.js";
 import { rivedi, temiRicorrenti, CLASSI, comprimi, analisiGiudizio, giudica, classeTb, VERSIONE as VERSIONE_REV } from "./review.js";
 import { tieni, MAX_REVISIONI, ascolta as ascoltaSinc, info as infoSinc, statoTesto, sincronizzaOra, haNomi, analizzaInAttesa, memoAnalisi, salvaMemo, chiudiMemo, salvaRevisione } from "./sincpartite.js";
@@ -1357,7 +1357,7 @@ function dettaglio(R, t) {
   d.innerHTML = `<div class="callout" style="margin-top:14px">
       <span class="tag ${c.colore === "bad" ? "bad" : c.colore === "warn" ? "warn" : "ok"}">${c.nome}</span>
       <b>${num} ${esc(it(p.san))}${esc(R.partita.segni?.[R.idx] || "")}</b>
-      ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b> · prima: ${esc(parolaValutazione(p.cpPrima, p.mattoPrima))}</p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
+      ${eq ? (p.classe === "migliore" ? "" : "<p>La mossa del motore.</p>") : miglioreSan ? `<p>Meglio <b>${esc(it(miglioreSan))}</b></p>` : ""}${tbTesto ? `<p>${esc(tbTesto)}</p>` : ""}
     </div>${notePgnHtml(R, R.idx, p.fenPrima)}
     <div class="actions">
       ${!eq && miglioreSan ? `<button class="btn pri" id="perche">Perché ${esc(it(miglioreSan))}?</button>` : `<button class="btn" id="perche">Perché funziona?</button>`}
@@ -1429,20 +1429,9 @@ function sanDa(fen, uci) { const g = new Chess(fen); const m = giocaUci(g, uci);
 
 async function chiediPerche(R, p, t) {
   const box = $("#spiega"); box.innerHTML = `<p class="nota carica">Confronto…</p>`;
-  const a = p.migliore, b = p.uci;
   try {
-    if (p.migliore === p.uci) {
-      // mossa già ottima: si spiega che cosa fa e quali alternative sono peggiori
-      const car = caratteristiche(p.fenPrima, p.uci);
-      const r = await getMotore().analizza(p.fenPrima, { depth: 12, multipv: 2 });
-      if (!vivi(t)) return;
-      const alt = r.linee[1];
-      const par = [`${esc(it(p.san))} ${esc(descriviMossa(car) || "mantiene la posizione sotto controllo")}.`, `Linea probabile: ${esc(lineaTesto(p.fenPrima, p.lineaMigliore, 6))}.`];
-      box.innerHTML = par.map((x) => `<p>${x}</p>`).join("");
-      if (alt) { const sp = await spiega(getMotore(), p.fenPrima, p.uci, alt.mosse[0]); if (!vivi(t)) return; mostraSpiegazione(box, sp, true); }
-      return;
-    }
-    const sp = await spiega(getMotore(), p.fenPrima, a, b);
+    // stesse parole ovunque: che cosa succede, che cosa era meglio, in sintesi (spiegaMossa in spiega.js)
+    const sp = await spiegaMossa(getMotore(), p.fenPrima, p.uci, { migliore: p.migliore, lineaMigliore: p.lineaMigliore });
     if (!vivi(t)) return;
     mostraSpiegazione(box, sp);
   } catch (e) { console.error(e); if (vivi(t)) box.innerHTML = `<p class="errore-msg">Confronto non riuscito. Riprova.</p>`; }
