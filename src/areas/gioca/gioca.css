@@ -55,14 +55,19 @@
 .gioca .mnu.sel{max-width:420px}
 
 /* ---- partita: orologi, qualità delle mosse, pannello senza scorrimenti inutili ---- */
-.gioca .clk{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:var(--bd,560px);margin:6px 0;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:var(--fs-s)}
+.gioca .clk{display:flex;align-items:center;gap:10px;max-width:var(--bd,560px);margin:6px 0;min-height:40px;font-size:var(--fs-s)}
 .gioca .gwrap+.clk{margin-top:8px}
-.gioca .clk .cn{color:var(--muted);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gioca .clk .ct{font-family:var(--font-display);font-size:var(--fs-l);font-variant-numeric:tabular-nums;color:var(--muted)}
-.gioca .clk.on{border-color:var(--accent-pieno)}
-.gioca .clk.on .ct{color:var(--fg)}
-.gioca .clk.low.on{border-color:var(--bad);background:var(--bad-soft)}
-.gioca .clk.low.on .ct{color:var(--bad)}
+/* riquadro del giocatore: quadratino del suo colore, nome, orologio a destra (Saverio 03/12: spunto da Chess.com, non copia) */
+.gioca .clk .cav{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2)}
+.gioca .clk[data-col="w"] .cav{background:#f4f1ea;border-color:#b9b2a4}
+.gioca .clk[data-col="b"] .cav{background:#2e2b27;border-color:var(--line)}
+.gioca .clk .cn{flex:1;color:var(--fg);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gioca .clk .ct{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:104px;padding:4px 12px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-family:var(--font-display);font-size:var(--fs-l);font-weight:700;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s}
+.gioca .clk .cic{display:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.gioca .clk.on .ct{background:var(--accent-pieno);color:var(--accent-fg)}
+.gioca .clk.on .cic{display:block}
+.gioca .clk.low.on .ct{background:var(--bad);color:#fff}
+.gioca .clk.senza .ct{display:none}
 .gioca .qcard{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:var(--r-sm);padding:10px 14px;margin:8px 0;background:var(--surface-2);min-width:0}
 .gioca .qcard.vuota{border-left-color:var(--line);color:var(--muted);font-size:var(--fs-s)}
 .gioca .qcard p{margin:6px 0 0;font-size:var(--fs-s)}
@@ -375,7 +380,8 @@
   .gpartita.gtel .gwrap+.clk{margin-top:6px}
   .gpartita.gtel .underboard{display:none}
   .content:has(>.gpartita.gtel){padding-top:10px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
-  .gpartita.gtel .clk{padding:4px 12px}
+  .gpartita.gtel .clk{min-height:36px}
+  .gpartita.gtel .clk .ct{min-width:92px;padding:3px 10px}
   /* sotto la scacchiera: stato e comandi sulla stessa riga, poi le mosse su una riga che scorre di lato */
   .gpartita.gtel #pannello{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:0 0 0 2px!important}
   .gpartita.gtel #pannello>*{grid-column:1/-1}
@@ -490,4 +496,3 @@
 .gioca .rv-vm:hover{background:var(--surface-2)}
 .gioca .rv-vm.on{background:var(--accent-pieno);color:var(--accent-fg)}
 .gioca .rv-vn{font-style:italic}
-.gioca .rv-oro{margin-left:8px;color:var(--muted);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
