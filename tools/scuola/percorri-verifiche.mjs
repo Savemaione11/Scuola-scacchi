@@ -32,7 +32,7 @@ for(const n of capitoli){
     if(!q){fail(`domanda ${j+1} sconosciuta: ${testo}`);break}
     if(process.env.FOTO&&j<3)await p.screenshot({path:`${process.env.FOTO}/cap${n}-${w}-${j+1}-${q.type}.png`});
     if(q.type==='click')await click([].concat(q.answer)[0]);
-    else if(q.type==='play'){for(let k=0;k<q.line.length;k+=2){await click(q.line[k].slice(0,2));await click(q.line[k].slice(2,4));await p.waitForTimeout(950)}}
+    else if(q.type==='play'){for(let k=0;k<q.line.length;k+=2){await click(q.line[k].slice(0,2));await click(q.line[k].slice(2,4));if(q.line[k][4]){await p.waitForTimeout(150);if(await p.locator('.promo').count())await p.click(`.promo [data-t="${q.line[k][4]}"]`)}await p.waitForTimeout(950)}}
     else await p.click(`.mc button[data-x="${q.answer}"]`);
     await p.waitForTimeout(250);
     if(!await p.locator('.fb.ok').count())fail(`domanda ${j+1} (${q.type}, ${q.fonte}) non riconosciuta`);

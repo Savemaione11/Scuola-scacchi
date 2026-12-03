@@ -53,7 +53,7 @@ function aggiornaProssima(key){
   const prog=store.get("scuola.progress",{done:[]});
   const p=scuola.prossimaUnita(prog),v=p?null:scuola.verificaPronta(prog);
   sideNext.hidden=(!p&&!v)||key==="home"||key==="scuola";
-  if(v){sideNext.href="#scuola/"+v.id;sideNext.innerHTML=`<span class="sn-k">Ora tocca a te</span><b>${v.titolo}</b><span class="sn-n">Sblocca il capitolo dopo <span aria-hidden="true">→</span></span>`;return}
+  if(v){sideNext.href="#scuola/"+v.id;sideNext.innerHTML=`<span class="sn-k">Ora tocca a te</span><b>${v.titolo}</b><span class="sn-n">Fine del capitolo <span aria-hidden="true">→</span></span>`;return}
   if(!p)return;
   const avviata=store.get("scuola.passo."+p.id,0)>0;
   sideNext.href="#scuola/"+p.id;

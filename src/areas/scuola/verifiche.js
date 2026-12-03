@@ -1,7 +1,7 @@
 /* Verifica di fine capitolo: un test «sul campo» con posizioni nuove, mai viste nelle lezioni.
    Le domande stanno in campo.json, divise per lezione (posizioni da partite vere, controllate con Stockfish:
    le genera tools/scuola/verifiche-campo.mjs). Se un capitolo non ne ha, si usano le verifiche delle sue lezioni.
-   Superarla sblocca il capitolo dopo; gli errori fanno tornare le lezioni interessate nel ripasso dilazionato.
+   Non sblocca nulla (i capitoli sono tutti aperti); gli errori fanno tornare le lezioni interessate nel ripasso dilazionato.
    Dati: chiave «scuola.verifiche» = { <numeroCapitolo>: { ok, punti, su, data } }. */
 import {store} from "../../core/store.js";
 import {CAPITOLI} from "./curriculum.js";
@@ -17,13 +17,9 @@ export const lezioniDisponibili=c=>c.u.filter(([,id])=>disponibile(id));
 export const haVerifica=c=>!!c&&lezioniDisponibili(c).length>0;
 export const superata=c=>!haVerifica(c)||!!(leggi()[c.n]&&leggi()[c.n].ok);
 export const completo=(c,progress)=>haVerifica(c)&&lezioniDisponibili(c).every(([,id])=>progress.done.includes(id));
-/* Un capitolo è aperto se è il primo, se è stata superata la verifica del precedente,
-   o se hai già svolto lezioni al suo interno (chi aveva già iniziato non perde l'accesso). */
-export function sbloccato(c,progress){
-  if(c.n===1)return true;
-  const prec=CAPITOLI.find(x=>x.n===c.n-1);
-  return !prec||superata(prec)||c.u.some(([,id])=>progress.done.includes(id));
-}
+/* Dal 03/12 tutti i capitoli sono aperti: chi vuole può fare subito le lezioni avanzate.
+   La verifica resta come prova di fine capitolo (esito salvato, errori nel ripasso), ma non sblocca nulla. */
+export function sbloccato(){return true}
 /* prima verifica «matura»: capitolo aperto, tutte le lezioni disponibili fatte, verifica non ancora superata */
 export function verificaPronta(progress){
   const c=CAPITOLI.find(c=>sbloccato(c,progress)&&completo(c,progress)&&!superata(c));

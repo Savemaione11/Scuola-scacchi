@@ -239,7 +239,7 @@ function summary(P,head){
   $('#again').onclick=()=>startLesson(app,U,X);
 }
 
-/* Riepilogo della verifica di capitolo: esito, capitolo sbloccato e lezioni da rivedere (tornano nel ripasso). */
+/* Riepilogo della verifica di capitolo: esito, capitolo successivo e lezioni da rivedere (tornano nel ripasso). */
 function riepilogoVerifica(P,head){
   const ver=STEPS.find(s=>s.type==='verify'),v=L.verify||[],su=ver.items.length,punti=v.filter(Boolean).length;
   const n=U.verifica.cap;
@@ -261,7 +261,7 @@ function riepilogoVerifica(P,head){
   const c=U.copertina||{};resetBoard(c.fen||INIZIO,c.orient);L.board.arrows=[];L.board.hl=[];L.board.render();
   P.innerHTML=head+`<div class="done">${img3d('trofeo','i3d md')}<p>${ok?'Verifica superata!':'Non ci siamo ancora.'}</p></div>
    <div class="summary"><div><b>${punti}/${su}</b><span>risposte giuste al primo colpo</span></div><div><b>${Math.ceil(su*SOGLIA)}</b><span>per superarla</span></div></div>
-   <div class="callout">${ok?(prossimo?`<b>Capitolo ${prossimo.n} sbloccato: ${prossimo.t}.</b>`:'<b>Hai superato anche l\'ultima verifica.</b>'):'<b>Per sbloccare il capitolo dopo servono almeno '+Math.ceil(su*SOGLIA)+' risposte giuste.</b> Le domande cambiano a ogni tentativo.'}
+   <div class="callout">${ok?(prossimo?`<b>Prossimo: capitolo ${prossimo.n}, ${prossimo.t}.</b>`:'<b>Hai superato anche l\'ultima verifica.</b>'):'<b>Per superarla servono almeno '+Math.ceil(su*SOGLIA)+' risposte giuste.</b> Gli esercizi cambiano a ogni tentativo.'}
     ${rivedere.length?`<br>Da rivedere (tornano nel ripasso): ${rivedere.map(r=>`<a href="#scuola/${r.id}">${r.num?'Lezione '+r.num+', ':''}${r.nome}</a>${r.skill.length?' ('+r.skill.join('; ')+')':''}`).join(' · ')}.`:'<br>Nessun errore: ottimo lavoro.'}</div>
    <div class="actions">${ok&&primaLez?`<a class="btn pri" href="#scuola/${primaLez[1]}" style="text-decoration:none">Inizia il capitolo ${prossimo.n}</a>`:`<a class="btn pri" href="#scuola" style="text-decoration:none">Torna alla Scuola</a>`}
     <button class="btn" id="again">${ok?'Rifai la verifica':'Riprova'}</button></div>`;
