@@ -181,7 +181,7 @@
 @media (hover:hover) and (pointer:fine){.im-menu a:hover{background:var(--tasto-su);border-color:var(--accent)}}
 .im-corpo{display:flex;flex-direction:column;gap:12px;min-width:0}
 .im-corpo>h2{margin:0;font-size:var(--fs-xl)}
-.im-su{display:none;align-self:flex-start;color:var(--accent);text-decoration:none;font-weight:700;min-height:var(--tap);align-items:center}
+.im-corpo>.im-su{display:none;align-self:flex-start;text-decoration:none;align-items:center;gap:6px}
 .im-r{display:flex;flex-direction:column;gap:8px}
 .im-r h3{margin:4px 0 0;font-size:var(--fs-l);font-weight:700}
 .im-corpo .pf-box{gap:4px;padding:8px 20px}
@@ -210,7 +210,7 @@
   .im-root .im-corpo{display:none}
   .im-root .im-menu a.on{border-color:var(--line);box-shadow:0 2px 0 var(--bordo-giu)}
   .im-in .im-menu{display:none}
-  .im-su{display:inline-flex}
+  .im-corpo>.im-su{display:inline-flex}
   .im-in{margin-top:0}
   .im-tit:has(+.im-in){display:none}
   .im-menu a{padding:9px 14px;gap:2px}

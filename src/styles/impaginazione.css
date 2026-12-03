@@ -178,7 +178,7 @@ html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{padding-left:64px}
    «I miei argomenti» e «Aperture preferite» in fondo alla griglia, accanto a «Partite dei maestri», con lo stesso aspetto delle sezioni ---------- */
 @media (min-width:901px){
   html body .ix-top{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  html body .ix-top>.ix-cont{grid-column:1!important;grid-row:2!important;box-shadow:none!important;border-radius:6px!important}
+  html body .ix-top>.ix-cont{grid-column:1!important;grid-row:2!important;box-shadow:none!important;border-radius:10px!important}
 }
 @media (min-width:1101px){
   html body .ix-top{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:12px!important}
@@ -186,14 +186,15 @@ html body .al-wrap :is(.al-riga,.al-giu)>a.al-tile>.al-chips{padding-left:64px}
 }
 /* ---------- Revisione grafica 02/12 sera: le stesse regole dappertutto ---------- */
 /* Impostazioni: il menu a sinistra come gli altri riquadri piatti; la voce scelta col velo blu, come le scelte di un elenco */
-html body .im-menu a{box-shadow:none!important;border-radius:6px!important}
+html body .im-menu a{box-shadow:none!important;border-radius:8px!important}
 html body .im-menu a.on{background:var(--accent-soft)!important;border-color:transparent!important;box-shadow:none!important;color:var(--accent)!important}
 html body .im-menu a.on :is(b,span){color:var(--accent)!important}
 /* Profilo: le due colonne larghe uguali */
 @media (min-width:901px){html body .pr-cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
 html body .al-h1ic .ic-sez{width:100%;height:100%;display:block}
 /* riquadri cliccabili rimasti col bordino sotto: piatti come tutti gli altri (bordo blu al passaggio) */
-html body :is(a.al-tema,a.fn-card,button.as-o){box-shadow:none!important;border-radius:6px!important}
+html body :is(a.al-tema,a.fn-card){box-shadow:none!important;border-radius:10px!important}
+html body button.as-o{box-shadow:none!important;border-radius:8px!important}
 @media (hover:hover) and (pointer:fine){html body :is(a.al-tema,a.fn-card,button.as-o):hover{border-color:var(--accent)!important}}
 html body button.as-o[aria-checked="true"]{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)!important}
 /* PC stretti (901–1199px): la colonna di destra non ci sta accanto. Il blocco blu prende tutta la riga,
