@@ -3,7 +3,7 @@
    - un codice compatto (anche dentro un link) da incollare sull'altro dispositivo.
    Si copiano tutte le chiavi dell'archivio locale delle aree dell'app. */
 const AREE = ["scuola.", "allenamento.", "aperture.", "gioca.", "biblioteca.", "profilo.", "suoni.", "oggi."];
-const ESCLUSE = new Set(["profilo.copiaPrecedente", "gioca.online"]);   // gioca.online: codici delle partite online, validi solo su questo dispositivo
+const ESCLUSE = new Set(["profilo.copiaPrecedente", "gioca.online", "gioca.analisiParziale"]);   // gioca.online: codici delle partite online, validi solo su questo dispositivo; gioca.analisiParziale: analisi a metà di una partita
 const COPIA = "profilo.copiaPrecedente";
 export const ULTIMO = "profilo.ultimoSalvataggio";
 const PREF = "SS1";            // codice compresso
