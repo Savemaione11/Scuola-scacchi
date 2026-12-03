@@ -63,7 +63,7 @@ export default {
    "answer": "c3",
    "casaVuota": false,
    "skill": "Le rotture centrali",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le rotture centrali</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le rotture centrali</b>.</p>",
    "ok": "Esatto: bxc3.",
    "hint": "Un&#39;avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata."
   },
@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: le rotture centrali."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Bb4+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab4+ è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Nd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rad1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tad1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Le rotture centrali»: Un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata."
+     "bad": "È «Le rotture centrali»: un'avanzata centrale che urta la struttura avversaria per cambiarla: va preparata e calcolata."
     },
     {
      "type": "play",
@@ -209,7 +209,7 @@ export default {
      "casaVuota": true,
      "skill": "Le rotture centrali",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qh8+.",
+     "ok": "Esatto: Dh8+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

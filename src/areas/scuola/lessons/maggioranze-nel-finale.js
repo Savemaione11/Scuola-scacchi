@@ -63,8 +63,8 @@ export default {
    "answer": "f2",
    "casaVuota": true,
    "skill": "Le maggioranze di pedoni nel finale",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le maggioranze di pedoni nel finale</b>.</p>",
-   "ok": "Esatto: Kf2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le maggioranze di pedoni nel finale</b>.</p>",
+   "ok": "Esatto: Rf2.",
    "hint": "Ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli."
   },
   {
@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: le maggioranze di pedoni nel finale."
    ],
    "hintSq": "f2",
-   "ok": "Esatto: Ke1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Re1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -105,7 +105,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Ke3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Re3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -161,7 +161,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Nd2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -179,7 +179,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Le maggioranze di pedoni nel finale»: Ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli."
+     "bad": "È «Le maggioranze di pedoni nel finale»: ben guidata, una maggioranza produce un passato: i pedoni avanzano insieme, con il Re o i pezzi a sostenerli."
     },
     {
      "type": "play",
@@ -190,7 +190,7 @@ export default {
      ],
      "skill": "Le maggioranze di pedoni nel finale",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Na4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ca4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -201,7 +201,7 @@ export default {
      "casaVuota": true,
      "skill": "Le maggioranze di pedoni nel finale",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nd6.",
+     "ok": "Esatto: Cd6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

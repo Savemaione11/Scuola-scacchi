@@ -63,8 +63,8 @@ export default {
    "answer": "d7",
    "casaVuota": false,
    "skill": "Il centro mobile",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il centro mobile</b>.</p>",
-   "ok": "Esatto: Bxd7+.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il centro mobile</b>.</p>",
+   "ok": "Esatto: Axd7+.",
    "hint": "Un centro che può continuare ad avanzare senza essere bloccato: la forza sta nella minaccia, e il tempismo conta."
   },
   {
@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: il centro mobile."
    ],
    "hintSq": "c8",
-   "ok": "Esatto: Bxd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axd7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "h5",
-   "ok": "Esatto: Qh6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dh6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Il centro mobile»: Un centro che può continuare ad avanzare senza essere bloccato: la forza sta nella minaccia, e il tempismo conta."
+     "bad": "È «Il centro mobile»: un centro che può continuare ad avanzare senza essere bloccato: la forza sta nella minaccia, e il tempismo conta."
     },
     {
      "type": "play",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Il centro mobile",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Be7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ae7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -209,7 +209,7 @@ export default {
      "casaVuota": true,
      "skill": "Il centro mobile",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nd5.",
+     "ok": "Esatto: Cd5.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,8 +63,8 @@ export default {
    "answer": "e2",
    "casaVuota": true,
    "skill": "Le manovre del Cavallo",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le manovre del cavallo</b>.</p>",
-   "ok": "Esatto: Ne2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le manovre del Cavallo</b>.</p>",
+   "ok": "Esatto: Ce2.",
    "hint": "Il Cavallo è lento: si pianifica il percorso partendo dalla casa d&#39;arrivo e andando a ritroso."
   },
   {
@@ -82,10 +82,10 @@ export default {
    "skill": "Le manovre del Cavallo",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: le manovre del cavallo."
+    "Rileggi il tema: le manovre del Cavallo."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Nf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cf3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Bg5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ag5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -142,7 +142,7 @@ export default {
     "Re1"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «le manovre del cavallo»."
+    "4": "Una scelta tipica del tema «le manovre del Cavallo»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rc1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Le manovre del Cavallo»: Il Cavallo è lento: si pianifica il percorso partendo dalla casa d'arrivo e andando a ritroso."
+     "bad": "È «Le manovre del Cavallo»: il Cavallo è lento: si pianifica il percorso partendo dalla casa d'arrivo e andando a ritroso."
     },
     {
      "type": "play",
@@ -199,7 +199,7 @@ export default {
      ],
      "skill": "Le manovre del Cavallo",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bb1 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ab1 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

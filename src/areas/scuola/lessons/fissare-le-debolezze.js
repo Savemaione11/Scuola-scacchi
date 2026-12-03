@@ -63,8 +63,8 @@ export default {
    "answer": "b3",
    "casaVuota": true,
    "skill": "Fissare le debolezze",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>fissare le debolezze</b>.</p>",
-   "ok": "Esatto: Bb3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>fissare le debolezze</b>.</p>",
+   "ok": "Esatto: Ab3.",
    "hint": "Un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca."
   },
   {
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "h4",
-   "ok": "Esatto: Nf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cf3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Ne4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Fissare le debolezze»: Un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca."
+     "bad": "È «Fissare le debolezze»: un bersaglio che non può muoversi né scambiarsi non può sfuggire: prima si fissa, poi si attacca."
     },
     {
      "type": "play",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Fissare le debolezze",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bxc2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Axc2 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

@@ -63,7 +63,7 @@ export default {
    "answer": "e4",
    "casaVuota": true,
    "skill": "Le debolezze dell'arrocco",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le debolezze dell&#39;arrocco</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le debolezze dell&#39;arrocco</b>.</p>",
    "ok": "Esatto: e4.",
    "hint": "Ogni avanzata dei pedoni davanti al Re crea case deboli: l&#39;attacco apre linee, elimina il difensore chiave e porta i pezzi pesanti."
   },
@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: le debolezze dell&#39;arrocco."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Nxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -105,7 +105,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Bc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ac2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -164,7 +164,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Rb8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tb8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -182,7 +182,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Le debolezze dell'arrocco»: Ogni avanzata dei pedoni davanti al Re crea case deboli: l'attacco apre linee, elimina il difensore chiave e porta i pezzi pesanti."
+     "bad": "È «Le debolezze dell'arrocco»: ogni avanzata dei pedoni davanti al Re crea case deboli: l'attacco apre linee, elimina il difensore chiave e porta i pezzi pesanti."
     },
     {
      "type": "play",
@@ -204,7 +204,7 @@ export default {
      "casaVuota": true,
      "skill": "Le debolezze dell'arrocco",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qh3+.",
+     "ok": "Esatto: Dh3+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

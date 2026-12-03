@@ -63,8 +63,8 @@ export default {
    "answer": "g5",
    "casaVuota": true,
    "skill": "Il pedone arretrato",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il pedone arretrato</b>.</p>",
-   "ok": "Esatto: Bg5.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il pedone arretrato</b>.</p>",
+   "ok": "Esatto: Ag5.",
    "hint": "Un pedone che i vicini hanno superato e che non può più essere difeso né spinto in sicurezza: bersaglio ideale sulla colonna semiaperta."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il pedone arretrato."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ne7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Ra1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ta1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c5",
-   "ok": "Esatto: Qc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Il pedone arretrato»: Un pedone che i vicini hanno superato e che non può più essere difeso né spinto in sicurezza: bersaglio ideale sulla colonna semiaperta."
+     "bad": "È «Il pedone arretrato»: un pedone che i vicini hanno superato e che non può più essere difeso né spinto in sicurezza: bersaglio ideale sulla colonna semiaperta."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Il pedone arretrato",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Re7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Te7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "Il pedone arretrato",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rd7.",
+     "ok": "Esatto: Td7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

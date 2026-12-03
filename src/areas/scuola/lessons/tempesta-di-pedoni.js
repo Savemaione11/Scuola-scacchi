@@ -64,7 +64,7 @@ export default {
    "answer": "e4",
    "casaVuota": true,
    "skill": "La tempesta di pedoni",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la tempesta di pedoni</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la tempesta di pedoni</b>.</p>",
    "ok": "Esatto: e4.",
    "hint": "Più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio."
   },
@@ -87,7 +87,7 @@ export default {
     "Rileggi il tema: la tempesta di pedoni."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Nf1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cf1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -108,7 +108,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: Bc8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ac8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -167,7 +167,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Rxb5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txb5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -185,7 +185,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «La tempesta di pedoni»: Più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio."
+     "bad": "È «La tempesta di pedoni»: più pedoni avanzano insieme per forzare il contatto: aprire una colonna, cacciare un difensore, fissare un bersaglio."
     },
     {
      "type": "play",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "La tempesta di pedoni",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ne4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ce4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -207,7 +207,7 @@ export default {
      "casaVuota": false,
      "skill": "La tempesta di pedoni",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nxg3+.",
+     "ok": "Esatto: Cxg3+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Il vantaggio di spazio",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il vantaggio di spazio</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il vantaggio di spazio</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Lo spazio vale ciò che permette ai pezzi: più case, strade da un&#39;ala all&#39;altra, meno spazio per l&#39;avversario."
   },
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il vantaggio di spazio."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Ne1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Ng8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cg8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -155,7 +155,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e8",
-   "ok": "Esatto: Bf7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Af7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -173,7 +173,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Il vantaggio di spazio»: Lo spazio vale ciò che permette ai pezzi: più case, strade da un'ala all'altra, meno spazio per l'avversario."
+     "bad": "È «Il vantaggio di spazio»: lo spazio vale ciò che permette ai pezzi: più case, strade da un'ala all'altra, meno spazio per l'avversario."
     },
     {
      "type": "play",
@@ -198,7 +198,7 @@ export default {
      "casaVuota": true,
      "skill": "Il vantaggio di spazio",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rc2+.",
+     "ok": "Esatto: Tc2+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

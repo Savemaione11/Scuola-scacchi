@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Debolezze permanenti e temporanee",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>debolezze permanenti e temporanee</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>debolezze permanenti e temporanee</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito."
   },
@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: debolezze permanenti e temporanee."
    ],
    "hintSq": "d8",
-   "ok": "Esatto: Qxd6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxd6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -105,7 +105,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Ng5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cg5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -164,7 +164,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Na5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ca5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -182,7 +182,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Debolezze permanenti e temporanee»: Le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito."
+     "bad": "È «Debolezze permanenti e temporanee»: le debolezze di pedone durano; quelle dei pezzi si correggono in poche mosse: le prime si preparano, le seconde si sfruttano subito."
     },
     {
      "type": "play",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "Debolezze permanenti e temporanee",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rf7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tf7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -207,7 +207,7 @@ export default {
      "casaVuota": false,
      "skill": "Debolezze permanenti e temporanee",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qxc4.",
+     "ok": "Esatto: Dxc4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

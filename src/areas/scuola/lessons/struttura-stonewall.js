@@ -63,8 +63,8 @@ export default {
    "answer": "d7",
    "casaVuota": true,
    "skill": "La struttura Stonewall",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la struttura stonewall</b>.</p>",
-   "ok": "Esatto: Nbd7.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la struttura Stonewall</b>.</p>",
+   "ok": "Esatto: Cbd7.",
    "hint": "Pedoni neri in c6, d5, e6, f5: controllano e4 ma lasciano e5 al Bianco e chiudono l&#39;Alfiere in c8."
   },
   {
@@ -83,7 +83,7 @@ export default {
    "skill": "La struttura Stonewall",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: la struttura stonewall."
+    "Rileggi il tema: la struttura Stonewall."
    ],
    "hintSq": "c4",
    "ok": "Esatto: cxd5 è la scelta della partita, e anche quella del motore."
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Nd7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -143,7 +143,7 @@ export default {
     "Rg7"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «la struttura stonewall»."
+    "4": "Una scelta tipica del tema «la struttura Stonewall»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -167,7 +167,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Rag8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tag8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -185,7 +185,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «La struttura Stonewall»: Pedoni neri in c6, d5, e6, f5: controllano e4 ma lasciano e5 al Bianco e chiudono l'Alfiere in c8."
+     "bad": "È «La struttura Stonewall»: pedoni neri in c6, d5, e6, f5: controllano e4 ma lasciano e5 al Bianco e chiudono l'Alfiere in c8."
     },
     {
      "type": "play",
@@ -211,7 +211,7 @@ export default {
      "casaVuota": false,
      "skill": "La struttura Stonewall",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qxg2.",
+     "ok": "Esatto: Dxg2.",
      "bad": "Rileggi il tema della lezione."
     },
     {

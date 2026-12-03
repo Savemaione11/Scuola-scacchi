@@ -63,8 +63,8 @@ export default {
    "answer": "e1",
    "casaVuota": true,
    "skill": "Due pezzi leggeri contro una Torre",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>due pezzi leggeri contro una torre</b>.</p>",
-   "ok": "Esatto: Re1.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>due pezzi leggeri contro una Torre</b>.</p>",
+   "ok": "Esatto: Te1.",
    "hint": "Nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce."
   },
   {
@@ -82,7 +82,7 @@ export default {
    "skill": "Due pezzi leggeri contro una Torre",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: due pezzi leggeri contro una torre."
+    "Rileggi il tema: due pezzi leggeri contro una Torre."
    ],
    "hintSq": "d5",
    "ok": "Esatto: dxe4 è la scelta della partita, e anche quella del motore."
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c8",
-   "ok": "Esatto: Be6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ae6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -138,7 +138,7 @@ export default {
     "Ke7"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «due pezzi leggeri contro una torre»."
+    "4": "Una scelta tipica del tema «due pezzi leggeri contro una Torre»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Due pezzi leggeri contro una Torre»: Nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce."
+     "bad": "È «Due pezzi leggeri contro una Torre»: nel mediogioco due pezzi leggeri valgono di solito più di una Torre: si proteggono, attaccano su entrambi i colori e creano doppie minacce."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Due pezzi leggeri contro una Torre",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rhg8 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Thg8 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": false,
      "skill": "Due pezzi leggeri contro una Torre",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nxh4.",
+     "ok": "Esatto: Cxh4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

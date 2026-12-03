@@ -6,7 +6,7 @@ export default {id:'finali-torre',livello:5,titolo:'Finali di Torre teorici',tem
  passi:[
  {kind:'Teoria',title:'Le regole d\'oro',type:'theory',fen:L0,arrows:[['e1','e7']],hl:['d8','d7'],
   html:`<p>I finali di Torre sono i più frequenti. Cinque regole guidano quasi tutte le scelte:</p>
-  <ol><li><b>La Torre attiva vale più di un pedone</b>: se sei in difficoltà, cerca contro-gioco con la Torre.</li>
+  <ol><li><b>La Torre attiva vale più di un pedone</b>: se sei in difficoltà, cerca controgioco con la Torre.</li>
   <li><b>La Torre sta dietro il pedone passato</b>, il tuo o quello avversario (regola di Tarrasch).</li>
   <li><b>Taglia il Re avversario</b> con la Torre su una colonna o traversa.</li>
   <li><b>Il Re deve essere attivo</b>: nei finali è un pezzo da usare.</li>
@@ -34,7 +34,7 @@ export default {id:'finali-torre',livello:5,titolo:'Finali di Torre teorici',tem
  {kind:'Esempio commentato',title:'Torre attiva e matto',type:'replay',start:'6k1/5ppp/4p3/3r4/R6P/6P1/p3KP2/8 w - - 4 39',
   meta:'Un finale di Torre in cui il Bianco ha una Torre attiva e il Nero ha un pedone avanzato.',
   moves:['Ra8+','Rd8','Rxd8#'],
-  note:{1:'La Torre dà scacco sull\'ultima traversa: il Nero è chiuso dai suoi pedoni.',2:'Il Nero interpone la Torre: unica parata.',3:'La Torre prende con scacco: scaccomatto. Il pedone nero in a2 era inutile contro un matto.'},
+  note:{1:'La Torre dà scacco sull\'ultima traversa: il Nero è chiuso dai suoi pedoni.',2:'Il Nero interpone la Torre: unica parata.',3:'La Torre prende con scacco: scacco matto. Il pedone nero in a2 era inutile contro un matto.'},
   segni:{1:'!',3:'#'},
   html:`<p>Una Torre attiva contro un Re chiuso dai suoi pedoni vince in due mosse. È un tema che ricorre anche nei finali: il «matto del corridoio».</p>`},
  {kind:'Giocala tu',title:'Torre attiva: scacco in fondo',type:'play',orient:'b',fen:'8/1R4pp/r3k3/3p4/8/8/5PPP/6K1 b - - 0 31',line:['a6a1','b7b1','a1b1'],matto:true,libera:true,skill:'torre attiva',

@@ -63,7 +63,7 @@ export default {
    "answer": "a3",
    "casaVuota": true,
    "skill": "Gioco dinamico e gioco statico",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>gioco dinamico e gioco statico</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>gioco dinamico e gioco statico</b>.</p>",
    "ok": "Esatto: a3.",
    "hint": "Due modi di giocare: sfruttare un vantaggio durevole oppure creare squilibri e giocare con iniziativa."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: gioco dinamico e gioco statico."
    ],
    "hintSq": "c5",
-   "ok": "Esatto: Bd6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c4",
-   "ok": "Esatto: Bd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Nxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Gioco dinamico e gioco statico»: Due modi di giocare: sfruttare un vantaggio durevole oppure creare squilibri e giocare con iniziativa."
+     "bad": "È «Gioco dinamico e gioco statico»: due modi di giocare: sfruttare un vantaggio durevole oppure creare squilibri e giocare con iniziativa."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Gioco dinamico e gioco statico",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ng4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cg4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -203,7 +203,7 @@ export default {
      "casaVuota": true,
      "skill": "Gioco dinamico e gioco statico",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rd2.",
+     "ok": "Esatto: Td2.",
      "bad": "Rileggi il tema della lezione."
     },
     {

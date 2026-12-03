@@ -63,7 +63,7 @@ export default {
    "answer": "e3",
    "casaVuota": true,
    "skill": "Donna contro due Torri",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>donna contro due torri</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>Donna contro due Torri</b>.</p>",
    "ok": "Esatto: e3.",
    "hint": "Due Torri valgono un po&#39; più della Donna, ma decidono coordinazione e pedoni."
   },
@@ -83,10 +83,10 @@ export default {
    "skill": "Donna contro due Torri",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: donna contro due torri."
+    "Rileggi il tema: Donna contro due Torri."
    ],
    "hintSq": "f1",
-   "ok": "Esatto: Rfd1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfd1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d8",
-   "ok": "Esatto: Be7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ae7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -139,7 +139,7 @@ export default {
     "Qxf7"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «donna contro due torri»."
+    "4": "Una scelta tipica del tema «Donna contro due Torri»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c5",
-   "ok": "Esatto: Qxa7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxa7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Donna contro due Torri»: Due Torri valgono un po' più della Donna, ma decidono coordinazione e pedoni."
+     "bad": "È «Donna contro due Torri»: due Torri valgono un po' più della Donna, ma decidono coordinazione e pedoni."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Donna contro due Torri",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qf5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Df5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

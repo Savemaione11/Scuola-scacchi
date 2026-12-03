@@ -63,7 +63,7 @@ export default {
    "answer": "c3",
    "casaVuota": false,
    "skill": "Torre attiva contro Torre passiva",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>torre attiva contro torre passiva</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>Torre attiva contro Torre passiva</b>.</p>",
    "ok": "Esatto: bxc3.",
    "hint": "Una Torre è attiva se attacca qualcosa, passiva se può solo difendere: la differenza decide molti finali."
   },
@@ -79,10 +79,10 @@ export default {
    "skill": "Torre attiva contro Torre passiva",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: torre attiva contro torre passiva."
+    "Rileggi il tema: Torre attiva contro Torre passiva."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Qxf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxf6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f3",
-   "ok": "Esatto: Nxd4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxd4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -138,7 +138,7 @@ export default {
     "Nb3"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «torre attiva contro torre passiva»."
+    "4": "Una scelta tipica del tema «Torre attiva contro Torre passiva»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -161,7 +161,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e5",
-   "ok": "Esatto: Rea5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tea5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -179,7 +179,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Torre attiva contro Torre passiva»: Una Torre è attiva se attacca qualcosa, passiva se può solo difendere: la differenza decide molti finali."
+     "bad": "È «Torre attiva contro Torre passiva»: una Torre è attiva se attacca qualcosa, passiva se può solo difendere: la differenza decide molti finali."
     },
     {
      "type": "play",
@@ -193,7 +193,7 @@ export default {
      ],
      "skill": "Torre attiva contro Torre passiva",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qg1 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dg1 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -204,7 +204,7 @@ export default {
      "casaVuota": true,
      "skill": "Torre attiva contro Torre passiva",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qf4+.",
+     "ok": "Esatto: Df4+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

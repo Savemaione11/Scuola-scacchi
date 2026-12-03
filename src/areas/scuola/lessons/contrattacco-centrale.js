@@ -63,8 +63,8 @@ export default {
    "answer": "b8",
    "casaVuota": true,
    "skill": "Contrattacco centrale contro l'attacco d'ala",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>contrattacco centrale contro l&#39;attacco d&#39;ala</b>.</p>",
-   "ok": "Esatto: Rb8.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>contrattacco centrale contro l&#39;attacco d&#39;ala</b>.</p>",
+   "ok": "Esatto: Tb8.",
    "hint": "Contro un attacco su un&#39;ala la risposta classica è una rottura al centro, prima che il Re avversario si metta al sicuro."
   },
   {
@@ -85,7 +85,7 @@ export default {
     "Rileggi il tema: contrattacco centrale contro l&#39;attacco d&#39;ala."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Ne2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f2",
-   "ok": "Esatto: Qh4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dh4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Contrattacco centrale contro l'attacco d'ala»: Contro un attacco su un'ala la risposta classica è una rottura al centro, prima che il Re avversario si metta al sicuro."
+     "bad": "È «Contrattacco centrale contro l'attacco d'ala»: contro un attacco su un'ala la risposta classica è una rottura al centro, prima che il Re avversario si metta al sicuro."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Contrattacco centrale contro l'attacco d'ala",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nxf7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cxf7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": false,
      "skill": "Contrattacco centrale contro l'attacco d'ala",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qxg7+.",
+     "ok": "Esatto: Dxg7+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

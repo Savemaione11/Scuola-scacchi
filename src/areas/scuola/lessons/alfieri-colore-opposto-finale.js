@@ -63,8 +63,8 @@ export default {
    "answer": "g7",
    "casaVuota": true,
    "skill": "Alfieri di colore opposto nel finale",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>alfieri di colore opposto nel finale</b>.</p>",
-   "ok": "Esatto: Kg7.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>Alfieri di colore opposto nel finale</b>.</p>",
+   "ok": "Esatto: Rg7.",
    "hint": "Senza altri pezzi favoriscono la difesa; con le Torri in scacchiera chi ha l&#39;iniziativa attacca dove l&#39;Alfiere nemico non arriva."
   },
   {
@@ -79,10 +79,10 @@ export default {
    "skill": "Alfieri di colore opposto nel finale",
    "html": "<p>Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: alfieri di colore opposto nel finale."
+    "Rileggi il tema: Alfieri di colore opposto nel finale."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Rxb3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txb3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Rf2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tf2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -139,7 +139,7 @@ export default {
     "Kg7"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «alfieri di colore opposto nel finale»."
+    "4": "Una scelta tipica del tema «Alfieri di colore opposto nel finale»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f4",
-   "ok": "Esatto: Kf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rf3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Alfieri di colore opposto nel finale»: Senza altri pezzi favoriscono la difesa; con le Torri in scacchiera chi ha l'iniziativa attacca dove l'Alfiere nemico non arriva."
+     "bad": "È «Alfieri di colore opposto nel finale»: senza altri pezzi favoriscono la difesa; con le Torri in scacchiera chi ha l'iniziativa attacca dove l'Alfiere nemico non arriva."
     },
     {
      "type": "play",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Alfieri di colore opposto nel finale",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ke5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Re5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -205,7 +205,7 @@ export default {
      "casaVuota": true,
      "skill": "Alfieri di colore opposto nel finale",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bf6.",
+     "ok": "Esatto: Af6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

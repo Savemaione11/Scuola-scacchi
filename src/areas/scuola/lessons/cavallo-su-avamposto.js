@@ -63,7 +63,7 @@ export default {
    "answer": "e5",
    "casaVuota": true,
    "skill": "Il Cavallo su un avamposto",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il cavallo su un avamposto</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il Cavallo su un avamposto</b>.</p>",
    "ok": "Esatto: e5.",
    "hint": "Un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile."
   },
@@ -83,10 +83,10 @@ export default {
    "skill": "Il Cavallo su un avamposto",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: il cavallo su un avamposto."
+    "Rileggi il tema: il Cavallo su un avamposto."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Bd2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ad2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -142,7 +142,7 @@ export default {
     "Ne7"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «il cavallo su un avamposto»."
+    "4": "Una scelta tipica del tema «il Cavallo su un avamposto»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Il Cavallo su un avamposto»: Un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile."
+     "bad": "È «Il Cavallo su un avamposto»: un Cavallo sostenuto da un pedone su una casa che nessun pedone avversario attacca è quasi indistruttibile."
     },
     {
      "type": "play",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Il Cavallo su un avamposto",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nc2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cc2 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -205,7 +205,7 @@ export default {
      "casaVuota": true,
      "skill": "Il Cavallo su un avamposto",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rbc5.",
+     "ok": "Esatto: Tbc5.",
      "bad": "Rileggi il tema della lezione."
     },
     {

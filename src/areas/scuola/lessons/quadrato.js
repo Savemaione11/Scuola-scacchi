@@ -19,7 +19,7 @@ export default {id:'quadrato',livello:2,titolo:'Regola del quadrato',temi:['pawn
   html:`<p>Muove il Nero. Entra nel quadrato e avvicinati alla promozione: il pedone verrà preso.</p>`,
   replies:{'c4c5':'Il pedone avanza.','c5c6':'Il pedone avanza.','c6c7':'Il pedone è a un passo dalla promozione.','c7c8q':'Il Bianco promuove con scacco.'},
   hints:['Il Re va verso il quadrato: g5 è già dentro.','Segui il pedone, avvicinati alla casa di promozione.','Quando il Bianco promuove, il Re cattura la nuova Donna.'],hintSq:'h6',
-  ok:'Bene: dopo c8=D+ Rxc8 il Bianco ha perso il pedone. Il Nero ottiene la patta: re contro re.'},
+  ok:'Bene: dopo c8=D+ Rxc8 il Bianco ha perso il pedone. Il Nero ottiene la patta: Re contro Re.'},
  {kind:'Esercizio guidato',title:'Corri e promuovi',type:'play',fen:P0,line:['c4c5','h6g5','c5c6','g5f5','c6c7','f5e5','c7c8q'],libera:true,skill:'applicare la regola del quadrato',
   html:`<p>Muove il Bianco. Il Re nero è fuori dal quadrato: <b>corri con il pedone</b> e promuovi.</p>`,
   replies:{'h6g5':'Il Re nero si avvicina.','g5f5':'Il Re nero si avvicina.','f5e5':'Il Re nero si avvicina ma è troppo tardi.'},

@@ -63,8 +63,8 @@ export default {
    "answer": "c3",
    "casaVuota": true,
    "skill": "La coppia degli Alfieri",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la coppia degli alfieri</b>.</p>",
-   "ok": "Esatto: Nc3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la coppia degli Alfieri</b>.</p>",
+   "ok": "Esatto: Cc3.",
    "hint": "Quando i due Alfieri valgono più di Alfiere e Cavallo, e come sfruttarli nelle posizioni aperte."
   },
   {
@@ -83,10 +83,10 @@ export default {
    "skill": "La coppia degli Alfieri",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: la coppia degli alfieri."
+    "Rileggi il tema: la coppia degli Alfieri."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Bxg4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axg4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -143,7 +143,7 @@ export default {
     "c5"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «la coppia degli alfieri»."
+    "4": "Una scelta tipica del tema «la coppia degli Alfieri»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e8",
-   "ok": "Esatto: Rxd8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txd8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «La coppia degli Alfieri»: Quando i due Alfieri valgono più di Alfiere e Cavallo, e come sfruttarli nelle posizioni aperte."
+     "bad": "È «La coppia degli Alfieri»: quando i due Alfieri valgono più di Alfiere e Cavallo, e come sfruttarli nelle posizioni aperte."
     },
     {
      "type": "play",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "La coppia degli Alfieri",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bc4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ac4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

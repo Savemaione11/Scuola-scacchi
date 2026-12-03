@@ -30,7 +30,7 @@ export default {id:'dvoretsky',livello:6,titolo:'Calcolo profondo',temi:['zugzwa
   html:`<p>L'errore classico è <b>muovere in fretta</b>: la mossa «ovvia» spesso concede all'avversario un tempo. Prima di toccare un pezzo:</p>
   <ul><li>Se ci sono mosse forzanti, calcolale.</li><li>Se non ce ne sono, pensa a una <b>mossa tranquilla</b> che migliori il tuo pezzo peggiore.</li><li>Evita mosse «a caso» che peggiorano la posizione.</li></ul>`},
  {kind:'Esempio commentato',title:'Una mossa tranquilla',type:'replay',start:'8/8/K5p1/6Bp/1Pk4P/8/6b1/8 w - - 1 73',
-  meta:'Finale di Alfieri di colori opposti con pedoni sul lato di Donna.',
+  meta:'Finale di Alfieri di colore opposto con pedoni sul lato di Donna.',
   moves:['b5','Bf1','b6'],
   note:{1:'Il pedone avanza: è la mossa tranquilla che non permette all\'Alfiere nero di fermarlo.',2:'L\'Alfiere nero cerca una casa più utile.',3:'Il pedone b prosegue verso la promozione.'},
   segni:{1:'!'},

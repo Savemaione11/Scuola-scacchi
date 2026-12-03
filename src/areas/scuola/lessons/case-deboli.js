@@ -10,7 +10,7 @@ export default {id:'case-deboli',livello:4,titolo:'Case deboli e avamposti',temi
   <p>Una casa debole diventa importante quando un pezzo avversario può sistemarcisi senza poter essere cacciato: quello è un <span class="term">avamposto</span>.</p>
   <div class="callout">I pedoni non tornano indietro: ogni spinta lascia una casa che non può più essere difesa da quel pedone. Chi muove troppi pedoni crea debolezze.</div>`},
  {kind:'Teoria',title:'L\'avamposto',type:'theory',fen:S3,hl:['d5'],arrows:[['d5','f6'],['d5','b6'],['d5','e7']],
-  html:`<p>Qui il Bianco ha messo il Cavallo in <b>d5</b>, protetto dal pedone e4. Il Nero non può più cacciarlo con un pedone: il Cavallo resta lì come un'<b>avamposto</b>, controlla c7, e7, f6 e b6 e limita l'avversario.</p>
+  html:`<p>Qui il Bianco ha messo il Cavallo in <b>d5</b>, protetto dal pedone e4. Il Nero non può più cacciarlo con un pedone: il Cavallo resta lì come un <b>avamposto</b>, controlla c7, e7, f6 e b6 e limita l'avversario.</p>
   <p>Un buon avamposto è: <b>1)</b> su una casa debole dell'avversario; <b>2)</b> protetto da un pedone; <b>3)</b> sostenuto da altri pezzi. Il Cavallo è il pezzo ideale per un avamposto: vale più di un Alfiere cattivo.</p>`},
  {kind:'Riconosci',title:'Trova la casa debole',type:'click',fen:S,answer:'d5',casaVuota:true,skill:'riconoscere le case deboli',
   html:`<p>Tocca la casa che il Nero non può più difendere con i pedoni e dove il Bianco può mettere un Cavallo.</p>`,

@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Dominare una casa centrale",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>dominare una casa centrale</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>dominare una casa centrale</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Un pezzo installato al centro dove nessun pedone lo scaccia limita tutto l&#39;esercito avversario."
   },
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: dominare una casa centrale."
    ],
    "hintSq": "g1",
-   "ok": "Esatto: Kh1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rh1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -102,7 +102,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Rae8 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tae8 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "g1",
-   "ok": "Esatto: Nxf3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxf3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Dominare una casa centrale»: Un pezzo installato al centro dove nessun pedone lo scaccia limita tutto l'esercito avversario."
+     "bad": "È «Dominare una casa centrale»: un pezzo installato al centro dove nessun pedone lo scaccia limita tutto l'esercito avversario."
     },
     {
      "type": "play",
@@ -190,7 +190,7 @@ export default {
      ],
      "skill": "Dominare una casa centrale",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rc8 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tc8 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -201,7 +201,7 @@ export default {
      "casaVuota": true,
      "skill": "Dominare una casa centrale",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qf2+.",
+     "ok": "Esatto: Df2+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

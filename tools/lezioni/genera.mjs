@@ -5,6 +5,7 @@
 import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {Chess} from 'chess.js';
+import {it} from '../../src/core/notation.js';
 const R=p=>new URL('../../'+p,import.meta.url);
 const ARG=JSON.parse(readFileSync(R('public/dati/biblioteca/argomenti.json')));
 const PAR=JSON.parse(readFileSync(R('public/dati/biblioteca/partite.json')));
@@ -37,6 +38,9 @@ async function candidati(partita,filone){
   return {C,info};
 }
 const lato=fen=>fen.split(' ')[1]==='w'?'w':'b';
+/* titolo dentro una frase: prima lettera minuscola, salvo i nomi dei pezzi («Torre attiva…», «l'Alfiere…») */
+const PEZZI=/^(?:[LD]')?(Re|Donna|Donne|Torre|Torri|Alfiere|Alfieri|Cavallo|Cavalli)\b/;
+const minuscola=t=>PEZZI.test(t)?(/^[LD]'/.test(t)?t[0].toLowerCase()+t.slice(1):t):t.charAt(0).toLowerCase()+t.slice(1);
 const nomeLato=fen=>lato(fen)==='w'?'Bianco':'Nero';
 function scegli(C,n){if(C.length<=n)return C;const o=[];for(let k=0;k<n;k++)o.push(C[Math.floor(k*(C.length-1)/(n-1))]);return [...new Set(o)]}
 
@@ -47,13 +51,13 @@ function unita(a,partita,pos,info){
   const mc=(q,giusta,sbagliate,ok,bad,skill)=>{const opts=[giusta,...sbagliate];const sh=(a.id.length%3);const o=opts.slice(sh).concat(opts.slice(0,sh));return {type:'mc',skill,q,opts:o,answer:o.indexOf(giusta),ok,bad}};
   const play=(p,extra={})=>({type:'play',fen:p.fen,orient:lato(p.fen),line:[p.uci],...(p.alt.length?{alternative:p.alt}:{}),skill:a.titolo,...extra});
   const frase=p=>`Muove il ${nomeLato(p.fen)}. Qual è la mossa giusta? Pensa al tema della lezione.`;
-  const okp=p=>`Esatto: ${p.r.san} è la scelta della partita, e anche quella del motore.`;
+  const okp=p=>`Esatto: ${it(p.r.san)} è la scelta della partita, e anche quella del motore.`;
   /* esempio commentato: da 4 mosse prima della mossa annotata, oppure intorno alla seconda posizione */
   const note=partita.note||{};const chiavi=Object.keys(note).map(Number).filter(n=>n>=6&&n<info.length-1);
   const centro=chiavi.length?chiavi[0]:P3.i+1;const da=Math.max(0,Math.min(centro-4,info.length-8));const fin=Math.min(info.length,da+8);
   const mv=info.slice(da,fin).map(x=>x.r.san);const nt={};
   for(let k=da+1;k<=fin;k++){if(note[k])nt[k-da]=note[k]}
-  if(!Object.keys(nt).length)nt[Math.min(mv.length,centro-da)]=`Una scelta tipica del tema «${a.titolo.toLowerCase()}».`;
+  if(!Object.keys(nt).length)nt[Math.min(mv.length,centro-da)]=`Una scelta tipica del tema «${minuscola(a.titolo)}».`;
   const base=P1;
   return {
    id:a.id,livello:a.livello,titolo:a.titolo,temi:(a.temi||[]),
@@ -62,17 +66,17 @@ function unita(a,partita,pos,info){
     {kind:'Teoria',title:a.titolo,type:'theory',fen:P2.fen,orient:lato(P2.fen),arrows:[[P2.r.from,P2.r.to]],hl:[P2.r.to],html:`<p>${esc(par[0])}</p>`},
     {kind:'Teoria',title:'Come si usa',type:'theory',fen:P3.fen,orient:lato(P3.fen),arrows:[[P3.r.from,P3.r.to]],hl:[P3.r.to],html:`<p>${esc(par[1]||a.descrizione)}</p><div class="callout">${esc(a.descrizione)}</div>`},
     {kind:'Riconosci',title:'Dove va il pezzo?',type:'click',orient:lato(P1.fen),fen:P1.fen,answer:P1.r.to,casaVuota:!P1.r.cap,skill:a.titolo,
-     html:`<p>Muove il ${nomeLato(P1.fen)}. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>${esc(a.titolo.toLowerCase())}</b>.</p>`,ok:`Esatto: ${P1.r.san}.`,hint:esc(a.descrizione)},
-    {kind:'Esercizio guidato',title:'Prima mossa',...play(P2),html:`<p>${frase(P2)}</p>`,hints:[`Rileggi il tema: ${esc(a.titolo.toLowerCase())}.`],hintSq:P2.r.from,ok:okp(P2)},
+     html:`<p>Muove il ${nomeLato(P1.fen)}. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>${esc(minuscola(a.titolo))}</b>.</p>`,ok:`Esatto: ${it(P1.r.san)}.`,hint:esc(a.descrizione)},
+    {kind:'Esercizio guidato',title:'Prima mossa',...play(P2),html:`<p>${frase(P2)}</p>`,hints:[`Rileggi il tema: ${esc(minuscola(a.titolo))}.`],hintSq:P2.r.from,ok:okp(P2)},
     {kind:'Esercizio guidato',title:'Seconda mossa',...play(P3),html:`<p>${frase(P3)}</p>`,hints:['Guarda dove sono i pezzi meno attivi.'],hintSq:P3.r.from,ok:okp(P3)},
     {kind:'Attenzione',title:'Non è una legge',type:'theory',fen:P4.fen,orient:lato(P4.fen),arrows:[[P4.r.from,P4.r.to]],hl:[P4.r.to],
      html:`<p>Un principio strategico vale <b>finché la tattica non dice altro</b>. Prima di muovere controlla sempre scacchi, catture e minacce dell'avversario. Se la mossa «del tema» perde materiale o permette un colpo tattico, non è quella giusta.</p><p>Chiediti ogni volta: che cosa vuole fare l'avversario? Se hai dubbi, scegli la mossa che migliora il tuo pezzo peggiore senza peggiorare la struttura.</p>`},
     {kind:'Esempio commentato',title:'Dalla partita',type:'replay',start:info[da].fen,meta:`${partita.bianco} – ${partita.nero}, ${partita.anno}. ${partita.intro||''}`,moves:mv,note:nt,segni:{},html:`<p>Guarda come il tema compare in una partita vera.</p>`},
     {kind:'Giocala tu',title:'Gioca come il maestro',...play(P4),html:`<p>${frase(P4)}</p>`,hints:['Pensa al tema e controlla le minacce.'],hintSq:P4.r.from,ok:okp(P4)},
     {kind:'Verifica',title:'Verifica finale',type:'verify',items:[
-      mc(`Quale frase descrive «${a.titolo}»?`,a.descrizione,pick(1).map(x=>x.descrizione),'Giusto.',`È «${a.titolo}»: ${a.descrizione}`,a.titolo),
+      mc(`Quale frase descrive «${a.titolo}»?`,a.descrizione,pick(1).map(x=>x.descrizione),'Giusto.',`È «${a.titolo}»: ${minuscola(a.descrizione)}`,a.titolo),
       {...play(P5,{q:frase(P5),ok:okp(P5),bad:'Pensa al tema e alle minacce.'})},
-      {type:'click',orient:lato(P6.fen),fen:P6.fen,answer:P6.r.to,casaVuota:!P6.r.cap,skill:a.titolo,q:`Muove il ${nomeLato(P6.fen)}. Tocca la casa di arrivo della mossa giusta.`,ok:`Esatto: ${P6.r.san}.`,bad:'Rileggi il tema della lezione.'},
+      {type:'click',orient:lato(P6.fen),fen:P6.fen,answer:P6.r.to,casaVuota:!P6.r.cap,skill:a.titolo,q:`Muove il ${nomeLato(P6.fen)}. Tocca la casa di arrivo della mossa giusta.`,ok:`Esatto: ${it(P6.r.san)}.`,bad:'Rileggi il tema della lezione.'},
       mc(`A quale argomento corrisponde: «${a.descrizione}»?`,a.titolo,pick(2).map(x=>x.titolo),'Esatto.',`Corrisponde a «${a.titolo}».`,a.titolo)
     ]},
     {kind:'Fine',title:'Lezione completata',type:'summary'}

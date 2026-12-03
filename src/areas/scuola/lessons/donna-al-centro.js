@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Centralizzare la Donna",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>centralizzare la donna</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>centralizzare la Donna</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "La Donna rende al centro, ma solo se nessun pezzo leggero può cacciarla con guadagno di tempo."
   },
@@ -83,10 +83,10 @@ export default {
    "skill": "Centralizzare la Donna",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: centralizzare la donna."
+    "Rileggi il tema: centralizzare la Donna."
    ],
    "hintSq": "d1",
-   "ok": "Esatto: Qc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dc2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -143,7 +143,7 @@ export default {
     "cxd4"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «centralizzare la donna»."
+    "4": "Una scelta tipica del tema «centralizzare la Donna»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d2",
-   "ok": "Esatto: Qb2+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Db2+ è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Centralizzare la Donna»: La Donna rende al centro, ma solo se nessun pezzo leggero può cacciarla con guadagno di tempo."
+     "bad": "È «Centralizzare la Donna»: la Donna rende al centro, ma solo se nessun pezzo leggero può cacciarla con guadagno di tempo."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Centralizzare la Donna",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bxg2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Axg2 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -203,7 +203,7 @@ export default {
      "casaVuota": true,
      "skill": "Centralizzare la Donna",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rc7.",
+     "ok": "Esatto: Tc7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

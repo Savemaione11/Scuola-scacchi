@@ -2,7 +2,7 @@ import {EXTRA} from './extra.js';
 /* Curriculum. LEVELS è un dato interno (la difficoltà di partenza di ogni unità, usata per generare le unità):
    chi usa l'app vede solo il percorso a capitoli più sotto. «u» = [nome, id]. «u» = [nome, id]. Un'unità è disponibile se esiste lessons/<id>.js. */
 export const LEVELS=[
- {n:0,t:'Principiante',d:'Scacchiera, movimento dei pezzi, scacco, matto e patta.',u:[['La scacchiera','scacchiera'],['Come si muovono i pezzi','movimento'],['Scacco e scaccomatto','scacco-matto'],['Arrocco, en passant, promozione','mosse-speciali']]},
+ {n:0,t:'Principiante',d:'Scacchiera, movimento dei pezzi, scacco, matto e patta.',u:[['La scacchiera','scacchiera'],['Come si muovono i pezzi','movimento'],['Scacco e scacco matto','scacco-matto'],['Arrocco, en passant, promozione','mosse-speciali']]},
  {n:1,t:'Apprendista',d:'Valore dei pezzi, matti elementari, principi d\'apertura.',u:[['Valore dei pezzi','valore-pezzi'],['Matto con Donna e Re','matto-donna'],['Matto con Torre e Re','matto-torre'],['Sviluppo e centro','sviluppo-centro']]},
  {n:2,t:'Allievo',d:'I motivi tattici di base e i primi finali di pedone.',u:[['Il doppio attacco','doppio-attacco'],['L\'inchiodatura','inchiodatura'],['L\'infilata','infilata'],['Scacco di scoperta','scoperta'],['Regola del quadrato','quadrato'],['L\'opposizione','opposizione']]},
  {n:3,t:'Giocatore di circolo',d:'Circa 1200–1500. Combinazioni, Lucena e Philidor, primo repertorio.',u:[['Combinazioni a due mosse','combinazioni-due'],['Posizione di Lucena','lucena'],['Posizione di Philidor','philidor'],['Strutture pedonali: introduzione','strutture-pedonali']]},

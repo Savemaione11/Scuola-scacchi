@@ -63,8 +63,8 @@ export default {
    "answer": "e8",
    "casaVuota": false,
    "skill": "Dominio e zugzwang",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>dominio e zugzwang</b>.</p>",
-   "ok": "Esatto: Rxe8+.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>dominio e zugzwang</b>.</p>",
+   "ok": "Esatto: Txe8+.",
    "hint": "Un pezzo dominato ha case ma nessuna utile; lo zugzwang è l&#39;obbligo di muovere che peggiora: non vanno confusi."
   },
   {
@@ -165,7 +165,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e8",
-   "ok": "Esatto: Nf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cf6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -183,7 +183,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Dominio e zugzwang»: Un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi."
+     "bad": "È «Dominio e zugzwang»: un pezzo dominato ha case ma nessuna utile; lo zugzwang è l'obbligo di muovere che peggiora: non vanno confusi."
     },
     {
      "type": "play",
@@ -194,7 +194,7 @@ export default {
      ],
      "skill": "Dominio e zugzwang",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nf6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cf6 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -205,7 +205,7 @@ export default {
      "casaVuota": true,
      "skill": "Dominio e zugzwang",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nf6.",
+     "ok": "Esatto: Cf6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

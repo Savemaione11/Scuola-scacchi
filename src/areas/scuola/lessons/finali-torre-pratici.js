@@ -63,8 +63,8 @@ export default {
    "answer": "d7",
    "casaVuota": true,
    "skill": "Finali di Torre pratici",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>finali di torre pratici</b>.</p>",
-   "ok": "Esatto: Kd7.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>finali di Torre pratici</b>.</p>",
+   "ok": "Esatto: Rd7.",
    "hint": "Attività della Torre, taglio del Re e pedone passato lontano: le regole di buon senso dei finali più frequenti."
   },
   {
@@ -83,10 +83,10 @@ export default {
    "skill": "Finali di Torre pratici",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: finali di torre pratici."
+    "Rileggi il tema: finali di Torre pratici."
    ],
    "hintSq": "e1",
-   "ok": "Esatto: Ra1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ta1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "g3",
-   "ok": "Esatto: Kh4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Rh4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -143,7 +143,7 @@ export default {
     "fxg4"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «finali di torre pratici»."
+    "4": "Una scelta tipica del tema «finali di Torre pratici»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a3",
-   "ok": "Esatto: Rxa7+ è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txa7+ è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Finali di Torre pratici»: Attività della Torre, taglio del Re e pedone passato lontano: le regole di buon senso dei finali più frequenti."
+     "bad": "È «Finali di Torre pratici»: attività della Torre, taglio del Re e pedone passato lontano: le regole di buon senso dei finali più frequenti."
     },
     {
      "type": "play",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "Finali di Torre pratici",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rf3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tf3 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -207,7 +207,7 @@ export default {
      "casaVuota": true,
      "skill": "Finali di Torre pratici",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Re1+.",
+     "ok": "Esatto: Te1+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

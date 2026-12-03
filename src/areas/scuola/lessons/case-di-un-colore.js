@@ -63,7 +63,7 @@ export default {
    "answer": "d5",
    "casaVuota": false,
    "skill": "Attaccare le case di un colore",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>attaccare le case di un colore</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>attaccare le case di un colore</b>.</p>",
    "ok": "Esatto: cxd5.",
    "hint": "Senza l&#39;Alfiere di un colore, le case di quel colore vicino al Re restano a pedoni e pezzi: si fissa la debolezza, poi si aprono linee."
   },
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: attaccare le case di un colore."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Nxa6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxa6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rae1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tae1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Nxf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxf6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Attaccare le case di un colore»: Senza l'Alfiere di un colore, le case di quel colore vicino al Re restano a pedoni e pezzi: si fissa la debolezza, poi si aprono linee."
+     "bad": "È «Attaccare le case di un colore»: senza l'Alfiere di un colore, le case di quel colore vicino al Re restano a pedoni e pezzi: si fissa la debolezza, poi si aprono linee."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Attaccare le case di un colore",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nh5+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ch5+ è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "Attaccare le case di un colore",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qc2+.",
+     "ok": "Esatto: Dc2+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

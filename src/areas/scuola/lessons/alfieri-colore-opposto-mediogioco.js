@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Alfieri di colore opposto nel mediogioco",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>alfieri di colore opposto nel mediogioco</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>Alfieri di colore opposto nel mediogioco</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Nel mediogioco l&#39;attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri."
   },
@@ -79,10 +79,10 @@ export default {
    "skill": "Alfieri di colore opposto nel mediogioco",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: alfieri di colore opposto nel mediogioco."
+    "Rileggi il tema: Alfieri di colore opposto nel mediogioco."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Bxc4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axc4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Bb2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -139,7 +139,7 @@ export default {
     "Ne5"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «alfieri di colore opposto nel mediogioco»."
+    "4": "Una scelta tipica del tema «Alfieri di colore opposto nel mediogioco»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Nxe5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxe5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Alfieri di colore opposto nel mediogioco»: Nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri."
+     "bad": "È «Alfieri di colore opposto nel mediogioco»: nel mediogioco l'attaccante gioca quasi un pezzo in più sulle case del proprio Alfiere: si tengono Donne e Torri."
     },
     {
      "type": "play",
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "Alfieri di colore opposto nel mediogioco",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qe8.",
+     "ok": "Esatto: De8.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -64,8 +64,8 @@ export default {
    "answer": "d2",
    "casaVuota": true,
    "skill": "L'attacco con arrocchi opposti",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>l&#39;attacco con arrocchi opposti</b>.</p>",
-   "ok": "Esatto: Bd2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>l&#39;attacco con arrocchi opposti</b>.</p>",
+   "ok": "Esatto: Ad2.",
    "hint": "Con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: l&#39;attacco con arrocchi opposti."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Nd6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "b6",
-   "ok": "Esatto: Na4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ca4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «L'attacco con arrocchi opposti»: Con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi."
+     "bad": "È «L'attacco con arrocchi opposti»: con i Re sulle ali opposte i pedoni possono lanciarsi contro il Re nemico senza indebolire il proprio: è una gara di tempi."
     },
     {
      "type": "play",
@@ -196,7 +196,7 @@ export default {
      ],
      "skill": "L'attacco con arrocchi opposti",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rbe2 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tbe2 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -207,7 +207,7 @@ export default {
      "casaVuota": false,
      "skill": "L'attacco con arrocchi opposti",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxe5.",
+     "ok": "Esatto: Txe5.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -63,8 +63,8 @@ export default {
    "answer": "c1",
    "casaVuota": true,
    "skill": "I pedoni sospesi",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>i pedoni sospesi</b>.</p>",
-   "ok": "Esatto: Rc1.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>i pedoni sospesi</b>.</p>",
+   "ok": "Esatto: Tc1.",
    "hint": "Due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: i pedoni sospesi."
    ],
    "hintSq": "f1",
-   "ok": "Esatto: Ba6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Aa6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e7",
-   "ok": "Esatto: Bb4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ab4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -167,7 +167,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c3",
-   "ok": "Esatto: Rc2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -185,7 +185,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «I pedoni sospesi»: Due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano."
+     "bad": "È «I pedoni sospesi»: due pedoni vicini al centro, senza pedoni amici sulle colonne accanto: controllano molte case ma richiedono pezzi che li proteggano."
     },
     {
      "type": "play",
@@ -200,7 +200,7 @@ export default {
      ],
      "skill": "I pedoni sospesi",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rc5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Tc5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -211,7 +211,7 @@ export default {
      "casaVuota": true,
      "skill": "I pedoni sospesi",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qb2.",
+     "ok": "Esatto: Db2.",
      "bad": "Rileggi il tema della lezione."
     },
     {

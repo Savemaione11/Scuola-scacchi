@@ -63,8 +63,8 @@ export default {
    "answer": "g5",
    "casaVuota": true,
    "skill": "Le maggioranze di pedoni",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le maggioranze di pedoni</b>.</p>",
-   "ok": "Esatto: Bg5.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le maggioranze di pedoni</b>.</p>",
+   "ok": "Esatto: Ag5.",
    "hint": "Avere più pedoni dell&#39;avversario su un&#39;ala serve a creare un pedone passato: si avanza prima il candidato."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: le maggioranze di pedoni."
    ],
    "hintSq": "c8",
-   "ok": "Esatto: Be6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ae6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Qxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxe4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "a6",
-   "ok": "Esatto: R6a3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: T6a3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Le maggioranze di pedoni»: Avere più pedoni dell'avversario su un'ala serve a creare un pedone passato: si avanza prima il candidato."
+     "bad": "È «Le maggioranze di pedoni»: avere più pedoni dell'avversario su un'ala serve a creare un pedone passato: si avanza prima il candidato."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Le maggioranze di pedoni",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ra7+ è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ta7+ è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -203,7 +203,7 @@ export default {
      "casaVuota": false,
      "skill": "Le maggioranze di pedoni",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxb7.",
+     "ok": "Esatto: Txb7.",
      "bad": "Rileggi il tema della lezione."
     },
     {

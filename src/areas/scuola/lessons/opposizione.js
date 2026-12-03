@@ -25,7 +25,7 @@ export default {id:'opposizione',livello:2,titolo:"L'opposizione",temi:['pawnEnd
   ok:'Bene: patta. Il Nero ha mantenuto l\'opposizione e il Bianco non può far avanzare il pedone.'},
  {kind:'Attenzione',title:'Chi muove, perde',type:'click',fen:'8/4k3/8/4K3/4P3/8/8/8 w - - 0 1',answer:'e7',skill:'riconoscere l\'opposizione',
   html:`<p>Questa è la stessa posizione di prima, ma muove il Bianco. Il Bianco non vince più: chi ha l'opposizione? Tocca il Re che la possiede.</p>`,
-  ok:'Esatto: il Nero. Se muove il Bianco è patta; se muove il Nero, vince il Bianco. Per questo contano le mosse "perse" (triangolazione) che vedrai più avanti.',hint:'È il Re che non deve muovere.'},
+  ok:'Esatto: il Nero. Se muove il Bianco è patta; se muove il Nero, vince il Bianco. Per questo contano le mosse «perse» (triangolazione) che vedrai più avanti.',hint:'È il Re che non deve muovere.'},
  {kind:'Esempio commentato',title:'Dall\'opposizione alla promozione',type:'replay',start:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',
   meta:'La sequenza standard: il Re guida il pedone fino alla promozione.',
   moves:['Kf6','Kf8','e6','Ke8','e7','Kd7','Kf7','Kd6','e8=Q'],

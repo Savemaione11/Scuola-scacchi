@@ -63,8 +63,8 @@ export default {
    "answer": "e3",
    "casaVuota": true,
    "skill": "Il centro nell'Indiana di Re",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il centro nell&#39;indiana di re</b>.</p>",
-   "ok": "Esatto: Be3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il centro nell&#39;indiana di re</b>.</p>",
+   "ok": "Esatto: Ae3.",
    "hint": "Non c&#39;è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5."
   },
   {
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d4",
-   "ok": "Esatto: Ndb5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cdb5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -142,7 +142,7 @@ export default {
     "Qc1"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «il centro nell'indiana di re»."
+    "4": "Una scelta tipica del tema «il centro nell'Indiana di Re»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Il centro nell'Indiana di Re»: Non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5."
+     "bad": "È «Il centro nell'Indiana di Re»: non c'è un solo centro: con d5 si chiude e ognuno gioca dove puntano i pedoni; con ...exd4 si apre e contano sviluppo e ...d5."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "Il centro nell'Indiana di Re",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Ne5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ce5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "Il centro nell'Indiana di Re",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rd2.",
+     "ok": "Esatto: Td2.",
      "bad": "Rileggi il tema della lezione."
     },
     {

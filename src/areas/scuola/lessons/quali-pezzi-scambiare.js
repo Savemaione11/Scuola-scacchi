@@ -63,8 +63,8 @@ export default {
    "answer": "b3",
    "casaVuota": true,
    "skill": "Quali pezzi scambiare",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>quali pezzi scambiare</b>.</p>",
-   "ok": "Esatto: Bb3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>quali pezzi scambiare</b>.</p>",
+   "ok": "Esatto: Ab3.",
    "hint": "Prima di scambiare si confronta la funzione dei pezzi, non solo il valore."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: quali pezzi scambiare."
    ],
    "hintSq": "e3",
-   "ok": "Esatto: Bc1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ac1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "c2",
-   "ok": "Esatto: Qd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dd3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Quali pezzi scambiare»: Prima di scambiare si confronta la funzione dei pezzi, non solo il valore."
+     "bad": "È «Quali pezzi scambiare»: prima di scambiare si confronta la funzione dei pezzi, non solo il valore."
     },
     {
      "type": "play",
@@ -195,7 +195,7 @@ export default {
      ],
      "skill": "Quali pezzi scambiare",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Kf7 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Rf7 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -206,7 +206,7 @@ export default {
      "casaVuota": true,
      "skill": "Quali pezzi scambiare",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kd8.",
+     "ok": "Esatto: Rd8.",
      "bad": "Rileggi il tema della lezione."
     },
     {

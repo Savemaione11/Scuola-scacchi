@@ -63,7 +63,7 @@ export default {
    "answer": "c4",
    "casaVuota": true,
    "skill": "Le isole di pedoni",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>le isole di pedoni</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>le isole di pedoni</b>.</p>",
    "ok": "Esatto: c4.",
    "hint": "Meno isole significano struttura migliore, ma spesso le isole sono il prezzo di un vantaggio altrove."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: le isole di pedoni."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Bg7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ag7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f1",
-   "ok": "Esatto: Rfe1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfe1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -166,7 +166,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b7",
-   "ok": "Esatto: Bc6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ac6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Le isole di pedoni»: Meno isole significano struttura migliore, ma spesso le isole sono il prezzo di un vantaggio altrove."
+     "bad": "È «Le isole di pedoni»: meno isole significano struttura migliore, ma spesso le isole sono il prezzo di un vantaggio altrove."
     },
     {
      "type": "play",

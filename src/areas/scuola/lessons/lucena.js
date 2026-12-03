@@ -8,7 +8,7 @@ export default {id:'lucena',livello:3,titolo:'Posizione di Lucena',temi:['rookEn
   <p>Sulla scacchiera il Re bianco non può uscire: ogni volta che esce, la Torre nera dà scacco. Serve una tecnica: il <b>ponte</b>.</p>
   <div class="callout">Prende il nome da Luis Ramírez de Lucena, che la pubblicò nel Cinquecento. È sempre vinta, se si conosce il metodo.</div>`},
  {kind:'Teoria',title:'Il ponte',type:'theory',fen:'3K4/3P1k2/8/8/4R3/8/8/r7 w - - 2 2',arrows:[['e4','f4'],['e4','e8']],hl:['e4'],
-  html:`<p>L'idea è portare la Torre sulla <b>quarta traversa</b>: <span class="term">Te4</span>. Quando il Re bianco uscirà, la Torre sarà pronta a ripararlo dagli scacchi dei lati, mettendosi sulla stessa fila del Re nero.</p>
+  html:`<p>L'idea è portare la Torre sulla <b>quarta traversa</b>: <span class="term">Te4</span>. Quando il Re bianco uscirà, la Torre sarà pronta a ripararlo dagli scacchi laterali, mettendosi sulla stessa fila del Re nero.</p>
   <p>In pratica: <b>1.Te4</b> (fai il ponte), poi <b>Tf4+</b> costringe il Re nero a spostarsi; il Re bianco può uscire; e se il Nero dà scacco, la Torre si frappone e il pedone promuove.</p>
   <div class="callout">Metodo: Torre sulla quarta traversa, scacco di lato per allontanare il Re, uscita del Re, interposizione della Torre.</div>`},
  {kind:'Riconosci',title:'Dove si fa il ponte?',type:'click',fen:L0,answer:'e4',casaVuota:true,skill:'costruire il ponte',
@@ -23,7 +23,7 @@ export default {id:'lucena',livello:3,titolo:'Posizione di Lucena',temi:['rookEn
   html:`<p>Il Re nero è in e6 e la Torre bianca in f4. Fai uscire il Re e promuovi: se arriva uno scacco, interponi la Torre. <b>Muove il Bianco.</b></p>`,
   replies:{'a1h1':'1…Th1 La Torre cerca scacchi.','h1h8':'2…Th8+ Scacco!','h8f8':'3…Txf8+ La Torre ha preso la Torre.'},
   hints:['Re in e8, davanti al pedone.','Promuovi in d8.','Parata: la Torre si frappone in f8.','Riprendi con il Re.'],hintSq:'d8',
-  ok:'Bene: il Bianco ha una Donna contro il Re nero solo. È la tecnica di Lucena.'},
+  ok:'Bene: il Bianco ha una Donna contro il solo Re nero. È la tecnica di Lucena.'},
  {kind:'Attenzione',title:'Non promuovere troppo presto',type:'theory',fen:'3K4/3P1k2/8/8/8/8/r7/4R3 w - - 0 1',arrows:[['a2','a8']],hl:['d8'],
   html:`<p>Un errore tipico: cercare di uscire subito con il Re. Se il Re bianco esce senza il ponte, la Torre nera lo insegue con scacchi e il pedone non promuove: patta.</p>
   <p>La regola è: <b>prima il ponte, poi l'uscita</b>. Se hai la Torre in quarta traversa e una colonna di margine, gli scacchi non servono più a nulla.</p>`},

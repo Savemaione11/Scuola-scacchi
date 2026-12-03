@@ -63,7 +63,7 @@ export default {
    "answer": "b6",
    "casaVuota": true,
    "skill": "Provocare debolezze",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>provocare debolezze</b>.</p>",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>provocare debolezze</b>.</p>",
    "ok": "Esatto: b6.",
    "hint": "Una minaccia che l&#39;avversario può parare solo avanzando un pedone o cedendo una casa: la concessione è indotta, non forzata."
   },
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "e4",
-   "ok": "Esatto: Nec5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cec5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -183,7 +183,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Provocare debolezze»: Una minaccia che l'avversario può parare solo avanzando un pedone o cedendo una casa: la concessione è indotta, non forzata."
+     "bad": "È «Provocare debolezze»: una minaccia che l'avversario può parare solo avanzando un pedone o cedendo una casa: la concessione è indotta, non forzata."
     },
     {
      "type": "play",
@@ -198,7 +198,7 @@ export default {
      ],
      "skill": "Provocare debolezze",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nd5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cd5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -209,7 +209,7 @@ export default {
      "casaVuota": true,
      "skill": "Provocare debolezze",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Qf4.",
+     "ok": "Esatto: Df4.",
      "bad": "Rileggi il tema della lezione."
     },
     {

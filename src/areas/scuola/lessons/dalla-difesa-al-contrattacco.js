@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Dalla difesa al contrattacco",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>dalla difesa al contrattacco</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>dalla difesa al contrattacco</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire."
   },
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: dalla difesa al contrattacco."
    ],
    "hintSq": "b1",
-   "ok": "Esatto: Nd2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cd2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Nc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cc5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e1",
-   "ok": "Esatto: Rxe4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txe4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Dalla difesa al contrattacco»: Ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire."
+     "bad": "È «Dalla difesa al contrattacco»: ogni attacco ha un costo: chi ha retto la prima ondata aspetta il momento in cui quelle concessioni si possono punire."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Dalla difesa al contrattacco",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qxf6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Dxf6 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -203,7 +203,7 @@ export default {
      "casaVuota": false,
      "skill": "Dalla difesa al contrattacco",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bxf2+.",
+     "ok": "Esatto: Axf2+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

@@ -64,7 +64,7 @@ export default {
    "answer": "d5",
    "casaVuota": false,
    "skill": "La sicurezza del Re",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la sicurezza del re</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la sicurezza del Re</b>.</p>",
    "ok": "Esatto: cxd5.",
    "hint": "Dipende dalle minacce che l&#39;avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga."
   },
@@ -80,7 +80,7 @@ export default {
    "skill": "La sicurezza del Re",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: la sicurezza del re."
+    "Rileggi il tema: la sicurezza del Re."
    ],
    "hintSq": "e1",
    "ok": "Esatto: O-O è la scelta della partita, e anche quella del motore."
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f8",
-   "ok": "Esatto: Bc5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ac5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -139,7 +139,7 @@ export default {
     "Bb6"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «la sicurezza del re»."
+    "4": "Una scelta tipica del tema «la sicurezza del Re»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «La sicurezza del Re»: Dipende dalle minacce che l'avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga."
+     "bad": "È «La sicurezza del Re»: dipende dalle minacce che l'avversario può creare, non solo dalla casa del Re: contano scacchi, rotture e case di fuga."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "La sicurezza del Re",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Rxb6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Txb6 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "La sicurezza del Re",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kb6.",
+     "ok": "Esatto: Rb6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

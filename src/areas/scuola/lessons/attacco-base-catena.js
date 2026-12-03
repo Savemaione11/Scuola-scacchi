@@ -63,7 +63,7 @@ export default {
    "answer": "g1",
    "casaVuota": true,
    "skill": "Attaccare la base della catena",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>attaccare la base della catena</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>attaccare la base della catena</b>.</p>",
    "ok": "Esatto: O-O.",
    "hint": "Se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge."
   },
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: attaccare la base della catena."
    ],
    "hintSq": "e2",
-   "ok": "Esatto: Nxc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxc3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -99,7 +99,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a8",
-   "ok": "Esatto: Rxa5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Txa5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -158,7 +158,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "f7",
-   "ok": "Esatto: Rfa7 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tfa7 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -176,7 +176,7 @@ export default {
      ],
      "answer": 2,
      "ok": "Giusto.",
-     "bad": "È «Attaccare la base della catena»: Se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge."
+     "bad": "È «Attaccare la base della catena»: se cade la base di una catena, il resto perde il sostegno: ma si può anche colpire un pedone che la regge."
     },
     {
      "type": "play",

@@ -63,8 +63,8 @@ export default {
    "answer": "d3",
    "casaVuota": true,
    "skill": "Il piccolo centro",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il piccolo centro</b>.</p>",
-   "ok": "Esatto: Bd3.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il piccolo centro</b>.</p>",
+   "ok": "Esatto: Ad3.",
    "hint": "Un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi."
   },
   {
@@ -86,7 +86,7 @@ export default {
     "Rileggi il tema: il piccolo centro."
    ],
    "hintSq": "d1",
-   "ok": "Esatto: Qe2 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: De2 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "e1",
-   "ok": "Esatto: Re5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Te5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Il piccolo centro»: Un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi."
+     "bad": "È «Il piccolo centro»: un solo pedone centrale avanzato (d4 o e4) contro uno arretrato: più spazio, ma anche meno libertà per chi lo affronta di liberarsi."
     },
     {
      "type": "play",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "Il piccolo centro",
      "q": "Muove il Nero. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qf6 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Df6 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -199,7 +199,7 @@ export default {
      "casaVuota": false,
      "skill": "Il piccolo centro",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Rxg6.",
+     "ok": "Esatto: Txg6.",
      "bad": "Rileggi il tema della lezione."
     },
     {

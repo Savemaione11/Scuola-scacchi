@@ -64,7 +64,7 @@ export default {
    "answer": "f3",
    "casaVuota": true,
    "skill": "Il pedone h come ariete",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il pedone h come ariete</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il pedone h come ariete</b>.</p>",
    "ok": "Esatto: f3.",
    "hint": "Contro l&#39;arrocco corto il pedone h avanza fino al contatto e, scambiato, apre la colonna per la Torre."
   },
@@ -87,7 +87,7 @@ export default {
     "Rileggi il tema: il pedone h come ariete."
    ],
    "hintSq": "c6",
-   "ok": "Esatto: Ne5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Ce5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -108,7 +108,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "f6",
-   "ok": "Esatto: Nxh5 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxh5 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -168,7 +168,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d1",
-   "ok": "Esatto: Rd3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Td3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -186,7 +186,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Il pedone h come ariete»: Contro l'arrocco corto il pedone h avanza fino al contatto e, scambiato, apre la colonna per la Torre."
+     "bad": "È «Il pedone h come ariete»: contro l'arrocco corto il pedone h avanza fino al contatto e, scambiato, apre la colonna per la Torre."
     },
     {
      "type": "play",
@@ -197,7 +197,7 @@ export default {
      ],
      "skill": "Il pedone h come ariete",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nxd5 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cxd5 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -208,7 +208,7 @@ export default {
      "casaVuota": false,
      "skill": "Il pedone h come ariete",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nxd5+.",
+     "ok": "Esatto: Cxd5+.",
      "bad": "Rileggi il tema della lezione."
     },
     {

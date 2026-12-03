@@ -63,8 +63,8 @@ export default {
    "answer": "e6",
    "casaVuota": false,
    "skill": "Finali Cavallo contro Alfiere",
-   "html": "<p>Muove il Nero. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>finali cavallo contro alfiere</b>.</p>",
-   "ok": "Esatto: Bxe6.",
+   "html": "<p>Muove il Nero. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>finali Cavallo contro Alfiere</b>.</p>",
+   "ok": "Esatto: Axe6.",
    "hint": "Il Cavallo prevale con case forti, bersagli vicini e pedoni nemici fissi sul colore dell&#39;Alfiere; l&#39;Alfiere preferisce posizioni aperte."
   },
   {
@@ -83,10 +83,10 @@ export default {
    "skill": "Finali Cavallo contro Alfiere",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: finali cavallo contro alfiere."
+    "Rileggi il tema: finali Cavallo contro Alfiere."
    ],
    "hintSq": "c1",
-   "ok": "Esatto: Rc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -107,7 +107,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Rc3 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc3 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -143,7 +143,7 @@ export default {
     "Rc3"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «finali cavallo contro alfiere»."
+    "4": "Una scelta tipica del tema «finali Cavallo contro Alfiere»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -184,7 +184,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Finali Cavallo contro Alfiere»: Il Cavallo prevale con case forti, bersagli vicini e pedoni nemici fissi sul colore dell'Alfiere; l'Alfiere preferisce posizioni aperte."
+     "bad": "È «Finali Cavallo contro Alfiere»: il Cavallo prevale con case forti, bersagli vicini e pedoni nemici fissi sul colore dell'Alfiere; l'Alfiere preferisce posizioni aperte."
     },
     {
      "type": "play",
@@ -206,7 +206,7 @@ export default {
      "casaVuota": true,
      "skill": "Finali Cavallo contro Alfiere",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Nb5.",
+     "ok": "Esatto: Cb5.",
      "bad": "Rileggi il tema della lezione."
     },
     {

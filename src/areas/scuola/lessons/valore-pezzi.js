@@ -11,9 +11,9 @@ export default {id:'valore-pezzi',livello:1,titolo:'Valore dei pezzi',temi:['adv
   <p>Il Re non ha valore: se lo perdi, perdi la partita. Con 39 punti per parte all'inizio, chi ha più punti ha un <span class="term">vantaggio materiale</span>.</p>
   <div class="callout">Sono valori orientativi. Una posizione particolare può valere più dei numeri: lo vedrai nella trappola e nella partita.</div>`},
  {kind:'Teoria',title:'Quando conviene scambiare',type:'theory',fen:'r3k3/2n5/8/8/8/8/6B1/4K3 w - - 0 1',arrows:[['g2','a8']],hl:['a8'],
-  html:`<p>Uno scambio conviene se prendi più di quanto dai. Qui l'Alfiere (3) cattura la Torre (5) in a8, difesa dal Cavallo: dopo la ripresa il Bianco ha guadagnato 2 punti. Si dice <span class="term">vincere la qualità</span>, cioè una Torre contro un pezzo minore.</p>
+  html:`<p>Uno scambio conviene se prendi più di quanto dai. Qui l'Alfiere (3) cattura la Torre (5) in a8, difesa dal Cavallo: dopo la ripresa il Bianco ha guadagnato 2 punti. Si dice <span class="term">vincere la qualità</span>, cioè una Torre contro un pezzo leggero.</p>
   <p>Prima di catturare, conta: <b>cosa prendo, cosa perdo, chi può riprendere?</b></p>
-  <div class="callout">Un pezzo minore è l'Alfiere o il Cavallo; un pezzo maggiore è la Torre o la Donna.</div>`},
+  <div class="callout">Un pezzo leggero è l'Alfiere o il Cavallo; un pezzo pesante è la Torre o la Donna.</div>`},
  {kind:'Riconosci',title:'Il pezzo più prezioso',type:'click',fen:'4k3/3q1n2/8/8/8/8/8/3RK3 w - - 0 1',answer:'d7',skill:'contare il materiale',
   html:`<p>La Torre bianca può catturare uno dei pezzi neri: quale vale di più? Toccalo.</p>`,
   ok:'La Donna in d7 (9) vale più del Cavallo (3). Dopo Txd7 Rxd7 il Bianco ha dato una Torre (5) per una Donna (9).',hint:'Segui la colonna d: la Torre vede un pezzo nero.',arrowsAfter:[['d1','d7']]},
@@ -33,14 +33,14 @@ export default {id:'valore-pezzi',livello:1,titolo:'Valore dei pezzi',temi:['adv
  {kind:'Partita storica',title:'L\'Immortale: il finale',type:'replay',start:IMM,
   meta:'Adolf Anderssen contro Lionel Kieseritzky, Londra 1851. Ripartiamo dalla posizione dopo 17.Cd5.',
   moves:['Qxb2','Bd6','Bxg1','e5','Qxa1+','Ke2','Na6','Nxg7+','Kd8','Qf6+','Nxf6','Be7#'],
-  note:{1:'Il Nero mangia un pedone e attacca la Torre a1.',2:'Il Bianco ignora la minaccia e attacca la Torre h8.',3:'Il Nero prende la seconda Torre: ora ha già due Torri, un Alfiere e un pedone di vantaggio.',4:'Il Bianco avanza e5: apre la diagonale dell\'Alfiere d6.',5:'Il Nero prende l\'altra Torre. Il Bianco ha dato via due Torri.',6:'Unica mossa legale: il Re si sposta in e2.',7:'Il Nero sviluppa il Cavallo.',8:'Il Cavallo dà scacco e rompe il riparo del Re.',9:'Il Re nero è costretto a muoversi.',10:'La Donna si sacrifica: ecco il vero colpo.',11:'Il Nero deve prendere, poi arriva il matto.',12:'Scaccomatto con l\'Alfiere e il Cavallo. Il Bianco ha dato Donna, due Torri e un Alfiere per vincere con soli tre pezzi minori.'},
+  note:{1:'Il Nero mangia un pedone e attacca la Torre a1.',2:'Il Bianco ignora la minaccia e attacca la Torre h8.',3:'Il Nero prende la seconda Torre: ora ha già due Torri, un Alfiere e un pedone di vantaggio.',4:'Il Bianco avanza e5: apre la diagonale dell\'Alfiere d6.',5:'Il Nero prende l\'altra Torre. Il Bianco ha dato via due Torri.',6:'Unica mossa legale: il Re si sposta in e2.',7:'Il Nero sviluppa il Cavallo.',8:'Il Cavallo dà scacco e rompe il riparo del Re.',9:'Il Re nero è costretto a muoversi.',10:'La Donna si sacrifica: ecco il vero colpo.',11:'Il Nero deve prendere, poi arriva il matto.',12:'Scacco matto con l\'Alfiere e il Cavallo. Il Bianco ha dato Donna, due Torri e un Alfiere per vincere con soli tre pezzi leggeri.'},
   segni:{10:'!!',12:'#'},
-  html:`<p>Il Bianco è sotto di una montagna di materiale: due Torri e una Donna rispetto al Nero. Eppure vince. Perché il Re nero è esposto e i suoi pezzi sono lontani. È l'esempio perfetto di come il valore dei pezzi sia un punto di partenza, non l'ultima parola.</p>`},
+  html:`<p>Il Bianco è sotto di una montagna di materiale: due Torri e una Donna rispetto al Nero. Eppure vince, perché il Re nero è esposto e i suoi pezzi sono lontani. È l'esempio perfetto di come il valore dei pezzi sia un punto di partenza, non l'ultima parola.</p>`},
  {kind:'Giocala tu',title:'Dai il matto come Anderssen',type:'play',fen:IMM2,line:['e4e5','b2a1','f1e2','b8a6','f5g7','e8d8','f3f6','g8f6','d6e7'],matto:true,libera:true,skill:'il valore dipende dalla posizione',
   html:`<p>Il Nero ha preso la seconda Torre. Muove il Bianco: sacrifica ancora e vinci in sette mosse.</p>`,
   replies:{'b2a1':'19…Dxa1+','b8a6':'20…Ca6','e8d8':'21…Rd8','g8f6':'22…Cxf6'},
   hints:['Avanza il pedone di Re: apre la diagonale del tuo Alfiere.','Dopo lo scacco il Re si sposta in e2.','Il Cavallo prende in g7 con scacco.','Donna in f6 con scacco: il Nero deve prenderla.','Alfiere in e7: matto.'],
-  ok:'Be7#. Hai ripetuto una delle combinazioni più famose di sempre.'},
+  ok:'Ae7#. Hai ripetuto una delle combinazioni più famose di sempre.'},
  {kind:'Verifica',title:'Verifica finale',type:'verify',items:[
    {type:'mc',skill:'contare il materiale',q:'Quanto vale una Torre?',opts:['3 punti','5 punti','9 punti'],answer:1,ok:'Esatto: 5.',bad:'La Torre vale 5; il Cavallo 3, la Donna 9.'},
    {type:'mc',skill:'valutare uno scambio',q:'Alfiere (3) per Torre (5): è uno scambio vantaggioso?',opts:['Sì, per chi prende la Torre','No, per chi prende la Torre','È alla pari'],answer:0,ok:'Esatto: chi prende la Torre guadagna 2 punti.',bad:'Chi prende la Torre ottiene 5 e dà 3: ci guadagna.'},

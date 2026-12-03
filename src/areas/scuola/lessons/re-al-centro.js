@@ -64,7 +64,7 @@ export default {
    "answer": "e3",
    "casaVuota": true,
    "skill": "Attaccare il Re al centro",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>attaccare il re al centro</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>attaccare il Re al centro</b>.</p>",
    "ok": "Esatto: e3.",
    "hint": "Un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi."
   },
@@ -84,10 +84,10 @@ export default {
    "skill": "Attaccare il Re al centro",
    "html": "<p>Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.</p>",
    "hints": [
-    "Rileggi il tema: attaccare il re al centro."
+    "Rileggi il tema: attaccare il Re al centro."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rc1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tc1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -143,7 +143,7 @@ export default {
     "Nd2"
    ],
    "note": {
-    "4": "Una scelta tipica del tema «attaccare il re al centro»."
+    "4": "Una scelta tipica del tema «attaccare il Re al centro»."
    },
    "segni": {},
    "html": "<p>Guarda come il tema compare in una partita vera.</p>"
@@ -163,7 +163,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "b5",
-   "ok": "Esatto: Bxc6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Axc6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -181,7 +181,7 @@ export default {
      ],
      "answer": 0,
      "ok": "Giusto.",
-     "bad": "È «Attaccare il Re al centro»: Un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi."
+     "bad": "È «Attaccare il Re al centro»: un Re che non ha arroccato ha davanti le colonne d ed e: si apre il centro subito, anche a costo di un pedone, guadagnando tempi."
     },
     {
      "type": "play",
@@ -192,7 +192,7 @@ export default {
      ],
      "skill": "Attaccare il Re al centro",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Nxe3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Cxe3 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {

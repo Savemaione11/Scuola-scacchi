@@ -63,8 +63,8 @@ export default {
    "answer": "d2",
    "casaVuota": true,
    "skill": "La tensione centrale",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>la tensione centrale</b>.</p>",
-   "ok": "Esatto: Nbd2.",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>la tensione centrale</b>.</p>",
+   "ok": "Esatto: Cbd2.",
    "hint": "Pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla."
   },
   {
@@ -106,7 +106,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "d3",
-   "ok": "Esatto: Bf1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Af1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -162,7 +162,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "c7",
-   "ok": "Esatto: Qxf4 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Dxf4 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -180,7 +180,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «La tensione centrale»: Pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla."
+     "bad": "È «La tensione centrale»: pedoni a contatto che possono catturarsi: mantenere la tensione è più difficile e spesso più utile che scioglierla."
     },
     {
      "type": "play",
@@ -191,7 +191,7 @@ export default {
      ],
      "skill": "La tensione centrale",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Bd3 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Ad3 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -202,7 +202,7 @@ export default {
      "casaVuota": true,
      "skill": "La tensione centrale",
      "q": "Muove il Bianco. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Bf1.",
+     "ok": "Esatto: Af1.",
      "bad": "Rileggi il tema della lezione."
     },
     {

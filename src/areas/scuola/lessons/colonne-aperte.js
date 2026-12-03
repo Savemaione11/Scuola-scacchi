@@ -30,7 +30,7 @@ export default {id:'colonne-aperte',livello:4,titolo:'Colonne aperte',temi:['adv
  {kind:'Esempio commentato',title:'La Torre domina',type:'replay',start:B,
   meta:'Una Torre in settima traversa: la differenza tra le due posizioni.',
   moves:['Re7','Rb8','Kf1','a5','Ke2','a4'],
-  note:{1:'La Torre entra in settima: attacca b7 e f7.',2:'Il Nero cerca di difendere con la Torre.',3:'Il Re bianco si mette al sicuro.',4:'Il Nero cerca contro-gioco.',5:'Il Re bianco si avvicina al centro.',6:'Il Nero guadagna spazio ma la sua Torre è passiva.'},
+  note:{1:'La Torre entra in settima: attacca b7 e f7.',2:'Il Nero cerca di difendere con la Torre.',3:'Il Re bianco si mette al sicuro.',4:'Il Nero cerca controgioco.',5:'Il Re bianco si avvicina al centro.',6:'Il Nero guadagna spazio ma la sua Torre è passiva.'},
   html:`<p>Il Nero ha pedoni deboli sulla settima e una Torre costretta a difendere. Il Bianco ha una Torre attiva e può migliorare il Re senza fretta.</p>`},
  {kind:'Giocala tu',title:'Raddoppia e domina',type:'play',fen:C,line:['c1c5','b7b6','c5c7','f8c8','d1d7','c8c7','d7c7'],skill:'sfruttare le colonne',
   html:`<p>Raddoppia le Torri in settima: <b>Txc5, Tc7, Tdd7</b>. Il Nero ha poche difese.</p>`,

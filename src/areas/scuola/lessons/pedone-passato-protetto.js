@@ -63,7 +63,7 @@ export default {
    "answer": "d5",
    "casaVuota": false,
    "skill": "Il pedone passato protetto",
-   "html": "<p>Muove il Bianco. Tocca la casa in cui porta il pezzo il maestro, tenendo presente il tema: <b>il pedone passato protetto</b>.</p>",
+   "html": "<p>Muove il Bianco. Tocca la casa in cui il maestro porta il pezzo, tenendo presente il tema: <b>il pedone passato protetto</b>.</p>",
    "ok": "Esatto: cxd5.",
    "hint": "Un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l&#39;avversario a bloccarlo."
   },
@@ -82,7 +82,7 @@ export default {
     "Rileggi il tema: il pedone passato protetto."
    ],
    "hintSq": "b8",
-   "ok": "Esatto: Nxa6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxa6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Esercizio guidato",
@@ -103,7 +103,7 @@ export default {
     "Guarda dove sono i pezzi meno attivi."
    ],
    "hintSq": "a1",
-   "ok": "Esatto: Rae1 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Tae1 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Attenzione",
@@ -159,7 +159,7 @@ export default {
     "Pensa al tema e controlla le minacce."
    ],
    "hintSq": "d7",
-   "ok": "Esatto: Nxf6 è la scelta della partita, e anche quella del motore."
+   "ok": "Esatto: Cxf6 è la scelta della partita, e anche quella del motore."
   },
   {
    "kind": "Verifica",
@@ -177,7 +177,7 @@ export default {
      ],
      "answer": 1,
      "ok": "Giusto.",
-     "bad": "È «Il pedone passato protetto»: Un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo."
+     "bad": "È «Il pedone passato protetto»: un pedone passato difeso da un altro pedone mantiene il suo valore in ogni finale e costringe l'avversario a bloccarlo."
     },
     {
      "type": "play",
@@ -188,7 +188,7 @@ export default {
      ],
      "skill": "Il pedone passato protetto",
      "q": "Muove il Bianco. Qual è la mossa giusta? Pensa al tema della lezione.",
-     "ok": "Esatto: Qf4 è la scelta della partita, e anche quella del motore.",
+     "ok": "Esatto: Df4 è la scelta della partita, e anche quella del motore.",
      "bad": "Pensa al tema e alle minacce."
     },
     {
@@ -199,7 +199,7 @@ export default {
      "casaVuota": true,
      "skill": "Il pedone passato protetto",
      "q": "Muove il Nero. Tocca la casa di arrivo della mossa giusta.",
-     "ok": "Esatto: Kf8.",
+     "ok": "Esatto: Rf8.",
      "bad": "Rileggi il tema della lezione."
     },
     {
