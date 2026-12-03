@@ -195,6 +195,10 @@ export function probabilita(m, chess, cronologia = null) {
   for (const l of legali) {
     let uci = l.from + l.to + (l.promotion || '');
     if (l.promotion === 'q') uci = l.from + l.to;   // promozione a donna: nessun suffisso
+    // arrocco: la rete lo codifica come «Re che va sulla casa della Torre» (e1h1, e1a1), non e1g1/e1c1.
+    // Prima si leggeva e1g1, una mossa che la rete non vede mai: Maia non arroccava quasi mai.
+    if (l.flags.includes('k')) uci = l.from + 'h' + l.from[1];
+    else if (l.flags.includes('q')) uci = l.from + 'a' + l.from[1];
     let v = mappa.get(uci);
     if (v === undefined && l.promotion === 'q') v = mappa.get(l.from + l.to);
     punt.push({ uci: l.from + l.to + (l.promotion || ''), san: l.san, logit: v ?? -20 });

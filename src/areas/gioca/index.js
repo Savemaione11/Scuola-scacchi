@@ -126,7 +126,7 @@ function indietroPasso(altrimenti = tornaMenu) {
   altrimenti();
 }
 const depOnline = () => ({ layout: layoutPartita, apriRevisione: (p) => apriRevisione(p, true), partite, salvaPartita: (p) => { store.set("gioca.partite", tieni([p, ...partite()])); analizzaInAttesa(); }, indietro: () => { location.hash = "#gioca"; } });
-export function unmount() { chiudiDocumento(); togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; el = null; }
+export function unmount() { chiudiDocumento(); togliTasti?.(); togliTasti = null; togliSinc?.(); togliSinc = null; chiudiFine(); chiudiOnline(); chiudiAccount(); vivo = false; token++; motore?.chiudi(); motore = null; analista?.chiudi(); analista = null; el = null; }
 
 const $ = (s) => el.querySelector(s);
 const vivi = (t) => vivo && t === token;
@@ -983,8 +983,8 @@ async function aggiornaBarra(G, t) {
   const eb = $("#eb"); if (!eb) return;
   const fen = G.board.game.fen();
   const g = new Chess(fen); if (g.game_over()) return;
-  const r = await getMotore().analizza(fen, { depth: 10 });
-  if (!vivi(t) || !$("#eb") || G.board.game.fen() !== fen) return;
+  let r; try { r = await getMotore().analizza(fen, { depth: 10 }); } catch { return; }
+  if (!vivi(t) || !$("#eb") || G.board.game.fen() !== fen || !r.linee[0]) return;
   const l = r.linee[0]; const p = winProb(l.cp ?? 0, l.matto); const bianco = g.turn() === "w" ? p : 1 - p;
   const h = $("#eb i"); const orient = G.colore === "w";
   h.style.height = pc(orient ? bianco : 1 - bianco) + "%";

@@ -247,7 +247,9 @@ export async function analizzaInAttesa() {
       if (!libero()) { await new Promise((ok) => setTimeout(ok, 3000)); continue; }
       coda.partita = p; coda.passo = 0; coda.annulla = { v: false }; avvisa();
       if (!motore) motore = new Motore();
-      const ferma = () => { if (!libero()) coda.annulla.v = true; };
+      // appena il motore serve altrove (o l'app va in sottofondo) si chiude subito: prima finiva la posizione a profondità 18,
+      // anche 10-20 secondi sul telefono, in parallelo all'analisi che stai guardando. Le posizioni finite restano salvate.
+      const ferma = () => { if (!libero() && !coda.annulla.v) { coda.annulla.v = true; motore?.chiudi(); } };
       const t = setInterval(ferma, 1000);
       let rev = null;
       try {
@@ -255,7 +257,7 @@ export async function analizzaInAttesa() {
           onProgress: (i, n) => { coda.passo = (i + 1) / (n + 1); avvisa(); } });
       } catch (e) { rev = null; }
       clearInterval(t);
-      if (coda.annulla.v) { salvaMemo(true); motore.chiudi(); motore = null; coda.partita = null; avvisa(); continue; }   // interrotta: si riprende dopo, da dove era
+      if (coda.annulla.v) { salvaMemo(true); motore?.chiudi(); motore = null; coda.partita = null; avvisa(); continue; }   // interrotta: si riprende dopo, da dove era
       if (!rev) break;
       chiudiMemo(p.id);
       rev.mio = p.mio;

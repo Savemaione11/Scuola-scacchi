@@ -17,6 +17,11 @@ function salva() {
   store.set(CHIAVE, c);
 }
 
+/* Categorie dell'API (per chi muove). «syzygy-win/loss» sono vittorie/sconfitte senza distanza esatta dal matto:
+   prima restavano sconosciute e il giudizio veniva sbagliato (calcoli con valori mancanti). */
+const CAT = { win: 'win', 'syzygy-win': 'win', 'maybe-win': 'maybe-win', 'cursed-win': 'cursed-win', draw: 'draw',
+  'blessed-loss': 'blessed-loss', 'maybe-loss': 'maybe-loss', 'syzygy-loss': 'loss', loss: 'loss' };
+
 export const pochiPezzi = (fen) => fen.split(' ')[0].replace(/[^a-zA-Z]/g, '').length <= 7;
 
 // Restituisce { cat, dtm, dtz, mosse:[{uci,cat}] } oppure null. cat: win|cursed-win|draw|blessed-loss|loss (per chi muove).
@@ -24,7 +29,10 @@ export async function interroga(fen) {
   if (!pochiPezzi(fen)) return null;
   const chiave = fen.split(' ').slice(0, 4).join(' ');
   const c = carica();
-  if (c[chiave] !== undefined) return c[chiave];
+  if (c[chiave] !== undefined) {   // risposte salvate prima del 03/12/2026 possono avere categorie grezze
+    const v = c[chiave]; if (!v || !CAT[v.cat]) return null;
+    return { ...v, cat: CAT[v.cat], mosse: (v.mosse || []).filter((m) => CAT[m.cat]).map((m) => ({ ...m, cat: CAT[m.cat] })) };
+  }
   if (Date.now() < pausa) return null;   // dopo un errore di rete si riprova solo fra un po'
   try {
     const attesa = 150 - (Date.now() - ultima); if (attesa > 0) await new Promise((r) => setTimeout(r, attesa));
@@ -34,9 +42,10 @@ export async function interroga(fen) {
     const r = await fetch(`${URL_TB}?fen=${encodeURIComponent(fen)}`, ac ? { signal: ac.signal } : undefined).finally(() => tm && clearTimeout(tm));
     if (!r.ok) { if (r.status >= 500 || r.status === 403 || r.status === 429) pausa = Date.now() + 30000; return null; }
     const j = await r.json();
+    if (!CAT[j.category]) return null;   // «unknown» (o una categoria nuova): meglio Stockfish che un giudizio a caso
     const out = {
-      cat: j.category, dtm: j.dtm ?? null, dtz: j.dtz ?? null,
-      mosse: (j.moves || []).map((m) => ({ uci: m.uci, san: m.san, cat: m.category })),
+      cat: CAT[j.category], dtm: j.dtm ?? null, dtz: j.dtz ?? null,
+      mosse: (j.moves || []).filter((m) => CAT[m.category]).map((m) => ({ uci: m.uci, san: m.san, cat: CAT[m.category] })),
     };
     c[chiave] = out; salva();
     return out;
@@ -46,7 +55,7 @@ export async function interroga(fen) {
 // Categoria vista da chi muove -> probabilità di vittoria equivalente
 export const PROB_TB = { win: 1, 'maybe-win': 0.9, 'cursed-win': 0.6, draw: 0.5, 'blessed-loss': 0.4, 'maybe-loss': 0.1, loss: 0 };
 export const PAROLA_TB = {
-  win: 'vinta', 'cursed-win': 'vinta, ma la regola delle 50 mosse la rende patta', draw: 'patta',
-  'blessed-loss': 'persa, ma la regola delle 50 mosse la rende patta', loss: 'persa',
+  win: 'vinta', 'maybe-win': 'vinta', 'cursed-win': 'vinta, ma la regola delle 50 mosse la rende patta', draw: 'patta',
+  'blessed-loss': 'persa, ma la regola delle 50 mosse la rende patta', 'maybe-loss': 'persa', loss: 'persa',
 };
-export const inverti = (cat) => ({ win: 'loss', loss: 'win', 'cursed-win': 'blessed-loss', 'blessed-loss': 'cursed-win', draw: 'draw' }[cat] || cat);
+export const inverti = (cat) => ({ win: 'loss', loss: 'win', 'maybe-win': 'maybe-loss', 'maybe-loss': 'maybe-win', 'cursed-win': 'blessed-loss', 'blessed-loss': 'cursed-win', draw: 'draw' }[cat] || cat);
