@@ -122,7 +122,7 @@ export async function spiega(motore, fen, a, b, opz = {}) {
       const pr = await opz.maia(fen);
       const pa = pr.find((x) => x.uci === a)?.p ?? 0, pb = pr.find((x) => x.uci === b)?.p ?? 0;
       umana = { a: pa, b: pb, livello: opz.livelloMaia };
-      const liv = opz.livelloMaia ? `un giocatore da circa ${opz.livelloMaia} punti` : 'un giocatore del tuo livello';
+      const liv = { 1100: 'un giocatore di circolo', 1300: 'un giocatore di circolo', 1500: 'un giocatore intermedio', 1700: 'un giocatore intermedio', 1900: 'un giocatore avanzato' }[opz.livelloMaia] || 'un giocatore del tuo livello';
       if (pb > 0.25 && dif > 0.1 && peggio.m === b) par.push(`Attenzione: è una mossa molto naturale. ${liv[0].toUpperCase() + liv.slice(1)} sceglie ${sb} nel ${pc(pb)} dei casi e ${sa} solo nel ${pc(pa)}. È una trappola in cui si cade spesso.`);
       else if (pa < 0.08 && dif > 0.1 && meglio.m === a) par.push(`${sa} non è facile da trovare: ${liv} la gioca solo nel ${pc(pa)} dei casi. Vale la pena ricordare perché funziona.`);
       else par.push(`Per confronto, ${liv} gioca ${sa} nel ${pc(pa)} dei casi e ${sb} nel ${pc(pb)}.`);
