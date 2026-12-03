@@ -31,9 +31,11 @@ async function apriVerifica(el,n){
   if(!unit||!el.isConnected)return;
   startLesson(el,unit,{prossima:null,rifai:()=>apriVerifica(el,n)});
 }
-/* prima unità disponibile non ancora completata, nell'ordine del percorso (saltando `salta`) */
+/* prima unità disponibile non ancora completata, nell'ordine del percorso (saltando `salta`).
+   Finito un capitolo, prima di passare al successivo si propone la sua verifica (una volta: dopo un tentativo si va avanti). */
 export function prossimaUnita(progress,salta){
-  const u=TUTTE.find(x=>x.id!==salta&&disponibile(x.id)&&!progress.done.includes(x.id)&&sbloccato(capitolo(x.cap),progress));
+  const vs=leggiVerifiche();
+  const u=TUTTE.find(x=>x.id!==salta&&disponibile(x.id)&&!progress.done.includes(x.id)&&CAPITOLI.every(c=>c.n>=x.cap||!completo(c,progress)||vs[c.n]));
   return u?{id:u.id,titolo:u.nome,num:u.num,cap:u.cap,capitolo:u.capitolo}:null;
 }
 export function unmount(){}
@@ -114,7 +116,7 @@ function renderMap(app){
     /* tappe fatte di fila dall'inizio: la linea piena arriva fin lì */
     let fila=0;while(fila<c.u.length&&fatta(c.u[fila][1]))fila++;
     const verifica=!haVerifica(c)?'':bl?''
-      :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} esercizi nuovi, da ${Math.ceil(QUESTE*SOGLIA)} giusti${succ?` per sbloccare il capitolo ${succ.n}`:' per completare il percorso'}${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
+      :`<div class="vf${vs&&vs.ok?' ok':completo(c,progress)&&!vs?' pronta':''}"><span><b>Verifica del capitolo</b><small>${QUESTE} esercizi nuovi, da ${Math.ceil(QUESTE*SOGLIA)} giusti per superarla${vs?` · ${vs.ok?'superata':'ultimo tentativo'} ${vs.punti}/${vs.su}`:''}</small></span>
       <a class="btn${completo(c,progress)&&!(vs&&vs.ok)?' pri':''}" href="#scuola/verifica-${c.n}">${vs&&vs.ok?'Rifai':vs?'Riprova':'Fai la verifica'}</a></div>`;
     const ap=aperto(c.n,c.n===qui);
     return `<section class="tp${cur?' cur':''}${tutto?' fatto':''}${bl?' bloccato':''}${ap?'':' chiuso'}" style="--pc:${col}" id="cap-${c.n}">
