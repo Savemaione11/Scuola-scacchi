@@ -37,7 +37,7 @@ function htmlTesto(B){
   B.forEach((b,i)=>{
     if(b.t==="h")out.push(`<h2 class="bk-sh" id="${titoloId(b.x,i)}">${esc(b.x)}</h2>`);
     else if(b.t==="p"){out.push(`<p${primo?' class="first"':""}>${conCase(b.x)}</p>`);primo=false}
-    else if(b.t==="ul")out.push(`<ul class="bk-ul">${b.x.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul>`);
+    else if(b.t==="ul"){const g=b.ord?"ol":"ul";out.push(`<${g} class="bk-ul">${b.x.map(l=>`<li>${conCase(l)}</li>`).join("")}</${g}>`)}
     else if(b.t==="warn"&&b.li)out.push(`<aside class="bk-box warn"><b>${esc(b.x)}</b><ul class="bk-ul">${b.li.map(l=>`<li>${conCase(l)}</li>`).join("")}</ul></aside>`);
     else if(b.t==="box"||b.t==="warn"){const m=b.x.match(/^([^:.]{2,32}):\s*(.*)$/s);
       out.push(`<aside class="bk-box ${b.t}"><b>${esc(m?m[1]:b.t==="warn"?"Attenzione":"Da ricordare")}</b><p>${conCase((m?m[2]:b.x).replace(/^./,c=>c.toUpperCase()))}</p></aside>`)}
