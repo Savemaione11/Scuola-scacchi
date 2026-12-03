@@ -6,6 +6,7 @@ import ChessMod from "chess.js";
 import {PARTITE} from "../src/areas/biblioteca/partite.js";
 import {sezioneDi,epocaDi} from "../src/areas/biblioteca/sezioni.js";
 import {blocchi,leggiDiagramma} from "../src/areas/biblioteca/testo.js";
+import {reSenzaTrattoSottoScacco} from "./re-sotto-scacco.mjs";
 const Chess=ChessMod.Chess||ChessMod;
 const D="public/dati/biblioteca/";
 const A=JSON.parse(fs.readFileSync(D+"argomenti.json","utf8"));
@@ -75,15 +76,17 @@ const MANUALI={
   "scacchiera":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:[]},
   "storia-scuole-italiana-spagnola":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","f3g5","d7d5","e4d5","f6d5","g5f7"]},
   "valore-pezzi":{f:"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",m:["f3e5","c6e5","d2d4","e5c6"]},
-  "patta":{f:"7k/8/5QK1/8/8/8/8/8 w - - 0 1",m:["f6f7"]},
+  "patta":{f:"7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",m:["f1f7"]},
   "matto-donna-re":{f:"6k1/8/6K1/8/8/8/8/3Q4 w - - 0 1",m:["d1d8"]},
   "matto-torre-re":{f:"6k1/8/6K1/8/8/8/8/R7 w - - 0 1",m:["a1a8"]},
   "matto-due-torri":{f:"6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",m:["b1b8"]},
-  "matto-due-alfieri":{f:"7k/8/6K1/3B4/8/8/1B6/8 w - - 0 1",m:["b2e5"]},
-  "matto-alfiere-cavallo":{f:"7k/4N3/6K1/8/8/8/1B6/8 w - - 0 1",m:["b2e5"]},
+  "matto-due-alfieri":{f:"1B5k/8/6K1/3B4/8/8/8/8 w - - 0 1",m:["b8e5"]},
+  "matto-alfiere-cavallo":{f:"1B5k/4N3/6K1/8/8/8/8/8 w - - 0 1",m:["b8e5"]},
   "sviluppo-centro":{f:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",m:["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5","d2d3","g8f6"]},
   "arrocco-sicurezza":{f:"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",m:["e1g1","e8g8"]},
 };
+/* le anteprime scritte a mano devono partire da una posizione legale */
+for(const [id,x] of Object.entries(MANUALI))if(reSenzaTrattoSottoScacco(x.f))throw new Error(`anteprima ${id}: il Re del lato che non ha il tratto è già sotto scacco (${x.f})`);
 /* argomenti la cui scheda usa il disegno della sezione invece della scacchiera (la posizione iniziale si ripeterebbe) */
 const ARTE=new Set([]);
 /* Puzzle Lichess (CC0) scelti per argomenti senza un tema Lichess nei file di Allenamento. */
