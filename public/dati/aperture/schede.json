@@ -28,7 +28,7 @@
    "nero": [
     "Rispondere ...a6 per chiedere all'Alfiere cosa vuole fare, poi ...Cf6 e ...Ae7.",
     "Arroccare e giocare ...d6 per solidificare e5.",
-    "Cercare contro-gioco con ...b5 e ...Ab7 o ...Ca5 contro l'Alfiere."
+    "Cercare controgioco con ...b5 e ...Ab7 o ...Ca5 contro l'Alfiere."
    ],
    "strutture": "Centro mobile: se il Bianco riesce a giocare d4 e il Nero lo contrasta, si apre la partita; se si chiude con d5, il piano è sul lato di Re.",
    "varianti": [
@@ -224,7 +224,7 @@
    ],
    "nero": [
     "Ricordare l'ordine: prima ...d6, poi ...Cxe4.",
-    "Sviluppare gli alfieri e arroccare: il Nero non ha problemi se resta preciso."
+    "Sviluppare gli Alfieri e arroccare: il Nero non ha problemi se resta preciso."
    ],
    "strutture": "Posizioni simmetriche con pochi pedoni da muovere: conta il tempismo dei pezzi.",
    "varianti": [
@@ -343,7 +343,7 @@
    ],
    "nero": [
     "Aprire la colonna c con ...cxd4 e mettere pressione sul lato di Donna.",
-    "Spingere ...d5 o ...b5 per ottenere contro-gioco.",
+    "Spingere ...d5 o ...b5 per ottenere controgioco.",
     "Sviluppare in fretta e non subire tattiche."
    ],
    "strutture": "Maggioranza nera sul lato di Donna contro maggioranza bianca sul lato di Re: ognuno attacca nella propria zona.",
@@ -771,7 +771,7 @@
    ],
    "nero": [
     "Uscire con l'Alfiere prima di chiudere la struttura.",
-    "Cercare l'equilibrio, poi un contro-gioco in c5 o e5."
+    "Cercare l'equilibrio, poi un controgioco in c5 o e5."
    ],
    "strutture": "Struttura solida con c6-d5: il Nero ha pochi punti deboli.",
    "varianti": [
@@ -887,7 +887,7 @@
     "Cercare di liberarsi con ...c5.",
     "Non lasciare che il Bianco guadagni troppo spazio."
    ],
-   "strutture": "Il Bianco ha la lunga diagonale e una pressione duratura; il Nero deve trovare contro-gioco.",
+   "strutture": "Il Bianco ha la lunga diagonale e una pressione duratura; il Nero deve trovare controgioco.",
    "varianti": [
     {
      "t": "Catalana aperta",
@@ -937,14 +937,14 @@
    "bianco": [
     "Giocare Dc2 per riprendere con la Donna senza avere pedoni doppi.",
     "Oppure e3 e Cge2 per sviluppare con solidità.",
-    "Cercare la coppia degli alfieri e il centro."
+    "Cercare la coppia degli Alfieri e il centro."
    ],
    "nero": [
     "Controllare e4 con ...Cf6, ...c5, ...d5.",
     "Cambiare l'Alfiere se la struttura del Bianco ne soffre.",
     "Sviluppare con ...O-O e ...d5 o ...c5."
    ],
-   "strutture": "Il Bianco con la coppia degli alfieri contro il Nero con una struttura migliore: bilanciamento tra spazio e struttura.",
+   "strutture": "Il Bianco con la coppia degli Alfieri contro il Nero con una struttura migliore: bilanciamento tra spazio e struttura.",
    "varianti": [
     {
      "t": "Variante Classica",
@@ -960,14 +960,14 @@
    "trappole": [],
    "celebri": "Aron Nimzowitsch la inventò; Kasparov e Karpov l'hanno usata nei loro match.",
    "slogan": "Inchiodatura contro il centro.",
-   "perche": "La Nimzo-Indiana si sceglie perché è una delle difese più rispettate contro 1.d4: il Nero lotta per il centro con i pezzi e accetta squilibri (coppia degli alfieri contro pedoni doppiati). Ottima per chi ama la strategia e le partite ricche.",
+   "perche": "La Nimzo-Indiana si sceglie perché è una delle difese più rispettate contro 1.d4: il Nero lotta per il centro con i pezzi e accetta squilibri (coppia degli Alfieri contro pedoni doppiati). Ottima per chi ama la strategia e le partite ricche.",
    "forza": [
     "Il Nero controlla e4 in modo molto efficace.",
     "Squilibri strutturali che danno gioco al Nero.",
     "Molto solida e allo stesso tempo ambiziosa."
    ],
    "deboli": [
-    "Il Nero cede spesso la coppia degli alfieri.",
+    "Il Nero cede spesso la coppia degli Alfieri.",
     "Teoria ampia contro le principali risposte del Bianco.",
     "Il Bianco può evitarla con 3.Cf3."
    ],
@@ -1260,7 +1260,7 @@
     "solida"
    ],
    "diff": 1,
-   "slogan": "Quattro cavalli, quattro sviluppi perfetti.",
+   "slogan": "Quattro Cavalli, quattro sviluppi perfetti.",
    "per": "Principianti e giocatori che vogliono imparare i principi senza trappole.",
    "idea": "Entrambi sviluppano i Cavalli verso il centro prima degli Alfieri, come insegnano i principi. Si arriva a posizioni simmetriche e sane, dove vince chi capisce meglio il centro.",
    "perche": "Si sceglie per giocare in modo pulito e sicuro: nessun rischio, sviluppo naturale, piani semplici. È un'ottima palestra per imparare i principi d'apertura e il gioco nel centro.",
@@ -1440,7 +1440,7 @@
     "tattica"
    ],
    "diff": 2,
-   "slogan": "Due pedoni per due alfieri scatenati.",
+   "slogan": "Due pedoni per due Alfieri scatenati.",
    "per": "Chi ama i sacrifici e l'attacco rapido.",
    "idea": "Il Bianco offre uno o due pedoni per sviluppare rapidamente gli Alfieri su c4 e b2, puntati contro il Re nero. Il Nero deve restituire materiale al momento giusto.",
    "perche": "Il Gambetto Danese si sceglie per allenare l'attacco: due Alfieri liberi e linee aperte già dopo cinque mosse. Contro chi non lo conosce è devastante.",
@@ -2069,7 +2069,7 @@
    "perche": "Si sceglie la Winawer per evitare le Francesi tranquille: il Nero accetta una posizione difficile per ottenere vere chance di vincere.",
    "forza": [
     "Il Nero ha un bersaglio concreto: i pedoni doppiati del Bianco.",
-    "Il contro-gioco sul lato di Donna è rapido.",
+    "Il controgioco sul lato di Donna è rapido.",
     "Posizioni sbilanciate e ricche."
    ],
    "deboli": [
@@ -2267,7 +2267,7 @@
    "forza": [
     "Il centro bianco diventa un bersaglio.",
     "L'Alfiere in g7 è fortissimo.",
-    "Il Nero ha un contro-gioco chiaro e rapido."
+    "Il Nero ha un controgioco chiaro e rapido."
    ],
    "deboli": [
     "Il Bianco ha spazio e una struttura di pedoni larga.",
