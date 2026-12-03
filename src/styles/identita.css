@@ -70,3 +70,12 @@ html body :is(.pf-alt,.ap-det)>summary::-webkit-details-marker{display:none}
 html body .ap-det>summary::before{content:none!important}
 html body :is(.pf-alt,.ap-det)>summary::after{content:"";margin-left:auto;margin-right:4px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s cubic-bezier(.23,1,.32,1)}
 html body :is(.pf-alt,.ap-det)[open]>summary::after{transform:rotate(225deg)}
+html body :is(.ms,.tm)>summary::after{content:""!important;margin-left:auto;margin-right:4px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s cubic-bezier(.23,1,.32,1);font-size:0}
+html body :is(.ms,.tm)[open]>summary::after{transform:rotate(225deg)}
+
+/* Revisione su PC: con poche partite l'elenco non tiene 250px vuoti prima di «Scarica in PGN» */
+@media (min-width:861px){html body .gioca.rev #tue:not(:has(>.voce:nth-child(5))){flex:none;min-height:0;contain:none}}
+
+/* Biblioteca su PC (sezioni e Partite dei maestri): il titolo sta alla stessa altezza delle altre pagine
+   e sotto non restano 44px vuoti prima dei filtri o della ricerca */
+@media (min-width:861px){html body .bk-main>.bk-sec.ahead{padding:23px 18px 0!important;margin-bottom:0!important}}
