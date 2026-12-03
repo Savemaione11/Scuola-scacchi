@@ -467,3 +467,11 @@
   .gioca.gpartita.gtel .gwrap:has(>.evalbar:not([hidden])){max-width:none;margin-inline:calc(4px + var(--evw) + var(--evg) - max(16px,env(safe-area-inset-left,0px)))}
   .gioca.gpartita.gtel .gwrap>.evalbar{margin-left:0}
 }
+
+/* attesa della Revisione: mossa che il motore guarda, curiosità che cambia */
+.gioca .rv-attesa h2{margin:0 0 4px}
+.gioca .rv-ora{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.gioca .rv-curio{margin:14px 0 0;color:var(--muted);min-height:3em}
+.gioca .rv-curio.on{animation:rv-curio .4s ease-out}
+@keyframes rv-curio{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gioca .rv-curio.on{animation:none}}

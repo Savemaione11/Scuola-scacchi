@@ -991,15 +991,33 @@ async function apriRevisione(partita, sostituisci = false) {
   board.onMove = (f, to) => provaMossa(R, f, to, t);
   getMotore().avvia().catch(() => {});
   if (salvata) { R.rev = espandi(salvata, partita); mostraRevisione(R, t); approfondisci(R, t); return; }
-  $("#pannello").innerHTML = `<h2>Analisi in corso…</h2><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p>`;
+  /* attesa simpatica: la scacchiera ripassa la partita al ritmo del motore, mossa per mossa,
+     e sotto la barra gira una curiosità ogni pochi secondi */
+  const gR = new Chess(partita.fenIniziale || START); const fensR = [gR.fen()]; const mosseR = [];
+  for (const u of partita.mosse) { const m = giocaUci(gR, u); if (!m) break; fensR.push(gR.fen()); mosseR.push(m); }
+  const numR = (k) => { const m = mosseR[k]; return m ? `${Math.floor(k / 2) + 1}${m.color === "w" ? "." : "…"} ${it(m.san)}` : ""; };
+  $("#pannello").innerHTML = `<div class="rv-attesa"><h2>Il motore ripassa la partita</h2><p class="rv-ora" id="rvora">Posizione iniziale</p><div class="barra"><i id="prog"></i></div><p class="nota" id="progt"></p><p class="rv-curio" id="rvcurio"></p></div>`;
+  let kc = Math.floor(Math.random() * CURIOSITA.length);
+  const curio = () => { const e = $("#rvcurio"); if (!e || !vivi(t)) { clearInterval(tc); return; } e.classList.remove("on"); void e.offsetWidth; e.textContent = CURIOSITA[kc++ % CURIOSITA.length]; e.classList.add("on"); };
+  const tc = setInterval(curio, 7000); curio();
   /* comandi e grafico hanno già il loro posto (spenti) mentre l'analisi lavora: finita, niente si sposta */
   $("#turn").innerHTML = navRv().replace(/<button /g, "<button disabled ");
   $("#sotto").innerHTML = `<div class="rv-scrub" aria-hidden="true"><svg class="grafico" viewBox="0 0 600 84" preserveAspectRatio="none"><rect width="600" height="84" fill="var(--eval-nero)" opacity=".85"/></svg></div>`;
   const rev = await rivedi(getMotore(), partita, {
     depth: PROF_REV, annulla: R.annulla,
-    onProgress: (i, n) => { if (!vivi(t)) return; const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%"; const tt = $("#progt"); if (tt) tt.textContent = `${i + 1} / ${n + 1}`; },
+    onProgress: (i, n) => {
+      if (!vivi(t)) return;
+      const p = $("#prog"); if (p) p.style.width = pc((i + 1) / (n + 1)) + "%";
+      const tt = $("#progt"); if (tt) tt.textContent = `${i + 1} / ${n + 1}`;
+      // la posizione appena valutata scivola sulla scacchiera; la scritta dice quale mossa guarda adesso
+      const k = Math.min(i + 1, fensR.length - 1);
+      if (mosseR[k - 1]) { board.game = new Chess(fensR[k]); board.last = [mosseR[k - 1].from, mosseR[k - 1].to]; board.render(); }
+      const o = $("#rvora"); if (o) o.textContent = k < mosseR.length ? `Guardo ${numR(k - 1)}` : "Ultimi controlli";
+    },
   }).catch((e) => { console.error(e); return null; });
+  clearInterval(tc);
   if (!vivi(t)) return;
+  board.setFen(partita.fenIniziale || START);
   if (!rev) { $("#pannello").innerHTML = `<h2>Analisi non riuscita</h2><p>Ricarica la pagina e riprova.</p>`; return; }
   rev.mio = mio;
   R.rev = rev;
@@ -1012,6 +1030,19 @@ async function apriRevisione(partita, sostituisci = false) {
 /* Le partite nuove si analizzano subito a profondità 18. Le revisioni salvate prima, meno profonde, si aprono
    subito e si ripassano a profondità 18 in sottofondo con il secondo Stockfish: alla fine i giudizi si aggiornano e si salvano. */
 const PROF_REV = 18;
+// curiosità mostrate mentre il motore analizza (testi nostri)
+const CURIOSITA = [
+  "Lo sapevi? Le partite a scacchi possibili sono più degli atomi dell'universo osservabile.",
+  "Il motore esamina centinaia di migliaia di posizioni al secondo.",
+  "La partita più lunga possibile supera le 5.000 mosse, grazie alla regola delle 50 mosse.",
+  "L'arrocco è l'unica mossa in cui si spostano due pezzi tuoi insieme.",
+  "Nel Medioevo la Donna si muoveva di una sola casa in diagonale.",
+  "Un Cavallo può visitare tutte le 64 case senza mai ripassare: è il giro del cavallo.",
+  "Il matto più rapido possibile arriva alla seconda mossa del Nero.",
+  "La presa en passant è nata quando il pedone ha avuto il diritto di fare due passi.",
+  "Con Re e Torre contro Re il matto arriva sempre entro 16 mosse.",
+  "Mentre aspetti, chiediti: qual è stata la mossa più difficile della tua partita?",
+];
 async function approfondisci(R, t) {
   if ((R.rev.prof || 0) >= PROF_REV) return;
   const ann = { v: false }; R.annulla2 = ann;
