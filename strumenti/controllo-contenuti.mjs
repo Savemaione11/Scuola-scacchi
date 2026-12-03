@@ -8,6 +8,7 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import {Chess} from "chess.js";
 import {blocchi,leggiDiagramma} from "../src/areas/biblioteca/testo.js";
+import {reSenzaTrattoSottoScacco} from "./re-sotto-scacco.mjs";
 
 const R=new URL("..",import.meta.url).pathname;
 const leggi=f=>JSON.parse(fs.readFileSync(path.join(R,f),"utf8"));
@@ -170,7 +171,8 @@ for(const x of TUTTE)for(const q of per[x.id]?.prerequisiti||[])
 for(let i=1;i<TUTTE.length;i++){const a=TUTTE[i-1],b=TUTTE[i];if(a.livello-b.livello>=2)segnala("3. (informativo) lezioni più facili dopo più difficili",`${b.num}. ${b.id} (liv. ${b.livello}) dopo ${a.num}. ${a.id} (liv. ${a.livello})`)}
 
 /* ---------- 4. diagrammi, mosse e testi brevi ---------- */
-const valida=(fen,dove)=>{const v=new Chess().validate_fen(fen);if(!v.valid){segnala("4. FEN non valide",`${dove}: ${fen} (${v.error})`);return false}return true};
+const valida=(fen,dove)=>{const v=new Chess().validate_fen(fen);if(!v.valid){segnala("4. FEN non valide",`${dove}: ${fen} (${v.error})`);return false}
+  if(reSenzaTrattoSottoScacco(fen)){segnala("4. FEN non valide",`${dove}: ${fen} (il Re del lato che non ha il tratto è già sotto scacco)`);return false}return true};
 let nDia=0;
 for(const a of A)for(const b of blocchi(a.spiegazione))if(b.t==="dia"){nDia++;if(!valida(b.x.fen,"biblioteca/"+a.id))continue;try{(b.x.varianti||[0]).forEach((_,v)=>leggiDiagramma(b.x,v))}catch(e){segnala("4. mosse illegali",`biblioteca/${a.id}: ${e.message}`)}}
 conta("diagrammi Biblioteca",nDia);

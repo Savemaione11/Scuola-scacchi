@@ -9971,21 +9971,21 @@
  },
  {
   "id": "ill-matto-alfiere-cavallo-1",
-  "fen": "7k/4N3/6K1/8/8/8/1B6/8 w - - 0 1",
+  "fen": "1B5k/4N3/6K1/8/8/8/8/8 w - - 0 1",
   "titolo": "Matto di Alfiere e Cavallo",
   "tema": "mateIn1",
   "livello": 4,
-  "soluzione": "b2e5",
+  "soluzione": "b8e5",
   "spiegazione": "L'Alfiere dà scacco sulla grande diagonale, il Cavallo copre la casa di fuga accanto all'angolo e il Re bianco chiude le altre: è il matto finale che si cerca nell'angolo di colore dell'Alfiere.",
   "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
  },
  {
   "id": "ill-matto-alfiere-cavallo-2",
-  "fen": "k7/3N4/1K6/8/8/8/6B1/8 w - - 0 1",
+  "fen": "k5B1/3N4/1K6/8/8/8/8/8 w - - 0 1",
   "titolo": "Matto di Alfiere e Cavallo",
   "tema": "mateIn1",
   "livello": 4,
-  "soluzione": "g2d5",
+  "soluzione": "g8d5",
   "spiegazione": "L'Alfiere dà scacco sulla grande diagonale, il Cavallo copre la casa di fuga accanto all'angolo e il Re bianco chiude le altre: è il matto finale che si cerca nell'angolo di colore dell'Alfiere.",
   "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
  },
@@ -10021,11 +10021,11 @@
  },
  {
   "id": "ill-matto-arabo",
-  "fen": "7k/8/5N2/8/8/8/8/K6R w - - 0 1",
+  "fen": "7k/R7/5N2/8/8/8/8/K7 w - - 0 1",
   "titolo": "Il matto arabo",
   "tema": "mateIn1",
   "livello": 1,
-  "soluzione": "h1h7",
+  "soluzione": "a7h7",
   "spiegazione": "La Torre in h7 dà scacco e il Cavallo in f6 la protegge, quindi il Re non può catturarla; il Cavallo copre anche g8. È un matto classico già noto ai giocatori di scacchi arabi, per questo si chiama «matto arabo».",
   "fonte": "Posizione costruita per il progetto; matto verificato con chess.js."
  },
