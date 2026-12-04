@@ -61,9 +61,9 @@ html body .pzg-fin .lesson.pzg-gioca .panel .fb:first-child{margin-top:0}
 html body .pzg-fin .lesson.pzg-gioca .actions:has(>[data-next]:empty){display:none}
 @media (min-width:901px){
   html body .pzg-fin:has(.pzg-gioca){width:auto!important;max-width:100%}
-  html body .pzg-fin .lesson.pzg-gioca{--bd:min(680px,max(320px,calc(calc(var(--vh1)*100) - 48px - 63px - 40px - 36px - 56px)));
+  html body .pzg-fin .lesson.pzg-gioca{--bd:min(680px,max(320px,calc(calc(var(--vh1)*100) - 48px - 65px - 44px - 52px)));
     grid-template-columns:var(--bd)!important;row-gap:12px!important;column-gap:0!important;width:var(--bd);margin-inline:auto}
-  .pzg-corpo:has(.pzg-gioca){padding:16px 24px 24px}
+  .pzg-corpo:has(.pzg-gioca){padding:20px 24px 24px}
   /* chi muove: una riga centrata sotto la scacchiera (le misure messe da chimuove.js valgono solo per la colonna a fianco) */
   html body .pzg-fin .lesson.pzg-gioca>.chi-muove{flex-direction:row;justify-content:center;height:auto!important;margin:0!important;gap:9px}
   html body .pzg-fin .lesson.pzg-gioca>.chi-muove[hidden]{display:none}
