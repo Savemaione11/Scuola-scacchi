@@ -46,3 +46,35 @@ html.pzg-aperta{overflow:hidden}
 }
 /* chi muove ha una sua colonna accanto alla scacchiera: la finestra si allarga di quanto serve, il pannello resta largo come prima */
 @media (min-width:901px){.pzg-fin:has(.lesson>.chi-muove){width:min(1206px,100%)}}
+/* Puzzle da giocare (Saverio 04/12): finestra stretta e centrata attorno alla scacchiera, senza colonna a destra.
+   Suggerimento e Mostra soluzione stanno nella testata accanto al titolo; chi muove sotto la scacchiera;
+   esito, spiegazione e tasti finali sotto ancora (la finestra scorre solo se la spiegazione è lunga). */
+.pzg-testa:has(.pzg-az:not(:empty)) h2{flex:none}
+.pzg-az{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.pzg-az:empty{display:none}
+.pzg-az>.btn{min-height:38px;padding-inline:14px;white-space:nowrap}
+.pzg-az>[hidden]{display:none}
+html body .pzg-fin .lesson.pzg-gioca .sidecol>.panel{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body .pzg-fin .lesson.pzg-gioca .panel>.kind{display:none}
+html body .pzg-fin .lesson.pzg-gioca .panel h2{margin:0 0 4px}
+html body .pzg-fin .lesson.pzg-gioca .panel .fb:first-child{margin-top:0}
+html body .pzg-fin .lesson.pzg-gioca .actions:has(>[data-next]:empty){display:none}
+@media (min-width:901px){
+  html body .pzg-fin:has(.pzg-gioca){width:auto!important;max-width:100%}
+  html body .pzg-fin .lesson.pzg-gioca{--bd:min(680px,max(320px,calc(calc(var(--vh1)*100) - 48px - 63px - 40px - 36px - 56px)));
+    grid-template-columns:var(--bd)!important;row-gap:12px!important;column-gap:0!important;width:var(--bd)}
+  .pzg-corpo:has(.pzg-gioca){padding:16px 24px 24px}
+  /* chi muove: una riga centrata sotto la scacchiera (le misure messe da chimuove.js valgono solo per la colonna a fianco) */
+  html body .pzg-fin .lesson.pzg-gioca>.chi-muove{flex-direction:row;justify-content:center;height:auto!important;margin:0!important;gap:9px}
+  html body .pzg-fin .lesson.pzg-gioca>.chi-muove[hidden]{display:none}
+  html body .pzg-fin .lesson.pzg-gioca>:last-child{max-height:none;overflow:visible;padding:0}
+  html body .pzg-fin .lesson.pzg-gioca>.sidecol:not(:has(.fb,[data-next]:not(:empty),h2:not([hidden]))){display:none}
+}
+@media (max-width:900px){
+  /* telefono: i due tasti vanno a capo sotto il titolo, a tutta larghezza; la X resta sulla prima riga */
+  .pzg-testa:has(.pzg-az:not(:empty)){flex-wrap:wrap;row-gap:8px;padding-bottom:10px}
+  .pzg-testa:has(.pzg-az:not(:empty)) h2{flex:1}
+  .pzg-az{order:3;flex:1 0 100%}
+  .pzg-az>.btn{flex:1 1 0;min-width:0;padding-inline:8px}
+  html body .pzg-fin .lesson.pzg-gioca>.chi-muove{justify-content:center}
+}
