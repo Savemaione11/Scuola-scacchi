@@ -7,6 +7,7 @@
 import {LENTE} from "../../core/icons.js";
 import {Chess} from "chess.js";
 import {Board} from "../../core/board.js";
+import {scorriDentro} from "../../core/scorri.js";
 import {Sound} from "../../core/sound.js";
 import {it} from "../../core/notation.js";
 import {creaSpiegatore,analizzaPartita,giocaPosizione} from "../gioca/api.js";
@@ -51,7 +52,7 @@ function guscio(el,D,attivo,corpo,{striscia=true}={}){
     <nav class="bk-side" aria-label="Epoche"><a href="#biblioteca" class="bk-su" style="--sc:var(--c-oliva)"><i aria-hidden="true"${moto("←")}>←</i><span>Biblioteca</span></a><p class="bk-sg">Partite dei maestri</p>${voci.map(([id,em,nome])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)"${attivo===id?' aria-current="page"':""}><i aria-hidden="true"${moto(em)}>${em}</i><span>${esc(nome)}</span></a>`).join("")}</nav>
     <div class="bk-main">${striscia?`<nav class="bk-strip" aria-label="Epoche"><a href="#biblioteca" style="--sc:var(--c-oliva)">← Biblioteca</a>${voci.map(([id,em,nome])=>`<a href="#biblioteca/partite${id?"/"+id:""}" class="${attivo===id?"on":""}" style="--sc:var(--c-oro)">${esc(id?nome:"Tutte")}</a>`).join("")}</nav>`:""}${corpo}</div>
     <div class="bk-pop" aria-hidden="true"></div></section>`;
-  const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+  scorriDentro(el.querySelector(".bk-strip .on"),{inline:true});
   return el.querySelector(".bk-main");
 }
 
@@ -153,7 +154,7 @@ function vediPartita(el,p,D,inizio=0){
     visto=Math.max(visto,pos);
     let h="";sans.slice(0,visto).forEach((s,i)=>{if(i%2===0)h+=`<span class="n">${i/2+1}.</span>`;h+=`<button class="${i+1===pos?"on":""}" data-p="${i+1}">${it(s)}${note[i+1]?" ★":""}</button>`});if(visto<sans.length)h+=`<span class="n">…</span>`;
     $("#mv").innerHTML=h;$("#mv").querySelectorAll("button").forEach(b=>b.onclick=()=>{pos=+b.dataset.p;disegna(true)});
-    const on=$("#mv .on");if(on)on.scrollIntoView({block:"nearest"});
+    scorriDentro($("#mv .on"));
     const bivio=pos>0&&pos===inizio&&visto===inizio;
     $("#cm").textContent=bivio?"Che cosa giocheresti qui? Scegli la tua mossa, poi premi → per vedere quella della partita.":pos?(note[pos]||""):"Premi → o la freccia della tastiera per avanzare. Le mosse con ★ hanno un commento.";
     $("#cm").hidden=pos>0&&!note[pos]&&!bivio;
