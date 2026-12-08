@@ -92,8 +92,8 @@ html body .al-wrap .al-test>*{flex:none!important;min-width:0!important;margin:0
 .at-dati dd a:hover{text-decoration:underline}
 .at-dati dd.su{color:var(--ok)}
 .at-dati dd.giu{color:var(--bad)}
-html body .al-wrap .at-az{display:flex;gap:10px}
-html body .al-wrap .at-az>.btn{flex:1 1 0;min-width:0;min-height:40px;padding:0 10px;white-space:nowrap}
+html body .al-wrap .at-az{display:flex;flex-wrap:wrap;gap:10px}
+html body .al-wrap .at-az>.btn{flex:1 1 0;min-width:max-content;min-height:40px;padding:0 10px;white-space:nowrap}
 /* «I tuoi temi»: su PC in una finestra (tasto nel test d'ingresso), così Allenati sta in una schermata; sul telefono in fondo alla pagina */
 .at-fin{width:min(640px,100%)}
 .at-fin-c{padding:12px 24px 20px;overflow-y:auto;overscroll-behavior:contain}

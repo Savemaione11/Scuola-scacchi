@@ -306,8 +306,11 @@ a.al-bar:hover span:first-child{color:var(--accent)}
   html body :is(.lesson.pz>.panel,.lesson.pz>.sidecol>.panel)>.kind{display:none}
   .lesson.pz .panel h2{margin:0 0 4px}
   .lesson.pz .fb{margin-top:6px;padding:8px 12px;font-size:var(--fs-s)}
-  .lesson.pz .actions{margin-top:8px;flex-wrap:nowrap;gap:8px}
-  .lesson.pz .actions>.btn{flex:1 1 0;min-width:0;justify-content:center;padding-inline:8px;white-space:nowrap}
+  /* tasti affiancati della stessa larghezza; se la scritta non ci sta vanno a capo interi, mai tagliati (08/12) */
+  .lesson.pz .actions{margin-top:8px;flex-wrap:wrap;gap:8px}
+  .lesson.pz .actions>.btn{flex:1 1 0;min-width:max-content;justify-content:center;padding-inline:12px;white-space:nowrap}
+  .lesson.pz .actions.finito>.btn{display:none}
+  .lesson.pz .actions>[data-next]>.btn{flex:1 1 0;min-width:max-content;justify-content:center;padding-inline:12px;white-space:nowrap}
   .lesson.pz .actions>[data-next]:empty{display:none}
   .lesson.pz .actions:has(>[data-next]:not(:empty))>.btn{display:none}   /* a puzzle finito restano solo «Prossimo» e simili */
   .lesson.pz .actions>[data-next]{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;flex:1 1 auto;min-width:0}
