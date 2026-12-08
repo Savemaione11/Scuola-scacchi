@@ -11,6 +11,7 @@ import {svgPosizione} from "./mini.js";
 import {moto} from "../../core/moto-icone.js";
 import {store} from "../../core/store.js";
 import {LENTE} from "../../core/icons.js";
+import {scorriDentro} from "../../core/scorri.js";
 import {nomeLivello} from "../../core/livelli.js";
 import {SEZIONI,trovaSezione} from "./sezioni.js";
 import {carica,giaPronti,studiati,salvati,recenti} from "./dati.js";
@@ -60,7 +61,7 @@ function guscio(el,D,attivo,corpo,{striscia=true,indice=false}={}){
   const strip=striscia?`<nav class="bk-strip" aria-label="Sezioni">${[["#biblioteca","🏠","Panoramica","home"],...SEZIONI.map(s=>["#biblioteca/s/"+s.id,s.emoji,s.nome,s.id,s.c]),["#biblioteca/partite","📜","Partite","partite","oro"]]
      .map(([h,e,n,id,c])=>`<a href="${h}" class="${attivo===id?"on":""}" style="--sc:var(--c-${c||"oliva"})">${esc(n)}</a>`).join("")}</nav>`:"";
   el.innerHTML=`<section class="bib bk${indice?" bk-indice":""}">${indice?"":side}<div class="bk-main">${strip}${corpo}</div><div class="bk-pop" aria-hidden="true"></div></section>`;
-  const on=el.querySelector(".bk-strip .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+  scorriDentro(el.querySelector(".bk-strip .on"),{inline:true});
   return el.querySelector(".bk-main");
 }
 
