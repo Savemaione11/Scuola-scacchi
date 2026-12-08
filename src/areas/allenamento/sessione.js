@@ -43,7 +43,10 @@ export function giocaPuzzle(el, pz, { fine, etichetta = '', mostraTemi = true, s
     q('[data-fb]').innerHTML = '';
     if (temi.length) fb(giusto ? 'ok' : 'info', `${giusto ? 'Il tema era' : 'Il tema è'}: ${temi.join(', ')}. Livello del puzzle: ${pz.r}.`);
     if (pz.spiegazione) q('[data-fb]').insertAdjacentHTML('beforeend', `<div class="fb info"><b>${pz.titolo || 'Perché'}</b><br>${pz.spiegazione}</div>`);
-    fine({ giusto: giusto && !sbagliato, aiuti, secondi: Math.round((Date.now() - t0) / 1000), prossimo: html => { q('[data-next]').innerHTML = html; return q('[data-next]'); } });
+    fine({ giusto: giusto && !sbagliato, aiuti, secondi: Math.round((Date.now() - t0) / 1000), prossimo: html => {
+      /* a puzzle finito restano solo «Avanti» e simili: si nascondono qui, senza contare su :has(:empty), che Safari su iPhone a volte non ricalcola */
+      const az = q('.actions'); az.classList.add('finito'); az.querySelectorAll(':scope>.btn').forEach(b => { b.hidden = true; });
+      q('[data-next]').innerHTML = html; return q('[data-next]'); } });
   };
   const mossa = uci => board.play(uci);
   const rispostaAvversario = () => {
